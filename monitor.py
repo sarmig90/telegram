@@ -537,6 +537,5 @@ def main() -> None:
         if not new_posts:
             log.info("Sem novas publicações.")
             save_state(state)
-
-            if __name__ == "__main__":
+if __name__ == "__main__":
     main()
