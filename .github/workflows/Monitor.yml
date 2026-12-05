@@ -26,12 +26,23 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configurar Python
+        id: setup-python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
+      - name: Cache das dependências (.venv)
+        id: cache-venv
+        uses: actions/cache@v4
+        with:
+          path: .venv
+          key: venv-${{ runner.os }}-${{ runner.arch }}-py${{ steps.setup-python.outputs.python-version }}-v1
+
       - name: Instalar dependências
-        run: pip install httpx beautifulsoup4 google-genai ddgs
+        if: steps.cache-venv.outputs.cache-hit != 'true'
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --no-cache-dir httpx beautifulsoup4 google-genai ddgs
 
       - name: Executar monitorização
         env:
@@ -39,7 +50,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TEST_NTFY: ${{ inputs.test_ntfy || 'false' }}
-        run: python monitor.py
+        run: .venv/bin/python monitor.py
 
       - name: Guardar estado (seen.json)
         run: |
