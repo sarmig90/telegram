@@ -536,4 +536,7 @@ def main() -> None:
         new_posts = [p for p in posts if p["id"] not in seen_set]
         if not new_posts:
             log.info("Sem novas publicações.")
-            save_state(stat
+            save_state(state)
+
+            if __name__ == "__main__":
+    main()
