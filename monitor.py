@@ -41,6 +41,10 @@ class RateLimitReached(Exception):
     pass
 
 
+class FatalAPIError(Exception):
+    pass
+
+
 def load_json(path: Path, default: dict) -> dict:
     if not path.exists():
         return default
@@ -158,12 +162,16 @@ def resolve_final_url(http: httpx.Client, url: str) -> tuple[str, str | None]:
     final_url = url
     try:
         with http.stream("GET", url, timeout=10) as resp:
-            final_url = str(resp.url)
+            chain = [str(r.url) for r in resp.history] + [str(resp.url)]
+            es_url = next((u for u in chain if "amazon.es/" in u.lower()), None)
+            final_url = es_url or str(resp.url)
     except Exception as exc:
         log.warning("Falha ao resolver URL %s: %s", url, exc)
 
     asin_match = ASIN_RE.search(final_url)
     asin = asin_match.group(1).upper() if asin_match else None
+    if asin and "amazon.es" in final_url.lower():
+        final_url = f"https://www.amazon.es/dp/{asin}"
     return final_url, asin
 
 
@@ -175,7 +183,7 @@ def evaluate_deal(
     asin: str | None,
     cfg: dict,
 ) -> dict:
-    model_name = cfg.get("model", "gemini-2.5-flash")
+    model_name = cfg.get("model", "gemini-3.5-flash-lite")
     min_disc = cfg.get("min_real_discount_pct", 30)
     min_savings = cfg.get("min_savings_eur", 15)
     max_price = cfg.get("max_price_eur", 1500)
@@ -186,7 +194,7 @@ Publicação do canal Dezcontos.pt:
 {post['text']}
 
 URL resolvido: {final_url}
-ASIN Amazon: {asin or 'N/A'}
+ASIN Amazon.es: {asin or 'N/A'}
 
 Protocolo obrigatório de auditoria:
 1. Produto e preço promocional real:
@@ -252,6 +260,8 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                 log.warning("Limite de quota (429). Nova tentativa em %ds...", wait_s)
                 time.sleep(wait_s)
                 continue
+            if exc.code in (400, 401, 403, 404):
+                raise FatalAPIError(f"Erro API Gemini ({exc.code}): {exc}") from exc
             log.error("Erro API Gemini (%s): %s", exc.code, exc)
             return {"imperdivel": False}
         except json.JSONDecodeError:
@@ -397,6 +407,9 @@ def main() -> None:
                     )
         except RateLimitReached as exc:
             log.warning("%s — progresso guardado; restantes posts ficam para a próxima execução.", exc)
+        except FatalAPIError as exc:
+            log.error("%s", exc)
+            raise SystemExit(1) from exc
         finally:
             save_state(state)
 
