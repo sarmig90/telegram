@@ -1,0 +1,48 @@
+name: Monitor Dezcontos
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      test_ntfy:
+        description: 'Enviar apenas notificação de teste para o telemóvel'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  check-deals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependências
+        run: pip install --no-cache-dir httpx beautifulsoup4 google-genai
+
+      - name: Executar monitorização
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TEST_NTFY: ${{ github.event.inputs.test_ntfy || 'false' }}
+        run: python monitor.py
+
+      - name: Guardar estado (seen.json)
+        run: |
+          if ! git diff --quiet seen.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add seen.json
+            git commit -m "chore: atualizar seen.json [skip ci]"
+            git push
+          fi
+          
