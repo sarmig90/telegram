@@ -4,6 +4,7 @@ import os
 import re
 import time
 from pathlib import Path
+from urllib.parse import urlparse
 
 import httpx
 from bs4 import BeautifulSoup
@@ -79,18 +80,20 @@ def send_ntfy(
     deal_url: str = "",
     tg_url: str = "",
     priority: int = 4,
+    tags: list[str] | None = None,
 ) -> None:
     payload: dict = {
         "topic": NTFY_TOPIC,
         "title": title,
         "message": message,
         "priority": priority,
-        "tags": ["fire"],
+        "tags": tags if tags is not None else ["fire"],
     }
     actions = []
     if deal_url:
         payload["click"] = deal_url
-        actions.append({"action": "view", "label": "Abrir oferta", "url": deal_url})
+        label = "Ver logs" if tags == ["warning"] else "Abrir oferta"
+        actions.append({"action": "view", "label": label, "url": deal_url})
     if tg_url:
         actions.append({"action": "view", "label": "Ver post", "url": tg_url})
     if actions:
@@ -176,6 +179,21 @@ def resolve_final_url(http: httpx.Client, url: str) -> tuple[str, str | None]:
     return final_url, asin
 
 
+def make_cooldown_key(final_url: str, asin: str | None) -> str | None:
+    if asin:
+        return f"asin:{asin.upper()}"
+    if not final_url:
+        return None
+    parsed = urlparse(final_url)
+    if not parsed.netloc:
+        return None
+    host = parsed.netloc.lower().removeprefix("www.")
+    path = parsed.path.rstrip("/")
+    if not path:
+        return None
+    return f"url:{host}{path}"
+
+
 def fetch_image_bytes(http: httpx.Client, image_url: str | None) -> bytes | None:
     if not image_url:
         return None
@@ -211,6 +229,8 @@ def evaluate_deal(
     model_name = cfg.get("model", "gemini-3.5-flash-lite")
     min_disc = cfg.get("min_real_discount_pct", 30)
     min_savings = cfg.get("min_savings_eur", 15)
+    high_val_disc = cfg.get("high_value_min_discount_pct", 20)
+    high_val_savings = cfg.get("high_value_min_savings_eur", 50)
     max_price = cfg.get("max_price_eur", 1500)
 
     search_stats = {"calls": 0, "results": 0}
@@ -276,7 +296,10 @@ Protocolo obrigatório de auditoria:
 4. Decisão final:
    - Define "confianca": "alta" APENAS se os resultados devolvidos por `pesquisar_web` confirmarem preços reais de mercado para este produto/modelo. Caso contrário, usa "baixa" ou "media".
    - Define "minimo_historico_real": true APENAS se os dados encontrados provarem preço abaixo do mínimo habitual numa marca reconhecida.
-   - Define "imperdivel": true APENAS se a poupança real for >= {min_savings} EUR, preço <= {max_price} EUR, e desconto real >= {min_disc}% OU mínimo histórico genuíno.
+   - Define "imperdivel": true APENAS se o preço for <= {max_price} EUR e cumprir pelo menos uma destas 3 vias face ao preço real de mercado:
+     a) desconto real >= {min_disc}% E poupança >= {min_savings} EUR;
+     b) desconto real >= {high_val_disc}% E poupança >= {high_val_savings} EUR;
+     c) mínimo histórico genuíno E poupança >= {min_savings} EUR.
 
 Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
 {{
@@ -303,9 +326,8 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
         search_stats["results"] = 0
         evidence_log.clear()
         try:
-            response = client.models.generate_content(
+            chat = client.chats.create(
                 model=model_name,
-                contents=contents,
                 config=types.GenerateContentConfig(
                     tools=[pesquisar_web],
                     automatic_function_calling=types.AutomaticFunctionCallingConfig(
@@ -314,6 +336,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                     temperature=0.1,
                 ),
             )
+            response = chat.send_message(contents)
             verdict = parse_json_response((response.text or "").strip())
             if not verdict:
                 return {"imperdivel": False}, evidence_log
@@ -359,6 +382,8 @@ def verify_deal(
 
     min_disc = cfg.get("min_real_discount_pct", 30)
     min_savings = cfg.get("min_savings_eur", 15)
+    high_val_disc = cfg.get("high_value_min_discount_pct", 20)
+    high_val_savings = cfg.get("high_value_min_savings_eur", 50)
     max_price = cfg.get("max_price_eur", 1500)
     evidence_text = "\n\n---\n\n".join(evidence_log)[:10000]
 
@@ -379,7 +404,10 @@ Regras desta auditoria final:
 1. Confirma se o preço promocional extraído bate certo com o texto e com a imagem.
 2. Confirma se o preço habitual de mercado indicado pela Etapa 1 está realmente suportado pelos resultados de pesquisa acima para o MESMO modelo/quantidade/capacidade (não aprovar se a comparação foi feita com uma versão superior ou pack maior).
 3. Se houver dúvida relevante, marca "imperdivel": false ou baixa "confianca" para "media"/"baixa".
-4. Só mantém "imperdivel": true e "confianca": "alta" se a poupança real for >= {min_savings} EUR, preço <= {max_price} EUR e desconto real >= {min_disc}% (ou mínimo histórico comprovado).
+4. Só mantém "imperdivel": true e "confianca": "alta" se o preço for <= {max_price} EUR e cumprir uma destas vias:
+   a) desconto real >= {min_disc}% E poupança >= {min_savings} EUR;
+   b) desconto real >= {high_val_disc}% E poupança >= {high_val_savings} EUR;
+   c) mínimo histórico comprovado E poupança >= {min_savings} EUR.
 
 Responde APENAS com JSON válido no mesmo formato:
 {{
@@ -411,7 +439,11 @@ Responde APENAS com JSON válido no mesmo formato:
         if audited:
             return audited
     except genai_errors.APIError as exc:
-        log.warning("2.ª auditoria (%s) indisponível (%s) — a manter Etapa 1.", verifier_model, exc.code)
+        log.warning(
+            "2.ª auditoria (%s) indisponível (%s) — a manter Etapa 1.",
+            verifier_model,
+            exc.code,
+        )
         stage1_verdict["justificacao"] = (
             f"{stage1_verdict.get('justificacao', '')} [Nota: validado apenas na Etapa 1]".strip()
         )
@@ -445,9 +477,15 @@ def should_notify(verdict: dict, cfg: dict) -> bool:
 
     min_savings = to_float(cfg.get("min_savings_eur", 15))
     min_disc = to_float(cfg.get("min_real_discount_pct", 30))
+    high_val_savings = to_float(cfg.get("high_value_min_savings_eur", 50))
+    high_val_disc = to_float(cfg.get("high_value_min_discount_pct", 20))
     is_hist_low = bool(verdict.get("minimo_historico_real"))
 
-    return savings >= min_savings and (real_disc_pct >= min_disc or is_hist_low)
+    standard_deal = savings >= min_savings and real_disc_pct >= min_disc
+    high_value_deal = savings >= high_val_savings and real_disc_pct >= high_val_disc
+    hist_low_deal = is_hist_low and savings >= min_savings
+
+    return standard_deal or high_value_deal or hist_low_deal
 
 
 def main() -> None:
@@ -466,16 +504,24 @@ def main() -> None:
         cfg = load_json(FILTERS_PATH, {})
         state = load_json(
             SEEN_PATH,
-            {"initialized": False, "seen_ids": [], "alerted_asins": {}},
+            {"initialized": False, "seen_ids": [], "alerted_items": {}},
         )
         seen_set = set(state.get("seen_ids", []))
-        alerted_asins: dict = state.get("alerted_asins", {})
-        cooldown_s = cfg.get("asin_cooldown_hours", 24) * 3600
-        delay_s = to_float(cfg.get("request_delay_seconds", 10), 10.0)
+
+        alerted_items: dict = state.get("alerted_items", {})
+        if not alerted_items and state.get("alerted_asins"):
+            alerted_items = {
+                f"asin:{k.upper()}": v for k, v in state["alerted_asins"].items()
+            }
+        state.pop("alerted_asins", None)
+
+        cooldown_hours = cfg.get("item_cooldown_hours", cfg.get("asin_cooldown_hours", 24))
+        cooldown_s = cooldown_hours * 3600
+        delay_s = to_float(cfg.get("request_delay_seconds", 5), 5.0)
 
         now = time.time()
-        alerted_asins = {k: v for k, v in alerted_asins.items() if (now - v) < cooldown_s}
-        state["alerted_asins"] = alerted_asins
+        alerted_items = {k: v for k, v in alerted_items.items() if (now - v) < cooldown_s}
+        state["alerted_items"] = alerted_items
 
         posts = fetch_posts(http)
         log.info("Encontradas %d publicações na pré-visualização.", len(posts))
@@ -490,86 +536,4 @@ def main() -> None:
         new_posts = [p for p in posts if p["id"] not in seen_set]
         if not new_posts:
             log.info("Sem novas publicações.")
-            save_state(state)
-            return
-
-        client = genai.Client(api_key=GEMINI_API_KEY)
-        evaluated_count = 0
-
-        try:
-            for post in new_posts:
-                if not passes_local_filter(post["text"], cfg):
-                    state["seen_ids"].append(post["id"])
-                    seen_set.add(post["id"])
-                    log.info("Ignorado (filtro local): %s", post["id"])
-                    continue
-
-                final_url, asin = resolve_final_url(http, post["url"])
-                if asin and asin in alerted_asins:
-                    state["seen_ids"].append(post["id"])
-                    seen_set.add(post["id"])
-                    log.info("Ignorado (cooldown ASIN %s): %s", asin, post["id"])
-                    continue
-
-                if evaluated_count > 0 and delay_s > 0:
-                    time.sleep(delay_s)
-
-                log.info("A avaliar %s (ASIN=%s)...", post["id"], asin or "-")
-                image_bytes = fetch_image_bytes(http, post["image_url"])
-                verdict, evidence_log = evaluate_deal(
-                    client, post, image_bytes, final_url, asin, cfg
-                )
-                evaluated_count += 1
-
-                if should_notify(verdict, cfg) and cfg.get("verifier_model"):
-                    verdict = verify_deal(
-                        client, post, image_bytes, final_url, verdict, evidence_log, cfg
-                    )
-
-                state["seen_ids"].append(post["id"])
-                seen_set.add(post["id"])
-
-                if should_notify(verdict, cfg):
-                    produto = verdict.get("produto", "Oferta")
-                    p_promo = verdict.get("preco_promo_eur", "?")
-                    p_mkt = verdict.get("preco_mercado_habitual_eur", "?")
-                    poup = verdict.get("poupanca_eur", "?")
-                    disc = verdict.get("desconto_real_pct", "?")
-                    cond = verdict.get("condicoes", "Nenhuma")
-                    fontes = verdict.get("fontes", "")
-                    just = verdict.get("justificacao", "")
-
-                    body = (
-                        f"Promo: {p_promo} EUR | Habitual: {p_mkt} EUR (-{disc}% / poupas {poup} EUR)\n"
-                        f"Condições: {cond}\n"
-                        f"Referências: {fontes}\n\n"
-                        f"{just}"
-                    )
-                    send_ntfy(
-                        http,
-                        title=f"Imperdível: {produto}",
-                        message=body,
-                        deal_url=final_url or post["url"],
-                        tg_url=post["tg_url"],
-                    )
-                    if asin:
-                        state["alerted_asins"][asin] = time.time()
-                    log.info("ALERTA ENVIADO: %s (-%s%% / %s EUR)", produto, disc, poup)
-                else:
-                    log.info(
-                        "Rejeitado (%s): %s — %s",
-                        verdict.get("confianca", "?"),
-                        verdict.get("produto", "?"),
-                        verdict.get("justificacao", ""),
-                    )
-        except RateLimitReached as exc:
-            log.warning("%s — progresso guardado; restantes posts ficam para a próxima execução.", exc)
-        except FatalAPIError as exc:
-            log.error("%s", exc)
-            raise SystemExit(1) from exc
-        finally:
-            save_state(state)
-
-
-if __name__ == "__main__":
-    main()
+            save_state(stat
