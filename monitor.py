@@ -256,9 +256,7 @@ def evaluate_deal(
 ) -> tuple[dict, list[str]]:
     model_name = cfg.get("model", "gemini-3.5-flash-lite")
     min_disc = cfg.get("min_real_discount_pct", 30)
-    min_savings = cfg.get("min_savings_eur", 15)
-    high_val_disc = cfg.get("high_value_min_discount_pct", 20)
-    high_val_savings = cfg.get("high_value_min_savings_eur", 50)
+    hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
     max_price = cfg.get("max_price_eur", 1500)
 
     search_stats = {"calls": 0, "results": 0}
@@ -268,7 +266,7 @@ def evaluate_deal(
         """Pesquisa preços reais e histórico de mercado na web em Portugal e Espanha.
 
         Args:
-            query: Marca + modelo/referência comercial + termos de preço (ex.: 'Sony WH-1000XM5 preço KuantoKusta' ou 'Lego 75375 idealo.es'). NUNCA uses códigos ASIN da Amazon (ex.: B0...) na query.
+            query: Marca + modelo/referência comercial + termos de preço em texto simples (ex.: Sony WH-1000XM5 preco KuantoKusta). NUNCA uses códigos ASIN (B0...), aspas nem operadores site:.
             region: Código de região: 'pt-pt' para Portugal, 'es-es' para Espanha ou 'wt-wt' global.
         """
         reg = region if region in ("pt-pt", "es-es", "wt-wt") else "pt-pt"
@@ -314,20 +312,19 @@ Protocolo obrigatório de auditoria:
    - Identifica marca, nome comercial, referência/modelo exato e quantidade (unidade vs. pack, ml, g, etc.) a partir do texto e da imagem.
    - Extrai o preço promocional exato. Se exigir compra múltipla, cupão ou subscrição, calcula o custo real.
 2. Pesquisa obrigatória com `pesquisar_web`:
-   - Faz 1 a 2 pesquisas diretas (máximo 3 chamadas) usando SEMPRE a marca + nome/referência comercial do produto (ex.: "Marca Modelo preço Portugal", "Marca Modelo KuantoKusta", "Marca Modelo idealo.es" ou "Marca Modelo Worten").
-   - NUNCA pesquises pelo código ASIN (B0...) porque falha em lojas e comparadores externos.
-   - Em roupa/calçado sem referência exata, pesquisa a marca + tipo exato de peça (ex.: "Jack & Jones sweatshirt capuz preço Portugal").
+   - Faz 1 a 2 pesquisas diretas (máximo 3 chamadas) em texto simples com marca + modelo/referência comercial + preço (ex.: Marca Modelo preco KuantoKusta, Marca Modelo preco idealo.es ou Marca Modelo Worten).
+   - NUNCA uses códigos ASIN (B0...), aspas nem operadores site: porque devolvem zero resultados.
+   - Em roupa/calçado sem referência exata, pesquisa marca + tipo de peça + preço Portugal.
    - É PROIBIDO usar o PVPR/preço riscado do post como referência de mercado.
    - Em consumíveis/perfumes/alimentação, compara o preço por unidade/litro/kg com formatos normais em Portugal.
 3. Auditoria de qualidade:
    - Rejeita marcas genéricas desconhecidas da Amazon cujo desconto resulta apenas de preço base inflacionado.
-4. Decisão final:
+4. Decisão final (critério estritamente percentual, sem mínimo em euros):
    - Define "confianca": "alta" APENAS se os resultados devolvidos por `pesquisar_web` confirmarem preços reais de mercado para este produto/modelo. Caso contrário, usa "baixa" ou "media".
    - Define "minimo_historico_real": true APENAS se os dados encontrados provarem preço abaixo do mínimo habitual numa marca reconhecida.
-   - Define "imperdivel": true APENAS se o preço for <= {max_price} EUR e cumprir pelo menos uma destas 3 vias face ao preço real de mercado:
-     a) desconto real >= {min_disc}% E poupança >= {min_savings} EUR;
-     b) desconto real >= {high_val_disc}% E poupança >= {high_val_savings} EUR;
-     c) mínimo histórico genuíno E poupança >= {min_savings} EUR.
+   - Define "imperdivel": true APENAS se o preço for <= {max_price} EUR e cumprir uma destas vias face ao preço real de mercado:
+     a) desconto real >= {min_disc}%;
+     b) mínimo histórico genuíno E desconto real >= {hist_low_min_disc}%.
 
 Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
 {{
@@ -410,9 +407,7 @@ def verify_deal(
         return stage1_verdict
 
     min_disc = cfg.get("min_real_discount_pct", 30)
-    min_savings = cfg.get("min_savings_eur", 15)
-    high_val_disc = cfg.get("high_value_min_discount_pct", 20)
-    high_val_savings = cfg.get("high_value_min_savings_eur", 50)
+    hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
     max_price = cfg.get("max_price_eur", 1500)
     evidence_text = "\n\n---\n\n".join(evidence_log)[:10000]
 
@@ -429,14 +424,13 @@ Veredicto preliminar (Etapa 1):
 Resultados de pesquisa web recolhidos na Etapa 1:
 {evidence_text}
 
-Regras desta auditoria final:
+Regras desta auditoria final (critério estritamente percentual, sem mínimo em euros):
 1. Confirma se o preço promocional extraído bate certo com o texto e com a imagem.
 2. Confirma se o preço habitual de mercado indicado pela Etapa 1 está realmente suportado pelos resultados de pesquisa acima para o MESMO modelo/quantidade/capacidade (não aprovar se a comparação foi feita com uma versão superior ou pack maior).
 3. Se houver dúvida relevante, marca "imperdivel": false ou baixa "confianca" para "media"/"baixa".
 4. Só mantém "imperdivel": true e "confianca": "alta" se o preço for <= {max_price} EUR e cumprir uma destas vias:
-   a) desconto real >= {min_disc}% E poupança >= {min_savings} EUR;
-   b) desconto real >= {high_val_disc}% E poupança >= {high_val_savings} EUR;
-   c) mínimo histórico comprovado E poupança >= {min_savings} EUR.
+   a) desconto real >= {min_disc}%;
+   b) mínimo histórico comprovado E desconto real >= {hist_low_min_disc}%.
 
 Responde APENAS com JSON válido no mesmo formato:
 {{
@@ -504,17 +498,14 @@ def should_notify(verdict: dict, cfg: dict) -> bool:
     verdict["poupanca_eur"] = round(savings, 2)
     verdict["desconto_real_pct"] = real_disc_pct
 
-    min_savings = to_float(cfg.get("min_savings_eur", 15))
     min_disc = to_float(cfg.get("min_real_discount_pct", 30))
-    high_val_savings = to_float(cfg.get("high_value_min_savings_eur", 50))
-    high_val_disc = to_float(cfg.get("high_value_min_discount_pct", 20))
+    hist_low_min_disc = to_float(cfg.get("hist_low_min_discount_pct", 20))
     is_hist_low = bool(verdict.get("minimo_historico_real"))
 
-    standard_deal = savings >= min_savings and real_disc_pct >= min_disc
-    high_value_deal = savings >= high_val_savings and real_disc_pct >= high_val_disc
-    hist_low_deal = is_hist_low and savings >= min_savings
+    standard_deal = real_disc_pct >= min_disc
+    hist_low_deal = is_hist_low and real_disc_pct >= hist_low_min_disc
 
-    return standard_deal or high_value_deal or hist_low_deal
+    return standard_deal or hist_low_deal
 
 
 def main() -> None:
@@ -727,4 +718,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-                
+    
