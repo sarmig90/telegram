@@ -7,19 +7,45 @@
   "high_value_min_savings_eur": 50,
   "max_price_eur": 1500,
   "item_cooldown_hours": 24,
+  "evaluated_cooldown_hours": 12,
   "request_delay_seconds": 5,
-  "include_keywords": [
-    "📉",
-    "🔥",
-    "🏃",
-    "😱",
-    "🎟",
-    "mínimo",
-    "historico",
-    "erro"
-  ],
-  "exclude_keywords": [
-    "➕",
-    "🔁"
+  "channels": [
+    {
+      "name": "Dezcontos.pt",
+      "slug": "bilbiamtengarsada",
+      "ignore_link_domains": [
+        "dezcontos.pt"
+      ],
+      "include_keywords": [
+        "📉",
+        "🔥",
+        "🏃",
+        "😱",
+        "🎟",
+        "mínimo",
+        "erro"
+      ],
+      "exclude_keywords": [
+        "➕",
+        "🔁"
+      ]
+    },
+    {
+      "name": "PortugalGeek",
+      "slug": "portugalgeek",
+      "ignore_link_domains": [
+        "portugalgeek.pt"
+      ],
+      "include_keywords": [
+        "mínimo",
+        "erro",
+        "bug",
+        "🔥",
+        "📉"
+      ],
+      "exclude_keywords": [
+        "sorteio"
+      ]
+    }
   ]
 }
