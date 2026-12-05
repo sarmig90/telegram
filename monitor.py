@@ -176,26 +176,51 @@ def resolve_final_url(http: httpx.Client, url: str) -> tuple[str, str | None]:
     return final_url, asin
 
 
+def fetch_image_bytes(http: httpx.Client, image_url: str | None) -> bytes | None:
+    if not image_url:
+        return None
+    try:
+        img_resp = http.get(image_url, timeout=10)
+        if img_resp.status_code == 200:
+            return img_resp.content
+    except Exception as exc:
+        log.warning("Falha ao descarregar imagem: %s", exc)
+    return None
+
+
+def parse_json_response(raw: str) -> dict | None:
+    match = re.search(r"\{.*\}", raw, re.DOTALL)
+    if not match:
+        log.warning("Resposta sem JSON válido: %s", raw[:200])
+        return None
+    try:
+        return json.loads(match.group(0))
+    except json.JSONDecodeError:
+        log.warning("JSON inválido devolvido pelo modelo.")
+        return None
+
+
 def evaluate_deal(
     client: genai.Client,
-    http: httpx.Client,
     post: dict,
+    image_bytes: bytes | None,
     final_url: str,
     asin: str | None,
     cfg: dict,
-) -> dict:
+) -> tuple[dict, list[str]]:
     model_name = cfg.get("model", "gemini-3.5-flash-lite")
     min_disc = cfg.get("min_real_discount_pct", 30)
     min_savings = cfg.get("min_savings_eur", 15)
     max_price = cfg.get("max_price_eur", 1500)
 
     search_stats = {"calls": 0, "results": 0}
+    evidence_log: list[str] = []
 
     def pesquisar_web(query: str, region: str) -> str:
-        """Pesquisa preços e histórico de mercado na web.
+        """Pesquisa preços reais e histórico de mercado na web em Portugal e Espanha.
 
         Args:
-            query: Termos de pesquisa (ex.: marca modelo preço KuantoKusta ou ASIN idealo.es).
+            query: Marca + modelo/referência comercial + termos de preço (ex.: 'Sony WH-1000XM5 preço KuantoKusta' ou 'Lego 75375 idealo.es'). NUNCA uses códigos ASIN da Amazon (ex.: B0...) na query.
             region: Código de região: 'pt-pt' para Portugal, 'es-es' para Espanha ou 'wt-wt' global.
         """
         reg = region if region in ("pt-pt", "es-es", "wt-wt") else "pt-pt"
@@ -224,7 +249,9 @@ def evaluate_deal(
             href = r.get("href", "")
             body = r.get("body", "")
             lines.append(f"- {title}\n  URL: {href}\n  Resumo: {body}")
-        return "\n".join(lines)[:4000]
+        snippet_block = "\n".join(lines)[:4000]
+        evidence_log.append(f"Query [{reg}]: {query}\n{snippet_block}")
+        return snippet_block
 
     prompt = f"""Atua como analista de preços rigoroso e cético para o mercado português (Amazon.es e retalho em Portugal).
 
@@ -232,20 +259,22 @@ Publicação do canal Dezcontos.pt:
 {post['text']}
 
 URL resolvido: {final_url}
-ASIN Amazon.es: {asin or 'N/A'}
+ASIN Amazon.es (apenas referência interna): {asin or 'N/A'}
 
 Protocolo obrigatório de auditoria:
 1. Produto e preço promocional real:
-   - Identifica marca, referência exata e quantidade (unidade vs. pack, ml, g, etc.) a partir do texto e da imagem.
+   - Identifica marca, nome comercial, referência/modelo exato e quantidade (unidade vs. pack, ml, g, etc.) a partir do texto e da imagem.
    - Extrai o preço promocional exato. Se exigir compra múltipla, cupão ou subscrição, calcula o custo real.
 2. Pesquisa obrigatória com `pesquisar_web`:
-   - Faz 1 a 2 pesquisas diretas usando a ferramenta `pesquisar_web` (máximo 3 chamadas) para confirmar o preço normal atual e histórico deste modelo exato na Amazon.es, KuantoKusta, idealo.es, Worten, PcComponentes ou equivalente em Portugal.
+   - Faz 1 a 2 pesquisas diretas (máximo 3 chamadas) usando SEMPRE a marca + nome/referência comercial do produto (ex.: "Marca Modelo preço Portugal", "Marca Modelo KuantoKusta", "Marca Modelo idealo.es" ou "Marca Modelo Worten").
+   - NUNCA pesquises pelo código ASIN (B0...) porque falha em lojas e comparadores externos.
+   - Em roupa/calçado sem referência exata, pesquisa a marca + tipo exato de peça (ex.: "Jack & Jones sweatshirt capuz preço Portugal").
    - É PROIBIDO usar o PVPR/preço riscado do post como referência de mercado.
    - Em consumíveis/perfumes/alimentação, compara o preço por unidade/litro/kg com formatos normais em Portugal.
 3. Auditoria de qualidade:
    - Rejeita marcas genéricas desconhecidas da Amazon cujo desconto resulta apenas de preço base inflacionado.
 4. Decisão final:
-   - Define "confianca": "alta" APENAS se os resultados devolvidos por `pesquisar_web` confirmarem preços reais de mercado para este modelo exato. Caso contrário, usa "baixa" ou "media".
+   - Define "confianca": "alta" APENAS se os resultados devolvidos por `pesquisar_web` confirmarem preços reais de mercado para este produto/modelo. Caso contrário, usa "baixa" ou "media".
    - Define "minimo_historico_real": true APENAS se os dados encontrados provarem preço abaixo do mínimo habitual numa marca reconhecida.
    - Define "imperdivel": true APENAS se a poupança real for >= {min_savings} EUR, preço <= {max_price} EUR, e desconto real >= {min_disc}% OU mínimo histórico genuíno.
 
@@ -265,20 +294,14 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
 }}"""
 
     contents: list = [prompt]
-    if post["image_url"]:
-        try:
-            img_resp = http.get(post["image_url"], timeout=10)
-            if img_resp.status_code == 200:
-                contents.append(
-                    types.Part.from_bytes(data=img_resp.content, mime_type="image/jpeg")
-                )
-        except Exception as exc:
-            log.warning("Falha ao descarregar imagem: %s", exc)
+    if image_bytes:
+        contents.append(types.Part.from_bytes(data=image_bytes, mime_type="image/jpeg"))
 
     last_err = None
     for attempt in range(3):
         search_stats["calls"] = 0
         search_stats["results"] = 0
+        evidence_log.clear()
         try:
             response = client.models.generate_content(
                 model=model_name,
@@ -291,13 +314,10 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                     temperature=0.1,
                 ),
             )
-            raw = (response.text or "").strip()
-            match = re.search(r"\{.*\}", raw, re.DOTALL)
-            if not match:
-                log.warning("Resposta sem JSON válido: %s", raw[:200])
-                return {"imperdivel": False}
+            verdict = parse_json_response((response.text or "").strip())
+            if not verdict:
+                return {"imperdivel": False}, evidence_log
 
-            verdict = json.loads(match.group(0))
             if search_stats["results"] == 0:
                 verdict["confianca"] = "baixa"
                 verdict["imperdivel"] = False
@@ -305,7 +325,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                 verdict["justificacao"] = (
                     f"{just} [Bloqueado: sem resultados externos na pesquisa web]".strip()
                 )
-            return verdict
+            return verdict, evidence_log
         except genai_errors.APIError as exc:
             last_err = exc
             if exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
@@ -316,15 +336,91 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
             if exc.code in (400, 401, 403, 404):
                 raise FatalAPIError(f"Erro API Gemini ({exc.code}): {exc}") from exc
             log.error("Erro API Gemini (%s): %s", exc.code, exc)
-            return {"imperdivel": False}
-        except json.JSONDecodeError:
-            log.warning("JSON inválido devolvido pelo modelo.")
-            return {"imperdivel": False}
+            return {"imperdivel": False}, evidence_log
         except Exception as exc:
             log.error("Erro inesperado na avaliação: %s", exc)
-            return {"imperdivel": False}
+            return {"imperdivel": False}, evidence_log
 
     raise RateLimitReached(f"Quota esgotada após 3 tentativas: {last_err}")
+
+
+def verify_deal(
+    client: genai.Client,
+    post: dict,
+    image_bytes: bytes | None,
+    final_url: str,
+    stage1_verdict: dict,
+    evidence_log: list[str],
+    cfg: dict,
+) -> dict:
+    verifier_model = cfg.get("verifier_model", "").strip()
+    if not verifier_model:
+        return stage1_verdict
+
+    min_disc = cfg.get("min_real_discount_pct", 30)
+    min_savings = cfg.get("min_savings_eur", 15)
+    max_price = cfg.get("max_price_eur", 1500)
+    evidence_text = "\n\n---\n\n".join(evidence_log)[:10000]
+
+    prompt = f"""Atuas como auditor sénior e cético (2.ª verificação). O teu papel é APENAS validar se a aprovação preliminar abaixo é factualmente sólida ou se contém erros (modelo trocado, pack vs. unidade, preço de referência inflacionado, marca genérica ou condições escondidas).
+
+Publicação original:
+{post['text']}
+
+URL: {final_url}
+
+Veredicto preliminar (Etapa 1):
+{json.dumps(stage1_verdict, ensure_ascii=False, indent=2)}
+
+Resultados de pesquisa web recolhidos na Etapa 1:
+{evidence_text}
+
+Regras desta auditoria final:
+1. Confirma se o preço promocional extraído bate certo com o texto e com a imagem.
+2. Confirma se o preço habitual de mercado indicado pela Etapa 1 está realmente suportado pelos resultados de pesquisa acima para o MESMO modelo/quantidade/capacidade (não aprovar se a comparação foi feita com uma versão superior ou pack maior).
+3. Se houver dúvida relevante, marca "imperdivel": false ou baixa "confianca" para "media"/"baixa".
+4. Só mantém "imperdivel": true e "confianca": "alta" se a poupança real for >= {min_savings} EUR, preço <= {max_price} EUR e desconto real >= {min_disc}% (ou mínimo histórico comprovado).
+
+Responde APENAS com JSON válido no mesmo formato:
+{{
+  "imperdivel": false,
+  "confianca": "baixa",
+  "minimo_historico_real": false,
+  "produto": "Marca e modelo exato",
+  "preco_promo_eur": 0.0,
+  "preco_mercado_habitual_eur": 0.0,
+  "poupanca_eur": 0.0,
+  "desconto_real_pct": 0,
+  "condicoes": "Nenhuma",
+  "fontes": "Lojas/comparadores verificados e respetivos preços",
+  "justificacao": "1 a 2 frases diretas e objetivas com os números validados."
+}}"""
+
+    contents: list = [prompt]
+    if image_bytes:
+        contents.append(types.Part.from_bytes(data=image_bytes, mime_type="image/jpeg"))
+
+    try:
+        log.info("A executar 2.ª auditoria com %s...", verifier_model)
+        response = client.models.generate_content(
+            model=verifier_model,
+            contents=contents,
+            config=types.GenerateContentConfig(temperature=0.1),
+        )
+        audited = parse_json_response((response.text or "").strip())
+        if audited:
+            return audited
+    except genai_errors.APIError as exc:
+        log.warning("2.ª auditoria (%s) indisponível (%s) — a manter Etapa 1.", verifier_model, exc.code)
+        stage1_verdict["justificacao"] = (
+            f"{stage1_verdict.get('justificacao', '')} [Nota: validado apenas na Etapa 1]".strip()
+        )
+        return stage1_verdict
+    except Exception as exc:
+        log.warning("Erro inesperado na 2.ª auditoria: %s — a manter Etapa 1.", exc)
+        return stage1_verdict
+
+    return stage1_verdict
 
 
 def should_notify(verdict: dict, cfg: dict) -> bool:
@@ -375,7 +471,7 @@ def main() -> None:
         seen_set = set(state.get("seen_ids", []))
         alerted_asins: dict = state.get("alerted_asins", {})
         cooldown_s = cfg.get("asin_cooldown_hours", 24) * 3600
-        delay_s = to_float(cfg.get("request_delay_seconds", 6), 6.0)
+        delay_s = to_float(cfg.get("request_delay_seconds", 10), 10.0)
 
         now = time.time()
         alerted_asins = {k: v for k, v in alerted_asins.items() if (now - v) < cooldown_s}
@@ -419,8 +515,16 @@ def main() -> None:
                     time.sleep(delay_s)
 
                 log.info("A avaliar %s (ASIN=%s)...", post["id"], asin or "-")
-                verdict = evaluate_deal(client, http, post, final_url, asin, cfg)
+                image_bytes = fetch_image_bytes(http, post["image_url"])
+                verdict, evidence_log = evaluate_deal(
+                    client, post, image_bytes, final_url, asin, cfg
+                )
                 evaluated_count += 1
+
+                if should_notify(verdict, cfg) and cfg.get("verifier_model"):
+                    verdict = verify_deal(
+                        client, post, image_bytes, final_url, verdict, evidence_log, cfg
+                    )
 
                 state["seen_ids"].append(post["id"])
                 seen_set.add(post["id"])
