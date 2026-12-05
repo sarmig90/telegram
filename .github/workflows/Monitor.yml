@@ -27,7 +27,7 @@ jobs:
           python-version: '3.12'
 
       - name: Instalar dependências
-        run: pip install --no-cache-dir httpx beautifulsoup4 google-genai
+        run: pip install --no-cache-dir httpx beautifulsoup4 google-genai ddgs
 
       - name: Executar monitorização
         env:
