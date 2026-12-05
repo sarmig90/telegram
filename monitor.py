@@ -7,6 +7,7 @@ from pathlib import Path
 
 import httpx
 from bs4 import BeautifulSoup
+from ddgs import DDGS
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
@@ -188,6 +189,43 @@ def evaluate_deal(
     min_savings = cfg.get("min_savings_eur", 15)
     max_price = cfg.get("max_price_eur", 1500)
 
+    search_stats = {"calls": 0, "results": 0}
+
+    def pesquisar_web(query: str, region: str) -> str:
+        """Pesquisa preços e histórico de mercado na web.
+
+        Args:
+            query: Termos de pesquisa (ex.: marca modelo preço KuantoKusta ou ASIN idealo.es).
+            region: Código de região: 'pt-pt' para Portugal, 'es-es' para Espanha ou 'wt-wt' global.
+        """
+        reg = region if region in ("pt-pt", "es-es", "wt-wt") else "pt-pt"
+        search_stats["calls"] += 1
+        time.sleep(1.5)
+        try:
+            results = DDGS(timeout=10).text(
+                query,
+                region=reg,
+                max_results=6,
+                backend="auto",
+            )
+        except Exception as exc:
+            log.warning("Erro na pesquisa web (%s): %s", query, exc)
+            return "Erro temporário na pesquisa web."
+
+        if not results:
+            log.info("Pesquisa web [%s] '%s' -> 0 resultados", reg, query)
+            return "Sem resultados encontrados para esta pesquisa."
+
+        search_stats["results"] += len(results)
+        log.info("Pesquisa web [%s] '%s' -> %d resultados", reg, query, len(results))
+        lines = []
+        for r in results[:6]:
+            title = r.get("title", "")
+            href = r.get("href", "")
+            body = r.get("body", "")
+            lines.append(f"- {title}\n  URL: {href}\n  Resumo: {body}")
+        return "\n".join(lines)[:4000]
+
     prompt = f"""Atua como analista de preços rigoroso e cético para o mercado português (Amazon.es e retalho em Portugal).
 
 Publicação do canal Dezcontos.pt:
@@ -198,17 +236,18 @@ ASIN Amazon.es: {asin or 'N/A'}
 
 Protocolo obrigatório de auditoria:
 1. Produto e preço promocional real:
-   - Identifica marca, referência exata e quantidade (unidade vs. pack de 3, ml, g, etc.).
-   - Extrai o preço promocional exato do texto ou da imagem anexada. Se exigir compra de 3 unidades, cupão ou subscrição, calcula o custo total real e o preço por unidade/pack.
-2. Preço habitual de mercado (proibido usar PVPR/preço riscado):
-   - Pesquisa o preço normal atual e histórico deste modelo exato na Amazon.es, KuantoKusta, idealo.es, Worten, PcComponentes ou equivalente em Portugal.
-   - Em consumíveis/perfumes/alimentação, compara o preço por unidade/litro/kg com formatos normais em Portugal (ex.: não aprovar um frasco de 50 ml se o de 100 ml custa quase o mesmo).
+   - Identifica marca, referência exata e quantidade (unidade vs. pack, ml, g, etc.) a partir do texto e da imagem.
+   - Extrai o preço promocional exato. Se exigir compra múltipla, cupão ou subscrição, calcula o custo real.
+2. Pesquisa obrigatória com `pesquisar_web`:
+   - Faz 1 a 2 pesquisas diretas usando a ferramenta `pesquisar_web` (máximo 3 chamadas) para confirmar o preço normal atual e histórico deste modelo exato na Amazon.es, KuantoKusta, idealo.es, Worten, PcComponentes ou equivalente em Portugal.
+   - É PROIBIDO usar o PVPR/preço riscado do post como referência de mercado.
+   - Em consumíveis/perfumes/alimentação, compara o preço por unidade/litro/kg com formatos normais em Portugal.
 3. Auditoria de qualidade:
-   - Rejeita marcas genéricas desconhecidas da Amazon cujo "desconto" resulta apenas de um preço base inflacionado ou cupão artificial.
+   - Rejeita marcas genéricas desconhecidas da Amazon cujo desconto resulta apenas de preço base inflacionado.
 4. Decisão final:
-   - Define "confianca": "alta" APENAS se encontraste referências reais de preço deste modelo exato em pesquisa. Se o preço de mercado for incerto ou o produto não for identificável, usa "baixa" ou "media".
-   - Define "minimo_historico_real": true APENAS se o preço ficar claramente abaixo do mínimo habitual real de mercado numa marca reconhecida.
-   - Define "imperdivel": true APENAS se o negócio compensar claramente face ao mercado real (poupança >= {min_savings} EUR, preço <= {max_price} EUR, e desconto real >= {min_disc}% OU mínimo histórico genuíno).
+   - Define "confianca": "alta" APENAS se os resultados devolvidos por `pesquisar_web` confirmarem preços reais de mercado para este modelo exato. Caso contrário, usa "baixa" ou "media".
+   - Define "minimo_historico_real": true APENAS se os dados encontrados provarem preço abaixo do mínimo habitual numa marca reconhecida.
+   - Define "imperdivel": true APENAS se a poupança real for >= {min_savings} EUR, preço <= {max_price} EUR, e desconto real >= {min_disc}% OU mínimo histórico genuíno.
 
 Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
 {{
@@ -238,12 +277,17 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
 
     last_err = None
     for attempt in range(3):
+        search_stats["calls"] = 0
+        search_stats["results"] = 0
         try:
             response = client.models.generate_content(
                 model=model_name,
                 contents=contents,
                 config=types.GenerateContentConfig(
-                    tools=[types.Tool(google_search=types.GoogleSearch())],
+                    tools=[pesquisar_web],
+                    automatic_function_calling=types.AutomaticFunctionCallingConfig(
+                        maximum_remote_calls=4
+                    ),
                     temperature=0.1,
                 ),
             )
@@ -252,7 +296,16 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
             if not match:
                 log.warning("Resposta sem JSON válido: %s", raw[:200])
                 return {"imperdivel": False}
-            return json.loads(match.group(0))
+
+            verdict = json.loads(match.group(0))
+            if search_stats["results"] == 0:
+                verdict["confianca"] = "baixa"
+                verdict["imperdivel"] = False
+                just = verdict.get("justificacao", "")
+                verdict["justificacao"] = (
+                    f"{just} [Bloqueado: sem resultados externos na pesquisa web]".strip()
+                )
+            return verdict
         except genai_errors.APIError as exc:
             last_err = exc
             if exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
@@ -416,4 +469,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-    
