@@ -3,6 +3,7 @@ import logging
 import os
 import re
 import time
+import unicodedata
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -19,10 +20,9 @@ logging.basicConfig(
 )
 log = logging.getLogger("dezcontos")
 
-CHANNEL_URL = "https://t.me/s/bilbiamtengarsada"
 SEEN_PATH = Path("seen.json")
 FILTERS_PATH = Path("filters.json")
-MAX_SEEN_IDS = 1000
+MAX_SEEN_IDS = 2000
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 NTFY_TOPIC = os.environ["NTFY_TOPIC"].strip()
@@ -103,8 +103,33 @@ def send_ntfy(
     resp.raise_for_status()
 
 
-def fetch_posts(http: httpx.Client) -> list[dict]:
-    resp = http.get(CHANNEL_URL, timeout=20)
+def get_channels(cfg: dict) -> list[dict]:
+    channels = cfg.get("channels")
+    if isinstance(channels, list) and channels:
+        return channels
+    return [
+        {
+            "name": "Dezcontos.pt",
+            "slug": "bilbiamtengarsada",
+            "ignore_link_domains": ["dezcontos.pt"],
+            "include_keywords": cfg.get("include_keywords", []),
+            "exclude_keywords": cfg.get("exclude_keywords", []),
+        }
+    ]
+
+
+def fetch_posts(http: httpx.Client, channel_cfg: dict) -> list[dict]:
+    slug = channel_cfg["slug"].strip().lstrip("@")
+    channel_url = f"https://t.me/s/{slug}"
+    ignore_domains = [d.lower() for d in channel_cfg.get("ignore_link_domains", []) if d]
+
+    def is_ignored_link(href: str) -> bool:
+        low = href.lower()
+        if "t.me/" in low:
+            return True
+        return any(dom in low for dom in ignore_domains)
+
+    resp = http.get(channel_url, timeout=20)
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
     posts = []
@@ -121,7 +146,7 @@ def fetch_posts(http: httpx.Client) -> list[dict]:
 
         links = [a["href"] for a in msg.select("div.tgme_widget_message_text a[href]")]
         deal_url = next(
-            (u for u in links if "dezcontos.pt" not in u.lower() and "t.me/" not in u.lower()),
+            (u for u in links if not is_ignored_link(u)),
             links[0] if links else "",
         )
 
@@ -146,15 +171,17 @@ def fetch_posts(http: httpx.Client) -> list[dict]:
 
 
 def normalize_text(s: str) -> str:
-    return s.lower().replace("\ufe0f", "")
+    nfkd = unicodedata.normalize("NFKD", s)
+    stripped = "".join(ch for ch in nfkd if not unicodedata.combining(ch))
+    return stripped.lower().replace("\ufe0f", "")
 
 
-def passes_local_filter(text: str, cfg: dict) -> bool:
+def passes_local_filter(text: str, channel_cfg: dict) -> bool:
     t = normalize_text(text)
-    excludes = [kw for kw in cfg.get("exclude_keywords", []) if kw]
+    excludes = [kw for kw in channel_cfg.get("exclude_keywords", []) if kw]
     if excludes and any(normalize_text(kw) in t for kw in excludes):
         return False
-    includes = [kw for kw in cfg.get("include_keywords", []) if kw]
+    includes = [kw for kw in channel_cfg.get("include_keywords", []) if kw]
     if includes and not any(normalize_text(kw) in t for kw in includes):
         return False
     return True
@@ -220,6 +247,7 @@ def parse_json_response(raw: str) -> dict | None:
 
 def evaluate_deal(
     client: genai.Client,
+    channel_name: str,
     post: dict,
     image_bytes: bytes | None,
     final_url: str,
@@ -275,7 +303,7 @@ def evaluate_deal(
 
     prompt = f"""Atua como analista de preços rigoroso e cético para o mercado português (Amazon.es e retalho em Portugal).
 
-Publicação do canal Dezcontos.pt:
+Publicação do canal {channel_name}:
 {post['text']}
 
 URL resolvido: {final_url}
@@ -369,6 +397,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
 
 def verify_deal(
     client: genai.Client,
+    channel_name: str,
     post: dict,
     image_bytes: bytes | None,
     final_url: str,
@@ -389,7 +418,7 @@ def verify_deal(
 
     prompt = f"""Atuas como auditor sénior e cético (2.ª verificação). O teu papel é APENAS validar se a aprovação preliminar abaixo é factualmente sólida ou se contém erros (modelo trocado, pack vs. unidade, preço de referência inflacionado, marca genérica ou condições escondidas).
 
-Publicação original:
+Publicação original ({channel_name}):
 {post['text']}
 
 URL: {final_url}
@@ -493,7 +522,7 @@ def main() -> None:
         if TEST_NTFY:
             send_ntfy(
                 http,
-                title="Teste Dezcontos Monitor",
+                title="Teste Monitor Ofertas",
                 message="Ligação GitHub Actions -> ntfy funcional.",
                 deal_url="https://www.dezcontos.pt/",
                 priority=3,
@@ -502,10 +531,23 @@ def main() -> None:
             return
 
         cfg = load_json(FILTERS_PATH, {})
+        channels = get_channels(cfg)
         state = load_json(
             SEEN_PATH,
-            {"initialized": False, "seen_ids": [], "alerted_items": {}},
+            {
+                "initialized_channels": [],
+                "seen_ids": [],
+                "alerted_items": {},
+                "evaluated_items": {},
+            },
         )
+
+        # Migração automática do formato antigo de seen.json
+        initialized_channels: list[str] = list(state.get("initialized_channels", []))
+        if state.pop("initialized", False) and "bilbiamtengarsada" not in initialized_channels:
+            initialized_channels.append("bilbiamtengarsada")
+        state["initialized_channels"] = initialized_channels
+
         seen_set = set(state.get("seen_ids", []))
 
         alerted_items: dict = state.get("alerted_items", {})
@@ -515,27 +557,174 @@ def main() -> None:
             }
         state.pop("alerted_asins", None)
 
-        cooldown_hours = cfg.get("item_cooldown_hours", cfg.get("asin_cooldown_hours", 24))
-        cooldown_s = cooldown_hours * 3600
+        evaluated_items: dict = state.get("evaluated_items", {})
+
+        alert_cooldown_s = (
+            cfg.get("item_cooldown_hours", cfg.get("asin_cooldown_hours", 24)) * 3600
+        )
+        eval_cooldown_s = cfg.get("evaluated_cooldown_hours", 12) * 3600
         delay_s = to_float(cfg.get("request_delay_seconds", 5), 5.0)
 
         now = time.time()
-        alerted_items = {k: v for k, v in alerted_items.items() if (now - v) < cooldown_s}
+        alerted_items = {k: v for k, v in alerted_items.items() if (now - v) < alert_cooldown_s}
+        evaluated_items = {
+            k: v for k, v in evaluated_items.items() if (now - v) < eval_cooldown_s
+        }
         state["alerted_items"] = alerted_items
+        state["evaluated_items"] = evaluated_items
 
-        posts = fetch_posts(http)
-        log.info("Encontradas %d publicações na pré-visualização.", len(posts))
+        client = genai.Client(api_key=GEMINI_API_KEY)
+        evaluated_count = 0
 
-        if not state.get("initialized"):
-            state["seen_ids"] = [p["id"] for p in posts]
-            state["initialized"] = True
+        try:
+            for ch in channels:
+                slug = ch["slug"].strip().lstrip("@")
+                ch_name = ch.get("name", slug)
+
+                try:
+                    posts = fetch_posts(http, ch)
+                except Exception as exc:
+                    log.warning("Falha ao ler canal %s (%s): %s", ch_name, slug, exc)
+                    continue
+
+                log.info("[%s] Encontradas %d publicações na pré-visualização.", ch_name, len(posts))
+
+                if slug not in initialized_channels:
+                    for p in posts:
+                        if p["id"] not in seen_set:
+                            state["seen_ids"].append(p["id"])
+                            seen_set.add(p["id"])
+                    initialized_channels.append(slug)
+                    state["initialized_channels"] = initialized_channels
+                    log.info(
+                        "[%s] Canal inicializado com %d posts existentes (apenas novos serão avaliados).",
+                        ch_name,
+                        len(posts),
+                    )
+                    continue
+
+                new_posts = [p for p in posts if p["id"] not in seen_set]
+                if not new_posts:
+                    log.info("[%s] Sem novas publicações.", ch_name)
+                    continue
+
+                for post in new_posts:
+                    if not passes_local_filter(post["text"], ch):
+                        state["seen_ids"].append(post["id"])
+                        seen_set.add(post["id"])
+                        log.info("[%s] Ignorado (filtro local): %s", ch_name, post["id"])
+                        continue
+
+                    final_url, asin = resolve_final_url(http, post["url"])
+                    cooldown_key = make_cooldown_key(final_url, asin)
+
+                    if cooldown_key and cooldown_key in alerted_items:
+                        state["seen_ids"].append(post["id"])
+                        seen_set.add(post["id"])
+                        log.info(
+                            "[%s] Ignorado (cooldown alerta %s): %s",
+                            ch_name,
+                            cooldown_key,
+                            post["id"],
+                        )
+                        continue
+
+                    if cooldown_key and cooldown_key in evaluated_items:
+                        state["seen_ids"].append(post["id"])
+                        seen_set.add(post["id"])
+                        log.info(
+                            "[%s] Ignorado (já avaliado %s): %s",
+                            ch_name,
+                            cooldown_key,
+                            post["id"],
+                        )
+                        continue
+
+                    if evaluated_count > 0 and delay_s > 0:
+                        time.sleep(delay_s)
+
+                    log.info("[%s] A avaliar %s (ASIN=%s)...", ch_name, post["id"], asin or "-")
+                    image_bytes = fetch_image_bytes(http, post["image_url"])
+                    verdict, evidence_log = evaluate_deal(
+                        client, ch_name, post, image_bytes, final_url, asin, cfg
+                    )
+                    evaluated_count += 1
+
+                    if should_notify(verdict, cfg) and cfg.get("verifier_model"):
+                        verdict = verify_deal(
+                            client, ch_name, post, image_bytes, final_url, verdict, evidence_log, cfg
+                        )
+
+                    state["seen_ids"].append(post["id"])
+                    seen_set.add(post["id"])
+                    if cooldown_key:
+                        state["evaluated_items"][cooldown_key] = time.time()
+
+                    if should_notify(verdict, cfg):
+                        produto = verdict.get("produto", "Oferta")
+                        p_promo = verdict.get("preco_promo_eur", "?")
+                        p_mkt = verdict.get("preco_mercado_habitual_eur", "?")
+                        poup = verdict.get("poupanca_eur", "?")
+                        disc = verdict.get("desconto_real_pct", "?")
+                        cond = verdict.get("condicoes", "Nenhuma")
+                        fontes = verdict.get("fontes", "")
+                        just = verdict.get("justificacao", "")
+
+                        body = (
+                            f"Promo: {p_promo} EUR | Habitual: {p_mkt} EUR (-{disc}% / poupas {poup} EUR)\n"
+                            f"Fonte: {ch_name} | Condições: {cond}\n"
+                            f"Referências: {fontes}\n\n"
+                            f"{just}"
+                        )
+                        send_ntfy(
+                            http,
+                            title=f"Imperdível: {produto}",
+                            message=body,
+                            deal_url=final_url or post["url"],
+                            tg_url=post["tg_url"],
+                        )
+                        if cooldown_key:
+                            state["alerted_items"][cooldown_key] = time.time()
+                        log.info(
+                            "[%s] ALERTA ENVIADO: %s (-%s%% / %s EUR)",
+                            ch_name,
+                            produto,
+                            disc,
+                            poup,
+                        )
+                    else:
+                        log.info(
+                            "[%s] Rejeitado (%s): %s — %s",
+                            ch_name,
+                            verdict.get("confianca", "?"),
+                            verdict.get("produto", "?"),
+                            verdict.get("justificacao", ""),
+                        )
+        except RateLimitReached as exc:
+            log.warning("%s — progresso guardado; restantes posts ficam para a próxima execução.", exc)
+        except FatalAPIError as exc:
+            log.error("%s", exc)
+            try:
+                actions_url = ""
+                gh_server = os.environ.get("GITHUB_SERVER_URL", "")
+                gh_repo = os.environ.get("GITHUB_REPOSITORY", "")
+                if gh_server and gh_repo:
+                    actions_url = f"{gh_server}/{gh_repo}/actions"
+                send_ntfy(
+                    http,
+                    title="Erro crítico: Monitor Ofertas",
+                    message=str(exc)[:400],
+                    deal_url=actions_url,
+                    priority=2,
+                    tags=["warning"],
+                )
+            except Exception as notify_exc:
+                log.warning("Falha ao enviar alerta de erro via ntfy: %s", notify_exc)
+            raise SystemExit(1) from exc
+        finally:
             save_state(state)
-            log.info("Estado inicializado com %d posts existentes.", len(posts))
-            return
 
-        new_posts = [p for p in posts if p["id"] not in seen_set]
-        if not new_posts:
-            log.info("Sem novas publicações.")
-            save_state(state)
+
 if __name__ == "__main__":
     main()
+                
