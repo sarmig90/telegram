@@ -8,6 +8,7 @@ from pathlib import Path
 import httpx
 from bs4 import BeautifulSoup
 from google import genai
+from google.genai import errors as genai_errors
 from google.genai import types
 
 logging.basicConfig(
@@ -36,6 +37,10 @@ HEADERS = {
 }
 
 
+class RateLimitReached(Exception):
+    pass
+
+
 def load_json(path: Path, default: dict) -> dict:
     if not path.exists():
         return default
@@ -48,6 +53,18 @@ def save_state(state: dict) -> None:
         json.dumps(state, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+
+
+def to_float(val, default: float = 0.0) -> float:
+    if isinstance(val, (int, float)):
+        return float(val)
+    if isinstance(val, str):
+        cleaned = re.sub(r"[^\d.,-]", "", val).replace(",", ".")
+        try:
+            return float(cleaned)
+        except ValueError:
+            return default
+    return default
 
 
 def send_ntfy(
@@ -120,12 +137,17 @@ def fetch_posts(http: httpx.Client) -> list[dict]:
     return posts
 
 
+def normalize_text(s: str) -> str:
+    return s.lower().replace("\ufe0f", "")
+
+
 def passes_local_filter(text: str, cfg: dict) -> bool:
-    t = text.lower()
-    if any(kw.lower() in t for kw in cfg.get("exclude_keywords", [])):
+    t = normalize_text(text)
+    excludes = [kw for kw in cfg.get("exclude_keywords", []) if kw]
+    if excludes and any(normalize_text(kw) in t for kw in excludes):
         return False
-    includes = cfg.get("include_keywords", [])
-    if includes and not any(kw.lower() in t for kw in includes):
+    includes = [kw for kw in cfg.get("include_keywords", []) if kw]
+    if includes and not any(normalize_text(kw) in t for kw in includes):
         return False
     return True
 
@@ -153,34 +175,46 @@ def evaluate_deal(
     asin: str | None,
     cfg: dict,
 ) -> dict:
+    model_name = cfg.get("model", "gemini-2.5-flash")
     min_disc = cfg.get("min_real_discount_pct", 30)
-    max_price = cfg.get("max_price_eur", 1000)
+    min_savings = cfg.get("min_savings_eur", 15)
+    max_price = cfg.get("max_price_eur", 1500)
 
-    prompt = f"""Analisa esta promoção publicada no canal português Dezcontos.pt (Amazon.es ou lojas PT).
+    prompt = f"""Atua como analista de preços rigoroso e cético para o mercado português (Amazon.es e retalho em Portugal).
 
-Texto da publicação:
+Publicação do canal Dezcontos.pt:
 {post['text']}
 
-URL final: {final_url}
+URL resolvido: {final_url}
 ASIN Amazon: {asin or 'N/A'}
 
-Regras rigorosas:
-1. Identifica o modelo exato, o preço promocional (lê da imagem se não estiver no texto) e eventuais condições (cupão, subscrição, compra múltipla).
-2. Pesquisa o preço habitual real deste modelo exato na Amazon.es e em Portugal (KuantoKusta, Worten, PcComponentes). Ignora preços riscados/PVPR inflacionados.
-3. Calcula o desconto real aproximado face ao preço normal de mercado.
-4. Define "imperdivel": true APENAS se:
-   - O preço promocional for <= {max_price} EUR; E
-   - O desconto real for >= {min_disc}% OU for um mínimo histórico verificável num produto de marca reconhecida / mérito técnico claro (descarta marcas genéricas com preço artificial).
+Protocolo obrigatório de auditoria:
+1. Produto e preço promocional real:
+   - Identifica marca, referência exata e quantidade (unidade vs. pack de 3, ml, g, etc.).
+   - Extrai o preço promocional exato do texto ou da imagem anexada. Se exigir compra de 3 unidades, cupão ou subscrição, calcula o custo total real e o preço por unidade/pack.
+2. Preço habitual de mercado (proibido usar PVPR/preço riscado):
+   - Pesquisa o preço normal atual e histórico deste modelo exato na Amazon.es, KuantoKusta, idealo.es, Worten, PcComponentes ou equivalente em Portugal.
+   - Em consumíveis/perfumes/alimentação, compara o preço por unidade/litro/kg com formatos normais em Portugal (ex.: não aprovar um frasco de 50 ml se o de 100 ml custa quase o mesmo).
+3. Auditoria de qualidade:
+   - Rejeita marcas genéricas desconhecidas da Amazon cujo "desconto" resulta apenas de um preço base inflacionado ou cupão artificial.
+4. Decisão final:
+   - Define "confianca": "alta" APENAS se encontraste referências reais de preço deste modelo exato em pesquisa. Se o preço de mercado for incerto ou o produto não for identificável, usa "baixa" ou "media".
+   - Define "minimo_historico_real": true APENAS se o preço ficar claramente abaixo do mínimo habitual real de mercado numa marca reconhecida.
+   - Define "imperdivel": true APENAS se o negócio compensar claramente face ao mercado real (poupança >= {min_savings} EUR, preço <= {max_price} EUR, e desconto real >= {min_disc}% OU mínimo histórico genuíno).
 
 Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
 {{
   "imperdivel": false,
-  "produto": "Nome curto do modelo",
+  "confianca": "baixa",
+  "minimo_historico_real": false,
+  "produto": "Marca e modelo exato",
   "preco_promo_eur": 0.0,
   "preco_mercado_habitual_eur": 0.0,
+  "poupanca_eur": 0.0,
   "desconto_real_pct": 0,
   "condicoes": "Nenhuma",
-  "justificacao": "1 a 2 frases objetivas."
+  "fontes": "Lojas/comparadores verificados e respetivos preços",
+  "justificacao": "1 a 2 frases diretas e objetivas com os números encontrados."
 }}"""
 
     contents: list = [prompt]
@@ -194,26 +228,67 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
         except Exception as exc:
             log.warning("Falha ao descarregar imagem: %s", exc)
 
-    response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=contents,
-        config=types.GenerateContentConfig(
-            tools=[types.Tool(google_search=types.GoogleSearch())],
-            temperature=0.1,
-        ),
-    )
+    last_err = None
+    for attempt in range(3):
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=contents,
+                config=types.GenerateContentConfig(
+                    tools=[types.Tool(google_search=types.GoogleSearch())],
+                    temperature=0.1,
+                ),
+            )
+            raw = (response.text or "").strip()
+            match = re.search(r"\{.*\}", raw, re.DOTALL)
+            if not match:
+                log.warning("Resposta sem JSON válido: %s", raw[:200])
+                return {"imperdivel": False}
+            return json.loads(match.group(0))
+        except genai_errors.APIError as exc:
+            last_err = exc
+            if exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
+                wait_s = 15 * (attempt + 1)
+                log.warning("Limite de quota (429). Nova tentativa em %ds...", wait_s)
+                time.sleep(wait_s)
+                continue
+            log.error("Erro API Gemini (%s): %s", exc.code, exc)
+            return {"imperdivel": False}
+        except json.JSONDecodeError:
+            log.warning("JSON inválido devolvido pelo modelo.")
+            return {"imperdivel": False}
+        except Exception as exc:
+            log.error("Erro inesperado na avaliação: %s", exc)
+            return {"imperdivel": False}
 
-    raw = (response.text or "").strip()
-    match = re.search(r"\{.*\}", raw, re.DOTALL)
-    if not match:
-        log.warning("Resposta sem JSON válido: %s", raw[:200])
-        return {"imperdivel": False}
+    raise RateLimitReached(f"Quota esgotada após 3 tentativas: {last_err}")
 
-    try:
-        return json.loads(match.group(0))
-    except json.JSONDecodeError:
-        log.warning("JSON inválido: %s", match.group(0)[:200])
-        return {"imperdivel": False}
+
+def should_notify(verdict: dict, cfg: dict) -> bool:
+    if not verdict.get("imperdivel"):
+        return False
+    if str(verdict.get("confianca", "")).lower() != "alta":
+        return False
+
+    promo = to_float(verdict.get("preco_promo_eur"))
+    market = to_float(verdict.get("preco_mercado_habitual_eur"))
+    if promo <= 0 or market <= promo:
+        return False
+
+    max_price = to_float(cfg.get("max_price_eur", 1500))
+    if promo > max_price:
+        return False
+
+    savings = market - promo
+    real_disc_pct = round((savings / market) * 100)
+    verdict["poupanca_eur"] = round(savings, 2)
+    verdict["desconto_real_pct"] = real_disc_pct
+
+    min_savings = to_float(cfg.get("min_savings_eur", 15))
+    min_disc = to_float(cfg.get("min_real_discount_pct", 30))
+    is_hist_low = bool(verdict.get("minimo_historico_real"))
+
+    return savings >= min_savings and (real_disc_pct >= min_disc or is_hist_low)
 
 
 def main() -> None:
@@ -237,8 +312,8 @@ def main() -> None:
         seen_set = set(state.get("seen_ids", []))
         alerted_asins: dict = state.get("alerted_asins", {})
         cooldown_s = cfg.get("asin_cooldown_hours", 24) * 3600
+        delay_s = to_float(cfg.get("request_delay_seconds", 6), 6.0)
 
-        # Limpa ASINs cujo cooldown já expirou
         now = time.time()
         alerted_asins = {k: v for k, v in alerted_asins.items() if (now - v) < cooldown_s}
         state["alerted_asins"] = alerted_asins
@@ -260,56 +335,72 @@ def main() -> None:
             return
 
         client = genai.Client(api_key=GEMINI_API_KEY)
+        evaluated_count = 0
 
-        for post in new_posts:
-            state["seen_ids"].append(post["id"])
-            seen_set.add(post["id"])
+        try:
+            for post in new_posts:
+                if not passes_local_filter(post["text"], cfg):
+                    state["seen_ids"].append(post["id"])
+                    seen_set.add(post["id"])
+                    log.info("Ignorado (filtro local): %s", post["id"])
+                    continue
 
-            if not passes_local_filter(post["text"], cfg):
-                log.info("Ignorado (filtro local): %s", post["id"])
-                continue
+                final_url, asin = resolve_final_url(http, post["url"])
+                if asin and asin in alerted_asins:
+                    state["seen_ids"].append(post["id"])
+                    seen_set.add(post["id"])
+                    log.info("Ignorado (cooldown ASIN %s): %s", asin, post["id"])
+                    continue
 
-            final_url, asin = resolve_final_url(http, post["url"])
-            if asin and asin in alerted_asins:
-                log.info("Ignorado (cooldown ASIN %s): %s", asin, post["id"])
-                continue
+                if evaluated_count > 0 and delay_s > 0:
+                    time.sleep(delay_s)
 
-            log.info("A avaliar %s (ASIN=%s)...", post["id"], asin or "-")
-            verdict = evaluate_deal(client, http, post, final_url, asin, cfg)
+                log.info("A avaliar %s (ASIN=%s)...", post["id"], asin or "-")
+                verdict = evaluate_deal(client, http, post, final_url, asin, cfg)
+                evaluated_count += 1
 
-            if verdict.get("imperdivel"):
-                produto = verdict.get("produto", "Oferta")
-                p_promo = verdict.get("preco_promo_eur", "?")
-                p_mkt = verdict.get("preco_mercado_habitual_eur", "?")
-                disc = verdict.get("desconto_real_pct", "?")
-                cond = verdict.get("condicoes", "Nenhuma")
-                just = verdict.get("justificacao", "")
+                state["seen_ids"].append(post["id"])
+                seen_set.add(post["id"])
 
-                body = (
-                    f"Promo: {p_promo} EUR | Habitual: {p_mkt} EUR (-{disc}% real)\n"
-                    f"Condições: {cond}\n\n"
-                    f"{just}"
-                )
-                send_ntfy(
-                    http,
-                    title=f"Imperdível: {produto}",
-                    message=body,
-                    deal_url=final_url or post["url"],
-                    tg_url=post["tg_url"],
-                )
-                if asin:
-                    state["alerted_asins"][asin] = time.time()
-                log.info("ALERTA ENVIADO: %s", produto)
-            else:
-                log.info(
-                    "Rejeitado: %s — %s",
-                    verdict.get("produto", "?"),
-                    verdict.get("justificacao", ""),
-                )
+                if should_notify(verdict, cfg):
+                    produto = verdict.get("produto", "Oferta")
+                    p_promo = verdict.get("preco_promo_eur", "?")
+                    p_mkt = verdict.get("preco_mercado_habitual_eur", "?")
+                    poup = verdict.get("poupanca_eur", "?")
+                    disc = verdict.get("desconto_real_pct", "?")
+                    cond = verdict.get("condicoes", "Nenhuma")
+                    fontes = verdict.get("fontes", "")
+                    just = verdict.get("justificacao", "")
 
-        save_state(state)
+                    body = (
+                        f"Promo: {p_promo} EUR | Habitual: {p_mkt} EUR (-{disc}% / poupas {poup} EUR)\n"
+                        f"Condições: {cond}\n"
+                        f"Referências: {fontes}\n\n"
+                        f"{just}"
+                    )
+                    send_ntfy(
+                        http,
+                        title=f"Imperdível: {produto}",
+                        message=body,
+                        deal_url=final_url or post["url"],
+                        tg_url=post["tg_url"],
+                    )
+                    if asin:
+                        state["alerted_asins"][asin] = time.time()
+                    log.info("ALERTA ENVIADO: %s (-%s%% / %s EUR)", produto, disc, poup)
+                else:
+                    log.info(
+                        "Rejeitado (%s): %s — %s",
+                        verdict.get("confianca", "?"),
+                        verdict.get("produto", "?"),
+                        verdict.get("justificacao", ""),
+                    )
+        except RateLimitReached as exc:
+            log.warning("%s — progresso guardado; restantes posts ficam para a próxima execução.", exc)
+        finally:
+            save_state(state)
 
 
 if __name__ == "__main__":
     main()
-      
+    
