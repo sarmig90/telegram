@@ -4,13 +4,14 @@
     "gemini-4-hydrogen"
   ],
   "verifier_models": [
-    "gemini-3.8-flash",
     "gemini-3.6-flash",
-    "gemini-3-flash"
+    "gemini-3-flash",
+    "gemini-3.8-flash"
   ],
   "fallback_verifiers": [
     "gemini-3.1-flash-lite"
   ],
+  "verifier_thinking_level": "LOW",
   "hydrogen_min_discount_pct": 40,
   "verifier_daily_cap": 16,
   "fallback_daily_cap": 300,
