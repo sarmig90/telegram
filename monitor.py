@@ -2,6 +2,7 @@ import json
 import logging
 import os
 import re
+import statistics
 import time
 import unicodedata
 from pathlib import Path
@@ -32,6 +33,7 @@ TEST_NTFY = os.environ.get("TEST_NTFY", "false").lower() == "true"
 
 ASIN_RE = re.compile(r"/(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?]|$)", re.IGNORECASE)
 PRICE_RE = re.compile(r"(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b)", re.IGNORECASE)
+INVALID_STORE_WORDS = ("pvpr", "riscado", "recomendado", "anterior", "antes")
 SKIP_PRICE_DOMAINS = (
     "amazon.",
     "youtube.com",
@@ -216,6 +218,12 @@ def normalize_text(s: str) -> str:
     return stripped.lower().replace("\ufe0f", "")
 
 
+def normalize_store_name(name: str) -> str:
+    s = normalize_text(name)
+    s = re.sub(r"\.(pt|es|com|eu|net|org)\b", "", s)
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
 def passes_local_filter(text: str, channel_cfg: dict) -> bool:
     t = normalize_text(text)
     excludes = [kw for kw in channel_cfg.get("exclude_keywords", []) if kw]
@@ -284,6 +292,19 @@ def parse_json_response(raw: str) -> dict | None:
         log.warning("JSON inválido devolvido pelo modelo.")
         return None
 
+
+def extract_price_excerpt(text: str, max_len: int = 240) -> str:
+    clean = " ".join(text.split())
+    if len(clean) <= max_len:
+        return clean
+    m = PRICE_RE.search(clean)
+    if not m:
+        return clean[:max_len]
+    start = max(0, m.start() - 90)
+    end = min(len(clean), start + max_len)
+    prefix = "..." if start > 0 else ""
+    suffix = "..." if end < len(clean) else ""
+    return f"{prefix}{clean[start:end]}{suffix}"
 
 def _collect_jsonld_prices(obj, found: list[str]) -> None:
     if isinstance(obj, list):
@@ -394,6 +415,78 @@ def search_tavily(http: httpx.Client, query: str) -> tuple[list[dict], bool]:
         return [], False
 
 
+def should_notify(verdict: dict, cfg: dict) -> bool:
+    if not verdict.get("imperdivel"):
+        return False
+    if str(verdict.get("confianca", "")).lower() != "alta":
+        return False
+
+    promo = to_float(verdict.get("preco_promo_eur"))
+    market = to_float(verdict.get("preco_mercado_habitual_eur"))
+    if promo <= 0 or market <= promo:
+        return False
+
+    max_price = to_float(cfg.get("max_price_eur", 1500))
+    if promo > max_price:
+        return False
+
+    savings = market - promo
+    real_disc_pct = round((savings / market) * 100)
+    verdict["poupanca_eur"] = round(savings, 2)
+    verdict["desconto_real_pct"] = real_disc_pct
+
+    min_disc = to_float(cfg.get("min_real_discount_pct", 30))
+    hist_low_min_disc = to_float(cfg.get("hist_low_min_discount_pct", 20))
+    is_hist_low = bool(verdict.get("minimo_historico_real"))
+
+    return (real_disc_pct >= min_disc) or (is_hist_low and real_disc_pct >= hist_low_min_disc)
+
+
+def apply_median_gate(verdict: dict, cfg: dict) -> bool:
+    if not verdict.get("imperdivel") or str(verdict.get("confianca", "")).lower() != "alta":
+        return False
+
+    min_sources = int(cfg.get("min_market_sources", 2))
+    raw_prices = verdict.get("precos_mercado_encontrados")
+    by_store: dict[str, float] = {}
+
+    if isinstance(raw_prices, list):
+        for item in raw_prices:
+            if not isinstance(item, dict):
+                continue
+            store = normalize_store_name(str(item.get("loja", "")))
+            price = to_float(item.get("preco_eur"), -1.0)
+            if not store or any(w in store for w in INVALID_STORE_WORDS):
+                continue
+            if 0 < price < 50000:
+                by_store[store] = min(by_store.get(store, price), price)
+
+    if len(by_store) < min_sources:
+        verdict["imperdivel"] = False
+        verdict["confianca"] = "baixa"
+        just = str(verdict.get("justificacao", "")).strip()
+        verdict["justificacao"] = (
+            f"{just} [Bloqueado Python: apenas {len(by_store)} fonte(s) externa(s), mínimo {min_sources}]"
+        ).strip()
+        return False
+
+    median_market = round(statistics.median(by_store.values()), 2)
+    verdict["preco_mercado_habitual_eur"] = median_market
+    verdict["mediana_fontes"] = [f"{k}: {v:.2f} EUR" for k, v in by_store.items()]
+
+    if not should_notify(verdict, cfg):
+        promo = to_float(verdict.get("preco_promo_eur"))
+        disc = round(((median_market - promo) / median_market) * 100) if median_market > 0 else 0
+        verdict["imperdivel"] = False
+        just = str(verdict.get("justificacao", "")).strip()
+        verdict["justificacao"] = (
+            f"{just} [Bloqueado Python: mediana real {median_market:.2f} EUR -> -{disc}%]"
+        ).strip()
+        return False
+
+    return True
+
+
 def evaluate_deal(
     client: genai.Client,
     http: httpx.Client,
@@ -404,7 +497,7 @@ def evaluate_deal(
     asin: str | None,
     cfg: dict,
     tavily_state: dict,
-) -> tuple[dict, list[str], dict]:
+) -> tuple[dict, str, dict]:
     model_name = cfg.get("model", "gemini-3.5-flash-lite")
     min_disc = cfg.get("min_real_discount_pct", 30)
     hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
@@ -417,7 +510,7 @@ def evaluate_deal(
         "jsonld_hits": 0,
         "log_lines": [],
     }
-    evidence_log: list[str] = []
+    compact_blocks: list[str] = []
 
     def pesquisar_web(query: str, region: str) -> str:
         """Pesquisa preços reais e histórico de mercado na web em Portugal e Espanha.
@@ -460,46 +553,55 @@ def evaluate_deal(
         search_stats["results"] += len(results)
         if source not in search_stats["sources"]:
             search_stats["sources"].append(source)
-        log.info(
-            "Pesquisa web [%s|%s] '%s' -> %d resultados",
-            source,
-            reg,
-            query,
-            len(results),
-        )
-        search_stats["log_lines"].append(
-            f"Q{q_idx} [{source}|{reg}]: {query} ({len(results)} res.)"
-        )
+        log.info("Pesquisa web [%s|%s] '%s' -> %d resultados", source, reg, query, len(results))
+        search_stats["log_lines"].append(f"Q{q_idx} [{source}|{reg}]: {query} ({len(results)} res.)")
 
         lines = []
+        compact_lines = [f"Q{q_idx} [{source}|{reg}]: {query}"]
+        priced_added = 0
+        fallback_lines = []
         fetch_attempts = 0
+
         for idx, r in enumerate(results[:6]):
             title = r.get("title", "")
             href = r.get("href", "")
             body = r.get("body", "")
             extra_price = ""
             page_price = None
-            if fetch_attempts < 3 and href and not PRICE_RE.search(f"{title} {body}"):
+            has_text_price = bool(PRICE_RE.search(f"{title} {body}"))
+
+            if fetch_attempts < 3 and href and not has_text_price:
                 fetch_attempts += 1
                 page_price = extract_page_price(http, href)
                 if page_price:
                     search_stats["jsonld_hits"] += 1
                     extra_price = f"\n  Preço extraído da página (JSON-LD/meta): {page_price}"
+
             lines.append(f"- {title}\n  URL: {href}\n  Resumo: {body}{extra_price}")
 
-            if idx < 4:
-                dom = urlparse(href).netloc.lower().removeprefix("www.") or "?"
-                short_title = " ".join(title.split())[:65]
-                if page_price:
-                    price_tag = f" [JSON-LD: {page_price}]"
-                else:
-                    found_prices = list(dict.fromkeys(PRICE_RE.findall(f"{title} {body}")))[:3]
-                    price_tag = f" [{', '.join(found_prices)}]" if found_prices else ""
-                search_stats["log_lines"].append(f"- {dom}: {short_title}{price_tag}")
+            dom = urlparse(href).netloc.lower().removeprefix("www.") or "?"
+            short_title = " ".join(title.split())[:75]
+            if page_price:
+                price_tag = f" [JSON-LD: {page_price}]"
+            else:
+                found_prices = list(dict.fromkeys(PRICE_RE.findall(f"{title} {body}")))[:3]
+                price_tag = f" [{', '.join(found_prices)}]" if found_prices else ""
 
-        snippet_block = "\n".join(lines)[:4500]
-        evidence_log.append(f"Query [{source}|{reg}]: {query}\n{snippet_block}")
-        return snippet_block
+            if idx < 4:
+                search_stats["log_lines"].append(f"- {dom}: {short_title[:65]}{price_tag}")
+
+            if page_price or has_text_price:
+                if priced_added < 5:
+                    excerpt = extract_price_excerpt(body, 220)
+                    compact_lines.append(f"- {dom} | {short_title}{price_tag} | {excerpt}")
+                    priced_added += 1
+            elif len(fallback_lines) < 2:
+                fallback_lines.append(f"- {dom} | {short_title} | {extract_price_excerpt(body, 140)}")
+
+        if priced_added == 0:
+            compact_lines.extend(fallback_lines)
+        compact_blocks.append("\n".join(compact_lines))
+        return "\n".join(lines)[:4500]
 
     prompt = f"""Atua como analista de preços rigoroso e cético para o mercado português (Amazon.es e retalho em Portugal).
 
@@ -514,17 +616,17 @@ Protocolo obrigatório de auditoria:
    - Identifica marca, nome comercial, referência/modelo exato e quantidade (unidade vs. pack, ml, g, etc.) a partir do texto e da imagem.
    - Extrai o preço promocional exato. Se exigir compra múltipla, cupão ou subscrição, calcula o custo real.
 2. Pesquisa obrigatória com `pesquisar_web`:
-   - Faz 1 pesquisa direta e bem focada (máximo 2 chamadas apenas se a 1.ª não devolver preços claros) em texto simples com marca + modelo/referência comercial + preço Portugal ou Espanha (ex.: Marca Modelo preco Portugal KuantoKusta ou Marca Modelo preco idealo.es).
+   - Faz 1 pesquisa direta e bem focada (máximo 2 chamadas apenas se a 1.ª não devolver preços claros) em texto simples com marca + modelo/referência comercial + preço Portugal ou Espanha.
    - NUNCA uses códigos ASIN (B0...), aspas nem operadores site:.
-   - Em roupa/calçado sem referência exata, pesquisa marca + tipo de peça + preço Portugal.
    - É PROIBIDO usar o PVPR/preço riscado do post como referência de mercado.
    - Em consumíveis/perfumes/alimentação, compara o preço por unidade/litro/kg com formatos normais em Portugal.
-3. Auditoria de qualidade:
+3. Registo obrigatório de preços externos (`precos_mercado_encontrados`):
+   - Preenche `precos_mercado_encontrados` APENAS com preços reais efetivamente observados nos resultados de `pesquisar_web` para o MESMO produto/modelo/quantidade em lojas ou comparadores distintos (mínimo 2 fontes independentes para aprovar). Não incluas o preço promocional da oferta nem o PVPR riscado.
+4. Auditoria de qualidade e decisão final (critério estritamente percentual):
    - Rejeita marcas genéricas desconhecidas da Amazon cujo desconto resulta apenas de preço base inflacionado.
-4. Decisão final (critério estritamente percentual, sem mínimo em euros):
-   - Define "confianca": "alta" APENAS se os resultados devolvidos por `pesquisar_web` confirmarem preços reais de mercado para este produto/modelo. Caso contrário, usa "baixa" ou "media".
-   - Define "minimo_historico_real": true APENAS se os dados encontrados provarem preço abaixo do mínimo habitual numa marca reconhecida.
-   - Define "imperdivel": true APENAS se o preço for <= {max_price} EUR e cumprir uma destas vias face ao preço real de mercado:
+   - Define "confianca": "alta" APENAS se houver >= 2 preços reais independentes que confirmem o valor de mercado.
+   - Define "minimo_historico_real": true APENAS se os dados provarem preço abaixo do mínimo habitual numa marca reconhecida.
+   - Define "imperdivel": true APENAS se o preço for <= {max_price} EUR e cumprir uma destas vias face à mediana dos preços encontrados:
      a) desconto real >= {min_disc}%;
      b) mínimo histórico genuíno E desconto real >= {hist_low_min_disc}%.
 
@@ -536,6 +638,9 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
   "produto": "Marca e modelo exato",
   "preco_promo_eur": 0.0,
   "preco_mercado_habitual_eur": 0.0,
+  "precos_mercado_encontrados": [
+    {{"loja": "Nome da loja ou comparador", "preco_eur": 0.0}}
+  ],
   "poupanca_eur": 0.0,
   "desconto_real_pct": 0,
   "condicoes": "Nenhuma",
@@ -554,7 +659,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
         search_stats["sources"] = []
         search_stats["jsonld_hits"] = 0
         search_stats["log_lines"] = []
-        evidence_log.clear()
+        compact_blocks.clear()
         try:
             chat = client.chats.create(
                 model=model_name,
@@ -568,8 +673,9 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
             )
             response = chat.send_message(contents)
             verdict = parse_json_response((response.text or "").strip())
+            compact_evidence = "\n\n".join(compact_blocks)[:2200]
             if not verdict:
-                return {"imperdivel": False}, evidence_log, dict(search_stats)
+                return {"imperdivel": False}, compact_evidence, dict(search_stats)
 
             if search_stats["results"] == 0:
                 verdict["confianca"] = "baixa"
@@ -578,7 +684,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                 verdict["justificacao"] = (
                     f"{just} [Bloqueado: sem resultados externos na pesquisa web]".strip()
                 )
-            return verdict, evidence_log, dict(search_stats)
+            return verdict, compact_evidence, dict(search_stats)
         except genai_errors.APIError as exc:
             last_err = exc
             if exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
@@ -589,126 +695,184 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
             if exc.code in (400, 401, 403, 404):
                 raise FatalAPIError(f"Erro API Gemini ({exc.code}): {exc}") from exc
             log.error("Erro API Gemini (%s): %s", exc.code, exc)
-            return {"imperdivel": False}, evidence_log, dict(search_stats)
+            return {"imperdivel": False}, "", dict(search_stats)
         except Exception as exc:
             log.error("Erro inesperado na avaliação: %s", exc)
-            return {"imperdivel": False}, evidence_log, dict(search_stats)
+            return {"imperdivel": False}, "", dict(search_stats)
 
     raise RateLimitReached(f"Quota esgotada após 3 tentativas: {last_err}")
 
 
-def verify_deal(
+def verify_deals_batch(
     client: genai.Client,
-    channel_name: str,
-    post: dict,
-    image_bytes: bytes | None,
-    final_url: str,
-    stage1_verdict: dict,
-    evidence_log: list[str],
+    batch: list[dict],
     cfg: dict,
-) -> tuple[dict, str]:
-    stage1_model = cfg.get("model", "gemini-3.5-flash-lite")
+) -> tuple[dict[str, dict], str, bool]:
     verifier_model = cfg.get("verifier_model", "").strip()
-    if not verifier_model:
-        return stage1_verdict, f"Etapa 1 ({stage1_model})"
-
     min_disc = cfg.get("min_real_discount_pct", 30)
     hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
     max_price = cfg.get("max_price_eur", 1500)
-    evidence_text = "\n\n---\n\n".join(evidence_log)[:10000]
 
-    prompt = f"""Atuas como auditor sénior e cético (2.ª verificação). O teu papel é APENAS validar se a aprovação preliminar abaixo é factualmente sólida ou se contém erros (modelo trocado, pack vs. unidade, preço de referência inflacionado, marca genérica ou condições escondidas).
+    payload_items = []
+    for cand in batch:
+        s1 = cand["stage1_verdict"]
+        payload_items.append(
+            {
+                "id": cand["post"]["id"],
+                "canal": cand["channel_name"],
+                "url": cand["final_url"],
+                "texto_post": cand["post"]["text"][:800],
+                "etapa_1": {
+                    "produto": s1.get("produto"),
+                    "preco_promo_eur": s1.get("preco_promo_eur"),
+                    "preco_mercado_mediana_eur": s1.get("preco_mercado_habitual_eur"),
+                    "desconto_real_pct": s1.get("desconto_real_pct"),
+                    "minimo_historico_real": s1.get("minimo_historico_real"),
+                    "condicoes": s1.get("condicoes"),
+                    "precos_mercado_encontrados": s1.get("precos_mercado_encontrados"),
+                    "mediana_fontes": s1.get("mediana_fontes"),
+                    "justificacao": s1.get("justificacao"),
+                },
+                "evidencia_pesquisa": cand["compact_evidence"][:2200],
+            }
+        )
 
-Publicação original ({channel_name}):
-{post['text']}
+    prompt = f"""Atuas como auditor sénior e cético (2.ª verificação em lote). Avalia de forma independente CADA oferta da lista abaixo e valida se a aprovação preliminar é factualmente sólida ou se contém erros (modelo trocado, pack vs. unidade, preço de referência inflacionado, marca genérica ou condições escondidas).
 
-URL: {final_url}
+Candidatos a auditar (JSON):
+{json.dumps(payload_items, ensure_ascii=False, indent=2)}
 
-Veredicto preliminar (Etapa 1):
-{json.dumps(stage1_verdict, ensure_ascii=False, indent=2)}
-
-Resultados de pesquisa web recolhidos na Etapa 1:
-{evidence_text}
-
-Regras desta auditoria final (critério estritamente percentual, sem mínimo em euros):
-1. Confirma se o preço promocional extraído bate certo com o texto e com a imagem.
-2. Confirma se o preço habitual de mercado indicado pela Etapa 1 está realmente suportado pelos resultados de pesquisa acima para o MESMO modelo/quantidade/capacidade (não aprovar se a comparação foi feita com uma versão superior ou pack maior).
-3. Se houver dúvida relevante, marca "imperdivel": false ou baixa "confianca" para "media"/"baixa".
-4. Só mantém "imperdivel": true e "confianca": "alta" se o preço for <= {max_price} EUR e cumprir uma destas vias:
+Regras obrigatórias para CADA candidato (critério estritamente percentual, sem mínimo em euros):
+1. Confirma se `preco_promo_eur` bate certo com `texto_post` (incluindo cupões, compra múltipla ou subscrição).
+2. Confirma se os preços em `precos_mercado_encontrados` existem mesmo em `evidencia_pesquisa` para o MESMO modelo/quantidade/capacidade (rejeita se a comparação for com versão superior, pack maior ou marca diferente).
+3. Rejeita marcas genéricas da Amazon sem referência de mercado independente fiável.
+4. Só mantém "imperdivel": true e "confianca": "alta" se o preço for <= {max_price} EUR e cumprir uma destas vias face ao preço real validado:
    a) desconto real >= {min_disc}%;
    b) mínimo histórico comprovado E desconto real >= {hist_low_min_disc}%.
 
-Responde APENAS com JSON válido no mesmo formato:
+Responde APENAS com JSON válido contendo TODOS os IDs enviados:
 {{
-  "imperdivel": false,
-  "confianca": "baixa",
-  "minimo_historico_real": false,
-  "produto": "Marca e modelo exato",
-  "preco_promo_eur": 0.0,
-  "preco_mercado_habitual_eur": 0.0,
-  "poupanca_eur": 0.0,
-  "desconto_real_pct": 0,
-  "condicoes": "Nenhuma",
-  "fontes": "Lojas/comparadores verificados e respetivos preços",
-  "justificacao": "1 a 2 frases diretas e objetivas com os números validados."
+  "avaliacoes": [
+    {{
+      "id": "ID exato do candidato",
+      "imperdivel": false,
+      "confianca": "baixa",
+      "minimo_historico_real": false,
+      "produto": "Marca e modelo exato",
+      "preco_promo_eur": 0.0,
+      "preco_mercado_habitual_eur": 0.0,
+      "poupanca_eur": 0.0,
+      "desconto_real_pct": 0,
+      "condicoes": "Nenhuma",
+      "fontes": "Lojas/comparadores verificados e respetivos preços",
+      "justificacao": "1 a 2 frases diretas e objetivas com os números validados."
+    }}
+  ]
 }}"""
 
-    contents: list = [prompt]
-    if image_bytes:
-        contents.append(types.Part.from_bytes(data=image_bytes, mime_type="image/jpeg"))
-
     try:
-        log.info("A executar 2.ª auditoria com %s...", verifier_model)
+        log.info("A executar 2.ª auditoria em lote (%d item(ns)) com %s...", len(batch), verifier_model)
         response = client.models.generate_content(
             model=verifier_model,
-            contents=contents,
+            contents=prompt,
             config=types.GenerateContentConfig(temperature=0.1),
         )
-        audited = parse_json_response((response.text or "").strip())
-        if audited:
-            return audited, f"Validado por {verifier_model}"
+        parsed = parse_json_response((response.text or "").strip())
+        if not parsed:
+            return {}, f"JSON inválido ({verifier_model})", True
+
+        items = parsed.get("avaliacoes")
+        if not isinstance(items, list):
+            if isinstance(parsed, dict) and "imperdivel" in parsed:
+                items = [parsed]
+            else:
+                return {}, f"Resposta sem lista 'avaliacoes' ({verifier_model})", True
+
+        results_by_id: dict[str, dict] = {}
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            item_id = str(item.get("id", "")).strip()
+            if not item_id and len(batch) == 1:
+                item_id = batch[0]["post"]["id"]
+            if item_id:
+                results_by_id[item_id] = item
+
+        if not results_by_id:
+            return {}, f"Sem avaliações mapeáveis ({verifier_model})", True
+        return results_by_id, f"Validado em lote por {verifier_model}", False
     except genai_errors.APIError as exc:
-        log.warning(
-            "2.ª auditoria (%s) indisponível (%s) — a manter Etapa 1.",
-            verifier_model,
-            exc.code,
-        )
-        return stage1_verdict, f"Apenas Etapa 1 ({stage1_model}; {verifier_model} indisponível)"
+        if exc.code in (400, 401, 403, 404):
+            log.error("Erro permanente na 2.ª auditoria (%s): %s", exc.code, exc)
+            return {}, f"Erro API ({exc.code})", False
+        log.warning("2.ª auditoria em lote indisponível (%s) — candidatos adiados.", exc.code)
+        return {}, f"Indisponível ({exc.code})", True
     except Exception as exc:
-        log.warning("Erro/timeout na 2.ª auditoria (%s) — a manter Etapa 1.", exc)
-        return stage1_verdict, f"Apenas Etapa 1 ({stage1_model}; timeout/erro na 2.ª auditoria)"
-
-    return stage1_verdict, f"Apenas Etapa 1 ({stage1_model})"
+        log.warning("Timeout/erro na 2.ª auditoria em lote (%s) — candidatos adiados.", exc)
+        return {}, f"Timeout/erro ({type(exc).__name__})", True
 
 
-def should_notify(verdict: dict, cfg: dict) -> bool:
-    if not verdict.get("imperdivel"):
-        return False
-    if str(verdict.get("confianca", "")).lower() != "alta":
-        return False
+def send_deal_alert(
+    http: httpx.Client,
+    cand: dict,
+    verdict: dict,
+    audit_status: str,
+    stage1_model: str,
+    run_url: str,
+) -> None:
+    ch_name = cand["channel_name"]
+    post = cand["post"]
+    final_url = cand["final_url"]
+    asin = cand["asin"]
+    s1 = cand["stage1_verdict"]
+    search_meta = cand["search_meta"]
 
-    promo = to_float(verdict.get("preco_promo_eur"))
-    market = to_float(verdict.get("preco_mercado_habitual_eur"))
-    if promo <= 0 or market <= promo:
-        return False
+    produto = verdict.get("produto", "Oferta")
+    p_promo = verdict.get("preco_promo_eur", "?")
+    p_mkt = verdict.get("preco_mercado_habitual_eur", "?")
+    poup = verdict.get("poupanca_eur", "?")
+    disc = verdict.get("desconto_real_pct", "?")
+    cond = verdict.get("condicoes", "Nenhuma")
+    fontes = verdict.get("fontes", "")
+    just = verdict.get("justificacao", "")
 
-    max_price = to_float(cfg.get("max_price_eur", 1500))
-    if promo > max_price:
-        return False
+    sources_list = search_meta.get("sources") or ["nenhum"]
+    search_label = " + ".join(sources_list)
+    if search_meta.get("jsonld_hits", 0) > 0:
+        search_label += " + JSON-LD"
+    hist_tag = " | Mínimo histórico" if verdict.get("minimo_historico_real") else ""
 
-    savings = market - promo
-    real_disc_pct = round((savings / market) * 100)
-    verdict["poupanca_eur"] = round(savings, 2)
-    verdict["desconto_real_pct"] = real_disc_pct
+    mediana_fontes = s1.get("mediana_fontes") or []
+    log_block = [
+        "--- LOG DA ANÁLISE ---",
+        f"Post: {post['id']} | ASIN: {asin or '-'}",
+        (
+            f"Etapa 1 ({stage1_model}): {s1.get('preco_promo_eur', '?')} EUR vs "
+            f"mediana {s1.get('preco_mercado_habitual_eur', '?')} EUR (-{s1.get('desconto_real_pct', '?')}%)"
+        ),
+    ]
+    if mediana_fontes:
+        log_block.append(f"Fontes mediana: {', '.join(mediana_fontes)}")
+    log_block.append(f"Auditoria: {audit_status}")
+    log_block.append(f"Pesquisa ({search_label}):")
+    log_block.extend(search_meta.get("log_lines") or ["- Sem registos"])
 
-    min_disc = to_float(cfg.get("min_real_discount_pct", 30))
-    hist_low_min_disc = to_float(cfg.get("hist_low_min_discount_pct", 20))
-    is_hist_low = bool(verdict.get("minimo_historico_real"))
-
-    standard_deal = real_disc_pct >= min_disc
-    hist_low_deal = is_hist_low and real_disc_pct >= hist_low_min_disc
-
-    return standard_deal or hist_low_deal
+    body = (
+        f"Promo: {p_promo} EUR | Habitual: {p_mkt} EUR (-{disc}% / poupas {poup} EUR){hist_tag}\n"
+        f"Fonte: {ch_name} | Condições: {cond}\n"
+        f"Referências: {fontes}\n\n"
+        f"{just}\n\n"
+        + "\n".join(log_block)
+    )
+    send_ntfy(
+        http,
+        title=f"Imperdível: {produto}",
+        message=body,
+        deal_url=final_url or post["url"],
+        tg_url=post["tg_url"],
+        run_url=run_url,
+    )
+    log.info("[%s] ALERTA ENVIADO: %s (-%s%% / %s EUR)", ch_name, produto, disc, poup)
 
 
 def main() -> None:
@@ -718,8 +882,8 @@ def main() -> None:
             test_msg = (
                 "Ligação GitHub Actions -> ntfy funcional.\n\n"
                 "--- LOG DA ANÁLISE (EXEMPLO) ---\n"
-                "Etapa 1 (gemini-3.5-flash-lite): ok\n"
-                "Auditoria: Validado por gemini-4-hydrogen\n"
+                "Etapa 1 (gemini-3.5-flash-lite): ok | mediana Python ok\n"
+                "Auditoria: Validado em lote por gemini-4-hydrogen\n"
                 "Pesquisa (tavily): resultados e preços incluídos neste bloco."
             )
             send_ntfy(
@@ -742,39 +906,45 @@ def main() -> None:
                 "seen_ids": [],
                 "alerted_items": {},
                 "evaluated_items": {},
+                "pending_verify": {},
             },
         )
 
-        # Migração automática do formato antigo de seen.json
         initialized_channels: list[str] = list(state.get("initialized_channels", []))
         if state.pop("initialized", False) and "bilbiamtengarsada" not in initialized_channels:
             initialized_channels.append("bilbiamtengarsada")
         state["initialized_channels"] = initialized_channels
 
         seen_set = set(state.get("seen_ids", []))
-
         alerted_items: dict = state.get("alerted_items", {})
         if not alerted_items and state.get("alerted_asins"):
-            alerted_items = {
-                f"asin:{k.upper()}": v for k, v in state["alerted_asins"].items()
-            }
+            alerted_items = {f"asin:{k.upper()}": v for k, v in state["alerted_asins"].items()}
         state.pop("alerted_asins", None)
 
         evaluated_items: dict = state.get("evaluated_items", {})
+        pending_verify: dict = state.get("pending_verify", {})
 
-        alert_cooldown_s = (
-            cfg.get("item_cooldown_hours", cfg.get("asin_cooldown_hours", 24)) * 3600
-        )
+        alert_cooldown_s = cfg.get("item_cooldown_hours", cfg.get("asin_cooldown_hours", 24)) * 3600
         eval_cooldown_s = cfg.get("evaluated_cooldown_hours", 12) * 3600
+        pending_max_s = to_float(cfg.get("pending_verify_max_hours", 2), 2.0) * 3600
+        max_verify_retries = int(cfg.get("max_verify_retries", 3))
+        max_verify_batch = int(cfg.get("max_verify_batch", 8))
         delay_s = to_float(cfg.get("request_delay_seconds", 5), 5.0)
+        stage1_model = cfg.get("model", "gemini-3.5-flash-lite")
+        verifier_model = cfg.get("verifier_model", "").strip()
 
         now = time.time()
         alerted_items = {k: v for k, v in alerted_items.items() if (now - v) < alert_cooldown_s}
-        evaluated_items = {
-            k: v for k, v in evaluated_items.items() if (now - v) < eval_cooldown_s
+        evaluated_items = {k: v for k, v in evaluated_items.items() if (now - v) < eval_cooldown_s}
+        pending_verify = {
+            k: v
+            for k, v in pending_verify.items()
+            if (now - to_float(v.get("ts"), 0.0)) < pending_max_s
+            and v.get("cooldown_key") not in alerted_items
         }
         state["alerted_items"] = alerted_items
         state["evaluated_items"] = evaluated_items
+        state["pending_verify"] = pending_verify
 
         client = genai.Client(
             api_key=GEMINI_API_KEY,
@@ -783,171 +953,164 @@ def main() -> None:
         tavily_state = {"disabled": not bool(TAVILY_API_KEY)}
         if tavily_state["disabled"]:
             log.info("TAVILY_API_KEY não configurada — a usar ddgs.")
+
+        pending_candidates: list[dict] = list(pending_verify.values())
+        if pending_candidates:
+            log.info("Recuperados %d candidato(s) adiado(s) para 2.ª auditoria.", len(pending_candidates))
         evaluated_count = 0
 
         try:
-            for ch in channels:
-                slug = ch["slug"].strip().lstrip("@")
-                ch_name = ch.get("name", slug)
+            try:
+                for ch in channels:
+                    slug = ch["slug"].strip().lstrip("@")
+                    ch_name = ch.get("name", slug)
 
-                try:
-                    posts = fetch_posts(http, ch)
-                except Exception as exc:
-                    log.warning("Falha ao ler canal %s (%s): %s", ch_name, slug, exc)
-                    continue
-
-                log.info("[%s] Encontradas %d publicações na pré-visualização.", ch_name, len(posts))
-
-                if slug not in initialized_channels:
-                    for p in posts:
-                        if p["id"] not in seen_set:
-                            state["seen_ids"].append(p["id"])
-                            seen_set.add(p["id"])
-                    initialized_channels.append(slug)
-                    state["initialized_channels"] = initialized_channels
-                    log.info(
-                        "[%s] Canal inicializado com %d posts existentes (apenas novos serão avaliados).",
-                        ch_name,
-                        len(posts),
-                    )
-                    continue
-
-                new_posts = [p for p in posts if p["id"] not in seen_set]
-                if not new_posts:
-                    log.info("[%s] Sem novas publicações.", ch_name)
-                    continue
-
-                for post in new_posts:
-                    if not passes_local_filter(post["text"], ch):
-                        state["seen_ids"].append(post["id"])
-                        seen_set.add(post["id"])
-                        log.info("[%s] Ignorado (filtro local): %s", ch_name, post["id"])
+                    try:
+                        posts = fetch_posts(http, ch)
+                    except Exception as exc:
+                        log.warning("Falha ao ler canal %s (%s): %s", ch_name, slug, exc)
                         continue
 
-                    final_url, asin = resolve_final_url(http, post["url"])
-                    cooldown_key = make_cooldown_key(final_url, asin)
+                    log.info("[%s] Encontradas %d publicações na pré-visualização.", ch_name, len(posts))
 
-                    if cooldown_key and cooldown_key in alerted_items:
-                        state["seen_ids"].append(post["id"])
-                        seen_set.add(post["id"])
-                        log.info(
-                            "[%s] Ignorado (cooldown alerta %s): %s",
-                            ch_name,
-                            cooldown_key,
-                            post["id"],
-                        )
+                    if slug not in initialized_channels:
+                        for p in posts:
+                            if p["id"] not in seen_set:
+                                state["seen_ids"].append(p["id"])
+                                seen_set.add(p["id"])
+                        initialized_channels.append(slug)
+                        state["initialized_channels"] = initialized_channels
+                        log.info("[%s] Canal inicializado com %d posts.", ch_name, len(posts))
                         continue
 
-                    if cooldown_key and cooldown_key in evaluated_items:
-                        state["seen_ids"].append(post["id"])
-                        seen_set.add(post["id"])
-                        log.info(
-                            "[%s] Ignorado (já avaliado %s): %s",
-                            ch_name,
-                            cooldown_key,
-                            post["id"],
-                        )
+                    new_posts = [p for p in posts if p["id"] not in seen_set]
+                    if not new_posts:
+                        log.info("[%s] Sem novas publicações.", ch_name)
                         continue
 
-                    if evaluated_count > 0 and delay_s > 0:
-                        time.sleep(delay_s)
+                    for post in new_posts:
+                        if not passes_local_filter(post["text"], ch):
+                            state["seen_ids"].append(post["id"])
+                            seen_set.add(post["id"])
+                            log.info("[%s] Ignorado (filtro local): %s", ch_name, post["id"])
+                            continue
 
-                    log.info("[%s] A avaliar %s (ASIN=%s)...", ch_name, post["id"], asin or "-")
-                    image_bytes = fetch_image_bytes(http, post["image_url"])
-                    verdict, evidence_log, search_meta = evaluate_deal(
-                        client,
-                        http,
-                        ch_name,
-                        post,
-                        image_bytes,
-                        final_url,
-                        asin,
-                        cfg,
-                        tavily_state,
-                    )
-                    evaluated_count += 1
+                        final_url, asin = resolve_final_url(http, post["url"])
+                        cooldown_key = make_cooldown_key(final_url, asin)
 
-                    stage1_model = cfg.get("model", "gemini-3.5-flash-lite")
-                    audit_status = f"Etapa 1 ({stage1_model})"
-                    stage1_ok = should_notify(verdict, cfg)
-                    stage1_snapshot = dict(verdict)
-                    if stage1_ok and cfg.get("verifier_model"):
-                        verdict, audit_status = verify_deal(
-                            client, ch_name, post, image_bytes, final_url, verdict, evidence_log, cfg
+                        if cooldown_key and cooldown_key in alerted_items:
+                            state["seen_ids"].append(post["id"])
+                            seen_set.add(post["id"])
+                            log.info("[%s] Ignorado (cooldown alerta %s): %s", ch_name, cooldown_key, post["id"])
+                            continue
+
+                        if cooldown_key and cooldown_key in evaluated_items:
+                            state["seen_ids"].append(post["id"])
+                            seen_set.add(post["id"])
+                            log.info("[%s] Ignorado (já avaliado %s): %s", ch_name, cooldown_key, post["id"])
+                            continue
+
+                        if evaluated_count > 0 and delay_s > 0:
+                            time.sleep(delay_s)
+
+                        log.info("[%s] A avaliar %s (ASIN=%s)...", ch_name, post["id"], asin or "-")
+                        image_bytes = fetch_image_bytes(http, post["image_url"])
+                        verdict, compact_evidence, search_meta = evaluate_deal(
+                            client, http, ch_name, post, image_bytes, final_url, asin, cfg, tavily_state
                         )
+                        evaluated_count += 1
 
-                    state["seen_ids"].append(post["id"])
-                    seen_set.add(post["id"])
-                    if cooldown_key:
-                        state["evaluated_items"][cooldown_key] = time.time()
-
-                    if should_notify(verdict, cfg):
-                        produto = verdict.get("produto", "Oferta")
-                        p_promo = verdict.get("preco_promo_eur", "?")
-                        p_mkt = verdict.get("preco_mercado_habitual_eur", "?")
-                        poup = verdict.get("poupanca_eur", "?")
-                        disc = verdict.get("desconto_real_pct", "?")
-                        cond = verdict.get("condicoes", "Nenhuma")
-                        fontes = verdict.get("fontes", "")
-                        just = verdict.get("justificacao", "")
-
-                        sources_list = search_meta.get("sources") or ["nenhum"]
-                        search_label = " + ".join(sources_list)
-                        if search_meta.get("jsonld_hits", 0) > 0:
-                            search_label += " + JSON-LD"
-                        hist_tag = " | Mínimo histórico" if verdict.get("minimo_historico_real") else ""
-
-                        s1_promo = stage1_snapshot.get("preco_promo_eur", "?")
-                        s1_mkt = stage1_snapshot.get("preco_mercado_habitual_eur", "?")
-                        s1_disc = stage1_snapshot.get("desconto_real_pct", "?")
-                        s1_conf = stage1_snapshot.get("confianca", "?")
-                        s1_just = str(stage1_snapshot.get("justificacao", "")).strip()
-
-                        log_block = [
-                            "--- LOG DA ANÁLISE ---",
-                            f"Post: {post['id']} | ASIN: {asin or '-'}",
-                            f"Etapa 1 ({stage1_model}): {s1_promo} EUR vs {s1_mkt} EUR (-{s1_disc}%) | conf: {s1_conf}",
-                        ]
-                        if s1_just and s1_just != str(just).strip():
-                            log_block.append(f"Nota E1: {s1_just}")
-                        log_block.append(f"Auditoria: {audit_status}")
-                        log_block.append(f"Pesquisa ({search_label}):")
-                        log_block.extend(search_meta.get("log_lines") or ["- Sem registos"])
-
-                        body = (
-                            f"Promo: {p_promo} EUR | Habitual: {p_mkt} EUR (-{disc}% / poupas {poup} EUR){hist_tag}\n"
-                            f"Fonte: {ch_name} | Condições: {cond}\n"
-                            f"Referências: {fontes}\n\n"
-                            f"{just}\n\n"
-                            + "\n".join(log_block)
-                        )
-                        send_ntfy(
-                            http,
-                            title=f"Imperdível: {produto}",
-                            message=body,
-                            deal_url=final_url or post["url"],
-                            tg_url=post["tg_url"],
-                            run_url=run_url,
-                        )
+                        state["seen_ids"].append(post["id"])
+                        seen_set.add(post["id"])
                         if cooldown_key:
-                            state["alerted_items"][cooldown_key] = time.time()
-                        log.info(
-                            "[%s] ALERTA ENVIADO: %s (-%s%% / %s EUR)",
-                            ch_name,
-                            produto,
-                            disc,
-                            poup,
-                        )
-                    else:
-                        log.info(
-                            "[%s] Rejeitado (%s): %s — %s",
-                            ch_name,
-                            verdict.get("confianca", "?"),
-                            verdict.get("produto", "?"),
-                            verdict.get("justificacao", ""),
-                        )
-        except RateLimitReached as exc:
-            log.warning("%s — progresso guardado; restantes posts ficam para a próxima execução.", exc)
+                            state["evaluated_items"][cooldown_key] = time.time()
+
+                        if apply_median_gate(verdict, cfg):
+                            cand = {
+                                "channel_name": ch_name,
+                                "post": {
+                                    "id": post["id"],
+                                    "text": post["text"],
+                                    "url": post["url"],
+                                    "tg_url": post["tg_url"],
+                                },
+                                "final_url": final_url,
+                                "asin": asin,
+                                "cooldown_key": cooldown_key,
+                                "stage1_verdict": dict(verdict),
+                                "compact_evidence": compact_evidence,
+                                "search_meta": search_meta,
+                                "retries": 0,
+                                "ts": time.time(),
+                            }
+                            if verifier_model:
+                                pending_candidates.append(cand)
+                                log.info(
+                                    "[%s] Candidato aprovado no crivo Python (%s EUR vs mediana %s EUR, -%s%%) -> fila 2.ª auditoria.",
+                                    ch_name,
+                                    verdict.get("preco_promo_eur"),
+                                    verdict.get("preco_mercado_habitual_eur"),
+                                    verdict.get("desconto_real_pct"),
+                                )
+                            else:
+                                send_deal_alert(http, cand, verdict, f"Etapa 1 ({stage1_model})", stage1_model, run_url)
+                                if cooldown_key:
+                                    state["alerted_items"][cooldown_key] = time.time()
+                        else:
+                            log.info(
+                                "[%s] Rejeitado (%s): %s — %s",
+                                ch_name,
+                                verdict.get("confianca", "?"),
+                                verdict.get("produto", "?"),
+                                verdict.get("justificacao", ""),
+                            )
+            except RateLimitReached as exc:
+                log.warning("%s — progresso guardado; restantes posts ficam para a próxima execução.", exc)
+
+            if verifier_model and pending_candidates:
+                for start in range(0, len(pending_candidates), max_verify_batch):
+                    batch = pending_candidates[start : start + max_verify_batch]
+                    results_by_id, audit_status, is_transient = verify_deals_batch(client, batch, cfg)
+
+                    for cand in batch:
+                        pid = cand["post"]["id"]
+                        ch_name = cand["channel_name"]
+                        cooldown_key = cand["cooldown_key"]
+
+                        if pid in results_by_id:
+                            pending_verify.pop(pid, None)
+                            audited = results_by_id[pid]
+                            if should_notify(audited, cfg):
+                                send_deal_alert(http, cand, audited, audit_status, stage1_model, run_url)
+                                if cooldown_key:
+                                    state["alerted_items"][cooldown_key] = time.time()
+                            else:
+                                log.info(
+                                    "[%s] Rejeitado na 2.ª auditoria (%s): %s — %s",
+                                    ch_name,
+                                    audited.get("confianca", "?"),
+                                    audited.get("produto", cand["stage1_verdict"].get("produto", "?")),
+                                    audited.get("justificacao", ""),
+                                )
+                        elif is_transient and cand.get("retries", 0) < max_verify_retries:
+                            cand["retries"] = cand.get("retries", 0) + 1
+                            pending_verify[pid] = cand
+                            log.warning(
+                                "[%s] Adiado sem alerta (tentativa %d/%d): %s — %s",
+                                ch_name,
+                                cand["retries"],
+                                max_verify_retries,
+                                cand["stage1_verdict"].get("produto", "?"),
+                                audit_status,
+                            )
+                        else:
+                            pending_verify.pop(pid, None)
+                            log.warning(
+                                "[%s] Descartado sem alerta após falhas na 2.ª auditoria: %s — %s",
+                                ch_name,
+                                cand["stage1_verdict"].get("produto", "?"),
+                                audit_status,
+                            )
         except FatalAPIError as exc:
             log.error("%s", exc)
             try:
@@ -968,4 +1131,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-    
+                    
