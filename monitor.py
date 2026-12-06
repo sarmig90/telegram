@@ -566,7 +566,36 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                     temperature=0.1,
                 ),
             )
-            response = ch
+            response = chat.send_message(contents)
+            verdict = parse_json_response((response.text or "").strip())
+            if not verdict:
+                return {"imperdivel": False}, evidence_log, dict(search_stats)
+
+            if search_stats["results"] == 0:
+                verdict["confianca"] = "baixa"
+                verdict["imperdivel"] = False
+                just = verdict.get("justificacao", "")
+                verdict["justificacao"] = (
+                    f"{just} [Bloqueado: sem resultados externos na pesquisa web]".strip()
+                )
+            return verdict, evidence_log, dict(search_stats)
+        except genai_errors.APIError as exc:
+            last_err = exc
+            if exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
+                wait_s = 15 * (attempt + 1)
+                log.warning("Limite de quota (429). Nova tentativa em %ds...", wait_s)
+                time.sleep(wait_s)
+                continue
+            if exc.code in (400, 401, 403, 404):
+                raise FatalAPIError(f"Erro API Gemini ({exc.code}): {exc}") from exc
+            log.error("Erro API Gemini (%s): %s", exc.code, exc)
+            return {"imperdivel": False}, evidence_log, dict(search_stats)
+        except Exception as exc:
+            log.error("Erro inesperado na avaliação: %s", exc)
+            return {"imperdivel": False}, evidence_log, dict(search_stats)
+
+    raise RateLimitReached(f"Quota esgotada após 3 tentativas: {last_err}")
+
 
 def verify_deal(
     client: genai.Client,
@@ -939,3 +968,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    
