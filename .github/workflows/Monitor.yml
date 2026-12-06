@@ -21,6 +21,7 @@ concurrency:
 jobs:
   check-deals:
     runs-on: ubuntu-slim
+    timeout-minutes: 6
     steps:
       - name: Checkout do repositório
         uses: actions/checkout@v4
