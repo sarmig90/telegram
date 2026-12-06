@@ -306,6 +306,7 @@ def extract_price_excerpt(text: str, max_len: int = 240) -> str:
     suffix = "..." if end < len(clean) else ""
     return f"{prefix}{clean[start:end]}{suffix}"
 
+
 def _collect_jsonld_prices(obj, found: list[str]) -> None:
     if isinstance(obj, list):
         for item in obj:
@@ -703,12 +704,36 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
     raise RateLimitReached(f"Quota esgotada após 3 tentativas: {last_err}")
 
 
-def verify_deals_batch(
+def get_verifier_pools(cfg: dict) -> tuple[list[str], list[str], list[str]]:
+    def _clean(key: str) -> list[str]:
+        val = cfg.get(key)
+        if isinstance(val, list):
+            return [str(m).strip() for m in val if str(m).strip()]
+        return []
+
+    priority = _clean("priority_verifiers")
+    standard = _clean("verifier_models")
+    fallback = _clean("fallback_verifiers")
+    if not (priority or standard or fallback):
+        legacy = str(cfg.get("verifier_model", "")).strip()
+        if legacy:
+            standard = [legacy]
+    return priority, standard, fallback
+
+
+def is_priority_candidate(cand: dict, cfg: dict) -> bool:
+    s1 = cand.get("stage1_verdict", {})
+    min_prio_disc = to_float(cfg.get("hydrogen_min_discount_pct", 45), 45.0)
+    disc = to_float(s1.get("desconto_real_pct"), 0.0)
+    return bool(s1.get("minimo_historico_real")) or disc >= min_prio_disc
+
+
+def verify_deals_batch_single(
     client: genai.Client,
     batch: list[dict],
+    verifier_model: str,
     cfg: dict,
-) -> tuple[dict[str, dict], str, bool]:
-    verifier_model = cfg.get("verifier_model", "").strip()
+) -> tuple[dict[str, dict], str, str]:
     min_disc = cfg.get("min_real_discount_pct", 30)
     hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
     max_price = cfg.get("max_price_eur", 1500)
@@ -779,14 +804,14 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
         )
         parsed = parse_json_response((response.text or "").strip())
         if not parsed:
-            return {}, f"JSON inválido ({verifier_model})", True
+            return {}, f"JSON inválido ({verifier_model})", "invalid_output"
 
         items = parsed.get("avaliacoes")
         if not isinstance(items, list):
             if isinstance(parsed, dict) and "imperdivel" in parsed:
                 items = [parsed]
             else:
-                return {}, f"Resposta sem lista 'avaliacoes' ({verifier_model})", True
+                return {}, f"Sem lista 'avaliacoes' ({verifier_model})", "invalid_output"
 
         results_by_id: dict[str, dict] = {}
         for item in items:
@@ -799,17 +824,65 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
                 results_by_id[item_id] = item
 
         if not results_by_id:
-            return {}, f"Sem avaliações mapeáveis ({verifier_model})", True
-        return results_by_id, f"Validado em lote por {verifier_model}", False
+            return {}, f"Sem avaliações mapeáveis ({verifier_model})", "invalid_output"
+        return results_by_id, f"Validado em lote por {verifier_model}", "ok"
     except genai_errors.APIError as exc:
         if exc.code in (400, 401, 403, 404):
-            log.error("Erro permanente na 2.ª auditoria (%s): %s", exc.code, exc)
-            return {}, f"Erro API ({exc.code})", False
-        log.warning("2.ª auditoria em lote indisponível (%s) — candidatos adiados.", exc.code)
-        return {}, f"Indisponível ({exc.code})", True
+            log.warning(
+                "Modelo %s rejeitado (%s) — a saltar no pool (verifica o nome em filters.json).",
+                verifier_model,
+                exc.code,
+            )
+            return {}, f"Erro {exc.code} ({verifier_model})", "bad_model"
+        log.warning("Modelo %s indisponível (%s) — failover imediato.", verifier_model, exc.code)
+        return {}, f"Indisponível {exc.code} ({verifier_model})", "transient"
     except Exception as exc:
-        log.warning("Timeout/erro na 2.ª auditoria em lote (%s) — candidatos adiados.", exc)
-        return {}, f"Timeout/erro ({type(exc).__name__})", True
+        log.warning("Timeout/erro em %s (%s) — failover imediato.", verifier_model, exc)
+        return {}, f"Timeout/erro ({verifier_model})", "transient"
+
+
+def verify_deals_with_pool(
+    client: genai.Client,
+    batch: list[dict],
+    candidate_models: list[str],
+    fallback_set: set[str],
+    state: dict,
+    cfg: dict,
+    disabled_verifiers: set[str],
+) -> tuple[dict[str, dict], str, bool]:
+    standard_cap = int(cfg.get("verifier_daily_cap", 16))
+    fallback_cap = int(cfg.get("fallback_daily_cap", 300))
+    usage = state.setdefault("verifier_usage", {})
+    had_transient = False
+    last_status = "Sem modelos disponíveis no pool"
+
+    for model_name in candidate_models:
+        if model_name in disabled_verifiers:
+            continue
+        now = time.time()
+        ts_list = [t for t in usage.get(model_name, []) if (now - to_float(t, 0.0)) < 86400]
+        usage[model_name] = ts_list
+        cap = fallback_cap if model_name in fallback_set else standard_cap
+        if len(ts_list) >= cap:
+            log.info("Pool: %s no teto 24h (%d/%d) — a avançar.", model_name, len(ts_list), cap)
+            continue
+
+        ts_list.append(now)
+        results_by_id, status, err_kind = verify_deals_batch_single(client, batch, model_name, cfg)
+        if err_kind == "ok":
+            return results_by_id, f"{status} ({len(ts_list)}/{cap} 24h)", False
+
+        last_status = status
+        if err_kind == "bad_model":
+            ts_list.pop()
+            disabled_verifiers.add(model_name)
+        elif err_kind == "transient":
+            had_transient = True
+            disabled_verifiers.add(model_name)
+        else:
+            had_transient = True
+
+    return {}, last_status, had_transient
 
 
 def send_deal_alert(
@@ -875,6 +948,72 @@ def send_deal_alert(
     log.info("[%s] ALERTA ENVIADO: %s (-%s%% / %s EUR)", ch_name, produto, disc, poup)
 
 
+def process_verify_group(
+    client: genai.Client,
+    http: httpx.Client,
+    group: list[dict],
+    candidate_models: list[str],
+    fallback_set: set[str],
+    state: dict,
+    cfg: dict,
+    disabled_verifiers: set[str],
+    stage1_model: str,
+    run_url: str,
+) -> None:
+    max_verify_batch = int(cfg.get("max_verify_batch", 8))
+    max_verify_retries = int(cfg.get("max_verify_retries", 3))
+    pending_verify = state["pending_verify"]
+    alerted_items = state["alerted_items"]
+
+    for start in range(0, len(group), max_verify_batch):
+        batch = group[start : start + max_verify_batch]
+        results_by_id, audit_status, is_transient = verify_deals_with_pool(
+            client, batch, candidate_models, fallback_set, state, cfg, disabled_verifiers
+        )
+
+        for cand in batch:
+            pid = cand["post"]["id"]
+            ch_name = cand["channel_name"]
+            cooldown_key = cand["cooldown_key"]
+
+            if pid in results_by_id:
+                pending_verify.pop(pid, None)
+                if cooldown_key and cooldown_key in alerted_items:
+                    continue
+                audited = results_by_id[pid]
+                if should_notify(audited, cfg):
+                    send_deal_alert(http, cand, audited, audit_status, stage1_model, run_url)
+                    if cooldown_key:
+                        alerted_items[cooldown_key] = time.time()
+                else:
+                    log.info(
+                        "[%s] Rejeitado na 2.ª auditoria (%s): %s — %s",
+                        ch_name,
+                        audited.get("confianca", "?"),
+                        audited.get("produto", cand["stage1_verdict"].get("produto", "?")),
+                        audited.get("justificacao", ""),
+                    )
+            elif is_transient and cand.get("retries", 0) < max_verify_retries:
+                cand["retries"] = cand.get("retries", 0) + 1
+                pending_verify[pid] = cand
+                log.warning(
+                    "[%s] Adiado sem alerta (tentativa %d/%d): %s — %s",
+                    ch_name,
+                    cand["retries"],
+                    max_verify_retries,
+                    cand["stage1_verdict"].get("produto", "?"),
+                    audit_status,
+                )
+            else:
+                pending_verify.pop(pid, None)
+                log.warning(
+                    "[%s] Descartado sem alerta após falha do pool: %s — %s",
+                    ch_name,
+                    cand["stage1_verdict"].get("produto", "?"),
+                    audit_status,
+                )
+
+
 def main() -> None:
     run_url = get_run_url()
     with httpx.Client(follow_redirects=True, headers=HEADERS) as http:
@@ -883,7 +1022,7 @@ def main() -> None:
                 "Ligação GitHub Actions -> ntfy funcional.\n\n"
                 "--- LOG DA ANÁLISE (EXEMPLO) ---\n"
                 "Etapa 1 (gemini-3.5-flash-lite): ok | mediana Python ok\n"
-                "Auditoria: Validado em lote por gemini-4-hydrogen\n"
+                "Auditoria: Validado em lote por gemini-3.8-flash (1/16 24h)\n"
                 "Pesquisa (tavily): resultados e preços incluídos neste bloco."
             )
             send_ntfy(
@@ -907,6 +1046,7 @@ def main() -> None:
                 "alerted_items": {},
                 "evaluated_items": {},
                 "pending_verify": {},
+                "verifier_usage": {},
             },
         )
 
@@ -923,15 +1063,17 @@ def main() -> None:
 
         evaluated_items: dict = state.get("evaluated_items", {})
         pending_verify: dict = state.get("pending_verify", {})
+        verifier_usage: dict = state.get("verifier_usage", {})
 
         alert_cooldown_s = cfg.get("item_cooldown_hours", cfg.get("asin_cooldown_hours", 24)) * 3600
         eval_cooldown_s = cfg.get("evaluated_cooldown_hours", 12) * 3600
         pending_max_s = to_float(cfg.get("pending_verify_max_hours", 2), 2.0) * 3600
-        max_verify_retries = int(cfg.get("max_verify_retries", 3))
-        max_verify_batch = int(cfg.get("max_verify_batch", 8))
         delay_s = to_float(cfg.get("request_delay_seconds", 5), 5.0)
         stage1_model = cfg.get("model", "gemini-3.5-flash-lite")
-        verifier_model = cfg.get("verifier_model", "").strip()
+
+        priority_verifiers, standard_verifiers, fallback_verifiers = get_verifier_pools(cfg)
+        has_verifiers = bool(priority_verifiers or standard_verifiers or fallback_verifiers)
+        fallback_set = set(fallback_verifiers)
 
         now = time.time()
         alerted_items = {k: v for k, v in alerted_items.items() if (now - v) < alert_cooldown_s}
@@ -942,9 +1084,15 @@ def main() -> None:
             if (now - to_float(v.get("ts"), 0.0)) < pending_max_s
             and v.get("cooldown_key") not in alerted_items
         }
+        verifier_usage = {
+            m: [t for t in ts_list if (now - to_float(t, 0.0)) < 86400]
+            for m, ts_list in verifier_usage.items()
+            if isinstance(ts_list, list)
+        }
         state["alerted_items"] = alerted_items
         state["evaluated_items"] = evaluated_items
         state["pending_verify"] = pending_verify
+        state["verifier_usage"] = verifier_usage
 
         client = genai.Client(
             api_key=GEMINI_API_KEY,
@@ -1043,7 +1191,7 @@ def main() -> None:
                                 "retries": 0,
                                 "ts": time.time(),
                             }
-                            if verifier_model:
+                            if has_verifiers:
                                 pending_candidates.append(cand)
                                 log.info(
                                     "[%s] Candidato aprovado no crivo Python (%s EUR vs mediana %s EUR, -%s%%) -> fila 2.ª auditoria.",
@@ -1067,50 +1215,23 @@ def main() -> None:
             except RateLimitReached as exc:
                 log.warning("%s — progresso guardado; restantes posts ficam para a próxima execução.", exc)
 
-            if verifier_model and pending_candidates:
-                for start in range(0, len(pending_candidates), max_verify_batch):
-                    batch = pending_candidates[start : start + max_verify_batch]
-                    results_by_id, audit_status, is_transient = verify_deals_batch(client, batch, cfg)
+            if has_verifiers and pending_candidates:
+                disabled_verifiers: set[str] = set()
+                priority_group = [c for c in pending_candidates if is_priority_candidate(c, cfg)]
+                standard_group = [c for c in pending_candidates if not is_priority_candidate(c, cfg)]
 
-                    for cand in batch:
-                        pid = cand["post"]["id"]
-                        ch_name = cand["channel_name"]
-                        cooldown_key = cand["cooldown_key"]
-
-                        if pid in results_by_id:
-                            pending_verify.pop(pid, None)
-                            audited = results_by_id[pid]
-                            if should_notify(audited, cfg):
-                                send_deal_alert(http, cand, audited, audit_status, stage1_model, run_url)
-                                if cooldown_key:
-                                    state["alerted_items"][cooldown_key] = time.time()
-                            else:
-                                log.info(
-                                    "[%s] Rejeitado na 2.ª auditoria (%s): %s — %s",
-                                    ch_name,
-                                    audited.get("confianca", "?"),
-                                    audited.get("produto", cand["stage1_verdict"].get("produto", "?")),
-                                    audited.get("justificacao", ""),
-                                )
-                        elif is_transient and cand.get("retries", 0) < max_verify_retries:
-                            cand["retries"] = cand.get("retries", 0) + 1
-                            pending_verify[pid] = cand
-                            log.warning(
-                                "[%s] Adiado sem alerta (tentativa %d/%d): %s — %s",
-                                ch_name,
-                                cand["retries"],
-                                max_verify_retries,
-                                cand["stage1_verdict"].get("produto", "?"),
-                                audit_status,
-                            )
-                        else:
-                            pending_verify.pop(pid, None)
-                            log.warning(
-                                "[%s] Descartado sem alerta após falhas na 2.ª auditoria: %s — %s",
-                                ch_name,
-                                cand["stage1_verdict"].get("produto", "?"),
-                                audit_status,
-                            )
+                if priority_group:
+                    prio_chain = list(dict.fromkeys(priority_verifiers + standard_verifiers + fallback_verifiers))
+                    process_verify_group(
+                        client, http, priority_group, prio_chain, fallback_set,
+                        state, cfg, disabled_verifiers, stage1_model, run_url
+                    )
+                if standard_group:
+                    std_chain = list(dict.fromkeys((standard_verifiers + fallback_verifiers) or priority_verifiers))
+                    process_verify_group(
+                        client, http, standard_group, std_chain, fallback_set,
+                        state, cfg, disabled_verifiers, stage1_model, run_url
+                    )
         except FatalAPIError as exc:
             log.error("%s", exc)
             try:
@@ -1131,4 +1252,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-                    
