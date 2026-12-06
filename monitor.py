@@ -90,12 +90,24 @@ def to_float(val, default: float = 0.0) -> float:
     return default
 
 
+def get_run_url() -> str:
+    gh_server = os.environ.get("GITHUB_SERVER_URL", "").rstrip("/")
+    gh_repo = os.environ.get("GITHUB_REPOSITORY", "").strip("/")
+    gh_run_id = os.environ.get("GITHUB_RUN_ID", "").strip()
+    if gh_server and gh_repo:
+        if gh_run_id:
+            return f"{gh_server}/{gh_repo}/actions/runs/{gh_run_id}"
+        return f"{gh_server}/{gh_repo}/actions"
+    return ""
+
+
 def send_ntfy(
     http: httpx.Client,
     title: str,
     message: str,
     deal_url: str = "",
     tg_url: str = "",
+    run_url: str = "",
     priority: int = 4,
     tags: list[str] | None = None,
 ) -> None:
@@ -109,12 +121,14 @@ def send_ntfy(
     actions = []
     if deal_url:
         payload["click"] = deal_url
-        label = "Ver logs" if tags == ["warning"] else "Abrir oferta"
+        label = "Ver log" if tags == ["warning"] else "Abrir oferta"
         actions.append({"action": "view", "label": label, "url": deal_url})
     if tg_url:
         actions.append({"action": "view", "label": "Ver post", "url": tg_url})
+    if run_url and run_url != deal_url:
+        actions.append({"action": "view", "label": "Ver log", "url": run_url})
     if actions:
-        payload["actions"] = actions
+        payload["actions"] = actions[:3]
 
     resp = http.post(NTFY_SERVER, json=payload, timeout=15)
     resp.raise_for_status()
@@ -381,13 +395,13 @@ def evaluate_deal(
     asin: str | None,
     cfg: dict,
     tavily_state: dict,
-) -> tuple[dict, list[str]]:
+) -> tuple[dict, list[str], dict]:
     model_name = cfg.get("model", "gemini-3.5-flash-lite")
     min_disc = cfg.get("min_real_discount_pct", 30)
     hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
     max_price = cfg.get("max_price_eur", 1500)
 
-    search_stats = {"calls": 0, "results": 0}
+    search_stats: dict = {"calls": 0, "results": 0, "sources": [], "jsonld_hits": 0}
     evidence_log: list[str] = []
 
     def pesquisar_web(query: str, region: str) -> str:
@@ -426,6 +440,8 @@ def evaluate_deal(
             return "Sem resultados encontrados para esta pesquisa."
 
         search_stats["results"] += len(results)
+        if source not in search_stats["sources"]:
+            search_stats["sources"].append(source)
         log.info(
             "Pesquisa web [%s|%s] '%s' -> %d resultados",
             source,
@@ -445,6 +461,7 @@ def evaluate_deal(
                 fetch_attempts += 1
                 page_price = extract_page_price(http, href)
                 if page_price:
+                    search_stats["jsonld_hits"] += 1
                     extra_price = f"\n  Preço extraído da página (JSON-LD/meta): {page_price}"
             lines.append(f"- {title}\n  URL: {href}\n  Resumo: {body}{extra_price}")
 
@@ -502,6 +519,8 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
     for attempt in range(3):
         search_stats["calls"] = 0
         search_stats["results"] = 0
+        search_stats["sources"] = []
+        search_stats["jsonld_hits"] = 0
         evidence_log.clear()
         try:
             chat = client.chats.create(
@@ -517,7 +536,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
             response = chat.send_message(contents)
             verdict = parse_json_response((response.text or "").strip())
             if not verdict:
-                return {"imperdivel": False}, evidence_log
+                return {"imperdivel": False}, evidence_log, dict(search_stats)
 
             if search_stats["results"] == 0:
                 verdict["confianca"] = "baixa"
@@ -526,7 +545,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                 verdict["justificacao"] = (
                     f"{just} [Bloqueado: sem resultados externos na pesquisa web]".strip()
                 )
-            return verdict, evidence_log
+            return verdict, evidence_log, dict(search_stats)
         except genai_errors.APIError as exc:
             last_err = exc
             if exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
@@ -537,12 +556,12 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
             if exc.code in (400, 401, 403, 404):
                 raise FatalAPIError(f"Erro API Gemini ({exc.code}): {exc}") from exc
             log.error("Erro API Gemini (%s): %s", exc.code, exc)
-            return {"imperdivel": False}, evidence_log
+            return {"imperdivel": False}, evidence_log, dict(search_stats)
         except Exception as exc:
             log.error("Erro inesperado na avaliação: %s", exc)
-            return {"imperdivel": False}, evidence_log
+            return {"imperdivel": False}, evidence_log, dict(search_stats)
 
-    raise RateLimitReached(f"Quota esgotada após 3 tentativas: {last_err}")
+
 
 def verify_deal(
     client: genai.Client,
@@ -553,10 +572,11 @@ def verify_deal(
     stage1_verdict: dict,
     evidence_log: list[str],
     cfg: dict,
-) -> dict:
+) -> tuple[dict, str]:
+    stage1_model = cfg.get("model", "gemini-3.5-flash-lite")
     verifier_model = cfg.get("verifier_model", "").strip()
     if not verifier_model:
-        return stage1_verdict
+        return stage1_verdict, f"Etapa 1 ({stage1_model})"
 
     min_disc = cfg.get("min_real_discount_pct", 30)
     hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
@@ -612,22 +632,19 @@ Responde APENAS com JSON válido no mesmo formato:
         )
         audited = parse_json_response((response.text or "").strip())
         if audited:
-            return audited
+            return audited, f"Validado por {verifier_model}"
     except genai_errors.APIError as exc:
         log.warning(
             "2.ª auditoria (%s) indisponível (%s) — a manter Etapa 1.",
             verifier_model,
             exc.code,
         )
-        stage1_verdict["justificacao"] = (
-            f"{stage1_verdict.get('justificacao', '')} [Nota: validado apenas na Etapa 1]".strip()
-        )
-        return stage1_verdict
+        return stage1_verdict, f"Apenas Etapa 1 ({stage1_model}; {verifier_model} indisponível)"
     except Exception as exc:
         log.warning("Erro inesperado na 2.ª auditoria: %s — a manter Etapa 1.", exc)
-        return stage1_verdict
+        return stage1_verdict, f"Apenas Etapa 1 ({stage1_model}; erro na 2.ª auditoria)"
 
-    return stage1_verdict
+    return stage1_verdict, f"Apenas Etapa 1 ({stage1_model})"
 
 
 def should_notify(verdict: dict, cfg: dict) -> bool:
@@ -661,13 +678,15 @@ def should_notify(verdict: dict, cfg: dict) -> bool:
 
 
 def main() -> None:
+    run_url = get_run_url()
     with httpx.Client(follow_redirects=True, headers=HEADERS) as http:
         if TEST_NTFY:
             send_ntfy(
                 http,
                 title="Teste Monitor Ofertas",
-                message="Ligação GitHub Actions -> ntfy funcional.",
+                message="Ligação GitHub Actions -> ntfy funcional (com botão Ver log).",
                 deal_url="https://www.dezcontos.pt/",
+                run_url=run_url,
                 priority=3,
             )
             log.info("Notificação de teste enviada.")
@@ -791,7 +810,7 @@ def main() -> None:
 
                     log.info("[%s] A avaliar %s (ASIN=%s)...", ch_name, post["id"], asin or "-")
                     image_bytes = fetch_image_bytes(http, post["image_url"])
-                    verdict, evidence_log = evaluate_deal(
+                    verdict, evidence_log, search_meta = evaluate_deal(
                         client,
                         http,
                         ch_name,
@@ -804,8 +823,10 @@ def main() -> None:
                     )
                     evaluated_count += 1
 
+                    stage1_model = cfg.get("model", "gemini-3.5-flash-lite")
+                    audit_status = f"Etapa 1 ({stage1_model})"
                     if should_notify(verdict, cfg) and cfg.get("verifier_model"):
-                        verdict = verify_deal(
+                        verdict, audit_status = verify_deal(
                             client, ch_name, post, image_bytes, final_url, verdict, evidence_log, cfg
                         )
 
@@ -824,9 +845,16 @@ def main() -> None:
                         fontes = verdict.get("fontes", "")
                         just = verdict.get("justificacao", "")
 
+                        sources_list = search_meta.get("sources") or ["nenhum"]
+                        search_label = " + ".join(sources_list)
+                        if search_meta.get("jsonld_hits", 0) > 0:
+                            search_label += " + JSON-LD"
+                        hist_tag = " | Mínimo histórico" if verdict.get("minimo_historico_real") else ""
+
                         body = (
-                            f"Promo: {p_promo} EUR | Habitual: {p_mkt} EUR (-{disc}% / poupas {poup} EUR)\n"
+                            f"Promo: {p_promo} EUR | Habitual: {p_mkt} EUR (-{disc}% / poupas {poup} EUR){hist_tag}\n"
                             f"Fonte: {ch_name} | Condições: {cond}\n"
+                            f"Auditoria: {audit_status} | Pesquisa: {search_label}\n"
                             f"Referências: {fontes}\n\n"
                             f"{just}"
                         )
@@ -836,6 +864,7 @@ def main() -> None:
                             message=body,
                             deal_url=final_url or post["url"],
                             tg_url=post["tg_url"],
+                            run_url=run_url,
                         )
                         if cooldown_key:
                             state["alerted_items"][cooldown_key] = time.time()
@@ -859,16 +888,11 @@ def main() -> None:
         except FatalAPIError as exc:
             log.error("%s", exc)
             try:
-                actions_url = ""
-                gh_server = os.environ.get("GITHUB_SERVER_URL", "")
-                gh_repo = os.environ.get("GITHUB_REPOSITORY", "")
-                if gh_server and gh_repo:
-                    actions_url = f"{gh_server}/{gh_repo}/actions"
                 send_ntfy(
                     http,
                     title="Erro crítico: Monitor Ofertas",
                     message=str(exc)[:400],
-                    deal_url=actions_url,
+                    deal_url=run_url,
                     priority=2,
                     tags=["warning"],
                 )
@@ -881,4 +905,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-    
