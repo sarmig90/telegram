@@ -613,19 +613,21 @@ URL resolvido: {final_url}
 ASIN Amazon.es (apenas referência interna): {asin or 'N/A'}
 
 Protocolo obrigatório de auditoria:
-1. Produto e preço promocional real:
-   - Identifica marca, nome comercial, referência/modelo exato e quantidade (unidade vs. pack, ml, g, etc.) a partir do texto e da imagem.
-   - Extrai o preço promocional exato. Se exigir compra múltipla, cupão ou subscrição, calcula o custo real.
+1. Produto, quantidade e preço promocional real (base de comparação uniforme):
+   - Identifica marca, nome comercial, referência/modelo exato e a quantidade total exigida pela oferta (unidade, pack ou compra múltipla — ex.: "leve 2", "2.ª unidade a -50%", ml, g, cápsulas).
+   - Define `preco_promo_eur` como o custo TOTAL real da compra exigida pela oferta (incluindo cupões, descontos diretos, Subscreva e Poupe ou soma das N unidades obrigatórias).
+   - Ofertas com Subscreva e Poupe (cancelável após envio) e compras múltiplas são válidas, desde que o desconto real cumpra os critérios e a exigência fique explícita em `condicoes`.
 2. Pesquisa obrigatória com `pesquisar_web`:
    - Faz 1 pesquisa direta e bem focada (máximo 2 chamadas apenas se a 1.ª não devolver preços claros) em texto simples com marca + modelo/referência comercial + preço Portugal ou Espanha.
    - NUNCA uses códigos ASIN (B0...), aspas nem operadores site:.
    - É PROIBIDO usar o PVPR/preço riscado do post como referência de mercado.
-   - Em consumíveis/perfumes/alimentação, compara o preço por unidade/litro/kg com formatos normais em Portugal.
-3. Registo obrigatório de preços externos (`precos_mercado_encontrados`):
-   - Preenche `precos_mercado_encontrados` APENAS com preços reais efetivamente observados nos resultados de `pesquisar_web` para o MESMO produto/modelo/quantidade em lojas ou comparadores distintos (mínimo 2 fontes independentes para aprovar). Não incluas o preço promocional da oferta nem o PVPR riscado.
+   - Em consumíveis/perfumes/alimentação, valida o preço por unidade/litro/kg/dose face a formatos normais em Portugal.
+3. Registo obrigatório de preços externos (`precos_mercado_encontrados`) NA MESMA BASE DE QUANTIDADE:
+   - Preenche `precos_mercado_encontrados` APENAS com preços reais efetivamente observados nos resultados de `pesquisar_web` para o MESMO produto/modelo em lojas ou comparadores distintos (mínimo 2 fontes independentes para aprovar). Não incluas o preço promocional da oferta nem o PVPR riscado.
+   - Normalização obrigatória de quantidade: cada `preco_eur` em `precos_mercado_encontrados` TEM de corresponder exatamente à MESMA quantidade/volume total usada em `preco_promo_eur`. Exemplos: se a oferta obriga a comprar 2 unidades (total em `preco_promo_eur`) e uma loja externa vende 1 unidade a 18 EUR, regista 36.0 EUR nessa loja (e indica "2x 18 EUR" em `fontes`); se a oferta é um pack de 100 cápsulas e a loja vende 50 cápsulas a 12 EUR, regista 24.0 EUR. NUNCA mistures preço total do pack/compra múltipla com preço unitário.
 4. Auditoria de qualidade e decisão final (critério estritamente percentual):
    - Rejeita marcas genéricas desconhecidas da Amazon cujo desconto resulta apenas de preço base inflacionado.
-   - Define "confianca": "alta" APENAS se houver >= 2 preços reais independentes que confirmem o valor de mercado.
+   - Define "confianca": "alta" APENAS se houver >= 2 preços reais independentes normalizados na mesma base de quantidade.
    - Define "minimo_historico_real": true APENAS se os dados provarem preço abaixo do mínimo habitual numa marca reconhecida.
    - Define "imperdivel": true APENAS se o preço for <= {max_price} EUR e cumprir uma destas vias face à mediana dos preços encontrados:
      a) desconto real >= {min_disc}%;
@@ -636,7 +638,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
   "imperdivel": false,
   "confianca": "baixa",
   "minimo_historico_real": false,
-  "produto": "Marca e modelo exato",
+  "produto": "Marca, modelo exato e quantidade total (ex.: 2x ou Pack 100 un.)",
   "preco_promo_eur": 0.0,
   "preco_mercado_habitual_eur": 0.0,
   "precos_mercado_encontrados": [
@@ -645,7 +647,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
   "poupanca_eur": 0.0,
   "desconto_real_pct": 0,
   "condicoes": "Nenhuma",
-  "fontes": "Lojas/comparadores verificados e respetivos preços",
+  "fontes": "Lojas/comparadores verificados e respetivos preços (indicar se multiplicados para igualar quantidade)",
   "justificacao": "1 a 2 frases diretas e objetivas com os números encontrados."
 }}"""
 
@@ -762,16 +764,16 @@ def verify_deals_batch_single(
             }
         )
 
-    prompt = f"""Atuas como auditor sénior e cético (2.ª verificação em lote). Avalia de forma independente CADA oferta da lista abaixo e valida se a aprovação preliminar é factualmente sólida ou se contém erros (modelo trocado, pack vs. unidade, preço de referência inflacionado, marca genérica ou condições escondidas).
+    prompt = f"""Atuas como auditor sénior e cético (2.ª verificação em lote). Avalia de forma independente CADA oferta da lista abaixo e valida se a aprovação preliminar é factualmente sólida ou se contém erros (modelo trocado, pack vs. unidade mal normalizado, preço de referência inflacionado, marca genérica ou condições escondidas).
 
 Candidatos a auditar (JSON):
 {json.dumps(payload_items, ensure_ascii=False, indent=2)}
 
 Regras obrigatórias para CADA candidato (critério estritamente percentual, sem mínimo em euros):
-1. Confirma se `preco_promo_eur` bate certo com `texto_post` (incluindo cupões, compra múltipla ou subscrição).
-2. Confirma se os preços em `precos_mercado_encontrados` existem mesmo em `evidencia_pesquisa` para o MESMO modelo/quantidade/capacidade (rejeita se a comparação for com versão superior, pack maior ou marca diferente).
+1. Confirma se `preco_promo_eur` bate certo com `texto_post` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe). Subscreva e Poupe (cancelável após envio) e compras múltiplas são válidos desde que declarados em `condicoes`.
+2. Confirma se os preços em `precos_mercado_encontrados` existem mesmo em `evidencia_pesquisa` para o MESMO modelo/marca e se estão normalizados para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se `preco_promo_eur` é para 2 unidades, o preço de mercado tem de ser para 2 unidades; se a Etapa 1 misturou unidade com pack ou multiplicou mal, corrige ambos os valores para a mesma base total antes de decidir; rejeita se a comparação for com versão superior ou marca diferente).
 3. Rejeita marcas genéricas da Amazon sem referência de mercado independente fiável.
-4. Só mantém "imperdivel": true e "confianca": "alta" se o preço for <= {max_price} EUR e cumprir uma destas vias face ao preço real validado:
+4. Só mantém "imperdivel": true e "confianca": "alta" se o preço for <= {max_price} EUR e cumprir uma destas vias face ao preço real validado na mesma base de quantidade:
    a) desconto real >= {min_disc}%;
    b) mínimo histórico comprovado E desconto real >= {hist_low_min_disc}%.
 
@@ -783,13 +785,13 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
       "imperdivel": false,
       "confianca": "baixa",
       "minimo_historico_real": false,
-      "produto": "Marca e modelo exato",
+      "produto": "Marca, modelo exato e quantidade total",
       "preco_promo_eur": 0.0,
       "preco_mercado_habitual_eur": 0.0,
       "poupanca_eur": 0.0,
       "desconto_real_pct": 0,
       "condicoes": "Nenhuma",
-      "fontes": "Lojas/comparadores verificados e respetivos preços",
+      "fontes": "Lojas/comparadores verificados e respetivos preços na mesma base",
       "justificacao": "1 a 2 frases diretas e objetivas com os números validados."
     }}
   ]
