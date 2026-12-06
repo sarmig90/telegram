@@ -90,6 +90,15 @@ def to_float(val, default: float = 0.0) -> float:
     return default
 
 
+def truncate_utf8(text: str, max_bytes: int = 2800) -> str:
+    encoded = text.encode("utf-8")
+    if len(encoded) <= max_bytes:
+        return text
+    suffix = "\n... [log truncado — ver botão Ver log]"
+    limit = max(0, max_bytes - len(suffix.encode("utf-8")))
+    return encoded[:limit].decode("utf-8", errors="ignore").rstrip() + suffix
+
+
 def get_run_url() -> str:
     gh_server = os.environ.get("GITHUB_SERVER_URL", "").rstrip("/")
     gh_repo = os.environ.get("GITHUB_REPOSITORY", "").strip("/")
@@ -114,7 +123,7 @@ def send_ntfy(
     payload: dict = {
         "topic": NTFY_TOPIC,
         "title": title,
-        "message": message,
+        "message": truncate_utf8(message, 2800),
         "priority": priority,
         "tags": tags if tags is not None else ["fire"],
     }
@@ -401,7 +410,13 @@ def evaluate_deal(
     hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
     max_price = cfg.get("max_price_eur", 1500)
 
-    search_stats: dict = {"calls": 0, "results": 0, "sources": [], "jsonld_hits": 0}
+    search_stats: dict = {
+        "calls": 0,
+        "results": 0,
+        "sources": [],
+        "jsonld_hits": 0,
+        "log_lines": [],
+    }
     evidence_log: list[str] = []
 
     def pesquisar_web(query: str, region: str) -> str:
@@ -413,6 +428,7 @@ def evaluate_deal(
         """
         reg = region if region in ("pt-pt", "es-es", "wt-wt") else "pt-pt"
         search_stats["calls"] += 1
+        q_idx = search_stats["calls"]
         results: list[dict] = []
         source = "tavily"
 
@@ -433,10 +449,12 @@ def evaluate_deal(
                 )
             except Exception as exc:
                 log.warning("Erro na pesquisa ddgs (%s): %s", query, exc)
+                search_stats["log_lines"].append(f"Q{q_idx} [{source}|{reg}]: {query} (erro)")
                 return "Erro temporário na pesquisa web."
 
         if not results:
             log.info("Pesquisa web [%s|%s] '%s' -> 0 resultados", source, reg, query)
+            search_stats["log_lines"].append(f"Q{q_idx} [{source}|{reg}]: {query} (0 res.)")
             return "Sem resultados encontrados para esta pesquisa."
 
         search_stats["results"] += len(results)
@@ -449,14 +467,18 @@ def evaluate_deal(
             query,
             len(results),
         )
+        search_stats["log_lines"].append(
+            f"Q{q_idx} [{source}|{reg}]: {query} ({len(results)} res.)"
+        )
 
         lines = []
         fetch_attempts = 0
-        for r in results[:6]:
+        for idx, r in enumerate(results[:6]):
             title = r.get("title", "")
             href = r.get("href", "")
             body = r.get("body", "")
             extra_price = ""
+            page_price = None
             if fetch_attempts < 3 and href and not PRICE_RE.search(f"{title} {body}"):
                 fetch_attempts += 1
                 page_price = extract_page_price(http, href)
@@ -464,6 +486,16 @@ def evaluate_deal(
                     search_stats["jsonld_hits"] += 1
                     extra_price = f"\n  Preço extraído da página (JSON-LD/meta): {page_price}"
             lines.append(f"- {title}\n  URL: {href}\n  Resumo: {body}{extra_price}")
+
+            if idx < 4:
+                dom = urlparse(href).netloc.lower().removeprefix("www.") or "?"
+                short_title = " ".join(title.split())[:65]
+                if page_price:
+                    price_tag = f" [JSON-LD: {page_price}]"
+                else:
+                    found_prices = list(dict.fromkeys(PRICE_RE.findall(f"{title} {body}")))[:3]
+                    price_tag = f" [{', '.join(found_prices)}]" if found_prices else ""
+                search_stats["log_lines"].append(f"- {dom}: {short_title}{price_tag}")
 
         snippet_block = "\n".join(lines)[:4500]
         evidence_log.append(f"Query [{source}|{reg}]: {query}\n{snippet_block}")
@@ -521,6 +553,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
         search_stats["results"] = 0
         search_stats["sources"] = []
         search_stats["jsonld_hits"] = 0
+        search_stats["log_lines"] = []
         evidence_log.clear()
         try:
             chat = client.chats.create(
@@ -561,6 +594,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
             log.error("Erro inesperado na avaliação: %s", exc)
             return {"imperdivel": False}, evidence_log, dict(search_stats)
 
+    raise RateLimitReached(f"Quota esgotada após 3 tentativas: {last_err}")
 
 
 def verify_deal(
@@ -681,10 +715,17 @@ def main() -> None:
     run_url = get_run_url()
     with httpx.Client(follow_redirects=True, headers=HEADERS) as http:
         if TEST_NTFY:
+            test_msg = (
+                "Ligação GitHub Actions -> ntfy funcional.\n\n"
+                "--- LOG DA ANÁLISE (EXEMPLO) ---\n"
+                "Etapa 1 (gemini-3.5-flash-lite): ok\n"
+                "Auditoria: Validado por gemini-4-hydrogen\n"
+                "Pesquisa (tavily): resultados e preços incluídos neste bloco."
+            )
             send_ntfy(
                 http,
                 title="Teste Monitor Ofertas",
-                message="Ligação GitHub Actions -> ntfy funcional (com botão Ver log).",
+                message=test_msg,
                 deal_url="https://www.dezcontos.pt/",
                 run_url=run_url,
                 priority=3,
@@ -825,7 +866,9 @@ def main() -> None:
 
                     stage1_model = cfg.get("model", "gemini-3.5-flash-lite")
                     audit_status = f"Etapa 1 ({stage1_model})"
-                    if should_notify(verdict, cfg) and cfg.get("verifier_model"):
+                    stage1_ok = should_notify(verdict, cfg)
+                    stage1_snapshot = dict(verdict)
+                    if stage1_ok and cfg.get("verifier_model"):
                         verdict, audit_status = verify_deal(
                             client, ch_name, post, image_bytes, final_url, verdict, evidence_log, cfg
                         )
@@ -851,12 +894,29 @@ def main() -> None:
                             search_label += " + JSON-LD"
                         hist_tag = " | Mínimo histórico" if verdict.get("minimo_historico_real") else ""
 
+                        s1_promo = stage1_snapshot.get("preco_promo_eur", "?")
+                        s1_mkt = stage1_snapshot.get("preco_mercado_habitual_eur", "?")
+                        s1_disc = stage1_snapshot.get("desconto_real_pct", "?")
+                        s1_conf = stage1_snapshot.get("confianca", "?")
+                        s1_just = str(stage1_snapshot.get("justificacao", "")).strip()
+
+                        log_block = [
+                            "--- LOG DA ANÁLISE ---",
+                            f"Post: {post['id']} | ASIN: {asin or '-'}",
+                            f"Etapa 1 ({stage1_model}): {s1_promo} EUR vs {s1_mkt} EUR (-{s1_disc}%) | conf: {s1_conf}",
+                        ]
+                        if s1_just and s1_just != str(just).strip():
+                            log_block.append(f"Nota E1: {s1_just}")
+                        log_block.append(f"Auditoria: {audit_status}")
+                        log_block.append(f"Pesquisa ({search_label}):")
+                        log_block.extend(search_meta.get("log_lines") or ["- Sem registos"])
+
                         body = (
                             f"Promo: {p_promo} EUR | Habitual: {p_mkt} EUR (-{disc}% / poupas {poup} EUR){hist_tag}\n"
                             f"Fonte: {ch_name} | Condições: {cond}\n"
-                            f"Auditoria: {audit_status} | Pesquisa: {search_label}\n"
                             f"Referências: {fontes}\n\n"
-                            f"{just}"
+                            f"{just}\n\n"
+                            + "\n".join(log_block)
                         )
                         send_ntfy(
                             http,
