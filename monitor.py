@@ -48,6 +48,16 @@ SKIP_PRICE_DOMAINS = (
     "t.me",
     "dezcontos.pt",
     "portugalgeek.",
+    "rocketreach.",
+    "yelp.",
+    "pitchbook.",
+    "tavily.",
+    "cnbc.",
+    "linkedin.",
+    "crunchbase.",
+    "dnb.com",
+    "zoominfo.",
+    ".com.br",
 )
 HEADERS = {
     "User-Agent": (
@@ -617,15 +627,20 @@ Protocolo obrigatório de auditoria:
    - Identifica marca, nome comercial, referência/modelo exato e a quantidade total exigida pela oferta (unidade, pack ou compra múltipla — ex.: "leve 2", "2.ª unidade a -50%", ml, g, cápsulas).
    - Define `preco_promo_eur` como o custo TOTAL real da compra exigida pela oferta (incluindo cupões, descontos diretos, Subscreva e Poupe ou soma das N unidades obrigatórias).
    - Ofertas com Subscreva e Poupe (cancelável após envio) e compras múltiplas são válidas, desde que o desconto real cumpra os critérios e a exigência fique explícita em `condicoes`.
-2. Pesquisa obrigatória com `pesquisar_web`:
+2. Pré-filtro anti-desperdício (ANTES de chamar `pesquisar_web`):
+   - Rejeita diretamente SEM chamar `pesquisar_web` APENAS se for inequivocamente:
+     a) marca própria exclusiva da Amazon (Amazon Basics, Amazon Essentials, Amazon Commercial, Eono, Umi, Solimo, Happy Belly, by Amazon), pois não tem retalhistas externos independentes; ou
+     b) marca claramente genérica/desconhecida exclusiva de dropshipping Amazon sem presença comercial fora da Amazon (ex.: roupa, luzes LED ou acessórios sem marca reconhecível).
+   - REGRA DE SEGURANÇA: na mínima dúvida se a marca existe fora da Amazon (mesmo marcas menos conhecidas de tecnologia, calçado, desporto, ferramentas, cosmética ou casa), chama SEMPRE `pesquisar_web`.
+3. Pesquisa com `pesquisar_web` (para todas as restantes marcas):
    - Faz 1 pesquisa direta e bem focada (máximo 2 chamadas apenas se a 1.ª não devolver preços claros) em texto simples com marca + modelo/referência comercial + preço Portugal ou Espanha.
    - NUNCA uses códigos ASIN (B0...), aspas nem operadores site:.
    - É PROIBIDO usar o PVPR/preço riscado do post como referência de mercado.
    - Em consumíveis/perfumes/alimentação, valida o preço por unidade/litro/kg/dose face a formatos normais em Portugal.
-3. Registo obrigatório de preços externos (`precos_mercado_encontrados`) NA MESMA BASE DE QUANTIDADE:
+4. Registo obrigatório de preços externos (`precos_mercado_encontrados`) NA MESMA BASE DE QUANTIDADE:
    - Preenche `precos_mercado_encontrados` APENAS com preços reais efetivamente observados nos resultados de `pesquisar_web` para o MESMO produto/modelo em lojas ou comparadores distintos (mínimo 2 fontes independentes para aprovar). Não incluas o preço promocional da oferta nem o PVPR riscado.
    - Normalização obrigatória de quantidade: cada `preco_eur` em `precos_mercado_encontrados` TEM de corresponder exatamente à MESMA quantidade/volume total usada em `preco_promo_eur`. Exemplos: se a oferta obriga a comprar 2 unidades (total em `preco_promo_eur`) e uma loja externa vende 1 unidade a 18 EUR, regista 36.0 EUR nessa loja (e indica "2x 18 EUR" em `fontes`); se a oferta é um pack de 100 cápsulas e a loja vende 50 cápsulas a 12 EUR, regista 24.0 EUR. NUNCA mistures preço total do pack/compra múltipla com preço unitário.
-4. Auditoria de qualidade e decisão final (critério estritamente percentual):
+5. Auditoria de qualidade e decisão final (critério estritamente percentual):
    - Rejeita marcas genéricas desconhecidas da Amazon cujo desconto resulta apenas de preço base inflacionado.
    - Define "confianca": "alta" APENAS se houver >= 2 preços reais independentes normalizados na mesma base de quantidade.
    - Define "minimo_historico_real": true APENAS se os dados provarem preço abaixo do mínimo habitual numa marca reconhecida.
@@ -680,7 +695,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
             if not verdict:
                 return {"imperdivel": False}, compact_evidence, dict(search_stats)
 
-            if search_stats["results"] == 0:
+            if search_stats["results"] == 0 and verdict.get("imperdivel"):
                 verdict["confianca"] = "baixa"
                 verdict["imperdivel"] = False
                 just = verdict.get("justificacao", "")
@@ -730,6 +745,18 @@ def is_priority_candidate(cand: dict, cfg: dict) -> bool:
     return bool(s1.get("minimo_historico_real")) or disc >= min_prio_disc
 
 
+def build_verifier_config(thinking_level: str) -> types.GenerateContentConfig:
+    if thinking_level:
+        try:
+            return types.GenerateContentConfig(
+                temperature=0.1,
+                thinking_config=types.ThinkingConfig(thinking_level=thinking_level),
+            )
+        except Exception as exc:
+            log.warning("thinking_config não suportado pelo SDK (%s) — a usar padrão.", exc)
+    return types.GenerateContentConfig(temperature=0.1)
+
+
 def verify_deals_batch_single(
     client: genai.Client,
     batch: list[dict],
@@ -739,6 +766,7 @@ def verify_deals_batch_single(
     min_disc = cfg.get("min_real_discount_pct", 30)
     hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
     max_price = cfg.get("max_price_eur", 1500)
+    thinking_level = str(cfg.get("verifier_thinking_level", "LOW")).strip().upper()
 
     payload_items = []
     for cand in batch:
@@ -797,13 +825,35 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
   ]
 }}"""
 
+    config = build_verifier_config(thinking_level)
     try:
-        log.info("A executar 2.ª auditoria em lote (%d item(ns)) com %s...", len(batch), verifier_model)
-        response = client.models.generate_content(
-            model=verifier_model,
-            contents=prompt,
-            config=types.GenerateContentConfig(temperature=0.1),
+        log.info(
+            "A executar 2.ª auditoria em lote (%d item(ns)) com %s (thinking=%s)...",
+            len(batch),
+            verifier_model,
+            thinking_level or "default",
         )
+        try:
+            response = client.models.generate_content(
+                model=verifier_model,
+                contents=prompt,
+                config=config,
+            )
+        except genai_errors.APIError as exc:
+            if exc.code == 400 and thinking_level:
+                log.warning(
+                    "Modelo %s rejeitou thinking_level=%s (400) — a tentar sem thinking_config.",
+                    verifier_model,
+                    thinking_level,
+                )
+                response = client.models.generate_content(
+                    model=verifier_model,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(temperature=0.1),
+                )
+            else:
+                raise
+
         parsed = parse_json_response((response.text or "").strip())
         if not parsed:
             return {}, f"JSON inválido ({verifier_model})", "invalid_output"
@@ -1024,7 +1074,7 @@ def main() -> None:
                 "Ligação GitHub Actions -> ntfy funcional.\n\n"
                 "--- LOG DA ANÁLISE (EXEMPLO) ---\n"
                 "Etapa 1 (gemini-3.5-flash-lite): ok | mediana Python ok\n"
-                "Auditoria: Validado em lote por gemini-3.8-flash (1/16 24h)\n"
+                "Auditoria: Validado em lote por gemini-3.6-flash (1/16 24h)\n"
                 "Pesquisa (tavily): resultados e preços incluídos neste bloco."
             )
             send_ntfy(
