@@ -49,6 +49,7 @@ jobs:
           PYTHONUTF8: '1'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           TEST_NTFY: ${{ inputs.test_ntfy || 'false' }}
         run: .venv/bin/python monitor.py
 
@@ -61,4 +62,3 @@ jobs:
             git commit -m "chore: atualizar seen.json"
             git push
           fi
-          
