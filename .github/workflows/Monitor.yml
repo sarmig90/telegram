@@ -2,28 +2,28 @@ name: Monitor Dezcontos
 
 on:
   schedule:
-    - cron: '2,7,12,17,22,27,32,37,42,47,52,57 * * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       test_ntfy:
-        description: 'Enviar apenas notificação de teste para o telemóvel'
+        description: 'Enviar notificação de teste'
         required: false
-        default: false
-        type: boolean
+        default: 'false'
 
 permissions:
   contents: write
 
 concurrency:
-  group: dezcontos-monitor
+  group: monitor-dezcontos
   cancel-in-progress: false
 
 jobs:
   check-deals:
     runs-on: ubuntu-slim
-    timeout-minutes: 6
+    timeout-minutes: 10
+
     steps:
-      - name: Checkout do repositório
+      - name: Checkout repositório
         uses: actions/checkout@v4
 
       - name: Configurar Python
@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Cache das dependências (.venv)
+      - name: Cache .venv
         id: cache-venv
         uses: actions/cache@v4
         with:
@@ -43,23 +43,29 @@ jobs:
         if: steps.cache-venv.outputs.cache-hit != 'true'
         run: |
           python -m venv .venv
-          .venv/bin/pip install --no-cache-dir httpx beautifulsoup4 google-genai ddgs
+          .venv/bin/pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            .venv/bin/pip install -r requirements.txt
+          else
+            .venv/bin/pip install httpx beautifulsoup4 ddgs google-genai
+          fi
 
-      - name: Executar monitorização
+      - name: Executar monitor
         env:
           PYTHONUTF8: '1'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
-          TEST_NTFY: ${{ inputs.test_ntfy || 'false' }}
+          TEST_NTFY: ${{ github.event.inputs.test_ntfy || 'false' }}
         run: .venv/bin/python monitor.py
 
-      - name: Guardar estado (seen.json)
+      - name: Guardar seen.json
         run: |
           if ! git diff --quiet seen.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add seen.json
             git commit -m "chore: atualizar seen.json"
+            git pull --rebase origin main
             git push
           fi
