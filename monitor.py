@@ -25,11 +25,28 @@ FILTERS_PATH = Path("filters.json")
 MAX_SEEN_IDS = 2000
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "").strip()
 NTFY_TOPIC = os.environ["NTFY_TOPIC"].strip()
 NTFY_SERVER = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
 TEST_NTFY = os.environ.get("TEST_NTFY", "false").lower() == "true"
 
 ASIN_RE = re.compile(r"/(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?]|$)", re.IGNORECASE)
+PRICE_RE = re.compile(r"(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b)", re.IGNORECASE)
+SKIP_PRICE_DOMAINS = (
+    "amazon.",
+    "youtube.com",
+    "youtu.be",
+    "wikipedia.org",
+    "reddit.com",
+    "facebook.com",
+    "instagram.com",
+    "tiktok.com",
+    "x.com",
+    "twitter.com",
+    "t.me",
+    "dezcontos.pt",
+    "portugalgeek.",
+)
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -245,14 +262,125 @@ def parse_json_response(raw: str) -> dict | None:
         return None
 
 
+def _collect_jsonld_prices(obj, found: list[str]) -> None:
+    if isinstance(obj, list):
+        for item in obj:
+            _collect_jsonld_prices(item, found)
+    elif isinstance(obj, dict):
+        obj_type = str(obj.get("@type", "")).lower()
+        if "offer" in obj_type:
+            currency = str(obj.get("priceCurrency", "")).upper()
+            if not currency or currency == "EUR":
+                for key in ("price", "lowPrice", "highPrice"):
+                    val = obj.get(key)
+                    if val is not None and str(val).strip():
+                        num = to_float(val, -1.0)
+                        if 0 < num < 50000:
+                            found.append(f"{num:.2f} EUR")
+        for v in obj.values():
+            if isinstance(v, (dict, list)):
+                _collect_jsonld_prices(v, found)
+
+
+def extract_page_price(http: httpx.Client, url: str) -> str | None:
+    if not url:
+        return None
+    host = urlparse(url).netloc.lower()
+    if not host or any(dom in host for dom in SKIP_PRICE_DOMAINS):
+        return None
+
+    try:
+        resp = http.get(url, timeout=4.0)
+        if resp.status_code != 200:
+            return None
+        if "text/html" not in resp.headers.get("content-type", "").lower():
+            return None
+        soup = BeautifulSoup(resp.text[:300000], "html.parser")
+    except Exception:
+        return None
+
+    found: list[str] = []
+    for script in soup.select('script[type="application/ld+json"]'):
+        raw_ld = script.string or script.get_text()
+        if not raw_ld:
+            continue
+        try:
+            _collect_jsonld_prices(json.loads(raw_ld), found)
+        except Exception:
+            continue
+
+    if not found:
+        curr_tag = soup.select_one(
+            'meta[property="product:price:currency"], '
+            'meta[property="og:price:currency"], '
+            'meta[itemprop="priceCurrency"]'
+        )
+        currency = str(curr_tag.get("content", "")).upper() if curr_tag else ""
+        if not currency or currency == "EUR":
+            for sel in (
+                'meta[property="product:price:amount"]',
+                'meta[property="og:price:amount"]',
+                'meta[itemprop="price"]',
+            ):
+                tag = soup.select_one(sel)
+                if tag and tag.get("content"):
+                    num = to_float(tag["content"], -1.0)
+                    if 0 < num < 50000:
+                        found.append(f"{num:.2f} EUR")
+
+    if not found:
+        return None
+    unique = list(dict.fromkeys(found))[:3]
+    return ", ".join(unique)
+
+
+def search_tavily(http: httpx.Client, query: str) -> tuple[list[dict], bool]:
+    if not TAVILY_API_KEY:
+        return [], True
+    try:
+        resp = http.post(
+            "https://api.tavily.com/search",
+            headers={"Authorization": f"Bearer {TAVILY_API_KEY}"},
+            json={
+                "query": query,
+                "search_depth": "basic",
+                "max_results": 6,
+                "include_answer": False,
+            },
+            timeout=15,
+        )
+        if resp.status_code in (401, 403, 429, 432, 433):
+            log.warning(
+                "Tavily indisponível/limite atingido (%d) — a recuar para ddgs.",
+                resp.status_code,
+            )
+            return [], True
+        resp.raise_for_status()
+        data = resp.json()
+        results = [
+            {
+                "title": r.get("title", ""),
+                "href": r.get("url", ""),
+                "body": r.get("content", ""),
+            }
+            for r in data.get("results", [])
+        ]
+        return results, False
+    except Exception as exc:
+        log.warning("Erro temporário no Tavily (%s) — a usar fallback ddgs.", exc)
+        return [], False
+
+
 def evaluate_deal(
     client: genai.Client,
+    http: httpx.Client,
     channel_name: str,
     post: dict,
     image_bytes: bytes | None,
     final_url: str,
     asin: str | None,
     cfg: dict,
+    tavily_state: dict,
 ) -> tuple[dict, list[str]]:
     model_name = cfg.get("model", "gemini-3.5-flash-lite")
     min_disc = cfg.get("min_real_discount_pct", 30)
@@ -266,37 +394,62 @@ def evaluate_deal(
         """Pesquisa preços reais e histórico de mercado na web em Portugal e Espanha.
 
         Args:
-            query: Marca + modelo/referência comercial + termos de preço em texto simples (ex.: Sony WH-1000XM5 preco KuantoKusta). NUNCA uses códigos ASIN (B0...), aspas nem operadores site:.
+            query: Marca + modelo/referência comercial + termos de preço em texto simples (ex.: Sony WH-1000XM5 preco Portugal KuantoKusta). NUNCA uses códigos ASIN (B0...), aspas nem operadores site:.
             region: Código de região: 'pt-pt' para Portugal, 'es-es' para Espanha ou 'wt-wt' global.
         """
         reg = region if region in ("pt-pt", "es-es", "wt-wt") else "pt-pt"
         search_stats["calls"] += 1
-        time.sleep(1.5)
-        try:
-            results = DDGS(timeout=10).text(
-                query,
-                region=reg,
-                max_results=6,
-                backend="auto",
-            )
-        except Exception as exc:
-            log.warning("Erro na pesquisa web (%s): %s", query, exc)
-            return "Erro temporário na pesquisa web."
+        results: list[dict] = []
+        source = "tavily"
+
+        if not tavily_state["disabled"]:
+            results, disable = search_tavily(http, query)
+            if disable:
+                tavily_state["disabled"] = True
 
         if not results:
-            log.info("Pesquisa web [%s] '%s' -> 0 resultados", reg, query)
+            source = "ddgs"
+            time.sleep(1.5)
+            try:
+                results = DDGS(timeout=10).text(
+                    query,
+                    region=reg,
+                    max_results=6,
+                    backend="auto",
+                )
+            except Exception as exc:
+                log.warning("Erro na pesquisa ddgs (%s): %s", query, exc)
+                return "Erro temporário na pesquisa web."
+
+        if not results:
+            log.info("Pesquisa web [%s|%s] '%s' -> 0 resultados", source, reg, query)
             return "Sem resultados encontrados para esta pesquisa."
 
         search_stats["results"] += len(results)
-        log.info("Pesquisa web [%s] '%s' -> %d resultados", reg, query, len(results))
+        log.info(
+            "Pesquisa web [%s|%s] '%s' -> %d resultados",
+            source,
+            reg,
+            query,
+            len(results),
+        )
+
         lines = []
+        fetch_attempts = 0
         for r in results[:6]:
             title = r.get("title", "")
             href = r.get("href", "")
             body = r.get("body", "")
-            lines.append(f"- {title}\n  URL: {href}\n  Resumo: {body}")
-        snippet_block = "\n".join(lines)[:4000]
-        evidence_log.append(f"Query [{reg}]: {query}\n{snippet_block}")
+            extra_price = ""
+            if fetch_attempts < 3 and href and not PRICE_RE.search(f"{title} {body}"):
+                fetch_attempts += 1
+                page_price = extract_page_price(http, href)
+                if page_price:
+                    extra_price = f"\n  Preço extraído da página (JSON-LD/meta): {page_price}"
+            lines.append(f"- {title}\n  URL: {href}\n  Resumo: {body}{extra_price}")
+
+        snippet_block = "\n".join(lines)[:4500]
+        evidence_log.append(f"Query [{source}|{reg}]: {query}\n{snippet_block}")
         return snippet_block
 
     prompt = f"""Atua como analista de preços rigoroso e cético para o mercado português (Amazon.es e retalho em Portugal).
@@ -312,8 +465,8 @@ Protocolo obrigatório de auditoria:
    - Identifica marca, nome comercial, referência/modelo exato e quantidade (unidade vs. pack, ml, g, etc.) a partir do texto e da imagem.
    - Extrai o preço promocional exato. Se exigir compra múltipla, cupão ou subscrição, calcula o custo real.
 2. Pesquisa obrigatória com `pesquisar_web`:
-   - Faz 1 a 2 pesquisas diretas (máximo 3 chamadas) em texto simples com marca + modelo/referência comercial + preço (ex.: Marca Modelo preco KuantoKusta, Marca Modelo preco idealo.es ou Marca Modelo Worten).
-   - NUNCA uses códigos ASIN (B0...), aspas nem operadores site: porque devolvem zero resultados.
+   - Faz 1 pesquisa direta e bem focada (máximo 2 chamadas apenas se a 1.ª não devolver preços claros) em texto simples com marca + modelo/referência comercial + preço Portugal ou Espanha (ex.: Marca Modelo preco Portugal KuantoKusta ou Marca Modelo preco idealo.es).
+   - NUNCA uses códigos ASIN (B0...), aspas nem operadores site:.
    - Em roupa/calçado sem referência exata, pesquisa marca + tipo de peça + preço Portugal.
    - É PROIBIDO usar o PVPR/preço riscado do post como referência de mercado.
    - Em consumíveis/perfumes/alimentação, compara o preço por unidade/litro/kg com formatos normais em Portugal.
@@ -356,7 +509,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                 config=types.GenerateContentConfig(
                     tools=[pesquisar_web],
                     automatic_function_calling=types.AutomaticFunctionCallingConfig(
-                        maximum_remote_calls=4
+                        maximum_remote_calls=3
                     ),
                     temperature=0.1,
                 ),
@@ -390,7 +543,6 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
             return {"imperdivel": False}, evidence_log
 
     raise RateLimitReached(f"Quota esgotada após 3 tentativas: {last_err}")
-
 
 def verify_deal(
     client: genai.Client,
@@ -565,6 +717,9 @@ def main() -> None:
         state["evaluated_items"] = evaluated_items
 
         client = genai.Client(api_key=GEMINI_API_KEY)
+        tavily_state = {"disabled": not bool(TAVILY_API_KEY)}
+        if tavily_state["disabled"]:
+            log.info("TAVILY_API_KEY não configurada — a usar ddgs.")
         evaluated_count = 0
 
         try:
@@ -637,7 +792,15 @@ def main() -> None:
                     log.info("[%s] A avaliar %s (ASIN=%s)...", ch_name, post["id"], asin or "-")
                     image_bytes = fetch_image_bytes(http, post["image_url"])
                     verdict, evidence_log = evaluate_deal(
-                        client, ch_name, post, image_bytes, final_url, asin, cfg
+                        client,
+                        http,
+                        ch_name,
+                        post,
+                        image_bytes,
+                        final_url,
+                        asin,
+                        cfg,
+                        tavily_state,
                     )
                     evaluated_count += 1
 
