@@ -37,11 +37,14 @@ TEST_NOTIFY = os.environ.get("TEST_NOTIFY", "false").lower() == "true"
 ASIN_RE = re.compile(r"/(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?]|$)", re.IGNORECASE)
 PRICE_RE = re.compile(r"(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b)", re.IGNORECASE)
 SEARCH_OP_RE = re.compile(r"\b(?:site|inurl|intitle|filetype):[^\s]+", re.IGNORECASE)
+BARE_SITE_RE = re.compile(r"\bsite\b", re.IGNORECASE)
 SEARCH_BOOL_RE = re.compile(r"\b(?:OR|AND)\b")
 ASIN_TOKEN_RE = re.compile(r"\bB0[A-Z0-9]{8}\b")
 INVALID_STORE_WORDS = ("pvpr", "riscado", "recomendado", "anterior", "antes")
 SKIP_PRICE_DOMAINS = (
     "amazon.",
+    "kuantokusta.pt",
+    "pccomponentes.com",
     "youtube.com",
     "youtu.be",
     "wikipedia.org",
@@ -63,7 +66,14 @@ SKIP_PRICE_DOMAINS = (
     "crunchbase.",
     "dnb.com",
     "zoominfo.",
+)
+SKIP_PRICE_TLDS = (
     ".com.br",
+    ".com.pe",
+    ".com.mx",
+    ".com.ar",
+    ".com.co",
+    ".cl",
 )
 HEADERS = {
     "User-Agent": (
@@ -120,6 +130,7 @@ def get_gemini_day_start_ts() -> float:
 
 def sanitize_search_query(query: str) -> str:
     q = SEARCH_OP_RE.sub(" ", query)
+    q = BARE_SITE_RE.sub(" ", q)
     q = SEARCH_BOOL_RE.sub(" ", q)
     q = ASIN_TOKEN_RE.sub(" ", q)
     q = q.replace('"', " ")
@@ -421,7 +432,11 @@ def extract_page_price(http: httpx.Client, url: str) -> str | None:
     if not url:
         return None
     host = urlparse(url).netloc.lower()
-    if not host or any(dom in host for dom in SKIP_PRICE_DOMAINS):
+    if (
+        not host
+        or any(dom in host for dom in SKIP_PRICE_DOMAINS)
+        or host.endswith(SKIP_PRICE_TLDS)
+    ):
         return None
 
     try:
@@ -791,19 +806,42 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
         except genai_errors.APIError as exc:
             last_err = exc
             if exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
-                wait_s = 15 * (attempt + 1)
-                log.warning("Limite de quota (429). Nova tentativa em %ds...", wait_s)
-                time.sleep(wait_s)
-                continue
+                if attempt < 2:
+                    wait_s = 15 * (attempt + 1)
+                    log.warning("Limite de quota (429). Nova tentativa em %ds...", wait_s)
+                    time.sleep(wait_s)
+                    continue
+                raise RateLimitReached(f"Quota esgotada após 3 tentativas: {last_err}") from exc
+            if exc.code in (500, 502, 503, 504):
+                if attempt < 2:
+                    wait_s = 8 if attempt == 0 else 15
+                    log.warning(
+                        "API Gemini indisponível (%s) na Etapa 1. Nova tentativa em %ds...",
+                        exc.code,
+                        wait_s,
+                    )
+                    time.sleep(wait_s)
+                    continue
+                raise RateLimitReached(
+                    f"API Gemini indisponível ({exc.code}) após 3 tentativas: {last_err}"
+                ) from exc
             if exc.code in (400, 401, 403, 404):
                 raise FatalAPIError(f"Erro API Gemini ({exc.code}): {exc}") from exc
             log.error("Erro API Gemini (%s): %s", exc.code, exc)
             return {"imperdivel": False}, "", dict(search_stats)
         except Exception as exc:
+            last_err = exc
+            if isinstance(exc, httpx.TimeoutException) or "timed out" in str(exc).lower():
+                if attempt < 2:
+                    wait_s = 8 if attempt == 0 else 15
+                    log.warning("Timeout na Etapa 1 (%s). Nova tentativa em %ds...", exc, wait_s)
+                    time.sleep(wait_s)
+                    continue
+                raise RateLimitReached(f"Timeout na Etapa 1 após 3 tentativas: {last_err}") from exc
             log.error("Erro inesperado na avaliação: %s", exc)
             return {"imperdivel": False}, "", dict(search_stats)
 
-    raise RateLimitReached(f"Quota esgotada após 3 tentativas: {last_err}")
+    raise RateLimitReached(f"Falha transitória após 3 tentativas: {last_err}")
 
 
 def get_verifier_pools(cfg: dict) -> tuple[list[str], list[str], list[str]]:
