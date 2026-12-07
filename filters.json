@@ -1,14 +1,22 @@
 {
   "model": "gemini-3.5-flash-lite",
+  "stage1_models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemma-4-31b-it",
+    "gemma-4-26b-a4b-it"
+  ],
   "priority_verifiers": [
     "gemini-4-hydrogen"
   ],
   "verifier_models": [
     "gemini-3.6-flash",
-    "gemini-3.8-flash"
+    "gemini-3.8-flash",
+    "gemini-3-flash-preview"
   ],
   "fallback_verifiers": [
-    "gemini-3.5-flash-lite"
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
   ],
   "verifier_thinking_level": "LOW",
   "hydrogen_min_discount_pct": 40,
@@ -20,6 +28,7 @@
   "item_cooldown_hours": 24,
   "evaluated_cooldown_hours": 12,
   "request_delay_seconds": 5,
+  "gemma_delay_seconds": 15,
   "channels": [
     {
       "name": "Dezcontos.pt",
