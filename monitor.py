@@ -6,8 +6,10 @@ import re
 import statistics
 import time
 import unicodedata
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import httpx
 from bs4 import BeautifulSoup
@@ -34,6 +36,9 @@ TEST_NOTIFY = os.environ.get("TEST_NOTIFY", "false").lower() == "true"
 
 ASIN_RE = re.compile(r"/(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?]|$)", re.IGNORECASE)
 PRICE_RE = re.compile(r"(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b)", re.IGNORECASE)
+SEARCH_OP_RE = re.compile(r"\b(?:site|inurl|intitle|filetype):[^\s]+", re.IGNORECASE)
+SEARCH_BOOL_RE = re.compile(r"\b(?:OR|AND)\b")
+ASIN_TOKEN_RE = re.compile(r"\bB0[A-Z0-9]{8}\b")
 INVALID_STORE_WORDS = ("pvpr", "riscado", "recomendado", "anterior", "antes")
 SKIP_PRICE_DOMAINS = (
     "amazon.",
@@ -101,6 +106,25 @@ def to_float(val, default: float = 0.0) -> float:
         except ValueError:
             return default
     return default
+
+
+def get_gemini_day_start_ts() -> float:
+    try:
+        tz = ZoneInfo("America/Los_Angeles")
+    except ZoneInfoNotFoundError:
+        tz = timezone(timedelta(hours=-8))
+    now_pt = datetime.now(tz)
+    midnight_pt = now_pt.replace(hour=0, minute=0, second=0, microsecond=0)
+    return midnight_pt.timestamp()
+
+
+def sanitize_search_query(query: str) -> str:
+    q = SEARCH_OP_RE.sub(" ", query)
+    q = SEARCH_BOOL_RE.sub(" ", q)
+    q = ASIN_TOKEN_RE.sub(" ", q)
+    q = q.replace('"', " ")
+    q = re.sub(r"\s+", " ", q).strip()
+    return q or query.strip()
 
 
 def utf16_len(text: str) -> int:
@@ -586,6 +610,11 @@ def evaluate_deal(
             query: Marca + modelo/referência comercial + termos de preço em texto simples (ex.: Sony WH-1000XM5 preco Portugal KuantoKusta). NUNCA uses códigos ASIN (B0...), aspas nem operadores site:.
             region: Código de região: 'pt-pt' para Portugal, 'es-es' para Espanha ou 'wt-wt' global.
         """
+        raw_query = query
+        query = sanitize_search_query(raw_query)
+        if query != raw_query.strip():
+            log.info("Query sanitizada: '%s' -> '%s'", raw_query, query)
+
         reg = region if region in ("pt-pt", "es-es", "wt-wt") else "pt-pt"
         search_stats["calls"] += 1
         q_idx = search_stats["calls"]
@@ -942,6 +971,13 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
                 exc.code,
             )
             return {}, f"Erro {exc.code} ({verifier_model})", "bad_model"
+        if exc.code in (500, 502, 503, 504):
+            log.warning(
+                "Modelo %s indisponível (%s) — failover imediato (sem descontar quota local).",
+                verifier_model,
+                exc.code,
+            )
+            return {}, f"Indisponível {exc.code} ({verifier_model})", "server_unavailable"
         log.warning("Modelo %s indisponível (%s) — failover imediato.", verifier_model, exc.code)
         return {}, f"Indisponível {exc.code} ({verifier_model})", "transient"
     except Exception as exc:
@@ -961,28 +997,32 @@ def verify_deals_with_pool(
     standard_cap = int(cfg.get("verifier_daily_cap", 16))
     fallback_cap = int(cfg.get("fallback_daily_cap", 300))
     usage = state.setdefault("verifier_usage", {})
+    day_start_ts = get_gemini_day_start_ts()
     had_transient = False
     last_status = "Sem modelos disponíveis no pool"
 
     for model_name in candidate_models:
         if model_name in disabled_verifiers:
             continue
-        now = time.time()
-        ts_list = [t for t in usage.get(model_name, []) if (now - to_float(t, 0.0)) < 86400]
+        ts_list = [t for t in usage.get(model_name, []) if to_float(t, 0.0) >= day_start_ts]
         usage[model_name] = ts_list
         cap = fallback_cap if model_name in fallback_set else standard_cap
         if len(ts_list) >= cap:
-            log.info("Pool: %s no teto 24h (%d/%d) — a avançar.", model_name, len(ts_list), cap)
+            log.info("Pool: %s no teto diário (%d/%d) — a avançar.", model_name, len(ts_list), cap)
             continue
 
-        ts_list.append(now)
+        ts_list.append(time.time())
         results_by_id, status, err_kind = verify_deals_batch_single(client, batch, model_name, cfg)
         if err_kind == "ok":
-            return results_by_id, f"{status} ({len(ts_list)}/{cap} 24h)", False
+            return results_by_id, f"{status} ({len(ts_list)}/{cap} hoje)", False
 
         last_status = status
         if err_kind == "bad_model":
             ts_list.pop()
+            disabled_verifiers.add(model_name)
+        elif err_kind == "server_unavailable":
+            ts_list.pop()
+            had_transient = True
             disabled_verifiers.add(model_name)
         elif err_kind == "transient":
             had_transient = True
@@ -1214,6 +1254,7 @@ def main() -> None:
         fallback_set = set(fallback_verifiers)
 
         now = time.time()
+        day_start_ts = get_gemini_day_start_ts()
         alerted_items = {k: v for k, v in alerted_items.items() if (now - v) < alert_cooldown_s}
         evaluated_items = {k: v for k, v in evaluated_items.items() if (now - v) < eval_cooldown_s}
         pending_verify = {
@@ -1223,7 +1264,7 @@ def main() -> None:
             and v.get("cooldown_key") not in alerted_items
         }
         verifier_usage = {
-            m: [t for t in ts_list if (now - to_float(t, 0.0)) < 86400]
+            m: [t for t in ts_list if to_float(t, 0.0) >= day_start_ts]
             for m, ts_list in verifier_usage.items()
             if isinstance(ts_list, list)
         }
