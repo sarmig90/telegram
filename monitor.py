@@ -102,11 +102,11 @@ def to_float(val, default: float = 0.0) -> float:
     return default
 
 
-def truncate_utf8(text: str, max_bytes: int = 2800) -> str:
+def truncate_utf8(text: str, max_bytes: int = 3000) -> str:
     encoded = text.encode("utf-8")
     if len(encoded) <= max_bytes:
         return text
-    suffix = "\n... [log truncado — ver botão Ver log]"
+    suffix = "\n... [texto truncado — ver botão Ver post]"
     limit = max(0, max_bytes - len(suffix.encode("utf-8")))
     return encoded[:limit].decode("utf-8", errors="ignore").rstrip() + suffix
 
@@ -129,16 +129,24 @@ def send_ntfy(
     deal_url: str = "",
     tg_url: str = "",
     run_url: str = "",
+    image_url: str = "",
     priority: int = 4,
     tags: list[str] | None = None,
 ) -> None:
     payload: dict = {
         "topic": NTFY_TOPIC,
         "title": title,
-        "message": truncate_utf8(message, 2800),
+        "message": truncate_utf8(message, 3000),
         "priority": priority,
         "tags": tags if tags is not None else ["fire"],
     }
+    if image_url:
+        ext = Path(urlparse(image_url).path).suffix.lower()
+        if ext not in (".jpg", ".jpeg", ".png", ".webp", ".gif"):
+            ext = ".jpg"
+        payload["attach"] = image_url
+        payload["filename"] = f"oferta{ext}"
+
     actions = []
     if deal_url:
         payload["click"] = deal_url
@@ -948,9 +956,6 @@ def send_deal_alert(
     ch_name = cand["channel_name"]
     post = cand["post"]
     final_url = cand["final_url"]
-    asin = cand["asin"]
-    s1 = cand["stage1_verdict"]
-    search_meta = cand["search_meta"]
 
     produto = verdict.get("produto", "Oferta")
     p_promo = verdict.get("preco_promo_eur", "?")
@@ -960,34 +965,16 @@ def send_deal_alert(
     cond = verdict.get("condicoes", "Nenhuma")
     fontes = verdict.get("fontes", "")
     just = verdict.get("justificacao", "")
-
-    sources_list = search_meta.get("sources") or ["nenhum"]
-    search_label = " + ".join(sources_list)
-    if search_meta.get("jsonld_hits", 0) > 0:
-        search_label += " + JSON-LD"
     hist_tag = " | Mínimo histórico" if verdict.get("minimo_historico_real") else ""
-
-    mediana_fontes = s1.get("mediana_fontes") or []
-    log_block = [
-        "--- LOG DA ANÁLISE ---",
-        f"Post: {post['id']} | ASIN: {asin or '-'}",
-        (
-            f"Etapa 1 ({stage1_model}): {s1.get('preco_promo_eur', '?')} EUR vs "
-            f"mediana {s1.get('preco_mercado_habitual_eur', '?')} EUR (-{s1.get('desconto_real_pct', '?')}%)"
-        ),
-    ]
-    if mediana_fontes:
-        log_block.append(f"Fontes mediana: {', '.join(mediana_fontes)}")
-    log_block.append(f"Auditoria: {audit_status}")
-    log_block.append(f"Pesquisa ({search_label}):")
-    log_block.extend(search_meta.get("log_lines") or ["- Sem registos"])
+    original_text = (post.get("text") or "").strip()
 
     body = (
         f"Promo: {p_promo} EUR | Habitual: {p_mkt} EUR (-{disc}% / poupas {poup} EUR){hist_tag}\n"
         f"Fonte: {ch_name} | Condições: {cond}\n"
         f"Referências: {fontes}\n\n"
         f"{just}\n\n"
-        + "\n".join(log_block)
+        f"--- PUBLICAÇÃO ORIGINAL ---\n"
+        f"{original_text}"
     )
     send_ntfy(
         http,
@@ -996,8 +983,17 @@ def send_deal_alert(
         deal_url=final_url or post["url"],
         tg_url=post["tg_url"],
         run_url=run_url,
+        image_url=post.get("image_url") or "",
     )
-    log.info("[%s] ALERTA ENVIADO: %s (-%s%% / %s EUR)", ch_name, produto, disc, poup)
+    log.info(
+        "[%s] ALERTA ENVIADO (%s | %s): %s (-%s%% / %s EUR)",
+        ch_name,
+        stage1_model,
+        audit_status,
+        produto,
+        disc,
+        poup,
+    )
 
 
 def process_verify_group(
@@ -1072,10 +1068,8 @@ def main() -> None:
         if TEST_NTFY:
             test_msg = (
                 "Ligação GitHub Actions -> ntfy funcional.\n\n"
-                "--- LOG DA ANÁLISE (EXEMPLO) ---\n"
-                "Etapa 1 (gemini-3.5-flash-lite): ok | mediana Python ok\n"
-                "Auditoria: Validado em lote por gemini-3.6-flash (1/16 24h)\n"
-                "Pesquisa (tavily): resultados e preços incluídos neste bloco."
+                "--- PUBLICAÇÃO ORIGINAL ---\n"
+                "O texto original da publicação do Telegram e a respetiva imagem passam a aparecer aqui."
             )
             send_ntfy(
                 http,
@@ -1232,6 +1226,7 @@ def main() -> None:
                                     "id": post["id"],
                                     "text": post["text"],
                                     "url": post["url"],
+                                    "image_url": post["image_url"],
                                     "tg_url": post["tg_url"],
                                 },
                                 "final_url": final_url,
