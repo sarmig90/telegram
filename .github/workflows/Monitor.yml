@@ -5,8 +5,8 @@ on:
     - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
-      test_ntfy:
-        description: 'Enviar notificação de teste'
+      test_notify:
+        description: 'Enviar mensagem de teste no Telegram'
         required: false
         default: 'false'
 
@@ -54,9 +54,10 @@ jobs:
         env:
           PYTHONUTF8: '1'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
-          TEST_NTFY: ${{ github.event.inputs.test_ntfy || 'false' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TEST_NOTIFY: ${{ github.event.inputs.test_notify || 'false' }}
         run: .venv/bin/python monitor.py
 
       - name: Guardar seen.json
@@ -64,8 +65,49 @@ jobs:
           if ! git diff --quiet seen.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            cp seen.json /tmp/seen_local.json
             git add seen.json
             git commit -m "chore: atualizar seen.json"
-            git pull --rebase origin main
+            if ! git pull --rebase origin main; then
+              git rebase --abort
+              git fetch origin main
+              git reset --hard origin/main
+              .venv/bin/python - <<'PY'
+          import json
+          from pathlib import Path
+
+          rem = json.loads(Path("seen.json").read_text(encoding="utf-8"))
+          loc = json.loads(Path("/tmp/seen_local.json").read_text(encoding="utf-8"))
+
+          merged = dict(rem)
+          merged["initialized_channels"] = list(dict.fromkeys(
+              rem.get("initialized_channels", []) + loc.get("initialized_channels", [])
+          ))
+          merged["seen_ids"] = list(dict.fromkeys(
+              rem.get("seen_ids", []) + loc.get("seen_ids", [])
+          ))[-2000:]
+          for k in ("alerted_items", "evaluated_items"):
+              d = dict(rem.get(k, {}))
+              for item_k, ts in loc.get(k, {}).items():
+                  d[item_k] = max(d.get(item_k, 0), ts)
+              merged[k] = d
+          merged["pending_verify"] = {**rem.get("pending_verify", {}), **loc.get("pending_verify", {})}
+          usage = {}
+          for m in set(rem.get("verifier_usage", {})) | set(loc.get("verifier_usage", {})):
+              usage[m] = sorted(set(
+                  rem.get("verifier_usage", {}).get(m, []) + loc.get("verifier_usage", {}).get(m, [])
+              ))
+          merged["verifier_usage"] = usage
+
+          Path("seen.json").write_text(
+              json.dumps(merged, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8",
+          )
+          PY
+              if ! git diff --quiet seen.json; then
+                git add seen.json
+                git commit -m "chore: atualizar seen.json (merge)"
+              fi
+            fi
             git push
           fi
