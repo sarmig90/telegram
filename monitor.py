@@ -40,6 +40,11 @@ SEARCH_OP_RE = re.compile(r"\b(?:site|inurl|intitle|filetype):[^\s]+", re.IGNORE
 BARE_SITE_RE = re.compile(r"\bsite\b", re.IGNORECASE)
 SEARCH_BOOL_RE = re.compile(r"\b(?:OR|AND)\b")
 ASIN_TOKEN_RE = re.compile(r"\bB0[A-Z0-9]{8}\b")
+AMAZON_OWN_BRAND_RE = re.compile(
+    r"\b(?:amazon\s*basics|amazon\s*essentials|amazon\s*commercial|amazon\s*aware|"
+    r"solimo|happy\s*belly|by\s*amazon|eono|marca\s*amazon|amazon\s*brand)\b",
+    re.IGNORECASE,
+)
 INVALID_STORE_WORDS = ("pvpr", "riscado", "recomendado", "anterior", "antes")
 SKIP_PRICE_DOMAINS = (
     "amazon.",
@@ -126,6 +131,28 @@ def get_gemini_day_start_ts() -> float:
     now_pt = datetime.now(tz)
     midnight_pt = now_pt.replace(hour=0, minute=0, second=0, microsecond=0)
     return midnight_pt.timestamp()
+
+
+def parse_retry_delay_seconds(exc_str: str) -> float | None:
+    m = re.search(r"retryDelay['\"]?\s*[:=]\s*['\"]?(\d+(?:\.\d+)?)s", exc_str)
+    if m:
+        return float(m.group(1))
+    return None
+
+
+def is_daily_quota_error(exc: Exception) -> bool:
+    s = str(exc)
+    low = s.lower()
+    if "generaterequestsperday" in low or "requests per day" in low or "per_day" in low:
+        return True
+    delay = parse_retry_delay_seconds(s)
+    if delay is not None and delay > 120:
+        return True
+    return False
+
+
+def is_gemma_model(model_name: str) -> bool:
+    return model_name.strip().lower().startswith("gemma")
 
 
 def sanitize_search_query(query: str) -> str:
@@ -261,6 +288,16 @@ def get_channels(cfg: dict) -> list[dict]:
     ]
 
 
+def get_stage1_models(cfg: dict) -> list[str]:
+    val = cfg.get("stage1_models")
+    if isinstance(val, list):
+        cleaned = [str(m).strip() for m in val if str(m).strip()]
+        if cleaned:
+            return list(dict.fromkeys(cleaned))
+    single = str(cfg.get("model", "gemini-3.5-flash-lite")).strip()
+    return [single or "gemini-3.5-flash-lite"]
+
+
 def fetch_posts(http: httpx.Client, channel_cfg: dict) -> list[dict]:
     slug = channel_cfg["slug"].strip().lstrip("@")
     channel_url = f"https://t.me/s/{slug}"
@@ -334,6 +371,10 @@ def passes_local_filter(text: str, channel_cfg: dict) -> bool:
     if includes and not any(normalize_text(kw) in t for kw in includes):
         return False
     return True
+
+
+def is_amazon_own_brand(text: str) -> bool:
+    return bool(AMAZON_OWN_BRAND_RE.search(normalize_text(text)))
 
 
 def resolve_final_url(http: httpx.Client, url: str) -> tuple[str, str | None]:
@@ -593,9 +634,10 @@ def apply_median_gate(verdict: dict, cfg: dict) -> bool:
     return True
 
 
-def evaluate_deal(
+def evaluate_deal_single(
     client: genai.Client,
     http: httpx.Client,
+    model_name: str,
     channel_name: str,
     post: dict,
     image_bytes: bytes | None,
@@ -603,11 +645,14 @@ def evaluate_deal(
     asin: str | None,
     cfg: dict,
     tavily_state: dict,
-) -> tuple[dict, str, dict]:
-    model_name = cfg.get("model", "gemini-3.5-flash-lite")
+    web_cache: dict[tuple[str, str], tuple[str, list[dict]]],
+) -> tuple[dict, str, dict, str]:
     min_disc = cfg.get("min_real_discount_pct", 30)
     hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
     max_price = cfg.get("max_price_eur", 1500)
+    gemma_mode = is_gemma_model(model_name)
+    max_result_chars = 2200 if gemma_mode else 4500
+    max_remote_calls = 2 if gemma_mode else 3
 
     search_stats: dict = {
         "calls": 0,
@@ -633,62 +678,99 @@ def evaluate_deal(
         reg = region if region in ("pt-pt", "es-es", "wt-wt") else "pt-pt"
         search_stats["calls"] += 1
         q_idx = search_stats["calls"]
-        results: list[dict] = []
-        source = "tavily"
+        cache_key = (query.lower(), reg)
 
-        if not tavily_state["disabled"]:
-            results, disable = search_tavily(http, query)
-            if disable:
-                tavily_state["disabled"] = True
+        if cache_key in web_cache:
+            source, enriched = web_cache[cache_key]
+            log.info(
+                "Pesquisa web [cache:%s|%s] '%s' -> %d resultados",
+                source,
+                reg,
+                query,
+                len(enriched),
+            )
+        else:
+            results: list[dict] = []
+            source = "tavily"
 
-        if not results:
-            source = "ddgs"
-            time.sleep(1.5)
-            try:
-                results = DDGS(timeout=10).text(
-                    query,
-                    region=reg,
-                    max_results=6,
-                    backend="auto",
+            if not tavily_state["disabled"]:
+                results, disable = search_tavily(http, query)
+                if disable:
+                    tavily_state["disabled"] = True
+
+            if not results:
+                source = "ddgs"
+                time.sleep(1.5)
+                try:
+                    results = DDGS(timeout=10).text(
+                        query,
+                        region=reg,
+                        max_results=6,
+                        backend="auto",
+                    )
+                except Exception as exc:
+                    log.warning("Erro na pesquisa ddgs (%s): %s", query, exc)
+                    search_stats["log_lines"].append(f"Q{q_idx} [{source}|{reg}]: {query} (erro)")
+                    return "Erro temporário na pesquisa web."
+
+            enriched = []
+            fetch_attempts = 0
+            for r in results[:6]:
+                title = r.get("title", "")
+                href = r.get("href", "")
+                body = r.get("body", "")
+                has_text_price = bool(PRICE_RE.search(f"{title} {body}"))
+                page_price = None
+                if fetch_attempts < 3 and href and not has_text_price:
+                    fetch_attempts += 1
+                    page_price = extract_page_price(http, href)
+                enriched.append(
+                    {
+                        "title": title,
+                        "href": href,
+                        "body": body,
+                        "page_price": page_price,
+                        "has_text_price": has_text_price,
+                    }
                 )
-            except Exception as exc:
-                log.warning("Erro na pesquisa ddgs (%s): %s", query, exc)
-                search_stats["log_lines"].append(f"Q{q_idx} [{source}|{reg}]: {query} (erro)")
-                return "Erro temporário na pesquisa web."
+            web_cache[cache_key] = (source, enriched)
+            log.info(
+                "Pesquisa web [%s|%s] '%s' -> %d resultados",
+                source,
+                reg,
+                query,
+                len(enriched),
+            )
 
-        if not results:
-            log.info("Pesquisa web [%s|%s] '%s' -> 0 resultados", source, reg, query)
+        if not enriched:
             search_stats["log_lines"].append(f"Q{q_idx} [{source}|{reg}]: {query} (0 res.)")
             return "Sem resultados encontrados para esta pesquisa."
 
-        search_stats["results"] += len(results)
+        search_stats["results"] += len(enriched)
         if source not in search_stats["sources"]:
             search_stats["sources"].append(source)
-        log.info("Pesquisa web [%s|%s] '%s' -> %d resultados", source, reg, query, len(results))
-        search_stats["log_lines"].append(f"Q{q_idx} [{source}|{reg}]: {query} ({len(results)} res.)")
+        search_stats["log_lines"].append(
+            f"Q{q_idx} [{source}|{reg}]: {query} ({len(enriched)} res.)"
+        )
 
         lines = []
         compact_lines = [f"Q{q_idx} [{source}|{reg}]: {query}"]
         priced_added = 0
         fallback_lines = []
-        fetch_attempts = 0
 
-        for idx, r in enumerate(results[:6]):
-            title = r.get("title", "")
-            href = r.get("href", "")
-            body = r.get("body", "")
+        for idx, r in enumerate(enriched):
+            title = r["title"]
+            href = r["href"]
+            body = r["body"]
+            page_price = r["page_price"]
+            has_text_price = r["has_text_price"]
             extra_price = ""
-            page_price = None
-            has_text_price = bool(PRICE_RE.search(f"{title} {body}"))
+            if page_price:
+                search_stats["jsonld_hits"] += 1
+                extra_price = f"\n  Preço extraído da página (JSON-LD/meta): {page_price}"
 
-            if fetch_attempts < 3 and href and not has_text_price:
-                fetch_attempts += 1
-                page_price = extract_page_price(http, href)
-                if page_price:
-                    search_stats["jsonld_hits"] += 1
-                    extra_price = f"\n  Preço extraído da página (JSON-LD/meta): {page_price}"
-
-            lines.append(f"- {title}\n  URL: {href}\n  Resumo: {body}{extra_price}")
+            body_for_model = extract_price_excerpt(body, 220) if gemma_mode else body
+            lines.append(f"- {title}\n  URL: {href}\n  Resumo: {body_for_model}{extra_price}")
 
             dom = urlparse(href).netloc.lower().removeprefix("www.") or "?"
             short_title = " ".join(title.split())[:75]
@@ -707,12 +789,14 @@ def evaluate_deal(
                     compact_lines.append(f"- {dom} | {short_title}{price_tag} | {excerpt}")
                     priced_added += 1
             elif len(fallback_lines) < 2:
-                fallback_lines.append(f"- {dom} | {short_title} | {extract_price_excerpt(body, 140)}")
+                fallback_lines.append(
+                    f"- {dom} | {short_title} | {extract_price_excerpt(body, 140)}"
+                )
 
         if priced_added == 0:
             compact_lines.extend(fallback_lines)
         compact_blocks.append("\n".join(compact_lines))
-        return "\n".join(lines)[:4500]
+        return "\n".join(lines)[:max_result_chars]
 
     prompt = f"""Atua como analista de preços rigoroso e cético para o mercado português (Amazon.es e retalho em Portugal).
 
@@ -770,8 +854,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
     if image_bytes:
         contents.append(types.Part.from_bytes(data=image_bytes, mime_type="image/jpeg"))
 
-    last_err = None
-    for attempt in range(3):
+    for attempt in range(2):
         search_stats["calls"] = 0
         search_stats["results"] = 0
         search_stats["sources"] = []
@@ -784,7 +867,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                 config=types.GenerateContentConfig(
                     tools=[pesquisar_web],
                     automatic_function_calling=types.AutomaticFunctionCallingConfig(
-                        maximum_remote_calls=3
+                        maximum_remote_calls=max_remote_calls
                     ),
                     temperature=0.1,
                 ),
@@ -793,7 +876,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
             verdict = parse_json_response((response.text or "").strip())
             compact_evidence = "\n\n".join(compact_blocks)[:2200]
             if not verdict:
-                return {"imperdivel": False}, compact_evidence, dict(search_stats)
+                return {"imperdivel": False}, compact_evidence, dict(search_stats), "ok"
 
             if search_stats["results"] == 0 and verdict.get("imperdivel"):
                 verdict["confianca"] = "baixa"
@@ -802,46 +885,123 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                 verdict["justificacao"] = (
                     f"{just} [Bloqueado: sem resultados externos na pesquisa web]".strip()
                 )
-            return verdict, compact_evidence, dict(search_stats)
+            return verdict, compact_evidence, dict(search_stats), "ok"
         except genai_errors.APIError as exc:
-            last_err = exc
+            if exc.code in (401, 403):
+                raise FatalAPIError(f"Erro autenticação API Gemini ({exc.code}): {exc}") from exc
+            if exc.code in (400, 404):
+                log.warning(
+                    "Modelo %s rejeitado (%s) na Etapa 1 — a saltar no pool.",
+                    model_name,
+                    exc.code,
+                )
+                return {}, "", dict(search_stats), "bad_model"
             if exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
-                if attempt < 2:
-                    wait_s = 15 * (attempt + 1)
-                    log.warning("Limite de quota (429). Nova tentativa em %ds...", wait_s)
-                    time.sleep(wait_s)
-                    continue
-                raise RateLimitReached(f"Quota esgotada após 3 tentativas: {last_err}") from exc
-            if exc.code in (500, 502, 503, 504):
-                if attempt < 2:
-                    wait_s = 8 if attempt == 0 else 15
+                if is_daily_quota_error(exc):
                     log.warning(
-                        "API Gemini indisponível (%s) na Etapa 1. Nova tentativa em %ds...",
-                        exc.code,
+                        "Quota diária (RPD) esgotada em %s — failover imediato e pausa até às 08:00.",
+                        model_name,
+                    )
+                    return {}, "", dict(search_stats), "daily_exhausted"
+                if attempt == 0:
+                    retry_s = parse_retry_delay_seconds(str(exc))
+                    wait_s = min(max(int(retry_s) + 2 if retry_s else 15, 5), 25)
+                    log.warning(
+                        "Limite temporário RPM/TPM (429) em %s. Nova tentativa em %ds...",
+                        model_name,
                         wait_s,
                     )
                     time.sleep(wait_s)
                     continue
-                raise RateLimitReached(
-                    f"API Gemini indisponível ({exc.code}) após 3 tentativas: {last_err}"
-                ) from exc
-            if exc.code in (400, 401, 403, 404):
-                raise FatalAPIError(f"Erro API Gemini ({exc.code}): {exc}") from exc
-            log.error("Erro API Gemini (%s): %s", exc.code, exc)
-            return {"imperdivel": False}, "", dict(search_stats)
-        except Exception as exc:
-            last_err = exc
-            if isinstance(exc, httpx.TimeoutException) or "timed out" in str(exc).lower():
-                if attempt < 2:
-                    wait_s = 8 if attempt == 0 else 15
-                    log.warning("Timeout na Etapa 1 (%s). Nova tentativa em %ds...", exc, wait_s)
-                    time.sleep(wait_s)
+                log.warning(
+                    "Limite temporário persistente (429) em %s — failover no pool.",
+                    model_name,
+                )
+                return {}, "", dict(search_stats), "rate_limited"
+            if exc.code in (500, 502, 503, 504):
+                if attempt == 0:
+                    log.warning(
+                        "API Gemini indisponível (%s) em %s. Nova tentativa em 8s...",
+                        exc.code,
+                        model_name,
+                    )
+                    time.sleep(8)
                     continue
-                raise RateLimitReached(f"Timeout na Etapa 1 após 3 tentativas: {last_err}") from exc
-            log.error("Erro inesperado na avaliação: %s", exc)
-            return {"imperdivel": False}, "", dict(search_stats)
+                log.warning(
+                    "Modelo %s indisponível (%s) na Etapa 1 — failover no pool.",
+                    model_name,
+                    exc.code,
+                )
+                return {}, "", dict(search_stats), "server_unavailable"
+            log.error("Erro API Gemini (%s) em %s: %s", exc.code, model_name, exc)
+            return {"imperdivel": False}, "", dict(search_stats), "other_error"
+        except Exception as exc:
+            if isinstance(exc, httpx.TimeoutException) or "timed out" in str(exc).lower():
+                if attempt == 0:
+                    log.warning("Timeout em %s na Etapa 1 (%s). Nova tentativa em 8s...", model_name, exc)
+                    time.sleep(8)
+                    continue
+                log.warning("Timeout persistente em %s na Etapa 1 — failover no pool.", model_name)
+                return {}, "", dict(search_stats), "server_unavailable"
+            log.error("Erro inesperado na avaliação (%s): %s", model_name, exc)
+            return {"imperdivel": False}, "", dict(search_stats), "other_error"
 
-    raise RateLimitReached(f"Falha transitória após 3 tentativas: {last_err}")
+    return {}, "", dict(search_stats), "server_unavailable"
+
+
+def evaluate_deal_with_pool(
+    client: genai.Client,
+    http: httpx.Client,
+    stage1_models: list[str],
+    state: dict,
+    disabled_stage1: set[str],
+    bad_stage1: set[str],
+    channel_name: str,
+    post: dict,
+    image_bytes: bytes | None,
+    final_url: str,
+    asin: str | None,
+    cfg: dict,
+    tavily_state: dict,
+) -> tuple[dict, str, dict, str]:
+    exhausted = state.setdefault("exhausted_models", {})
+    day_start_ts = get_gemini_day_start_ts()
+    web_cache: dict[tuple[str, str], tuple[str, list[dict]]] = {}
+
+    for model_name in stage1_models:
+        if model_name in disabled_stage1:
+            continue
+        if to_float(exhausted.get(model_name), 0.0) >= day_start_ts:
+            continue
+
+        verdict, compact_evidence, search_meta, err_kind = evaluate_deal_single(
+            client,
+            http,
+            model_name,
+            channel_name,
+            post,
+            image_bytes,
+            final_url,
+            asin,
+            cfg,
+            tavily_state,
+            web_cache,
+        )
+        if err_kind in ("ok", "other_error"):
+            return verdict, compact_evidence, search_meta, model_name
+
+        if err_kind == "daily_exhausted":
+            exhausted[model_name] = time.time()
+            disabled_stage1.add(model_name)
+        elif err_kind == "bad_model":
+            disabled_stage1.add(model_name)
+            bad_stage1.add(model_name)
+        else:
+            disabled_stage1.add(model_name)
+
+    if bad_stage1 and len(bad_stage1) >= len(stage1_models):
+        raise FatalAPIError("Todos os modelos da Etapa 1 foram rejeitados (400/404).")
+    raise RateLimitReached("Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução")
 
 
 def get_verifier_pools(cfg: dict) -> tuple[list[str], list[str], list[str]]:
@@ -1009,6 +1169,15 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
                 exc.code,
             )
             return {}, f"Erro {exc.code} ({verifier_model})", "bad_model"
+        if exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
+            if is_daily_quota_error(exc):
+                log.warning(
+                    "Quota diária (RPD) esgotada em %s — failover imediato e pausa até às 08:00.",
+                    verifier_model,
+                )
+                return {}, f"Quota diária esgotada ({verifier_model})", "daily_exhausted"
+            log.warning("Modelo %s com limite 429 — failover imediato.", verifier_model)
+            return {}, f"Indisponível 429 ({verifier_model})", "transient"
         if exc.code in (500, 502, 503, 504):
             log.warning(
                 "Modelo %s indisponível (%s) — failover imediato (sem descontar quota local).",
@@ -1035,6 +1204,7 @@ def verify_deals_with_pool(
     standard_cap = int(cfg.get("verifier_daily_cap", 16))
     fallback_cap = int(cfg.get("fallback_daily_cap", 300))
     usage = state.setdefault("verifier_usage", {})
+    exhausted = state.setdefault("exhausted_models", {})
     day_start_ts = get_gemini_day_start_ts()
     had_transient = False
     last_status = "Sem modelos disponíveis no pool"
@@ -1042,6 +1212,10 @@ def verify_deals_with_pool(
     for model_name in candidate_models:
         if model_name in disabled_verifiers:
             continue
+        if to_float(exhausted.get(model_name), 0.0) >= day_start_ts:
+            log.info("Pool: %s esgotado hoje (RPD) — a avançar.", model_name)
+            continue
+
         ts_list = [t for t in usage.get(model_name, []) if to_float(t, 0.0) >= day_start_ts]
         usage[model_name] = ts_list
         cap = fallback_cap if model_name in fallback_set else standard_cap
@@ -1058,6 +1232,11 @@ def verify_deals_with_pool(
         if err_kind == "bad_model":
             ts_list.pop()
             disabled_verifiers.add(model_name)
+        elif err_kind == "daily_exhausted":
+            ts_list.pop()
+            exhausted[model_name] = time.time()
+            disabled_verifiers.add(model_name)
+            had_transient = True
         elif err_kind == "server_unavailable":
             ts_list.pop()
             had_transient = True
@@ -1173,7 +1352,7 @@ def process_verify_group(
     state: dict,
     cfg: dict,
     disabled_verifiers: set[str],
-    stage1_model: str,
+    default_stage1_model: str,
     run_url: str,
     image_cache: dict[str, bytes],
 ) -> None:
@@ -1192,6 +1371,7 @@ def process_verify_group(
             pid = cand["post"]["id"]
             ch_name = cand["channel_name"]
             cooldown_key = cand["cooldown_key"]
+            used_stage1 = cand.get("stage1_model", default_stage1_model)
 
             if pid in results_by_id:
                 pending_verify.pop(pid, None)
@@ -1200,7 +1380,7 @@ def process_verify_group(
                 audited = results_by_id[pid]
                 if should_notify(audited, cfg):
                     send_deal_alert(
-                        http, cand, audited, audit_status, stage1_model, run_url, image_cache
+                        http, cand, audited, audit_status, used_stage1, run_url, image_cache
                     )
                     if cooldown_key:
                         alerted_items[cooldown_key] = time.time()
@@ -1263,6 +1443,7 @@ def main() -> None:
                 "evaluated_items": {},
                 "pending_verify": {},
                 "verifier_usage": {},
+                "exhausted_models": {},
             },
         )
 
@@ -1280,13 +1461,16 @@ def main() -> None:
         evaluated_items: dict = state.get("evaluated_items", {})
         pending_verify: dict = state.get("pending_verify", {})
         verifier_usage: dict = state.get("verifier_usage", {})
+        exhausted_models: dict = state.get("exhausted_models", {})
 
         alert_cooldown_s = cfg.get("item_cooldown_hours", cfg.get("asin_cooldown_hours", 24)) * 3600
         eval_cooldown_s = cfg.get("evaluated_cooldown_hours", 12) * 3600
         pending_max_s = to_float(cfg.get("pending_verify_max_hours", 2), 2.0) * 3600
         delay_s = to_float(cfg.get("request_delay_seconds", 5), 5.0)
-        stage1_model = cfg.get("model", "gemini-3.5-flash-lite")
+        gemma_delay_s = to_float(cfg.get("gemma_delay_seconds", 15), 15.0)
 
+        stage1_models = get_stage1_models(cfg)
+        default_stage1_model = stage1_models[0]
         priority_verifiers, standard_verifiers, fallback_verifiers = get_verifier_pools(cfg)
         has_verifiers = bool(priority_verifiers or standard_verifiers or fallback_verifiers)
         fallback_set = set(fallback_verifiers)
@@ -1306,10 +1490,26 @@ def main() -> None:
             for m, ts_list in verifier_usage.items()
             if isinstance(ts_list, list)
         }
+        exhausted_models = {
+            m: ts
+            for m, ts in exhausted_models.items()
+            if to_float(ts, 0.0) >= day_start_ts
+        }
         state["alerted_items"] = alerted_items
         state["evaluated_items"] = evaluated_items
         state["pending_verify"] = pending_verify
         state["verifier_usage"] = verifier_usage
+        state["exhausted_models"] = exhausted_models
+
+        pending_candidates: list[dict] = list(pending_verify.values())
+        available_stage1 = [m for m in stage1_models if m not in exhausted_models]
+        if not available_stage1 and not pending_candidates:
+            log.warning(
+                "Todos os modelos da Etapa 1 esgotados hoje (%s) — pausa automática até às 08:00.",
+                ", ".join(stage1_models),
+            )
+            save_state(state)
+            return
 
         client = genai.Client(
             api_key=GEMINI_API_KEY,
@@ -1319,125 +1519,176 @@ def main() -> None:
         if tavily_state["disabled"]:
             log.info("TAVILY_API_KEY não configurada — a usar ddgs.")
 
-        pending_candidates: list[dict] = list(pending_verify.values())
         if pending_candidates:
             log.info("Recuperados %d candidato(s) adiado(s) para 2.ª auditoria.", len(pending_candidates))
         evaluated_count = 0
+        last_stage1_model = ""
+        disabled_stage1: set[str] = set()
+        bad_stage1: set[str] = set()
         image_cache: dict[str, bytes] = {}
 
         try:
-            try:
-                for ch in channels:
-                    slug = ch["slug"].strip().lstrip("@")
-                    ch_name = ch.get("name", slug)
+            if not available_stage1:
+                log.warning("Etapa 1 em pausa (modelos esgotados hoje) — a correr apenas 2.ª auditoria.")
+            else:
+                try:
+                    for ch in channels:
+                        slug = ch["slug"].strip().lstrip("@")
+                        ch_name = ch.get("name", slug)
 
-                    try:
-                        posts = fetch_posts(http, ch)
-                    except Exception as exc:
-                        log.warning("Falha ao ler canal %s (%s): %s", ch_name, slug, exc)
-                        continue
-
-                    log.info("[%s] Encontradas %d publicações na pré-visualização.", ch_name, len(posts))
-
-                    if slug not in initialized_channels:
-                        for p in posts:
-                            if p["id"] not in seen_set:
-                                state["seen_ids"].append(p["id"])
-                                seen_set.add(p["id"])
-                        initialized_channels.append(slug)
-                        state["initialized_channels"] = initialized_channels
-                        log.info("[%s] Canal inicializado com %d posts.", ch_name, len(posts))
-                        continue
-
-                    new_posts = [p for p in posts if p["id"] not in seen_set]
-                    if not new_posts:
-                        log.info("[%s] Sem novas publicações.", ch_name)
-                        continue
-
-                    for post in new_posts:
-                        if not passes_local_filter(post["text"], ch):
-                            state["seen_ids"].append(post["id"])
-                            seen_set.add(post["id"])
-                            log.info("[%s] Ignorado (filtro local): %s", ch_name, post["id"])
+                        try:
+                            posts = fetch_posts(http, ch)
+                        except Exception as exc:
+                            log.warning("Falha ao ler canal %s (%s): %s", ch_name, slug, exc)
                             continue
 
-                        final_url, asin = resolve_final_url(http, post["url"])
-                        cooldown_key = make_cooldown_key(final_url, asin)
+                        log.info("[%s] Encontradas %d publicações na pré-visualização.", ch_name, len(posts))
 
-                        if cooldown_key and cooldown_key in alerted_items:
-                            state["seen_ids"].append(post["id"])
-                            seen_set.add(post["id"])
-                            log.info("[%s] Ignorado (cooldown alerta %s): %s", ch_name, cooldown_key, post["id"])
+                        if slug not in initialized_channels:
+                            for p in posts:
+                                if p["id"] not in seen_set:
+                                    state["seen_ids"].append(p["id"])
+                                    seen_set.add(p["id"])
+                            initialized_channels.append(slug)
+                            state["initialized_channels"] = initialized_channels
+                            log.info("[%s] Canal inicializado com %d posts.", ch_name, len(posts))
                             continue
 
-                        if cooldown_key and cooldown_key in evaluated_items:
-                            state["seen_ids"].append(post["id"])
-                            seen_set.add(post["id"])
-                            log.info("[%s] Ignorado (já avaliado %s): %s", ch_name, cooldown_key, post["id"])
+                        new_posts = [p for p in posts if p["id"] not in seen_set]
+                        if not new_posts:
+                            log.info("[%s] Sem novas publicações.", ch_name)
                             continue
 
-                        if evaluated_count > 0 and delay_s > 0:
-                            time.sleep(delay_s)
+                        for post in new_posts:
+                            if not passes_local_filter(post["text"], ch):
+                                state["seen_ids"].append(post["id"])
+                                seen_set.add(post["id"])
+                                log.info("[%s] Ignorado (filtro local): %s", ch_name, post["id"])
+                                continue
 
-                        log.info("[%s] A avaliar %s (ASIN=%s)...", ch_name, post["id"], asin or "-")
-                        image_bytes = fetch_image_bytes(http, post["image_url"])
-                        if image_bytes:
-                            image_cache[post["id"]] = image_bytes
+                            if is_amazon_own_brand(post["text"]):
+                                state["seen_ids"].append(post["id"])
+                                seen_set.add(post["id"])
+                                log.info("[%s] Ignorado (marca exclusiva Amazon): %s", ch_name, post["id"])
+                                continue
 
-                        verdict, compact_evidence, search_meta = evaluate_deal(
-                            client, http, ch_name, post, image_bytes, final_url, asin, cfg, tavily_state
-                        )
-                        evaluated_count += 1
+                            final_url, asin = resolve_final_url(http, post["url"])
+                            cooldown_key = make_cooldown_key(final_url, asin)
 
-                        state["seen_ids"].append(post["id"])
-                        seen_set.add(post["id"])
-                        if cooldown_key:
-                            state["evaluated_items"][cooldown_key] = time.time()
+                            if cooldown_key and cooldown_key in alerted_items:
+                                state["seen_ids"].append(post["id"])
+                                seen_set.add(post["id"])
+                                log.info("[%s] Ignorado (cooldown alerta %s): %s", ch_name, cooldown_key, post["id"])
+                                continue
 
-                        if apply_median_gate(verdict, cfg):
-                            cand = {
-                                "channel_name": ch_name,
-                                "post": {
-                                    "id": post["id"],
-                                    "text": post["text"],
-                                    "url": post["url"],
-                                    "image_url": post["image_url"],
-                                    "tg_url": post["tg_url"],
-                                },
-                                "final_url": final_url,
-                                "asin": asin,
-                                "cooldown_key": cooldown_key,
-                                "stage1_verdict": dict(verdict),
-                                "compact_evidence": compact_evidence,
-                                "search_meta": search_meta,
-                                "retries": 0,
-                                "ts": time.time(),
-                            }
-                            if has_verifiers:
-                                pending_candidates.append(cand)
-                                log.info(
-                                    "[%s] Candidato aprovado no crivo Python (%s EUR vs mediana %s EUR, -%s%%) -> fila 2.ª auditoria.",
-                                    ch_name,
-                                    verdict.get("preco_promo_eur"),
-                                    verdict.get("preco_mercado_habitual_eur"),
-                                    verdict.get("desconto_real_pct"),
-                                )
-                            else:
-                                send_deal_alert(
-                                    http, cand, verdict, f"Etapa 1 ({stage1_model})", stage1_model, run_url, image_cache
-                                )
-                                if cooldown_key:
-                                    state["alerted_items"][cooldown_key] = time.time()
-                        else:
-                            log.info(
-                                "[%s] Rejeitado (%s): %s — %s",
-                                ch_name,
-                                verdict.get("confianca", "?"),
-                                verdict.get("produto", "?"),
-                                verdict.get("justificacao", ""),
+                            if cooldown_key and cooldown_key in evaluated_items:
+                                state["seen_ids"].append(post["id"])
+                                seen_set.add(post["id"])
+                                log.info("[%s] Ignorado (já avaliado %s): %s", ch_name, cooldown_key, post["id"])
+                                continue
+
+                            next_model = next(
+                                (
+                                    m
+                                    for m in stage1_models
+                                    if m not in disabled_stage1
+                                    and to_float(exhausted_models.get(m), 0.0) < day_start_ts
+                                ),
+                                None,
                             )
-            except RateLimitReached as exc:
-                log.warning("%s — progresso guardado; restantes posts ficam para a próxima execução.", exc)
+                            if not next_model:
+                                raise RateLimitReached("Sem modelos disponíveis na Etapa 1")
+
+                            if evaluated_count > 0:
+                                needed_delay = (
+                                    max(delay_s, gemma_delay_s)
+                                    if is_gemma_model(next_model) or is_gemma_model(last_stage1_model)
+                                    else delay_s
+                                )
+                                if needed_delay > 0:
+                                    time.sleep(needed_delay)
+
+                            log.info(
+                                "[%s] A avaliar %s (ASIN=%s, modelo=%s)...",
+                                ch_name,
+                                post["id"],
+                                asin or "-",
+                                next_model,
+                            )
+                            image_bytes = fetch_image_bytes(http, post["image_url"])
+                            if image_bytes:
+                                image_cache[post["id"]] = image_bytes
+
+                            verdict, compact_evidence, search_meta, used_model = evaluate_deal_with_pool(
+                                client,
+                                http,
+                                stage1_models,
+                                state,
+                                disabled_stage1,
+                                bad_stage1,
+                                ch_name,
+                                post,
+                                image_bytes,
+                                final_url,
+                                asin,
+                                cfg,
+                                tavily_state,
+                            )
+                            evaluated_count += 1
+                            last_stage1_model = used_model
+
+                            state["seen_ids"].append(post["id"])
+                            seen_set.add(post["id"])
+                            if cooldown_key:
+                                state["evaluated_items"][cooldown_key] = time.time()
+
+                            if apply_median_gate(verdict, cfg):
+                                cand = {
+                                    "channel_name": ch_name,
+                                    "stage1_model": used_model,
+                                    "post": {
+                                        "id": post["id"],
+                                        "text": post["text"],
+                                        "url": post["url"],
+                                        "image_url": post["image_url"],
+                                        "tg_url": post["tg_url"],
+                                    },
+                                    "final_url": final_url,
+                                    "asin": asin,
+                                    "cooldown_key": cooldown_key,
+                                    "stage1_verdict": dict(verdict),
+                                    "compact_evidence": compact_evidence,
+                                    "search_meta": search_meta,
+                                    "retries": 0,
+                                    "ts": time.time(),
+                                }
+                                if has_verifiers:
+                                    pending_candidates.append(cand)
+                                    log.info(
+                                        "[%s] Candidato aprovado no crivo Python (%s EUR vs mediana %s EUR, -%s%%, %s) -> fila 2.ª auditoria.",
+                                        ch_name,
+                                        verdict.get("preco_promo_eur"),
+                                        verdict.get("preco_mercado_habitual_eur"),
+                                        verdict.get("desconto_real_pct"),
+                                        used_model,
+                                    )
+                                else:
+                                    send_deal_alert(
+                                        http, cand, verdict, f"Etapa 1 ({used_model})", used_model, run_url, image_cache
+                                    )
+                                    if cooldown_key:
+                                        state["alerted_items"][cooldown_key] = time.time()
+                            else:
+                                log.info(
+                                    "[%s] Rejeitado (%s | %s): %s — %s",
+                                    ch_name,
+                                    used_model,
+                                    verdict.get("confianca", "?"),
+                                    verdict.get("produto", "?"),
+                                    verdict.get("justificacao", ""),
+                                )
+                except RateLimitReached as exc:
+                    log.warning("%s — progresso guardado; restantes posts ficam para a próxima execução.", exc)
 
             if has_verifiers and pending_candidates:
                 disabled_verifiers: set[str] = set()
@@ -1448,13 +1699,13 @@ def main() -> None:
                     prio_chain = list(dict.fromkeys(priority_verifiers + standard_verifiers + fallback_verifiers))
                     process_verify_group(
                         client, http, priority_group, prio_chain, fallback_set,
-                        state, cfg, disabled_verifiers, stage1_model, run_url, image_cache
+                        state, cfg, disabled_verifiers, default_stage1_model, run_url, image_cache
                     )
                 if standard_group:
                     std_chain = list(dict.fromkeys((standard_verifiers + fallback_verifiers) or priority_verifiers))
                     process_verify_group(
                         client, http, standard_group, std_chain, fallback_set,
-                        state, cfg, disabled_verifiers, stage1_model, run_url, image_cache
+                        state, cfg, disabled_verifiers, default_stage1_model, run_url, image_cache
                     )
         except FatalAPIError as exc:
             log.error("%s", exc)
