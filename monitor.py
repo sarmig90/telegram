@@ -38,8 +38,43 @@ ASIN_RE = re.compile(r"/(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?]|$)", re.IGNORECA
 PRICE_RE = re.compile(r"(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b)", re.IGNORECASE)
 SEARCH_OP_RE = re.compile(r"\b(?:site|inurl|intitle|filetype):[^\s]+", re.IGNORECASE)
 BARE_SITE_RE = re.compile(r"\bsite\b", re.IGNORECASE)
-SEARCH_BOOL_RE = re.compile(r"\b(?:OR|AND)\b")
+SEARCH_BOOL_RE = re.compile(r"(?<=\s)(?:OR|AND)(?=\s)")
 ASIN_TOKEN_RE = re.compile(r"\bB0[A-Z0-9]{8}\b")
+URL_RE = re.compile(r"https?://\S+", re.IGNORECASE)
+HASHTAG_RE = re.compile(r"#\S+")
+PAREN_PROMO_RE = re.compile(
+    r"\([^)]*(?:€|eur\b|%|antes|pvpr|cup[aã]o|m[ií]nimo|desconto|poupe)[^)]*\)",
+    re.IGNORECASE,
+)
+PRICE_PHRASE_RE = re.compile(
+    r"(?:\b(?:agora|antes|pvpr|pre[çc]o|desde|por|s[óo]|apenas|de)\s*[:\-]?\s*)?"
+    r"(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b)",
+    re.IGNORECASE,
+)
+PCT_RE = re.compile(r"[-–—]?\s*\d+(?:[.,]\d+)?\s*%")
+PROMO_BOILERPLATE_RE = re.compile(
+    r"\b(?:"
+    r"m[ií]nimo\s+hist[óo]rico|"
+    r"(?:novo|pre[çc]o)\s+m[ií]nimo|"
+    r"alerta\s+de\s+(?:pre[çc]o|achado|promo(?:[çc][ãa]o)?)|"
+    r"erro\s+de\s+pre[çc]o|"
+    r"baixa\s+de\s+pre[çc]o|"
+    r"flash\s+sale|oferta\s+flash|super\s+pre[çc]o|super\s+desconto|desconto\s+direto|mega\s+desconto|"
+    r"exclusivo\s+com\s+cup[ãa]o|aplica(?:r)?\s+(?:o\s+)?cup[ãa]o|usa(?:r)?\s+(?:o\s+)?cup[ãa]o|"
+    r"com\s+cup[ãa]o|c[óo]digo\s+de\s+desconto|"
+    r"poupa\s+na\s+2[ªa.]?\s+unidade|leva\s+\d+\s*,?\s*paga\s+\d+|subscreva\s+e\s+poupe|"
+    r"de\s+desconto|em\s+promo[çc][ãa]o|imperd[íi]vel|oportunidade|destaque|top\s+vendas|"
+    r"achado\s+do\s+dia|chollo|envio\s+gr[áa]tis|portes\s+gr[áa]tis|"
+    r"(?:na|no|em)\s+(?:amazon(?:\.es)?|worten|fnac|pcdiga|radio\s*popular|el\s+corte\s+ingl[êe]s|mediamarkt)|"
+    r"ver\s+oferta|ver\s+promo[çc][ãa]o|comprar\s+aqui|link\s+direto"
+    r")\b",
+    re.IGNORECASE,
+)
+PROMO_ONLY_LINE_RE = re.compile(
+    r"^(?:agora|antes|pvpr|pre[çc]o|cup[ãa]o|c[óo]digo|link|comprar|m[ií]nimo|bug|erro|"
+    r"promo[çc][ãa]o|oferta|desconto|s[óo]|apenas|corre|aproveita|amazon|worten|fnac|pcdiga)$",
+    re.IGNORECASE,
+)
 AMAZON_OWN_BRAND_RE = re.compile(
     r"\b(?:amazon\s*basics|amazon\s*essentials|amazon\s*commercial|amazon\s*aware|"
     r"solimo|happy\s*belly|by\s*amazon|eono|marca\s*amazon|amazon\s*brand)\b",
@@ -80,6 +115,16 @@ SKIP_PRICE_TLDS = (
     ".com.ar",
     ".com.co",
     ".cl",
+    ".hu",
+    ".pl",
+    ".cz",
+    ".ro",
+    ".ch",
+    ".co.uk",
+    ".se",
+    ".dk",
+    ".no",
+    ".bg",
 )
 HEADERS = {
     "User-Agent": (
@@ -168,6 +213,56 @@ def sanitize_search_query(query: str) -> str:
     q = q.replace('"', " ")
     q = re.sub(r"\s+", " ", q).strip()
     return q or query.strip()
+
+
+def _clean_query_line(line: str) -> list[str]:
+    s = URL_RE.sub(" ", line)
+    s = HASHTAG_RE.sub(" ", s)
+    s = PAREN_PROMO_RE.sub(" ", s)
+    s = PRICE_PHRASE_RE.sub(" ", s)
+    s = PCT_RE.sub(" ", s)
+    s = PROMO_BOILERPLATE_RE.sub(" ", s)
+    s = re.sub(r"[^\w\s\-'.+/]", " ", s).replace("_", " ")
+    s = re.sub(r"(?:^|\s)[.\-+/']+(?=\s|$)", " ", s)
+    words = [w.strip(".-+/") for w in s.split()]
+    words = [w for w in words if w and not PROMO_ONLY_LINE_RE.match(w)]
+    return words
+
+
+def build_search_queries(post_text: str) -> tuple[str, str]:
+    collected: list[str] = []
+    for raw_line in post_text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        words = _clean_query_line(line)
+        if not words:
+            continue
+        if not collected:
+            collected.extend(words)
+            if len(collected) >= 3:
+                break
+        else:
+            collected.extend(words)
+            break
+
+    if not collected:
+        collected = _clean_query_line(post_text)
+
+    if not collected:
+        fallback_clean = re.sub(r"[^\w\s\-]", " ", URL_RE.sub(" ", post_text))
+        collected = [w for w in fallback_clean.split() if w][:8]
+
+    primary_words = collected[:10]
+    primary_core = " ".join(primary_words).strip()
+    primary = sanitize_search_query(f"{primary_core} preço Portugal Espanha") if primary_core else ""
+
+    short = ""
+    if len(primary_words) > 5:
+        short_core = " ".join(primary_words[:5]).strip()
+        short = sanitize_search_query(f"{short_core} preço")
+
+    return primary, short
 
 
 def utf16_len(text: str) -> int:
@@ -309,6 +404,8 @@ def fetch_posts(http: httpx.Client, channel_cfg: dict) -> list[dict]:
     ignore_domains = [d.lower() for d in channel_cfg.get("ignore_link_domains", []) if d]
 
     def is_ignored_link(href: str) -> bool:
+        if not _valid_http_url(href):
+            return True
         low = href.lower()
         if "t.me/" in low:
             return True
@@ -329,7 +426,11 @@ def fetch_posts(http: httpx.Client, channel_cfg: dict) -> list[dict]:
         if not text:
             continue
 
-        links = [a["href"] for a in msg.select("div.tgme_widget_message_text a[href]")]
+        links = [
+            a["href"].strip()
+            for a in msg.select("div.tgme_widget_message_text a[href]")
+            if _valid_http_url(a["href"].strip())
+        ]
         deal_url = next(
             (u for u in links if not is_ignored_link(u)),
             links[0] if links else "",
@@ -383,7 +484,7 @@ def is_amazon_own_brand(text: str) -> bool:
 
 
 def resolve_final_url(http: httpx.Client, url: str) -> tuple[str, str | None]:
-    if not url:
+    if not _valid_http_url(url):
         return "", None
     final_url = url
     try:
@@ -567,6 +668,134 @@ def search_tavily(http: httpx.Client, query: str) -> tuple[list[dict], bool]:
         return [], False
 
 
+def run_web_search(
+    http: httpx.Client,
+    post_text: str,
+    tavily_state: dict,
+) -> tuple[list[dict], str, dict]:
+    primary_query, short_query = build_search_queries(post_text)
+    search_stats: dict = {
+        "calls": 0,
+        "results": 0,
+        "sources": [],
+        "jsonld_hits": 0,
+        "had_error": False,
+        "queries": [],
+    }
+    if not primary_query:
+        return [], "", search_stats
+
+    queries_to_try = [primary_query]
+    if short_query and short_query.lower() != primary_query.lower():
+        queries_to_try.append(short_query)
+
+    enriched: list[dict] = []
+    compact_lines: list[str] = []
+
+    for q_idx, query in enumerate(queries_to_try, start=1):
+        search_stats["calls"] += 1
+        search_stats["queries"].append(query)
+        results: list[dict] = []
+        source = "tavily"
+
+        if not tavily_state["disabled"]:
+            results, disable = search_tavily(http, query)
+            if disable:
+                tavily_state["disabled"] = True
+
+        if not results:
+            source = "ddgs"
+            time.sleep(1.5)
+            try:
+                results = DDGS(timeout=10).text(
+                    query,
+                    region="pt-pt",
+                    max_results=6,
+                    backend="auto",
+                )
+            except Exception as exc:
+                log.warning("Erro na pesquisa ddgs (%s): %s", query, exc)
+                search_stats["had_error"] = True
+                continue
+
+        log.info("Pesquisa web [%s] '%s' -> %d resultados", source, query, len(results))
+        if not results:
+            continue
+
+        if source not in search_stats["sources"]:
+            search_stats["sources"].append(source)
+        compact_lines.append(f"Q{q_idx} [{source}]: {query}")
+        fetch_attempts = 0
+        priced_added = 0
+        fallback_lines = []
+
+        for r in results[:6]:
+            title = r.get("title", "")
+            href = r.get("href", "")
+            body = r.get("body", "")
+            has_text_price = bool(PRICE_RE.search(f"{title} {body}"))
+            page_price = None
+            if fetch_attempts < 3 and href and not has_text_price:
+                fetch_attempts += 1
+                page_price = extract_page_price(http, href)
+                if page_price:
+                    search_stats["jsonld_hits"] += 1
+
+            enriched.append(
+                {
+                    "title": title,
+                    "href": href,
+                    "body": body,
+                    "page_price": page_price,
+                    "has_text_price": has_text_price,
+                }
+            )
+
+            dom = urlparse(href).netloc.lower().removeprefix("www.") or "?"
+            short_title = " ".join(title.split())[:75]
+            if page_price:
+                price_tag = f" [JSON-LD: {page_price}]"
+            else:
+                found_prices = list(dict.fromkeys(PRICE_RE.findall(f"{title} {body}")))[:3]
+                price_tag = f" [{', '.join(found_prices)}]" if found_prices else ""
+
+            if page_price or has_text_price:
+                if priced_added < 5:
+                    excerpt = extract_price_excerpt(body, 220)
+                    compact_lines.append(f"- {dom} | {short_title}{price_tag} | {excerpt}")
+                    priced_added += 1
+            elif len(fallback_lines) < 2:
+                fallback_lines.append(
+                    f"- {dom} | {short_title} | {extract_price_excerpt(body, 140)}"
+                )
+
+        if priced_added == 0:
+            compact_lines.extend(fallback_lines)
+        search_stats["results"] = len(enriched)
+        break
+
+    return enriched, "\n".join(compact_lines)[:2200], search_stats
+
+
+def format_evidence_for_model(
+    enriched: list[dict],
+    queries: list[str],
+    gemma_mode: bool,
+) -> str:
+    max_chars = 2200 if gemma_mode else 4500
+    header = f"Pesquisa executada: {queries[-1]}\n" if queries else ""
+    lines: list[str] = []
+    for r in enriched:
+        body_text = extract_price_excerpt(r["body"], 220) if gemma_mode else r["body"][:500]
+        extra = (
+            f"\n  Preço extraído da página (JSON-LD/meta): {r['page_price']}"
+            if r.get("page_price")
+            else ""
+        )
+        lines.append(f"- {r['title']}\n  URL: {r['href']}\n  Resumo: {body_text}{extra}")
+    return (header + "\n".join(lines))[:max_chars]
+
+
 def should_notify(verdict: dict, cfg: dict) -> bool:
     if not verdict.get("imperdivel"):
         return False
@@ -641,168 +870,24 @@ def apply_median_gate(verdict: dict, cfg: dict) -> bool:
 
 def evaluate_deal_single(
     client: genai.Client,
-    http: httpx.Client,
     model_name: str,
     channel_name: str,
     post: dict,
     image_bytes: bytes | None,
     final_url: str,
     asin: str | None,
+    enriched_results: list[dict],
+    search_meta: dict,
     cfg: dict,
-    tavily_state: dict,
-    web_cache: dict[tuple[str, str], tuple[str, list[dict]]],
     stage1_deadline: float,
-) -> tuple[dict, str, dict, str]:
+) -> tuple[dict, str]:
     min_disc = cfg.get("min_real_discount_pct", 30)
     hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
     max_price = cfg.get("max_price_eur", 1500)
     gemma_mode = is_gemma_model(model_name)
-    max_result_chars = 2200 if gemma_mode else 4500
-    max_remote_calls = 2 if gemma_mode else 3
-
-    search_stats: dict = {
-        "calls": 0,
-        "results": 0,
-        "sources": [],
-        "jsonld_hits": 0,
-        "log_lines": [],
-    }
-    compact_blocks: list[str] = []
-
-    def pesquisar_web(query: str, region: str) -> str:
-        """Pesquisa preços reais e histórico de mercado na web em Portugal e Espanha.
-
-        Args:
-            query: Marca + modelo/referência comercial + termos de preço em texto simples (ex.: Sony WH-1000XM5 preco Portugal KuantoKusta). NUNCA uses códigos ASIN (B0...), aspas nem operadores site:.
-            region: Código de região: 'pt-pt' para Portugal, 'es-es' para Espanha ou 'wt-wt' global.
-        """
-        raw_query = query
-        query = sanitize_search_query(raw_query)
-        if query != raw_query.strip():
-            log.info("Query sanitizada: '%s' -> '%s'", raw_query, query)
-
-        reg = region if region in ("pt-pt", "es-es", "wt-wt") else "pt-pt"
-        search_stats["calls"] += 1
-        q_idx = search_stats["calls"]
-        cache_key = (query.lower(), reg)
-
-        if cache_key in web_cache:
-            source, enriched = web_cache[cache_key]
-            log.info(
-                "Pesquisa web [cache:%s|%s] '%s' -> %d resultados",
-                source,
-                reg,
-                query,
-                len(enriched),
-            )
-        else:
-            results: list[dict] = []
-            source = "tavily"
-
-            if not tavily_state["disabled"]:
-                results, disable = search_tavily(http, query)
-                if disable:
-                    tavily_state["disabled"] = True
-
-            if not results:
-                source = "ddgs"
-                time.sleep(1.5)
-                try:
-                    results = DDGS(timeout=10).text(
-                        query,
-                        region=reg,
-                        max_results=6,
-                        backend="auto",
-                    )
-                except Exception as exc:
-                    log.warning("Erro na pesquisa ddgs (%s): %s", query, exc)
-                    search_stats["log_lines"].append(f"Q{q_idx} [{source}|{reg}]: {query} (erro)")
-                    return "Erro temporário na pesquisa web."
-
-            enriched = []
-            fetch_attempts = 0
-            for r in results[:6]:
-                title = r.get("title", "")
-                href = r.get("href", "")
-                body = r.get("body", "")
-                has_text_price = bool(PRICE_RE.search(f"{title} {body}"))
-                page_price = None
-                if fetch_attempts < 3 and href and not has_text_price:
-                    fetch_attempts += 1
-                    page_price = extract_page_price(http, href)
-                enriched.append(
-                    {
-                        "title": title,
-                        "href": href,
-                        "body": body,
-                        "page_price": page_price,
-                        "has_text_price": has_text_price,
-                    }
-                )
-            web_cache[cache_key] = (source, enriched)
-            log.info(
-                "Pesquisa web [%s|%s] '%s' -> %d resultados",
-                source,
-                reg,
-                query,
-                len(enriched),
-            )
-
-        if not enriched:
-            search_stats["log_lines"].append(f"Q{q_idx} [{source}|{reg}]: {query} (0 res.)")
-            return "Sem resultados encontrados para esta pesquisa."
-
-        search_stats["results"] += len(enriched)
-        if source not in search_stats["sources"]:
-            search_stats["sources"].append(source)
-        search_stats["log_lines"].append(
-            f"Q{q_idx} [{source}|{reg}]: {query} ({len(enriched)} res.)"
-        )
-
-        lines = []
-        compact_lines = [f"Q{q_idx} [{source}|{reg}]: {query}"]
-        priced_added = 0
-        fallback_lines = []
-
-        for idx, r in enumerate(enriched):
-            title = r["title"]
-            href = r["href"]
-            body = r["body"]
-            page_price = r["page_price"]
-            has_text_price = r["has_text_price"]
-            extra_price = ""
-            if page_price:
-                search_stats["jsonld_hits"] += 1
-                extra_price = f"\n  Preço extraído da página (JSON-LD/meta): {page_price}"
-
-            body_for_model = extract_price_excerpt(body, 220) if gemma_mode else body
-            lines.append(f"- {title}\n  URL: {href}\n  Resumo: {body_for_model}{extra_price}")
-
-            dom = urlparse(href).netloc.lower().removeprefix("www.") or "?"
-            short_title = " ".join(title.split())[:75]
-            if page_price:
-                price_tag = f" [JSON-LD: {page_price}]"
-            else:
-                found_prices = list(dict.fromkeys(PRICE_RE.findall(f"{title} {body}")))[:3]
-                price_tag = f" [{', '.join(found_prices)}]" if found_prices else ""
-
-            if idx < 4:
-                search_stats["log_lines"].append(f"- {dom}: {short_title[:65]}{price_tag}")
-
-            if page_price or has_text_price:
-                if priced_added < 5:
-                    excerpt = extract_price_excerpt(body, 220)
-                    compact_lines.append(f"- {dom} | {short_title}{price_tag} | {excerpt}")
-                    priced_added += 1
-            elif len(fallback_lines) < 2:
-                fallback_lines.append(
-                    f"- {dom} | {short_title} | {extract_price_excerpt(body, 140)}"
-                )
-
-        if priced_added == 0:
-            compact_lines.extend(fallback_lines)
-        compact_blocks.append("\n".join(compact_lines))
-        return "\n".join(lines)[:max_result_chars]
+    evidence_text = format_evidence_for_model(
+        enriched_results, search_meta.get("queries", []), gemma_mode
+    )
 
     prompt = f"""Atua como analista de preços rigoroso e cético para o mercado português (Amazon.es e retalho em Portugal).
 
@@ -812,27 +897,22 @@ Publicação do canal {channel_name}:
 URL resolvido: {final_url}
 ASIN Amazon.es (apenas referência interna): {asin or 'N/A'}
 
+Evidência de pesquisa web (resultados externos):
+{evidence_text}
+
 Protocolo obrigatório de auditoria:
 1. Produto, quantidade e preço promocional real (base de comparação uniforme):
    - Identifica marca, nome comercial, referência/modelo exato e a quantidade total exigida pela oferta (unidade, pack ou compra múltipla — ex.: "leve 2", "2.ª unidade a -50%", ml, g, cápsulas).
    - Define `preco_promo_eur` como o custo TOTAL real da compra exigida pela oferta (incluindo cupões, descontos diretos, Subscreva e Poupe ou soma das N unidades obrigatórias).
    - Ofertas com Subscreva e Poupe (cancelável após envio) e compras múltiplas são válidas, desde que o desconto real cumpra os critérios e a exigência fique explícita em `condicoes`.
-2. Pré-filtro anti-desperdício (ANTES de chamar `pesquisar_web`):
-   - Rejeita diretamente SEM chamar `pesquisar_web` APENAS se for inequivocamente:
-     a) marca própria exclusiva da Amazon (Amazon Basics, Amazon Essentials, Amazon Commercial, Eono, Umi, Solimo, Happy Belly, by Amazon), pois não tem retalhistas externos independentes; ou
-     b) marca claramente genérica/desconhecida exclusiva de dropshipping Amazon sem presença comercial fora da Amazon (ex.: roupa, luzes LED ou acessórios sem marca reconhecível).
-   - REGRA DE SEGURANÇA: na mínima dúvida se a marca existe fora da Amazon (mesmo marcas menos conhecidas de tecnologia, calçado, desporto, ferramentas, cosmética ou casa), chama SEMPRE `pesquisar_web`.
-3. Pesquisa com `pesquisar_web` (para todas as restantes marcas):
-   - Faz 1 pesquisa direta e bem focada (máximo 2 chamadas apenas se a 1.ª não devolver preços claros) em texto simples com marca + modelo/referência comercial + preço Portugal ou Espanha.
-   - NUNCA uses códigos ASIN (B0...), aspas nem operadores site:.
+2. Validação da marca e dos preços externos (`precos_mercado_encontrados`):
+   - Rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem presença comercial em retalhistas independentes.
    - É PROIBIDO usar o PVPR/preço riscado do post como referência de mercado.
+   - Preenche `precos_mercado_encontrados` APENAS com preços reais efetivamente presentes na "Evidência de pesquisa web" acima para o MESMO produto/modelo em lojas ou comparadores distintos (mínimo 2 fontes independentes para aprovar). Não inventes preços nem incluas o preço promocional da oferta.
+   - Normalização obrigatória de quantidade: cada `preco_eur` em `precos_mercado_encontrados` TEM de corresponder exatamente à MESMA quantidade/volume total usada em `preco_promo_eur` (ex.: se a oferta obriga a comprar 2 unidades e a loja externa vende 1 unidade a 18 EUR, regista 36.0 EUR e indica "2x 18 EUR" em `fontes`).
    - Em consumíveis/perfumes/alimentação, valida o preço por unidade/litro/kg/dose face a formatos normais em Portugal.
-4. Registo obrigatório de preços externos (`precos_mercado_encontrados`) NA MESMA BASE DE QUANTIDADE:
-   - Preenche `precos_mercado_encontrados` APENAS com preços reais efetivamente observados nos resultados de `pesquisar_web` para o MESMO produto/modelo em lojas ou comparadores distintos (mínimo 2 fontes independentes para aprovar). Não incluas o preço promocional da oferta nem o PVPR riscado.
-   - Normalização obrigatória de quantidade: cada `preco_eur` em `precos_mercado_encontrados` TEM de corresponder exatamente à MESMA quantidade/volume total usada em `preco_promo_eur`. Exemplos: se a oferta obriga a comprar 2 unidades (total em `preco_promo_eur`) e uma loja externa vende 1 unidade a 18 EUR, regista 36.0 EUR nessa loja (e indica "2x 18 EUR" em `fontes`); se a oferta é um pack de 100 cápsulas e a loja vende 50 cápsulas a 12 EUR, regista 24.0 EUR. NUNCA mistures preço total do pack/compra múltipla com preço unitário.
-5. Auditoria de qualidade e decisão final (critério estritamente percentual):
-   - Rejeita marcas genéricas desconhecidas da Amazon cujo desconto resulta apenas de preço base inflacionado.
-   - Define "confianca": "alta" APENAS se houver >= 2 preços reais independentes normalizados na mesma base de quantidade.
+3. Decisão final (critério estritamente percentual):
+   - Define "confianca": "alta" APENAS se houver >= 2 preços reais independentes na evidência acima para o mesmo produto/modelo, normalizados na mesma base de quantidade.
    - Define "minimo_historico_real": true APENAS se os dados provarem preço abaixo do mínimo habitual numa marca reconhecida.
    - Define "imperdivel": true APENAS se o preço for <= {max_price} EUR e cumprir uma destas vias face à mediana dos preços encontrados:
      a) desconto real >= {min_disc}%;
@@ -861,38 +941,17 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
         contents.append(types.Part.from_bytes(data=image_bytes, mime_type="image/jpeg"))
 
     for attempt in range(2):
-        search_stats["calls"] = 0
-        search_stats["results"] = 0
-        search_stats["sources"] = []
-        search_stats["jsonld_hits"] = 0
-        search_stats["log_lines"] = []
-        compact_blocks.clear()
         call_start = time.monotonic()
         try:
-            chat = client.chats.create(
+            response = client.models.generate_content(
                 model=model_name,
-                config=types.GenerateContentConfig(
-                    tools=[pesquisar_web],
-                    automatic_function_calling=types.AutomaticFunctionCallingConfig(
-                        maximum_remote_calls=max_remote_calls
-                    ),
-                    temperature=0.1,
-                ),
+                contents=contents,
+                config=types.GenerateContentConfig(temperature=0.1),
             )
-            response = chat.send_message(contents)
             verdict = parse_json_response((response.text or "").strip())
-            compact_evidence = "\n\n".join(compact_blocks)[:2200]
             if not verdict:
-                return {"imperdivel": False}, compact_evidence, dict(search_stats), "ok"
-
-            if search_stats["results"] == 0 and verdict.get("imperdivel"):
-                verdict["confianca"] = "baixa"
-                verdict["imperdivel"] = False
-                just = verdict.get("justificacao", "")
-                verdict["justificacao"] = (
-                    f"{just} [Bloqueado: sem resultados externos na pesquisa web]".strip()
-                )
-            return verdict, compact_evidence, dict(search_stats), "ok"
+                return {"imperdivel": False}, "ok"
+            return verdict, "ok"
         except genai_errors.APIError as exc:
             elapsed = time.monotonic() - call_start
             if exc.code in (401, 403):
@@ -903,14 +962,14 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                     model_name,
                     exc.code,
                 )
-                return {}, "", dict(search_stats), "bad_model"
+                return {}, "bad_model"
             if exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
                 if is_daily_quota_error(exc):
                     log.warning(
                         "Quota diária (RPD) esgotada em %s — failover imediato e pausa até às 08:00.",
                         model_name,
                     )
-                    return {}, "", dict(search_stats), "daily_exhausted"
+                    return {}, "daily_exhausted"
                 if attempt == 0:
                     retry_s = parse_retry_delay_seconds(str(exc))
                     wait_s = min(max(int(retry_s) + 2 if retry_s else 15, 5), 25)
@@ -926,7 +985,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                     "Limite temporário persistente (429) em %s — failover no pool.",
                     model_name,
                 )
-                return {}, "", dict(search_stats), "rate_limited"
+                return {}, "rate_limited"
             if exc.code in (500, 502, 503, 504):
                 if attempt == 0 and elapsed < 10.0 and (time.monotonic() + 8) < stage1_deadline:
                     log.warning(
@@ -943,9 +1002,9 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                     exc.code,
                     elapsed,
                 )
-                return {}, "", dict(search_stats), "server_unavailable"
+                return {}, "server_unavailable"
             log.error("Erro API Gemini (%s) em %s: %s", exc.code, model_name, exc)
-            return {"imperdivel": False}, "", dict(search_stats), "other_error"
+            return {"imperdivel": False}, "other_error"
         except Exception as exc:
             elapsed = time.monotonic() - call_start
             if isinstance(exc, httpx.TimeoutException) or "timed out" in str(exc).lower():
@@ -962,16 +1021,15 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                     model_name,
                     elapsed,
                 )
-                return {}, "", dict(search_stats), "server_unavailable"
+                return {}, "server_unavailable"
             log.error("Erro inesperado na avaliação (%s): %s", model_name, exc)
-            return {"imperdivel": False}, "", dict(search_stats), "other_error"
+            return {"imperdivel": False}, "other_error"
 
-    return {}, "", dict(search_stats), "server_unavailable"
+    return {}, "server_unavailable"
 
 
 def evaluate_deal_with_pool(
     client: genai.Client,
-    http: httpx.Client,
     stage1_models: list[str],
     state: dict,
     disabled_stage1: set[str],
@@ -981,13 +1039,13 @@ def evaluate_deal_with_pool(
     image_bytes: bytes | None,
     final_url: str,
     asin: str | None,
+    enriched_results: list[dict],
+    search_meta: dict,
     cfg: dict,
-    tavily_state: dict,
     stage1_deadline: float,
-) -> tuple[dict, str, dict, str]:
+) -> tuple[dict, str]:
     exhausted = state.setdefault("exhausted_models", {})
     day_start_ts = get_gemini_day_start_ts()
-    web_cache: dict[tuple[str, str], tuple[str, list[dict]]] = {}
 
     for model_name in stage1_models:
         if model_name in disabled_stage1:
@@ -997,22 +1055,21 @@ def evaluate_deal_with_pool(
         if time.monotonic() >= stage1_deadline:
             raise TimeBudgetReached("Limite de tempo da Etapa 1 atingido")
 
-        verdict, compact_evidence, search_meta, err_kind = evaluate_deal_single(
+        verdict, err_kind = evaluate_deal_single(
             client,
-            http,
             model_name,
             channel_name,
             post,
             image_bytes,
             final_url,
             asin,
+            enriched_results,
+            search_meta,
             cfg,
-            tavily_state,
-            web_cache,
             stage1_deadline,
         )
         if err_kind in ("ok", "other_error"):
-            return verdict, compact_evidence, search_meta, model_name
+            return verdict, model_name
 
         if err_kind == "daily_exhausted":
             exhausted[model_name] = time.time()
@@ -1640,9 +1697,6 @@ def main() -> None:
                                     f"Limite de tempo da Etapa 1 atingido ({elapsed_run}s/{int(stage1_max_s)}s)"
                                 )
 
-                            if needed_delay > 0:
-                                time.sleep(needed_delay)
-
                             log.info(
                                 "[%s] A avaliar %s (ASIN=%s, modelo=%s)...",
                                 ch_name,
@@ -1650,13 +1704,38 @@ def main() -> None:
                                 asin or "-",
                                 next_model,
                             )
+
+                            enriched_results, compact_evidence, search_meta = run_web_search(
+                                http, post["text"], tavily_state
+                            )
+                            if search_meta["results"] == 0:
+                                if search_meta.get("had_error"):
+                                    log.warning(
+                                        "[%s] Erro na pesquisa web para %s — fica para a próxima execução.",
+                                        ch_name,
+                                        post["id"],
+                                    )
+                                    continue
+                                state["seen_ids"].append(post["id"])
+                                seen_set.add(post["id"])
+                                if cooldown_key:
+                                    state["evaluated_items"][cooldown_key] = time.time()
+                                log.info(
+                                    "[%s] Ignorado (sem resultados externos na pesquisa web): %s",
+                                    ch_name,
+                                    post["id"],
+                                )
+                                continue
+
+                            if needed_delay > 0:
+                                time.sleep(needed_delay)
+
                             image_bytes = fetch_image_bytes(http, post["image_url"])
                             if image_bytes:
                                 image_cache[post["id"]] = image_bytes
 
-                            verdict, compact_evidence, search_meta, used_model = evaluate_deal_with_pool(
+                            verdict, used_model = evaluate_deal_with_pool(
                                 client,
-                                http,
                                 stage1_models,
                                 state,
                                 disabled_stage1,
@@ -1666,8 +1745,9 @@ def main() -> None:
                                 image_bytes,
                                 final_url,
                                 asin,
+                                enriched_results,
+                                search_meta,
                                 cfg,
-                                tavily_state,
                                 stage1_deadline,
                             )
                             evaluated_count += 1
