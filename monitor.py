@@ -50,6 +50,7 @@ SKIP_PRICE_DOMAINS = (
     "amazon.",
     "kuantokusta.pt",
     "pccomponentes.com",
+    "idealo.",
     "youtube.com",
     "youtu.be",
     "wikipedia.org",
@@ -90,6 +91,10 @@ HEADERS = {
 
 
 class RateLimitReached(Exception):
+    pass
+
+
+class TimeBudgetReached(Exception):
     pass
 
 
@@ -646,6 +651,7 @@ def evaluate_deal_single(
     cfg: dict,
     tavily_state: dict,
     web_cache: dict[tuple[str, str], tuple[str, list[dict]]],
+    stage1_deadline: float,
 ) -> tuple[dict, str, dict, str]:
     min_disc = cfg.get("min_real_discount_pct", 30)
     hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
@@ -861,6 +867,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
         search_stats["jsonld_hits"] = 0
         search_stats["log_lines"] = []
         compact_blocks.clear()
+        call_start = time.monotonic()
         try:
             chat = client.chats.create(
                 model=model_name,
@@ -887,6 +894,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                 )
             return verdict, compact_evidence, dict(search_stats), "ok"
         except genai_errors.APIError as exc:
+            elapsed = time.monotonic() - call_start
             if exc.code in (401, 403):
                 raise FatalAPIError(f"Erro autenticação API Gemini ({exc.code}): {exc}") from exc
             if exc.code in (400, 404):
@@ -906,42 +914,54 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                 if attempt == 0:
                     retry_s = parse_retry_delay_seconds(str(exc))
                     wait_s = min(max(int(retry_s) + 2 if retry_s else 15, 5), 25)
-                    log.warning(
-                        "Limite temporário RPM/TPM (429) em %s. Nova tentativa em %ds...",
-                        model_name,
-                        wait_s,
-                    )
-                    time.sleep(wait_s)
-                    continue
+                    if time.monotonic() + wait_s < stage1_deadline:
+                        log.warning(
+                            "Limite temporário RPM/TPM (429) em %s. Nova tentativa em %ds...",
+                            model_name,
+                            wait_s,
+                        )
+                        time.sleep(wait_s)
+                        continue
                 log.warning(
                     "Limite temporário persistente (429) em %s — failover no pool.",
                     model_name,
                 )
                 return {}, "", dict(search_stats), "rate_limited"
             if exc.code in (500, 502, 503, 504):
-                if attempt == 0:
+                if attempt == 0 and elapsed < 10.0 and (time.monotonic() + 8) < stage1_deadline:
                     log.warning(
-                        "API Gemini indisponível (%s) em %s. Nova tentativa em 8s...",
+                        "API Gemini indisponível (%s em %.1fs) em %s. Nova tentativa em 8s...",
                         exc.code,
+                        elapsed,
                         model_name,
                     )
                     time.sleep(8)
                     continue
                 log.warning(
-                    "Modelo %s indisponível (%s) na Etapa 1 — failover no pool.",
+                    "Modelo %s indisponível (%s após %.1fs) na Etapa 1 — failover imediato no pool.",
                     model_name,
                     exc.code,
+                    elapsed,
                 )
                 return {}, "", dict(search_stats), "server_unavailable"
             log.error("Erro API Gemini (%s) em %s: %s", exc.code, model_name, exc)
             return {"imperdivel": False}, "", dict(search_stats), "other_error"
         except Exception as exc:
+            elapsed = time.monotonic() - call_start
             if isinstance(exc, httpx.TimeoutException) or "timed out" in str(exc).lower():
-                if attempt == 0:
-                    log.warning("Timeout em %s na Etapa 1 (%s). Nova tentativa em 8s...", model_name, exc)
+                if attempt == 0 and elapsed < 10.0 and (time.monotonic() + 8) < stage1_deadline:
+                    log.warning(
+                        "Timeout rápido em %s (%.1fs). Nova tentativa em 8s...",
+                        model_name,
+                        elapsed,
+                    )
                     time.sleep(8)
                     continue
-                log.warning("Timeout persistente em %s na Etapa 1 — failover no pool.", model_name)
+                log.warning(
+                    "Timeout em %s após %.1fs na Etapa 1 — failover imediato no pool.",
+                    model_name,
+                    elapsed,
+                )
                 return {}, "", dict(search_stats), "server_unavailable"
             log.error("Erro inesperado na avaliação (%s): %s", model_name, exc)
             return {"imperdivel": False}, "", dict(search_stats), "other_error"
@@ -963,6 +983,7 @@ def evaluate_deal_with_pool(
     asin: str | None,
     cfg: dict,
     tavily_state: dict,
+    stage1_deadline: float,
 ) -> tuple[dict, str, dict, str]:
     exhausted = state.setdefault("exhausted_models", {})
     day_start_ts = get_gemini_day_start_ts()
@@ -973,6 +994,8 @@ def evaluate_deal_with_pool(
             continue
         if to_float(exhausted.get(model_name), 0.0) >= day_start_ts:
             continue
+        if time.monotonic() >= stage1_deadline:
+            raise TimeBudgetReached("Limite de tempo da Etapa 1 atingido")
 
         verdict, compact_evidence, search_meta, err_kind = evaluate_deal_single(
             client,
@@ -986,6 +1009,7 @@ def evaluate_deal_with_pool(
             cfg,
             tavily_state,
             web_cache,
+            stage1_deadline,
         )
         if err_kind in ("ok", "other_error"):
             return verdict, compact_evidence, search_meta, model_name
@@ -1414,6 +1438,7 @@ def process_verify_group(
 
 
 def main() -> None:
+    run_start = time.monotonic()
     run_url = get_run_url()
     with httpx.Client(follow_redirects=True, headers=HEADERS) as http:
         if TEST_NOTIFY:
@@ -1468,6 +1493,8 @@ def main() -> None:
         pending_max_s = to_float(cfg.get("pending_verify_max_hours", 2), 2.0) * 3600
         delay_s = to_float(cfg.get("request_delay_seconds", 5), 5.0)
         gemma_delay_s = to_float(cfg.get("gemma_delay_seconds", 15), 15.0)
+        stage1_max_s = to_float(cfg.get("stage1_max_seconds", 300), 300.0)
+        stage1_deadline = run_start + stage1_max_s
 
         stage1_models = get_stage1_models(cfg)
         default_stage1_model = stage1_models[0]
@@ -1599,14 +1626,22 @@ def main() -> None:
                             if not next_model:
                                 raise RateLimitReached("Sem modelos disponíveis na Etapa 1")
 
+                            needed_delay = 0.0
                             if evaluated_count > 0:
                                 needed_delay = (
                                     max(delay_s, gemma_delay_s)
                                     if is_gemma_model(next_model) or is_gemma_model(last_stage1_model)
                                     else delay_s
                                 )
-                                if needed_delay > 0:
-                                    time.sleep(needed_delay)
+
+                            if (time.monotonic() + needed_delay) >= stage1_deadline:
+                                elapsed_run = int(time.monotonic() - run_start)
+                                raise TimeBudgetReached(
+                                    f"Limite de tempo da Etapa 1 atingido ({elapsed_run}s/{int(stage1_max_s)}s)"
+                                )
+
+                            if needed_delay > 0:
+                                time.sleep(needed_delay)
 
                             log.info(
                                 "[%s] A avaliar %s (ASIN=%s, modelo=%s)...",
@@ -1633,6 +1668,7 @@ def main() -> None:
                                 asin,
                                 cfg,
                                 tavily_state,
+                                stage1_deadline,
                             )
                             evaluated_count += 1
                             last_stage1_model = used_model
@@ -1687,7 +1723,7 @@ def main() -> None:
                                     verdict.get("produto", "?"),
                                     verdict.get("justificacao", ""),
                                 )
-                except RateLimitReached as exc:
+                except (RateLimitReached, TimeBudgetReached) as exc:
                     log.warning("%s — progresso guardado; restantes posts ficam para a próxima execução.", exc)
 
             if has_verifiers and pending_candidates:
