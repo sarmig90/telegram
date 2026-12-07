@@ -1,3 +1,4 @@
+import html
 import json
 import logging
 import os
@@ -27,9 +28,9 @@ MAX_SEEN_IDS = 2000
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "").strip()
-NTFY_TOPIC = os.environ["NTFY_TOPIC"].strip()
-NTFY_SERVER = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
-TEST_NTFY = os.environ.get("TEST_NTFY", "false").lower() == "true"
+TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"].strip()
+TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
+TEST_NOTIFY = os.environ.get("TEST_NOTIFY", "false").lower() == "true"
 
 ASIN_RE = re.compile(r"/(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?]|$)", re.IGNORECASE)
 PRICE_RE = re.compile(r"(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b)", re.IGNORECASE)
@@ -102,13 +103,26 @@ def to_float(val, default: float = 0.0) -> float:
     return default
 
 
-def truncate_utf8(text: str, max_bytes: int = 3000) -> str:
-    encoded = text.encode("utf-8")
-    if len(encoded) <= max_bytes:
+def utf16_len(text: str) -> int:
+    return len(text.encode("utf-16-le")) // 2
+
+
+def truncate_utf16(text: str, max_units: int, suffix: str = "…") -> str:
+    if max_units <= 0:
+        return ""
+    if utf16_len(text) <= max_units:
         return text
-    suffix = "\n... [texto truncado — ver botão Ver post]"
-    limit = max(0, max_bytes - len(suffix.encode("utf-8")))
-    return encoded[:limit].decode("utf-8", errors="ignore").rstrip() + suffix
+    suffix_units = utf16_len(suffix)
+    limit = max(0, max_units - suffix_units)
+    out: list[str] = []
+    used = 0
+    for ch in text:
+        ch_units = 2 if ord(ch) > 0xFFFF else 1
+        if used + ch_units > limit:
+            break
+        out.append(ch)
+        used += ch_units
+    return "".join(out).rstrip() + suffix
 
 
 def get_run_url() -> str:
@@ -122,45 +136,79 @@ def get_run_url() -> str:
     return ""
 
 
-def send_ntfy(
-    http: httpx.Client,
-    title: str,
-    message: str,
+def _valid_http_url(url: str) -> bool:
+    return bool(url) and url.startswith(("http://", "https://"))
+
+
+def build_tg_keyboard(
     deal_url: str = "",
     tg_url: str = "",
     run_url: str = "",
-    image_url: str = "",
-    priority: int = 4,
-    tags: list[str] | None = None,
+    is_error: bool = False,
+) -> dict | None:
+    rows: list[list[dict]] = []
+    row1: list[dict] = []
+    if _valid_http_url(deal_url):
+        label = "Ver log" if is_error else "Abrir oferta"
+        row1.append({"text": label, "url": deal_url})
+    if _valid_http_url(tg_url):
+        row1.append({"text": "Ver post", "url": tg_url})
+    if row1:
+        rows.append(row1)
+    if _valid_http_url(run_url) and run_url != deal_url:
+        rows.append([{"text": "Ver log", "url": run_url}])
+    return {"inline_keyboard": rows} if rows else None
+
+
+def send_telegram(
+    http: httpx.Client,
+    html_text: str,
+    image_bytes: bytes | None = None,
+    deal_url: str = "",
+    tg_url: str = "",
+    run_url: str = "",
+    is_error: bool = False,
 ) -> None:
+    api_base = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
+    reply_markup = build_tg_keyboard(deal_url, tg_url, run_url, is_error=is_error)
+
+    if image_bytes:
+        data: dict = {
+            "chat_id": TELEGRAM_CHAT_ID,
+            "caption": html_text,
+            "parse_mode": "HTML",
+        }
+        if reply_markup:
+            data["reply_markup"] = json.dumps(reply_markup, ensure_ascii=False)
+        try:
+            resp = http.post(
+                f"{api_base}/sendPhoto",
+                data=data,
+                files={"photo": ("oferta.jpg", image_bytes, "image/jpeg")},
+                timeout=20,
+            )
+            if resp.status_code == 200:
+                return
+            log.warning(
+                "sendPhoto devolveu %d (%s) — a recuar para sendMessage.",
+                resp.status_code,
+                resp.text[:200],
+            )
+        except Exception as exc:
+            log.warning("Erro em sendPhoto (%s) — a recuar para sendMessage.", exc)
+
     payload: dict = {
-        "topic": NTFY_TOPIC,
-        "title": title,
-        "message": truncate_utf8(message, 3000),
-        "priority": priority,
-        "tags": tags if tags is not None else ["fire"],
+        "chat_id": TELEGRAM_CHAT_ID,
+        "text": html_text,
+        "parse_mode": "HTML",
+        "link_preview_options": {"is_disabled": True},
     }
-    if image_url:
-        ext = Path(urlparse(image_url).path).suffix.lower()
-        if ext not in (".jpg", ".jpeg", ".png", ".webp", ".gif"):
-            ext = ".jpg"
-        payload["attach"] = image_url
-        payload["filename"] = f"oferta{ext}"
+    if reply_markup:
+        payload["reply_markup"] = reply_markup
 
-    actions = []
-    if deal_url:
-        payload["click"] = deal_url
-        label = "Ver log" if tags == ["warning"] else "Abrir oferta"
-        actions.append({"action": "view", "label": label, "url": deal_url})
-    if tg_url:
-        actions.append({"action": "view", "label": "Ver post", "url": tg_url})
-    if run_url and run_url != deal_url:
-        actions.append({"action": "view", "label": "Ver log", "url": run_url})
-    if actions:
-        payload["actions"] = actions[:3]
-
-    resp = http.post(NTFY_SERVER, json=payload, timeout=15)
-    resp.raise_for_status()
+    resp = http.post(f"{api_base}/sendMessage", json=payload, timeout=20)
+    if resp.status_code != 200:
+        raise RuntimeError(f"Telegram API erro {resp.status_code}: {resp.text[:300]}")
 
 
 def get_channels(cfg: dict) -> list[dict]:
@@ -945,6 +993,56 @@ def verify_deals_with_pool(
     return {}, last_status, had_transient
 
 
+def format_deal_telegram_html(
+    ch_name: str,
+    verdict: dict,
+    original_text: str,
+    has_photo: bool,
+) -> str:
+    esc = html.escape
+    produto = str(verdict.get("produto", "Oferta"))
+    p_promo = str(verdict.get("preco_promo_eur", "?"))
+    p_mkt = str(verdict.get("preco_mercado_habitual_eur", "?"))
+    poup = str(verdict.get("poupanca_eur", "?"))
+    disc = str(verdict.get("desconto_real_pct", "?"))
+    cond = str(verdict.get("condicoes", "Nenhuma"))
+    fontes = str(verdict.get("fontes", ""))
+    just = str(verdict.get("justificacao", ""))
+    hist_tag = " | Mínimo histórico" if verdict.get("minimo_historico_real") else ""
+
+    max_units = 990 if has_photo else 3900
+    fontes = truncate_utf16(fontes, 180)
+    just = truncate_utf16(just, 260)
+
+    plain_header = (
+        f"🔥 {produto}\n"
+        f"Promo: {p_promo} € | Habitual: {p_mkt} € (-{disc}% / poupas {poup} €){hist_tag}\n"
+        f"Fonte: {ch_name} | Condições: {cond}\n"
+        f"Referências: {fontes}\n\n"
+        f"{just}"
+    )
+    html_header = (
+        f"🔥 <b>{esc(produto)}</b>\n"
+        f"<b>Promo:</b> {esc(p_promo)} € | <b>Habitual:</b> {esc(p_mkt)} € "
+        f"(<b>-{esc(disc)}%</b> / poupas {esc(poup)} €){esc(hist_tag)}\n"
+        f"<b>Fonte:</b> {esc(ch_name)} | <b>Condições:</b> {esc(cond)}\n"
+        f"<b>Referências:</b> {esc(fontes)}\n\n"
+        f"{esc(just)}"
+    )
+
+    clean_orig = original_text.strip()
+    if not clean_orig:
+        return html_header
+
+    sep_plain = "\n\nPublicação original:\n"
+    remaining = max_units - utf16_len(plain_header) - utf16_len(sep_plain)
+    if remaining < 40:
+        return html_header
+
+    trimmed_orig = truncate_utf16(clean_orig, remaining)
+    return f"{html_header}\n\n<b>Publicação original:</b>\n{esc(trimmed_orig)}"
+
+
 def send_deal_alert(
     http: httpx.Client,
     cand: dict,
@@ -952,47 +1050,39 @@ def send_deal_alert(
     audit_status: str,
     stage1_model: str,
     run_url: str,
+    image_cache: dict[str, bytes],
 ) -> None:
     ch_name = cand["channel_name"]
     post = cand["post"]
     final_url = cand["final_url"]
+    pid = post["id"]
 
-    produto = verdict.get("produto", "Oferta")
-    p_promo = verdict.get("preco_promo_eur", "?")
-    p_mkt = verdict.get("preco_mercado_habitual_eur", "?")
-    poup = verdict.get("poupanca_eur", "?")
-    disc = verdict.get("desconto_real_pct", "?")
-    cond = verdict.get("condicoes", "Nenhuma")
-    fontes = verdict.get("fontes", "")
-    just = verdict.get("justificacao", "")
-    hist_tag = " | Mínimo histórico" if verdict.get("minimo_historico_real") else ""
-    original_text = (post.get("text") or "").strip()
+    image_bytes = image_cache.get(pid)
+    if image_bytes is None and post.get("image_url"):
+        image_bytes = fetch_image_bytes(http, post.get("image_url"))
 
-    body = (
-        f"Promo: {p_promo} EUR | Habitual: {p_mkt} EUR (-{disc}% / poupas {poup} EUR){hist_tag}\n"
-        f"Fonte: {ch_name} | Condições: {cond}\n"
-        f"Referências: {fontes}\n\n"
-        f"{just}\n\n"
-        f"--- PUBLICAÇÃO ORIGINAL ---\n"
-        f"{original_text}"
+    html_msg = format_deal_telegram_html(
+        ch_name=ch_name,
+        verdict=verdict,
+        original_text=post.get("text") or "",
+        has_photo=bool(image_bytes),
     )
-    send_ntfy(
+    send_telegram(
         http,
-        title=f"Imperdível: {produto}",
-        message=body,
-        deal_url=final_url or post["url"],
-        tg_url=post["tg_url"],
+        html_text=html_msg,
+        image_bytes=image_bytes,
+        deal_url=final_url or post.get("url", ""),
+        tg_url=post.get("tg_url", ""),
         run_url=run_url,
-        image_url=post.get("image_url") or "",
     )
     log.info(
-        "[%s] ALERTA ENVIADO (%s | %s): %s (-%s%% / %s EUR)",
+        "[%s] PUBLICADO NO TELEGRAM (%s | %s): %s (-%s%% / %s EUR)",
         ch_name,
         stage1_model,
         audit_status,
-        produto,
-        disc,
-        poup,
+        verdict.get("produto", "Oferta"),
+        verdict.get("desconto_real_pct", "?"),
+        verdict.get("poupanca_eur", "?"),
     )
 
 
@@ -1007,6 +1097,7 @@ def process_verify_group(
     disabled_verifiers: set[str],
     stage1_model: str,
     run_url: str,
+    image_cache: dict[str, bytes],
 ) -> None:
     max_verify_batch = int(cfg.get("max_verify_batch", 8))
     max_verify_retries = int(cfg.get("max_verify_retries", 3))
@@ -1030,7 +1121,9 @@ def process_verify_group(
                     continue
                 audited = results_by_id[pid]
                 if should_notify(audited, cfg):
-                    send_deal_alert(http, cand, audited, audit_status, stage1_model, run_url)
+                    send_deal_alert(
+                        http, cand, audited, audit_status, stage1_model, run_url, image_cache
+                    )
                     if cooldown_key:
                         alerted_items[cooldown_key] = time.time()
                 else:
@@ -1065,21 +1158,20 @@ def process_verify_group(
 def main() -> None:
     run_url = get_run_url()
     with httpx.Client(follow_redirects=True, headers=HEADERS) as http:
-        if TEST_NTFY:
-            test_msg = (
-                "Ligação GitHub Actions -> ntfy funcional.\n\n"
-                "--- PUBLICAÇÃO ORIGINAL ---\n"
-                "O texto original da publicação do Telegram e a respetiva imagem passam a aparecer aqui."
+        if TEST_NOTIFY:
+            test_html = (
+                "✅ <b>Teste Monitor Ofertas</b>\n"
+                "Ligação GitHub Actions → Canal Telegram operacional.\n\n"
+                "<b>Publicação original:</b>\n"
+                "As ofertas aprovadas serão publicadas aqui com imagem, resumo verificado e botões diretos."
             )
-            send_ntfy(
+            send_telegram(
                 http,
-                title="Teste Monitor Ofertas",
-                message=test_msg,
+                html_text=test_html,
                 deal_url="https://www.dezcontos.pt/",
                 run_url=run_url,
-                priority=3,
             )
-            log.info("Notificação de teste enviada.")
+            log.info("Mensagem de teste publicada no Telegram.")
             return
 
         cfg = load_json(FILTERS_PATH, {})
@@ -1152,6 +1244,7 @@ def main() -> None:
         if pending_candidates:
             log.info("Recuperados %d candidato(s) adiado(s) para 2.ª auditoria.", len(pending_candidates))
         evaluated_count = 0
+        image_cache: dict[str, bytes] = {}
 
         try:
             try:
@@ -1209,6 +1302,9 @@ def main() -> None:
 
                         log.info("[%s] A avaliar %s (ASIN=%s)...", ch_name, post["id"], asin or "-")
                         image_bytes = fetch_image_bytes(http, post["image_url"])
+                        if image_bytes:
+                            image_cache[post["id"]] = image_bytes
+
                         verdict, compact_evidence, search_meta = evaluate_deal(
                             client, http, ch_name, post, image_bytes, final_url, asin, cfg, tavily_state
                         )
@@ -1248,7 +1344,9 @@ def main() -> None:
                                     verdict.get("desconto_real_pct"),
                                 )
                             else:
-                                send_deal_alert(http, cand, verdict, f"Etapa 1 ({stage1_model})", stage1_model, run_url)
+                                send_deal_alert(
+                                    http, cand, verdict, f"Etapa 1 ({stage1_model})", stage1_model, run_url, image_cache
+                                )
                                 if cooldown_key:
                                     state["alerted_items"][cooldown_key] = time.time()
                         else:
@@ -1271,27 +1369,29 @@ def main() -> None:
                     prio_chain = list(dict.fromkeys(priority_verifiers + standard_verifiers + fallback_verifiers))
                     process_verify_group(
                         client, http, priority_group, prio_chain, fallback_set,
-                        state, cfg, disabled_verifiers, stage1_model, run_url
+                        state, cfg, disabled_verifiers, stage1_model, run_url, image_cache
                     )
                 if standard_group:
                     std_chain = list(dict.fromkeys((standard_verifiers + fallback_verifiers) or priority_verifiers))
                     process_verify_group(
                         client, http, standard_group, std_chain, fallback_set,
-                        state, cfg, disabled_verifiers, stage1_model, run_url
+                        state, cfg, disabled_verifiers, stage1_model, run_url, image_cache
                     )
         except FatalAPIError as exc:
             log.error("%s", exc)
             try:
-                send_ntfy(
+                err_html = (
+                    "⚠️ <b>Erro crítico: Monitor Ofertas</b>\n"
+                    f"<code>{html.escape(str(exc)[:400])}</code>"
+                )
+                send_telegram(
                     http,
-                    title="Erro crítico: Monitor Ofertas",
-                    message=str(exc)[:400],
+                    html_text=err_html,
                     deal_url=run_url,
-                    priority=2,
-                    tags=["warning"],
+                    is_error=True,
                 )
             except Exception as notify_exc:
-                log.warning("Falha ao enviar alerta de erro via ntfy: %s", notify_exc)
+                log.warning("Falha ao enviar alerta de erro via Telegram: %s", notify_exc)
             raise SystemExit(1) from exc
         finally:
             save_state(state)
