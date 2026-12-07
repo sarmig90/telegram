@@ -54,7 +54,7 @@ PRICE_PHRASE_RE = re.compile(
 PCT_RE = re.compile(r"[-–—]?\s*\d+(?:[.,]\d+)?\s*%")
 PROMO_BOILERPLATE_RE = re.compile(
     r"\b(?:"
-    r"m[ií]nimo\s+hist[óo]rico|"
+    r"(?:(?:novo\s+)?pre[çc]o\s+|novo\s+)?m[ií]nimo\s+hist[óo]rico|"
     r"(?:novo|pre[çc]o)\s+m[ií]nimo|"
     r"alerta\s+de\s+(?:pre[çc]o|achado|promo(?:[çc][ãa]o)?)|"
     r"erro\s+de\s+pre[çc]o|"
@@ -71,7 +71,7 @@ PROMO_BOILERPLATE_RE = re.compile(
     re.IGNORECASE,
 )
 PROMO_ONLY_LINE_RE = re.compile(
-    r"^(?:agora|antes|pvpr|pre[çc]o|cup[ãa]o|c[óo]digo|link|comprar|m[ií]nimo|bug|erro|"
+    r"^(?:agora|antes|pvpr|pre[çc]o|cup[ãa]o|c[óo]digo|link|comprar|m[ií]nimo|hist[óo]rico|bug|erro|"
     r"promo[çc][ãa]o|oferta|desconto|s[óo]|apenas|corre|aproveita|amazon|worten|fnac|pcdiga)$",
     re.IGNORECASE,
 )
@@ -125,6 +125,18 @@ SKIP_PRICE_TLDS = (
     ".dk",
     ".no",
     ".bg",
+)
+SKIP_PRICE_EXTS = (
+    ".pdf",
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
+    ".gif",
+    ".zip",
+    ".xml",
+    ".doc",
+    ".docx",
 )
 HEADERS = {
     "User-Agent": (
@@ -578,11 +590,14 @@ def _collect_jsonld_prices(obj, found: list[str]) -> None:
 def extract_page_price(http: httpx.Client, url: str) -> str | None:
     if not url:
         return None
-    host = urlparse(url).netloc.lower()
+    parsed = urlparse(url)
+    host = parsed.netloc.lower()
+    path = parsed.path.lower()
     if (
         not host
         or any(dom in host for dom in SKIP_PRICE_DOMAINS)
         or host.endswith(SKIP_PRICE_TLDS)
+        or path.endswith(SKIP_PRICE_EXTS)
     ):
         return None
 
