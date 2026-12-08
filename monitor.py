@@ -8,7 +8,7 @@ import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import httpx
@@ -27,6 +27,7 @@ log = logging.getLogger("dezcontos")
 SEEN_PATH = Path("seen.json")
 FILTERS_PATH = Path("filters.json")
 MAX_SEEN_IDS = 2000
+MAX_FINGERPRINTS = 500
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "").strip()
@@ -78,6 +79,21 @@ PROMO_ONLY_LINE_RE = re.compile(
 AMAZON_OWN_BRAND_RE = re.compile(
     r"\b(?:amazon\s*basics|amazon\s*essentials|amazon\s*commercial|amazon\s*aware|"
     r"solimo|happy\s*belly|by\s*amazon|eono|marca\s*amazon|amazon\s*brand)\b",
+    re.IGNORECASE,
+)
+AFFILIATE_REDIRECT_PARAMS = ("ued", "url", "murl", "redirect", "dest", "target")
+FP_STOPWORDS = frozenset(
+    {
+        "de", "da", "do", "das", "dos", "em", "na", "no", "nas", "nos",
+        "para", "com", "sem", "por", "uma", "uns", "umas", "que", "mais",
+        "ate", "pelo", "pela", "sobre", "entre", "como", "cada", "el",
+        "la", "los", "las", "con", "sin", "del", "al", "en", "es", "pt",
+        "the", "and", "for", "with", "from", "amazon", "worten", "fnac",
+        "radiopopular", "mediamarkt", "pccomponentes", "decathlon",
+    }
+)
+UNIT_OR_YEAR_RE = re.compile(
+    r"^(?:\d+(?:[.,]\d+)?(?:ml|cl|dl|l|g|kg|mg|cm|mm|m|w|v|mah|hz|gb|tb|un|pcs|pack|x|bar|lm|ah)|20[12]\d)$",
     re.IGNORECASE,
 )
 INVALID_STORE_WORDS = ("pvpr", "riscado", "recomendado", "anterior", "antes")
@@ -167,6 +183,8 @@ def load_json(path: Path, default: dict) -> dict:
 
 def save_state(state: dict) -> None:
     state["seen_ids"] = state["seen_ids"][-MAX_SEEN_IDS:]
+    if isinstance(state.get("evaluated_fingerprints"), list):
+        state["evaluated_fingerprints"] = state["evaluated_fingerprints"][-MAX_FINGERPRINTS:]
     SEEN_PATH.write_text(
         json.dumps(state, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
@@ -177,7 +195,14 @@ def to_float(val, default: float = 0.0) -> float:
     if isinstance(val, (int, float)):
         return float(val)
     if isinstance(val, str):
-        cleaned = re.sub(r"[^\d.,-]", "", val).replace(",", ".")
+        cleaned = re.sub(r"[^\d.,-]", "", val)
+        if "," in cleaned and "." in cleaned:
+            if cleaned.rfind(",") > cleaned.rfind("."):
+                cleaned = cleaned.replace(".", "").replace(",", ".")
+            else:
+                cleaned = cleaned.replace(",", "")
+        else:
+            cleaned = cleaned.replace(",", ".")
         try:
             return float(cleaned)
         except ValueError:
@@ -277,6 +302,104 @@ def build_search_queries(post_text: str) -> tuple[str, str]:
     return primary, short
 
 
+def extract_promo_price_eur(text: str) -> float | None:
+    prices: list[float] = []
+    for m in PRICE_RE.findall(text):
+        num = to_float(m, -1.0)
+        if 0.5 <= num < 50000:
+            prices.append(round(num, 2))
+    return min(prices) if prices else None
+
+
+def extract_product_fingerprint(post_text: str) -> dict:
+    collected: list[str] = []
+    for raw_line in post_text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        words = _clean_query_line(line)
+        if not words:
+            continue
+        collected.extend(words)
+        if len(collected) >= 4:
+            break
+
+    if not collected:
+        collected = _clean_query_line(post_text)
+
+    tokens: list[str] = []
+    codes: list[str] = []
+    strong_codes: list[str] = []
+
+    for w in collected[:14]:
+        norm = normalize_text(w).strip(".-+/'")
+        if len(norm) < 2 or norm in FP_STOPWORDS:
+            continue
+        if norm not in tokens:
+            tokens.append(norm)
+        has_digit = any(ch.isdigit() for ch in norm)
+        if has_digit and len(norm) >= 3:
+            if norm not in codes:
+                codes.append(norm)
+            if len(norm) >= 4 and not UNIT_OR_YEAR_RE.match(norm):
+                if norm not in strong_codes:
+                    strong_codes.append(norm)
+
+    return {
+        "tokens": tokens[:12],
+        "codes": codes[:6],
+        "strong_codes": strong_codes[:4],
+        "price": extract_promo_price_eur(post_text),
+    }
+
+
+def find_duplicate_fingerprint(fp: dict, seen_fps: list[dict]) -> dict | None:
+    tok_a = set(fp.get("tokens", []))
+    if len(tok_a) < 3:
+        return None
+    codes_a = set(fp.get("codes", []))
+    strong_a = set(fp.get("strong_codes", []))
+    price_a = fp.get("price")
+
+    for prev in seen_fps:
+        if not isinstance(prev, dict):
+            continue
+        tok_b = set(prev.get("tokens", []))
+        if len(tok_b) < 3:
+            continue
+
+        codes_b = set(prev.get("codes", []))
+        if codes_a and codes_b and codes_a.isdisjoint(codes_b):
+            continue
+
+        price_b = prev.get("price")
+        if (
+            isinstance(price_a, (int, float))
+            and isinstance(price_b, (int, float))
+            and price_a > 0
+            and price_b > 0
+            and price_a < price_b * 0.90
+        ):
+            continue
+
+        inter = tok_a & tok_b
+        if len(inter) < 2:
+            continue
+        union = tok_a | tok_b
+        jaccard = len(inter) / len(union)
+        overlap = len(inter) / min(len(tok_a), len(tok_b))
+        strong_b = set(prev.get("strong_codes", []))
+
+        if (
+            (len(inter) >= 3 and jaccard >= 0.65)
+            or (len(inter) >= 4 and overlap >= 0.75)
+            or (bool(strong_a & strong_b) and len(inter) >= 2 and overlap >= 0.50)
+        ):
+            return prev
+
+    return None
+
+
 def utf16_len(text: str) -> int:
     return len(text.encode("utf-16-le")) // 2
 
@@ -312,6 +435,23 @@ def get_run_url() -> str:
 
 def _valid_http_url(url: str) -> bool:
     return bool(url) and url.startswith(("http://", "https://"))
+
+
+def unwrap_affiliate_url(url: str) -> str:
+    if not _valid_http_url(url):
+        return url
+    try:
+        parsed = urlparse(url)
+        qs = parse_qs(parsed.query)
+        for param in AFFILIATE_REDIRECT_PARAMS:
+            vals = qs.get(param)
+            if vals:
+                candidate = unquote(vals[0]).strip()
+                if _valid_http_url(candidate):
+                    return candidate
+    except Exception:
+        pass
+    return url
 
 
 def build_tg_keyboard(
@@ -498,15 +638,19 @@ def is_amazon_own_brand(text: str) -> bool:
 def resolve_final_url(http: httpx.Client, url: str) -> tuple[str, str | None]:
     if not _valid_http_url(url):
         return "", None
-    final_url = url
+    start_url = unwrap_affiliate_url(url)
+    final_url = start_url
     try:
-        with http.stream("GET", url, timeout=10) as resp:
-            chain = [str(r.url) for r in resp.history] + [str(resp.url)]
+        with http.stream("GET", start_url, timeout=10) as resp:
+            chain = [unwrap_affiliate_url(str(r.url)) for r in resp.history] + [
+                unwrap_affiliate_url(str(resp.url))
+            ]
             es_url = next((u for u in chain if "amazon.es/" in u.lower()), None)
-            final_url = es_url or str(resp.url)
+            final_url = es_url or chain[-1]
     except Exception as exc:
-        log.warning("Falha ao resolver URL %s: %s", url, exc)
+        log.warning("Falha ao resolver URL %s: %s", start_url, exc)
 
+    final_url = unwrap_affiliate_url(final_url)
     asin_match = ASIN_RE.search(final_url)
     asin = asin_match.group(1).upper() if asin_match else None
     if asin and "amazon.es" in final_url.lower():
@@ -1538,6 +1682,7 @@ def main() -> None:
                 "seen_ids": [],
                 "alerted_items": {},
                 "evaluated_items": {},
+                "evaluated_fingerprints": [],
                 "pending_verify": {},
                 "verifier_usage": {},
                 "exhausted_models": {},
@@ -1556,12 +1701,15 @@ def main() -> None:
         state.pop("alerted_asins", None)
 
         evaluated_items: dict = state.get("evaluated_items", {})
+        evaluated_fingerprints: list[dict] = state.get("evaluated_fingerprints", [])
+        if not isinstance(evaluated_fingerprints, list):
+            evaluated_fingerprints = []
         pending_verify: dict = state.get("pending_verify", {})
         verifier_usage: dict = state.get("verifier_usage", {})
         exhausted_models: dict = state.get("exhausted_models", {})
 
         alert_cooldown_s = cfg.get("item_cooldown_hours", cfg.get("asin_cooldown_hours", 24)) * 3600
-        eval_cooldown_s = cfg.get("evaluated_cooldown_hours", 12) * 3600
+        eval_cooldown_s = cfg.get("evaluated_cooldown_hours", 24) * 3600
         pending_max_s = to_float(cfg.get("pending_verify_max_hours", 2), 2.0) * 3600
         delay_s = to_float(cfg.get("request_delay_seconds", 5), 5.0)
         gemma_delay_s = to_float(cfg.get("gemma_delay_seconds", 15), 15.0)
@@ -1578,6 +1726,11 @@ def main() -> None:
         day_start_ts = get_gemini_day_start_ts()
         alerted_items = {k: v for k, v in alerted_items.items() if (now - v) < alert_cooldown_s}
         evaluated_items = {k: v for k, v in evaluated_items.items() if (now - v) < eval_cooldown_s}
+        evaluated_fingerprints = [
+            fp
+            for fp in evaluated_fingerprints
+            if isinstance(fp, dict) and (now - to_float(fp.get("ts"), 0.0)) < eval_cooldown_s
+        ][-MAX_FINGERPRINTS:]
         pending_verify = {
             k: v
             for k, v in pending_verify.items()
@@ -1596,6 +1749,7 @@ def main() -> None:
         }
         state["alerted_items"] = alerted_items
         state["evaluated_items"] = evaluated_items
+        state["evaluated_fingerprints"] = evaluated_fingerprints
         state["pending_verify"] = pending_verify
         state["verifier_usage"] = verifier_usage
         state["exhausted_models"] = exhausted_models
@@ -1686,6 +1840,22 @@ def main() -> None:
                                 log.info("[%s] Ignorado (já avaliado %s): %s", ch_name, cooldown_key, post["id"])
                                 continue
 
+                            fp = extract_product_fingerprint(post["text"])
+                            dup_fp = find_duplicate_fingerprint(fp, evaluated_fingerprints)
+                            if dup_fp:
+                                state["seen_ids"].append(post["id"])
+                                seen_set.add(post["id"])
+                                if cooldown_key:
+                                    state["evaluated_items"][cooldown_key] = time.time()
+                                log.info(
+                                    "[%s] Ignorado (duplicado entre canais — já avaliado em %s / %s): %s",
+                                    ch_name,
+                                    dup_fp.get("channel", "?"),
+                                    dup_fp.get("post_id", "?"),
+                                    post["id"],
+                                )
+                                continue
+
                             next_model = next(
                                 (
                                     m
@@ -1735,6 +1905,15 @@ def main() -> None:
                                 seen_set.add(post["id"])
                                 if cooldown_key:
                                     state["evaluated_items"][cooldown_key] = time.time()
+                                if len(fp.get("tokens", [])) >= 3:
+                                    evaluated_fingerprints.append(
+                                        {
+                                            **fp,
+                                            "ts": time.time(),
+                                            "channel": ch_name,
+                                            "post_id": post["id"],
+                                        }
+                                    )
                                 log.info(
                                     "[%s] Ignorado (sem resultados externos na pesquisa web): %s",
                                     ch_name,
@@ -1772,6 +1951,15 @@ def main() -> None:
                             seen_set.add(post["id"])
                             if cooldown_key:
                                 state["evaluated_items"][cooldown_key] = time.time()
+                            if len(fp.get("tokens", [])) >= 3:
+                                evaluated_fingerprints.append(
+                                    {
+                                        **fp,
+                                        "ts": time.time(),
+                                        "channel": ch_name,
+                                        "post_id": post["id"],
+                                    }
+                                )
 
                             if apply_median_gate(verdict, cfg):
                                 cand = {
