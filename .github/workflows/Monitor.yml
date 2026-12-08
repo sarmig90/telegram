@@ -2,13 +2,14 @@ name: Monitor Dezcontos
 
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       test_notify:
-        description: 'Enviar mensagem de teste no Telegram'
+        description: "Enviar apenas mensagem de teste para o Telegram"
         required: false
-        default: 'false'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -19,18 +20,18 @@ concurrency:
 
 jobs:
   check-deals:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
-      - name: Checkout repositório
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Configurar Python
         id: setup-python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
       - name: Cache .venv
         id: cache-venv
@@ -52,12 +53,12 @@ jobs:
 
       - name: Executar monitor
         env:
-          PYTHONUTF8: '1'
+          PYTHONUTF8: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TEST_NOTIFY: ${{ github.event.inputs.test_notify || 'false' }}
+          TEST_NOTIFY: ${{ inputs.test_notify || 'false' }}
         run: .venv/bin/python monitor.py
 
       - name: Guardar seen.json
@@ -86,12 +87,27 @@ jobs:
           merged["seen_ids"] = list(dict.fromkeys(
               rem.get("seen_ids", []) + loc.get("seen_ids", [])
           ))[-2000:]
-          for k in ("alerted_items", "evaluated_items"):
+
+          for k in ("alerted_items", "evaluated_items", "exhausted_models"):
               d = dict(rem.get(k, {}))
               for item_k, ts in loc.get(k, {}).items():
                   d[item_k] = max(d.get(item_k, 0), ts)
               merged[k] = d
+
+          fps_by_key = {}
+          for fp in rem.get("evaluated_fingerprints", []) + loc.get("evaluated_fingerprints", []):
+              if not isinstance(fp, dict):
+                  continue
+              key = fp.get("post_id") or f"{','.join(fp.get('tokens', []))}:{fp.get('ts', 0)}"
+              prev = fps_by_key.get(key)
+              if prev is None or fp.get("ts", 0) >= prev.get("ts", 0):
+                  fps_by_key[key] = fp
+          merged["evaluated_fingerprints"] = sorted(
+              fps_by_key.values(), key=lambda x: x.get("ts", 0)
+          )[-500:]
+
           merged["pending_verify"] = {**rem.get("pending_verify", {}), **loc.get("pending_verify", {})}
+
           usage = {}
           for m in set(rem.get("verifier_usage", {})) | set(loc.get("verifier_usage", {})):
               usage[m] = sorted(set(
