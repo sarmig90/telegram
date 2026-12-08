@@ -98,6 +98,15 @@ AMAZON_OWN_BRAND_RE = re.compile(
     re.IGNORECASE,
 )
 AFFILIATE_REDIRECT_PARAMS = ("ued", "url", "murl", "redirect", "dest", "target", "u", "link")
+NON_PRODUCT_URL_SEGMENTS = (
+    "/category/",
+    "/categoria/",
+    "/categorias/",
+    "/categories/",
+    "/tag/",
+    "/tags/",
+    "/search/",
+)
 FP_STOPWORDS = frozenset(
     {
         "de", "da", "do", "das", "dos", "em", "na", "no", "nas", "nos",
@@ -144,9 +153,9 @@ SKIP_PRICE_DOMAINS = (
     "zoominfo.",
 )
 SKIP_PRICE_TLDS = (
-    ".com.br",
+    ".br",
+    ".mx",
     ".com.pe",
-    ".com.mx",
     ".com.ar",
     ".com.co",
     ".cl",
@@ -600,7 +609,9 @@ def fetch_posts(http: httpx.Client, channel_cfg: dict) -> list[dict]:
 
         links = [
             a["href"].strip()
-            for a in msg.select("div.tgme_widget_message_text a[href]")
+            for a in msg.select(
+                "div.tgme_widget_message_text a[href], a.tgme_widget_message_inline_button[href]"
+            )
             if _valid_http_url(a["href"].strip())
         ]
         deal_url = next(
@@ -663,6 +674,11 @@ def is_amazon_own_brand(text: str) -> bool:
     return bool(AMAZON_OWN_BRAND_RE.search(normalize_text(text)))
 
 
+def is_non_product_url_key(key: str) -> bool:
+    low = f"{key.lower().rstrip('/')}/"
+    return any(seg in low for seg in NON_PRODUCT_URL_SEGMENTS)
+
+
 def resolve_final_url(http: httpx.Client, url: str) -> tuple[str, str | None]:
     if not _valid_http_url(url):
         return "", None
@@ -718,6 +734,8 @@ def make_cooldown_key(final_url: str, asin: str | None) -> str | None:
     host = parsed.netloc.lower().removeprefix("www.")
     path = parsed.path.rstrip("/")
     if not path:
+        return None
+    if is_non_product_url_key(path):
         return None
     return f"url:{host}{path}"
 
@@ -1773,8 +1791,16 @@ def main() -> None:
 
         now = time.time()
         day_start_ts = get_gemini_day_start_ts()
-        alerted_items = {k: v for k, v in alerted_items.items() if (now - v) < alert_cooldown_s}
-        evaluated_items = {k: v for k, v in evaluated_items.items() if (now - v) < eval_cooldown_s}
+        alerted_items = {
+            k: v
+            for k, v in alerted_items.items()
+            if (now - v) < alert_cooldown_s and not is_non_product_url_key(k)
+        }
+        evaluated_items = {
+            k: v
+            for k, v in evaluated_items.items()
+            if (now - v) < eval_cooldown_s and not is_non_product_url_key(k)
+        }
         evaluated_fingerprints = [
             fp
             for fp in evaluated_fingerprints
