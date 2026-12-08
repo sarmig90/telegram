@@ -36,7 +36,16 @@ TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
 TEST_NOTIFY = os.environ.get("TEST_NOTIFY", "false").lower() == "true"
 
 ASIN_RE = re.compile(r"/(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?]|$)", re.IGNORECASE)
+AMAZON_ES_URL_RE = re.compile(
+    r"https?://(?:www\.)?amazon\.es/(?:[^\"'\s<>]*/)?(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?#\"'\s<>]|$)",
+    re.IGNORECASE,
+)
+META_REFRESH_RE = re.compile(
+    r"content=[\"']\s*\d+\s*;\s*url=([^\"']+)",
+    re.IGNORECASE,
+)
 PRICE_RE = re.compile(r"(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b)", re.IGNORECASE)
+TEMP_VOTE_RE = re.compile(r"\b\d{1,5}\s*[°º](?![A-Za-z])")
 SEARCH_OP_RE = re.compile(r"\b(?:site|inurl|intitle|filetype):[^\s]+", re.IGNORECASE)
 BARE_SITE_RE = re.compile(r"\bsite\b", re.IGNORECASE)
 SEARCH_BOOL_RE = re.compile(r"(?<=\s)(?:OR|AND)(?=\s)")
@@ -44,36 +53,43 @@ ASIN_TOKEN_RE = re.compile(r"\bB0[A-Z0-9]{8}\b")
 URL_RE = re.compile(r"https?://\S+", re.IGNORECASE)
 HASHTAG_RE = re.compile(r"#\S+")
 PAREN_PROMO_RE = re.compile(
-    r"\([^)]*(?:€|eur\b|%|antes|pvpr|cup[aã]o|m[ií]nimo|desconto|poupe)[^)]*\)",
+    r"\([^)]*(?:€|eur\b|%|antes|pvpr|pvp|cup[aã]o|cup[óo]n|m[ií]nimo|desconto|descuento|poupe|ahorra|env[ií]o)[^)]*\)",
     re.IGNORECASE,
 )
 PRICE_PHRASE_RE = re.compile(
-    r"(?:\b(?:agora|antes|pvpr|pre[çc]o|desde|por|s[óo]|apenas|de)\s*[:\-]?\s*)?"
+    r"(?:\b(?:agora|ahora|antes|pvpr|pvp|pre[çc]o|precio|desde|por|s[óo]lo|s[óo]|apenas|de)\s*[:\-]?\s*)?"
     r"(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b)",
     re.IGNORECASE,
 )
 PCT_RE = re.compile(r"[-–—]?\s*\d+(?:[.,]\d+)?\s*%")
 PROMO_BOILERPLATE_RE = re.compile(
     r"\b(?:"
-    r"(?:(?:novo\s+)?pre[çc]o\s+|novo\s+)?m[ií]nimo\s+hist[óo]rico|"
-    r"(?:novo|pre[çc]o)\s+m[ií]nimo|"
-    r"alerta\s+de\s+(?:pre[çc]o|achado|promo(?:[çc][ãa]o)?)|"
-    r"erro\s+de\s+pre[çc]o|"
-    r"baixa\s+de\s+pre[çc]o|"
-    r"flash\s+sale|oferta\s+flash|super\s+pre[çc]o|super\s+desconto|desconto\s+direto|mega\s+desconto|"
-    r"exclusivo\s+com\s+cup[ãa]o|aplica(?:r)?\s+(?:o\s+)?cup[ãa]o|usa(?:r)?\s+(?:o\s+)?cup[ãa]o|"
-    r"com\s+cup[ãa]o|c[óo]digo\s+de\s+desconto|"
-    r"poupa\s+na\s+2[ªa.]?\s+unidade|leva\s+\d+\s*,?\s*paga\s+\d+|subscreva\s+e\s+poupe|"
-    r"de\s+desconto|em\s+promo[çc][ãa]o|imperd[íi]vel|oportunidade|destaque|top\s+vendas|"
-    r"achado\s+do\s+dia|chollo|envio\s+gr[áa]tis|portes\s+gr[áa]tis|"
-    r"(?:na|no|em)\s+(?:amazon(?:\.es)?|worten|fnac|pcdiga|radio\s*popular|el\s+corte\s+ingl[êe]s|mediamarkt)|"
-    r"ver\s+oferta|ver\s+promo[çc][ãa]o|comprar\s+aqui|link\s+direto"
+    r"(?:(?:novo|nuevo)\s+)?(?:pre[çc]o|precio)\s+m[ií]nimo\s+hist[óo]rico|"
+    r"(?:(?:novo|nuevo)\s+)?m[ií]nimo\s+hist[óo]rico|"
+    r"(?:novo|nuevo|pre[çc]o|precio)\s+m[ií]nimo|"
+    r"vuelve\s+al\s+m[ií]nimo|"
+    r"alerta\s+de\s+(?:pre[çc]o|precio|achado|promo(?:[çc][ãa]o)?)|"
+    r"erro(?:r)?\s+de\s+(?:pre[çc]o|precio)|"
+    r"baixa\s+de\s+pre[çc]o|bajada\s+de\s+precio|"
+    r"flash\s+sale|oferta\s+flash|super\s+(?:pre[çc]o|precio)|super\s+desconto|"
+    r"desconto\s+direto|mega\s+desconto|chollazo|preciazo|ofert[óo]n|bajad[óo]n|"
+    r"exclusivo\s+com\s+cup[ãa]o|aplica(?:r)?\s+(?:o\s+|el\s+)?cup(?:[ãa]o|[óo]n)|"
+    r"usa(?:r)?\s+(?:o\s+|el\s+)?cup(?:[ãa]o|[óo]n)|"
+    r"(?:com|con)\s+cup(?:[ãa]o|[óo]n)|c[óo]digo\s+(?:de\s+desconto|de\s+descuento|promocional)|"
+    r"poupa\s+na\s+2[ªa.]?\s+unidade|leva\s+\d+\s*,?\s*paga\s+\d+|"
+    r"subscreva\s+e\s+poupe|compra\s+recurrente|suscr[ií]bete\s+y\s+ahorra|"
+    r"vendido\s+y\s+enviado\s+por\s+amazon|"
+    r"de\s+(?:desconto|descuento)|em\s+promo[çc][ãa]o|imperd[íi]vel|oportunidade|destaque|top\s+vendas|"
+    r"achado\s+do\s+dia|chollo|env[ií]o\s+(?:gr[áa]tis|prime)|portes\s+gr[áa]tis|"
+    r"(?:na|no|em|en)\s+(?:amazon(?:\.es)?|worten|fnac|pcdiga|radio\s*popular|el\s+corte\s+ingl[êe]s|mediamarkt)|"
+    r"ver\s+(?:oferta|promo[çc][ãa]o|chollo)|ir\s+al\s+chollo|comprar\s+aqui|link\s+direto"
     r")\b",
     re.IGNORECASE,
 )
 PROMO_ONLY_LINE_RE = re.compile(
-    r"^(?:agora|antes|pvpr|pre[çc]o|cup[ãa]o|c[óo]digo|link|comprar|m[ií]nimo|hist[óo]rico|bug|erro|"
-    r"promo[çc][ãa]o|oferta|desconto|s[óo]|apenas|corre|aproveita|amazon|worten|fnac|pcdiga)$",
+    r"^(?:agora|ahora|antes|pvpr|pvp|pre[çc]o|precio|cup[ãa]o|cup[óo]n|c[óo]digo|link|comprar|"
+    r"m[ií]nimo|hist[óo]rico|bug|erro|error|promo[çc][ãa]o|oferta|ofert[óo]n|chollo|chollazo|"
+    r"preciazo|desconto|descuento|s[óo]|s[óo]lo|apenas|corre|aproveita|prime|amazon|worten|fnac|pcdiga)$",
     re.IGNORECASE,
 )
 AMAZON_OWN_BRAND_RE = re.compile(
@@ -81,13 +97,14 @@ AMAZON_OWN_BRAND_RE = re.compile(
     r"solimo|happy\s*belly|by\s*amazon|eono|marca\s*amazon|amazon\s*brand)\b",
     re.IGNORECASE,
 )
-AFFILIATE_REDIRECT_PARAMS = ("ued", "url", "murl", "redirect", "dest", "target")
+AFFILIATE_REDIRECT_PARAMS = ("ued", "url", "murl", "redirect", "dest", "target", "u", "link")
 FP_STOPWORDS = frozenset(
     {
         "de", "da", "do", "das", "dos", "em", "na", "no", "nas", "nos",
         "para", "com", "sem", "por", "uma", "uns", "umas", "que", "mais",
         "ate", "pelo", "pela", "sobre", "entre", "como", "cada", "el",
         "la", "los", "las", "con", "sin", "del", "al", "en", "es", "pt",
+        "un", "una", "unos", "unas", "mas", "solo", "prime", "chollometro",
         "the", "and", "for", "with", "from", "amazon", "worten", "fnac",
         "radiopopular", "mediamarkt", "pccomponentes", "decathlon",
     }
@@ -96,12 +113,14 @@ UNIT_OR_YEAR_RE = re.compile(
     r"^(?:\d+(?:[.,]\d+)?(?:ml|cl|dl|l|g|kg|mg|cm|mm|m|w|v|mah|hz|gb|tb|un|pcs|pack|x|bar|lm|ah)|20[12]\d)$",
     re.IGNORECASE,
 )
-INVALID_STORE_WORDS = ("pvpr", "riscado", "recomendado", "anterior", "antes")
+INVALID_STORE_WORDS = ("pvpr", "pvp", "riscado", "recomendado", "anterior", "antes")
 SKIP_PRICE_DOMAINS = (
     "amazon.",
     "kuantokusta.pt",
     "pccomponentes.com",
     "idealo.",
+    "chollometro.com",
+    "chollo.to",
     "youtube.com",
     "youtu.be",
     "wikipedia.org",
@@ -255,6 +274,7 @@ def sanitize_search_query(query: str) -> str:
 def _clean_query_line(line: str) -> list[str]:
     s = URL_RE.sub(" ", line)
     s = HASHTAG_RE.sub(" ", s)
+    s = TEMP_VOTE_RE.sub(" ", s)
     s = PAREN_PROMO_RE.sub(" ", s)
     s = PRICE_PHRASE_RE.sub(" ", s)
     s = PCT_RE.sub(" ", s)
@@ -647,6 +667,27 @@ def resolve_final_url(http: httpx.Client, url: str) -> tuple[str, str | None]:
             ]
             es_url = next((u for u in chain if "amazon.es/" in u.lower()), None)
             final_url = es_url or chain[-1]
+
+            if not es_url and any(d in final_url.lower() for d in ("chollo.to", "chollometro.com")):
+                ct = resp.headers.get("content-type", "").lower()
+                if resp.status_code == 200 and "text/html" in ct:
+                    chunks: list[str] = []
+                    total = 0
+                    for chunk in resp.iter_text():
+                        chunks.append(chunk)
+                        total += len(chunk)
+                        if total >= 65536:
+                            break
+                    body = "".join(chunks).replace("\\/", "/")
+                    meta_m = META_REFRESH_RE.search(body)
+                    if meta_m:
+                        cand = unwrap_affiliate_url(html.unescape(meta_m.group(1).strip()))
+                        if _valid_http_url(cand):
+                            final_url = cand
+                    if "amazon.es/" not in final_url.lower():
+                        amz_m = AMAZON_ES_URL_RE.search(body)
+                        if amz_m:
+                            final_url = f"https://www.amazon.es/dp/{amz_m.group(1).upper()}"
     except Exception as exc:
         log.warning("Falha ao resolver URL %s: %s", start_url, exc)
 
@@ -1048,7 +1089,7 @@ def evaluate_deal_single(
         enriched_results, search_meta.get("queries", []), gemma_mode
     )
 
-    prompt = f"""Atua como analista de preços rigoroso e cético para o mercado português (Amazon.es e retalho em Portugal).
+    prompt = f"""Atua como analista de preços rigoroso e cético para o mercado português (Amazon.es e retalho em Portugal). A publicação pode estar em português ou espanhol; responde sempre em português de Portugal.
 
 Publicação do canal {channel_name}:
 {post['text']}
@@ -1062,11 +1103,11 @@ Evidência de pesquisa web (resultados externos):
 Protocolo obrigatório de auditoria:
 1. Produto, quantidade e preço promocional real (base de comparação uniforme):
    - Identifica marca, nome comercial, referência/modelo exato e a quantidade total exigida pela oferta (unidade, pack ou compra múltipla — ex.: "leve 2", "2.ª unidade a -50%", ml, g, cápsulas).
-   - Define `preco_promo_eur` como o custo TOTAL real da compra exigida pela oferta (incluindo cupões, descontos diretos, Subscreva e Poupe ou soma das N unidades obrigatórias).
-   - Ofertas com Subscreva e Poupe (cancelável após envio) e compras múltiplas são válidas, desde que o desconto real cumpra os critérios e a exigência fique explícita em `condicoes`.
+   - Define `preco_promo_eur` como o custo TOTAL real da compra exigida pela oferta (incluindo cupões, descontos diretos, Subscreva e Poupe / Compra recurrente ou soma das N unidades obrigatórias).
+   - Ofertas com Subscreva e Poupe / Compra recurrente (cancelável após envio) e compras múltiplas são válidas, desde que o desconto real cumpra os critérios e a exigência fique explícita em `condicoes`.
 2. Validação da marca e dos preços externos (`precos_mercado_encontrados`):
    - Rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem presença comercial em retalhistas independentes.
-   - É PROIBIDO usar o PVPR/preço riscado do post como referência de mercado.
+   - É PROIBIDO usar o PVPR/PVP/preço riscado do post como referência de mercado.
    - Preenche `precos_mercado_encontrados` APENAS com preços reais efetivamente presentes na "Evidência de pesquisa web" acima para o MESMO produto/modelo em lojas ou comparadores distintos (mínimo 2 fontes independentes para aprovar). Não inventes preços nem incluas o preço promocional da oferta.
    - Normalização obrigatória de quantidade: cada `preco_eur` em `precos_mercado_encontrados` TEM de corresponder exatamente à MESMA quantidade/volume total usada em `preco_promo_eur` (ex.: se a oferta obriga a comprar 2 unidades e a loja externa vende 1 unidade a 18 EUR, regista 36.0 EUR e indica "2x 18 EUR" em `fontes`).
    - Em consumíveis/perfumes/alimentação, valida o preço por unidade/litro/kg/dose face a formatos normais em Portugal.
@@ -1315,13 +1356,13 @@ def verify_deals_batch_single(
             }
         )
 
-    prompt = f"""Atuas como auditor sénior e cético (2.ª verificação em lote). Avalia de forma independente CADA oferta da lista abaixo e valida se a aprovação preliminar é factualmente sólida ou se contém erros (modelo trocado, pack vs. unidade mal normalizado, preço de referência inflacionado, marca genérica ou condições escondidas).
+    prompt = f"""Atuas como auditor sénior e cético (2.ª verificação em lote). Avalia de forma independente CADA oferta da lista abaixo e valida se a aprovação preliminar é factualmente sólida ou se contém erros (modelo trocado, pack vs. unidade mal normalizado, preço de referência inflacionado, marca genérica ou condições escondidas). Responde sempre em português de Portugal.
 
 Candidatos a auditar (JSON):
 {json.dumps(payload_items, ensure_ascii=False, indent=2)}
 
 Regras obrigatórias para CADA candidato (critério estritamente percentual, sem mínimo em euros):
-1. Confirma se `preco_promo_eur` bate certo com `texto_post` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe). Subscreva e Poupe (cancelável após envio) e compras múltiplas são válidos desde que declarados em `condicoes`.
+1. Confirma se `preco_promo_eur` bate certo com `texto_post` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). Subscreva e Poupe / Compra recurrente (cancelável após envio) e compras múltiplas são válidos desde que declarados em `condicoes`.
 2. Confirma se os preços em `precos_mercado_encontrados` existem mesmo em `evidencia_pesquisa` para o MESMO modelo/marca e se estão normalizados para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se `preco_promo_eur` é para 2 unidades, o preço de mercado tem de ser para 2 unidades; se a Etapa 1 misturou unidade com pack ou multiplicou mal, corrige ambos os valores para a mesma base total antes de decidir; rejeita se a comparação for com versão superior ou marca diferente).
 3. Rejeita marcas genéricas da Amazon sem referência de mercado independente fiável.
 4. Só mantém "imperdivel": true e "confianca": "alta" se o preço for <= {max_price} EUR e cumprir uma destas vias face ao preço real validado na mesma base de quantidade:
