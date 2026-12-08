@@ -651,6 +651,14 @@ def passes_local_filter(text: str, channel_cfg: dict) -> bool:
     return True
 
 
+def is_excluded_url(url: str, channel_cfg: dict) -> bool:
+    if not url:
+        return False
+    low = url.lower()
+    patterns = [str(p).lower() for p in channel_cfg.get("exclude_url_patterns", []) if p]
+    return any(pat in low for pat in patterns)
+
+
 def is_amazon_own_brand(text: str) -> bool:
     return bool(AMAZON_OWN_BRAND_RE.search(normalize_text(text)))
 
@@ -1866,7 +1874,19 @@ def main() -> None:
                                 log.info("[%s] Ignorado (marca exclusiva Amazon): %s", ch_name, post["id"])
                                 continue
 
+                            if is_excluded_url(post["url"], ch):
+                                state["seen_ids"].append(post["id"])
+                                seen_set.add(post["id"])
+                                log.info("[%s] Ignorado (URL excluído): %s", ch_name, post["id"])
+                                continue
+
                             final_url, asin = resolve_final_url(http, post["url"])
+                            if is_excluded_url(final_url, ch):
+                                state["seen_ids"].append(post["id"])
+                                seen_set.add(post["id"])
+                                log.info("[%s] Ignorado (URL resolvido excluído): %s", ch_name, post["id"])
+                                continue
+
                             cooldown_key = make_cooldown_key(final_url, asin)
 
                             if cooldown_key and cooldown_key in alerted_items:
