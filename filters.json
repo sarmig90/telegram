@@ -26,7 +26,7 @@
   "hist_low_min_discount_pct": 20,
   "max_price_eur": 1500,
   "item_cooldown_hours": 24,
-  "evaluated_cooldown_hours": 12,
+  "evaluated_cooldown_hours": 24,
   "request_delay_seconds": 5,
   "gemma_delay_seconds": 15,
   "channels": [
@@ -83,35 +83,40 @@
       "name": "Descontos AINANAS",
       "slug": "descontosAinanas",
       "ignore_link_domains": [
-        "?q="
+        "?q=",
+        "ainanas."
       ],
       "include_keywords": [
         "worten",
         "fnac",
-        "radiopopular"
-      ],
-      "exclude_keywords": [
-        "esgotado",
-        "sorteio",
-        "passatempo",
-        "recondicionado"
-      ]
-    },
-    {
-      "name": "PCDIGA",
-      "slug": "PCDIGA",
-      "ignore_link_domains": [
-        "?q="
-      ],
-      "include_keywords": [
-        "agora:"
+        "radiopopular",
+        "radio popular",
+        "mediamarkt",
+        "pccomponentes",
+        "el corte ingles",
+        "leroy merlin",
+        "decathlon",
+        "amazon",
+        "€",
+        "euros",
+        " eur",
+        "%",
+        "mínimo",
+        "erro",
+        "cupão",
+        "código",
+        "preço",
+        "🔥",
+        "📉",
+        "🚨"
       ],
       "exclude_keywords": [
         "esgotado",
         "sorteio",
         "passatempo",
         "recondicionado",
-        "outlet"
+        "segunda mão",
+        "segunda mano"
       ]
     }
   ]
