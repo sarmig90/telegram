@@ -11,17 +11,18 @@
   ],
   "verifier_models": [
     "gemini-3.6-flash",
-    "gemini-3.8-flash",
-    "gemini-3-flash-preview"
+    "gemini-3.8-flash"
   ],
   "fallback_verifiers": [
     "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite"
+    "gemini-3.1-flash-lite",
+    "gemma-4-31b-it"
   ],
   "verifier_thinking_level": "LOW",
   "hydrogen_min_discount_pct": 40,
   "verifier_daily_cap": 16,
   "fallback_daily_cap": 100,
+  "search_order": "ddgs_first",
   "min_real_discount_pct": 25,
   "hist_low_min_discount_pct": 20,
   "max_price_eur": 1500,
