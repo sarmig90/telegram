@@ -22,7 +22,12 @@
   "hydrogen_min_discount_pct": 40,
   "verifier_daily_cap": 16,
   "fallback_daily_cap": 100,
-  "search_order": "ddgs_first",
+  "search_providers": [
+    "tavily",
+    "exa",
+    "ddgs"
+  ],
+  "exa_search_type": "auto",
   "min_real_discount_pct": 25,
   "hist_low_min_discount_pct": 20,
   "strong_signal_keywords": [
