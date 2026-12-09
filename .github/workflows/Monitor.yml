@@ -97,17 +97,18 @@ jobs:
                   d[item_k] = max(d.get(item_k, 0), ts)
               merged[k] = d
 
-          fps_by_key = {}
-          for fp in rem.get("evaluated_fingerprints", []) + loc.get("evaluated_fingerprints", []):
-              if not isinstance(fp, dict):
-                  continue
-              key = fp.get("post_id") or f"{','.join(fp.get('tokens', []))}:{fp.get('ts', 0)}"
-              prev = fps_by_key.get(key)
-              if prev is None or fp.get("ts", 0) >= prev.get("ts", 0):
-                  fps_by_key[key] = fp
-          merged["evaluated_fingerprints"] = sorted(
-              fps_by_key.values(), key=lambda x: x.get("ts", 0)
-          )[-500:]
+          for fp_field in ("evaluated_fingerprints", "alerted_fingerprints"):
+              fps_by_key = {}
+              for fp in rem.get(fp_field, []) + loc.get(fp_field, []):
+                  if not isinstance(fp, dict):
+                      continue
+                  key = fp.get("post_id") or f"{','.join(fp.get('tokens', []))}:{fp.get('ts', 0)}"
+                  prev = fps_by_key.get(key)
+                  if prev is None or fp.get("ts", 0) >= prev.get("ts", 0):
+                      fps_by_key[key] = fp
+              merged[fp_field] = sorted(
+                  fps_by_key.values(), key=lambda x: x.get("ts", 0)
+              )[-500:]
 
           merged["pending_verify"] = {**rem.get("pending_verify", {}), **loc.get("pending_verify", {})}
 
