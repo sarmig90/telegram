@@ -102,6 +102,15 @@ AMAZON_OWN_BRAND_RE = re.compile(
     r"solimo|happy\s*belly|by\s*amazon|eono|marca\s*amazon|amazon\s*brand)\b",
     re.IGNORECASE,
 )
+DEFAULT_STRONG_SIGNAL_KEYWORDS = ("erro", "error", "bug", "mínimo")
+NON_DEAL_SIGNAL_RE = re.compile(
+    r"\b(?:"
+    r"(?:compra|pedido|encomenda|valor|envio|portes|gasto|importe|cesto|carrinho|sem|sin)\s+(?:de\s+)?minim[oa]s?|"
+    r"minim[oa]\s+(?:de\s+(?:compra|pedido|encomenda|envio|portes|gasto|importe|\d)|para\s+(?:envio|portes))|"
+    r"(?:sem|sin)\s+erro(?:r)?"
+    r")\b",
+    re.IGNORECASE,
+)
 AFFILIATE_REDIRECT_PARAMS = ("ued", "url", "murl", "redirect", "dest", "target", "u", "link")
 NON_PRODUCT_URL_SEGMENTS = (
     "/category/",
@@ -127,7 +136,7 @@ UNIT_OR_YEAR_RE = re.compile(
     r"^(?:\d+(?:[.,]\d+)?(?:ml|cl|dl|l|g|kg|mg|cm|mm|m|w|v|mah|hz|gb|tb|un|pcs|pack|x|bar|lm|ah)|20[12]\d)$",
     re.IGNORECASE,
 )
-INVALID_STORE_WORDS = ("pvpr", "pvp", "riscado", "recomendado", "anterior", "antes")
+INVALID_STORE_WORDS = ("pvpr", "pvp", "riscado", "recomendado", "anterior", "antes", "post", "promocional")
 SKIP_PRICE_DOMAINS = (
     "amazon.",
     "kuantokusta.pt",
@@ -710,6 +719,26 @@ def is_amazon_own_brand(text: str) -> bool:
     return bool(AMAZON_OWN_BRAND_RE.search(normalize_text(text)))
 
 
+def has_strong_signal(text: str, cfg: dict) -> bool:
+    raw_kws = cfg.get("strong_signal_keywords")
+    if isinstance(raw_kws, list) and raw_kws:
+        keywords = [str(kw).strip() for kw in raw_kws if str(kw).strip()]
+    else:
+        keywords = list(DEFAULT_STRONG_SIGNAL_KEYWORDS)
+
+    cleaned = NON_DEAL_SIGNAL_RE.sub(" ", normalize_text(text))
+    for kw in keywords:
+        norm_kw = normalize_text(kw).strip()
+        if not norm_kw:
+            continue
+        if norm_kw[0].isalnum() and norm_kw[-1].isalnum():
+            if re.search(rf"\b{re.escape(norm_kw)}\b", cleaned):
+                return True
+        elif norm_kw in cleaned:
+            return True
+    return False
+
+
 def is_non_product_url_key(key: str) -> bool:
     low = f"{key.lower().rstrip('/')}/"
     return any(seg in low for seg in NON_PRODUCT_URL_SEGMENTS)
@@ -1017,6 +1046,8 @@ def run_web_search(
     post_text: str,
     tavily_state: dict,
     search_order: str = "ddgs_first",
+    asin: str | None = None,
+    is_amazon_brand: bool = False,
 ) -> tuple[list[dict], str, dict]:
     primary_query, short_query = build_search_queries(post_text)
     search_stats: dict = {
@@ -1033,6 +1064,10 @@ def run_web_search(
     queries_to_try = [primary_query]
     if short_query and short_query.lower() != primary_query.lower():
         queries_to_try.append(short_query)
+    if is_amazon_brand and asin:
+        asin_query = f"{asin} amazon.es preço"
+        if asin_query.lower() not in {q.lower() for q in queries_to_try}:
+            queries_to_try.append(asin_query)
 
     chosen: tuple[list[dict], str, str, int, int] | None = None
     best_unpriced: tuple[list[dict], str, str, int, int] | None = None
@@ -1189,11 +1224,15 @@ def should_notify(verdict: dict, cfg: dict) -> bool:
     return (real_disc_pct >= min_disc) or (is_hist_low and real_disc_pct >= hist_low_min_disc)
 
 
-def apply_median_gate(verdict: dict, cfg: dict) -> bool:
+def apply_median_gate(verdict: dict, cfg: dict, strong_signal: bool = False) -> bool:
     if not verdict.get("imperdivel") or str(verdict.get("confianca", "")).lower() != "alta":
         return False
 
-    min_sources = int(cfg.get("min_market_sources", 2))
+    min_sources = (
+        int(cfg.get("strong_signal_min_market_sources", 1))
+        if strong_signal
+        else int(cfg.get("min_market_sources", 2))
+    )
     raw_prices = verdict.get("precos_mercado_encontrados")
     by_store: dict[str, float] = {}
 
@@ -1246,13 +1285,60 @@ def evaluate_deal_single(
     search_meta: dict,
     cfg: dict,
     stage1_deadline: float,
+    strong_signal: bool = False,
+    is_amazon_brand: bool = False,
 ) -> tuple[dict, str]:
     min_disc = cfg.get("min_real_discount_pct", 30)
     hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
     max_price = cfg.get("max_price_eur", 1500)
+    min_sources = (
+        int(cfg.get("strong_signal_min_market_sources", 1))
+        if strong_signal
+        else int(cfg.get("min_market_sources", 2))
+    )
     gemma_mode = is_gemma_model(model_name)
     evidence_text = format_evidence_for_model(
         enriched_results, search_meta.get("queries", []), gemma_mode
+    )
+
+    if strong_signal:
+        brand_rule = (
+            "   - EXCEÇÃO DE SINAL FORTE (post assinala erro/bug/mínimo): marcas próprias da Amazon "
+            "(Amazon Basics/Essentials/Solimo) e marcas menos conhecidas/genéricas NÃO devem ser rejeitadas "
+            "automaticamente apenas pela marca, MAS exige ceticismo máximo contra PVPR inflacionado ou cupões falsos.\n"
+            f"   - Preenche `precos_mercado_encontrados` APENAS com preços reais presentes na \"Evidência de pesquisa web\" "
+            f"(mínimo {min_sources} fonte externa válida: comparador/histórico de preço como CamelCamelCamel/Keepa, "
+            "retalhista independente ou produto equivalente com especificações idênticas — assinala \"(histórico)\" "
+            "ou \"(equivalente)\" em `loja` e `fontes`). Não inventes preços nem incluas o preço promocional da oferta."
+        )
+        conf_rule = (
+            f"   - Define \"confianca\": \"alta\" APENAS se houver >= {min_sources} preço(s) real(is) verificável(is) "
+            "na evidência acima (mesmo modelo, histórico real de preço ou equivalente com especificações iguais), "
+            "normalizado(s) na mesma base de quantidade."
+        )
+        hist_rule = (
+            "   - Define \"minimo_historico_real\": true APENAS se os dados provarem preço genuinamente abaixo do "
+            "mínimo habitual de mercado (nunca baseado apenas no preço riscado do post)."
+        )
+    else:
+        brand_rule = (
+            "   - Rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem presença comercial em retalhistas independentes.\n"
+            f"   - Preenche `precos_mercado_encontrados` APENAS com preços reais efetivamente presentes na \"Evidência de pesquisa web\" "
+            f"acima para o MESMO produto/modelo em lojas ou comparadores distintos (mínimo {min_sources} fontes independentes para aprovar). "
+            "Não inventes preços nem incluas o preço promocional da oferta."
+        )
+        conf_rule = (
+            f"   - Define \"confianca\": \"alta\" APENAS se houver >= {min_sources} preços reais independentes na evidência "
+            "acima para o mesmo produto/modelo, normalizados na mesma base de quantidade."
+        )
+        hist_rule = (
+            "   - Define \"minimo_historico_real\": true APENAS se os dados provarem preço abaixo do mínimo habitual numa marca reconhecida."
+        )
+
+    signal_banner = (
+        f"Sinal forte detetado no post (erro/bug/mínimo): SIM | Marca própria Amazon: {'SIM' if is_amazon_brand else 'NÃO'}\n"
+        if strong_signal
+        else ""
     )
 
     prompt = f"""Atua como analista de preços rigoroso e cético para o mercado português (Amazon.es e retalho em Portugal). A publicação pode estar em português ou espanhol; responde sempre em português de Portugal.
@@ -1262,7 +1348,7 @@ Publicação do canal {channel_name}:
 
 URL resolvido: {final_url}
 ASIN Amazon.es (apenas referência interna): {asin or 'N/A'}
-
+{signal_banner}
 Evidência de pesquisa web (resultados externos):
 {evidence_text}
 
@@ -1272,14 +1358,13 @@ Protocolo obrigatório de auditoria:
    - Define `preco_promo_eur` como o custo TOTAL real da compra exigida pela oferta (incluindo cupões, descontos diretos, Subscreva e Poupe / Compra recurrente ou soma das N unidades obrigatórias).
    - Ofertas com Subscreva e Poupe / Compra recurrente (cancelável após envio) e compras múltiplas são válidas, desde que o desconto real cumpra os critérios e a exigência fique explícita em `condicoes`.
 2. Validação da marca e dos preços externos (`precos_mercado_encontrados`):
-   - Rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem presença comercial em retalhistas independentes.
+{brand_rule}
    - É PROIBIDO usar o PVPR/PVP/preço riscado do post como referência de mercado.
-   - Preenche `precos_mercado_encontrados` APENAS com preços reais efetivamente presentes na "Evidência de pesquisa web" acima para o MESMO produto/modelo em lojas ou comparadores distintos (mínimo 2 fontes independentes para aprovar). Não inventes preços nem incluas o preço promocional da oferta.
    - Normalização obrigatória de quantidade: cada `preco_eur` em `precos_mercado_encontrados` TEM de corresponder exatamente à MESMA quantidade/volume total usada em `preco_promo_eur` (ex.: se a oferta obriga a comprar 2 unidades e a loja externa vende 1 unidade a 18 EUR, regista 36.0 EUR e indica "2x 18 EUR" em `fontes`).
    - Em consumíveis/perfumes/alimentação, valida o preço por unidade/litro/kg/dose face a formatos normais em Portugal.
 3. Decisão final (critério estritamente percentual):
-   - Define "confianca": "alta" APENAS se houver >= 2 preços reais independentes na evidência acima para o mesmo produto/modelo, normalizados na mesma base de quantidade.
-   - Define "minimo_historico_real": true APENAS se os dados provarem preço abaixo do mínimo habitual numa marca reconhecida.
+{conf_rule}
+{hist_rule}
    - Define "imperdivel": true APENAS se o preço for <= {max_price} EUR e cumprir uma destas vias face à mediana dos preços encontrados:
      a) desconto real >= {min_disc}%;
      b) mínimo histórico genuíno E desconto real >= {hist_low_min_disc}%.
@@ -1409,6 +1494,8 @@ def evaluate_deal_with_pool(
     search_meta: dict,
     cfg: dict,
     stage1_deadline: float,
+    strong_signal: bool = False,
+    is_amazon_brand: bool = False,
 ) -> tuple[dict, str]:
     exhausted = state.setdefault("exhausted_models", {})
     day_start_ts = get_gemini_day_start_ts()
@@ -1433,6 +1520,8 @@ def evaluate_deal_with_pool(
             search_meta,
             cfg,
             stage1_deadline,
+            strong_signal=strong_signal,
+            is_amazon_brand=is_amazon_brand,
         )
         if err_kind in ("ok", "other_error"):
             return verdict, model_name
@@ -1472,7 +1561,11 @@ def is_priority_candidate(cand: dict, cfg: dict) -> bool:
     s1 = cand.get("stage1_verdict", {})
     min_prio_disc = to_float(cfg.get("hydrogen_min_discount_pct", 45), 45.0)
     disc = to_float(s1.get("desconto_real_pct"), 0.0)
-    return bool(s1.get("minimo_historico_real")) or disc >= min_prio_disc
+    sources_count = len(s1.get("mediana_fontes") or [])
+    needs_strict_audit = bool(cand.get("strong_signal")) and (
+        bool(cand.get("is_amazon_brand")) or sources_count < int(cfg.get("min_market_sources", 2))
+    )
+    return bool(s1.get("minimo_historico_real")) or disc >= min_prio_disc or needs_strict_audit
 
 
 def build_verifier_config(thinking_level: str) -> types.GenerateContentConfig:
@@ -1507,6 +1600,8 @@ def verify_deals_batch_single(
                 "id": cand["post"]["id"],
                 "canal": cand["channel_name"],
                 "url": cand["final_url"],
+                "sinal_forte": bool(cand.get("strong_signal")),
+                "marca_amazon": bool(cand.get("is_amazon_brand")),
                 "texto_post": cand["post"]["text"][:800],
                 "etapa_1": {
                     "produto": s1.get("produto"),
@@ -1531,7 +1626,7 @@ Candidatos a auditar (JSON):
 Regras obrigatórias para CADA candidato (critério estritamente percentual, sem mínimo em euros):
 1. Confirma se `preco_promo_eur` bate certo com `texto_post` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). Subscreva e Poupe / Compra recurrente (cancelável após envio) e compras múltiplas são válidos desde que declarados em `condicoes`.
 2. Confirma se os preços em `precos_mercado_encontrados` existem mesmo em `evidencia_pesquisa` para o MESMO modelo/marca e se estão normalizados para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se `preco_promo_eur` é para 2 unidades, o preço de mercado tem de ser para 2 unidades; se a Etapa 1 misturou unidade com pack ou multiplicou mal, corrige ambos os valores para a mesma base total antes de decidir; rejeita se a comparação for com versão superior ou marca diferente).
-3. Rejeita marcas genéricas da Amazon sem referência de mercado independente fiável.
+3. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= 2 fontes independentes fiáveis. Se `sinal_forte` for true (alerta explícito de erro/bug/mínimo), marcas próprias da Amazon ou genéricas podem ser aprovadas APENAS se houver >= 1 referência externa verificável na evidência (histórico de preço como Keepa/CamelCamelCamel, retalhista independente ou equivalente com especificações idênticas) — rejeita com máximo ceticismo qualquer PVPR inflacionado, cupão falso ou preço normal de mercado.
 4. Só mantém "imperdivel": true e "confianca": "alta" se o preço for <= {max_price} EUR e cumprir uma destas vias face ao preço real validado na mesma base de quantidade:
    a) desconto real >= {min_disc}%;
    b) mínimo histórico comprovado E desconto real >= {hist_low_min_disc}%.
@@ -2036,10 +2131,16 @@ def main() -> None:
                                 log.info("[%s] Ignorado (filtro local): %s", ch_name, post["id"])
                                 continue
 
-                            if is_amazon_own_brand(post["text"]):
+                            strong_signal = has_strong_signal(post["text"], cfg)
+                            is_amazon_brand = is_amazon_own_brand(post["text"])
+                            if is_amazon_brand and not strong_signal:
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
-                                log.info("[%s] Ignorado (marca exclusiva Amazon): %s", ch_name, post["id"])
+                                log.info(
+                                    "[%s] Ignorado (marca exclusiva Amazon sem sinal forte): %s",
+                                    ch_name,
+                                    post["id"],
+                                )
                                 continue
 
                             if is_excluded_url(post["url"], ch):
@@ -2111,16 +2212,25 @@ def main() -> None:
                                     f"Limite de tempo da Etapa 1 atingido ({elapsed_run}s/{int(stage1_max_s)}s)"
                                 )
 
+                            signal_tag = ", sinal_forte=sim" if strong_signal else ""
+                            amz_tag = ", marca_amazon=sim" if is_amazon_brand else ""
                             log.info(
-                                "[%s] A avaliar %s (ASIN=%s, modelo=%s)...",
+                                "[%s] A avaliar %s (ASIN=%s, modelo=%s%s%s)...",
                                 ch_name,
                                 post["id"],
                                 asin or "-",
                                 next_model,
+                                signal_tag,
+                                amz_tag,
                             )
 
                             enriched_results, compact_evidence, search_meta = run_web_search(
-                                http, post["text"], tavily_state, search_order=search_order
+                                http,
+                                post["text"],
+                                tavily_state,
+                                search_order=search_order,
+                                asin=asin,
+                                is_amazon_brand=is_amazon_brand,
                             )
                             if search_meta["results"] == 0:
                                 if search_meta.get("had_error"):
@@ -2172,6 +2282,8 @@ def main() -> None:
                                 search_meta,
                                 cfg,
                                 stage1_deadline,
+                                strong_signal=strong_signal,
+                                is_amazon_brand=is_amazon_brand,
                             )
                             evaluated_count += 1
                             last_stage1_model = used_model
@@ -2190,10 +2302,12 @@ def main() -> None:
                                     }
                                 )
 
-                            if apply_median_gate(verdict, cfg):
+                            if apply_median_gate(verdict, cfg, strong_signal=strong_signal):
                                 cand = {
                                     "channel_name": ch_name,
                                     "stage1_model": used_model,
+                                    "strong_signal": strong_signal,
+                                    "is_amazon_brand": is_amazon_brand,
                                     "post": {
                                         "id": post["id"],
                                         "text": post["text"],
