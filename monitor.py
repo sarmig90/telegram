@@ -72,7 +72,8 @@ PROMO_BOILERPLATE_RE = re.compile(
     r"alerta\s+de\s+(?:pre[çc]o|precio|achado|promo(?:[çc][ãa]o)?)|"
     r"erro(?:r)?\s+de\s+(?:pre[çc]o|precio)|"
     r"baixa\s+de\s+pre[çc]o|bajada\s+de\s+precio|"
-    r"(?:bom|grande|super|brutal)\s+pre[çc]o|(?:buen|gran|super|brutal)\s+precio|"
+    r"(?:bom|grande|super|brutal|excelente|[oó]pt?imo)\s+pre[çc]o|"
+    r"(?:buen|gran|super|brutal|excelente|[oó]ptimo)\s+precio|"
     r"flash\s+sale|oferta\s+flash|super\s+desconto|"
     r"desconto\s+direto|mega\s+desconto|chollazo|preciazo|ofert[óo]n|bajad[óo]n|"
     r"exclusivo\s+com\s+cup[ãa]o|aplica(?:r)?\s+(?:o\s+|el\s+)?cup(?:[ãa]o|[óo]n)|"
@@ -94,8 +95,29 @@ PROMO_ONLY_LINE_RE = re.compile(
     r"preciazo|desconto|descuento|s[óo]|s[óo]lo|apenas|corre|aproveita|aprovecha|"
     r"ahorra|ahorro|ahorrar|poupa|poupe|poupar|rebaja|rebajado|rebajas|"
     r"brutal|bomba|pechincha|ganga|imperd[íi]vel|imperdible|oportunidade|oportunidad|"
+    r"excelente|[oó]pt?im[oa]|fant[aá]stic[oa]|magn[ií]fic[oa]|liquida[çc][ãa]o|liquidaci[óo]n|"
     r"espetacular|espectacular|incr[íi]vel|incre[íi]ble|urgente|"
     r"prime|amazon|worten|fnac|pcdiga)$",
+    re.IGNORECASE,
+)
+INFO_NOTICE_LINE_RE = re.compile(
+    r"(?:^\s*(?:ℹ\ufe0f?|⚠️?|💡|📌|📢|nota\s*:|aviso\s*:|aten[çc][ãa]o\s*:|atenci[óo]n\s*:|dica\s*:|info\s*:))|"
+    r"(?:\b(?:atualiza|actualiza|muda|cambia|aplica(?:do|r)?|aparece|mostra|reflete|calcula)\b.{0,30}\b(?:checkout|carrinho|cesto|carrito|cesta|finalizar|pagamento|pago)\b)|"
+    r"(?:\b(?:no|ao|en\s+el|al)\s+(?:checkout|carrinho|cesto|carrito|finalizar\s+a\s+compra|tramitar\s+el\s+pedido)\b)|"
+    r"(?:\b(?:vendido\s+e\s+enviado|envio\s+gr[áa]tis\s+a\s+partir|portes\s+gr[áa]tis\s+a\s+partir|clica\s+no\s+link|segue-nos|siga-nos)\b)",
+    re.IGNORECASE,
+)
+REJECTION_JUSTIFICATION_RE = re.compile(
+    r"\b(?:"
+    r"rejeitad[oa]|descartad[oa]|"
+    r"n[ãa]o\s+(?:compensa|vale\s+a\s+pena|justifica|[ée]\s+um|se\s+trata\s+de|representa|cumpre|atinge|h[áa]\s+desconto)|"
+    r"em\s+linha\s+com\s+o\s+mercado|ao\s+pre[çc]o\s+normal|sem\s+desconto\s+real|"
+    r"abaixo\s+do\s+limiar|desconto\s+(?:real\s+)?(?:insuficiente|reduzido|baixo|irris[óo]rio)|"
+    r"marca\s+(?:gen[ée]rica|pr[óo]pria|desconhecida)|dropshipping|"
+    r"modelo\s+diferente|vers[ãa]o\s+(?:diferente|superior|inferior)|produto\s+diferente|"
+    r"pvpr\s+inflacionad|cup[ãa]o\s+falso|recondicionad|segunda\s+m[ãa]o|esgotad[oa]|"
+    r"sem\s+refer[êe]ncia|evid[êe]ncia\s+insuficiente|confian[çc]a\s+baixa"
+    r")\b",
     re.IGNORECASE,
 )
 AMAZON_OWN_BRAND_RE = re.compile(
@@ -309,8 +331,13 @@ def sanitize_search_query(query: str) -> str:
     return q or query.strip()
 
 
+def is_non_product_line(line: str) -> bool:
+    return bool(INFO_NOTICE_LINE_RE.search(line.strip()))
+
+
 def _clean_query_line(line: str) -> list[str]:
-    s = URL_RE.sub(" ", line)
+    s = line.replace("\u2139", " ").replace("\ufe0f", "")
+    s = URL_RE.sub(" ", s)
     s = HASHTAG_RE.sub(" ", s)
     s = TEMP_VOTE_RE.sub(" ", s)
     s = PAREN_PROMO_RE.sub(" ", s)
@@ -326,10 +353,12 @@ def _clean_query_line(line: str) -> list[str]:
 
 def build_search_queries(post_text: str) -> tuple[str, str]:
     collected: list[str] = []
-    for raw_line in post_text.splitlines():
-        line = raw_line.strip()
-        if not line:
-            continue
+    product_lines = [
+        raw_line.strip()
+        for raw_line in post_text.splitlines()
+        if raw_line.strip() and not is_non_product_line(raw_line)
+    ]
+    for line in product_lines:
         words = _clean_query_line(line)
         if not words:
             continue
@@ -340,6 +369,9 @@ def build_search_queries(post_text: str) -> tuple[str, str]:
         else:
             collected.extend(words)
             break
+
+    if not collected and product_lines:
+        collected = _clean_query_line(" ".join(product_lines))
 
     if not collected:
         collected = _clean_query_line(post_text)
@@ -373,7 +405,7 @@ def extract_product_fingerprint(post_text: str) -> dict:
     collected: list[str] = []
     for raw_line in post_text.splitlines():
         line = raw_line.strip()
-        if not line:
+        if not line or is_non_product_line(line):
             continue
         words = _clean_query_line(line)
         if not words:
@@ -1269,9 +1301,22 @@ def should_notify(verdict: dict, cfg: dict) -> bool:
     return (real_disc_pct >= min_disc) or (is_hist_low and real_disc_pct >= hist_low_min_disc)
 
 
-def apply_median_gate(verdict: dict, cfg: dict, strong_signal: bool = False) -> bool:
-    if not verdict.get("imperdivel") or str(verdict.get("confianca", "")).lower() != "alta":
+def apply_median_gate(
+    verdict: dict,
+    cfg: dict,
+    strong_signal: bool = False,
+    allow_contradiction_recovery: bool = False,
+) -> bool:
+    if str(verdict.get("confianca", "")).lower() != "alta":
         return False
+
+    originally_imperdivel = bool(verdict.get("imperdivel"))
+    if not originally_imperdivel:
+        if not allow_contradiction_recovery:
+            return False
+        just_text = str(verdict.get("justificacao", "")).strip()
+        if REJECTION_JUSTIFICATION_RE.search(just_text):
+            return False
 
     min_sources = (
         int(cfg.get("strong_signal_min_market_sources", 1))
@@ -1293,15 +1338,34 @@ def apply_median_gate(verdict: dict, cfg: dict, strong_signal: bool = False) -> 
                 by_store[store] = min(by_store.get(store, price), price)
 
     if len(by_store) < min_sources:
-        verdict["imperdivel"] = False
-        verdict["confianca"] = "baixa"
-        just = str(verdict.get("justificacao", "")).strip()
-        verdict["justificacao"] = (
-            f"{just} [Bloqueado Python: apenas {len(by_store)} fonte(s) externa(s), mínimo {min_sources}]"
-        ).strip()
+        if originally_imperdivel:
+            verdict["imperdivel"] = False
+            verdict["confianca"] = "baixa"
+            just = str(verdict.get("justificacao", "")).strip()
+            verdict["justificacao"] = (
+                f"{just} [Bloqueado Python: apenas {len(by_store)} fonte(s) externa(s), mínimo {min_sources}]"
+            ).strip()
         return False
 
     median_market = round(statistics.median(by_store.values()), 2)
+    if not originally_imperdivel:
+        probe = dict(verdict)
+        probe["imperdivel"] = True
+        probe["preco_mercado_habitual_eur"] = median_market
+        if not should_notify(probe, cfg):
+            return False
+        verdict["imperdivel"] = True
+        verdict["recovered_from_contradiction"] = True
+        verdict["preco_mercado_habitual_eur"] = median_market
+        verdict["poupanca_eur"] = probe["poupanca_eur"]
+        verdict["desconto_real_pct"] = probe["desconto_real_pct"]
+        verdict["mediana_fontes"] = [f"{k}: {v:.2f} EUR" for k, v in by_store.items()]
+        just = str(verdict.get("justificacao", "")).strip()
+        verdict["justificacao"] = (
+            f"{just} [Recuperado Python: confiança alta com desconto real -{probe['desconto_real_pct']}% apesar de imperdivel=false -> enviado para 2.ª auditoria]"
+        ).strip()
+        return True
+
     verdict["preco_mercado_habitual_eur"] = median_market
     verdict["mediana_fontes"] = [f"{k}: {v:.2f} EUR" for k, v in by_store.items()]
 
@@ -1413,6 +1477,7 @@ Protocolo obrigatório de auditoria:
    - Define "imperdivel": true APENAS se o preço for <= {max_price} EUR e cumprir uma destas vias face à mediana dos preços encontrados:
      a) desconto real >= {min_disc}%;
      b) mínimo histórico genuíno E desconto real >= {hist_low_min_disc}%.
+   - Coerência obrigatória: se "confianca" for "alta" e o desconto calculado cumprir a via (a) ou (b) sem motivo de rejeição, define obrigatoriamente "imperdivel": true (não deixes o valor false do exemplo abaixo).
 
 Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
 {{
@@ -1610,7 +1675,12 @@ def is_priority_candidate(cand: dict, cfg: dict) -> bool:
     needs_strict_audit = bool(cand.get("strong_signal")) and (
         bool(cand.get("is_amazon_brand")) or sources_count < int(cfg.get("min_market_sources", 2))
     )
-    return bool(s1.get("minimo_historico_real")) or disc >= min_prio_disc or needs_strict_audit
+    return (
+        bool(s1.get("minimo_historico_real"))
+        or disc >= min_prio_disc
+        or needs_strict_audit
+        or bool(s1.get("recovered_from_contradiction"))
+    )
 
 
 def build_verifier_config(thinking_level: str) -> types.GenerateContentConfig:
@@ -2355,7 +2425,12 @@ def main() -> None:
                                     }
                                 )
 
-                            if apply_median_gate(verdict, cfg, strong_signal=strong_signal):
+                            if apply_median_gate(
+                                verdict,
+                                cfg,
+                                strong_signal=strong_signal,
+                                allow_contradiction_recovery=has_verifiers,
+                            ):
                                 cand = {
                                     "channel_name": ch_name,
                                     "stage1_model": used_model,
@@ -2379,13 +2454,15 @@ def main() -> None:
                                 }
                                 if has_verifiers:
                                     pending_candidates.append(cand)
+                                    rec_tag = " [recuperado de contradição]" if verdict.get("recovered_from_contradiction") else ""
                                     log.info(
-                                        "[%s] Candidato aprovado no crivo Python (%s EUR vs mediana %s EUR, -%s%%, %s) -> fila 2.ª auditoria.",
+                                        "[%s] Candidato aprovado no crivo Python (%s EUR vs mediana %s EUR, -%s%%, %s)%s -> fila 2.ª auditoria.",
                                         ch_name,
                                         verdict.get("preco_promo_eur"),
                                         verdict.get("preco_mercado_habitual_eur"),
                                         verdict.get("desconto_real_pct"),
                                         used_model,
+                                        rec_tag,
                                     )
                                 else:
                                     send_deal_alert(
