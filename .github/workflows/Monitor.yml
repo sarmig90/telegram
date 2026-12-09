@@ -61,6 +61,7 @@ jobs:
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ADMIN_USER_ID: ${{ secrets.TELEGRAM_ADMIN_USER_ID }}
           TEST_NOTIFY: ${{ inputs.test_notify || 'false' }}
         run: .venv/bin/python monitor.py
 
@@ -118,6 +119,10 @@ jobs:
                   rem.get("verifier_usage", {}).get(m, []) + loc.get("verifier_usage", {}).get(m, [])
               ))
           merged["verifier_usage"] = usage
+          merged["tg_update_offset"] = max(
+              int(rem.get("tg_update_offset", 0) or 0),
+              int(loc.get("tg_update_offset", 0) or 0),
+          )
 
           Path("seen.json").write_text(
               json.dumps(merged, indent=2, ensure_ascii=False) + "\n",
