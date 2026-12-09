@@ -36,14 +36,43 @@ TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"].strip()
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
 TEST_NOTIFY = os.environ.get("TEST_NOTIFY", "false").lower() == "true"
 
-ASIN_RE = re.compile(r"/(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?]|$)", re.IGNORECASE)
+ASIN_RE = re.compile(
+    r"/(?:dp|gp/product|gp/aw/d|d|amz)/([A-Z0-9]{10})(?:[/?#]|$)",
+    re.IGNORECASE,
+)
 AMAZON_ES_URL_RE = re.compile(
-    r"https?://(?:www\.)?amazon\.es/(?:[^\"'\s<>]*/)?(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?#\"'\s<>]|$)",
+    r"https?://(?:www\.)?amazon\.es/(?:[^\"'\s<>]*/)?(?:dp|gp/product|gp/aw/d)/([A-Z0-9]{10})(?:[/?#\"'\s<>]|$)",
+    re.IGNORECASE,
+)
+AMAZON_SHORT_URL_RE = re.compile(
+    r"https?://(?:amzn\.eu|amzn\.to)/[A-Za-z0-9/_-]+",
     re.IGNORECASE,
 )
 META_REFRESH_RE = re.compile(
     r"content=[\"']\s*\d+\s*;\s*url=([^\"']+)",
     re.IGNORECASE,
+)
+JS_REDIRECT_RE = re.compile(
+    r"(?:window\.location(?:\.href)?|location\.href|location\.replace)\s*(?:=|\()\s*[\"'](https?://[^\"']+)[\"']",
+    re.IGNORECASE,
+)
+SHORTENER_DOMAINS = (
+    "chollo.to",
+    "chollometro.com",
+    "portugalgeek.",
+    "dezcontos.pt",
+    "descontosainanas.",
+    "boacena.pt",
+    "sh.ort.pt",
+    "link.amazon",
+    "amzlinks.",
+    "amzn.to",
+    "amzn.eu",
+    "bit.ly",
+    "tinyurl.com",
+    "t.co",
+    "cutt.ly",
+    "rb.gy",
 )
 PRICE_RE = re.compile(r"(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b)", re.IGNORECASE)
 TEMP_VOTE_RE = re.compile(r"\b\d{1,5}\s*[°º](?![A-Za-z])")
@@ -134,7 +163,7 @@ NON_DEAL_SIGNAL_RE = re.compile(
     r")\b",
     re.IGNORECASE,
 )
-AFFILIATE_REDIRECT_PARAMS = ("ued", "url", "murl", "redirect", "dest", "target", "u", "link")
+AFFILIATE_REDIRECT_PARAMS = ("ar_su", "ued", "url", "murl", "redirect", "dest", "target", "u", "link")
 NON_PRODUCT_URL_SEGMENTS = (
     "/category/",
     "/categoria/",
@@ -157,6 +186,10 @@ FP_STOPWORDS = frozenset(
 )
 UNIT_OR_YEAR_RE = re.compile(
     r"^(?:\d+(?:[.,]\d+)?(?:ml|cl|dl|l|g|kg|mg|cm|mm|m|w|v|mah|hz|gb|tb|un|pcs|pack|x|bar|lm|ah)|20[12]\d)$",
+    re.IGNORECASE,
+)
+UNIT_CAPACITY_RE = re.compile(
+    r"^(\d+(?:[.,]\d+)?)(ml|cl|dl|l|g|kg|mg|w|mah|hz|gb|tb|un|pcs)$",
     re.IGNORECASE,
 )
 INVALID_STORE_WORDS = ("pvpr", "pvp", "riscado", "recomendado", "anterior", "antes", "post", "promocional")
@@ -262,8 +295,9 @@ def load_json(path: Path, default: dict) -> dict:
 
 def save_state(state: dict) -> None:
     state["seen_ids"] = state["seen_ids"][-MAX_SEEN_IDS:]
-    if isinstance(state.get("evaluated_fingerprints"), list):
-        state["evaluated_fingerprints"] = state["evaluated_fingerprints"][-MAX_FINGERPRINTS:]
+    for fp_field in ("evaluated_fingerprints", "alerted_fingerprints"):
+        if isinstance(state.get(fp_field), list):
+            state[fp_field] = state[fp_field][-MAX_FINGERPRINTS:]
     SEEN_PATH.write_text(
         json.dumps(state, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
@@ -443,23 +477,78 @@ def extract_product_fingerprint(post_text: str) -> dict:
     }
 
 
+def _extract_unit_specs(codes: set[str]) -> dict[str, set[float]]:
+    specs: dict[str, set[float]] = {}
+    unit_groups = {
+        "ml": ("vol", 1.0),
+        "cl": ("vol", 10.0),
+        "dl": ("vol", 100.0),
+        "l": ("vol", 1000.0),
+        "mg": ("mass", 0.001),
+        "g": ("mass", 1.0),
+        "kg": ("mass", 1000.0),
+        "gb": ("mem", 1.0),
+        "tb": ("mem", 1024.0),
+        "w": ("power", 1.0),
+        "mah": ("battery", 1.0),
+        "hz": ("freq", 1.0),
+        "un": ("qty", 1.0),
+        "pcs": ("qty", 1.0),
+    }
+    for code in codes:
+        m = UNIT_CAPACITY_RE.match(code)
+        if not m:
+            continue
+        val = to_float(m.group(1), -1.0)
+        unit = m.group(2).lower()
+        if val <= 0 or unit not in unit_groups:
+            continue
+        grp, mult = unit_groups[unit]
+        specs.setdefault(grp, set()).add(round(val * mult, 3))
+    return specs
+
+
+def _has_conflicting_specs(codes_a: set[str], codes_b: set[str]) -> bool:
+    if not codes_a or not codes_b:
+        return False
+    specs_a = _extract_unit_specs(codes_a)
+    specs_b = _extract_unit_specs(codes_b)
+    for grp in set(specs_a) & set(specs_b):
+        if specs_a[grp].isdisjoint(specs_b[grp]):
+            return True
+    return False
+
+
+def build_verdict_fingerprint(verdict: dict) -> dict:
+    produto = str(verdict.get("produto", "")).strip()
+    fp = extract_product_fingerprint(produto)
+    promo = to_float(verdict.get("preco_promo_eur"), 0.0)
+    if promo > 0:
+        fp["price"] = round(promo, 2)
+    return fp
+
+
 def find_duplicate_fingerprint(fp: dict, seen_fps: list[dict]) -> dict | None:
     tok_a = set(fp.get("tokens", []))
-    if len(tok_a) < 3:
+    strong_a = set(fp.get("strong_codes", []))
+    if len(tok_a) < 2 or (len(tok_a) < 3 and not strong_a):
         return None
     codes_a = set(fp.get("codes", []))
-    strong_a = set(fp.get("strong_codes", []))
     price_a = fp.get("price")
 
     for prev in seen_fps:
         if not isinstance(prev, dict):
             continue
         tok_b = set(prev.get("tokens", []))
-        if len(tok_b) < 3:
+        strong_b = set(prev.get("strong_codes", []))
+        if len(tok_b) < 2 or (len(tok_b) < 3 and not strong_b):
+            continue
+
+        if strong_a and strong_b and strong_a.isdisjoint(strong_b):
             continue
 
         codes_b = set(prev.get("codes", []))
-        if codes_a and codes_b and codes_a.isdisjoint(codes_b):
+        if _has_conflicting_specs(codes_a, codes_b):
             continue
 
         price_b = prev.get("price")
@@ -478,12 +567,11 @@ def find_duplicate_fingerprint(fp: dict, seen_fps: list[dict]) -> dict | None:
         union = tok_a | tok_b
         jaccard = len(inter) / len(union)
         overlap = len(inter) / min(len(tok_a), len(tok_b))
-        strong_b = set(prev.get("strong_codes", []))
 
         if (
             (len(inter) >= 3 and jaccard >= 0.65)
             or (len(inter) >= 4 and overlap >= 0.75)
-            or (bool(strong_a & strong_b) and len(inter) >= 2 and overlap >= 0.50)
+            or (bool(strong_a & strong_b) and len(inter) >= 2)
         ):
             return prev
 
@@ -523,25 +611,44 @@ def get_run_url() -> str:
     return ""
 
 
+def normalize_http_url(url: str) -> str:
+    if not url:
+        return ""
+    s = url.strip()
+    low = s.lower()
+    if low.startswith("https://"):
+        return "https://" + s[8:]
+    if low.startswith("http://"):
+        return "http://" + s[7:]
+    return s
+
+
 def _valid_http_url(url: str) -> bool:
-    return bool(url) and url.startswith(("http://", "https://"))
+    return bool(url) and url.strip().lower().startswith(("http://", "https://"))
 
 
 def unwrap_affiliate_url(url: str) -> str:
-    if not _valid_http_url(url):
-        return url
-    try:
-        parsed = urlparse(url)
-        qs = parse_qs(parsed.query)
-        for param in AFFILIATE_REDIRECT_PARAMS:
-            vals = qs.get(param)
-            if vals:
-                candidate = unquote(vals[0]).strip()
-                if _valid_http_url(candidate):
-                    return candidate
-    except Exception:
-        pass
-    return url
+    cur = normalize_http_url(url)
+    if not _valid_http_url(cur):
+        return cur
+    for _ in range(2):
+        changed = False
+        try:
+            parsed = urlparse(cur)
+            qs = parse_qs(parsed.query)
+            for param in AFFILIATE_REDIRECT_PARAMS:
+                vals = qs.get(param)
+                if vals:
+                    candidate = normalize_http_url(unquote(vals[0]))
+                    if _valid_http_url(candidate) and candidate != cur:
+                        cur = candidate
+                        changed = True
+                        break
+        except Exception:
+            break
+        if not changed:
+            break
+    return cur
 
 
 def build_tg_keyboard(
@@ -552,6 +659,9 @@ def build_tg_keyboard(
 ) -> dict | None:
     rows: list[list[dict]] = []
     row1: list[dict] = []
+    deal_url = normalize_http_url(deal_url)
+    tg_url = normalize_http_url(tg_url)
+    run_url = normalize_http_url(run_url)
     if _valid_http_url(deal_url):
         label = "Ver log" if is_error else "Abrir oferta"
         row1.append({"text": label, "url": deal_url})
@@ -693,11 +803,11 @@ def fetch_posts(http: httpx.Client, channel_cfg: dict) -> list[dict]:
             continue
 
         links = [
-            a["href"].strip()
+            normalize_http_url(a["href"])
             for a in msg.select(
                 "div.tgme_widget_message_text a[href], a.tgme_widget_message_inline_button[href]"
             )
-            if _valid_http_url(a["href"].strip())
+            if _valid_http_url(a["href"])
         ]
         fallback_url = next(
             (u for u in links if not is_image_url(u) and "t.me/" not in u.lower()),
@@ -790,45 +900,99 @@ def is_non_product_url_key(key: str) -> bool:
     return any(seg in low for seg in NON_PRODUCT_URL_SEGMENTS)
 
 
+def extract_asin(url: str) -> str | None:
+    if not url:
+        return None
+    m = ASIN_RE.search(url)
+    if not m:
+        return None
+    code = m.group(1).upper()
+    low = url.lower()
+    if "amazon." in low or "/amz/" in low or code.startswith("B0"):
+        return code
+    return None
+
+
+def _is_shortener_url(url: str) -> bool:
+    if not _valid_http_url(url):
+        return False
+    host = urlparse(url).netloc.lower()
+    return any(dom in host for dom in SHORTENER_DOMAINS)
+
+
 def resolve_final_url(http: httpx.Client, url: str) -> tuple[str, str | None]:
     if not _valid_http_url(url):
         return "", None
-    start_url = unwrap_affiliate_url(url)
-    final_url = start_url
-    try:
-        with http.stream("GET", start_url, timeout=10) as resp:
-            chain = [unwrap_affiliate_url(str(r.url)) for r in resp.history] + [
-                unwrap_affiliate_url(str(resp.url))
-            ]
-            es_url = next((u for u in chain if "amazon.es/" in u.lower()), None)
-            final_url = es_url or chain[-1]
+    current_url = unwrap_affiliate_url(url)
+    final_url = current_url
 
-            if not es_url and any(d in final_url.lower() for d in ("chollo.to", "chollometro.com")):
-                ct = resp.headers.get("content-type", "").lower()
-                if resp.status_code == 200 and "text/html" in ct:
-                    chunks: list[str] = []
-                    total = 0
-                    for chunk in resp.iter_text():
-                        chunks.append(chunk)
-                        total += len(chunk)
-                        if total >= 65536:
-                            break
-                    body = "".join(chunks).replace("\\/", "/")
-                    meta_m = META_REFRESH_RE.search(body)
-                    if meta_m:
-                        cand = unwrap_affiliate_url(html.unescape(meta_m.group(1).strip()))
-                        if _valid_http_url(cand):
-                            final_url = cand
-                    if "amazon.es/" not in final_url.lower():
-                        amz_m = AMAZON_ES_URL_RE.search(body)
-                        if amz_m:
-                            final_url = f"https://www.amazon.es/dp/{amz_m.group(1).upper()}"
-    except Exception as exc:
-        log.warning("Falha ao resolver URL %s: %s", start_url, exc)
+    for _hop in range(2):
+        next_hop_url = ""
+        try:
+            with http.stream("GET", current_url, timeout=10) as resp:
+                raw_chain = [str(r.url) for r in resp.history] + [str(resp.url)]
+                chain: list[str] = []
+                for u in raw_chain:
+                    unwrapped = unwrap_affiliate_url(u)
+                    if unwrapped not in chain:
+                        chain.append(unwrapped)
+                    norm_u = normalize_http_url(u)
+                    if norm_u not in chain:
+                        chain.append(norm_u)
+
+                es_url = next((u for u in chain if "amazon.es/" in u.lower()), None)
+                final_url = es_url or chain[-1]
+
+                if not es_url and not extract_asin(final_url):
+                    ct = resp.headers.get("content-type", "").lower()
+                    if resp.status_code == 200 and "text/html" in ct:
+                        chunks: list[str] = []
+                        total = 0
+                        for chunk in resp.iter_text():
+                            chunks.append(chunk)
+                            total += len(chunk)
+                            if total >= 65536:
+                                break
+                        body = "".join(chunks).replace("\\/", "/")
+
+                        meta_m = META_REFRESH_RE.search(body)
+                        if meta_m:
+                            cand = unwrap_affiliate_url(html.unescape(meta_m.group(1).strip()))
+                            if _valid_http_url(cand) and cand != final_url:
+                                final_url = cand
+                                if not extract_asin(final_url):
+                                    next_hop_url = final_url
+
+                        if not next_hop_url and "amazon.es/" not in final_url.lower():
+                            js_m = JS_REDIRECT_RE.search(body)
+                            if js_m:
+                                cand = unwrap_affiliate_url(html.unescape(js_m.group(1).strip()))
+                                if _valid_http_url(cand) and cand != final_url:
+                                    final_url = cand
+                                    if not extract_asin(final_url):
+                                        next_hop_url = final_url
+
+                        if "amazon.es/" not in final_url.lower() and _is_shortener_url(final_url):
+                            amz_m = AMAZON_ES_URL_RE.search(body)
+                            if amz_m:
+                                final_url = f"https://www.amazon.es/dp/{amz_m.group(1).upper()}"
+                                next_hop_url = ""
+                            elif not next_hop_url:
+                                short_m = AMAZON_SHORT_URL_RE.search(body)
+                                if short_m:
+                                    cand = normalize_http_url(html.unescape(short_m.group(0).strip()))
+                                    if _valid_http_url(cand) and cand != current_url:
+                                        next_hop_url = cand
+        except Exception as exc:
+            log.warning("Falha ao resolver URL %s: %s", current_url, exc)
+            break
+
+        if not next_hop_url or next_hop_url == current_url:
+            break
+        current_url = next_hop_url
 
     final_url = unwrap_affiliate_url(final_url)
-    asin_match = ASIN_RE.search(final_url)
-    asin = asin_match.group(1).upper() if asin_match else None
+    asin = extract_asin(final_url) or extract_asin(url)
     if asin and "amazon.es" in final_url.lower():
         final_url = f"https://www.amazon.es/dp/{asin}"
     return final_url, asin
@@ -2001,6 +2165,57 @@ def send_deal_alert(
     )
 
 
+def find_alerted_duplicate(cand: dict, verdict: dict, state: dict) -> str | None:
+    cooldown_key = cand.get("cooldown_key")
+    if cooldown_key and cooldown_key in state.get("alerted_items", {}):
+        return f"chave {cooldown_key}"
+
+    alerted_fps = state.get("alerted_fingerprints", [])
+    if not alerted_fps:
+        return None
+
+    verdict_fp = build_verdict_fingerprint(verdict)
+    dup = find_duplicate_fingerprint(verdict_fp, alerted_fps)
+    if dup:
+        return f"produto '{dup.get('produto') or dup.get('post_id', '?')}' ({dup.get('channel', '?')})"
+
+    post_text = (cand.get("post") or {}).get("text", "")
+    if post_text:
+        post_fp = extract_product_fingerprint(post_text)
+        promo = to_float(verdict.get("preco_promo_eur"), 0.0)
+        if promo > 0:
+            post_fp["price"] = round(promo, 2)
+        dup_post = find_duplicate_fingerprint(post_fp, alerted_fps)
+        if dup_post:
+            return f"post '{dup_post.get('produto') or dup_post.get('post_id', '?')}' ({dup_post.get('channel', '?')})"
+
+    return None
+
+
+def record_alerted(cand: dict, verdict: dict, state: dict) -> None:
+    now_ts = time.time()
+    cooldown_key = cand.get("cooldown_key")
+    if cooldown_key:
+        state.setdefault("alerted_items", {})[cooldown_key] = now_ts
+
+    alerted_fps = state.setdefault("alerted_fingerprints", [])
+    ch_name = cand.get("channel_name", "?")
+    pid = (cand.get("post") or {}).get("id", "")
+    produto = str(verdict.get("produto", "")).strip()
+
+    verdict_fp = build_verdict_fingerprint(verdict)
+    if len(verdict_fp.get("tokens", [])) >= 2:
+        alerted_fps.append(
+            {
+                **verdict_fp,
+                "ts": now_ts,
+                "channel": ch_name,
+                "post_id": pid,
+                "produto": produto,
+            }
+        )
+
+
 def process_verify_group(
     client: genai.Client,
     http: httpx.Client,
@@ -2017,7 +2232,6 @@ def process_verify_group(
     max_verify_batch = int(cfg.get("max_verify_batch", 8))
     max_verify_retries = int(cfg.get("max_verify_retries", 3))
     pending_verify = state["pending_verify"]
-    alerted_items = state["alerted_items"]
 
     for start in range(0, len(group), max_verify_batch):
         batch = group[start : start + max_verify_batch]
@@ -2028,20 +2242,25 @@ def process_verify_group(
         for cand in batch:
             pid = cand["post"]["id"]
             ch_name = cand["channel_name"]
-            cooldown_key = cand["cooldown_key"]
             used_stage1 = cand.get("stage1_model", default_stage1_model)
 
             if pid in results_by_id:
                 pending_verify.pop(pid, None)
-                if cooldown_key and cooldown_key in alerted_items:
-                    continue
                 audited = results_by_id[pid]
                 if should_notify(audited, cfg):
+                    dup_reason = find_alerted_duplicate(cand, audited, state)
+                    if dup_reason:
+                        log.info(
+                            "[%s] Ignorado antes do Telegram (duplicado de %s): %s",
+                            ch_name,
+                            dup_reason,
+                            audited.get("produto", pid),
+                        )
+                        continue
                     send_deal_alert(
                         http, cand, audited, audit_status, used_stage1, run_url, image_cache
                     )
-                    if cooldown_key:
-                        alerted_items[cooldown_key] = time.time()
+                    record_alerted(cand, audited, state)
                 else:
                     log.info(
                         "[%s] Rejeitado na 2.ª auditoria (%s): %s — %s",
@@ -2099,6 +2318,7 @@ def main() -> None:
                 "initialized_channels": [],
                 "seen_ids": [],
                 "alerted_items": {},
+                "alerted_fingerprints": [],
                 "evaluated_items": {},
                 "evaluated_fingerprints": [],
                 "pending_verify": {},
@@ -2118,6 +2338,9 @@ def main() -> None:
             alerted_items = {f"asin:{k.upper()}": v for k, v in state["alerted_asins"].items()}
         state.pop("alerted_asins", None)
 
+        alerted_fingerprints: list[dict] = state.get("alerted_fingerprints", [])
+        if not isinstance(alerted_fingerprints, list):
+            alerted_fingerprints = []
         evaluated_items: dict = state.get("evaluated_items", {})
         evaluated_fingerprints: list[dict] = state.get("evaluated_fingerprints", [])
         if not isinstance(evaluated_fingerprints, list):
@@ -2154,6 +2377,11 @@ def main() -> None:
             for k, v in evaluated_items.items()
             if (now - v) < eval_cooldown_s and not is_non_product_url_key(k)
         }
+        alerted_fingerprints = [
+            fp
+            for fp in alerted_fingerprints
+            if isinstance(fp, dict) and (now - to_float(fp.get("ts"), 0.0)) < alert_cooldown_s
+        ][-MAX_FINGERPRINTS:]
         evaluated_fingerprints = [
             fp
             for fp in evaluated_fingerprints
@@ -2176,6 +2404,7 @@ def main() -> None:
             if to_float(ts, 0.0) >= day_start_ts
         }
         state["alerted_items"] = alerted_items
+        state["alerted_fingerprints"] = alerted_fingerprints
         state["evaluated_items"] = evaluated_items
         state["evaluated_fingerprints"] = evaluated_fingerprints
         state["pending_verify"] = pending_verify
@@ -2293,7 +2522,10 @@ def main() -> None:
                                 continue
 
                             fp = extract_product_fingerprint(post["text"])
-                            dup_fp = find_duplicate_fingerprint(fp, evaluated_fingerprints)
+                            dup_fp = (
+                                find_duplicate_fingerprint(fp, evaluated_fingerprints)
+                                or find_duplicate_fingerprint(fp, alerted_fingerprints)
+                            )
                             if dup_fp:
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
@@ -2465,11 +2697,19 @@ def main() -> None:
                                         rec_tag,
                                     )
                                 else:
-                                    send_deal_alert(
-                                        http, cand, verdict, f"Etapa 1 ({used_model})", used_model, run_url, image_cache
-                                    )
-                                    if cooldown_key:
-                                        state["alerted_items"][cooldown_key] = time.time()
+                                    dup_reason = find_alerted_duplicate(cand, verdict, state)
+                                    if dup_reason:
+                                        log.info(
+                                            "[%s] Ignorado antes do Telegram (duplicado de %s): %s",
+                                            ch_name,
+                                            dup_reason,
+                                            verdict.get("produto", post["id"]),
+                                        )
+                                    else:
+                                        send_deal_alert(
+                                            http, cand, verdict, f"Etapa 1 ({used_model})", used_model, run_url, image_cache
+                                        )
+                                        record_alerted(cand, verdict, state)
                             else:
                                 log.info(
                                     "[%s] Rejeitado (%s | %s): %s — %s",
