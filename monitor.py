@@ -34,6 +34,7 @@ TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "").strip()
 EXA_API_KEY = os.environ.get("EXA_API_KEY", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"].strip()
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
+TELEGRAM_ADMIN_USER_ID = os.environ.get("TELEGRAM_ADMIN_USER_ID", "").strip()
 TEST_NOTIFY = os.environ.get("TEST_NOTIFY", "false").lower() == "true"
 
 ASIN_RE = re.compile(
@@ -682,18 +683,28 @@ def send_telegram(
     tg_url: str = "",
     run_url: str = "",
     is_error: bool = False,
+    chat_id: str | int | None = None,
+    reply_to_message_id: int | None = None,
 ) -> None:
     api_base = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
+    target_chat_id = str(chat_id) if chat_id is not None else TELEGRAM_CHAT_ID
     reply_markup = build_tg_keyboard(deal_url, tg_url, run_url, is_error=is_error)
+    reply_params = (
+        {"message_id": int(reply_to_message_id), "allow_sending_without_reply": True}
+        if reply_to_message_id
+        else None
+    )
 
     if image_bytes:
         data: dict = {
-            "chat_id": TELEGRAM_CHAT_ID,
+            "chat_id": target_chat_id,
             "caption": html_text,
             "parse_mode": "HTML",
         }
         if reply_markup:
             data["reply_markup"] = json.dumps(reply_markup, ensure_ascii=False)
+        if reply_params:
+            data["reply_parameters"] = json.dumps(reply_params, ensure_ascii=False)
         try:
             resp = http.post(
                 f"{api_base}/sendPhoto",
@@ -712,17 +723,173 @@ def send_telegram(
             log.warning("Erro em sendPhoto (%s) — a recuar para sendMessage.", exc)
 
     payload: dict = {
-        "chat_id": TELEGRAM_CHAT_ID,
+        "chat_id": target_chat_id,
         "text": html_text,
         "parse_mode": "HTML",
         "link_preview_options": {"is_disabled": True},
     }
     if reply_markup:
         payload["reply_markup"] = reply_markup
+    if reply_params:
+        payload["reply_parameters"] = reply_params
 
     resp = http.post(f"{api_base}/sendMessage", json=payload, timeout=20)
     if resp.status_code != 200:
         raise RuntimeError(f"Telegram API erro {resp.status_code}: {resp.text[:300]}")
+
+
+def get_allowed_admin_ids(cfg: dict) -> set[str]:
+    allowed: set[str] = set()
+    if TELEGRAM_ADMIN_USER_ID:
+        for tok in re.split(r"[,;\s]+", TELEGRAM_ADMIN_USER_ID):
+            tok = tok.strip()
+            if tok.isdigit():
+                allowed.add(tok)
+    raw_cfg = cfg.get("admin_user_ids")
+    if isinstance(raw_cfg, list):
+        for item in raw_cfg:
+            s = str(item).strip()
+            if s.isdigit():
+                allowed.add(s)
+    if not allowed and TELEGRAM_CHAT_ID.isdigit():
+        allowed.add(TELEGRAM_CHAT_ID)
+    return allowed
+
+
+def fetch_telegram_updates(http: httpx.Client, offset: int) -> list[dict]:
+    api_base = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
+    params: dict = {
+        "timeout": 0,
+        "limit": 20,
+        "allowed_updates": json.dumps(["message"]),
+    }
+    if offset > 0:
+        params["offset"] = offset
+    try:
+        resp = http.get(f"{api_base}/getUpdates", params=params, timeout=15)
+        if resp.status_code == 409:
+            log.warning(
+                "Telegram getUpdates devolveu 409 Conflict (existe um webhook ativo neste bot — remove-o com deleteWebhook)."
+            )
+            return []
+        if resp.status_code != 200:
+            log.warning("Telegram getUpdates erro %d: %s", resp.status_code, resp.text[:200])
+            return []
+        data = resp.json()
+        if not data.get("ok"):
+            return []
+        result = data.get("result")
+        return result if isinstance(result, list) else []
+    except Exception as exc:
+        log.warning("Falha ao ler getUpdates do Telegram: %s", exc)
+        return []
+
+
+def fetch_telegram_file_bytes(http: httpx.Client, file_id: str) -> bytes | None:
+    if not file_id:
+        return None
+    api_base = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
+    try:
+        resp = http.get(f"{api_base}/getFile", params={"file_id": file_id}, timeout=10)
+        if resp.status_code != 200:
+            return None
+        info = resp.json().get("result") or {}
+        file_path = str(info.get("file_path", "")).strip()
+        file_size = int(info.get("file_size", 0) or 0)
+        if not file_path or file_size > 8 * 1024 * 1024:
+            return None
+        fresp = http.get(
+            f"https://api.telegram.org/file/bot{TELEGRAM_BOT_TOKEN}/{file_path}",
+            timeout=15,
+        )
+        if fresp.status_code == 200:
+            return fresp.content
+    except Exception as exc:
+        log.warning("Falha ao descarregar imagem do Telegram (%s): %s", file_id, exc)
+    return None
+
+
+def extract_urls_from_tg_message(msg: dict) -> list[str]:
+    found: list[str] = []
+
+    def _add(raw_url: str) -> None:
+        if not raw_url:
+            return
+        cleaned = normalize_http_url(raw_url.rstrip(".,);]>"))
+        if _valid_http_url(cleaned) and cleaned not in found:
+            found.append(cleaned)
+
+    for ent_key in ("entities", "caption_entities"):
+        entities = msg.get(ent_key)
+        if isinstance(entities, list):
+            for ent in entities:
+                if isinstance(ent, dict) and ent.get("type") == "text_link":
+                    _add(str(ent.get("url", "")))
+
+    rm = msg.get("reply_markup")
+    if isinstance(rm, dict):
+        kb = rm.get("inline_keyboard")
+        if isinstance(kb, list):
+            for row in kb:
+                if not isinstance(row, list):
+                    continue
+                for btn in row:
+                    if isinstance(btn, dict) and btn.get("url"):
+                        _add(str(btn["url"]))
+
+    full_text = f"{msg.get('text', '')}\n{msg.get('caption', '')}"
+    for m in URL_RE.findall(full_text):
+        _add(m)
+
+    return found
+
+
+def pick_manual_deal_url(urls: list[str]) -> str:
+    non_tg = [u for u in urls if "t.me/" not in u.lower() and not is_image_url(u)]
+    if not non_tg:
+        return ""
+    ignore_home = ("dezcontos.pt", "portugalgeek.pt", "ainanas.", "boacena.pt", "chollometro.com", "s.chollo.to")
+    preferred = next((u for u in non_tg if not any(dom in u.lower() for dom in ignore_home)), None)
+    return preferred or non_tg[0]
+
+
+def extract_forward_source(msg: dict) -> str:
+    origin = msg.get("forward_origin")
+    if isinstance(origin, dict):
+        chat = origin.get("chat") or origin.get("sender_chat")
+        if isinstance(chat, dict) and chat.get("title"):
+            return f"Encaminhado ({chat['title']})"
+        sender_user = origin.get("sender_user")
+        if isinstance(sender_user, dict) and sender_user.get("first_name"):
+            return f"Encaminhado ({sender_user['first_name']})"
+        if origin.get("sender_user_name"):
+            return f"Encaminhado ({origin['sender_user_name']})"
+    fwd_chat = msg.get("forward_from_chat")
+    if isinstance(fwd_chat, dict) and fwd_chat.get("title"):
+        return f"Encaminhado ({fwd_chat['title']})"
+    if msg.get("forward_sender_name"):
+        return f"Encaminhado ({msg['forward_sender_name']})"
+    return "Encaminhado (manual)"
+
+
+def build_manual_fallback_query(final_url: str, asin: str | None) -> str:
+    if asin:
+        return f"{asin} amazon.es preço"
+    if not _valid_http_url(final_url):
+        return ""
+    parsed = urlparse(final_url)
+    segs = [unquote(s) for s in parsed.path.split("/") if s]
+    words: list[str] = []
+    for seg in segs:
+        if seg.lower() in ("p", "dp", "gp", "product", "produtos", "produto", "pt", "es", "d"):
+            continue
+        cleaned = re.sub(r"[^A-Za-z0-9À-ÿ]+", " ", seg).strip()
+        for w in cleaned.split():
+            if len(w) >= 2:
+                words.append(w)
+    if not words:
+        return ""
+    return " ".join(words[:10])
 
 
 def get_channels(cfg: dict) -> list[dict]:
@@ -2290,6 +2457,344 @@ def process_verify_group(
                 )
 
 
+def format_manual_verdict_html(
+    source_label: str,
+    verdict: dict,
+    approved: bool,
+    stage1_model: str,
+    audit_status: str,
+    search_meta: dict,
+) -> str:
+    esc = html.escape
+    produto = str(verdict.get("produto") or "Produto não identificado").strip()
+    promo = to_float(verdict.get("preco_promo_eur"), 0.0)
+    mkt = to_float(verdict.get("preco_mercado_habitual_eur"), 0.0)
+    conf = str(verdict.get("confianca", "baixa")).strip().lower()
+    cond = str(verdict.get("condicoes") or "Nenhuma").strip()
+    fontes = truncate_utf16(str(verdict.get("fontes") or "").strip(), 260)
+    just = truncate_utf16(str(verdict.get("justificacao") or "Sem justificação disponível.").strip(), 600)
+    hist_tag = " | Mínimo histórico" if verdict.get("minimo_historico_real") else ""
+
+    if approved:
+        badge = "✅ <b>COMPENSA</b>"
+    elif conf != "alta":
+        badge = "⚠️ <b>SEM EVIDÊNCIA SUFICIENTE</b>"
+    else:
+        badge = "❌ <b>NÃO COMPENSA</b>"
+
+    if promo > 0 and mkt > promo:
+        poup = round(mkt - promo, 2)
+        disc = round((poup / mkt) * 100)
+        price_line = (
+            f"<b>Promo:</b> {promo:.2f} € | <b>Habitual:</b> {mkt:.2f} € "
+            f"(<b>-{disc}%</b> / poupas {poup:.2f} €){esc(hist_tag)}"
+        )
+    elif promo > 0 and mkt > 0:
+        diff = round(((promo - mkt) / mkt) * 100)
+        price_line = f"<b>Promo:</b> {promo:.2f} € | <b>Habitual:</b> {mkt:.2f} € (+{diff}% acima do habitual)"
+    elif promo > 0:
+        price_line = f"<b>Promo:</b> {promo:.2f} € | <b>Habitual:</b> indisponível"
+    else:
+        price_line = "<b>Preço:</b> não identificado com clareza"
+
+    sources_used = ", ".join(search_meta.get("sources") or []) or "-"
+    lines = [
+        f"{badge} — <b>{esc(produto)}</b>",
+        price_line,
+        f"<b>Origem:</b> {esc(source_label)} | <b>Confiança:</b> {esc(conf)} | <b>Condições:</b> {esc(cond)}",
+    ]
+    if fontes:
+        lines.append(f"<b>Referências:</b> {esc(fontes)}")
+    lines.append("")
+    lines.append(esc(just))
+    lines.append("")
+    lines.append(
+        f"<i>Pesquisa: {esc(sources_used)} | Etapa 1: {esc(stage1_model)} | Auditoria: {esc(audit_status)}</i>"
+    )
+    return truncate_utf16("\n".join(lines), 3900)
+
+
+def process_manual_messages(
+    client: genai.Client,
+    http: httpx.Client,
+    state: dict,
+    cfg: dict,
+    provider_state: dict,
+    search_providers: list[str],
+    exa_search_type: str,
+    stage1_models: list[str],
+    priority_verifiers: list[str],
+    standard_verifiers: list[str],
+    fallback_verifiers: list[str],
+    fallback_set: set[str],
+    disabled_stage1: set[str],
+    bad_stage1: set[str],
+    stage1_deadline: float,
+    run_url: str,
+) -> int:
+    allowed_ids = get_allowed_admin_ids(cfg)
+    if not allowed_ids:
+        return 0
+
+    offset = int(state.get("tg_update_offset", 0) or 0)
+    updates = fetch_telegram_updates(http, offset)
+    if not updates:
+        return 0
+
+    max_manual = int(cfg.get("max_manual_per_run", 5))
+    delay_s = to_float(cfg.get("request_delay_seconds", 5), 5.0)
+    gemma_delay_s = to_float(cfg.get("gemma_delay_seconds", 15), 15.0)
+    has_verifiers = bool(priority_verifiers or standard_verifiers or fallback_verifiers)
+    day_start_ts = get_gemini_day_start_ts()
+    exhausted_models = state.setdefault("exhausted_models", {})
+    disabled_verifiers: set[str] = set()
+    handled_evals = 0
+    last_model = ""
+
+    for upd in updates:
+        upd_id = int(upd.get("update_id", 0) or 0)
+        msg = upd.get("message")
+        if not isinstance(msg, dict):
+            if upd_id >= offset:
+                state["tg_update_offset"] = upd_id + 1
+            continue
+
+        chat = msg.get("chat") or {}
+        sender = msg.get("from") or {}
+        chat_type = str(chat.get("type", "")).lower()
+        sender_id = str(sender.get("id", "")).strip()
+        chat_id = chat.get("id")
+        msg_id = msg.get("message_id")
+
+        if chat_type != "private" or sender_id not in allowed_ids or chat_id is None:
+            if upd_id >= offset:
+                state["tg_update_offset"] = upd_id + 1
+            continue
+
+        raw_text = (msg.get("text") or msg.get("caption") or "").strip()
+        cmd = raw_text.split()[0].lower() if raw_text else ""
+        if cmd in ("/start", "/help", "/id", "/ping"):
+            reply_txt = (
+                f"🤖 <b>Monitor Ofertas — Modo Manual ativo</b>\n"
+                f"<b>O teu ID:</b> <code>{html.escape(sender_id)}</code>\n"
+                "Encaminha qualquer mensagem de oferta (com texto, link ou imagem) para este chat "
+                "e recebes o veredito de preços na próxima execução (1 a 5 min)."
+            )
+            send_telegram(
+                http,
+                html_text=reply_txt,
+                chat_id=chat_id,
+                reply_to_message_id=msg_id,
+            )
+            state["tg_update_offset"] = upd_id + 1
+            continue
+
+        if handled_evals >= max_manual or time.monotonic() >= stage1_deadline:
+            log.info("Limite de avaliações manuais nesta execução atingido — restantes ficam para a próxima.")
+            break
+
+        urls = extract_urls_from_tg_message(msg)
+        deal_url = pick_manual_deal_url(urls)
+        photos = msg.get("photo")
+        photo_file_id = ""
+        if isinstance(photos, list) and photos:
+            photo_file_id = str(photos[-1].get("file_id", "")).strip()
+
+        if not raw_text and not deal_url and not photo_file_id:
+            state["tg_update_offset"] = upd_id + 1
+            continue
+
+        source_label = extract_forward_source(msg)
+        final_url, asin = resolve_final_url(http, deal_url) if deal_url else ("", None)
+        post_text = raw_text or f"Link enviado: {final_url or deal_url}"
+        strong_signal = has_strong_signal(post_text, cfg)
+        is_amazon_brand = is_amazon_own_brand(post_text)
+
+        available_stage1 = [
+            m
+            for m in stage1_models
+            if m not in disabled_stage1 and to_float(exhausted_models.get(m), 0.0) < day_start_ts
+        ]
+        if not available_stage1:
+            send_telegram(
+                http,
+                html_text="⏳ <b>Quota diária dos modelos Gemini esgotada.</b>\nTenta encaminhar novamente após as 08:00.",
+                deal_url=final_url or deal_url,
+                chat_id=chat_id,
+                reply_to_message_id=msg_id,
+            )
+            state["tg_update_offset"] = upd_id + 1
+            continue
+
+        search_input = post_text
+        primary_q, _ = build_search_queries(search_input)
+        if not primary_q:
+            fallback_q = build_manual_fallback_query(final_url or deal_url, asin)
+            if fallback_q:
+                search_input = fallback_q
+
+        log.info(
+            "[Manual] A avaliar mensagem %s (%s, ASIN=%s)...",
+            msg_id,
+            source_label,
+            asin or "-",
+        )
+
+        enriched_results, compact_evidence, search_meta = run_web_search(
+            http,
+            search_input,
+            provider_state,
+            search_providers=search_providers,
+            exa_search_type=exa_search_type,
+            asin=asin,
+            is_amazon_brand=is_amazon_brand,
+        )
+
+        if search_meta["results"] == 0:
+            if search_meta.get("had_error"):
+                msg_err = (
+                    "⚠️ <b>Erro temporário na pesquisa web.</b>\n"
+                    "Os motores de pesquisa falharam nesta execução — encaminha novamente daqui a pouco."
+                )
+            else:
+                q_used = (search_meta.get("queries") or [search_input[:100]])[-1]
+                msg_err = (
+                    "⚠️ <b>Sem preços externos encontrados</b>\n"
+                    f"<b>Pesquisa:</b> <code>{html.escape(q_used)}</code>\n"
+                    "Não foi possível confirmar preços de referência noutros retalhistas para esta oferta."
+                )
+            send_telegram(
+                http,
+                html_text=msg_err,
+                deal_url=final_url or deal_url,
+                run_url=run_url,
+                chat_id=chat_id,
+                reply_to_message_id=msg_id,
+            )
+            state["tg_update_offset"] = upd_id + 1
+            continue
+
+        if handled_evals > 0:
+            next_m = available_stage1[0]
+            needed = (
+                max(delay_s, gemma_delay_s)
+                if is_gemma_model(next_m) or is_gemma_model(last_model)
+                else delay_s
+            )
+            if needed > 0 and (time.monotonic() + needed) < stage1_deadline:
+                time.sleep(needed)
+
+        image_bytes = fetch_telegram_file_bytes(http, photo_file_id) if photo_file_id else None
+        pseudo_post = {
+            "id": f"manual/{chat_id}/{msg_id}",
+            "text": post_text,
+            "url": deal_url,
+            "image_url": None,
+            "tg_url": "",
+        }
+
+        try:
+            verdict, used_model = evaluate_deal_with_pool(
+                client,
+                stage1_models,
+                state,
+                disabled_stage1,
+                bad_stage1,
+                source_label,
+                pseudo_post,
+                image_bytes,
+                final_url,
+                asin,
+                enriched_results,
+                search_meta,
+                cfg,
+                stage1_deadline,
+                strong_signal=strong_signal,
+                is_amazon_brand=is_amazon_brand,
+            )
+        except (RateLimitReached, TimeBudgetReached) as exc:
+            send_telegram(
+                http,
+                html_text=f"⏳ <b>Avaliação manual adiada:</b> {html.escape(str(exc))}",
+                deal_url=final_url or deal_url,
+                chat_id=chat_id,
+                reply_to_message_id=msg_id,
+            )
+            state["tg_update_offset"] = upd_id + 1
+            break
+
+        handled_evals += 1
+        last_model = used_model
+
+        stage1_passed = apply_median_gate(
+            verdict,
+            cfg,
+            strong_signal=strong_signal,
+            allow_contradiction_recovery=has_verifiers,
+        )
+        final_verdict = verdict
+        final_approved = stage1_passed
+        audit_status = "Não necessária (rejeitado na Etapa 1)"
+
+        if stage1_passed and has_verifiers:
+            cand = {
+                "channel_name": source_label,
+                "stage1_model": used_model,
+                "strong_signal": strong_signal,
+                "is_amazon_brand": is_amazon_brand,
+                "post": pseudo_post,
+                "final_url": final_url,
+                "asin": asin,
+                "cooldown_key": make_cooldown_key(final_url, asin),
+                "stage1_verdict": dict(verdict),
+                "compact_evidence": compact_evidence,
+                "search_meta": search_meta,
+            }
+            if is_priority_candidate(cand, cfg):
+                chain = list(dict.fromkeys(priority_verifiers + standard_verifiers + fallback_verifiers))
+            else:
+                chain = list(dict.fromkeys((standard_verifiers + fallback_verifiers) or priority_verifiers))
+
+            res_by_id, v_status, _is_trans = verify_deals_with_pool(
+                client, [cand], chain, fallback_set, state, cfg, disabled_verifiers
+            )
+            if pseudo_post["id"] in res_by_id:
+                audited = res_by_id[pseudo_post["id"]]
+                final_approved = should_notify(audited, cfg)
+                final_verdict = audited
+                audit_status = v_status
+            else:
+                audit_status = f"Preliminar Etapa 1 ({v_status})"
+        elif stage1_passed:
+            audit_status = "Etapa 1"
+
+        reply_html = format_manual_verdict_html(
+            source_label=source_label,
+            verdict=final_verdict,
+            approved=final_approved,
+            stage1_model=used_model,
+            audit_status=audit_status,
+            search_meta=search_meta,
+        )
+        send_telegram(
+            http,
+            html_text=reply_html,
+            deal_url=final_url or deal_url,
+            run_url=run_url,
+            chat_id=chat_id,
+            reply_to_message_id=msg_id,
+        )
+        log.info(
+            "[Manual] Resposta enviada (aprovado=%s | %s): %s",
+            final_approved,
+            used_model,
+            final_verdict.get("produto", "?"),
+        )
+        state["tg_update_offset"] = upd_id + 1
+
+    return handled_evals
+
+
 def main() -> None:
     run_start = time.monotonic()
     run_url = get_run_url()
@@ -2324,6 +2829,7 @@ def main() -> None:
                 "pending_verify": {},
                 "verifier_usage": {},
                 "exhausted_models": {},
+                "tg_update_offset": 0,
             },
         )
 
@@ -2413,7 +2919,8 @@ def main() -> None:
 
         pending_candidates: list[dict] = list(pending_verify.values())
         available_stage1 = [m for m in stage1_models if m not in exhausted_models]
-        if not available_stage1 and not pending_candidates:
+        has_manual_polling = bool(get_allowed_admin_ids(cfg))
+        if not available_stage1 and not pending_candidates and not has_manual_polling:
             log.warning(
                 "Todos os modelos da Etapa 1 esgotados hoje (%s) — pausa automática até às 08:00.",
                 ", ".join(stage1_models),
@@ -2444,6 +2951,27 @@ def main() -> None:
         image_cache: dict[str, bytes] = {}
 
         try:
+            if has_manual_polling:
+                manual_count = process_manual_messages(
+                    client=client,
+                    http=http,
+                    state=state,
+                    cfg=cfg,
+                    provider_state=provider_state,
+                    search_providers=search_providers,
+                    exa_search_type=exa_search_type,
+                    stage1_models=stage1_models,
+                    priority_verifiers=priority_verifiers,
+                    standard_verifiers=standard_verifiers,
+                    fallback_verifiers=fallback_verifiers,
+                    fallback_set=fallback_set,
+                    disabled_stage1=disabled_stage1,
+                    bad_stage1=bad_stage1,
+                    stage1_deadline=stage1_deadline,
+                    run_url=run_url,
+                )
+                evaluated_count += manual_count
+
             if not available_stage1:
                 log.warning("Etapa 1 em pausa (modelos esgotados hoje) — a correr apenas 2.ª auditoria.")
             else:
