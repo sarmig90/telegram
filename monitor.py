@@ -193,9 +193,76 @@ UNIT_CAPACITY_RE = re.compile(
     r"^(\d+(?:[.,]\d+)?)(ml|cl|dl|l|g|kg|mg|w|mah|hz|gb|tb|un|pcs)$",
     re.IGNORECASE,
 )
-INVALID_STORE_WORDS = ("pvpr", "pvp", "riscado", "recomendado", "anterior", "antes", "post", "promocional")
+INVALID_STORE_WORDS = (
+    "pvpr",
+    "pvp",
+    "riscado",
+    "recomendado",
+    "anterior",
+    "antes",
+    "post",
+    "promocional",
+    "preco base",
+)
+AMAZON_HISTORY_DOMAINS = (
+    "camelcamelcamel.com",
+    "keepa.com",
+    "savemoney.es",
+    "hagglezon.com",
+    "verificadordeprecios.com",
+    "historialdeprecios.",
+    "monitorprecios.",
+    "pricehistory.",
+    "pricehistoryapp.",
+    "thetracktor.com",
+)
+AMAZON_HISTORY_STORE_WORDS = (
+    "camelcamelcamel",
+    "camel",
+    "keepa",
+    "savemoney",
+    "hagglezon",
+    "verificadordeprecios",
+    "historialdeprecios",
+    "monitorprecios",
+    "pricehistory",
+    "tracktor",
+    "historico",
+)
+NON_RETAILER_DOMAINS = (
+    "chollometro.com",
+    "chollo.to",
+    "dezcontos.pt",
+    "portugalgeek.",
+    "descontosainanas.",
+    "boacena.pt",
+    "t.me",
+    "youtube.com",
+    "youtu.be",
+    "wikipedia.org",
+    "reddit.com",
+    "facebook.com",
+    "instagram.com",
+    "tiktok.com",
+    "x.com",
+    "twitter.com",
+)
+FONTES_NOISE_WORDS = frozenset(
+    {
+        "amazon", "es", "pt", "de", "fr", "it", "uk", "com", "eu", "www",
+        "preco", "precos", "base", "verificado", "verificados", "verificada",
+        "habitual", "medio", "media", "minimo", "maximo", "historico", "historica",
+        "pvp", "pvpr", "antes", "anterior", "atual", "direto", "sem", "com",
+        "cupao", "cupoes", "na", "no", "em", "de", "da", "do", "das", "dos",
+        "para", "por", "un", "unidade", "unidades", "pack", "eur", "euro", "euros",
+        "referencia", "referencias", "loja", "lojas", "fonte", "fontes", "mesma",
+        "equivalente", "especificacoes", "oferta", "mercado", "online", "site",
+        "propria", "proprio", "listado", "registo", "valor", "valores", "cerca",
+    }
+)
 SKIP_PRICE_DOMAINS = (
     "amazon.",
+    "keepa.com",
     "kuantokusta.pt",
     "pccomponentes.com",
     "idealo.",
@@ -1423,6 +1490,110 @@ def search_ddgs(query: str) -> tuple[list[dict], bool]:
         return [], True
 
 
+def is_amazon_domain(url: str) -> bool:
+    if not _valid_http_url(url):
+        return False
+    host = urlparse(url).netloc.lower()
+    return "amazon." in host or "amzn." in host
+
+
+def is_amazon_history_domain(url: str) -> bool:
+    if not _valid_http_url(url):
+        return False
+    host = urlparse(url).netloc.lower()
+    return any(dom in host for dom in AMAZON_HISTORY_DOMAINS)
+
+
+def is_independent_retailer_domain(url: str) -> bool:
+    if not _valid_http_url(url):
+        return False
+    if is_amazon_domain(url) or is_amazon_history_domain(url):
+        return False
+    host = urlparse(url).netloc.lower()
+    if not host or any(dom in host for dom in NON_RETAILER_DOMAINS):
+        return False
+    return True
+
+
+def is_amazon_deal_context(final_url: str, asin: str | None, post_text: str = "") -> bool:
+    if asin:
+        return True
+    if is_amazon_domain(final_url):
+        return True
+    if (not final_url or _is_shortener_url(final_url)) and post_text:
+        norm = normalize_text(post_text)
+        if any(tok in norm for tok in ("amazon.es", "#amazon", "na amazon", "en amazon")):
+            return True
+    return False
+
+
+def classify_evidence_domains(enriched: list[dict]) -> tuple[int, int, int]:
+    indep: set[str] = set()
+    hist: set[str] = set()
+    amz: set[str] = set()
+    for r in enriched:
+        if not (r.get("page_price") or r.get("has_text_price")):
+            continue
+        href = str(r.get("href", ""))
+        dom = urlparse(href).netloc.lower().removeprefix("www.")
+        if not dom:
+            continue
+        if is_amazon_history_domain(href):
+            hist.add(dom)
+        elif is_amazon_domain(href):
+            amz.add(dom)
+        elif is_independent_retailer_domain(href):
+            indep.add(dom)
+    return len(indep), len(hist), len(amz)
+
+
+def _format_compact_evidence(enriched: list[dict], header_line: str) -> str:
+    compact_lines: list[str] = [header_line]
+    priced_added = 0
+    fallback_lines: list[str] = []
+
+    def _sort_key(r: dict) -> int:
+        has_p = bool(r.get("page_price") or r.get("has_text_price"))
+        href = str(r.get("href", ""))
+        if has_p and is_amazon_history_domain(href):
+            return 0
+        if has_p and is_independent_retailer_domain(href):
+            return 1
+        if has_p:
+            return 2
+        return 3
+
+    for r in sorted(enriched, key=_sort_key):
+        title = r.get("title", "")
+        href = r.get("href", "")
+        body = r.get("body", "")
+        page_price = r.get("page_price")
+        has_text_price = bool(r.get("has_text_price"))
+
+        dom = urlparse(href).netloc.lower().removeprefix("www.") or "?"
+        short_title = " ".join(title.split())[:75]
+        if page_price:
+            price_tag = f" [JSON-LD: {page_price}]"
+        else:
+            found_prices = list(dict.fromkeys(PRICE_RE.findall(f"{title} {body}")))[:3]
+            price_tag = f" [{', '.join(found_prices)}]" if found_prices else ""
+
+        if page_price or has_text_price:
+            if priced_added < 6:
+                excerpt = extract_price_excerpt(body, 220)
+                compact_lines.append(f"- {dom} | {short_title}{price_tag} | {excerpt}")
+                priced_added += 1
+        elif len(fallback_lines) < 2:
+            fallback_lines.append(
+                f"- {dom} | {short_title} | {extract_price_excerpt(body, 140)}"
+            )
+
+    if priced_added == 0:
+        compact_lines.extend(fallback_lines)
+
+    return "\n".join(compact_lines)[:2200]
+
+
 def _enrich_search_results(
     http: httpx.Client,
     results: list[dict],
@@ -1430,12 +1601,9 @@ def _enrich_search_results(
     used_query: str,
 ) -> tuple[list[dict], str, int, int]:
     enriched: list[dict] = []
-    compact_lines: list[str] = [f"Q1 [{source}]: {used_query}"]
     fetch_attempts = 0
     priced_count = 0
-    priced_added = 0
     jsonld_hits = 0
-    fallback_lines: list[str] = []
 
     for r in results[:6]:
         title = r.get("title", "")
@@ -1449,6 +1617,9 @@ def _enrich_search_results(
             if page_price:
                 jsonld_hits += 1
 
+        if page_price or has_text_price:
+            priced_count += 1
+
         enriched.append(
             {
                 "title": title,
@@ -1459,29 +1630,62 @@ def _enrich_search_results(
             }
         )
 
-        dom = urlparse(href).netloc.lower().removeprefix("www.") or "?"
-        short_title = " ".join(title.split())[:75]
-        if page_price:
-            price_tag = f" [JSON-LD: {page_price}]"
+    compact = _format_compact_evidence(enriched, f"Q1 [{source}]: {used_query}")
+    return enriched, compact, priced_count, jsonld_hits
+
+
+def _run_amazon_history_search(
+    http: httpx.Client,
+    hist_query: str,
+    provider_state: dict,
+    providers: list[str],
+    exa_search_type: str,
+    search_stats: dict,
+) -> tuple[list[dict], str, int]:
+    for provider in providers:
+        p_state = provider_state.setdefault(provider, {"disabled": False})
+        if p_state.get("disabled"):
+            continue
+
+        search_stats["calls"] += 1
+        if hist_query not in search_stats["queries"]:
+            search_stats["queries"].append(hist_query)
+
+        if provider == "tavily":
+            results, disable, err = search_tavily(http, hist_query)
+            if disable:
+                p_state["disabled"] = True
+        elif provider == "exa":
+            results, disable, err = search_exa(http, hist_query, search_type=exa_search_type)
+            if disable:
+                p_state["disabled"] = True
+        elif provider == "ddgs":
+            results, err = search_ddgs(hist_query)
         else:
-            found_prices = list(dict.fromkeys(PRICE_RE.findall(f"{title} {body}")))[:3]
-            price_tag = f" [{', '.join(found_prices)}]" if found_prices else ""
+            continue
 
-        if page_price or has_text_price:
-            priced_count += 1
-            if priced_added < 5:
-                excerpt = extract_price_excerpt(body, 220)
-                compact_lines.append(f"- {dom} | {short_title}{price_tag} | {excerpt}")
-                priced_added += 1
-        elif len(fallback_lines) < 2:
-            fallback_lines.append(
-                f"- {dom} | {short_title} | {extract_price_excerpt(body, 140)}"
-            )
+        if err:
+            continue
+        if not results:
+            log.info("Pesquisa histórico Amazon [%s] '%s' -> 0 resultados", provider, hist_query)
+            continue
 
-    if priced_added == 0:
-        compact_lines.extend(fallback_lines)
+        enriched, _compact, priced_count, jsonld_hits = _enrich_search_results(
+            http, results, provider, hist_query
+        )
+        indep_c, hist_c, _amz_c = classify_evidence_domains(enriched)
+        log.info(
+            "Pesquisa histórico Amazon [%s] '%s' -> %d resultados (%d histórico, %d retalhistas)",
+            provider,
+            hist_query,
+            len(enriched),
+            hist_c,
+            indep_c,
+        )
+        if hist_c >= 1 or indep_c >= 1:
+            return enriched, provider, jsonld_hits
 
-    return enriched, "\n".join(compact_lines)[:2200], priced_count, jsonld_hits
+    return [], "", 0
 
 
 def run_web_search(
@@ -1492,8 +1696,10 @@ def run_web_search(
     exa_search_type: str = "auto",
     asin: str | None = None,
     is_amazon_brand: bool = False,
+    is_amazon_deal: bool = False,
 ) -> tuple[list[dict], str, dict]:
     primary_query, short_query = build_search_queries(post_text)
+    amz_deal = bool(is_amazon_deal or asin)
     search_stats: dict = {
         "calls": 0,
         "results": 0,
@@ -1501,11 +1707,16 @@ def run_web_search(
         "jsonld_hits": 0,
         "had_error": False,
         "queries": [],
+        "is_amazon_deal": amz_deal,
+        "has_amazon_history": False,
+        "independent_priced_domains": 0,
+        "history_priced_domains": 0,
+        "amazon_priced_domains": 0,
     }
-    if not primary_query:
+    if not primary_query and not asin:
         return [], "", search_stats
 
-    ddgs_queries = [primary_query]
+    ddgs_queries = [primary_query] if primary_query else []
     if short_query and short_query.lower() != primary_query.lower():
         ddgs_queries.append(short_query)
     if is_amazon_brand and asin:
@@ -1519,69 +1730,111 @@ def run_web_search(
     had_any_error = False
     any_clean_response = False
 
-    for provider in providers:
-        p_state = provider_state.setdefault(provider, {"disabled": False})
-        if p_state.get("disabled"):
-            continue
-
-        queries_for_provider = ddgs_queries if provider == "ddgs" else [primary_query]
-
-        for query in queries_for_provider:
-            search_stats["calls"] += 1
-            if query not in search_stats["queries"]:
-                search_stats["queries"].append(query)
-
-            if provider == "tavily":
-                results, disable, err = search_tavily(http, query)
-                if disable:
-                    p_state["disabled"] = True
-            elif provider == "exa":
-                results, disable, err = search_exa(http, query, search_type=exa_search_type)
-                if disable:
-                    p_state["disabled"] = True
-            elif provider == "ddgs":
-                results, err = search_ddgs(query)
-            else:
+    if primary_query:
+        for provider in providers:
+            p_state = provider_state.setdefault(provider, {"disabled": False})
+            if p_state.get("disabled"):
                 continue
 
-            if err:
-                had_any_error = True
+            queries_for_provider = ddgs_queries if provider == "ddgs" else [primary_query]
+
+            for query in queries_for_provider:
+                search_stats["calls"] += 1
+                if query not in search_stats["queries"]:
+                    search_stats["queries"].append(query)
+
+                if provider == "tavily":
+                    results, disable, err = search_tavily(http, query)
+                    if disable:
+                        p_state["disabled"] = True
+                elif provider == "exa":
+                    results, disable, err = search_exa(http, query, search_type=exa_search_type)
+                    if disable:
+                        p_state["disabled"] = True
+                elif provider == "ddgs":
+                    results, err = search_ddgs(query)
+                else:
+                    continue
+
+                if err:
+                    had_any_error = True
+                    break
+
+                any_clean_response = True
+                if not results:
+                    log.info("Pesquisa web [%s] '%s' -> 0 resultados", provider, query)
+                    continue
+
+                enriched, compact, priced_count, jsonld_hits = _enrich_search_results(
+                    http, results, provider, query
+                )
+                log.info(
+                    "Pesquisa web [%s] '%s' -> %d resultados (%d com preço)",
+                    provider,
+                    query,
+                    len(enriched),
+                    priced_count,
+                )
+                if priced_count >= 1:
+                    chosen = (enriched, compact, provider, priced_count, jsonld_hits)
+                    break
+                if best_unpriced is None:
+                    best_unpriced = (enriched, compact, provider, priced_count, jsonld_hits)
+
+            if chosen is not None:
                 break
-
-            any_clean_response = True
-            if not results:
-                log.info("Pesquisa web [%s] '%s' -> 0 resultados", provider, query)
-                continue
-
-            enriched, compact, priced_count, jsonld_hits = _enrich_search_results(
-                http, results, provider, query
-            )
-            log.info(
-                "Pesquisa web [%s] '%s' -> %d resultados (%d com preço)",
-                provider,
-                query,
-                len(enriched),
-                priced_count,
-            )
-            if priced_count >= 1:
-                chosen = (enriched, compact, provider, priced_count, jsonld_hits)
-                break
-            if best_unpriced is None:
-                best_unpriced = (enriched, compact, provider, priced_count, jsonld_hits)
-
-        if chosen is not None:
-            break
 
     final_pick = chosen or best_unpriced
-    if not final_pick:
+    enriched: list[dict] = []
+    compact = ""
+    jsonld_hits = 0
+    if final_pick:
+        enriched, compact, source, _priced, jsonld_hits = final_pick
+        if source not in search_stats["sources"]:
+            search_stats["sources"].append(source)
+
+    indep_cnt, hist_cnt, amz_cnt = classify_evidence_domains(enriched)
+
+    if amz_deal and indep_cnt == 0 and hist_cnt == 0:
+        if asin:
+            hist_query = f"{asin} camelcamelcamel keepa savemoney historico precio amazon.es"
+        else:
+            core = (short_query or primary_query).replace("preço Portugal Espanha", "").replace("preço", "").strip()
+            hist_query = f"{core} camelcamelcamel keepa historico preco amazon.es".strip()
+
+        if hist_query:
+            hist_enriched, hist_source, hist_jsonld = _run_amazon_history_search(
+                http, hist_query, provider_state, providers, exa_search_type, search_stats
+            )
+            if hist_enriched:
+                seen_urls: set[str] = set()
+                merged: list[dict] = []
+                for item in hist_enriched + enriched:
+                    u = str(item.get("href", "")).strip()
+                    if u and u in seen_urls:
+                        continue
+                    if u:
+                        seen_urls.add(u)
+                    merged.append(item)
+                enriched = merged[:8]
+                jsonld_hits += hist_jsonld
+                if hist_source and hist_source not in search_stats["sources"]:
+                    search_stats["sources"].append(hist_source)
+                header = f"Q1 [{', '.join(search_stats['sources'])}]: {search_stats['queries'][-1]}"
+                compact = _format_compact_evidence(enriched, header)
+                indep_cnt, hist_cnt, amz_cnt = classify_evidence_domains(enriched)
+
+    if not enriched:
         search_stats["had_error"] = had_any_error and not any_clean_response
         return [], "", search_stats
 
-    enriched, compact, source, _priced, jsonld_hits = final_pick
-    search_stats["sources"].append(source)
     search_stats["results"] = len(enriched)
     search_stats["jsonld_hits"] = jsonld_hits
     search_stats["had_error"] = False
+    search_stats["independent_priced_domains"] = indep_cnt
+    search_stats["history_priced_domains"] = hist_cnt
+    search_stats["amazon_priced_domains"] = amz_cnt
+    search_stats["has_amazon_history"] = hist_cnt > 0
 
     return enriched, compact, search_stats
 
@@ -1632,11 +1885,69 @@ def should_notify(verdict: dict, cfg: dict) -> bool:
     return (real_disc_pct >= min_disc) or (is_hist_low and real_disc_pct >= hist_low_min_disc)
 
 
+def is_amazon_history_store_name(store: str) -> bool:
+    return any(w in store for w in AMAZON_HISTORY_STORE_WORDS)
+
+
+def is_plain_amazon_store_name(store: str) -> bool:
+    return bool(re.search(r"\bamazon\b", store)) and not is_amazon_history_store_name(store)
+
+
+def passes_amazon_reference_gate(audited: dict, cand: dict) -> bool:
+    is_amz_deal = bool(cand.get("is_amazon_deal")) or is_amazon_deal_context(
+        str(cand.get("final_url", "")),
+        cand.get("asin"),
+        str((cand.get("post") or {}).get("text", "")),
+    )
+    if not is_amz_deal:
+        return True
+
+    search_meta = cand.get("search_meta") or {}
+    has_hist = bool(search_meta.get("has_amazon_history"))
+    indep_cnt = int(search_meta.get("independent_priced_domains", -1))
+
+    fontes_raw = str(audited.get("fontes", "")).strip()
+    fontes_norm = normalize_text(fontes_raw)
+    mentions_hist = is_amazon_history_store_name(fontes_norm)
+    mentions_amz = bool(re.search(r"\bamazon\b", fontes_norm))
+
+    cleaned_fontes = PRICE_RE.sub(" ", fontes_norm)
+    cleaned_fontes = re.sub(r"\b\d+(?:[.,]\d+)?x?\b", " ", cleaned_fontes)
+    rem_tokens = [
+        tok
+        for tok in re.findall(r"[a-z0-9]+", cleaned_fontes)
+        if len(tok) >= 2 and tok not in FONTES_NOISE_WORDS and not is_amazon_history_store_name(tok)
+    ]
+
+    if mentions_hist and not has_hist and not rem_tokens:
+        audited["imperdivel"] = False
+        audited["confianca"] = "baixa"
+        just = str(audited.get("justificacao", "")).strip()
+        audited["justificacao"] = (
+            f"{just} [Bloqueado Python: histórico de preço Amazon citado sem tracker verificado na evidência]"
+        ).strip()
+        return False
+
+    if not rem_tokens and (mentions_amz or indep_cnt == 0):
+        if not (has_hist and mentions_hist):
+            audited["imperdivel"] = False
+            audited["confianca"] = "baixa"
+            just = str(audited.get("justificacao", "")).strip()
+            audited["justificacao"] = (
+                f"{just} [Bloqueado Python: Amazon é a única fonte sem histórico de preço verificado (CamelCamelCamel/Keepa)]"
+            ).strip()
+            return False
+
+    return True
+
+
 def apply_median_gate(
     verdict: dict,
     cfg: dict,
     strong_signal: bool = False,
     allow_contradiction_recovery: bool = False,
+    is_amazon_deal: bool = False,
+    evidence_has_amazon_history: bool = False,
 ) -> bool:
     if str(verdict.get("confianca", "")).lower() != "alta":
         return False
@@ -1656,6 +1967,8 @@ def apply_median_gate(
     )
     raw_prices = verdict.get("precos_mercado_encontrados")
     by_store: dict[str, float] = {}
+    rejected_plain_amazon = False
+    rejected_unverified_history = False
 
     if isinstance(raw_prices, list):
         for item in raw_prices:
@@ -1665,6 +1978,13 @@ def apply_median_gate(
             price = to_float(item.get("preco_eur"), -1.0)
             if not store or any(w in store for w in INVALID_STORE_WORDS):
                 continue
+            if is_amazon_deal:
+                if is_plain_amazon_store_name(store):
+                    rejected_plain_amazon = True
+                    continue
+                if is_amazon_history_store_name(store) and not evidence_has_amazon_history:
+                    rejected_unverified_history = True
+                    continue
             if 0 < price < 50000:
                 by_store[store] = min(by_store.get(store, price), price)
 
@@ -1673,9 +1993,14 @@ def apply_median_gate(
             verdict["imperdivel"] = False
             verdict["confianca"] = "baixa"
             just = str(verdict.get("justificacao", "")).strip()
-            verdict["justificacao"] = (
-                f"{just} [Bloqueado Python: apenas {len(by_store)} fonte(s) externa(s), mínimo {min_sources}]"
-            ).strip()
+            if is_amazon_deal and len(by_store) == 0 and (rejected_plain_amazon or rejected_unverified_history):
+                reason = (
+                    "[Bloqueado Python: Amazon é a única fonte sem histórico de preço verificado "
+                    "(CamelCamelCamel/Keepa/Savemoney)]"
+                )
+            else:
+                reason = f"[Bloqueado Python: apenas {len(by_store)} fonte(s) externa(s), mínimo {min_sources}]"
+            verdict["justificacao"] = f"{just} {reason}".strip()
         return False
 
     median_market = round(statistics.median(by_store.values()), 2)
@@ -1775,11 +2100,20 @@ def evaluate_deal_single(
             "   - Define \"minimo_historico_real\": true APENAS se os dados provarem preço abaixo do mínimo habitual numa marca reconhecida."
         )
 
-    signal_banner = (
-        f"Sinal forte detetado no post (erro/bug/mínimo): SIM | Marca própria Amazon: {'SIM' if is_amazon_brand else 'NÃO'}\n"
-        if strong_signal
-        else ""
+    is_amz_deal = bool(search_meta.get("is_amazon_deal")) or is_amazon_deal_context(
+        final_url, asin, post.get("text", "")
     )
+    has_amz_hist = bool(search_meta.get("has_amazon_history"))
+    banner_parts = []
+    if strong_signal:
+        banner_parts.append(
+            f"Sinal forte detetado no post (erro/bug/mínimo): SIM | Marca própria Amazon: {'SIM' if is_amazon_brand else 'NÃO'}"
+        )
+    if is_amz_deal:
+        banner_parts.append(
+            f"Oferta Amazon: SIM | Histórico de preço Amazon verificado na evidência: {'SIM' if has_amz_hist else 'NÃO'}"
+        )
+    signal_banner = ("\n".join(banner_parts) + "\n") if banner_parts else ""
 
     prompt = f"""Atua como analista de preços rigoroso e cético para o mercado português (Amazon.es e retalho em Portugal). A publicação pode estar em português ou espanhol; responde sempre em português de Portugal.
 
@@ -1800,6 +2134,7 @@ Protocolo obrigatório de auditoria:
 2. Validação da marca e dos preços externos (`precos_mercado_encontrados`):
 {brand_rule}
    - É PROIBIDO usar o PVPR/PVP/preço riscado do post como referência de mercado.
+   - REGRA AMAZON OBRIGATÓRIA: em ofertas da Amazon, é PROIBIDO usar o preço atual/base/habitual da própria Amazon (ex.: "Amazon.es") como referência em `precos_mercado_encontrados`. Quando a Amazon for a única loja onde o produto existe, SÓ podes aprovar se existir histórico de preço real verificado na evidência (CamelCamelCamel, Keepa, Savemoney ou Hagglezon) — se não existir histórico verificado nem retalhistas independentes, define obrigatoriamente `confianca`: "baixa" e `imperdivel`: false.
    - Normalização obrigatória de quantidade: cada `preco_eur` em `precos_mercado_encontrados` TEM de corresponder exatamente à MESMA quantidade/volume total usada em `preco_promo_eur` (ex.: se a oferta obriga a comprar 2 unidades e a loja externa vende 1 unidade a 18 EUR, regista 36.0 EUR e indica "2x 18 EUR" em `fontes`).
    - Em consumíveis/perfumes/alimentação, valida o preço por unidade/litro/kg/dose face a formatos normais em Portugal.
 3. Decisão final (critério estritamente percentual):
@@ -2048,6 +2383,8 @@ def verify_deals_batch_single(
                 "url": cand["final_url"],
                 "sinal_forte": bool(cand.get("strong_signal")),
                 "marca_amazon": bool(cand.get("is_amazon_brand")),
+                "oferta_amazon": bool(cand.get("is_amazon_deal") or cand.get("asin")),
+                "historico_amazon_na_evidencia": bool((cand.get("search_meta") or {}).get("has_amazon_history")),
                 "texto_post": cand["post"]["text"][:800],
                 "etapa_1": {
                     "produto": s1.get("produto"),
@@ -2072,7 +2409,7 @@ Candidatos a auditar (JSON):
 Regras obrigatórias para CADA candidato (critério estritamente percentual, sem mínimo em euros):
 1. Confirma se `preco_promo_eur` bate certo com `texto_post` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). Subscreva e Poupe / Compra recurrente (cancelável após envio) e compras múltiplas são válidos desde que declarados em `condicoes`.
 2. Confirma se os preços em `precos_mercado_encontrados` existem mesmo em `evidencia_pesquisa` para o MESMO modelo/marca e se estão normalizados para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se `preco_promo_eur` é para 2 unidades, o preço de mercado tem de ser para 2 unidades; se a Etapa 1 misturou unidade com pack ou multiplicou mal, corrige ambos os valores para a mesma base total antes de decidir; rejeita se a comparação for com versão superior ou marca diferente).
-3. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= 2 fontes independentes fiáveis. Se `sinal_forte` for true (alerta explícito de erro/bug/mínimo), marcas próprias da Amazon ou genéricas podem ser aprovadas APENAS se houver >= 1 referência externa verificável na evidência (histórico de preço como Keepa/CamelCamelCamel, retalhista independente ou equivalente com especificações idênticas) — rejeita com máximo ceticismo qualquer PVPR inflacionado, cupão falso ou preço normal de mercado.
+3. REGRA AMAZON E MARCAS: se `oferta_amazon` for true, é PROIBIDO aprovar usando apenas o preço atual/base da própria Amazon.es como referência; quando não existirem retalhistas independentes, exige obrigatoriamente histórico de preço real verificado na `evidencia_pesquisa` (CamelCamelCamel, Keepa, Savemoney ou Hagglezon) com `historico_amazon_na_evidencia: true` — caso contrário rejeita com `confianca: "baixa"`. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= 2 fontes independentes fiáveis; se `sinal_forte` for true, exige máximo ceticismo contra PVPR inflacionado, cupões falsos ou preços normais de mercado.
 4. Só mantém "imperdivel": true e "confianca": "alta" se o preço for <= {max_price} EUR e cumprir uma destas vias face ao preço real validado na mesma base de quantidade:
    a) desconto real >= {min_disc}%;
    b) mínimo histórico comprovado E desconto real >= {hist_low_min_disc}%.
@@ -2414,7 +2751,7 @@ def process_verify_group(
             if pid in results_by_id:
                 pending_verify.pop(pid, None)
                 audited = results_by_id[pid]
-                if should_notify(audited, cfg):
+                if should_notify(audited, cfg) and passes_amazon_reference_gate(audited, cand):
                     dup_reason = find_alerted_duplicate(cand, audited, state)
                     if dup_reason:
                         log.info(
@@ -2609,6 +2946,7 @@ def process_manual_messages(
         post_text = raw_text or f"Link enviado: {final_url or deal_url}"
         strong_signal = has_strong_signal(post_text, cfg)
         is_amazon_brand = is_amazon_own_brand(post_text)
+        is_amz_deal = is_amazon_deal_context(final_url or deal_url, asin, post_text)
 
         available_stage1 = [
             m
@@ -2648,6 +2986,7 @@ def process_manual_messages(
             exa_search_type=exa_search_type,
             asin=asin,
             is_amazon_brand=is_amazon_brand,
+            is_amazon_deal=is_amz_deal,
         )
 
         if search_meta["results"] == 0:
@@ -2731,6 +3070,8 @@ def process_manual_messages(
             cfg,
             strong_signal=strong_signal,
             allow_contradiction_recovery=has_verifiers,
+            is_amazon_deal=is_amz_deal,
+            evidence_has_amazon_history=bool(search_meta.get("has_amazon_history")),
         )
         final_verdict = verdict
         final_approved = stage1_passed
@@ -2742,6 +3083,7 @@ def process_manual_messages(
                 "stage1_model": used_model,
                 "strong_signal": strong_signal,
                 "is_amazon_brand": is_amazon_brand,
+                "is_amazon_deal": is_amz_deal,
                 "post": pseudo_post,
                 "final_url": final_url,
                 "asin": asin,
@@ -2760,7 +3102,7 @@ def process_manual_messages(
             )
             if pseudo_post["id"] in res_by_id:
                 audited = res_by_id[pseudo_post["id"]]
-                final_approved = should_notify(audited, cfg)
+                final_approved = should_notify(audited, cfg) and passes_amazon_reference_gate(audited, cand)
                 final_verdict = audited
                 audit_status = v_status
             else:
@@ -3106,6 +3448,7 @@ def main() -> None:
                                 amz_tag,
                             )
 
+                            is_amz_deal = is_amazon_deal_context(final_url, asin, post["text"])
                             enriched_results, compact_evidence, search_meta = run_web_search(
                                 http,
                                 post["text"],
@@ -3114,6 +3457,7 @@ def main() -> None:
                                 exa_search_type=exa_search_type,
                                 asin=asin,
                                 is_amazon_brand=is_amazon_brand,
+                                is_amazon_deal=is_amz_deal,
                             )
                             if search_meta["results"] == 0:
                                 if search_meta.get("had_error"):
@@ -3190,12 +3534,15 @@ def main() -> None:
                                 cfg,
                                 strong_signal=strong_signal,
                                 allow_contradiction_recovery=has_verifiers,
+                                is_amazon_deal=is_amz_deal,
+                                evidence_has_amazon_history=bool(search_meta.get("has_amazon_history")),
                             ):
                                 cand = {
                                     "channel_name": ch_name,
                                     "stage1_model": used_model,
                                     "strong_signal": strong_signal,
                                     "is_amazon_brand": is_amazon_brand,
+                                    "is_amazon_deal": is_amz_deal,
                                     "post": {
                                         "id": post["id"],
                                         "text": post["text"],
