@@ -31,6 +31,7 @@ MAX_FINGERPRINTS = 500
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "").strip()
+EXA_API_KEY = os.environ.get("EXA_API_KEY", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"].strip()
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
 TEST_NOTIFY = os.environ.get("TEST_NOTIFY", "false").lower() == "true"
@@ -607,6 +608,19 @@ def get_stage1_models(cfg: dict) -> list[str]:
     return [single or "gemini-3.5-flash-lite"]
 
 
+def get_search_providers(cfg: dict) -> list[str]:
+    valid = ("tavily", "exa", "ddgs")
+    raw = cfg.get("search_providers")
+    if isinstance(raw, list):
+        cleaned = [str(p).strip().lower() for p in raw if str(p).strip().lower() in valid]
+        if cleaned:
+            return list(dict.fromkeys(cleaned))
+    legacy = str(cfg.get("search_order", "")).strip().lower()
+    if legacy == "ddgs_first":
+        return ["ddgs", "tavily", "exa"]
+    return ["tavily", "exa", "ddgs"]
+
+
 def is_image_url(url: str) -> bool:
     if not _valid_http_url(url):
         return False
@@ -928,9 +942,9 @@ def extract_page_price(http: httpx.Client, url: str) -> str | None:
     return ", ".join(unique)
 
 
-def search_tavily(http: httpx.Client, query: str) -> tuple[list[dict], bool]:
+def search_tavily(http: httpx.Client, query: str) -> tuple[list[dict], bool, bool]:
     if not TAVILY_API_KEY:
-        return [], True
+        return [], True, False
     try:
         resp = http.post(
             "https://api.tavily.com/search",
@@ -943,12 +957,12 @@ def search_tavily(http: httpx.Client, query: str) -> tuple[list[dict], bool]:
             },
             timeout=15,
         )
-        if resp.status_code in (401, 403, 429, 432, 433):
+        if resp.status_code in (401, 402, 403, 429, 432, 433):
             log.warning(
-                "Tavily indisponível/limite atingido (%d) — a recuar para ddgs.",
+                "Tavily indisponível/limite atingido (%d) — a avançar na cadeia de pesquisa.",
                 resp.status_code,
             )
-            return [], True
+            return [], True, True
         resp.raise_for_status()
         data = resp.json()
         results = [
@@ -959,10 +973,76 @@ def search_tavily(http: httpx.Client, query: str) -> tuple[list[dict], bool]:
             }
             for r in data.get("results", [])
         ]
-        return results, False
+        return results, False, False
     except Exception as exc:
-        log.warning("Erro temporário no Tavily (%s) — a usar fallback ddgs.", exc)
-        return [], False
+        log.warning("Erro temporário no Tavily (%s) — a avançar na cadeia de pesquisa.", exc)
+        return [], False, True
+
+
+def search_exa(
+    http: httpx.Client,
+    query: str,
+    search_type: str = "auto",
+) -> tuple[list[dict], bool, bool]:
+    if not EXA_API_KEY:
+        return [], True, False
+    headers = {
+        "x-api-key": EXA_API_KEY,
+        "Content-Type": "application/json",
+    }
+    payload: dict = {
+        "query": query,
+        "numResults": 6,
+        "contents": {"highlights": True},
+    }
+    if search_type:
+        payload["type"] = search_type
+
+    try:
+        resp = http.post(
+            "https://api.exa.ai/search",
+            headers=headers,
+            json=payload,
+            timeout=15,
+        )
+        if resp.status_code == 400 and search_type and search_type != "auto":
+            log.warning(
+                "Exa rejeitou type='%s' (400) — a repetir com type='auto'.",
+                search_type,
+            )
+            payload["type"] = "auto"
+            resp = http.post(
+                "https://api.exa.ai/search",
+                headers=headers,
+                json=payload,
+                timeout=15,
+            )
+        if resp.status_code in (401, 402, 403, 429):
+            log.warning(
+                "Exa indisponível/limite atingido (%d) — a avançar na cadeia de pesquisa.",
+                resp.status_code,
+            )
+            return [], True, True
+        resp.raise_for_status()
+        data = resp.json()
+        results = []
+        for r in data.get("results", []):
+            highlights = r.get("highlights")
+            if isinstance(highlights, list) and highlights:
+                body = " ... ".join(str(h).strip() for h in highlights if str(h).strip())
+            else:
+                body = str(r.get("text") or r.get("summary") or "")
+            results.append(
+                {
+                    "title": r.get("title") or "",
+                    "href": r.get("url") or "",
+                    "body": body,
+                }
+            )
+        return results, False, False
+    except Exception as exc:
+        log.warning("Erro temporário na Exa (%s) — a avançar na cadeia de pesquisa.", exc)
+        return [], False, True
 
 
 def search_ddgs(query: str) -> tuple[list[dict], bool]:
@@ -1044,8 +1124,9 @@ def _enrich_search_results(
 def run_web_search(
     http: httpx.Client,
     post_text: str,
-    tavily_state: dict,
-    search_order: str = "ddgs_first",
+    provider_state: dict,
+    search_providers: list[str] | None = None,
+    exa_search_type: str = "auto",
     asin: str | None = None,
     is_amazon_brand: bool = False,
 ) -> tuple[list[dict], str, dict]:
@@ -1061,119 +1142,83 @@ def run_web_search(
     if not primary_query:
         return [], "", search_stats
 
-    queries_to_try = [primary_query]
+    ddgs_queries = [primary_query]
     if short_query and short_query.lower() != primary_query.lower():
-        queries_to_try.append(short_query)
+        ddgs_queries.append(short_query)
     if is_amazon_brand and asin:
         asin_query = f"{asin} amazon.es preço"
-        if asin_query.lower() not in {q.lower() for q in queries_to_try}:
-            queries_to_try.append(asin_query)
+        if asin_query.lower() not in {q.lower() for q in ddgs_queries}:
+            ddgs_queries.append(asin_query)
 
+    providers = search_providers or ["tavily", "exa", "ddgs"]
     chosen: tuple[list[dict], str, str, int, int] | None = None
     best_unpriced: tuple[list[dict], str, str, int, int] | None = None
-    order = search_order.strip().lower()
+    had_any_error = False
+    any_clean_response = False
 
-    if order == "ddgs_first":
-        for query in queries_to_try:
+    for provider in providers:
+        p_state = provider_state.setdefault(provider, {"disabled": False})
+        if p_state.get("disabled"):
+            continue
+
+        queries_for_provider = ddgs_queries if provider == "ddgs" else [primary_query]
+
+        for query in queries_for_provider:
             search_stats["calls"] += 1
-            search_stats["queries"].append(query)
-            results, ddgs_err = search_ddgs(query)
-            if ddgs_err:
-                search_stats["had_error"] = True
+            if query not in search_stats["queries"]:
+                search_stats["queries"].append(query)
+
+            if provider == "tavily":
+                results, disable, err = search_tavily(http, query)
+                if disable:
+                    p_state["disabled"] = True
+            elif provider == "exa":
+                results, disable, err = search_exa(http, query, search_type=exa_search_type)
+                if disable:
+                    p_state["disabled"] = True
+            elif provider == "ddgs":
+                results, err = search_ddgs(query)
+            else:
+                continue
+
+            if err:
+                had_any_error = True
                 break
+
+            any_clean_response = True
             if not results:
-                log.info("Pesquisa web [ddgs] '%s' -> 0 resultados", query)
+                log.info("Pesquisa web [%s] '%s' -> 0 resultados", provider, query)
                 continue
 
             enriched, compact, priced_count, jsonld_hits = _enrich_search_results(
-                http, results, "ddgs", query
+                http, results, provider, query
             )
             log.info(
-                "Pesquisa web [ddgs] '%s' -> %d resultados (%d com preço)",
+                "Pesquisa web [%s] '%s' -> %d resultados (%d com preço)",
+                provider,
                 query,
                 len(enriched),
                 priced_count,
             )
             if priced_count >= 1:
-                chosen = (enriched, compact, "ddgs", priced_count, jsonld_hits)
-                search_stats["had_error"] = False
+                chosen = (enriched, compact, provider, priced_count, jsonld_hits)
                 break
             if best_unpriced is None:
-                best_unpriced = (enriched, compact, "ddgs", priced_count, jsonld_hits)
+                best_unpriced = (enriched, compact, provider, priced_count, jsonld_hits)
 
-        if chosen is None and not tavily_state["disabled"]:
-            fallback_query = primary_query
-            if fallback_query not in search_stats["queries"]:
-                search_stats["queries"].append(fallback_query)
-            search_stats["calls"] += 1
-            results, disable = search_tavily(http, fallback_query)
-            if disable:
-                tavily_state["disabled"] = True
-            if results:
-                enriched, compact, priced_count, jsonld_hits = _enrich_search_results(
-                    http, results, "tavily", fallback_query
-                )
-                log.info(
-                    "Pesquisa web [tavily] '%s' -> %d resultados (%d com preço)",
-                    fallback_query,
-                    len(enriched),
-                    priced_count,
-                )
-                chosen = (enriched, compact, "tavily", priced_count, jsonld_hits)
-                search_stats["had_error"] = False
-            else:
-                log.info("Pesquisa web [tavily] '%s' -> 0 resultados", fallback_query)
-    else:
-        for query in queries_to_try:
-            search_stats["calls"] += 1
-            search_stats["queries"].append(query)
-            if not tavily_state["disabled"]:
-                results, disable = search_tavily(http, query)
-                if disable:
-                    tavily_state["disabled"] = True
-                if results:
-                    enriched, compact, priced_count, jsonld_hits = _enrich_search_results(
-                        http, results, "tavily", query
-                    )
-                    log.info(
-                        "Pesquisa web [tavily] '%s' -> %d resultados (%d com preço)",
-                        query,
-                        len(enriched),
-                        priced_count,
-                    )
-                    chosen = (enriched, compact, "tavily", priced_count, jsonld_hits)
-                    break
-
-            results, ddgs_err = search_ddgs(query)
-            if ddgs_err:
-                search_stats["had_error"] = True
-                continue
-            if results:
-                enriched, compact, priced_count, jsonld_hits = _enrich_search_results(
-                    http, results, "ddgs", query
-                )
-                log.info(
-                    "Pesquisa web [ddgs] '%s' -> %d resultados (%d com preço)",
-                    query,
-                    len(enriched),
-                    priced_count,
-                )
-                if priced_count >= 1:
-                    chosen = (enriched, compact, "ddgs", priced_count, jsonld_hits)
-                    break
-                if best_unpriced is None:
-                    best_unpriced = (enriched, compact, "ddgs", priced_count, jsonld_hits)
+        if chosen is not None:
+            break
 
     final_pick = chosen or best_unpriced
     if not final_pick:
+        search_stats["had_error"] = had_any_error and not any_clean_response
         return [], "", search_stats
 
     enriched, compact, source, _priced, jsonld_hits = final_pick
     search_stats["sources"].append(source)
     search_stats["results"] = len(enriched)
     search_stats["jsonld_hits"] = jsonld_hits
-    if source == "ddgs" and chosen is None:
-        search_stats["had_error"] = False
+    search_stats["had_error"] = False
 
     return enriched, compact, search_stats
 
@@ -2018,7 +2063,8 @@ def main() -> None:
         gemma_delay_s = to_float(cfg.get("gemma_delay_seconds", 15), 15.0)
         stage1_max_s = to_float(cfg.get("stage1_max_seconds", 300), 300.0)
         stage1_deadline = run_start + stage1_max_s
-        search_order = str(cfg.get("search_order", "ddgs_first")).strip().lower()
+        search_providers = get_search_providers(cfg)
+        exa_search_type = str(cfg.get("exa_search_type", "auto")).strip().lower()
 
         stage1_models = get_stage1_models(cfg)
         default_stage1_model = stage1_models[0]
@@ -2080,9 +2126,15 @@ def main() -> None:
             api_key=GEMINI_API_KEY,
             http_options=types.HttpOptions(timeout=90_000),
         )
-        tavily_state = {"disabled": not bool(TAVILY_API_KEY)}
-        if tavily_state["disabled"]:
-            log.info("TAVILY_API_KEY não configurada — a usar ddgs.")
+        provider_state = {
+            "tavily": {"disabled": not bool(TAVILY_API_KEY)},
+            "exa": {"disabled": not bool(EXA_API_KEY)},
+            "ddgs": {"disabled": False},
+        }
+        if "tavily" in search_providers and provider_state["tavily"]["disabled"]:
+            log.info("TAVILY_API_KEY não configurada — provider 'tavily' ignorado.")
+        if "exa" in search_providers and provider_state["exa"]["disabled"]:
+            log.info("EXA_API_KEY não configurada — provider 'exa' ignorado.")
 
         if pending_candidates:
             log.info("Recuperados %d candidato(s) adiado(s) para 2.ª auditoria.", len(pending_candidates))
@@ -2227,8 +2279,9 @@ def main() -> None:
                             enriched_results, compact_evidence, search_meta = run_web_search(
                                 http,
                                 post["text"],
-                                tavily_state,
-                                search_order=search_order,
+                                provider_state,
+                                search_providers=search_providers,
+                                exa_search_type=exa_search_type,
                                 asin=asin,
                                 is_amazon_brand=is_amazon_brand,
                             )
