@@ -1,3 +1,5 @@
+
+
 import html
 import json
 import logging
@@ -30,6 +32,7 @@ MAX_SEEN_IDS = 2000
 MAX_FINGERPRINTS = 500
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "").strip()
 EXA_API_KEY = os.environ.get("EXA_API_KEY", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"].strip()
@@ -419,8 +422,27 @@ def is_daily_quota_error(exc: Exception) -> bool:
     return False
 
 
+def get_utc_day_start_ts() -> float:
+    now_utc = datetime.now(timezone.utc)
+    midnight_utc = now_utc.replace(hour=0, minute=0, second=0, microsecond=0)
+    return midnight_utc.timestamp()
+
+
 def is_gemma_model(model_name: str) -> bool:
     return model_name.strip().lower().startswith("gemma")
+
+
+def is_groq_model(model_name: str) -> bool:
+    return model_name.strip().lower().startswith("groq:")
+
+
+def strip_groq_prefix(model_name: str) -> str:
+    s = model_name.strip()
+    return s[5:].strip() if s.lower().startswith("groq:") else s
+
+
+def get_model_day_start_ts(model_name: str) -> float:
+    return get_utc_day_start_ts() if is_groq_model(model_name) else get_gemini_day_start_ts()
 
 
 def sanitize_search_query(query: str) -> str:
@@ -1262,7 +1284,8 @@ def fetch_image_bytes(http: httpx.Client, image_url: str | None) -> bytes | None
 
 
 def parse_json_response(raw: str) -> dict | None:
-    match = re.search(r"\{.*\}", raw, re.DOTALL)
+    cleaned = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL | re.IGNORECASE).strip()
+    match = re.search(r"\{.*\}", cleaned, re.DOTALL)
     if not match:
         log.warning("Resposta sem JSON válido: %s", raw[:200])
         return None
@@ -2361,8 +2384,127 @@ def build_verifier_config(thinking_level: str) -> types.GenerateContentConfig:
     return types.GenerateContentConfig(temperature=0.1)
 
 
+def _is_groq_daily_quota(resp_text: str, retry_after_hdr: str) -> bool:
+    low = resp_text.lower()
+    if any(
+        tok in low
+        for tok in ("requests per day", "tokens per day", "per day", "rpd", "tpd", "daily")
+    ):
+        return True
+    try:
+        if retry_after_hdr and float(retry_after_hdr) > 120:
+            return True
+    except ValueError:
+        pass
+    return False
+
+
+def _call_groq_verifier_text(
+    http: httpx.Client,
+    prompt: str,
+    verifier_model: str,
+    thinking_level: str,
+) -> tuple[str, str, str]:
+    if not GROQ_API_KEY:
+        return "", f"GROQ_API_KEY em falta ({verifier_model})", "bad_model"
+
+    raw_model = strip_groq_prefix(verifier_model)
+    headers = {
+        "Authorization": f"Bearer {GROQ_API_KEY}",
+        "Content-Type": "application/json",
+    }
+    base_payload: dict = {
+        "model": raw_model,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "Atuas como auditor de preços cético para Portugal. "
+                    "Responde exclusivamente com JSON válido, sem markdown nem texto fora do JSON."
+                ),
+            },
+            {"role": "user", "content": prompt},
+        ],
+        "temperature": 0.1,
+    }
+    payload = dict(base_payload)
+    payload["response_format"] = {"type": "json_object"}
+    if "gpt-oss" in raw_model.lower() and thinking_level.lower() in ("low", "medium", "high"):
+        payload["reasoning_effort"] = thinking_level.lower()
+
+    try:
+        log.info(
+            "A executar 2.ª auditoria em lote via Groq com %s...",
+            raw_model,
+        )
+        resp = http.post(
+            "https://api.groq.com/openai/v1/chat/completions",
+            headers=headers,
+            json=payload,
+            timeout=45,
+        )
+        if resp.status_code == 400:
+            log.warning(
+                "Groq devolveu 400 em %s (%s) — a repetir sem response_format/reasoning_effort.",
+                raw_model,
+                resp.text[:160],
+            )
+            resp = http.post(
+                "https://api.groq.com/openai/v1/chat/completions",
+                headers=headers,
+                json=base_payload,
+                timeout=45,
+            )
+
+        if resp.status_code in (401, 403):
+            log.warning(
+                "Groq rejeitou autenticação (%d) em %s — verifica GROQ_API_KEY nos secrets.",
+                resp.status_code,
+                raw_model,
+            )
+            return "", f"Erro autenticação Groq {resp.status_code} ({verifier_model})", "bad_model"
+        if resp.status_code in (400, 404):
+            log.warning(
+                "Modelo Groq %s rejeitado (%d: %s) — a saltar no pool.",
+                raw_model,
+                resp.status_code,
+                resp.text[:160],
+            )
+            return "", f"Erro {resp.status_code} ({verifier_model})", "bad_model"
+        if resp.status_code == 429:
+            retry_after = str(resp.headers.get("retry-after", "")).strip()
+            if _is_groq_daily_quota(resp.text, retry_after):
+                log.warning(
+                    "Quota diária (RPD/TPD) esgotada na Groq em %s — failover imediato.",
+                    raw_model,
+                )
+                return "", f"Quota diária esgotada ({verifier_model})", "daily_exhausted"
+            log.warning("Groq com limite temporário 429 em %s — failover imediato.", raw_model)
+            return "", f"Indisponível 429 ({verifier_model})", "transient"
+        if resp.status_code in (500, 502, 503, 504):
+            log.warning(
+                "Groq indisponível (%d) em %s — failover imediato (sem descontar quota local).",
+                resp.status_code,
+                raw_model,
+            )
+            return "", f"Indisponível {resp.status_code} ({verifier_model})", "server_unavailable"
+
+        resp.raise_for_status()
+        data = resp.json()
+        choices = data.get("choices") or []
+        content = ""
+        if choices and isinstance(choices[0], dict):
+            msg = choices[0].get("message") or {}
+            content = str(msg.get("content") or "").strip()
+        return content, "", "ok"
+    except Exception as exc:
+        log.warning("Timeout/erro na Groq em %s (%s) — failover imediato.", raw_model, exc)
+        return "", f"Timeout/erro ({verifier_model})", "transient"
+
+
 def verify_deals_batch_single(
     client: genai.Client,
+    http: httpx.Client,
     batch: list[dict],
     verifier_model: str,
     cfg: dict,
@@ -2433,6 +2575,34 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
     }}
   ]
 }}"""
+
+    if is_groq_model(verifier_model):
+        raw_text, groq_status, groq_err = _call_groq_verifier_text(
+            http, prompt, verifier_model, raw_thinking
+        )
+        if groq_err != "ok":
+            return {}, groq_status, groq_err
+        parsed = parse_json_response(raw_text)
+        if not parsed:
+            return {}, f"JSON inválido ({verifier_model})", "invalid_output"
+        items = parsed.get("avaliacoes")
+        if not isinstance(items, list):
+            if isinstance(parsed, dict) and "imperdivel" in parsed:
+                items = [parsed]
+            else:
+                return {}, f"Sem lista 'avaliacoes' ({verifier_model})", "invalid_output"
+        results_by_id: dict[str, dict] = {}
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            item_id = str(item.get("id", "")).strip()
+            if not item_id and len(batch) == 1:
+                item_id = batch[0]["post"]["id"]
+            if item_id:
+                results_by_id[item_id] = item
+        if not results_by_id:
+            return {}, f"Sem avaliações mapeáveis ({verifier_model})", "invalid_output"
+        return results_by_id, f"Validado em lote por {verifier_model}", "ok"
 
     config = build_verifier_config(thinking_level)
     try:
@@ -2520,6 +2690,7 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
 
 def verify_deals_with_pool(
     client: genai.Client,
+    http: httpx.Client,
     batch: list[dict],
     candidate_models: list[str],
     fallback_set: set[str],
@@ -2529,28 +2700,36 @@ def verify_deals_with_pool(
 ) -> tuple[dict[str, dict], str, bool]:
     standard_cap = int(cfg.get("verifier_daily_cap", 16))
     fallback_cap = int(cfg.get("fallback_daily_cap", 300))
+    groq_cap = int(cfg.get("groq_daily_cap", 90))
     usage = state.setdefault("verifier_usage", {})
     exhausted = state.setdefault("exhausted_models", {})
-    day_start_ts = get_gemini_day_start_ts()
     had_transient = False
     last_status = "Sem modelos disponíveis no pool"
 
     for model_name in candidate_models:
         if model_name in disabled_verifiers:
             continue
-        if to_float(exhausted.get(model_name), 0.0) >= day_start_ts:
+        if is_groq_model(model_name) and not GROQ_API_KEY:
+            continue
+        model_day_start = get_model_day_start_ts(model_name)
+        if to_float(exhausted.get(model_name), 0.0) >= model_day_start:
             log.info("Pool: %s esgotado hoje (RPD) — a avançar.", model_name)
             continue
 
-        ts_list = [t for t in usage.get(model_name, []) if to_float(t, 0.0) >= day_start_ts]
+        ts_list = [t for t in usage.get(model_name, []) if to_float(t, 0.0) >= model_day_start]
         usage[model_name] = ts_list
-        cap = fallback_cap if model_name in fallback_set else standard_cap
+        if is_groq_model(model_name):
+            cap = groq_cap
+        elif model_name in fallback_set:
+            cap = fallback_cap
+        else:
+            cap = standard_cap
         if len(ts_list) >= cap:
             log.info("Pool: %s no teto diário (%d/%d) — a avançar.", model_name, len(ts_list), cap)
             continue
 
         ts_list.append(time.time())
-        results_by_id, status, err_kind = verify_deals_batch_single(client, batch, model_name, cfg)
+        results_by_id, status, err_kind = verify_deals_batch_single(client, http, batch, model_name, cfg)
         if err_kind == "ok":
             return results_by_id, f"{status} ({len(ts_list)}/{cap} hoje)", False
 
@@ -2740,7 +2919,7 @@ def process_verify_group(
     for start in range(0, len(group), max_verify_batch):
         batch = group[start : start + max_verify_batch]
         results_by_id, audit_status, is_transient = verify_deals_with_pool(
-            client, batch, candidate_models, fallback_set, state, cfg, disabled_verifiers
+            client, http, batch, candidate_models, fallback_set, state, cfg, disabled_verifiers
         )
 
         for cand in batch:
@@ -3098,7 +3277,7 @@ def process_manual_messages(
                 chain = list(dict.fromkeys((standard_verifiers + fallback_verifiers) or priority_verifiers))
 
             res_by_id, v_status, _is_trans = verify_deals_with_pool(
-                client, [cand], chain, fallback_set, state, cfg, disabled_verifiers
+                client, http, [cand], chain, fallback_set, state, cfg, disabled_verifiers
             )
             if pseudo_post["id"] in res_by_id:
                 audited = res_by_id[pseudo_post["id"]]
@@ -3242,14 +3421,14 @@ def main() -> None:
             and v.get("cooldown_key") not in alerted_items
         }
         verifier_usage = {
-            m: [t for t in ts_list if to_float(t, 0.0) >= day_start_ts]
+            m: [t for t in ts_list if to_float(t, 0.0) >= get_model_day_start_ts(m)]
             for m, ts_list in verifier_usage.items()
             if isinstance(ts_list, list)
         }
         exhausted_models = {
             m: ts
             for m, ts in exhausted_models.items()
-            if to_float(ts, 0.0) >= day_start_ts
+            if to_float(ts, 0.0) >= get_model_day_start_ts(m)
         }
         state["alerted_items"] = alerted_items
         state["alerted_fingerprints"] = alerted_fingerprints
@@ -3283,6 +3462,9 @@ def main() -> None:
             log.info("TAVILY_API_KEY não configurada — provider 'tavily' ignorado.")
         if "exa" in search_providers and provider_state["exa"]["disabled"]:
             log.info("EXA_API_KEY não configurada — provider 'exa' ignorado.")
+        all_verifiers = priority_verifiers + standard_verifiers + fallback_verifiers
+        if any(is_groq_model(m) for m in all_verifiers) and not GROQ_API_KEY:
+            log.info("GROQ_API_KEY não configurada — modelos 'groq:*' ignorados na 2.ª auditoria.")
 
         if pending_candidates:
             log.info("Recuperados %d candidato(s) adiado(s) para 2.ª auditoria.", len(pending_candidates))
