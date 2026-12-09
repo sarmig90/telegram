@@ -71,7 +71,8 @@ PROMO_BOILERPLATE_RE = re.compile(
     r"alerta\s+de\s+(?:pre[çc]o|precio|achado|promo(?:[çc][ãa]o)?)|"
     r"erro(?:r)?\s+de\s+(?:pre[çc]o|precio)|"
     r"baixa\s+de\s+pre[çc]o|bajada\s+de\s+precio|"
-    r"flash\s+sale|oferta\s+flash|super\s+(?:pre[çc]o|precio)|super\s+desconto|"
+    r"(?:bom|grande|super|brutal)\s+pre[çc]o|(?:buen|gran|super|brutal)\s+precio|"
+    r"flash\s+sale|oferta\s+flash|super\s+desconto|"
     r"desconto\s+direto|mega\s+desconto|chollazo|preciazo|ofert[óo]n|bajad[óo]n|"
     r"exclusivo\s+com\s+cup[ãa]o|aplica(?:r)?\s+(?:o\s+|el\s+)?cup(?:[ãa]o|[óo]n)|"
     r"usa(?:r)?\s+(?:o\s+|el\s+)?cup(?:[ãa]o|[óo]n)|"
@@ -89,7 +90,11 @@ PROMO_BOILERPLATE_RE = re.compile(
 PROMO_ONLY_LINE_RE = re.compile(
     r"^(?:agora|ahora|antes|pvpr|pvp|pre[çc]o|precio|cup[ãa]o|cup[óo]n|c[óo]digo|link|comprar|"
     r"m[ií]nimo|hist[óo]rico|bug|erro|error|promo[çc][ãa]o|oferta|ofert[óo]n|chollo|chollazo|"
-    r"preciazo|desconto|descuento|s[óo]|s[óo]lo|apenas|corre|aproveita|prime|amazon|worten|fnac|pcdiga)$",
+    r"preciazo|desconto|descuento|s[óo]|s[óo]lo|apenas|corre|aproveita|aprovecha|"
+    r"ahorra|ahorro|ahorrar|poupa|poupe|poupar|rebaja|rebajado|rebajas|"
+    r"brutal|bomba|pechincha|ganga|imperd[íi]vel|imperdible|oportunidade|oportunidad|"
+    r"espetacular|espectacular|incr[íi]vel|incre[íi]ble|urgente|"
+    r"prime|amazon|worten|fnac|pcdiga)$",
     re.IGNORECASE,
 )
 AMAZON_OWN_BRAND_RE = re.compile(
@@ -151,6 +156,16 @@ SKIP_PRICE_DOMAINS = (
     "crunchbase.",
     "dnb.com",
     "zoominfo.",
+    "spanishdict.com",
+    "wordhippo.com",
+    "linguee.",
+    "reverso.",
+    "deepl.com",
+    "translate.google.",
+    "wiktionary.org",
+    "priberam.pt",
+    "infopedia.pt",
+    "rae.es",
 )
 SKIP_PRICE_TLDS = (
     ".br",
@@ -170,18 +185,22 @@ SKIP_PRICE_TLDS = (
     ".no",
     ".bg",
 )
-SKIP_PRICE_EXTS = (
-    ".pdf",
+IMAGE_URL_EXTS = (
+    ".png",
     ".jpg",
     ".jpeg",
-    ".png",
     ".webp",
     ".gif",
+    ".svg",
+    ".bmp",
+)
+SKIP_PRICE_EXTS = (
+    ".pdf",
     ".zip",
     ".xml",
     ".doc",
     ".docx",
-)
+) + IMAGE_URL_EXTS
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -579,6 +598,15 @@ def get_stage1_models(cfg: dict) -> list[str]:
     return [single or "gemini-3.5-flash-lite"]
 
 
+def is_image_url(url: str) -> bool:
+    if not _valid_http_url(url):
+        return False
+    try:
+        return urlparse(url).path.lower().endswith(IMAGE_URL_EXTS)
+    except Exception:
+        return False
+
+
 def fetch_posts(http: httpx.Client, channel_cfg: dict) -> list[dict]:
     slug = channel_cfg["slug"].strip().lstrip("@")
     channel_url = f"https://t.me/s/{slug}"
@@ -589,6 +617,8 @@ def fetch_posts(http: httpx.Client, channel_cfg: dict) -> list[dict]:
             return True
         low = href.lower()
         if "t.me/" in low:
+            return True
+        if is_image_url(href):
             return True
         return any(dom in low for dom in ignore_domains)
 
@@ -614,9 +644,13 @@ def fetch_posts(http: httpx.Client, channel_cfg: dict) -> list[dict]:
             )
             if _valid_http_url(a["href"].strip())
         ]
+        fallback_url = next(
+            (u for u in links if not is_image_url(u) and "t.me/" not in u.lower()),
+            "",
+        )
         deal_url = next(
             (u for u in links if not is_ignored_link(u)),
-            links[0] if links else "",
+            fallback_url,
         )
 
         image_url = None
@@ -625,6 +659,8 @@ def fetch_posts(http: httpx.Client, channel_cfg: dict) -> list[dict]:
             match = re.search(r"url\(['\"]?([^'\")]+)['\"]?\)", photo_el["style"])
             if match:
                 image_url = match.group(1)
+        if not image_url:
+            image_url = next((u for u in links if is_image_url(u)), None)
 
         posts.append(
             {
@@ -798,9 +834,9 @@ def _collect_jsonld_prices(obj, found: list[str]) -> None:
                 _collect_jsonld_prices(v, found)
 
 
-def extract_page_price(http: httpx.Client, url: str) -> str | None:
-    if not url:
-        return None
+def is_price_page_fetchable(url: str) -> bool:
+    if not _valid_http_url(url):
+        return False
     parsed = urlparse(url)
     host = parsed.netloc.lower()
     path = parsed.path.lower()
@@ -810,6 +846,12 @@ def extract_page_price(http: httpx.Client, url: str) -> str | None:
         or host.endswith(SKIP_PRICE_TLDS)
         or path.endswith(SKIP_PRICE_EXTS)
     ):
+        return False
+    return True
+
+
+def extract_page_price(http: httpx.Client, url: str) -> str | None:
+    if not is_price_page_fetchable(url):
         return None
 
     try:
@@ -897,7 +939,7 @@ def search_tavily(http: httpx.Client, query: str) -> tuple[list[dict], bool]:
 def search_ddgs(query: str) -> tuple[list[dict], bool]:
     time.sleep(1.5)
     try:
-        results = DDGS(timeout=10).text(
+        results = DDGS(timeout=6).text(
             query,
             region="pt-pt",
             max_results=6,
@@ -907,6 +949,67 @@ def search_ddgs(query: str) -> tuple[list[dict], bool]:
     except Exception as exc:
         log.warning("Erro na pesquisa ddgs (%s): %s", query, exc)
         return [], True
+
+
+def _enrich_search_results(
+    http: httpx.Client,
+    results: list[dict],
+    source: str,
+    used_query: str,
+) -> tuple[list[dict], str, int, int]:
+    enriched: list[dict] = []
+    compact_lines: list[str] = [f"Q1 [{source}]: {used_query}"]
+    fetch_attempts = 0
+    priced_count = 0
+    priced_added = 0
+    jsonld_hits = 0
+    fallback_lines: list[str] = []
+
+    for r in results[:6]:
+        title = r.get("title", "")
+        href = r.get("href", "")
+        body = r.get("body", "")
+        has_text_price = bool(PRICE_RE.search(f"{title} {body}"))
+        page_price = None
+        if fetch_attempts < 3 and not has_text_price and is_price_page_fetchable(href):
+            fetch_attempts += 1
+            page_price = extract_page_price(http, href)
+            if page_price:
+                jsonld_hits += 1
+
+        enriched.append(
+            {
+                "title": title,
+                "href": href,
+                "body": body,
+                "page_price": page_price,
+                "has_text_price": has_text_price,
+            }
+        )
+
+        dom = urlparse(href).netloc.lower().removeprefix("www.") or "?"
+        short_title = " ".join(title.split())[:75]
+        if page_price:
+            price_tag = f" [JSON-LD: {page_price}]"
+        else:
+            found_prices = list(dict.fromkeys(PRICE_RE.findall(f"{title} {body}")))[:3]
+            price_tag = f" [{', '.join(found_prices)}]" if found_prices else ""
+
+        if page_price or has_text_price:
+            priced_count += 1
+            if priced_added < 5:
+                excerpt = extract_price_excerpt(body, 220)
+                compact_lines.append(f"- {dom} | {short_title}{price_tag} | {excerpt}")
+                priced_added += 1
+        elif len(fallback_lines) < 2:
+            fallback_lines.append(
+                f"- {dom} | {short_title} | {extract_price_excerpt(body, 140)}"
+            )
+
+    if priced_added == 0:
+        compact_lines.extend(fallback_lines)
+
+    return enriched, "\n".join(compact_lines)[:2200], priced_count, jsonld_hits
 
 
 def run_web_search(
@@ -931,118 +1034,113 @@ def run_web_search(
     if short_query and short_query.lower() != primary_query.lower():
         queries_to_try.append(short_query)
 
-    results: list[dict] = []
-    source = ""
-    used_query = primary_query
+    chosen: tuple[list[dict], str, str, int, int] | None = None
+    best_unpriced: tuple[list[dict], str, str, int, int] | None = None
     order = search_order.strip().lower()
 
     if order == "ddgs_first":
-        ddgs_failed = False
         for query in queries_to_try:
             search_stats["calls"] += 1
             search_stats["queries"].append(query)
-            used_query = query
             results, ddgs_err = search_ddgs(query)
             if ddgs_err:
-                ddgs_failed = True
                 search_stats["had_error"] = True
                 break
-            log.info("Pesquisa web [ddgs] '%s' -> %d resultados", query, len(results))
-            if results:
-                source = "ddgs"
-                break
+            if not results:
+                log.info("Pesquisa web [ddgs] '%s' -> 0 resultados", query)
+                continue
 
-        if not results and not tavily_state["disabled"]:
-            fallback_query = primary_query if ddgs_failed else used_query
+            enriched, compact, priced_count, jsonld_hits = _enrich_search_results(
+                http, results, "ddgs", query
+            )
+            log.info(
+                "Pesquisa web [ddgs] '%s' -> %d resultados (%d com preço)",
+                query,
+                len(enriched),
+                priced_count,
+            )
+            if priced_count >= 1:
+                chosen = (enriched, compact, "ddgs", priced_count, jsonld_hits)
+                search_stats["had_error"] = False
+                break
+            if best_unpriced is None:
+                best_unpriced = (enriched, compact, "ddgs", priced_count, jsonld_hits)
+
+        if chosen is None and not tavily_state["disabled"]:
+            fallback_query = primary_query
             if fallback_query not in search_stats["queries"]:
                 search_stats["queries"].append(fallback_query)
             search_stats["calls"] += 1
-            used_query = fallback_query
             results, disable = search_tavily(http, fallback_query)
             if disable:
                 tavily_state["disabled"] = True
-            log.info("Pesquisa web [tavily] '%s' -> %d resultados", fallback_query, len(results))
             if results:
-                source = "tavily"
+                enriched, compact, priced_count, jsonld_hits = _enrich_search_results(
+                    http, results, "tavily", fallback_query
+                )
+                log.info(
+                    "Pesquisa web [tavily] '%s' -> %d resultados (%d com preço)",
+                    fallback_query,
+                    len(enriched),
+                    priced_count,
+                )
+                chosen = (enriched, compact, "tavily", priced_count, jsonld_hits)
                 search_stats["had_error"] = False
+            else:
+                log.info("Pesquisa web [tavily] '%s' -> 0 resultados", fallback_query)
     else:
         for query in queries_to_try:
             search_stats["calls"] += 1
             search_stats["queries"].append(query)
-            used_query = query
             if not tavily_state["disabled"]:
                 results, disable = search_tavily(http, query)
                 if disable:
                     tavily_state["disabled"] = True
                 if results:
-                    source = "tavily"
-                    log.info("Pesquisa web [tavily] '%s' -> %d resultados", query, len(results))
+                    enriched, compact, priced_count, jsonld_hits = _enrich_search_results(
+                        http, results, "tavily", query
+                    )
+                    log.info(
+                        "Pesquisa web [tavily] '%s' -> %d resultados (%d com preço)",
+                        query,
+                        len(enriched),
+                        priced_count,
+                    )
+                    chosen = (enriched, compact, "tavily", priced_count, jsonld_hits)
                     break
 
             results, ddgs_err = search_ddgs(query)
             if ddgs_err:
                 search_stats["had_error"] = True
                 continue
-            log.info("Pesquisa web [ddgs] '%s' -> %d resultados", query, len(results))
             if results:
-                source = "ddgs"
-                break
+                enriched, compact, priced_count, jsonld_hits = _enrich_search_results(
+                    http, results, "ddgs", query
+                )
+                log.info(
+                    "Pesquisa web [ddgs] '%s' -> %d resultados (%d com preço)",
+                    query,
+                    len(enriched),
+                    priced_count,
+                )
+                if priced_count >= 1:
+                    chosen = (enriched, compact, "ddgs", priced_count, jsonld_hits)
+                    break
+                if best_unpriced is None:
+                    best_unpriced = (enriched, compact, "ddgs", priced_count, jsonld_hits)
 
-    if not results:
+    final_pick = chosen or best_unpriced
+    if not final_pick:
         return [], "", search_stats
 
-    enriched: list[dict] = []
-    compact_lines: list[str] = [f"Q1 [{source}]: {used_query}"]
+    enriched, compact, source, _priced, jsonld_hits = final_pick
     search_stats["sources"].append(source)
-    fetch_attempts = 0
-    priced_added = 0
-    fallback_lines = []
-
-    for r in results[:6]:
-        title = r.get("title", "")
-        href = r.get("href", "")
-        body = r.get("body", "")
-        has_text_price = bool(PRICE_RE.search(f"{title} {body}"))
-        page_price = None
-        if fetch_attempts < 3 and href and not has_text_price:
-            fetch_attempts += 1
-            page_price = extract_page_price(http, href)
-            if page_price:
-                search_stats["jsonld_hits"] += 1
-
-        enriched.append(
-            {
-                "title": title,
-                "href": href,
-                "body": body,
-                "page_price": page_price,
-                "has_text_price": has_text_price,
-            }
-        )
-
-        dom = urlparse(href).netloc.lower().removeprefix("www.") or "?"
-        short_title = " ".join(title.split())[:75]
-        if page_price:
-            price_tag = f" [JSON-LD: {page_price}]"
-        else:
-            found_prices = list(dict.fromkeys(PRICE_RE.findall(f"{title} {body}")))[:3]
-            price_tag = f" [{', '.join(found_prices)}]" if found_prices else ""
-
-        if page_price or has_text_price:
-            if priced_added < 5:
-                excerpt = extract_price_excerpt(body, 220)
-                compact_lines.append(f"- {dom} | {short_title}{price_tag} | {excerpt}")
-                priced_added += 1
-        elif len(fallback_lines) < 2:
-            fallback_lines.append(
-                f"- {dom} | {short_title} | {extract_price_excerpt(body, 140)}"
-            )
-
-    if priced_added == 0:
-        compact_lines.extend(fallback_lines)
     search_stats["results"] = len(enriched)
+    search_stats["jsonld_hits"] = jsonld_hits
+    if source == "ddgs" and chosen is None:
+        search_stats["had_error"] = False
 
-    return enriched, "\n".join(compact_lines)[:2200], search_stats
+    return enriched, compact, search_stats
 
 
 def format_evidence_for_model(
