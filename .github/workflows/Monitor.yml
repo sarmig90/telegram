@@ -60,6 +60,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_ADMIN_USER_ID: ${{ secrets.TELEGRAM_ADMIN_USER_ID }}
@@ -120,6 +121,9 @@ jobs:
                   rem.get("verifier_usage", {}).get(m, []) + loc.get("verifier_usage", {}).get(m, [])
               ))
           merged["verifier_usage"] = usage
+          merged["serpapi_usage"] = sorted(set(
+              rem.get("serpapi_usage", []) + loc.get("serpapi_usage", [])
+          ))
           merged["tg_update_offset"] = max(
               int(rem.get("tg_update_offset", 0) or 0),
               int(loc.get("tg_update_offset", 0) or 0),
