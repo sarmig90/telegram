@@ -1,5 +1,3 @@
-
-
 import html
 import json
 import logging
@@ -2758,51 +2756,109 @@ def verify_deals_with_pool(
 def format_deal_telegram_html(
     ch_name: str,
     verdict: dict,
-    original_text: str,
     has_photo: bool,
+    stage1_model: str = "",
+    audit_status: str = "",
+    search_meta: dict | None = None,
+    tg_url: str = "",
 ) -> str:
     esc = html.escape
-    produto = str(verdict.get("produto", "Oferta"))
-    p_promo = str(verdict.get("preco_promo_eur", "?"))
-    p_mkt = str(verdict.get("preco_mercado_habitual_eur", "?"))
-    poup = str(verdict.get("poupanca_eur", "?"))
-    disc = str(verdict.get("desconto_real_pct", "?"))
-    cond = str(verdict.get("condicoes", "Nenhuma"))
-    fontes = str(verdict.get("fontes", ""))
-    just = str(verdict.get("justificacao", ""))
+    max_units = 990 if has_photo else 3900
+
+    produto = truncate_utf16(
+        str(verdict.get("produto") or "Oferta").strip(),
+        140 if has_photo else 240,
+    )
+    promo = to_float(verdict.get("preco_promo_eur"), 0.0)
+    mkt = to_float(verdict.get("preco_mercado_habitual_eur"), 0.0)
+    conf = str(verdict.get("confianca", "alta")).strip().lower() or "alta"
+    cond = truncate_utf16(
+        str(verdict.get("condicoes") or "Nenhuma").strip(),
+        120 if has_photo else 240,
+    )
+    fontes = truncate_utf16(
+        str(verdict.get("fontes") or "").strip(),
+        200 if has_photo else 320,
+    )
+    just = truncate_utf16(
+        str(verdict.get("justificacao") or "").strip(),
+        320 if has_photo else 600,
+    )
     hist_tag = " | Mínimo histórico" if verdict.get("minimo_historico_real") else ""
 
-    max_units = 990 if has_photo else 3900
-    fontes = truncate_utf16(fontes, 180)
-    just = truncate_utf16(just, 260)
+    if promo > 0 and mkt > promo:
+        poup = round(mkt - promo, 2)
+        disc = round((poup / mkt) * 100)
+        price_plain = f"Promo: {promo:.2f} € | Habitual: {mkt:.2f} € (-{disc}% / poupas {poup:.2f} €){hist_tag}"
+        price_html = (
+            f"<b>Promo:</b> {promo:.2f} € | <b>Habitual:</b> {mkt:.2f} € "
+            f"(<b>-{disc}%</b> / poupas {poup:.2f} €){esc(hist_tag)}"
+        )
+    else:
+        p_promo = str(verdict.get("preco_promo_eur", "?"))
+        p_mkt = str(verdict.get("preco_mercado_habitual_eur", "?"))
+        poup_s = str(verdict.get("poupanca_eur", "?"))
+        disc_s = str(verdict.get("desconto_real_pct", "?"))
+        price_plain = f"Promo: {p_promo} € | Habitual: {p_mkt} € (-{disc_s}% / poupas {poup_s} €){hist_tag}"
+        price_html = (
+            f"<b>Promo:</b> {esc(p_promo)} € | <b>Habitual:</b> {esc(p_mkt)} € "
+            f"(<b>-{esc(disc_s)}%</b> / poupas {esc(poup_s)} €){esc(hist_tag)}"
+        )
 
-    plain_header = (
-        f"🔥 {produto}\n"
-        f"Promo: {p_promo} € | Habitual: {p_mkt} € (-{disc}% / poupas {poup} €){hist_tag}\n"
-        f"Fonte: {ch_name} | Condições: {cond}\n"
-        f"Referências: {fontes}\n\n"
-        f"{just}"
-    )
-    html_header = (
-        f"🔥 <b>{esc(produto)}</b>\n"
-        f"<b>Promo:</b> {esc(p_promo)} € | <b>Habitual:</b> {esc(p_mkt)} € "
-        f"(<b>-{esc(disc)}%</b> / poupas {esc(poup)} €){esc(hist_tag)}\n"
-        f"<b>Fonte:</b> {esc(ch_name)} | <b>Condições:</b> {esc(cond)}\n"
-        f"<b>Referências:</b> {esc(fontes)}\n\n"
-        f"{esc(just)}"
-    )
+    sources_used = ", ".join((search_meta or {}).get("sources") or []) or "-"
+    s1_label = (stage1_model or "-").strip()
+    audit_label = truncate_utf16((audit_status or "-").strip(), 110)
+    footer_plain = f"Pesquisa: {sources_used} | Etapa 1: {s1_label} | Auditoria: {audit_label}"
+    footer_html = f"<i>{esc(footer_plain)}</i>"
 
-    clean_orig = original_text.strip()
-    if not clean_orig:
-        return html_header
+    norm_tg_url = normalize_http_url(tg_url)
+    has_tg_link = _valid_http_url(norm_tg_url)
+    tg_link_text = norm_tg_url.removeprefix("https://").removeprefix("http://") if has_tg_link else ""
 
-    sep_plain = "\n\nPublicação original:\n"
-    remaining = max_units - utf16_len(plain_header) - utf16_len(sep_plain)
-    if remaining < 40:
-        return html_header
+    def _build_plain(p: str, c: str, f: str, j: str) -> str:
+        pl = [
+            f"✅ COMPENSA — {p}",
+            price_plain,
+            f"Origem: {ch_name} | Confiança: {conf} | Condições: {c}",
+        ]
+        if f:
+            pl.append(f"Referências: {f}")
+        if j:
+            pl.extend(["", j])
+        if has_tg_link:
+            pl.extend(["", f"Publicação original: {tg_link_text}"])
+        pl.extend(["", footer_plain])
+        return "\n".join(pl)
 
-    trimmed_orig = truncate_utf16(clean_orig, remaining)
-    return f"{html_header}\n\n<b>Publicação original:</b>\n{esc(trimmed_orig)}"
+    # Fit strictly inside Telegram UTF-16 visible length limit without cutting HTML tags
+    if utf16_len(_build_plain(produto, cond, fontes, just)) > max_units and just:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, just)) - max_units
+        just = truncate_utf16(just, max(60, utf16_len(just) - overflow))
+    if utf16_len(_build_plain(produto, cond, fontes, just)) > max_units and fontes:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, just)) - max_units
+        fontes = truncate_utf16(fontes, max(40, utf16_len(fontes) - overflow))
+    if utf16_len(_build_plain(produto, cond, fontes, just)) > max_units and cond:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, just)) - max_units
+        cond = truncate_utf16(cond, max(20, utf16_len(cond) - overflow))
+    if utf16_len(_build_plain(produto, cond, fontes, just)) > max_units and just:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, just)) - max_units
+        just = truncate_utf16(just, max(0, utf16_len(just) - overflow))
+
+    lines = [
+        f"✅ <b>COMPENSA</b> — <b>{esc(produto)}</b>",
+        price_html,
+        f"<b>Origem:</b> {esc(ch_name)} | <b>Confiança:</b> {esc(conf)} | <b>Condições:</b> {esc(cond)}",
+    ]
+    if fontes:
+        lines.append(f"<b>Referências:</b> {esc(fontes)}")
+    if just:
+        lines.extend(["", esc(just)])
+    if has_tg_link:
+        lines.extend(
+            ["", f'<b>Publicação original:</b> <a href="{esc(norm_tg_url, quote=True)}">{esc(tg_link_text)}</a>']
+        )
+    lines.extend(["", footer_html])
+    return "\n".join(lines)
 
 
 def send_deal_alert(
@@ -2826,8 +2882,11 @@ def send_deal_alert(
     html_msg = format_deal_telegram_html(
         ch_name=ch_name,
         verdict=verdict,
-        original_text=post.get("text") or "",
         has_photo=bool(image_bytes),
+        stage1_model=stage1_model,
+        audit_status=audit_status,
+        search_meta=cand.get("search_meta") or {},
+        tg_url=post.get("tg_url", ""),
     )
     send_telegram(
         http,
@@ -3324,8 +3383,7 @@ def main() -> None:
             test_html = (
                 "✅ <b>Teste Monitor Ofertas</b>\n"
                 "Ligação GitHub Actions → Canal Telegram operacional.\n\n"
-                "<b>Publicação original:</b>\n"
-                "As ofertas aprovadas serão publicadas aqui com imagem, resumo verificado e botões diretos."
+                "As ofertas aprovadas serão publicadas aqui com imagem, resumo verificado, link para a publicação original e registo dos modelos utilizados."
             )
             send_telegram(
                 http,
