@@ -33,6 +33,7 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "").strip()
 EXA_API_KEY = os.environ.get("EXA_API_KEY", "").strip()
+SERPAPI_API_KEY = os.environ.get("SERPAPI_API_KEY", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"].strip()
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
 TELEGRAM_ADMIN_USER_ID = os.environ.get("TELEGRAM_ADMIN_USER_ID", "").strip()
@@ -230,6 +231,34 @@ AMAZON_HISTORY_STORE_WORDS = (
     "tracktor",
     "historico",
 )
+SHOPPING_EXCLUDED_STORES = (
+    "aliexpress",
+    "temu",
+    "shein",
+    "wish",
+    "ebay",
+    "wallapop",
+    "vinted",
+    "olx",
+    "custojusto",
+    "dhgate",
+    "banggood",
+    "chollometro",
+    "dezcontos",
+)
+SHOPPING_USED_WORDS = (
+    "recondicionad",
+    "reacondicionad",
+    "usado",
+    "usada",
+    "segunda mao",
+    "segunda mano",
+    "refurbished",
+    "used",
+    "pre-owned",
+    "renovado",
+)
+NON_EUR_CURRENCY_RE = re.compile(r"(?:us\$|\$|£|r\$|pln|zł|chf|brl|mxn|gbp|usd|cad|aud)", re.IGNORECASE)
 NON_RETAILER_DOMAINS = (
     "chollometro.com",
     "chollo.to",
@@ -1511,6 +1540,126 @@ def search_ddgs(query: str) -> tuple[list[dict], bool]:
         return [], True
 
 
+def _clean_shopping_query(query: str) -> str:
+    q = re.sub(r"\bpre[çc]o\s+Portugal\s+Espanha\b", "", query, flags=re.IGNORECASE)
+    q = re.sub(r"\bpre[çc]o\b", "", q, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", q).strip()
+
+
+def search_serpapi_shopping(
+    http: httpx.Client,
+    query: str,
+    gl: str = "pt",
+    hl: str = "pt",
+    google_domain: str = "google.pt",
+) -> tuple[list[dict], bool, bool, bool]:
+    """Devolve (enriched_items, disable_provider, had_error, was_cached)."""
+    if not SERPAPI_API_KEY:
+        return [], True, False, False
+
+    clean_q = _clean_shopping_query(query)
+    if not clean_q:
+        return [], False, False, False
+
+    params = {
+        "engine": "google_shopping",
+        "q": clean_q,
+        "gl": gl,
+        "hl": hl,
+        "google_domain": google_domain,
+        "api_key": SERPAPI_API_KEY,
+    }
+    try:
+        resp = http.get("https://serpapi.com/search.json", params=params, timeout=20)
+        if resp.status_code in (401, 403, 429):
+            log.warning(
+                "SerpApi indisponível/limite atingido (%d) — desativado nesta execução.",
+                resp.status_code,
+            )
+            return [], True, True, False
+        resp.raise_for_status()
+        data = resp.json()
+        if data.get("error"):
+            err_txt = str(data.get("error"))
+            disable = any(
+                tok in err_txt.lower()
+                for tok in ("out of searches", "invalid api key", "quota", "limit", "account")
+            )
+            log.warning("SerpApi devolveu erro (%s).", err_txt[:160])
+            return [], disable, True, False
+
+        meta = data.get("search_metadata") or {}
+        was_cached = bool(meta.get("cached"))
+        raw_items = data.get("shopping_results") or []
+        enriched: list[dict] = []
+        seen_stores: set[str] = set()
+
+        for item in raw_items:
+            if not isinstance(item, dict):
+                continue
+            if item.get("second_hand_condition"):
+                continue
+
+            store = str(item.get("source") or "").strip()
+            store_norm = normalize_store_name(store)
+            if not store_norm or any(bad in store_norm for bad in SHOPPING_EXCLUDED_STORES):
+                continue
+
+            title = str(item.get("title") or "").strip()
+            ext_blob = normalize_text(
+                " ".join(
+                    [
+                        title,
+                        str(item.get("tag") or ""),
+                        " ".join(str(x) for x in (item.get("extensions") or [])),
+                    ]
+                )
+            )
+            if any(uw in ext_blob for uw in SHOPPING_USED_WORDS):
+                continue
+
+            price_raw = str(item.get("price") or "").strip()
+            if price_raw and NON_EUR_CURRENCY_RE.search(price_raw):
+                continue
+            extracted_val = item.get("extracted_price")
+            price_num = (
+                to_float(extracted_val, -1.0)
+                if extracted_val is not None
+                else to_float(price_raw, -1.0)
+            )
+            if not (0 < price_num < 50000):
+                continue
+
+            if store_norm in seen_stores:
+                continue
+            seen_stores.add(store_norm)
+
+            price_str = f"{price_num:.2f} EUR"
+            link = normalize_http_url(str(item.get("product_link") or item.get("link") or ""))
+            delivery = str(item.get("delivery") or "").strip()
+            body_parts = [f"Google Shopping ({gl.upper()})", f"Loja: {store}", f"Preço: {price_str}"]
+            if delivery:
+                body_parts.append(delivery)
+
+            enriched.append(
+                {
+                    "title": f"{store} — {title}" if title else store,
+                    "href": link or f"https://www.{google_domain}/shopping",
+                    "body": " | ".join(body_parts),
+                    "page_price": price_str,
+                    "has_text_price": True,
+                    "shopping_store": store,
+                }
+            )
+            if len(enriched) >= 10:
+                break
+
+        return enriched, False, False, was_cached
+    except Exception as exc:
+        log.warning("Erro temporário na SerpApi (%s) — a continuar sem Google Shopping.", exc)
+        return [], False, True, False
+
+
 def is_amazon_domain(url: str) -> bool:
     if not _valid_http_url(url):
         return False
@@ -1555,6 +1704,18 @@ def classify_evidence_domains(enriched: list[dict]) -> tuple[int, int, int]:
     for r in enriched:
         if not (r.get("page_price") or r.get("has_text_price")):
             continue
+        shop_store = str(r.get("shopping_store") or "").strip()
+        if shop_store:
+            st = normalize_store_name(shop_store)
+            if not st:
+                continue
+            if is_amazon_history_store_name(st):
+                hist.add(f"shop:{st}")
+            elif is_plain_amazon_store_name(st):
+                amz.add("amazon")
+            elif not any(bad in st for bad in SHOPPING_EXCLUDED_STORES):
+                indep.add(f"shop:{st}")
+            continue
         href = str(r.get("href", ""))
         dom = urlparse(href).netloc.lower().removeprefix("www.")
         if not dom:
@@ -1575,6 +1736,12 @@ def _format_compact_evidence(enriched: list[dict], header_line: str) -> str:
 
     def _sort_key(r: dict) -> int:
         has_p = bool(r.get("page_price") or r.get("has_text_price"))
+        shop_store = str(r.get("shopping_store") or "").strip()
+        if shop_store and has_p:
+            st = normalize_store_name(shop_store)
+            if is_plain_amazon_store_name(st):
+                return 2
+            return 1
         href = str(r.get("href", ""))
         if has_p and is_amazon_history_domain(href):
             return 0
@@ -1590,17 +1757,20 @@ def _format_compact_evidence(enriched: list[dict], header_line: str) -> str:
         body = r.get("body", "")
         page_price = r.get("page_price")
         has_text_price = bool(r.get("has_text_price"))
+        shop_store = str(r.get("shopping_store") or "").strip()
 
-        dom = urlparse(href).netloc.lower().removeprefix("www.") or "?"
+        dom = f"Google Shopping: {shop_store}" if shop_store else (urlparse(href).netloc.lower().removeprefix("www.") or "?")
         short_title = " ".join(title.split())[:75]
-        if page_price:
+        if shop_store and page_price:
+            price_tag = f" [{page_price}]"
+        elif page_price:
             price_tag = f" [JSON-LD: {page_price}]"
         else:
             found_prices = list(dict.fromkeys(PRICE_RE.findall(f"{title} {body}")))[:3]
             price_tag = f" [{', '.join(found_prices)}]" if found_prices else ""
 
         if page_price or has_text_price:
-            if priced_added < 6:
+            if priced_added < 8:
                 excerpt = extract_price_excerpt(body, 220)
                 compact_lines.append(f"- {dom} | {short_title}{price_tag} | {excerpt}")
                 priced_added += 1
@@ -1718,6 +1888,9 @@ def run_web_search(
     asin: str | None = None,
     is_amazon_brand: bool = False,
     is_amazon_deal: bool = False,
+    state: dict | None = None,
+    cfg: dict | None = None,
+    allow_serpapi: bool = False,
 ) -> tuple[list[dict], str, dict]:
     primary_query, short_query = build_search_queries(post_text)
     amz_deal = bool(is_amazon_deal or asin)
@@ -1816,6 +1989,72 @@ def run_web_search(
 
     indep_cnt, hist_cnt, amz_cnt = classify_evidence_domains(enriched)
 
+    serp_state = provider_state.setdefault("serpapi", {"disabled": not bool(SERPAPI_API_KEY)})
+    if allow_serpapi and indep_cnt < 2 and primary_query and not serp_state.get("disabled"):
+        serp_cap = int((cfg or {}).get("serpapi_daily_cap", 8))
+        utc_day_start = get_utc_day_start_ts()
+        serp_usage = (
+            [t for t in state.get("serpapi_usage", []) if to_float(t, 0.0) >= utc_day_start]
+            if isinstance(state, dict)
+            else []
+        )
+        if isinstance(state, dict):
+            state["serpapi_usage"] = serp_usage
+        if len(serp_usage) < serp_cap:
+            gl = str((cfg or {}).get("serpapi_gl", "pt")).strip().lower() or "pt"
+            hl = str((cfg or {}).get("serpapi_hl", "pt")).strip().lower() or "pt"
+            g_dom = str((cfg or {}).get("serpapi_google_domain", "google.pt")).strip().lower() or "google.pt"
+            shop_query = _clean_shopping_query(primary_query)
+            search_stats["calls"] += 1
+            if shop_query and shop_query not in search_stats["queries"]:
+                search_stats["queries"].append(shop_query)
+            shop_enriched, disable_serp, serp_err, was_cached = search_serpapi_shopping(
+                http,
+                shop_query,
+                gl=gl,
+                hl=hl,
+                google_domain=g_dom,
+            )
+            if disable_serp:
+                serp_state["disabled"] = True
+            if not serp_err:
+                any_clean_response = True
+                if isinstance(state, dict) and not was_cached:
+                    serp_usage.append(time.time())
+                    state["serpapi_usage"] = serp_usage
+                s_indep, _s_hist, _s_amz = classify_evidence_domains(shop_enriched)
+                log.info(
+                    "Pesquisa Google Shopping [serpapi] '%s' -> %d loja(s) (%d independentes, %d/%d hoje%s)",
+                    shop_query,
+                    len(shop_enriched),
+                    s_indep,
+                    len(serp_usage),
+                    serp_cap,
+                    ", cache" if was_cached else "",
+                )
+                if shop_enriched:
+                    merged: list[dict] = list(shop_enriched)
+                    seen_urls = {str(x.get("href", "")).strip() for x in merged if x.get("href")}
+                    for item in enriched:
+                        u = str(item.get("href", "")).strip()
+                        if u and u in seen_urls:
+                            continue
+                        if u:
+                            seen_urls.add(u)
+                        merged.append(item)
+                    enriched = merged[:10]
+                    if "google_shopping" not in search_stats["sources"]:
+                        search_stats["sources"].append("google_shopping")
+                    header = f"Q1 [{', '.join(search_stats['sources'])}]: {shop_query}"
+                    compact = _format_compact_evidence(enriched, header)
+                    indep_cnt, hist_cnt, amz_cnt = classify_evidence_domains(enriched)
+        else:
+            log.info(
+                "Google Shopping [serpapi] no teto diário (%d/%d) — a saltar reforço.",
+                len(serp_usage),
+                serp_cap,
+            )
+
     if amz_deal and indep_cnt == 0 and hist_cnt == 0:
         if asin:
             hist_query = f"{asin} camelcamelcamel keepa savemoney historico precio amazon.es"
@@ -1837,7 +2076,7 @@ def run_web_search(
                     if u:
                         seen_urls.add(u)
                     merged.append(item)
-                enriched = merged[:8]
+                enriched = merged[:10]
                 jsonld_hits += hist_jsonld
                 if hist_source and hist_source not in search_stats["sources"]:
                     search_stats["sources"].append(hist_source)
@@ -1870,11 +2109,12 @@ def format_evidence_for_model(
     lines: list[str] = []
     for r in enriched:
         body_text = extract_price_excerpt(r["body"], 220) if gemma_mode else r["body"][:500]
-        extra = (
-            f"\n  Preço extraído da página (JSON-LD/meta): {r['page_price']}"
-            if r.get("page_price")
-            else ""
-        )
+        if r.get("shopping_store") and r.get("page_price"):
+            extra = f"\n  Google Shopping ({r['shopping_store']}): {r['page_price']}"
+        elif r.get("page_price"):
+            extra = f"\n  Preço extraído da página (JSON-LD/meta): {r['page_price']}"
+        else:
+            extra = ""
         lines.append(f"- {r['title']}\n  URL: {r['href']}\n  Resumo: {body_text}{extra}")
     return (header + "\n".join(lines))[:max_chars]
 
@@ -3225,6 +3465,9 @@ def process_manual_messages(
             asin=asin,
             is_amazon_brand=is_amazon_brand,
             is_amazon_deal=is_amz_deal,
+            state=state,
+            cfg=cfg,
+            allow_serpapi=True,
         )
 
         if search_meta["results"] == 0:
@@ -3407,6 +3650,7 @@ def main() -> None:
                 "evaluated_fingerprints": [],
                 "pending_verify": {},
                 "verifier_usage": {},
+                "serpapi_usage": [],
                 "exhausted_models": {},
                 "tg_update_offset": 0,
             },
@@ -3493,7 +3737,15 @@ def main() -> None:
         state["evaluated_items"] = evaluated_items
         state["evaluated_fingerprints"] = evaluated_fingerprints
         state["pending_verify"] = pending_verify
+        utc_day_start = get_utc_day_start_ts()
+        raw_serp_usage = state.get("serpapi_usage", [])
+        serpapi_usage = (
+            [t for t in raw_serp_usage if to_float(t, 0.0) >= utc_day_start]
+            if isinstance(raw_serp_usage, list)
+            else []
+        )
         state["verifier_usage"] = verifier_usage
+        state["serpapi_usage"] = serpapi_usage
         state["exhausted_models"] = exhausted_models
 
         pending_candidates: list[dict] = list(pending_verify.values())
@@ -3514,12 +3766,15 @@ def main() -> None:
         provider_state = {
             "tavily": {"disabled": not bool(TAVILY_API_KEY)},
             "exa": {"disabled": not bool(EXA_API_KEY)},
+            "serpapi": {"disabled": not bool(SERPAPI_API_KEY)},
             "ddgs": {"disabled": False},
         }
         if "tavily" in search_providers and provider_state["tavily"]["disabled"]:
             log.info("TAVILY_API_KEY não configurada — provider 'tavily' ignorado.")
         if "exa" in search_providers and provider_state["exa"]["disabled"]:
             log.info("EXA_API_KEY não configurada — provider 'exa' ignorado.")
+        if provider_state["serpapi"]["disabled"]:
+            log.info("SERPAPI_API_KEY não configurada — reforço Google Shopping desativado.")
         all_verifiers = priority_verifiers + standard_verifiers + fallback_verifiers
         if any(is_groq_model(m) for m in all_verifiers) and not GROQ_API_KEY:
             log.info("GROQ_API_KEY não configurada — modelos 'groq:*' ignorados na 2.ª auditoria.")
@@ -3698,6 +3953,9 @@ def main() -> None:
                                 asin=asin,
                                 is_amazon_brand=is_amazon_brand,
                                 is_amazon_deal=is_amz_deal,
+                                state=state,
+                                cfg=cfg,
+                                allow_serpapi=(strong_signal and not is_amazon_brand),
                             )
                             if search_meta["results"] == 0:
                                 if search_meta.get("had_error"):
