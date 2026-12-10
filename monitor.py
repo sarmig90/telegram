@@ -86,7 +86,7 @@ ASIN_TOKEN_RE = re.compile(r"\bB0[A-Z0-9]{8}\b")
 URL_RE = re.compile(r"https?://\S+", re.IGNORECASE)
 HASHTAG_RE = re.compile(r"#\S+")
 PAREN_PROMO_RE = re.compile(
-    r"\([^)]*(?:€|eur\b|%|antes|pvpr|pvp|cup[aã]o|cup[óo]n|m[ií]nimo|desconto|descuento|poupe|ahorra|env[ií]o)[^)]*\)",
+    r"\([^)]*(?:€|eur\b|%|antes|pvpr|pvp|cup[aã]o|cup[óo]n|m[ií]nimo|desconto|descuento|poupe|ahorra|env[ií]o|cancel[áa]vel|cancelable|subscreva|recurrente|suscr[ií]bete)[^)]*\)",
     re.IGNORECASE,
 )
 PRICE_PHRASE_RE = re.compile(
@@ -112,12 +112,17 @@ PROMO_BOILERPLATE_RE = re.compile(
     r"usa(?:r)?\s+(?:o\s+|el\s+)?cup(?:[ãa]o|[óo]n)|"
     r"(?:com|con)\s+cup(?:[ãa]o|[óo]n)|c[óo]digo\s+(?:de\s+desconto|de\s+descuento|promocional)|"
     r"poupa\s+na\s+2[ªa.]?\s+unidade|leva\s+\d+\s*,?\s*paga\s+\d+|"
+    r"(?:seleciona(?:r)?|selecciona(?:r)?|ativa(?:r)?|activa(?:r)?|marca(?:r)?)\s+(?:a\s+op[çc][ãa]o\s+|la\s+opci[óo]n\s+|a\s+caixa\s+|la\s+casilla\s+|o\s+|el\s+)?[\"'«“]?(?:subscreva\s+e\s+poupe|compra\s+recurrente|suscr[ií]bete\s+y\s+ahorra|cup[ãa]o|cup[óo]n)[\"'»”]?|"
     r"subscreva\s+e\s+poupe|compra\s+recurrente|suscr[ií]bete\s+y\s+ahorra|"
+    r"cancel[áa]vel(?:\s+a\s+qualquer\s+(?:altura|momento)|\s+ap[óo]s\s+(?:o\s+)?envio|\s+quando\s+quiseres)?|"
+    r"cancelable(?:\s+en\s+cualquier\s+momento|\s+tras\s+el\s+env[ií]o|\s+cuando\s+quieras)?|"
+    r"(?:podes|pode|puedes|puede)\s+cancelar(?:\s+(?:a\s+qualquer\s+(?:altura|momento)|ap[óo]s\s+(?:o\s+)?envio|en\s+cualquier\s+momento|cuando\s+quieras))?|"
     r"vendido\s+y\s+enviado\s+por\s+amazon|"
     r"de\s+(?:desconto|descuento)|em\s+promo[çc][ãa]o|imperd[íi]vel|oportunidade|destaque|top\s+vendas|"
     r"achado\s+do\s+dia|chollo|env[ií]o\s+(?:gr[áa]tis|prime)|portes\s+gr[áa]tis|"
     r"(?:na|no|em|en)\s+(?:amazon(?:\.es)?|worten|fnac|pcdiga|radio\s*popular|el\s+corte\s+ingl[êe]s|mediamarkt)|"
-    r"ver\s+(?:oferta|promo[çc][ãa]o|chollo)|ir\s+al\s+chollo|comprar\s+aqui|link\s+direto"
+    r"ver\s+(?:oferta|promo[çc][ãa]o|chollo)|ir\s+al\s+chollo|comprar\s+aqui|link\s+direto|"
+    r"descobre\s+mais\s+promos.*"
     r")\b",
     re.IGNORECASE,
 )
@@ -126,6 +131,7 @@ PROMO_ONLY_LINE_RE = re.compile(
     r"m[ií]nimo|hist[óo]rico|bug|erro|error|promo[çc][ãa]o|oferta|ofert[óo]n|chollo|chollazo|"
     r"preciazo|desconto|descuento|s[óo]|s[óo]lo|apenas|corre|aproveita|aprovecha|"
     r"ahorra|ahorro|ahorrar|poupa|poupe|poupar|rebaja|rebajado|rebajas|"
+    r"seleciona|selecciona|cancel[áa]vel|cancelable|"
     r"brutal|bomba|pechincha|ganga|imperd[íi]vel|imperdible|oportunidade|oportunidad|"
     r"excelente|[oó]pt?im[oa]|fant[aá]stic[oa]|magn[ií]fic[oa]|liquida[çc][ãa]o|liquidaci[óo]n|"
     r"espetacular|espectacular|incr[íi]vel|incre[íi]ble|urgente|"
@@ -133,10 +139,12 @@ PROMO_ONLY_LINE_RE = re.compile(
     re.IGNORECASE,
 )
 INFO_NOTICE_LINE_RE = re.compile(
-    r"(?:^\s*(?:ℹ\ufe0f?|⚠️?|💡|📌|📢|nota\s*:|aviso\s*:|aten[çc][ãa]o\s*:|atenci[óo]n\s*:|dica\s*:|info\s*:))|"
+    r"(?:^\s*(?:ℹ\ufe0f?|⚠️?|💡|📌|📢|🔄|nota\s*:|aviso\s*:|aten[çc][ãa]o\s*:|atenci[óo]n\s*:|dica\s*:|info\s*:))|"
     r"(?:\b(?:atualiza|actualiza|muda|cambia|aplica(?:do|r)?|aparece|mostra|reflete|calcula)\b.{0,30}\b(?:checkout|carrinho|cesto|carrito|cesta|finalizar|pagamento|pago)\b)|"
     r"(?:\b(?:no|ao|en\s+el|al)\s+(?:checkout|carrinho|cesto|carrito|finalizar\s+a\s+compra|tramitar\s+el\s+pedido)\b)|"
-    r"(?:\b(?:vendido\s+e\s+enviado|envio\s+gr[áa]tis\s+a\s+partir|portes\s+gr[áa]tis\s+a\s+partir|clica\s+no\s+link|segue-nos|siga-nos)\b)",
+    r"(?:\b(?:seleciona|selecciona|ativa|activa|marca)\b.{0,30}\b(?:subscreva\s+e\s+poupe|compra\s+recurrente|suscr[ií]bete\s+y\s+ahorra|cup[ãa]o|cup[óo]n|caixa|casilla)\b)|"
+    r"(?:\b(?:cancel[áa]vel|cancelable)\s+(?:a\s+qualquer|ap[óo]s|en\s+cualquier|tras|cuando)\b)|"
+    r"(?:\b(?:vendido\s+e\s+enviado|envio\s+gr[áa]tis\s+a\s+partir|portes\s+gr[áa]tis\s+a\s+partir|clica\s+no\s+link|segue-nos|siga-nos|descobre\s+mais\s+promos)\b)",
     re.IGNORECASE,
 )
 REJECTION_JUSTIFICATION_RE = re.compile(
@@ -483,7 +491,14 @@ def sanitize_search_query(query: str) -> str:
 
 
 def is_non_product_line(line: str) -> bool:
-    return bool(INFO_NOTICE_LINE_RE.search(line.strip()))
+    stripped = line.strip()
+    if not stripped:
+        return True
+    if "🔹" in stripped or "🔸" in stripped:
+        after_marker = re.split(r"[🔹🔸]", stripped, maxsplit=1)[1].strip()
+        if after_marker and not INFO_NOTICE_LINE_RE.search(after_marker):
+            return False
+    return bool(INFO_NOTICE_LINE_RE.search(stripped))
 
 
 def _clean_query_line(line: str) -> list[str]:
@@ -510,7 +525,8 @@ def build_search_queries(post_text: str) -> tuple[str, str]:
         if raw_line.strip() and not is_non_product_line(raw_line)
     ]
     for line in product_lines:
-        words = _clean_query_line(line)
+        candidate_line = re.split(r"[🔹🔸]", line, maxsplit=1)[1].strip() if ("🔹" in line or "🔸" in line) else line
+        words = _clean_query_line(candidate_line)
         if not words:
             continue
         if not collected:
@@ -558,7 +574,8 @@ def extract_product_fingerprint(post_text: str) -> dict:
         line = raw_line.strip()
         if not line or is_non_product_line(line):
             continue
-        words = _clean_query_line(line)
+        candidate_line = re.split(r"[🔹🔸]", line, maxsplit=1)[1].strip() if ("🔹" in line or "🔸" in line) else line
+        words = _clean_query_line(candidate_line)
         if not words:
             continue
         collected.extend(words)
@@ -1729,6 +1746,50 @@ def classify_evidence_domains(enriched: list[dict]) -> tuple[int, int, int]:
     return len(indep), len(hist), len(amz)
 
 
+def count_relevant_independent_domains(enriched: list[dict], query: str) -> int:
+    clean_q = normalize_text(_clean_shopping_query(query))
+    q_tokens = [
+        tok
+        for tok in re.findall(r"[a-z0-9]+", clean_q)
+        if len(tok) >= 3 and tok not in FP_STOPWORDS and tok not in ("preco", "portugal", "espanha")
+    ]
+    if not q_tokens:
+        indep, _, _ = classify_evidence_domains(enriched)
+        return indep
+
+    code_tokens = {tok for tok in q_tokens if any(ch.isdigit() for ch in tok) and len(tok) >= 3}
+    need_matches = 1 if len(q_tokens) <= 2 else 2
+    rel_doms: set[str] = set()
+
+    for r in enriched:
+        if not (r.get("page_price") or r.get("has_text_price")):
+            continue
+        shop_store = str(r.get("shopping_store") or "").strip()
+        if shop_store:
+            st = normalize_store_name(shop_store)
+            if st and not is_plain_amazon_store_name(st) and not is_amazon_history_store_name(st):
+                rel_doms.add(f"shop:{st}")
+            continue
+
+        href = str(r.get("href", ""))
+        if not is_independent_retailer_domain(href):
+            continue
+        dom = urlparse(href).netloc.lower().removeprefix("www.")
+        if not dom:
+            continue
+
+        blob = normalize_text(f"{r.get('title', '')} {href} {r.get('body', '')}")
+        blob_tokens = set(re.findall(r"[a-z0-9]+", blob))
+        if code_tokens and (code_tokens & blob_tokens):
+            rel_doms.add(dom)
+            continue
+        matched = sum(1 for tok in set(q_tokens) if tok in blob_tokens)
+        if matched >= need_matches:
+            rel_doms.add(dom)
+
+    return len(rel_doms)
+
+
 def _format_compact_evidence(enriched: list[dict], header_line: str) -> str:
     compact_lines: list[str] = [header_line]
     priced_added = 0
@@ -1988,9 +2049,10 @@ def run_web_search(
             search_stats["sources"].append(source)
 
     indep_cnt, hist_cnt, amz_cnt = classify_evidence_domains(enriched)
+    rel_indep_cnt = count_relevant_independent_domains(enriched, primary_query)
 
     serp_state = provider_state.setdefault("serpapi", {"disabled": not bool(SERPAPI_API_KEY)})
-    if allow_serpapi and indep_cnt < 2 and primary_query and not serp_state.get("disabled"):
+    if allow_serpapi and min(indep_cnt, rel_indep_cnt) < 2 and primary_query and not serp_state.get("disabled"):
         serp_cap = int((cfg or {}).get("serpapi_daily_cap", 8))
         utc_day_start = get_utc_day_start_ts()
         serp_usage = (
