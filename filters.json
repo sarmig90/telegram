@@ -15,16 +15,15 @@
   ],
   "fallback_verifiers": [
     "groq:openai/gpt-oss-120b",
-    "groq:llama-3.3-70b-versatile",
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
+    "groq:qwen/qwen3.8-27b",
+    "groq:openai/gpt-oss-20b",
     "gemma-4-31b-it"
   ],
   "verifier_thinking_level": "LOW",
   "hydrogen_min_discount_pct": 40,
   "verifier_daily_cap": 16,
   "fallback_daily_cap": 100,
-  "groq_daily_cap": 90,
+  "groq_daily_cap": 150,
   "search_providers": [
     "tinysearch",
     "tavily",
