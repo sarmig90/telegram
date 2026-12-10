@@ -3251,10 +3251,11 @@ def verify_deals_with_pool(
 ) -> tuple[dict[str, dict], str, bool]:
     standard_cap = int(cfg.get("verifier_daily_cap", 16))
     fallback_cap = int(cfg.get("fallback_daily_cap", 300))
-    groq_cap = int(cfg.get("groq_daily_cap", 90))
+    groq_cap = int(cfg.get("groq_daily_cap", 150))
     usage = state.setdefault("verifier_usage", {})
     exhausted = state.setdefault("exhausted_models", {})
     had_transient = False
+    skipped_self_audit = False
     last_status = "Sem modelos disponíveis no pool"
 
     for model_name in candidate_models:
@@ -3262,6 +3263,28 @@ def verify_deals_with_pool(
             continue
         if is_groq_model(model_name) and not GROQ_API_KEY:
             continue
+
+        norm_verifier = model_name.strip().lower()
+        eligible_batch = [
+            c
+            for c in batch
+            if str((c or {}).get("stage1_model") or "").strip().lower() != norm_verifier
+        ]
+        if not eligible_batch:
+            log.info(
+                "Pool: %s igual ao modelo da Etapa 1 neste lote — a saltar auto-auditoria.",
+                model_name,
+            )
+            skipped_self_audit = True
+            continue
+        if len(eligible_batch) < len(batch):
+            log.info(
+                "Pool: %s excluiu %d candidato(s) avaliado(s) pelo mesmo modelo na Etapa 1 (anti-auto-auditoria).",
+                model_name,
+                len(batch) - len(eligible_batch),
+            )
+            skipped_self_audit = True
+
         model_day_start = get_model_day_start_ts(model_name)
         if to_float(exhausted.get(model_name), 0.0) >= model_day_start:
             log.info("Pool: %s esgotado hoje (RPD) — a avançar.", model_name)
@@ -3280,7 +3303,9 @@ def verify_deals_with_pool(
             continue
 
         ts_list.append(time.time())
-        results_by_id, status, err_kind = verify_deals_batch_single(client, http, batch, model_name, cfg)
+        results_by_id, status, err_kind = verify_deals_batch_single(
+            client, http, eligible_batch, model_name, cfg
+        )
         if err_kind == "ok":
             return results_by_id, f"{status} ({len(ts_list)}/{cap} hoje)", False
 
@@ -3303,6 +3328,8 @@ def verify_deals_with_pool(
         else:
             had_transient = True
 
+    if skipped_self_audit and last_status == "Sem modelos disponíveis no pool":
+        last_status = "Sem auditor distinto da Etapa 1 disponível"
     return {}, last_status, had_transient
 
 
