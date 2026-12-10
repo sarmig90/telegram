@@ -31,6 +31,7 @@ MAX_FINGERPRINTS = 500
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
+TINYSEARCH_API_KEY = os.environ.get("TINYSEARCH_API_KEY", "").strip()
 TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "").strip()
 EXA_API_KEY = os.environ.get("EXA_API_KEY", "").strip()
 SERPAPI_API_KEY = os.environ.get("SERPAPI_API_KEY", "").strip()
@@ -498,6 +499,8 @@ def prune_search_usage(raw_usage: dict | None) -> dict[str, dict[str, int]]:
 def get_search_provider_cap(provider: str, cfg: dict | None) -> int:
     if not isinstance(cfg, dict):
         return 0
+    if provider == "tinysearch":
+        return max(0, int(cfg.get("tinysearch_daily_cap", 0) or 0))
     if provider == "tavily":
         return max(0, int(cfg.get("tavily_daily_cap", 0) or 0))
     if provider == "exa":
@@ -528,7 +531,7 @@ def get_search_usage_counts(state: dict | None, provider: str) -> tuple[int, int
 
 
 def increment_search_usage(state: dict | None, provider: str) -> tuple[int, int]:
-    if not isinstance(state, dict) or provider not in ("tavily", "exa", "google_shopping"):
+    if not isinstance(state, dict) or provider not in ("tinysearch", "tavily", "exa", "google_shopping"):
         return 0, 0
     usage = state.setdefault("search_usage", {})
     if not isinstance(usage, dict):
@@ -1154,7 +1157,7 @@ def get_stage1_models(cfg: dict) -> list[str]:
 
 
 def get_search_providers(cfg: dict) -> list[str]:
-    valid = ("tavily", "exa", "ddgs")
+    valid = ("tinysearch", "tavily", "exa", "ddgs")
     raw = cfg.get("search_providers")
     if isinstance(raw, list):
         cleaned = [str(p).strip().lower() for p in raw if str(p).strip().lower() in valid]
@@ -1162,8 +1165,8 @@ def get_search_providers(cfg: dict) -> list[str]:
             return list(dict.fromkeys(cleaned))
     legacy = str(cfg.get("search_order", "")).strip().lower()
     if legacy == "ddgs_first":
-        return ["ddgs", "tavily", "exa"]
-    return ["tavily", "exa", "ddgs"]
+        return ["ddgs", "tinysearch", "tavily", "exa"]
+    return ["tinysearch", "tavily", "exa", "ddgs"]
 
 
 def is_image_url(url: str) -> bool:
@@ -1540,6 +1543,84 @@ def extract_page_price(http: httpx.Client, url: str) -> str | None:
         return None
     unique = list(dict.fromkeys(found))[:3]
     return ", ".join(unique)
+
+
+def search_tinysearch(
+    http: httpx.Client,
+    query: str,
+    location: str = "PT",
+    language: str = "pt",
+    purpose: str = "",
+) -> tuple[list[dict], bool, bool]:
+    if not TINYSEARCH_API_KEY:
+        return [], True, False
+    headers = {"X-API-Key": TINYSEARCH_API_KEY}
+    params: dict[str, str] = {
+        "query": query[:2000],
+        "domain_type": "web",
+    }
+    if location:
+        params["location"] = location
+    if language:
+        params["language"] = language
+    if purpose:
+        params["purpose"] = purpose[:2000]
+
+    try:
+        resp = http.get("https://api.search.tinyfish.ai/", headers=headers, params=params, timeout=15)
+        if resp.status_code == 400 and len(params) > 1:
+            log.warning(
+                "TinySearch devolveu 400 (%s) — a repetir apenas com query.",
+                resp.text[:160],
+            )
+            resp = http.get(
+                "https://api.search.tinyfish.ai/",
+                headers=headers,
+                params={"query": query[:2000]},
+                timeout=15,
+            )
+        if resp.status_code in (401, 402, 403, 404):
+            log.warning(
+                "TinySearch indisponível/sem saldo (%d) — a avançar na cadeia de pesquisa.",
+                resp.status_code,
+            )
+            return [], True, True
+        if resp.status_code == 429:
+            body_low = resp.text.lower()
+            is_daily = any(
+                tok in body_low
+                for tok in (
+                    "free_allowance_exhausted",
+                    "daily_limit_exceeded",
+                    "insufficient_credits",
+                )
+            )
+            log.warning(
+                "TinySearch atingiu limite 429 (%s) — a avançar na cadeia de pesquisa.",
+                "quota diária" if is_daily else "limite por minuto",
+            )
+            return [], is_daily, True
+        if resp.status_code in (500, 502, 503, 504):
+            log.warning(
+                "TinySearch temporariamente indisponível (%d) — a avançar na cadeia de pesquisa.",
+                resp.status_code,
+            )
+            return [], False, True
+        resp.raise_for_status()
+        data = resp.json()
+        results = [
+            {
+                "title": r.get("title") or "",
+                "href": r.get("url") or "",
+                "body": r.get("snippet") or "",
+            }
+            for r in (data.get("results") or [])
+            if isinstance(r, dict)
+        ]
+        return results, False, False
+    except Exception as exc:
+        log.warning("Erro temporário na TinySearch (%s) — a avançar na cadeia de pesquisa.", exc)
+        return [], False, True
 
 
 def search_tavily(http: httpx.Client, query: str) -> tuple[list[dict], bool, bool]:
@@ -2005,7 +2086,7 @@ def _run_amazon_history_search(
             continue
 
         cap = get_search_provider_cap(provider, cfg)
-        if cap > 0 and provider in ("tavily", "exa"):
+        if cap > 0 and provider in ("tinysearch", "tavily", "exa"):
             t_cnt, _m_cnt = get_search_usage_counts(state, provider)
             if t_cnt >= cap:
                 log.info("Pesquisa [%s] no teto diário (%d/%d) — a avançar na cadeia.", provider, t_cnt, cap)
@@ -2016,7 +2097,19 @@ def _run_amazon_history_search(
         if hist_query not in search_stats["queries"]:
             search_stats["queries"].append(hist_query)
 
-        if provider == "tavily":
+        if provider == "tinysearch":
+            ts_loc = str((cfg or {}).get("tinysearch_location", "PT")).strip() or "PT"
+            ts_lang = str((cfg or {}).get("tinysearch_language", "pt")).strip() or "pt"
+            results, disable, err = search_tinysearch(
+                http,
+                hist_query,
+                location=ts_loc,
+                language=ts_lang,
+                purpose="Encontrar histórico de preços em EUR na Amazon.es (CamelCamelCamel, Keepa, Savemoney) para este produto.",
+            )
+            if disable:
+                p_state["disabled"] = True
+        elif provider == "tavily":
             results, disable, err = search_tavily(http, hist_query)
             if disable:
                 p_state["disabled"] = True
@@ -2033,7 +2126,7 @@ def _run_amazon_history_search(
             continue
 
         usage_tag = ""
-        if provider in ("tavily", "exa"):
+        if provider in ("tinysearch", "tavily", "exa"):
             t_cnt, m_cnt = increment_search_usage(state, provider)
             badge = format_provider_usage_badge(provider, t_cnt, m_cnt, cap)
             if badge:
@@ -2103,7 +2196,7 @@ def run_web_search(
         if asin_query.lower() not in {q.lower() for q in ddgs_queries}:
             ddgs_queries.append(asin_query)
 
-    providers = search_providers or ["tavily", "exa", "ddgs"]
+    providers = search_providers or ["tinysearch", "tavily", "exa", "ddgs"]
     chosen: tuple[list[dict], str, str, int, int] | None = None
     best_unpriced: tuple[list[dict], str, str, int, int] | None = None
     had_any_error = False
@@ -2116,7 +2209,7 @@ def run_web_search(
                 continue
 
             cap = get_search_provider_cap(provider, cfg)
-            if cap > 0 and provider in ("tavily", "exa"):
+            if cap > 0 and provider in ("tinysearch", "tavily", "exa"):
                 t_cnt, _m_cnt = get_search_usage_counts(state, provider)
                 if t_cnt >= cap:
                     log.info("Pesquisa [%s] no teto diário (%d/%d) — a avançar na cadeia.", provider, t_cnt, cap)
@@ -2130,7 +2223,19 @@ def run_web_search(
                 if query not in search_stats["queries"]:
                     search_stats["queries"].append(query)
 
-                if provider == "tavily":
+                if provider == "tinysearch":
+                    ts_loc = str((cfg or {}).get("tinysearch_location", "PT")).strip() or "PT"
+                    ts_lang = str((cfg or {}).get("tinysearch_language", "pt")).strip() or "pt"
+                    results, disable, err = search_tinysearch(
+                        http,
+                        query,
+                        location=ts_loc,
+                        language=ts_lang,
+                        purpose="Encontrar preços atuais em EUR em lojas online de Portugal e Espanha para comparar o preço habitual de mercado deste produto.",
+                    )
+                    if disable:
+                        p_state["disabled"] = True
+                elif provider == "tavily":
                     results, disable, err = search_tavily(http, query)
                     if disable:
                         p_state["disabled"] = True
@@ -2149,7 +2254,7 @@ def run_web_search(
 
                 any_clean_response = True
                 usage_tag = ""
-                if provider in ("tavily", "exa"):
+                if provider in ("tinysearch", "tavily", "exa"):
                     t_cnt, m_cnt = increment_search_usage(state, provider)
                     badge = format_provider_usage_badge(provider, t_cnt, m_cnt, cap)
                     if badge:
@@ -3974,11 +4079,14 @@ def main() -> None:
             http_options=types.HttpOptions(timeout=90_000),
         )
         provider_state = {
+            "tinysearch": {"disabled": not bool(TINYSEARCH_API_KEY)},
             "tavily": {"disabled": not bool(TAVILY_API_KEY)},
             "exa": {"disabled": not bool(EXA_API_KEY)},
             "serpapi": {"disabled": not bool(SERPAPI_API_KEY)},
             "ddgs": {"disabled": False},
         }
+        if "tinysearch" in search_providers and provider_state["tinysearch"]["disabled"]:
+            log.info("TINYSEARCH_API_KEY não configurada — provider 'tinysearch' ignorado.")
         if "tavily" in search_providers and provider_state["tavily"]["disabled"]:
             log.info("TAVILY_API_KEY não configurada — provider 'tavily' ignorado.")
         if "exa" in search_providers and provider_state["exa"]["disabled"]:
