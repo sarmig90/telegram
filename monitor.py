@@ -2412,6 +2412,213 @@ def run_web_search(
     return enriched, compact, search_stats
 
 
+REVIEW_QTY_SUFFIX_RE = re.compile(
+    r"(?:,|\(|\-|\s)+(?:\d+\s*(?:x|un\.?|unidade(?:s)?|pack|pcs|pe[çc]as|c[áa]psulas|latas|garrafas|rolos|sacos|barritas)"
+    r"|pack\s*(?:de\s*)?\d+\b|\d+\s*(?:ml|cl|l|g|kg)\s*(?:x\s*\d+)?)[^,]*$",
+    re.IGNORECASE,
+)
+
+
+def build_review_search_query(cand: dict) -> str:
+    s1 = cand.get("stage1_verdict") or {}
+    prod = str(s1.get("produto") or "").strip()
+    if prod:
+        cleaned = prod
+        for _ in range(2):
+            cleaned = REVIEW_QTY_SUFFIX_RE.sub("", cleaned).strip(" ,;-–—()")
+        cleaned = re.sub(r"\s+", " ", cleaned).strip()
+        words = [w for w in cleaned.split() if w]
+        if len(words) >= 2:
+            core = " ".join(words[:8])
+            return sanitize_search_query(f"{core} review pros cons problemas")
+
+    post_text = str((cand.get("post") or {}).get("text") or "")
+    primary_q, _ = build_search_queries(post_text)
+    core = _clean_shopping_query(primary_q)
+    if not core:
+        return ""
+    return sanitize_search_query(f"{' '.join(core.split()[:8])} review pros cons problemas")
+
+
+def fetch_review_evidence(
+    http: httpx.Client,
+    cand: dict,
+    provider_state: dict,
+    state: dict | None,
+    cfg: dict | None,
+) -> str:
+    if cand.get("review_fetched"):
+        return str(cand.get("review_evidence") or "")
+
+    cfg_d = cfg if isinstance(cfg, dict) else {}
+    if not cfg_d.get("review_search_enabled", True):
+        cand["review_fetched"] = True
+        cand["review_evidence"] = ""
+        return ""
+
+    min_price = to_float(cfg_d.get("review_search_min_price_eur", 0), 0.0)
+    promo_eur = to_float((cand.get("stage1_verdict") or {}).get("preco_promo_eur"), 0.0)
+    if min_price > 0 and promo_eur > 0 and promo_eur < min_price:
+        cand["review_fetched"] = True
+        cand["review_evidence"] = ""
+        return ""
+
+    query = build_review_search_query(cand)
+    if not query:
+        cand["review_fetched"] = True
+        cand["review_evidence"] = ""
+        return ""
+
+    raw_provs = cfg_d.get("review_search_providers")
+    if isinstance(raw_provs, list) and raw_provs:
+        providers = [
+            str(p).strip().lower()
+            for p in raw_provs
+            if str(p).strip().lower() in ("tinysearch", "tavily", "exa", "ddgs")
+        ]
+    else:
+        providers = ["tinysearch", "ddgs"]
+    if not providers:
+        providers = ["tinysearch", "ddgs"]
+
+    exa_type = str(cfg_d.get("exa_search_type", "lite")).strip().lower()
+    results: list[dict] = []
+    used_provider = ""
+
+    for provider in providers:
+        p_state = provider_state.setdefault(provider, {"disabled": False})
+        if p_state.get("disabled"):
+            continue
+
+        cap = get_search_provider_cap(provider, cfg_d)
+        if cap > 0 and provider in ("tinysearch", "tavily", "exa"):
+            t_cnt, _m_cnt = get_search_usage_counts(state, provider)
+            if t_cnt >= cap:
+                log.info(
+                    "Pesquisa reviews [%s] no teto diário (%d/%d) — a avançar.",
+                    provider,
+                    t_cnt,
+                    cap,
+                )
+                p_state["disabled"] = True
+                continue
+
+        if provider == "tinysearch":
+            res, disable, err = search_tinysearch(
+                http,
+                query,
+                location="",
+                language="",
+                purpose="Encontrar análises independentes, opiniões de utilizadores, defeitos crónicos, durabilidade e relação qualidade-preço deste produto e marca.",
+            )
+            if disable:
+                p_state["disabled"] = True
+        elif provider == "tavily":
+            res, disable, err = search_tavily(http, query)
+            if disable:
+                p_state["disabled"] = True
+        elif provider == "exa":
+            res, disable, err = search_exa(http, query, search_type=exa_type)
+            if disable:
+                p_state["disabled"] = True
+        elif provider == "ddgs":
+            res, err = search_ddgs(query)
+        else:
+            continue
+
+        if err:
+            continue
+
+        usage_tag = ""
+        if provider in ("tinysearch", "tavily", "exa"):
+            t_cnt, m_cnt = increment_search_usage(state, provider)
+            badge = format_provider_usage_badge(provider, t_cnt, m_cnt, cap)
+            if badge:
+                usage_tag = f" [{badge}]"
+
+        filtered = []
+        for r in res:
+            href = str(r.get("href") or "")
+            host = urlparse(href).netloc.lower() if _valid_http_url(href) else ""
+            if host and any(bad in host for bad in ("dezcontos.pt", "chollometro.com", "chollo.to", "portugalgeek.", "descontosainanas.", "boacena.pt")):
+                continue
+            filtered.append(r)
+
+        log.info(
+            "Pesquisa reviews [%s] '%s' -> %d resultado(s)%s",
+            provider,
+            query,
+            len(filtered),
+            usage_tag,
+        )
+        if filtered:
+            results = filtered
+            used_provider = provider
+            break
+
+    lines: list[str] = []
+    if results:
+        lines.append(f"Reviews [{used_provider}]: {query}")
+        for r in results[:4]:
+            href = str(r.get("href") or "")
+            dom = urlparse(href).netloc.lower().removeprefix("www.") or "?"
+            title = " ".join(str(r.get("title") or "").split())[:70]
+            body = " ".join(str(r.get("body") or "").split())[:200]
+            lines.append(f"- {dom} | {title} | {body}")
+
+    compact_reviews = "\n".join(lines)[:900]
+    cand["review_fetched"] = True
+    cand["review_evidence"] = compact_reviews
+    return compact_reviews
+
+
+def normalize_quality_rating(raw_val) -> str:
+    norm = normalize_text(str(raw_val or "")).strip()
+    if norm in ("alto", "alta", "excelente", "bom", "boa"):
+        return "alto"
+    if norm in ("medio", "media", "razoavel"):
+        return "medio"
+    if norm in ("baixo", "baixa", "fraco", "fraca", "mau", "ma"):
+        return "baixo"
+    if norm in ("neutro", "neutra", "desconhecido", "sem dados", "indisponivel"):
+        return "neutro"
+    return ""
+
+
+def passes_quality_gate(audited: dict, cfg: dict | None) -> bool:
+    rating = normalize_quality_rating(audited.get("valor_compra"))
+    if rating:
+        audited["valor_compra"] = rating
+    if not (cfg or {}).get("reject_low_quality_value", True):
+        return True
+    if rating == "baixo":
+        audited["imperdivel"] = False
+        nota = str(audited.get("nota_qualidade") or "").strip()
+        just = str(audited.get("justificacao") or "").strip()
+        tag = f"[Bloqueado Python: relação qualidade/preço baixa{f' — {nota}' if nota else ''}]"
+        if "relação qualidade/preço baixa" not in just.lower():
+            audited["justificacao"] = f"{just} {tag}".strip()
+        return False
+    return True
+
+
+def format_quality_value_text(verdict: dict) -> str:
+    rating = normalize_quality_rating(verdict.get("valor_compra"))
+    nota = str(verdict.get("nota_qualidade") or "").strip()
+    if not rating and not nota:
+        return ""
+    label_map = {
+        "alto": "alta",
+        "medio": "média",
+        "baixo": "baixa",
+        "neutro": "neutra",
+    }
+    label = label_map.get(rating, "")
+    if label and nota:
+        return f"{label} — {nota}"
+    return label or nota
+
+
 def format_evidence_for_model(
     enriched: list[dict],
     queries: list[str],
@@ -3091,10 +3298,11 @@ def verify_deals_batch_single(
                     "justificacao": s1.get("justificacao"),
                 },
                 "evidencia_pesquisa": cand["compact_evidence"][:2200],
+                "evidencia_reviews": str(cand.get("review_evidence") or "Sem reviews externas encontradas.")[:900],
             }
         )
 
-    prompt = f"""Atuas como auditor sénior e cético (2.ª verificação em lote). Avalia de forma independente CADA oferta da lista abaixo e valida se a aprovação preliminar é factualmente sólida ou se contém erros (modelo trocado, pack vs. unidade mal normalizado, preço de referência inflacionado, marca genérica ou condições escondidas). Responde sempre em português de Portugal.
+    prompt = f"""Atuas como auditor sénior e cético (2.ª verificação em lote). Avalia de forma independente CADA oferta da lista abaixo: confirma tanto a solidez factual do desconto como a relação qualidade/preço real da marca e do produto ao preço promocional final. Responde sempre em português de Portugal.
 
 Candidatos a auditar (JSON):
 {json.dumps(payload_items, ensure_ascii=False, indent=2)}
@@ -3103,7 +3311,15 @@ Regras obrigatórias para CADA candidato (critério estritamente percentual, sem
 1. Confirma se `preco_promo_eur` bate certo com `texto_post` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). Subscreva e Poupe / Compra recurrente (cancelável após envio) e compras múltiplas são válidos desde que declarados em `condicoes`.
 2. Confirma se os preços em `precos_mercado_encontrados` existem mesmo em `evidencia_pesquisa` para o MESMO modelo/marca e se estão normalizados para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se `preco_promo_eur` é para 2 unidades, o preço de mercado tem de ser para 2 unidades; se a Etapa 1 misturou unidade com pack ou multiplicou mal, corrige ambos os valores para a mesma base total antes de decidir; rejeita se a comparação for com versão superior ou marca diferente).
 3. REGRA AMAZON E MARCAS: se `oferta_amazon` for true, é PROIBIDO aprovar usando apenas o preço atual/base da própria Amazon.es como referência; quando não existirem retalhistas independentes, exige obrigatoriamente histórico de preço real verificado na `evidencia_pesquisa` (CamelCamelCamel, Keepa, Savemoney ou Hagglezon) com `historico_amazon_na_evidencia: true` — caso contrário rejeita com `confianca: "baixa"`. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= 2 fontes independentes fiáveis; se `sinal_forte` for true, exige máximo ceticismo contra PVPR inflacionado, cupões falsos ou preços normais de mercado.
-4. Só mantém "imperdivel": true e "confianca": "alta" se o preço for <= {max_price} EUR e cumprir uma destas vias face ao preço real validado na mesma base de quantidade:
+4. Relação qualidade/preço (objetiva, sem preferências pessoais — não rejeites por ser nicho ou produto infantil): avalia a marca e o modelo ao `preco_promo_eur` final com base em `evidencia_reviews` e conhecimento técnico verificado, segundo 4 critérios:
+   a) Reputação real da marca na categoria (marca técnica/especialista vs. marca de moda a licenciar relógios/eletrónica ou marca genérica fraca).
+   b) Obsolescência ou especificações claramente ultrapassadas para o preço promocional final.
+   c) Problemas crónicos ou defeitos recorrentes documentados no modelo/gama.
+   d) Alternativas claramente superiores pelo mesmo preço promocional (mesmo que o desconto percentual pareça alto).
+   - Define `valor_compra` como `"alto"`, `"medio"`, `"baixo"` ou `"neutro"` (regra de abstinência: se não houver reviews conclusivas nem conhecimento seguro da referência, usa `"neutro"` sem inventar defeitos nem elogios).
+   - Preenche `nota_qualidade` com 1 frase curta e factual (máx. 140 caracteres) sobre a marca/modelo e qualidade/preço.
+   - Se `valor_compra` for `"baixo"` (ex.: fashion watch caro mesmo com desconto, modelo obsoleto ou defeito crónico grave), define obrigatoriamente `"imperdivel": false` e explica porquê em `justificacao`.
+5. Só mantém "imperdivel": true e "confianca": "alta" se `valor_compra` não for `"baixo"`, o preço for <= {max_price} EUR e cumprir uma destas vias face ao preço real validado na mesma base de quantidade:
    a) desconto real >= {min_disc}%;
    b) mínimo histórico comprovado E desconto real >= {hist_low_min_disc}%.
 
@@ -3115,6 +3331,8 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
       "imperdivel": false,
       "confianca": "baixa",
       "minimo_historico_real": false,
+      "valor_compra": "neutro",
+      "nota_qualidade": "1 frase curta e objetiva sobre qualidade/preço da marca e modelo.",
       "produto": "Marca, modelo exato e quantidade total",
       "preco_promo_eur": 0.0,
       "preco_mercado_habitual_eur": 0.0,
@@ -3360,9 +3578,13 @@ def format_deal_telegram_html(
         str(verdict.get("fontes") or "").strip(),
         200 if has_photo else 320,
     )
+    qualidade = truncate_utf16(
+        format_quality_value_text(verdict),
+        150 if has_photo else 240,
+    )
     just = truncate_utf16(
         str(verdict.get("justificacao") or "").strip(),
-        320 if has_photo else 600,
+        300 if has_photo else 600,
     )
     hist_tag = " | Mínimo histórico" if verdict.get("minimo_historico_real") else ""
 
@@ -3395,7 +3617,7 @@ def format_deal_telegram_html(
     has_tg_link = _valid_http_url(norm_tg_url)
     tg_link_text = norm_tg_url.removeprefix("https://").removeprefix("http://") if has_tg_link else ""
 
-    def _build_plain(p: str, c: str, f: str, j: str) -> str:
+    def _build_plain(p: str, c: str, f: str, q: str, j: str) -> str:
         pl = [
             f"✅ COMPENSA — {p}",
             price_plain,
@@ -3403,6 +3625,8 @@ def format_deal_telegram_html(
         ]
         if f:
             pl.append(f"Referências: {f}")
+        if q:
+            pl.append(f"Qualidade/preço: {q}")
         if j:
             pl.extend(["", j])
         if has_tg_link:
@@ -3411,17 +3635,20 @@ def format_deal_telegram_html(
         return "\n".join(pl)
 
     # Fit strictly inside Telegram UTF-16 visible length limit without cutting HTML tags
-    if utf16_len(_build_plain(produto, cond, fontes, just)) > max_units and just:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) > max_units and just:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) - max_units
         just = truncate_utf16(just, max(60, utf16_len(just) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, just)) > max_units and fontes:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) > max_units and qualidade:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) - max_units
+        qualidade = truncate_utf16(qualidade, max(40, utf16_len(qualidade) - overflow))
+    if utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) > max_units and fontes:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) - max_units
         fontes = truncate_utf16(fontes, max(40, utf16_len(fontes) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, just)) > max_units and cond:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) > max_units and cond:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) - max_units
         cond = truncate_utf16(cond, max(20, utf16_len(cond) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, just)) > max_units and just:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) > max_units and just:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) - max_units
         just = truncate_utf16(just, max(0, utf16_len(just) - overflow))
 
     lines = [
@@ -3431,6 +3658,8 @@ def format_deal_telegram_html(
     ]
     if fontes:
         lines.append(f"<b>Referências:</b> {esc(fontes)}")
+    if qualidade:
+        lines.append(f"<b>Qualidade/preço:</b> {esc(qualidade)}")
     if just:
         lines.extend(["", esc(just)])
     if has_tg_link:
@@ -3550,13 +3779,17 @@ def process_verify_group(
     default_stage1_model: str,
     run_url: str,
     image_cache: dict[str, bytes],
+    provider_state: dict | None = None,
 ) -> None:
     max_verify_batch = int(cfg.get("max_verify_batch", 8))
     max_verify_retries = int(cfg.get("max_verify_retries", 3))
     pending_verify = state["pending_verify"]
+    p_state = provider_state if isinstance(provider_state, dict) else {}
 
     for start in range(0, len(group), max_verify_batch):
         batch = group[start : start + max_verify_batch]
+        for cand in batch:
+            fetch_review_evidence(http, cand, p_state, state, cfg)
         results_by_id, audit_status, is_transient = verify_deals_with_pool(
             client, http, batch, candidate_models, fallback_set, state, cfg, disabled_verifiers
         )
@@ -3569,7 +3802,11 @@ def process_verify_group(
             if pid in results_by_id:
                 pending_verify.pop(pid, None)
                 audited = results_by_id[pid]
-                if should_notify(audited, cfg) and passes_amazon_reference_gate(audited, cand):
+                if (
+                    passes_quality_gate(audited, cfg)
+                    and should_notify(audited, cfg)
+                    and passes_amazon_reference_gate(audited, cand)
+                ):
                     dup_reason = find_alerted_duplicate(cand, audited, state)
                     if dup_reason:
                         log.info(
@@ -3627,6 +3864,7 @@ def format_manual_verdict_html(
     conf = str(verdict.get("confianca", "baixa")).strip().lower()
     cond = str(verdict.get("condicoes") or "Nenhuma").strip()
     fontes = truncate_utf16(str(verdict.get("fontes") or "").strip(), 260)
+    qualidade = truncate_utf16(format_quality_value_text(verdict), 220)
     just = truncate_utf16(str(verdict.get("justificacao") or "Sem justificação disponível.").strip(), 600)
     hist_tag = " | Mínimo histórico" if verdict.get("minimo_historico_real") else ""
 
@@ -3660,6 +3898,8 @@ def format_manual_verdict_html(
     ]
     if fontes:
         lines.append(f"<b>Referências:</b> {esc(fontes)}")
+    if qualidade:
+        lines.append(f"<b>Qualidade/preço:</b> {esc(qualidade)}")
     lines.append("")
     lines.append(esc(just))
     lines.append("")
@@ -3913,6 +4153,7 @@ def process_manual_messages(
                 "compact_evidence": compact_evidence,
                 "search_meta": search_meta,
             }
+            fetch_review_evidence(http, cand, provider_state, state, cfg)
             if is_priority_candidate(cand, cfg):
                 chain = list(dict.fromkeys(priority_verifiers + standard_verifiers + fallback_verifiers))
             else:
@@ -3923,7 +4164,11 @@ def process_manual_messages(
             )
             if pseudo_post["id"] in res_by_id:
                 audited = res_by_id[pseudo_post["id"]]
-                final_approved = should_notify(audited, cfg) and passes_amazon_reference_gate(audited, cand)
+                final_approved = (
+                    passes_quality_gate(audited, cfg)
+                    and should_notify(audited, cfg)
+                    and passes_amazon_reference_gate(audited, cand)
+                )
                 final_verdict = audited
                 audit_status = v_status
             else:
@@ -4449,13 +4694,15 @@ def main() -> None:
                     prio_chain = list(dict.fromkeys(priority_verifiers + standard_verifiers + fallback_verifiers))
                     process_verify_group(
                         client, http, priority_group, prio_chain, fallback_set,
-                        state, cfg, disabled_verifiers, default_stage1_model, run_url, image_cache
+                        state, cfg, disabled_verifiers, default_stage1_model, run_url, image_cache,
+                        provider_state=provider_state,
                     )
                 if standard_group:
                     std_chain = list(dict.fromkeys((standard_verifiers + fallback_verifiers) or priority_verifiers))
                     process_verify_group(
                         client, http, standard_group, std_chain, fallback_set,
-                        state, cfg, disabled_verifiers, default_stage1_model, run_url, image_cache
+                        state, cfg, disabled_verifiers, default_stage1_model, run_url, image_cache,
+                        provider_state=provider_state,
                     )
         except FatalAPIError as exc:
             log.error("%s", exc)
