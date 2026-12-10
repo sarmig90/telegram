@@ -463,6 +463,109 @@ def get_utc_day_start_ts() -> float:
     return midnight_utc.timestamp()
 
 
+def get_utc_date_str() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def prune_search_usage(raw_usage: dict | None) -> dict[str, dict[str, int]]:
+    if not isinstance(raw_usage, dict):
+        return {}
+    now_utc = datetime.now(timezone.utc)
+    cutoff_str = (now_utc - timedelta(days=35)).strftime("%Y-%m-%d")
+    month_prefix = now_utc.strftime("%Y-%m-")
+    cleaned: dict[str, dict[str, int]] = {}
+    for prov, days_map in raw_usage.items():
+        if not isinstance(days_map, dict):
+            continue
+        kept: dict[str, int] = {}
+        for day_k, cnt in days_map.items():
+            day_s = str(day_k).strip()
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", day_s):
+                continue
+            if day_s < cutoff_str and not day_s.startswith(month_prefix):
+                continue
+            try:
+                val = int(cnt)
+            except (TypeError, ValueError):
+                continue
+            if val > 0:
+                kept[day_s] = val
+        if kept:
+            cleaned[str(prov)] = dict(sorted(kept.items()))
+    return cleaned
+
+
+def get_search_provider_cap(provider: str, cfg: dict | None) -> int:
+    if not isinstance(cfg, dict):
+        return 0
+    if provider == "tavily":
+        return max(0, int(cfg.get("tavily_daily_cap", 0) or 0))
+    if provider == "exa":
+        return max(0, int(cfg.get("exa_daily_cap", 0) or 0))
+    if provider == "google_shopping":
+        return max(0, int(cfg.get("serpapi_daily_cap", 8) or 0))
+    return 0
+
+
+def get_search_usage_counts(state: dict | None, provider: str) -> tuple[int, int]:
+    if not isinstance(state, dict):
+        return 0, 0
+    usage = state.get("search_usage")
+    if not isinstance(usage, dict):
+        return 0, 0
+    days_map = usage.get(provider)
+    if not isinstance(days_map, dict):
+        return 0, 0
+    today_str = get_utc_date_str()
+    month_prefix = today_str[:8]
+    today_cnt = int(days_map.get(today_str, 0) or 0)
+    month_cnt = sum(
+        int(v or 0)
+        for k, v in days_map.items()
+        if isinstance(k, str) and k.startswith(month_prefix)
+    )
+    return today_cnt, month_cnt
+
+
+def increment_search_usage(state: dict | None, provider: str) -> tuple[int, int]:
+    if not isinstance(state, dict) or provider not in ("tavily", "exa", "google_shopping"):
+        return 0, 0
+    usage = state.setdefault("search_usage", {})
+    if not isinstance(usage, dict):
+        usage = {}
+        state["search_usage"] = usage
+    days_map = usage.setdefault(provider, {})
+    if not isinstance(days_map, dict):
+        days_map = {}
+        usage[provider] = days_map
+    today_str = get_utc_date_str()
+    days_map[today_str] = int(days_map.get(today_str, 0) or 0) + 1
+    return get_search_usage_counts(state, provider)
+
+
+def format_provider_usage_badge(provider: str, today_cnt: int, month_cnt: int, cap: int = 0) -> str:
+    if today_cnt <= 0 and month_cnt <= 0:
+        return ""
+    today_part = f"{today_cnt}/{cap} hoje" if cap > 0 else f"{today_cnt} hoje"
+    if month_cnt > 0:
+        return f"{today_part}, {month_cnt} mês"
+    return today_part
+
+
+def format_search_sources_label(search_meta: dict | None) -> str:
+    if not isinstance(search_meta, dict):
+        return "-"
+    sources = search_meta.get("sources") or []
+    if not sources:
+        return "-"
+    badges = search_meta.get("source_usage") or {}
+    parts: list[str] = []
+    for src_name in sources:
+        badge = str(badges.get(src_name, "")).strip()
+        parts.append(f"{src_name} ({badge})" if badge else str(src_name))
+    return ", ".join(parts) or "-"
+
+
 def is_gemma_model(model_name: str) -> bool:
     return model_name.strip().lower().startswith("gemma")
 
@@ -1893,11 +1996,21 @@ def _run_amazon_history_search(
     providers: list[str],
     exa_search_type: str,
     search_stats: dict,
+    state: dict | None = None,
+    cfg: dict | None = None,
 ) -> tuple[list[dict], str, int]:
     for provider in providers:
         p_state = provider_state.setdefault(provider, {"disabled": False})
         if p_state.get("disabled"):
             continue
+
+        cap = get_search_provider_cap(provider, cfg)
+        if cap > 0 and provider in ("tavily", "exa"):
+            t_cnt, _m_cnt = get_search_usage_counts(state, provider)
+            if t_cnt >= cap:
+                log.info("Pesquisa [%s] no teto diário (%d/%d) — a avançar na cadeia.", provider, t_cnt, cap)
+                p_state["disabled"] = True
+                continue
 
         search_stats["calls"] += 1
         if hist_query not in search_stats["queries"]:
@@ -1918,8 +2031,17 @@ def _run_amazon_history_search(
 
         if err:
             continue
+
+        usage_tag = ""
+        if provider in ("tavily", "exa"):
+            t_cnt, m_cnt = increment_search_usage(state, provider)
+            badge = format_provider_usage_badge(provider, t_cnt, m_cnt, cap)
+            if badge:
+                search_stats.setdefault("source_usage", {})[provider] = badge
+                usage_tag = f" [{badge}]"
+
         if not results:
-            log.info("Pesquisa histórico Amazon [%s] '%s' -> 0 resultados", provider, hist_query)
+            log.info("Pesquisa histórico Amazon [%s] '%s' -> 0 resultados%s", provider, hist_query, usage_tag)
             continue
 
         enriched, _compact, priced_count, jsonld_hits = _enrich_search_results(
@@ -1927,12 +2049,13 @@ def _run_amazon_history_search(
         )
         indep_c, hist_c, _amz_c = classify_evidence_domains(enriched)
         log.info(
-            "Pesquisa histórico Amazon [%s] '%s' -> %d resultados (%d histórico, %d retalhistas)",
+            "Pesquisa histórico Amazon [%s] '%s' -> %d resultados (%d histórico, %d retalhistas)%s",
             provider,
             hist_query,
             len(enriched),
             hist_c,
             indep_c,
+            usage_tag,
         )
         if hist_c >= 1 or indep_c >= 1:
             return enriched, provider, jsonld_hits
@@ -1959,6 +2082,7 @@ def run_web_search(
         "calls": 0,
         "results": 0,
         "sources": [],
+        "source_usage": {},
         "jsonld_hits": 0,
         "had_error": False,
         "queries": [],
@@ -1991,6 +2115,14 @@ def run_web_search(
             if p_state.get("disabled"):
                 continue
 
+            cap = get_search_provider_cap(provider, cfg)
+            if cap > 0 and provider in ("tavily", "exa"):
+                t_cnt, _m_cnt = get_search_usage_counts(state, provider)
+                if t_cnt >= cap:
+                    log.info("Pesquisa [%s] no teto diário (%d/%d) — a avançar na cadeia.", provider, t_cnt, cap)
+                    p_state["disabled"] = True
+                    continue
+
             queries_for_provider = ddgs_queries if provider == "ddgs" else [primary_query]
 
             for query in queries_for_provider:
@@ -2016,19 +2148,28 @@ def run_web_search(
                     break
 
                 any_clean_response = True
+                usage_tag = ""
+                if provider in ("tavily", "exa"):
+                    t_cnt, m_cnt = increment_search_usage(state, provider)
+                    badge = format_provider_usage_badge(provider, t_cnt, m_cnt, cap)
+                    if badge:
+                        search_stats["source_usage"][provider] = badge
+                        usage_tag = f" [{badge}]"
+
                 if not results:
-                    log.info("Pesquisa web [%s] '%s' -> 0 resultados", provider, query)
+                    log.info("Pesquisa web [%s] '%s' -> 0 resultados%s", provider, query, usage_tag)
                     continue
 
                 enriched, compact, priced_count, jsonld_hits = _enrich_search_results(
                     http, results, provider, query
                 )
                 log.info(
-                    "Pesquisa web [%s] '%s' -> %d resultados (%d com preço)",
+                    "Pesquisa web [%s] '%s' -> %d resultados (%d com preço)%s",
                     provider,
                     query,
                     len(enriched),
                     priced_count,
+                    usage_tag,
                 )
                 if priced_count >= 1:
                     chosen = (enriched, compact, provider, priced_count, jsonld_hits)
@@ -2084,14 +2225,19 @@ def run_web_search(
                 if isinstance(state, dict) and not was_cached:
                     serp_usage.append(time.time())
                     state["serpapi_usage"] = serp_usage
+                    _gs_t, gs_m = increment_search_usage(state, "google_shopping")
+                else:
+                    _gs_t, gs_m = get_search_usage_counts(state, "google_shopping")
+                gs_badge = format_provider_usage_badge("google_shopping", len(serp_usage), max(gs_m, len(serp_usage)), serp_cap)
+                if gs_badge:
+                    search_stats["source_usage"]["google_shopping"] = gs_badge
                 s_indep, _s_hist, _s_amz = classify_evidence_domains(shop_enriched)
                 log.info(
-                    "Pesquisa Google Shopping [serpapi] '%s' -> %d loja(s) (%d independentes, %d/%d hoje%s)",
+                    "Pesquisa Google Shopping [serpapi] '%s' -> %d loja(s) (%d independentes, %s%s)",
                     shop_query,
                     len(shop_enriched),
                     s_indep,
-                    len(serp_usage),
-                    serp_cap,
+                    gs_badge or f"{len(serp_usage)}/{serp_cap} hoje",
                     ", cache" if was_cached else "",
                 )
                 if shop_enriched:
@@ -2126,7 +2272,7 @@ def run_web_search(
 
         if hist_query:
             hist_enriched, hist_source, hist_jsonld = _run_amazon_history_search(
-                http, hist_query, provider_state, providers, exa_search_type, search_stats
+                http, hist_query, provider_state, providers, exa_search_type, search_stats, state=state, cfg=cfg
             )
             if hist_enriched:
                 seen_urls: set[str] = set()
@@ -3107,7 +3253,7 @@ def format_deal_telegram_html(
             f"(<b>-{esc(disc_s)}%</b> / poupas {esc(poup_s)} €){esc(hist_tag)}"
         )
 
-    sources_used = ", ".join((search_meta or {}).get("sources") or []) or "-"
+    sources_used = format_search_sources_label(search_meta)
     s1_label = (stage1_model or "-").strip()
     audit_label = truncate_utf16((audit_status or "-").strip(), 110)
     footer_plain = f"Pesquisa: {sources_used} | Etapa 1: {s1_label} | Auditoria: {audit_label}"
@@ -3374,7 +3520,7 @@ def format_manual_verdict_html(
     else:
         price_line = "<b>Preço:</b> não identificado com clareza"
 
-    sources_used = ", ".join(search_meta.get("sources") or []) or "-"
+    sources_used = format_search_sources_label(search_meta)
     lines = [
         f"{badge} — <b>{esc(produto)}</b>",
         price_line,
@@ -3713,6 +3859,7 @@ def main() -> None:
                 "pending_verify": {},
                 "verifier_usage": {},
                 "serpapi_usage": [],
+                "search_usage": {},
                 "exhausted_models": {},
                 "tg_update_offset": 0,
             },
@@ -3808,6 +3955,7 @@ def main() -> None:
         )
         state["verifier_usage"] = verifier_usage
         state["serpapi_usage"] = serpapi_usage
+        state["search_usage"] = prune_search_usage(state.get("search_usage"))
         state["exhausted_models"] = exhausted_models
 
         pending_candidates: list[dict] = list(pending_verify.values())
