@@ -28,6 +28,9 @@ SEEN_PATH = Path("seen.json")
 FILTERS_PATH = Path("filters.json")
 MAX_SEEN_IDS = 2000
 MAX_FINGERPRINTS = 500
+MAX_CHANNEL_HISTORY_KEYS = 1500
+MAX_CHANNEL_HISTORY_ENTRIES = 25
+DEFAULT_CHANNEL_HISTORY_DAYS = 90
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
@@ -146,6 +149,18 @@ INFO_NOTICE_LINE_RE = re.compile(
     r"(?:\b(?:seleciona|selecciona|ativa|activa|marca)\b.{0,30}\b(?:subscreva\s+e\s+poupe|compra\s+recurrente|suscr[ií]bete\s+y\s+ahorra|cup[ãa]o|cup[óo]n|caixa|casilla)\b)|"
     r"(?:\b(?:cancel[áa]vel|cancelable)\s+(?:a\s+qualquer|ap[óo]s|en\s+cualquier|tras|cuando)\b)|"
     r"(?:\b(?:vendido\s+e\s+enviado|envio\s+gr[áa]tis\s+a\s+partir|portes\s+gr[áa]tis\s+a\s+partir|clica\s+no\s+link|segue-nos|siga-nos|descobre\s+mais\s+promos)\b)",
+    re.IGNORECASE,
+)
+UNIT_PRICE_TEASER_RE = re.compile(
+    r"(?:\b(?:fica(?:ndo)?|sai|sale|te\s+sale|queda|custa|cuesta)\s+(?:por|a)\s+(?:apenas\s+|s[óo]\s+|s[óo]lo\s+|menos\s+de\s+)?"
+    r"(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b)"
+    r"(?:\s*(?:cada|por|o|a|el|la|/)\s*[\wÀ-ÿ.]+){0,3})|"
+    r"(?:(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b)\s*(?:cada|por|/)\s*"
+    r"(?:pacote|paquete|unidade|unidad|un\.?|c[áa]psula|dose|dosis|lavagem|lavado|rolo|rollo|"
+    r"garrafa|botella|lata|frasco|embalagem|envase|saqueta|sobre|toalhita|toallita|fralda|pa[ñn]al|"
+    r"par|pe[çc]a|pieza|litro|kg|kilo|um|uma|uno|una)s?\b)|"
+    r"(?:^\s*cada\s+(?:pacote|paquete|unidade|unidad|un\.?|c[áa]psula|dose|rolo|rollo|garrafa|botella|lata|toalhita|toallita|fralda|pa[ñn]al)\s+"
+    r"(?:fica|sai|sale|a|por)\s+(?:por\s+|a\s+)?(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b))",
     re.IGNORECASE,
 )
 REJECTION_JUSTIFICATION_RE = re.compile(
@@ -569,6 +584,129 @@ def format_search_sources_label(search_meta: dict | None) -> str:
     return ", ".join(parts) or "-"
 
 
+def prune_channel_price_history(
+    raw_history: dict | None,
+    max_days: int = DEFAULT_CHANNEL_HISTORY_DAYS,
+    now_ts: float | None = None,
+) -> dict[str, list[dict]]:
+    if not isinstance(raw_history, dict):
+        return {}
+    now = now_ts if now_ts is not None else time.time()
+    cutoff = now - max(1, int(max_days)) * 86400
+    cleaned: dict[str, list[dict]] = {}
+
+    for key, entries in raw_history.items():
+        k = str(key).strip()
+        if not k or is_non_product_url_key(k) or not isinstance(entries, list):
+            continue
+        valid_entries: list[dict] = []
+        for e in entries:
+            if not isinstance(e, dict):
+                continue
+            ts = to_float(e.get("ts"), 0.0)
+            p = round(to_float(e.get("p"), 0.0), 2)
+            ch = str(e.get("ch") or "").strip()[:40]
+            if ts >= cutoff and 0 < p < 50000:
+                valid_entries.append({"ts": int(ts), "p": p, "ch": ch})
+        if valid_entries:
+            valid_entries.sort(key=lambda x: x["ts"])
+            cleaned[k] = valid_entries[-MAX_CHANNEL_HISTORY_ENTRIES:]
+
+    if len(cleaned) > MAX_CHANNEL_HISTORY_KEYS:
+        ordered_keys = sorted(
+            cleaned.keys(),
+            key=lambda k: cleaned[k][-1]["ts"],
+        )[-MAX_CHANNEL_HISTORY_KEYS:]
+        cleaned = {k: cleaned[k] for k in ordered_keys}
+
+    return cleaned
+
+
+def record_channel_price(
+    state: dict | None,
+    cooldown_key: str | None,
+    price_eur: float,
+    channel_name: str,
+    now_ts: float | None = None,
+) -> bool:
+    if not isinstance(state, dict) or not cooldown_key or is_non_product_url_key(cooldown_key):
+        return False
+    price = round(to_float(price_eur, 0.0), 2)
+    if not (0 < price < 50000):
+        return False
+    now = int(now_ts if now_ts is not None else time.time())
+    hist = state.setdefault("channel_price_history", {})
+    if not isinstance(hist, dict):
+        hist = {}
+        state["channel_price_history"] = hist
+
+    entries = hist.get(cooldown_key)
+    if not isinstance(entries, list):
+        entries = []
+        hist[cooldown_key] = entries
+
+    # Deduplicate same price reported within 12 hours
+    for prev in reversed(entries):
+        if not isinstance(prev, dict):
+            continue
+        prev_ts = to_float(prev.get("ts"), 0.0)
+        if (now - prev_ts) > 12 * 3600:
+            break
+        if abs(to_float(prev.get("p"), 0.0) - price) <= 0.01:
+            return False
+
+    entries.append({"ts": now, "p": price, "ch": str(channel_name or "").strip()[:40]})
+    if len(entries) > MAX_CHANNEL_HISTORY_ENTRIES:
+        del entries[:-MAX_CHANNEL_HISTORY_ENTRIES]
+    return True
+
+
+def summarize_channel_history(
+    state: dict | None,
+    cooldown_key: str | None,
+    current_price_eur: float = 0.0,
+    max_days: int = DEFAULT_CHANNEL_HISTORY_DAYS,
+    now_ts: float | None = None,
+) -> str:
+    if not isinstance(state, dict) or not cooldown_key:
+        return ""
+    hist = state.get("channel_price_history")
+    if not isinstance(hist, dict):
+        return ""
+    raw_entries = hist.get(cooldown_key)
+    if not isinstance(raw_entries, list) or not raw_entries:
+        return ""
+
+    now = now_ts if now_ts is not None else time.time()
+    cutoff = now - max(1, int(max_days)) * 86400
+    prices = [
+        round(to_float(e.get("p"), 0.0), 2)
+        for e in raw_entries
+        if isinstance(e, dict) and to_float(e.get("ts"), 0.0) >= cutoff and 0 < to_float(e.get("p"), 0.0) < 50000
+    ]
+    if not prices:
+        return ""
+
+    count = len(prices)
+    min_p = min(prices)
+    max_p = max(prices)
+    cur = round(to_float(current_price_eur, 0.0), 2)
+
+    if count == 1:
+        if cur > 0 and cur < min_p - 0.01:
+            return f"visto 1× a {min_p:.2f} € — hoje é o mais baixo"
+        if cur > 0 and abs(cur - min_p) <= 0.01:
+            return f"visto 1× ao mesmo preço ({min_p:.2f} €)"
+        return f"visto 1× a {min_p:.2f} €"
+
+    range_str = f"{min_p:.2f} €" if abs(max_p - min_p) <= 0.01 else f"{min_p:.2f} € – {max_p:.2f} €"
+    if cur > 0 and cur < min_p - 0.01:
+        return f"visto {count}× ({range_str}) — mais baixo registado"
+    if cur > 0 and abs(cur - min_p) <= 0.01:
+        return f"visto {count}× ({range_str}) — iguala o mínimo visto"
+    return f"visto {count}× ({range_str})"
+
+
 def is_gemma_model(model_name: str) -> bool:
     return model_name.strip().lower().startswith("gemma")
 
@@ -596,6 +734,17 @@ def sanitize_search_query(query: str) -> str:
     return q or query.strip()
 
 
+def is_unit_price_teaser_line(line: str) -> bool:
+    stripped = line.strip()
+    if not stripped or "🔹" in stripped or "🔸" in stripped:
+        return False
+    if not UNIT_PRICE_TEASER_RE.search(stripped):
+        return False
+    remainder = UNIT_PRICE_TEASER_RE.sub(" ", stripped)
+    rem_words = _clean_query_line(remainder)
+    return len(rem_words) < 2
+
+
 def is_non_product_line(line: str) -> bool:
     stripped = line.strip()
     if not stripped:
@@ -604,7 +753,9 @@ def is_non_product_line(line: str) -> bool:
         after_marker = re.split(r"[🔹🔸]", stripped, maxsplit=1)[1].strip()
         if after_marker and not INFO_NOTICE_LINE_RE.search(after_marker):
             return False
-    return bool(INFO_NOTICE_LINE_RE.search(stripped))
+    if INFO_NOTICE_LINE_RE.search(stripped):
+        return True
+    return is_unit_price_teaser_line(stripped)
 
 
 def _clean_query_line(line: str) -> list[str]:
@@ -613,6 +764,7 @@ def _clean_query_line(line: str) -> list[str]:
     s = HASHTAG_RE.sub(" ", s)
     s = TEMP_VOTE_RE.sub(" ", s)
     s = PAREN_PROMO_RE.sub(" ", s)
+    s = UNIT_PRICE_TEASER_RE.sub(" ", s)
     s = PRICE_PHRASE_RE.sub(" ", s)
     s = PCT_RE.sub(" ", s)
     s = PROMO_BOILERPLATE_RE.sub(" ", s)
@@ -623,13 +775,29 @@ def _clean_query_line(line: str) -> list[str]:
     return words
 
 
-def build_search_queries(post_text: str) -> tuple[str, str]:
-    collected: list[str] = []
+def _extract_product_words(post_text: str, min_first_line_words: int = 3) -> list[str]:
     product_lines = [
         raw_line.strip()
         for raw_line in post_text.splitlines()
         if raw_line.strip() and not is_non_product_line(raw_line)
     ]
+
+    # Priority 1: explicit product lines marked with 🔹 or 🔸
+    marked_lines = [ln for ln in product_lines if ("🔹" in ln or "🔸" in ln)]
+    if marked_lines:
+        marked_words: list[str] = []
+        for line in marked_lines:
+            after_marker = re.split(r"[🔹🔸]", line, maxsplit=1)[1].strip()
+            words = _clean_query_line(after_marker)
+            if words:
+                marked_words.extend(words)
+                if len(marked_words) >= min_first_line_words:
+                    return marked_words
+        if len(marked_words) >= 2:
+            return marked_words
+
+    # Priority 2: remaining product lines
+    collected: list[str] = []
     for line in product_lines:
         candidate_line = re.split(r"[🔹🔸]", line, maxsplit=1)[1].strip() if ("🔹" in line or "🔸" in line) else line
         words = _clean_query_line(candidate_line)
@@ -637,7 +805,7 @@ def build_search_queries(post_text: str) -> tuple[str, str]:
             continue
         if not collected:
             collected.extend(words)
-            if len(collected) >= 3:
+            if len(collected) >= min_first_line_words:
                 break
         else:
             collected.extend(words)
@@ -648,6 +816,12 @@ def build_search_queries(post_text: str) -> tuple[str, str]:
 
     if not collected:
         collected = _clean_query_line(post_text)
+
+    return collected
+
+
+def build_search_queries(post_text: str) -> tuple[str, str]:
+    collected = _extract_product_words(post_text, min_first_line_words=3)
 
     if not collected:
         fallback_clean = re.sub(r"[^\w\s\-]", " ", URL_RE.sub(" ", post_text))
@@ -666,30 +840,25 @@ def build_search_queries(post_text: str) -> tuple[str, str]:
 
 
 def extract_promo_price_eur(text: str) -> float | None:
+    non_teaser_lines = [
+        ln for ln in text.splitlines() if ln.strip() and not is_unit_price_teaser_line(ln)
+    ]
+    source_text = "\n".join(non_teaser_lines) if non_teaser_lines else text
     prices: list[float] = []
-    for m in PRICE_RE.findall(text):
+    for m in PRICE_RE.findall(source_text):
         num = to_float(m, -1.0)
         if 0.5 <= num < 50000:
             prices.append(round(num, 2))
+    if not prices and source_text != text:
+        for m in PRICE_RE.findall(text):
+            num = to_float(m, -1.0)
+            if 0.5 <= num < 50000:
+                prices.append(round(num, 2))
     return min(prices) if prices else None
 
 
 def extract_product_fingerprint(post_text: str) -> dict:
-    collected: list[str] = []
-    for raw_line in post_text.splitlines():
-        line = raw_line.strip()
-        if not line or is_non_product_line(line):
-            continue
-        candidate_line = re.split(r"[🔹🔸]", line, maxsplit=1)[1].strip() if ("🔹" in line or "🔸" in line) else line
-        words = _clean_query_line(candidate_line)
-        if not words:
-            continue
-        collected.extend(words)
-        if len(collected) >= 4:
-            break
-
-    if not collected:
-        collected = _clean_query_line(post_text)
+    collected = _extract_product_words(post_text, min_first_line_words=4)
 
     tokens: list[str] = []
     codes: list[str] = []
@@ -3458,6 +3627,7 @@ def verify_deals_batch_single(
                 },
                 "evidencia_pesquisa": cand["compact_evidence"][:2200],
                 "evidencia_reviews": str(cand.get("review_evidence") or "Sem reviews externas encontradas.")[:900],
+                "historico_canais_90d": str(cand.get("channel_history_summary") or "Sem registos anteriores nos canais."),
             }
         )
 
@@ -3469,7 +3639,7 @@ Candidatos a auditar (JSON):
 Regras obrigatórias para CADA candidato (critério estritamente percentual, sem mínimo em euros):
 1. Confirma se `preco_promo_eur` bate certo com `texto_post` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). Subscreva e Poupe / Compra recurrente (cancelável após envio) e compras múltiplas são válidos desde que declarados em `condicoes`.
 2. Confirma se os preços em `precos_mercado_encontrados` existem mesmo em `evidencia_pesquisa` para o MESMO modelo/marca e se estão normalizados para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se `preco_promo_eur` é para 2 unidades, o preço de mercado tem de ser para 2 unidades; se a Etapa 1 misturou unidade com pack ou multiplicou mal, corrige ambos os valores para a mesma base total antes de decidir; rejeita se a comparação for com versão superior ou marca diferente).
-3. REGRA AMAZON E MARCAS: se `oferta_amazon` for true, é PROIBIDO aprovar usando apenas o preço atual/base da própria Amazon.es como referência; quando não existirem retalhistas independentes, exige obrigatoriamente histórico de preço real verificado na `evidencia_pesquisa` (CamelCamelCamel, Keepa, Savemoney ou Hagglezon) com `historico_amazon_na_evidencia: true` — caso contrário rejeita com `confianca: "baixa"`. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= 2 fontes independentes fiáveis; se `sinal_forte` for true, exige máximo ceticismo contra PVPR inflacionado, cupões falsos ou preços normais de mercado.
+3. REGRA AMAZON E MARCAS: se `oferta_amazon` for true, é PROIBIDO aprovar usando apenas o preço atual/base da própria Amazon.es como referência; quando não existirem retalhistas independentes, exige obrigatoriamente histórico de preço real verificado na `evidencia_pesquisa` (CamelCamelCamel, Keepa, Savemoney ou Hagglezon) com `historico_amazon_na_evidencia: true` — caso contrário rejeita com `confianca: "baixa"`. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= 2 fontes independentes fiáveis; se `sinal_forte` for true, exige máximo ceticismo contra PVPR inflacionado, cupões falsos ou preços normais de mercado. Nota: `historico_canais_90d` serve apenas como contexto de recorrência promocional nos canais (NUNCA o uses como preço habitual de mercado nem em substituição de retalhistas independentes ou histórico Amazon).
 4. Relação qualidade/preço (objetiva, sem preferências pessoais — não rejeites por ser nicho ou produto infantil): avalia a marca e o modelo ao `preco_promo_eur` final com base em `evidencia_reviews` e conhecimento técnico verificado, segundo 4 critérios:
    a) Reputação real da marca na categoria (marca técnica/especialista vs. marca de moda a licenciar relógios/eletrónica ou marca genérica fraca).
    b) Obsolescência ou especificações claramente ultrapassadas para o preço promocional final.
@@ -3718,6 +3888,7 @@ def format_deal_telegram_html(
     audit_status: str = "",
     search_meta: dict | None = None,
     tg_url: str = "",
+    channel_history_summary: str = "",
 ) -> str:
     esc = html.escape
     max_units = 990 if has_photo else 3900
@@ -3768,6 +3939,7 @@ def format_deal_telegram_html(
 
     sources_used = format_search_sources_label(search_meta)
     store_links = get_store_links(search_meta, max_links=5)
+    ch_hist = truncate_utf16(str(channel_history_summary or "").strip(), 110 if has_photo else 180)
     s1_label = (stage1_model or "-").strip()
     audit_label = truncate_utf16((audit_status or "-").strip(), 110)
     footer_plain = f"Pesquisa: {sources_used} | Etapa 1: {s1_label} | Auditoria: {audit_label}"
@@ -3777,7 +3949,7 @@ def format_deal_telegram_html(
     has_tg_link = _valid_http_url(norm_tg_url)
     tg_link_text = norm_tg_url.removeprefix("https://").removeprefix("http://") if has_tg_link else ""
 
-    def _build_plain(p: str, c: str, f: str, links: list[dict], q: str, j: str) -> str:
+    def _build_plain(p: str, c: str, f: str, links: list[dict], h: str, q: str, j: str) -> str:
         pl = [
             f"✅ COMPENSA — {p}",
             price_plain,
@@ -3787,6 +3959,8 @@ def format_deal_telegram_html(
             pl.append(f"Referências: {f}")
         if links:
             pl.append(f"Lojas pesquisadas: {' · '.join(item['label'] for item in links)}")
+        if h:
+            pl.append(f"Histórico canais: {h}")
         if q:
             pl.append(f"Qualidade/preço: {q}")
         if j:
@@ -3797,22 +3971,24 @@ def format_deal_telegram_html(
         return "\n".join(pl)
 
     # Fit strictly inside Telegram UTF-16 visible length limit without cutting HTML tags
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) > max_units and just:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) > max_units and just:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) - max_units
         just = truncate_utf16(just, max(60, utf16_len(just) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) > max_units and qualidade:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) > max_units and qualidade:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) - max_units
         qualidade = truncate_utf16(qualidade, max(40, utf16_len(qualidade) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) > max_units and fontes:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) > max_units and fontes:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) - max_units
         fontes = truncate_utf16(fontes, max(40, utf16_len(fontes) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) > max_units and cond:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) > max_units and cond:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) - max_units
         cond = truncate_utf16(cond, max(20, utf16_len(cond) - overflow))
-    while store_links and utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) > max_units:
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) > max_units and ch_hist:
+        ch_hist = ""
+    while store_links and utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) > max_units:
         store_links.pop()
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) > max_units and just:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) > max_units and just:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) - max_units
         just = truncate_utf16(just, max(0, utf16_len(just) - overflow))
 
     lines = [
@@ -3828,6 +4004,8 @@ def format_deal_telegram_html(
             for item in store_links
         )
         lines.append(f"<b>Lojas pesquisadas:</b> {links_html}")
+    if ch_hist:
+        lines.append(f"<b>Histórico canais:</b> {esc(ch_hist)}")
     if qualidade:
         lines.append(f"<b>Qualidade/preço:</b> {esc(qualidade)}")
     if just:
@@ -3866,6 +4044,7 @@ def send_deal_alert(
         audit_status=audit_status,
         search_meta=cand.get("search_meta") or {},
         tg_url=post.get("tg_url", ""),
+        channel_history_summary=str(cand.get("channel_history_summary") or ""),
     )
     send_telegram(
         http,
@@ -4026,6 +4205,7 @@ def format_manual_verdict_html(
     stage1_model: str,
     audit_status: str,
     search_meta: dict,
+    channel_history_summary: str = "",
 ) -> str:
     esc = html.escape
     produto = str(verdict.get("produto") or "Produto não identificado").strip()
@@ -4078,6 +4258,9 @@ def format_manual_verdict_html(
             for item in store_links
         )
         lines.append(f"<b>Lojas pesquisadas:</b> {links_html}")
+    ch_hist = truncate_utf16(str(channel_history_summary or "").strip(), 180)
+    if ch_hist:
+        lines.append(f"<b>Histórico canais:</b> {esc(ch_hist)}")
     if qualidade:
         lines.append(f"<b>Qualidade/preço:</b> {esc(qualidade)}")
     lines.append("")
@@ -4306,6 +4489,16 @@ def process_manual_messages(
         handled_evals += 1
         last_model = used_model
 
+        manual_cooldown_key = make_cooldown_key(final_url, asin)
+        history_days = int(cfg.get("channel_history_days", DEFAULT_CHANNEL_HISTORY_DAYS) or DEFAULT_CHANNEL_HISTORY_DAYS)
+        s1_promo_eur = to_float(verdict.get("preco_promo_eur"), 0.0)
+        channel_hist_summary = summarize_channel_history(
+            state,
+            manual_cooldown_key,
+            current_price_eur=s1_promo_eur,
+            max_days=history_days,
+        )
+
         stage1_passed = apply_median_gate(
             verdict,
             cfg,
@@ -4328,10 +4521,11 @@ def process_manual_messages(
                 "post": pseudo_post,
                 "final_url": final_url,
                 "asin": asin,
-                "cooldown_key": make_cooldown_key(final_url, asin),
+                "cooldown_key": manual_cooldown_key,
                 "stage1_verdict": dict(verdict),
                 "compact_evidence": compact_evidence,
                 "search_meta": search_meta,
+                "channel_history_summary": channel_hist_summary,
             }
             fetch_review_evidence(http, cand, provider_state, state, cfg)
             if is_priority_candidate(cand, cfg):
@@ -4356,6 +4550,17 @@ def process_manual_messages(
         elif stage1_passed:
             audit_status = "Etapa 1"
 
+        final_promo_eur = to_float(final_verdict.get("preco_promo_eur"), 0.0) or s1_promo_eur
+        if final_promo_eur > 0 and final_promo_eur != s1_promo_eur:
+            channel_hist_summary = summarize_channel_history(
+                state,
+                manual_cooldown_key,
+                current_price_eur=final_promo_eur,
+                max_days=history_days,
+            )
+        if manual_cooldown_key and final_promo_eur > 0:
+            record_channel_price(state, manual_cooldown_key, final_promo_eur, source_label)
+
         reply_html = format_manual_verdict_html(
             source_label=source_label,
             verdict=final_verdict,
@@ -4363,6 +4568,7 @@ def process_manual_messages(
             stage1_model=used_model,
             audit_status=audit_status,
             search_meta=search_meta,
+            channel_history_summary=channel_hist_summary,
         )
         send_telegram(
             http,
@@ -4417,6 +4623,7 @@ def main() -> None:
                 "verifier_usage": {},
                 "serpapi_usage": [],
                 "search_usage": {},
+                "channel_price_history": {},
                 "exhausted_models": {},
                 "tg_update_offset": 0,
             },
@@ -4512,7 +4719,13 @@ def main() -> None:
         )
         state["verifier_usage"] = verifier_usage
         state["serpapi_usage"] = serpapi_usage
+        history_days = int(cfg.get("channel_history_days", DEFAULT_CHANNEL_HISTORY_DAYS) or DEFAULT_CHANNEL_HISTORY_DAYS)
         state["search_usage"] = prune_search_usage(state.get("search_usage"))
+        state["channel_price_history"] = prune_channel_price_history(
+            state.get("channel_price_history"),
+            max_days=history_days,
+            now_ts=now,
+        )
         state["exhausted_models"] = exhausted_models
 
         pending_candidates: list[dict] = list(pending_verify.values())
@@ -4797,6 +5010,16 @@ def main() -> None:
                                     }
                                 )
 
+                            s1_promo_eur = to_float(verdict.get("preco_promo_eur"), 0.0)
+                            channel_hist_summary = summarize_channel_history(
+                                state,
+                                cooldown_key,
+                                current_price_eur=s1_promo_eur,
+                                max_days=history_days,
+                            )
+                            if cooldown_key and s1_promo_eur > 0:
+                                record_channel_price(state, cooldown_key, s1_promo_eur, ch_name)
+
                             if apply_median_gate(
                                 verdict,
                                 cfg,
@@ -4824,6 +5047,7 @@ def main() -> None:
                                     "stage1_verdict": dict(verdict),
                                     "compact_evidence": compact_evidence,
                                     "search_meta": search_meta,
+                                    "channel_history_summary": channel_hist_summary,
                                     "retries": 0,
                                     "ts": time.time(),
                                 }
