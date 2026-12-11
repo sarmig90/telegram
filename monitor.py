@@ -4437,6 +4437,23 @@ def record_alerted(cand: dict, verdict: dict, state: dict) -> None:
             now_ts, promo if promo > 0 else None
         )
 
+    alerted_fps = state.setdefault("alerted_fingerprints", [])
+    ch_name = cand.get("channel_name", "?")
+    pid = (cand.get("post") or {}).get("id", "")
+    produto = str(verdict.get("produto", "")).strip()
+
+    verdict_fp = build_verdict_fingerprint(verdict)
+    if len(verdict_fp.get("tokens", [])) >= 2:
+        alerted_fps.append(
+            {
+                **verdict_fp,
+                "ts": now_ts,
+                "channel": ch_name,
+                "post_id": pid,
+                "produto": produto,
+            }
+        )
+
 
 def format_watchlist_telegram_html(
     ch_name: str,
@@ -4794,23 +4811,6 @@ def handle_private_command(
     )
     return True
 
-    alerted_fps = state.setdefault("alerted_fingerprints", [])
-    ch_name = cand.get("channel_name", "?")
-    pid = (cand.get("post") or {}).get("id", "")
-    produto = str(verdict.get("produto", "")).strip()
-
-    verdict_fp = build_verdict_fingerprint(verdict)
-    if len(verdict_fp.get("tokens", [])) >= 2:
-        alerted_fps.append(
-            {
-                **verdict_fp,
-                "ts": now_ts,
-                "channel": ch_name,
-                "post_id": pid,
-                "produto": produto,
-            }
-        )
-
 
 def process_verify_group(
     client: genai.Client,
@@ -4919,6 +4919,460 @@ def process_verify_group(
                 )
 
 
+def find_cheaper_same_product_offers(
+    verdict: dict | None,
+    enriched_results: list[dict] | None,
+    promo_eur: float,
+    is_amazon_deal: bool = False,
+    max_items: int = 2,
+) -> list[dict]:
+    if not isinstance(verdict, dict) or promo_eur <= 0 or max_items <= 0:
+        return []
+    raw_prices = verdict.get("precos_mercado_encontrados")
+    if not isinstance(raw_prices, list) or not raw_prices:
+        return []
+
+    enriched = enriched_results if isinstance(enriched_results, list) else []
+
+    def _match_url_for_store(norm_store: str) -> str:
+        toks = [t for t in norm_store.split() if len(t) >= 3]
+        for r in enriched:
+            if not isinstance(r, dict):
+                continue
+            raw_href = str(r.get("href") or "").strip()
+            url = unwrap_direct_store_url(raw_href)
+            if not _valid_http_url(url) or is_search_engine_url(url) or is_image_url(url):
+                continue
+            shop_store = normalize_store_name(str(r.get("shopping_store") or ""))
+            if shop_store and (shop_store == norm_store or norm_store in shop_store or shop_store in norm_store):
+                return url
+            host_norm = normalize_store_name(urlparse(url).netloc.removeprefix("www."))
+            if host_norm and (host_norm == norm_store or norm_store in host_norm or (toks and all(t in host_norm for t in toks))):
+                return url
+        return ""
+
+    by_store: dict[str, dict] = {}
+    for item in raw_prices:
+        if not isinstance(item, dict):
+            continue
+        raw_store = str(item.get("loja") or "").strip()
+        norm_store = normalize_store_name(raw_store)
+        price = round(to_float(item.get("preco_eur"), 0.0), 2)
+        if not norm_store or any(w in norm_store for w in INVALID_STORE_WORDS):
+            continue
+        if is_amazon_history_store_name(norm_store):
+            continue
+        if is_amazon_deal and is_plain_amazon_store_name(norm_store):
+            continue
+        if any(bad in norm_store for bad in SHOPPING_EXCLUDED_STORES):
+            continue
+        if not (0.5 <= price < promo_eur):
+            continue
+        savings = round(promo_eur - price, 2)
+        if price > promo_eur * 0.97 or (savings < 0.50 and price > promo_eur * 0.95):
+            continue
+        prev = by_store.get(norm_store)
+        if prev is None or price < prev["price_eur"]:
+            by_store[norm_store] = {
+                "store": truncate_utf16(raw_store, 40),
+                "price_eur": price,
+                "savings_eur": savings,
+                "url": _match_url_for_store(norm_store),
+            }
+
+    return sorted(by_store.values(), key=lambda x: x["price_eur"])[:max_items]
+
+
+def _call_fast_json_llm(
+    client: genai.Client,
+    http: httpx.Client,
+    prompt: str,
+    stage1_models: list[str],
+    fallback_verifiers: list[str],
+    state: dict,
+    cfg: dict,
+    disabled_stage1: set[str],
+    disabled_verifiers: set[str],
+) -> tuple[dict | None, str]:
+    groq_cap = int(cfg.get("groq_daily_cap", 150))
+    usage = state.setdefault("verifier_usage", {})
+    exhausted = state.setdefault("exhausted_models", {})
+
+    # 1. Prefer fast Groq models from fallback_verifiers
+    for model_name in fallback_verifiers:
+        if not is_groq_model(model_name) or not GROQ_API_KEY:
+            continue
+        if model_name in disabled_verifiers:
+            continue
+        m_day_start = get_model_day_start_ts(model_name)
+        if to_float(exhausted.get(model_name), 0.0) >= m_day_start:
+            continue
+        ts_list = [t for t in usage.get(model_name, []) if to_float(t, 0.0) >= m_day_start]
+        usage[model_name] = ts_list
+        if len(ts_list) >= groq_cap:
+            continue
+        ts_list.append(time.time())
+        raw_text, _status, err_kind = _call_groq_verifier_text(http, prompt, model_name, "LOW")
+        if err_kind == "ok":
+            parsed = parse_json_response(raw_text)
+            if parsed:
+                return parsed, model_name
+            continue
+        if err_kind in ("bad_model", "daily_exhausted", "server_unavailable"):
+            ts_list.pop()
+        if err_kind == "daily_exhausted":
+            exhausted[model_name] = time.time()
+        if err_kind in ("bad_model", "daily_exhausted", "server_unavailable", "transient"):
+            disabled_verifiers.add(model_name)
+
+    # 2. Fallback to Stage 1 Gemini/Gemma pool
+    day_start_ts = get_gemini_day_start_ts()
+    for model_name in stage1_models:
+        if model_name in disabled_stage1:
+            continue
+        if to_float(exhausted.get(model_name), 0.0) >= day_start_ts:
+            continue
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=[prompt],
+                config=types.GenerateContentConfig(temperature=0.2),
+            )
+            parsed = parse_json_response((response.text or "").strip())
+            if parsed:
+                return parsed, model_name
+        except genai_errors.APIError as exc:
+            if exc.code in (400, 404):
+                disabled_stage1.add(model_name)
+            elif exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
+                if is_daily_quota_error(exc):
+                    exhausted[model_name] = time.time()
+                disabled_stage1.add(model_name)
+            elif exc.code in (500, 502, 503, 504):
+                disabled_stage1.add(model_name)
+        except Exception as exc:
+            log.warning("Erro ao gerar alternativas com %s: %s", model_name, exc)
+
+    return None, ""
+
+
+def _verify_alternative_price(
+    http: httpx.Client,
+    query: str,
+    provider_state: dict,
+    state: dict | None,
+    cfg: dict | None,
+    search_meta: dict | None,
+    ref_price_eur: float = 0.0,
+) -> dict:
+    clean_q = sanitize_search_query(query)
+    if not clean_q:
+        return {"price_eur": None, "store_label": "", "url": ""}
+
+    cfg_d = cfg if isinstance(cfg, dict) else {}
+    alt_providers = ["tinysearch", "tavily", "ddgs"]
+    enriched: list[dict] = []
+
+    for provider in alt_providers:
+        p_state = provider_state.setdefault(provider, {"disabled": False})
+        if p_state.get("disabled"):
+            continue
+
+        cap = get_search_provider_cap(provider, cfg_d)
+        if cap > 0 and provider in ("tinysearch", "tavily", "exa"):
+            t_cnt, _m_cnt = get_search_usage_counts(state, provider)
+            if t_cnt >= cap:
+                p_state["disabled"] = True
+                continue
+
+        if provider == "tinysearch":
+            ts_loc = str(cfg_d.get("tinysearch_location", "PT")).strip() or "PT"
+            ts_lang = str(cfg_d.get("tinysearch_language", "pt")).strip() or "pt"
+            results, disable, err = search_tinysearch(
+                http,
+                clean_q,
+                location=ts_loc,
+                language=ts_lang,
+                purpose="Encontrar o preço atual em EUR e link de loja online em Portugal ou Espanha para este produto alternativo.",
+            )
+            if disable:
+                p_state["disabled"] = True
+        elif provider == "tavily":
+            results, disable, err = search_tavily(http, clean_q)
+            if disable:
+                p_state["disabled"] = True
+        elif provider == "ddgs":
+            results, err = search_ddgs(clean_q)
+        else:
+            continue
+
+        if err:
+            continue
+
+        usage_tag = ""
+        badge = ""
+        if provider in ("tinysearch", "tavily", "exa", "ddgs"):
+            t_cnt, m_cnt = increment_search_usage(state, provider)
+            badge = format_provider_usage_badge(provider, t_cnt, m_cnt, cap)
+            if badge:
+                usage_tag = f" [{badge}]"
+
+        if isinstance(search_meta, dict):
+            if provider not in search_meta.setdefault("sources", []):
+                search_meta["sources"].append(provider)
+            if badge:
+                search_meta.setdefault("source_usage", {})[provider] = badge
+
+        if not results:
+            log.info("[Manual] Pesquisa alternativa [%s] '%s' -> 0 resultados%s", provider, clean_q, usage_tag)
+            continue
+
+        prov_enriched, _compact, priced_cnt, _jld = _enrich_search_results(http, results, provider, clean_q)
+        log.info(
+            "[Manual] Pesquisa alternativa [%s] '%s' -> %d resultado(s) (%d com preço)%s",
+            provider,
+            clean_q,
+            len(prov_enriched),
+            priced_cnt,
+            usage_tag,
+        )
+        enriched = prov_enriched
+        if priced_cnt >= 1:
+            break
+
+    if not enriched:
+        return {"price_eur": None, "store_label": "", "url": ""}
+
+    # Pick best verified EUR price and direct retailer URL
+    best_priced: list[tuple[int, float, str, str]] = []
+    fallback_link: tuple[str, str] = ("", "")
+
+    for r in enriched:
+        raw_href = str(r.get("href") or "").strip()
+        url = unwrap_direct_store_url(raw_href)
+        if not _valid_http_url(url) or is_image_url(url) or is_search_engine_url(url):
+            continue
+        host = urlparse(url).netloc.lower()
+        dom = host.removeprefix("www.")
+        if not dom or any(bad in host for bad in NON_RETAILER_DOMAINS):
+            continue
+        if is_amazon_history_domain(url):
+            continue
+        if any(bad in normalize_store_name(dom) for bad in SHOPPING_EXCLUDED_STORES):
+            continue
+
+        if not fallback_link[1]:
+            fallback_link = (truncate_utf16(dom, 28), url)
+
+        nums: list[float] = []
+        if r.get("page_price"):
+            for m in PRICE_RE.findall(str(r["page_price"])):
+                val = round(to_float(m, -1.0), 2)
+                if 1.0 <= val < 50000:
+                    nums.append(val)
+        if not nums:
+            text_blob = f"{r.get('title', '')} {r.get('body', '')}"
+            for m in PRICE_RE.findall(text_blob):
+                val = round(to_float(m, -1.0), 2)
+                if 1.0 <= val < 50000:
+                    nums.append(val)
+
+        if not nums:
+            continue
+
+        # Filter out obvious accessory/shipping noise if we have a reference price
+        plausible = nums
+        if ref_price_eur >= 15.0:
+            filtered_nums = [n for n in nums if ref_price_eur * 0.20 <= n <= ref_price_eur * 2.2]
+            if filtered_nums:
+                plausible = filtered_nums
+        chosen_price = min(plausible)
+        prio = 0 if is_independent_retailer_domain(url) else 1
+        best_priced.append((prio, chosen_price, truncate_utf16(dom, 28), url))
+
+    if best_priced:
+        best_priced.sort(key=lambda x: (x[0], x[1]))
+        _prio, price_val, label, url = best_priced[0]
+        return {"price_eur": price_val, "store_label": label, "url": url}
+
+    return {"price_eur": None, "store_label": fallback_link[0], "url": fallback_link[1]}
+
+
+def suggest_manual_alternatives(
+    client: genai.Client,
+    http: httpx.Client,
+    post_text: str,
+    verdict: dict | None,
+    enriched_results: list[dict] | None,
+    search_meta: dict | None,
+    provider_state: dict,
+    state: dict,
+    cfg: dict,
+    stage1_models: list[str],
+    fallback_verifiers: list[str],
+    disabled_stage1: set[str],
+    disabled_verifiers: set[str],
+    is_amazon_deal: bool = False,
+) -> dict:
+    if not cfg.get("manual_suggest_alternatives", True):
+        return {"cheaper_same": [], "other_brands": [], "model": ""}
+
+    v = verdict if isinstance(verdict, dict) else {}
+    produto = str(v.get("produto") or "").strip()
+    if not produto:
+        primary_q, _ = build_search_queries(post_text)
+        produto = _clean_shopping_query(primary_q) or post_text.splitlines()[0][:120]
+
+    promo_eur = to_float(v.get("preco_promo_eur"), 0.0) or to_float(extract_promo_price_eur(post_text), 0.0)
+    just = str(v.get("justificacao") or "").strip()
+
+    # 1. Same item cheaper in another store (0 extra API calls)
+    cheaper_same = find_cheaper_same_product_offers(
+        v, enriched_results, promo_eur, is_amazon_deal=is_amazon_deal, max_items=2
+    )
+
+    # 2. Always suggest 1 to 2 best alternatives from OTHER brands
+    price_ctx = f"{promo_eur:.2f} EUR" if promo_eur > 0 else "não especificado"
+    prompt = f"""O utilizador encaminhou manualmente uma oferta que NÃO compensou ou não teve evidência suficiente. Ele tem interesse neste tipo de produto e quer SEMPRE receber a melhor alternativa possível de OUTRA MARCA disponível em Portugal/Espanha (Amazon.es, Worten, Fnac, KuantoKusta, etc.). Responde sempre em português de Portugal.
+
+Artigo encaminhado: {produto}
+Preço da oferta encaminhada: {price_ctx}
+Motivo da rejeição: {just or 'Desconto insuficiente ou sem referências válidas.'}
+Texto original: {post_text[:500]}
+
+Regras obrigatórias:
+1. Sugere SEMPRE 1 a 2 alternativas concretas e atuais de OUTRA MARCA (nunca a mesma marca do artigo encaminhado, nunca devolvas lista vazia — mesmo para perfumes, LEGO, consumíveis ou produtos de nicho, escolhe o concorrente mais próximo na mesma função/categoria com melhor relação qualidade/preço ou menor preço real).
+2. Mantém o orçamento na mesma faixa (idealmente igual ou inferior a {price_ctx}, ou até +15% se o salto de qualidade for claro).
+3. Para cada alternativa, fornece uma `query_pesquisa` curta e direta para confirmar o preço atual em Portugal/Espanha (ex.: "Marca Modelo preço Portugal Espanha") e um `motivo` objetivo em 1 frase curta (máx. 140 caracteres).
+
+Responde APENAS com JSON válido:
+{{
+  "alternativas": [
+    {{
+      "produto": "Marca e modelo exato (outra marca)",
+      "query_pesquisa": "Marca Modelo preço Portugal Espanha",
+      "motivo": "1 frase curta e factual sobre porque compensa mais."
+    }}
+  ]
+}}"""
+
+    parsed, used_model = _call_fast_json_llm(
+        client=client,
+        http=http,
+        prompt=prompt,
+        stage1_models=stage1_models,
+        fallback_verifiers=fallback_verifiers,
+        state=state,
+        cfg=cfg,
+        disabled_stage1=disabled_stage1,
+        disabled_verifiers=disabled_verifiers,
+    )
+
+    other_brands: list[dict] = []
+    raw_alts = parsed.get("alternativas") if isinstance(parsed, dict) else None
+    if isinstance(raw_alts, list):
+        seen_names: set[str] = set()
+        for alt in raw_alts:
+            if not isinstance(alt, dict):
+                continue
+            alt_prod = truncate_utf16(str(alt.get("produto") or "").strip(), 110)
+            alt_reason = truncate_utf16(str(alt.get("motivo") or "").strip(), 150)
+            alt_query = str(alt.get("query_pesquisa") or "").strip() or f"{alt_prod} preço Portugal Espanha"
+            if not alt_prod:
+                continue
+            norm_alt = normalize_text(alt_prod)
+            if norm_alt in seen_names:
+                continue
+            seen_names.add(norm_alt)
+
+            verified = _verify_alternative_price(
+                http=http,
+                query=alt_query,
+                provider_state=provider_state,
+                state=state,
+                cfg=cfg,
+                search_meta=search_meta,
+                ref_price_eur=promo_eur,
+            )
+            other_brands.append(
+                {
+                    "produto": alt_prod,
+                    "motivo": alt_reason,
+                    "price_eur": verified.get("price_eur"),
+                    "store_label": verified.get("store_label", ""),
+                    "url": verified.get("url", ""),
+                }
+            )
+            if len(other_brands) >= 2:
+                break
+
+    return {
+        "cheaper_same": cheaper_same,
+        "other_brands": other_brands,
+        "model": used_model,
+    }
+
+
+def format_manual_alternatives_lines(alternatives: dict | None) -> list[str]:
+    if not isinstance(alternatives, dict):
+        return []
+    esc = html.escape
+    lines: list[str] = []
+
+    cheaper_same = alternatives.get("cheaper_same") or []
+    if isinstance(cheaper_same, list) and cheaper_same:
+        lines.append("")
+        lines.append("<b>Mesmo artigo mais barato:</b>")
+        for item in cheaper_same[:2]:
+            if not isinstance(item, dict):
+                continue
+            store = str(item.get("store") or "Loja").strip()
+            price = to_float(item.get("price_eur"), 0.0)
+            sav = to_float(item.get("savings_eur"), 0.0)
+            url = normalize_http_url(str(item.get("url") or ""))
+            store_html = (
+                f'<a href="{esc(url, quote=True)}">{esc(store)}</a>'
+                if _valid_http_url(url)
+                else esc(store)
+            )
+            sav_txt = f" (-{sav:.2f} €)" if sav > 0 else ""
+            lines.append(f"• {store_html} — <b>{price:.2f} €</b>{esc(sav_txt)}")
+
+    other_brands = alternatives.get("other_brands") or []
+    if isinstance(other_brands, list) and other_brands:
+        lines.append("")
+        lines.append("<b>Alternativa(s) de outra marca:</b>")
+        for item in other_brands[:2]:
+            if not isinstance(item, dict):
+                continue
+            prod = str(item.get("produto") or "").strip()
+            if not prod:
+                continue
+            motivo = str(item.get("motivo") or "").strip()
+            price = item.get("price_eur")
+            store_lbl = str(item.get("store_label") or "").strip()
+            url = normalize_http_url(str(item.get("url") or ""))
+
+            meta_parts: list[str] = []
+            if isinstance(price, (int, float)) and price > 0:
+                if _valid_http_url(url) and store_lbl:
+                    meta_parts.append(f'~{price:.2f} € em <a href="{esc(url, quote=True)}">{esc(store_lbl)}</a>')
+                else:
+                    meta_parts.append(f"~{price:.2f} €")
+            elif _valid_http_url(url) and store_lbl:
+                meta_parts.append(f'preço a confirmar em <a href="{esc(url, quote=True)}">{esc(store_lbl)}</a>')
+            else:
+                meta_parts.append("preço a confirmar")
+
+            head = f"• <b>{esc(prod)}</b> ({', '.join(meta_parts)})"
+            if motivo:
+                lines.append(f"{head} — {esc(motivo)}")
+            else:
+                lines.append(head)
+
+    return lines
+
+
 def format_manual_verdict_html(
     source_label: str,
     verdict: dict,
@@ -4927,6 +5381,7 @@ def format_manual_verdict_html(
     audit_status: str,
     search_meta: dict,
     channel_history_summary: str = "",
+    alternatives: dict | None = None,
 ) -> str:
     esc = html.escape
     produto = str(verdict.get("produto") or "Produto não identificado").strip()
@@ -4986,6 +5441,9 @@ def format_manual_verdict_html(
         lines.append(f"<b>Qualidade/preço:</b> {esc(qualidade)}")
     lines.append("")
     lines.append(esc(just))
+    alt_lines = format_manual_alternatives_lines(alternatives)
+    if alt_lines:
+        lines.extend(alt_lines)
     lines.append("")
     lines.append(
         f"<i>Pesquisa: {esc(sources_used)} | Etapa 1: {esc(stage1_model)} | Auditoria: {esc(audit_label)}</i>"
@@ -5134,11 +5592,32 @@ def process_manual_messages(
                 )
             else:
                 q_used = (search_meta.get("queries") or [search_input[:100]])[-1]
-                msg_err = (
-                    "⚠️ <b>Sem preços externos encontrados</b>\n"
-                    f"<b>Pesquisa:</b> <code>{html.escape(q_used)}</code>\n"
-                    "Não foi possível confirmar preços de referência noutros retalhistas para esta oferta."
+                nores_alts = suggest_manual_alternatives(
+                    client=client,
+                    http=http,
+                    post_text=post_text,
+                    verdict=None,
+                    enriched_results=[],
+                    search_meta=search_meta,
+                    provider_state=provider_state,
+                    state=state,
+                    cfg=cfg,
+                    stage1_models=stage1_models,
+                    fallback_verifiers=fallback_verifiers,
+                    disabled_stage1=disabled_stage1,
+                    disabled_verifiers=disabled_verifiers,
+                    is_amazon_deal=is_amz_deal,
                 )
+                msg_lines = [
+                    "⚠️ <b>Sem preços externos encontrados</b>",
+                    f"<b>Pesquisa:</b> <code>{html.escape(q_used)}</code>",
+                    "Não foi possível confirmar preços de referência noutros retalhistas para esta oferta.",
+                ]
+                msg_lines.extend(format_manual_alternatives_lines(nores_alts))
+                sources_lbl = format_search_sources_label(search_meta)
+                if sources_lbl != "-":
+                    msg_lines.extend(["", f"<i>Pesquisa: {html.escape(sources_lbl)}</i>"])
+                msg_err = "\n".join(msg_lines)
             send_telegram(
                 http,
                 html_text=msg_err,
@@ -5274,6 +5753,25 @@ def process_manual_messages(
         if manual_cooldown_key and final_promo_eur > 0:
             record_channel_price(state, manual_cooldown_key, final_promo_eur, source_label)
 
+        manual_alternatives: dict | None = None
+        if not final_approved:
+            manual_alternatives = suggest_manual_alternatives(
+                client=client,
+                http=http,
+                post_text=post_text,
+                verdict=final_verdict,
+                enriched_results=enriched_results,
+                search_meta=search_meta,
+                provider_state=provider_state,
+                state=state,
+                cfg=cfg,
+                stage1_models=stage1_models,
+                fallback_verifiers=fallback_verifiers,
+                disabled_stage1=disabled_stage1,
+                disabled_verifiers=disabled_verifiers,
+                is_amazon_deal=is_amz_deal,
+            )
+
         reply_html = format_manual_verdict_html(
             source_label=source_label,
             verdict=final_verdict,
@@ -5282,6 +5780,7 @@ def process_manual_messages(
             audit_status=audit_status,
             search_meta=search_meta,
             channel_history_summary=channel_hist_summary,
+            alternatives=manual_alternatives,
         )
         send_telegram(
             http,
