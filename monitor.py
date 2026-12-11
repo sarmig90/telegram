@@ -1974,6 +1974,120 @@ def count_relevant_independent_domains(enriched: list[dict], query: str) -> int:
     return len(rel_doms)
 
 
+def extract_store_links(
+    enriched: list[dict],
+    is_amazon_deal: bool = False,
+    max_links: int = 5,
+) -> list[dict]:
+    if not enriched or max_links <= 0:
+        return []
+
+    def _is_generic_shopping_root(url: str) -> bool:
+        try:
+            parsed = urlparse(url)
+            return (
+                "google." in parsed.netloc.lower()
+                and parsed.path.rstrip("/").lower() == "/shopping"
+                and not parsed.query
+            )
+        except Exception:
+            return False
+
+    def _collect(only_priced: bool) -> list[dict]:
+        candidates: list[tuple[int, str, str, str]] = []
+        for r in enriched:
+            if not isinstance(r, dict):
+                continue
+            has_p = bool(r.get("page_price") or r.get("has_text_price"))
+            if only_priced and not has_p:
+                continue
+
+            raw_href = str(r.get("href") or "").strip()
+            url = normalize_http_url(raw_href)
+            if (
+                not _valid_http_url(url)
+                or any(ch.isspace() for ch in url)
+                or is_image_url(url)
+                or _is_generic_shopping_root(url)
+            ):
+                continue
+
+            parsed = urlparse(url)
+            host = parsed.netloc.lower()
+            dom = host.removeprefix("www.")
+            if not dom or any(bad in host for bad in NON_RETAILER_DOMAINS):
+                continue
+
+            shop_store = str(r.get("shopping_store") or "").strip()
+            if shop_store:
+                st = normalize_store_name(shop_store)
+                if not st or any(bad in st for bad in SHOPPING_EXCLUDED_STORES):
+                    continue
+                if is_amazon_deal and is_plain_amazon_store_name(st):
+                    continue
+                prio = 0 if is_amazon_history_store_name(st) else (2 if is_plain_amazon_store_name(st) else 1)
+                label = truncate_utf16(shop_store, 26)
+                dedup_key = f"store:{st}"
+            else:
+                if is_amazon_deal and is_amazon_domain(url):
+                    continue
+                if is_amazon_history_domain(url):
+                    prio = 0
+                elif is_independent_retailer_domain(url):
+                    prio = 1
+                elif is_amazon_domain(url):
+                    prio = 2
+                else:
+                    continue
+                label = truncate_utf16(dom, 28)
+                dedup_key = f"dom:{dom}"
+
+            candidates.append((prio, dedup_key, label, url))
+
+        candidates.sort(key=lambda item: item[0])
+        out: list[dict] = []
+        seen_keys: set[str] = set()
+        seen_urls: set[str] = set()
+        for _prio, dedup_key, label, url in candidates:
+            if dedup_key in seen_keys or url in seen_urls:
+                continue
+            seen_keys.add(dedup_key)
+            seen_urls.add(url)
+            out.append({"label": label, "url": url})
+            if len(out) >= max_links:
+                break
+        return out
+
+    priced_links = _collect(only_priced=True)
+    if priced_links:
+        return priced_links
+    return _collect(only_priced=False)
+
+
+def get_store_links(search_meta: dict | None, max_links: int = 5) -> list[dict]:
+    if not isinstance(search_meta, dict) or max_links <= 0:
+        return []
+    raw = search_meta.get("store_links")
+    if not isinstance(raw, list):
+        return []
+    out: list[dict] = []
+    seen_urls: set[str] = set()
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        label = str(item.get("label") or "").strip()
+        url = normalize_http_url(str(item.get("url") or "").strip())
+        if not label or not _valid_http_url(url) or any(ch.isspace() for ch in url):
+            continue
+        if url in seen_urls:
+            continue
+        seen_urls.add(url)
+        out.append({"label": truncate_utf16(label, 28), "url": url})
+        if len(out) >= max_links:
+            break
+    return out
+
+
 def _format_compact_evidence(enriched: list[dict], header_line: str) -> str:
     compact_lines: list[str] = [header_line]
     priced_added = 0
@@ -2184,6 +2298,7 @@ def run_web_search(
         "independent_priced_domains": 0,
         "history_priced_domains": 0,
         "amazon_priced_domains": 0,
+        "store_links": [],
     }
     if not primary_query and not asin:
         return [], "", search_stats
@@ -2408,6 +2523,7 @@ def run_web_search(
     search_stats["history_priced_domains"] = hist_cnt
     search_stats["amazon_priced_domains"] = amz_cnt
     search_stats["has_amazon_history"] = hist_cnt > 0
+    search_stats["store_links"] = extract_store_links(enriched, is_amazon_deal=amz_deal, max_links=5)
 
     return enriched, compact, search_stats
 
@@ -3608,6 +3724,7 @@ def format_deal_telegram_html(
         )
 
     sources_used = format_search_sources_label(search_meta)
+    store_links = get_store_links(search_meta, max_links=5)
     s1_label = (stage1_model or "-").strip()
     audit_label = truncate_utf16((audit_status or "-").strip(), 110)
     footer_plain = f"Pesquisa: {sources_used} | Etapa 1: {s1_label} | Auditoria: {audit_label}"
@@ -3617,7 +3734,7 @@ def format_deal_telegram_html(
     has_tg_link = _valid_http_url(norm_tg_url)
     tg_link_text = norm_tg_url.removeprefix("https://").removeprefix("http://") if has_tg_link else ""
 
-    def _build_plain(p: str, c: str, f: str, q: str, j: str) -> str:
+    def _build_plain(p: str, c: str, f: str, links: list[dict], q: str, j: str) -> str:
         pl = [
             f"✅ COMPENSA — {p}",
             price_plain,
@@ -3625,6 +3742,8 @@ def format_deal_telegram_html(
         ]
         if f:
             pl.append(f"Referências: {f}")
+        if links:
+            pl.append(f"Lojas pesquisadas: {' · '.join(item['label'] for item in links)}")
         if q:
             pl.append(f"Qualidade/preço: {q}")
         if j:
@@ -3635,20 +3754,22 @@ def format_deal_telegram_html(
         return "\n".join(pl)
 
     # Fit strictly inside Telegram UTF-16 visible length limit without cutting HTML tags
-    if utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) > max_units and just:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) > max_units and just:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) - max_units
         just = truncate_utf16(just, max(60, utf16_len(just) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) > max_units and qualidade:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) > max_units and qualidade:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) - max_units
         qualidade = truncate_utf16(qualidade, max(40, utf16_len(qualidade) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) > max_units and fontes:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) > max_units and fontes:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) - max_units
         fontes = truncate_utf16(fontes, max(40, utf16_len(fontes) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) > max_units and cond:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) > max_units and cond:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) - max_units
         cond = truncate_utf16(cond, max(20, utf16_len(cond) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) > max_units and just:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, qualidade, just)) - max_units
+    while store_links and utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) > max_units:
+        store_links.pop()
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) > max_units and just:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, qualidade, just)) - max_units
         just = truncate_utf16(just, max(0, utf16_len(just) - overflow))
 
     lines = [
@@ -3658,6 +3779,12 @@ def format_deal_telegram_html(
     ]
     if fontes:
         lines.append(f"<b>Referências:</b> {esc(fontes)}")
+    if store_links:
+        links_html = " · ".join(
+            f'<a href="{esc(item["url"], quote=True)}">{esc(item["label"])}</a>'
+            for item in store_links
+        )
+        lines.append(f"<b>Lojas pesquisadas:</b> {links_html}")
     if qualidade:
         lines.append(f"<b>Qualidade/preço:</b> {esc(qualidade)}")
     if just:
@@ -3891,6 +4018,10 @@ def format_manual_verdict_html(
         price_line = "<b>Preço:</b> não identificado com clareza"
 
     sources_used = format_search_sources_label(search_meta)
+    store_links = get_store_links(search_meta, max_links=5)
+    produto = truncate_utf16(produto, 240)
+    cond = truncate_utf16(cond, 240)
+    audit_label = truncate_utf16((audit_status or "-").strip(), 140)
     lines = [
         f"{badge} — <b>{esc(produto)}</b>",
         price_line,
@@ -3898,15 +4029,21 @@ def format_manual_verdict_html(
     ]
     if fontes:
         lines.append(f"<b>Referências:</b> {esc(fontes)}")
+    if store_links:
+        links_html = " · ".join(
+            f'<a href="{esc(item["url"], quote=True)}">{esc(item["label"])}</a>'
+            for item in store_links
+        )
+        lines.append(f"<b>Lojas pesquisadas:</b> {links_html}")
     if qualidade:
         lines.append(f"<b>Qualidade/preço:</b> {esc(qualidade)}")
     lines.append("")
     lines.append(esc(just))
     lines.append("")
     lines.append(
-        f"<i>Pesquisa: {esc(sources_used)} | Etapa 1: {esc(stage1_model)} | Auditoria: {esc(audit_status)}</i>"
+        f"<i>Pesquisa: {esc(sources_used)} | Etapa 1: {esc(stage1_model)} | Auditoria: {esc(audit_label)}</i>"
     )
-    return truncate_utf16("\n".join(lines), 3900)
+    return "\n".join(lines)
 
 
 def process_manual_messages(
