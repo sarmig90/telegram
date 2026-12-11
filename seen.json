@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286355",
-    "bilbiamtengarsada/286356",
-    "portugalgeek/304870",
-    "portugalgeek/304871",
     "portugalgeek/304872",
     "portugalgeek/304873",
     "portugalgeek/304874",
@@ -2005,7 +2001,11 @@
     "descontosAinanas/181856",
     "descontosAinanas/181857",
     "descontosAinanas/181858",
-    "descontosAinanas/181859"
+    "descontosAinanas/181859",
+    "descontosAinanas/181860",
+    "descontosAinanas/181861",
+    "descontosAinanas/181862",
+    "chollometro/90619"
   ],
   "alerted_items": {
     "asin:B0DSZJMWN3": 1796939150.3204653,
@@ -2962,32 +2962,13 @@
     "asin:B07KBJSSZM": {
       "ts": 1797023446,
       "price": 13.03
+    },
+    "asin:B09QM9V1LQ": {
+      "ts": 1797024336,
+      "price": 22.78
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "conjunto",
-        "chuva",
-        "infantil",
-        "helly",
-        "hansen",
-        "bergen",
-        "2.0",
-        "te",
-        "proteger",
-        "dias",
-        "chuvosos"
-      ],
-      "codes": [
-        "2.0"
-      ],
-      "strong_codes": [],
-      "price": 46.84,
-      "ts": 1796939146.6419175,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181684"
-    },
     {
       "tokens": [
         "brinquedo",
@@ -13040,6 +13021,22 @@
       "ts": 1797023446.3239567,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/181858"
+    },
+    {
+      "tokens": [
+        "pack",
+        "cuecas",
+        "boxer",
+        "hugo",
+        "boss",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 22.78,
+      "ts": 1797024336.6074917,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181860"
     }
   ],
   "pending_verify": {},
@@ -15742,7 +15739,7 @@
     },
     "tinysearch": {
       "2026-12-10": 186,
-      "2026-12-11": 640
+      "2026-12-11": 641
     },
     "google_shopping": {
       "2026-12-11": 8
@@ -17193,24 +17190,18 @@
         "p": 13.03,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09QM9V1LQ": [
+      {
+        "ts": 1797024336,
+        "p": 22.78,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797020477,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287350",
-      "produto": "AKTIVE England | Bola recreativa de futebol americano vermelha e branca (1 unidade)",
-      "promo": 7.48,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Não existe histórico de preço externo verificado na evidência para validar se o mínimo histórico anunciado é genuíno.",
-      "url": "https://www.amazon.es/dp/B0HB54F8S5"
-    },
     {
       "ts": 1797020745,
       "channel": "Dezcontos.pt",
@@ -17392,6 +17383,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um preço de 13,03€ com Subscreva e Poupe, mas existe apenas uma fonte de mercado independente verificada para esta versão específica de 120m…",
       "url": "https://www.amazon.es/dp/B07KBJSSZM"
+    },
+    {
+      "ts": 1797024336,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181860",
+      "produto": "Hugo Boss, Pack de 3 cuecas boxer para homem",
+      "promo": 22.78,
+      "market": 45.0,
+      "disc": 49,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o preço promocional parecer atrativo, a oferta carece de histórico de preço verificado na Amazon e não existem dados suficientes de preços de mercado…",
+      "url": "https://www.amazon.es/dp/B09QM9V1LQ"
     }
   ],
   "stage1_usage": {
@@ -17431,7 +17435,8 @@
       1797022112.635548,
       1797022244.3722508,
       1797022535.4743783,
-      1797023446.323939
+      1797023446.323939,
+      1797024336.6074743
     ]
   },
   "search_provider_errors": {
