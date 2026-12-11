@@ -31,6 +31,9 @@ MAX_FINGERPRINTS = 500
 MAX_CHANNEL_HISTORY_KEYS = 1500
 MAX_CHANNEL_HISTORY_ENTRIES = 25
 DEFAULT_CHANNEL_HISTORY_DAYS = 90
+MAX_RECENT_REJECTIONS = 15
+MAX_DYNAMIC_EXCLUDES = 100
+MAX_WATCHLIST_ITEMS = 50
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
@@ -218,6 +221,25 @@ UNIT_OR_YEAR_RE = re.compile(
 UNIT_CAPACITY_RE = re.compile(
     r"^(\d+(?:[.,]\d+)?)(ml|cl|dl|l|g|kg|mg|w|mah|hz|gb|tb|un|pcs)$",
     re.IGNORECASE,
+)
+PACK_TOKEN_RE = re.compile(
+    r"^(?:\d+\s*[x×]\s*\d+(?:[.,]\d+)?(?:ml|cl|dl|l|g|kg|mg|un|uds|pcs)?|"
+    r"\d+\s*[x×]|"
+    r"\d+(?:[.,]\d+)?(?:ml|cl|dl|l|g|kg|mg|un|uds|pcs|pack)|"
+    r"packs?|caixas?|cajas?|lotes?|combos?|unidades?|uds?\.?|un\.?|pcs|pe[çc]as?|piezas?)$",
+    re.IGNORECASE,
+)
+PACK_PREFIX_WORDS = frozenset({"pack", "packs", "caixa", "caja", "lote", "combo", "set", "kit"})
+CONSUMABLE_UNIT_NOUNS = frozenset(
+    {
+        "toalhitas", "toallitas", "fraldas", "panales", "capsulas", "doses", "dosis",
+        "lavagens", "lavados", "rolos", "rollos", "garrafas", "botellas", "latas",
+        "frascos", "saquetas", "sobres", "pacotes", "paquetes", "pastilhas", "pastillas",
+        "comprimidos", "unidades", "unidad", "un", "uds", "pcs", "pecas", "piezas",
+        "barritas", "sacos", "bolsas", "folhas", "hojas", "pilhas", "pilas",
+        "sachets", "pods", "discos", "laminas", "recargas", "recambios",
+        "pack", "packs", "ml", "cl", "dl", "l", "g", "kg", "mg",
+    }
 )
 INVALID_STORE_WORDS = (
     "pvpr",
@@ -707,6 +729,154 @@ def summarize_channel_history(
     return f"visto {count}× ({range_str})"
 
 
+def get_cooldown_entry(entry) -> tuple[float, float | None]:
+    if isinstance(entry, dict):
+        ts = to_float(entry.get("ts"), 0.0)
+        p = to_float(entry.get("price"), 0.0)
+        return ts, (round(p, 2) if 0 < p < 50000 else None)
+    ts = to_float(entry, 0.0)
+    return ts, None
+
+
+def make_cooldown_entry(now_ts: float, price_eur: float | None = None) -> dict:
+    p = round(to_float(price_eur, 0.0), 2) if price_eur is not None else 0.0
+    if 0 < p < 50000:
+        return {"ts": int(now_ts), "price": p}
+    return {"ts": int(now_ts)}
+
+
+def is_cooldown_blocked(
+    items_map: dict | None,
+    key: str | None,
+    current_price: float | None,
+    drop_pct: float = 10.0,
+) -> tuple[bool, float | None]:
+    if not isinstance(items_map, dict) or not key or key not in items_map:
+        return False, None
+    _ts, prev_price = get_cooldown_entry(items_map[key])
+    cur = round(to_float(current_price, 0.0), 2) if current_price is not None else 0.0
+    pct = max(1.0, min(90.0, to_float(drop_pct, 10.0)))
+    if prev_price and cur > 0 and cur <= prev_price * (1.0 - pct / 100.0):
+        return False, prev_price
+    return True, prev_price
+
+
+def record_recent_rejection(
+    state: dict | None,
+    channel_name: str,
+    post_id: str,
+    verdict: dict | None,
+    stage: str,
+    url: str = "",
+) -> None:
+    if not isinstance(state, dict) or not isinstance(verdict, dict):
+        return
+    rejs = state.setdefault("recent_rejections", [])
+    if not isinstance(rejs, list):
+        rejs = []
+        state["recent_rejections"] = rejs
+
+    promo = round(to_float(verdict.get("preco_promo_eur"), 0.0), 2)
+    market = round(to_float(verdict.get("preco_mercado_habitual_eur"), 0.0), 2)
+    disc = 0
+    if promo > 0 and market > promo:
+        disc = round(((market - promo) / market) * 100)
+    elif verdict.get("desconto_real_pct"):
+        disc = int(to_float(verdict.get("desconto_real_pct"), 0.0))
+
+    entry = {
+        "ts": int(time.time()),
+        "channel": str(channel_name or "")[:40],
+        "post_id": str(post_id or "")[:80],
+        "produto": truncate_utf16(str(verdict.get("produto") or "Produto não identificado").strip(), 90),
+        "promo": promo,
+        "market": market,
+        "disc": disc,
+        "conf": str(verdict.get("confianca") or "baixa").strip().lower(),
+        "stage": str(stage or "Etapa 1")[:50],
+        "reason": truncate_utf16(str(verdict.get("justificacao") or "").strip(), 160),
+        "url": normalize_http_url(url)[:220],
+    }
+    rejs.append(entry)
+    if len(rejs) > MAX_RECENT_REJECTIONS:
+        del rejs[:-MAX_RECENT_REJECTIONS]
+
+
+def parse_watch_command_args(args_text: str) -> tuple[str, float | None]:
+    raw = " ".join(str(args_text or "").split()).strip()
+    if not raw:
+        return "", None
+    tokens = raw.split()
+    max_price: float | None = None
+    if len(tokens) >= 2:
+        last = tokens[-1]
+        m = re.match(r"^(?:<=|max[:=]?|ate[:=]?)?(\d+(?:[.,]\d{1,2})?)(?:€|eur)?$", last, re.IGNORECASE)
+        if m:
+            val = round(to_float(m.group(1), 0.0), 2)
+            if 0 < val < 50000:
+                max_price = val
+                tokens = tokens[:-1]
+    term = " ".join(tokens).strip()
+    return term, max_price
+
+
+def find_watchlist_match(text: str, watchlist: list[dict] | None) -> dict | None:
+    if not text or not isinstance(watchlist, list) or not watchlist:
+        return None
+    norm_text = normalize_text(text)
+    if not norm_text:
+        return None
+    for item in watchlist:
+        if not isinstance(item, dict):
+            continue
+        term = str(item.get("term") or "").strip()
+        if not term:
+            continue
+        toks = [t for t in re.findall(r"[a-z0-9]+", normalize_text(term)) if len(t) >= 2]
+        if not toks:
+            continue
+        matched = True
+        for tok in toks:
+            if len(tok) <= 3:
+                if not re.search(rf"\b{re.escape(tok)}\b", norm_text):
+                    matched = False
+                    break
+            else:
+                if tok not in norm_text:
+                    matched = False
+                    break
+        if matched:
+            return item
+    return None
+
+
+def should_notify_watchlist(verdict: dict, wl_match: dict | None, cfg: dict) -> bool:
+    if not isinstance(verdict, dict) or not isinstance(wl_match, dict):
+        return False
+    promo = to_float(verdict.get("preco_promo_eur"), 0.0)
+    if promo <= 0:
+        return False
+    max_price_global = to_float(cfg.get("max_price_eur", 1500))
+    if promo > max_price_global:
+        return False
+
+    market = to_float(verdict.get("preco_mercado_habitual_eur"), 0.0)
+    real_disc_pct = 0
+    if market > promo:
+        savings = market - promo
+        real_disc_pct = round((savings / market) * 100)
+        verdict["poupanca_eur"] = round(savings, 2)
+        verdict["desconto_real_pct"] = real_disc_pct
+
+    target_max = to_float(wl_match.get("max_price"), 0.0)
+    if target_max > 0 and promo <= target_max:
+        return True
+
+    wl_min_disc = to_float(cfg.get("watchlist_min_discount_pct", 15), 15.0)
+    conf = str(verdict.get("confianca", "")).strip().lower()
+    return conf == "alta" and market > promo and real_disc_pct >= wl_min_disc
+
+
 def is_gemma_model(model_name: str) -> bool:
     return model_name.strip().lower().startswith("gemma")
 
@@ -837,6 +1007,45 @@ def build_search_queries(post_text: str) -> tuple[str, str]:
         short = sanitize_search_query(f"{short_core} preço")
 
     return primary, short
+
+
+def build_base_search_query(post_text: str) -> str:
+    collected = _extract_product_words(post_text, min_first_line_words=3)
+    if not collected:
+        return ""
+    primary_words = collected[:10]
+    norm_words = [normalize_text(w).strip(".-+/'") for w in primary_words]
+    base_words: list[str] = []
+
+    for i, w in enumerate(primary_words):
+        nw = norm_words[i]
+        if not nw:
+            continue
+        if PACK_TOKEN_RE.match(nw):
+            continue
+        if re.match(r"^\d+(?:[.,]\d+)?$", nw):
+            prev_nw = norm_words[i - 1] if i > 0 else ""
+            next_nw = norm_words[i + 1] if i + 1 < len(norm_words) else ""
+            if next_nw in CONSUMABLE_UNIT_NOUNS or prev_nw in PACK_PREFIX_WORDS:
+                continue
+            if len(nw) >= 3 and nw.isdigit() and not (2015 <= int(nw) <= 2030):
+                # Large pure number combined with any consumable noun elsewhere in the title
+                if any(tok in CONSUMABLE_UNIT_NOUNS for tok in norm_words):
+                    continue
+        base_words.append(w)
+
+    # Remove dangling connectors at the end
+    while base_words and normalize_text(base_words[-1]) in ("de", "da", "do", "com", "con", "em", "en", "para", "por"):
+        base_words.pop()
+
+    if len(base_words) < 2 or base_words == primary_words:
+        return ""
+
+    primary_q, _ = build_search_queries(post_text)
+    base_q = sanitize_search_query(f"{' '.join(base_words[:8])} preço Portugal Espanha")
+    if not base_q or base_q.lower() == primary_q.lower():
+        return ""
+    return base_q
 
 
 def extract_promo_price_eur(text: str) -> float | None:
@@ -1338,6 +1547,19 @@ def get_search_providers(cfg: dict) -> list[str]:
     return ["tinysearch", "tavily", "exa", "ddgs"]
 
 
+def get_manual_search_providers(cfg: dict) -> list[str]:
+    valid = ("tinysearch", "tavily", "exa", "ddgs")
+    raw = cfg.get("manual_search_providers")
+    if isinstance(raw, list):
+        cleaned = [str(p).strip().lower() for p in raw if str(p).strip().lower() in valid]
+        if cleaned:
+            return list(dict.fromkeys(cleaned))
+    base = get_search_providers(cfg)
+    if "tavily" in base:
+        return ["tavily"] + [p for p in base if p != "tavily"]
+    return base
+
+
 def is_image_url(url: str) -> bool:
     if not _valid_http_url(url):
         return False
@@ -1427,9 +1649,15 @@ def normalize_store_name(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 
-def passes_local_filter(text: str, channel_cfg: dict) -> bool:
+def passes_local_filter(
+    text: str,
+    channel_cfg: dict,
+    dynamic_excludes: list[str] | None = None,
+) -> bool:
     t = normalize_text(text)
     excludes = [kw for kw in channel_cfg.get("exclude_keywords", []) if kw]
+    if isinstance(dynamic_excludes, list):
+        excludes.extend(str(kw).strip() for kw in dynamic_excludes if str(kw).strip())
     if excludes and any(normalize_text(kw) in t for kw in excludes):
         return False
     includes = [kw for kw in channel_cfg.get("include_keywords", []) if kw]
@@ -2557,6 +2785,7 @@ def run_web_search(
     allow_serpapi: bool = False,
 ) -> tuple[list[dict], str, dict]:
     primary_query, short_query = build_search_queries(post_text)
+    base_query = build_base_search_query(post_text)
     amz_deal = bool(is_amazon_deal or asin)
     search_stats: dict = {
         "calls": 0,
@@ -2577,7 +2806,9 @@ def run_web_search(
         return [], "", search_stats
 
     ddgs_queries = [primary_query] if primary_query else []
-    if short_query and short_query.lower() != primary_query.lower():
+    if base_query and base_query.lower() not in {q.lower() for q in ddgs_queries}:
+        ddgs_queries.append(base_query)
+    if short_query and short_query.lower() not in {q.lower() for q in ddgs_queries}:
         ddgs_queries.append(short_query)
     if is_amazon_brand and asin:
         asin_query = f"{asin} amazon.es preço"
@@ -2610,7 +2841,17 @@ def run_web_search(
                     p_state["disabled"] = True
                     continue
 
-            queries_for_provider = ddgs_queries if provider == "ddgs" else [primary_query]
+            if provider == "ddgs":
+                queries_for_provider = ddgs_queries
+            elif provider == "tinysearch":
+                queries_for_provider = [primary_query]
+                if base_query:
+                    queries_for_provider.append(base_query)
+            else:
+                if base_query and search_stats["calls"] > 0 and min(indep_cnt, rel_indep_cnt) == 0:
+                    queries_for_provider = [base_query]
+                else:
+                    queries_for_provider = [primary_query]
 
             for query in queries_for_provider:
                 search_stats["calls"] += 1
@@ -2668,6 +2909,8 @@ def run_web_search(
                 enriched = _merge_enriched_results(enriched, prov_enriched, max_items=12)
                 indep_cnt, hist_cnt, amz_cnt = classify_evidence_domains(enriched)
                 rel_indep_cnt = count_relevant_independent_domains(enriched, primary_query)
+                if base_query:
+                    rel_indep_cnt = max(rel_indep_cnt, count_relevant_independent_domains(enriched, base_query))
                 qual_indep = min(indep_cnt, rel_indep_cnt)
                 log.info(
                     "Pesquisa web [%s] '%s' -> %d resultados (%d com preço | acumulado: %d/%d lojas indep. relevantes)%s",
@@ -2691,6 +2934,8 @@ def run_web_search(
         compact = _format_compact_evidence(enriched, header)
         indep_cnt, hist_cnt, amz_cnt = classify_evidence_domains(enriched)
         rel_indep_cnt = count_relevant_independent_domains(enriched, primary_query)
+        if base_query:
+            rel_indep_cnt = max(rel_indep_cnt, count_relevant_independent_domains(enriched, base_query))
 
     serp_state = provider_state.setdefault("serpapi", {"disabled": not bool(SERPAPI_API_KEY)})
     if allow_serpapi and min(indep_cnt, rel_indep_cnt) < target_indep and primary_query and not serp_state.get("disabled"):
@@ -3119,12 +3364,20 @@ def apply_median_gate(
     allow_contradiction_recovery: bool = False,
     is_amazon_deal: bool = False,
     evidence_has_amazon_history: bool = False,
+    watchlist_match: dict | None = None,
 ) -> bool:
+    wl_target_max = to_float((watchlist_match or {}).get("max_price"), 0.0)
     if str(verdict.get("confianca", "")).lower() != "alta":
+        if watchlist_match and wl_target_max > 0 and should_notify_watchlist(verdict, watchlist_match, cfg):
+            verdict["watchlist_only"] = True
+            return True
         return False
 
     originally_imperdivel = bool(verdict.get("imperdivel"))
     if not originally_imperdivel:
+        if watchlist_match and should_notify_watchlist(verdict, watchlist_match, cfg):
+            verdict["watchlist_only"] = True
+            return True
         if not allow_contradiction_recovery:
             return False
         just_text = str(verdict.get("justificacao", "")).strip()
@@ -3160,6 +3413,10 @@ def apply_median_gate(
                 by_store[store] = min(by_store.get(store, price), price)
 
     if len(by_store) < min_sources:
+        if watchlist_match and wl_target_max > 0 and should_notify_watchlist(verdict, watchlist_match, cfg):
+            verdict["imperdivel"] = False
+            verdict["watchlist_only"] = True
+            return True
         if originally_imperdivel:
             verdict["imperdivel"] = False
             verdict["confianca"] = "baixa"
@@ -3197,6 +3454,10 @@ def apply_median_gate(
     verdict["mediana_fontes"] = [f"{k}: {v:.2f} EUR" for k, v in by_store.items()]
 
     if not should_notify(verdict, cfg):
+        if watchlist_match and should_notify_watchlist(verdict, watchlist_match, cfg):
+            verdict["imperdivel"] = False
+            verdict["watchlist_only"] = True
+            return True
         promo = to_float(verdict.get("preco_promo_eur"))
         disc = round(((median_market - promo) / median_market) * 100) if median_market > 0 else 0
         verdict["imperdivel"] = False
@@ -3301,6 +3562,7 @@ Protocolo obrigatório de auditoria:
 1. Produto, quantidade e preço promocional real (base de comparação uniforme):
    - Identifica marca, nome comercial, referência/modelo exato e a quantidade total exigida pela oferta (unidade, pack ou compra múltipla — ex.: "leve 2", "2.ª unidade a -50%", ml, g, cápsulas).
    - Define `preco_promo_eur` como o custo TOTAL real da compra exigida pela oferta (incluindo cupões, descontos diretos, Subscreva e Poupe / Compra recurrente ou soma das N unidades obrigatórias).
+   - Portes de envio: assume envio gratuito em ofertas da Amazon (Prime) e retalhistas portugueses com levantamento em loja; SÓ deves somar portes a `preco_promo_eur` se o texto da publicação indicar explicitamente um custo de envio (ex.: "+ 3,99 € portes" ou "+ 4,95 € envío"), declarando-o em `condicoes`.
    - Ofertas com Subscreva e Poupe / Compra recurrente (cancelável após envio) e compras múltiplas são válidas, desde que o desconto real cumpra os critérios e a exigência fique explícita em `condicoes`.
 2. Validação da marca e dos preços externos (`precos_mercado_encontrados`):
 {brand_rule}
@@ -3699,7 +3961,7 @@ Candidatos a auditar (JSON):
 {json.dumps(payload_items, ensure_ascii=False, indent=2)}
 
 Regras obrigatórias para CADA candidato (critério estritamente percentual, sem mínimo em euros):
-1. Confirma se `preco_promo_eur` bate certo com `texto_post` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). Subscreva e Poupe / Compra recurrente (cancelável após envio) e compras múltiplas são válidos desde que declarados em `condicoes`.
+1. Confirma se `preco_promo_eur` bate certo com `texto_post` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). Assume envio gratuito em Amazon Prime e retalhistas PT; SÓ soma portes a `preco_promo_eur` se o texto indicar explicitamente um custo de envio. Subscreva e Poupe / Compra recurrente (cancelável após envio), compras múltiplas e portes explícitos são válidos desde que declarados em `condicoes`.
 2. Confirma se os preços em `precos_mercado_encontrados` existem mesmo em `evidencia_pesquisa` para o MESMO modelo/marca e se estão normalizados para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se `preco_promo_eur` é para 2 unidades, o preço de mercado tem de ser para 2 unidades; se a Etapa 1 misturou unidade com pack ou multiplicou mal, corrige ambos os valores para a mesma base total antes de decidir; rejeita se a comparação for com versão superior ou marca diferente).
 3. REGRA AMAZON E MARCAS: se `oferta_amazon` for true, é PROIBIDO aprovar usando apenas o preço atual/base da própria Amazon.es como referência; quando não existirem retalhistas independentes, exige obrigatoriamente histórico de preço real verificado na `evidencia_pesquisa` (CamelCamelCamel, Keepa, Savemoney ou Hagglezon) com `historico_amazon_na_evidencia: true` — caso contrário rejeita com `confianca: "baixa"`. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= 2 fontes independentes fiáveis; se `sinal_forte` for true, exige máximo ceticismo contra PVPR inflacionado, cupões falsos ou preços normais de mercado. Nota: `historico_canais_90d` serve apenas como contexto de recorrência promocional nos canais (NUNCA o uses como preço habitual de mercado nem em substituição de retalhistas independentes ou histórico Amazon).
 4. Relação qualidade/preço (objetiva, sem preferências pessoais — não rejeites por ser nicho ou produto infantil): avalia a marca e o modelo ao `preco_promo_eur` final com base em `evidencia_reviews` e conhecimento técnico verificado, segundo 4 critérios:
@@ -4127,9 +4389,22 @@ def send_deal_alert(
     )
 
 
-def find_alerted_duplicate(cand: dict, verdict: dict, state: dict) -> str | None:
+def find_alerted_duplicate(
+    cand: dict,
+    verdict: dict,
+    state: dict,
+    cfg: dict | None = None,
+) -> str | None:
     cooldown_key = cand.get("cooldown_key")
-    if cooldown_key and cooldown_key in state.get("alerted_items", {}):
+    promo = to_float(verdict.get("preco_promo_eur"), 0.0)
+    drop_pct = to_float((cfg or {}).get("price_drop_bypass_pct", 10), 10.0)
+    blocked, _prev_p = is_cooldown_blocked(
+        state.get("alerted_items", {}),
+        cooldown_key,
+        promo if promo > 0 else None,
+        drop_pct=drop_pct,
+    )
+    if blocked:
         return f"chave {cooldown_key}"
 
     alerted_fps = state.get("alerted_fingerprints", [])
@@ -4144,7 +4419,6 @@ def find_alerted_duplicate(cand: dict, verdict: dict, state: dict) -> str | None
     post_text = (cand.get("post") or {}).get("text", "")
     if post_text:
         post_fp = extract_product_fingerprint(post_text)
-        promo = to_float(verdict.get("preco_promo_eur"), 0.0)
         if promo > 0:
             post_fp["price"] = round(promo, 2)
         dup_post = find_duplicate_fingerprint(post_fp, alerted_fps)
@@ -4157,8 +4431,368 @@ def find_alerted_duplicate(cand: dict, verdict: dict, state: dict) -> str | None
 def record_alerted(cand: dict, verdict: dict, state: dict) -> None:
     now_ts = time.time()
     cooldown_key = cand.get("cooldown_key")
+    promo = to_float(verdict.get("preco_promo_eur"), 0.0)
     if cooldown_key:
-        state.setdefault("alerted_items", {})[cooldown_key] = now_ts
+        state.setdefault("alerted_items", {})[cooldown_key] = make_cooldown_entry(
+            now_ts, promo if promo > 0 else None
+        )
+
+
+def format_watchlist_telegram_html(
+    ch_name: str,
+    verdict: dict,
+    wl_match: dict,
+    stage1_model: str = "",
+    audit_status: str = "",
+    search_meta: dict | None = None,
+    tg_url: str = "",
+    channel_history_summary: str = "",
+) -> str:
+    esc = html.escape
+    produto = truncate_utf16(str(verdict.get("produto") or "Oferta").strip(), 220)
+    promo = to_float(verdict.get("preco_promo_eur"), 0.0)
+    mkt = to_float(verdict.get("preco_mercado_habitual_eur"), 0.0)
+    conf = str(verdict.get("confianca", "baixa")).strip().lower()
+    cond = truncate_utf16(str(verdict.get("condicoes") or "Nenhuma").strip(), 200)
+    fontes = truncate_utf16(str(verdict.get("fontes") or "").strip(), 240)
+    qualidade = truncate_utf16(format_quality_value_text(verdict), 200)
+    just = truncate_utf16(str(verdict.get("justificacao") or "").strip(), 500)
+
+    term = str(wl_match.get("term") or "").strip()
+    target_max = to_float(wl_match.get("max_price"), 0.0)
+    rule_txt = f"{term} (≤ {target_max:.2f} €)" if target_max > 0 else term
+
+    if promo > 0 and mkt > promo:
+        poup = round(mkt - promo, 2)
+        disc = round((poup / mkt) * 100)
+        price_html = (
+            f"<b>Promo:</b> {promo:.2f} € | <b>Habitual:</b> {mkt:.2f} € "
+            f"(<b>-{disc}%</b> / poupas {poup:.2f} €)"
+        )
+    elif promo > 0:
+        price_html = f"<b>Promo:</b> {promo:.2f} € | <b>Habitual:</b> indisponível"
+    else:
+        price_html = "<b>Preço:</b> consultar oferta"
+
+    sources_used = format_search_sources_label(search_meta)
+    store_links = get_store_links(search_meta, max_links=5)
+    norm_tg_url = normalize_http_url(tg_url)
+    has_tg_link = _valid_http_url(norm_tg_url)
+    tg_link_text = norm_tg_url.removeprefix("https://").removeprefix("http://") if has_tg_link else ""
+
+    lines = [
+        f"🎯 <b>WATCHLIST</b> ({esc(rule_txt)}) — <b>{esc(produto)}</b>",
+        price_html,
+        f"<b>Origem:</b> {esc(ch_name)} | <b>Confiança:</b> {esc(conf)} | <b>Condições:</b> {esc(cond)}",
+    ]
+    if fontes:
+        lines.append(f"<b>Referências:</b> {esc(fontes)}")
+    if store_links:
+        links_html = " · ".join(
+            f'<a href="{esc(item["url"], quote=True)}">{esc(item["label"])}</a>'
+            for item in store_links
+        )
+        lines.append(f"<b>Lojas pesquisadas:</b> {links_html}")
+    ch_hist = truncate_utf16(str(channel_history_summary or "").strip(), 180)
+    if ch_hist:
+        lines.append(f"<b>Histórico canais:</b> {esc(ch_hist)}")
+    if qualidade:
+        lines.append(f"<b>Qualidade/preço:</b> {esc(qualidade)}")
+    if just:
+        lines.extend(["", esc(just)])
+    if has_tg_link:
+        lines.extend(
+            ["", f'<b>Publicação original:</b> <a href="{esc(norm_tg_url, quote=True)}">{esc(tg_link_text)}</a>']
+        )
+    lines.extend(
+        [
+            "",
+            f"<i>Pesquisa: {esc(sources_used)} | Etapa 1: {esc(stage1_model or '-')} | Auditoria: {esc(truncate_utf16(audit_status or '-', 110))}</i>",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def send_watchlist_alert(
+    http: httpx.Client,
+    cand: dict,
+    verdict: dict,
+    wl_match: dict,
+    audit_status: str,
+    stage1_model: str,
+    run_url: str,
+    cfg: dict,
+) -> None:
+    admin_ids = sorted(get_allowed_admin_ids(cfg))
+    if not admin_ids:
+        return
+    post = cand["post"]
+    final_url = cand.get("final_url") or post.get("url", "")
+    html_msg = format_watchlist_telegram_html(
+        ch_name=cand["channel_name"],
+        verdict=verdict,
+        wl_match=wl_match,
+        stage1_model=stage1_model,
+        audit_status=audit_status,
+        search_meta=cand.get("search_meta") or {},
+        tg_url=post.get("tg_url", ""),
+        channel_history_summary=str(cand.get("channel_history_summary") or ""),
+    )
+    for admin_id in admin_ids:
+        try:
+            send_telegram(
+                http,
+                html_text=html_msg,
+                deal_url=final_url,
+                tg_url=post.get("tg_url", ""),
+                run_url=run_url,
+                chat_id=admin_id,
+            )
+        except Exception as exc:
+            log.warning("Falha ao enviar alerta watchlist para %s: %s", admin_id, exc)
+    log.info(
+        "[%s] ALERTA WATCHLIST (%s) enviado no privado: %s (%.2f EUR)",
+        cand["channel_name"],
+        wl_match.get("term", "?"),
+        verdict.get("produto", "Oferta"),
+        to_float(verdict.get("preco_promo_eur"), 0.0),
+    )
+
+
+def format_status_telegram_html(state: dict, cfg: dict) -> str:
+    esc = html.escape
+    lines = ["📊 <b>Estado do Monitor Ofertas</b>", ""]
+
+    lines.append("<b>Pesquisa (hoje / mês):</b>")
+    for prov in ("tinysearch", "tavily", "exa", "google_shopping", "ddgs"):
+        t_cnt, m_cnt = get_search_usage_counts(state, prov)
+        cap = get_search_provider_cap(prov, cfg)
+        if prov == "google_shopping":
+            utc_start = get_utc_day_start_ts()
+            serp_today = len([t for t in state.get("serpapi_usage", []) if to_float(t, 0.0) >= utc_start])
+            t_cnt = max(t_cnt, serp_today)
+            m_cnt = max(m_cnt, t_cnt)
+        today_str = f"{t_cnt}/{cap}" if cap > 0 else str(t_cnt)
+        lines.append(f"• <code>{esc(prov)}</code>: {today_str} hoje | {m_cnt} mês")
+
+    priority_v, standard_v, fallback_v = get_verifier_pools(cfg)
+    all_v = list(dict.fromkeys(priority_v + standard_v + fallback_v))
+    fallback_set = set(fallback_v)
+    standard_cap = int(cfg.get("verifier_daily_cap", 16))
+    fallback_cap = int(cfg.get("fallback_daily_cap", 300))
+    groq_cap = int(cfg.get("groq_daily_cap", 150))
+    v_usage = state.get("verifier_usage") or {}
+    exhausted = state.get("exhausted_models") or {}
+
+    lines.extend(["", "<b>Modelos de auditoria (hoje):</b>"])
+    for m in all_v:
+        m_start = get_model_day_start_ts(m)
+        used = len([t for t in v_usage.get(m, []) if to_float(t, 0.0) >= m_start])
+        cap = groq_cap if is_groq_model(m) else (fallback_cap if m in fallback_set else standard_cap)
+        paused = " ⛔ esgotado" if to_float(exhausted.get(m), 0.0) >= m_start else ""
+        lines.append(f"• <code>{esc(m)}</code>: {used}/{cap}{paused}")
+
+    paused_s1 = [
+        m for m in get_stage1_models(cfg)
+        if to_float(exhausted.get(m), 0.0) >= get_model_day_start_ts(m)
+    ]
+    if paused_s1:
+        lines.extend(["", f"<b>Etapa 1 em pausa hoje:</b> {', '.join(esc(m) for m in paused_s1)}"])
+
+    lines.extend(
+        [
+            "",
+            f"<b>Fila 2.ª auditoria:</b> {len(state.get('pending_verify') or {})}",
+            f"<b>Histórico canais (90d):</b> {len(state.get('channel_price_history') or {})} artigos",
+            f"<b>Watchlist:</b> {len(state.get('watchlist') or [])} | <b>Ignorados:</b> {len(state.get('dynamic_excludes') or [])}",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def format_resumo_telegram_html(state: dict) -> str:
+    esc = html.escape
+    rejs = state.get("recent_rejections") or []
+    if not isinstance(rejs, list) or not rejs:
+        return "📋 <b>Resumo de rejeições</b>\nAinda não existem rejeições registadas."
+
+    recent = list(reversed(rejs[-15:]))[:5]
+    lines = [f"📋 <b>Últimas {len(recent)} rejeições (de {len(rejs)} guardadas)</b>", ""]
+    for idx, r in enumerate(recent, 1):
+        if not isinstance(r, dict):
+            continue
+        prod = esc(str(r.get("produto") or "Produto"))
+        ch = esc(str(r.get("channel") or "?"))
+        promo = to_float(r.get("promo"), 0.0)
+        mkt = to_float(r.get("market"), 0.0)
+        disc = int(to_float(r.get("disc"), 0.0))
+        conf = esc(str(r.get("conf") or "baixa"))
+        stage = esc(str(r.get("stage") or "Etapa 1"))
+        reason = esc(str(r.get("reason") or "Sem detalhe."))
+        url = normalize_http_url(str(r.get("url") or ""))
+        title_html = f'<a href="{esc(url, quote=True)}">{prod}</a>' if _valid_http_url(url) else prod
+
+        if promo > 0 and mkt > promo:
+            p_txt = f"{promo:.2f} € vs {mkt:.2f} € (-{disc}%)"
+        elif promo > 0:
+            p_txt = f"{promo:.2f} €"
+        else:
+            p_txt = "preço n/d"
+
+        lines.append(f"<b>{idx}. {title_html}</b>")
+        lines.append(f"   {p_txt} | {ch} | {stage} ({conf})")
+        if reason:
+            lines.append(f"   <i>{reason}</i>")
+    return "\n".join(lines)
+
+
+def handle_private_command(
+    cmd: str,
+    args_text: str,
+    sender_id: str,
+    chat_id: int | str,
+    msg_id: int | None,
+    http: httpx.Client,
+    state: dict,
+    cfg: dict,
+) -> bool:
+    esc = html.escape
+    base_cmd = cmd.split("@", 1)[0].lower()
+
+    if base_cmd in ("/start", "/help", "/id", "/ping"):
+        reply_txt = (
+            f"🤖 <b>Monitor Ofertas — Modo Manual e Controlo</b>\n"
+            f"<b>O teu ID:</b> <code>{esc(sender_id)}</code>\n\n"
+            "<b>Comandos disponíveis:</b>\n"
+            "• <code>/status</code> — consumos de pesquisa, modelos e fila\n"
+            "• <code>/resumo</code> — últimas 5 ofertas rejeitadas e motivos\n"
+            "• <code>/watch termo [preço_máx]</code> — vigiar produto no privado\n"
+            "• <code>/watchlist</code> | <code>/unwatch n|termo</code> — gerir watchlist\n"
+            "• <code>/ignorar termo</code> | <code>/ignorados</code> | <code>/designorar n|termo</code> — gerir exclusões\n\n"
+            "Ou encaminha qualquer oferta para receber o veredito de preços."
+        )
+    elif base_cmd == "/status":
+        reply_txt = format_status_telegram_html(state, cfg)
+    elif base_cmd == "/resumo":
+        reply_txt = format_resumo_telegram_html(state)
+    elif base_cmd == "/ignorar":
+        term = " ".join(args_text.split()).strip()
+        dyn = state.setdefault("dynamic_excludes", [])
+        if not isinstance(dyn, list):
+            dyn = []
+            state["dynamic_excludes"] = dyn
+        if not term:
+            reply_txt = (
+                "Uso: <code>/ignorar termo</code> (ex.: <code>/ignorar funko</code>)\n"
+                f"Atualmente com {len(dyn)} exclusão(ões). Usa <code>/ignorados</code> para listar."
+            )
+        else:
+            norm_term = normalize_text(term)
+            if any(normalize_text(x) == norm_term for x in dyn):
+                reply_txt = f"ℹ️ <code>{esc(term)}</code> já estava na lista de exclusões."
+            else:
+                dyn.append(term)
+                if len(dyn) > MAX_DYNAMIC_EXCLUDES:
+                    del dyn[:-MAX_DYNAMIC_EXCLUDES]
+                reply_txt = f"🚫 Adicionado às exclusões: <code>{esc(term)}</code> (total: {len(dyn)})."
+    elif base_cmd == "/ignorados":
+        dyn = state.get("dynamic_excludes") or []
+        if not dyn:
+            reply_txt = "🚫 <b>Exclusões dinâmicas</b>\nLista vazia. Usa <code>/ignorar termo</code> para adicionar."
+        else:
+            rows = [f"{i}. <code>{esc(str(x))}</code>" for i, x in enumerate(dyn, 1)]
+            reply_txt = "🚫 <b>Exclusões dinâmicas:</b>\n" + "\n".join(rows) + "\n\nRemove com <code>/designorar n</code>."
+    elif base_cmd == "/designorar":
+        arg = " ".join(args_text.split()).strip()
+        dyn = state.setdefault("dynamic_excludes", [])
+        if not isinstance(dyn, list) or not dyn:
+            reply_txt = "ℹ️ A lista de exclusões está vazia."
+        elif not arg:
+            reply_txt = "Uso: <code>/designorar n</code> ou <code>/designorar termo</code>."
+        elif arg.isdigit() and 1 <= int(arg) <= len(dyn):
+            removed = dyn.pop(int(arg) - 1)
+            reply_txt = f"✅ Removido das exclusões: <code>{esc(str(removed))}</code>."
+        else:
+            norm_arg = normalize_text(arg)
+            idx = next((i for i, x in enumerate(dyn) if normalize_text(str(x)) == norm_arg), None)
+            if idx is not None:
+                removed = dyn.pop(idx)
+                reply_txt = f"✅ Removido das exclusões: <code>{esc(str(removed))}</code>."
+            else:
+                reply_txt = f"⚠️ Termo <code>{esc(arg)}</code> não encontrado em <code>/ignorados</code>."
+    elif base_cmd == "/watch":
+        term, max_p = parse_watch_command_args(args_text)
+        wl = state.setdefault("watchlist", [])
+        if not isinstance(wl, list):
+            wl = []
+            state["watchlist"] = wl
+        if not term:
+            reply_txt = (
+                "Uso: <code>/watch termo [preço_máx]</code>\n"
+                "Exemplos:\n• <code>/watch dodot aqua pure 35</code>\n• <code>/watch roborock qrevo</code>"
+            )
+        else:
+            wl_min_disc = int(to_float(cfg.get("watchlist_min_discount_pct", 15), 15.0))
+            norm_term = normalize_text(term)
+            existing = next((x for x in wl if isinstance(x, dict) and normalize_text(str(x.get("term") or "")) == norm_term), None)
+            if existing is not None:
+                existing["term"] = term
+                existing["max_price"] = max_p
+                existing["added_ts"] = int(time.time())
+                action_lbl = "Atualizado"
+            else:
+                wl.append({"term": term, "max_price": max_p, "added_ts": int(time.time())})
+                if len(wl) > MAX_WATCHLIST_ITEMS:
+                    del wl[:-MAX_WATCHLIST_ITEMS]
+                action_lbl = "Adicionado"
+            crit = f"preço ≤ {max_p:.2f} € ou desconto ≥ {wl_min_disc}%" if max_p else f"desconto real ≥ {wl_min_disc}%"
+            reply_txt = f"🎯 <b>{action_lbl} à watchlist:</b> <code>{esc(term)}</code>\nCritério: {crit}."
+    elif base_cmd == "/watchlist":
+        wl = state.get("watchlist") or []
+        wl_min_disc = int(to_float(cfg.get("watchlist_min_discount_pct", 15), 15.0))
+        if not wl:
+            reply_txt = "🎯 <b>Watchlist vazia</b>\nUsa <code>/watch termo [preço_máx]</code> para adicionar."
+        else:
+            rows = []
+            for i, item in enumerate(wl, 1):
+                if not isinstance(item, dict):
+                    continue
+                t = esc(str(item.get("term") or ""))
+                mp = to_float(item.get("max_price"), 0.0)
+                crit = f"≤ {mp:.2f} € ou -{wl_min_disc}%" if mp > 0 else f"-{wl_min_disc}%"
+                rows.append(f"{i}. <code>{t}</code> ({crit})")
+            reply_txt = "🎯 <b>Watchlist ativa:</b>\n" + "\n".join(rows) + "\n\nRemove com <code>/unwatch n</code>."
+    elif base_cmd == "/unwatch":
+        arg = " ".join(args_text.split()).strip()
+        wl = state.setdefault("watchlist", [])
+        if not isinstance(wl, list) or not wl:
+            reply_txt = "ℹ️ A watchlist está vazia."
+        elif not arg:
+            reply_txt = "Uso: <code>/unwatch n</code> ou <code>/unwatch termo</code>."
+        elif arg.isdigit() and 1 <= int(arg) <= len(wl):
+            removed = wl.pop(int(arg) - 1)
+            reply_txt = f"✅ Removido da watchlist: <code>{esc(str(removed.get('term') or removed))}</code>."
+        else:
+            norm_arg = normalize_text(arg)
+            idx = next(
+                (i for i, x in enumerate(wl) if isinstance(x, dict) and normalize_text(str(x.get("term") or "")) == norm_arg),
+                None,
+            )
+            if idx is not None:
+                removed = wl.pop(idx)
+                reply_txt = f"✅ Removido da watchlist: <code>{esc(str(removed.get('term') or ''))}</code>."
+            else:
+                reply_txt = f"⚠️ <code>{esc(arg)}</code> não encontrado na watchlist."
+    else:
+        return False
+
+    send_telegram(
+        http,
+        html_text=reply_txt,
+        chat_id=chat_id,
+        reply_to_message_id=msg_id,
+    )
+    return True
 
     alerted_fps = state.setdefault("alerted_fingerprints", [])
     ch_name = cand.get("channel_name", "?")
@@ -4213,12 +4847,24 @@ def process_verify_group(
             if pid in results_by_id:
                 pending_verify.pop(pid, None)
                 audited = results_by_id[pid]
-                if (
-                    passes_quality_gate(audited, cfg)
-                    and should_notify(audited, cfg)
-                    and passes_amazon_reference_gate(audited, cand)
-                ):
-                    dup_reason = find_alerted_duplicate(cand, audited, state)
+                qual_ok = passes_quality_gate(audited, cfg)
+                amz_ok = passes_amazon_reference_gate(audited, cand)
+                channel_ok = qual_ok and should_notify(audited, cfg) and amz_ok
+
+                wl_match = cand.get("watchlist_match") or find_watchlist_match(
+                    f"{cand['post'].get('text', '')}\n{audited.get('produto', '')}",
+                    state.get("watchlist"),
+                )
+                wl_has_max = to_float((wl_match or {}).get("max_price"), 0.0) > 0
+                wl_ok = (
+                    bool(wl_match)
+                    and qual_ok
+                    and should_notify_watchlist(audited, wl_match, cfg)
+                    and (wl_has_max or amz_ok)
+                )
+
+                if channel_ok or wl_ok:
+                    dup_reason = find_alerted_duplicate(cand, audited, state, cfg)
                     if dup_reason:
                         log.info(
                             "[%s] Ignorado antes do Telegram (duplicado de %s): %s",
@@ -4227,11 +4873,24 @@ def process_verify_group(
                             audited.get("produto", pid),
                         )
                         continue
-                    send_deal_alert(
-                        http, cand, audited, audit_status, used_stage1, run_url, image_cache
-                    )
+                    if channel_ok:
+                        send_deal_alert(
+                            http, cand, audited, audit_status, used_stage1, run_url, image_cache
+                        )
+                    if wl_ok and wl_match:
+                        send_watchlist_alert(
+                            http, cand, audited, wl_match, audit_status, used_stage1, run_url, cfg
+                        )
                     record_alerted(cand, audited, state)
                 else:
+                    record_recent_rejection(
+                        state,
+                        ch_name,
+                        pid,
+                        audited,
+                        "2.ª auditoria",
+                        cand.get("final_url") or cand["post"].get("tg_url", ""),
+                    )
                     log.info(
                         "[%s] Rejeitado na 2.ª auditoria (%s): %s — %s",
                         ch_name,
@@ -4392,22 +5051,13 @@ def process_manual_messages(
             continue
 
         raw_text = (msg.get("text") or msg.get("caption") or "").strip()
-        cmd = raw_text.split()[0].lower() if raw_text else ""
-        if cmd in ("/start", "/help", "/id", "/ping"):
-            reply_txt = (
-                f"🤖 <b>Monitor Ofertas — Modo Manual ativo</b>\n"
-                f"<b>O teu ID:</b> <code>{html.escape(sender_id)}</code>\n"
-                "Encaminha qualquer mensagem de oferta (com texto, link ou imagem) para este chat "
-                "e recebes o veredito de preços na próxima execução (1 a 5 min)."
-            )
-            send_telegram(
-                http,
-                html_text=reply_txt,
-                chat_id=chat_id,
-                reply_to_message_id=msg_id,
-            )
-            state["tg_update_offset"] = upd_id + 1
-            continue
+        if raw_text.startswith("/"):
+            parts = raw_text.split(maxsplit=1)
+            cmd = parts[0]
+            args_text = parts[1] if len(parts) > 1 else ""
+            if handle_private_command(cmd, args_text, sender_id, chat_id, msg_id, http, state, cfg):
+                state["tg_update_offset"] = upd_id + 1
+                continue
 
         if handled_evals >= max_manual or time.monotonic() >= stage1_deadline:
             log.info("Limite de avaliações manuais nesta execução atingido — restantes ficam para a próxima.")
@@ -4461,11 +5111,12 @@ def process_manual_messages(
             asin or "-",
         )
 
+        manual_providers = get_manual_search_providers(cfg)
         enriched_results, compact_evidence, search_meta = run_web_search(
             http,
             search_input,
             provider_state,
-            search_providers=search_providers,
+            search_providers=manual_providers,
             exa_search_type=exa_search_type,
             asin=asin,
             is_amazon_brand=is_amazon_brand,
@@ -4686,6 +5337,9 @@ def main() -> None:
                 "serpapi_usage": [],
                 "search_usage": {},
                 "channel_price_history": {},
+                "dynamic_excludes": [],
+                "watchlist": [],
+                "recent_rejections": [],
                 "exhausted_models": {},
                 "tg_update_offset": 0,
             },
@@ -4731,15 +5385,16 @@ def main() -> None:
 
         now = time.time()
         day_start_ts = get_gemini_day_start_ts()
+        drop_bypass_pct = to_float(cfg.get("price_drop_bypass_pct", 10), 10.0)
         alerted_items = {
             k: v
             for k, v in alerted_items.items()
-            if (now - v) < alert_cooldown_s and not is_non_product_url_key(k)
+            if (now - get_cooldown_entry(v)[0]) < alert_cooldown_s and not is_non_product_url_key(k)
         }
         evaluated_items = {
             k: v
             for k, v in evaluated_items.items()
-            if (now - v) < eval_cooldown_s and not is_non_product_url_key(k)
+            if (now - get_cooldown_entry(v)[0]) < eval_cooldown_s and not is_non_product_url_key(k)
         }
         alerted_fingerprints = [
             fp
@@ -4755,7 +5410,12 @@ def main() -> None:
             k: v
             for k, v in pending_verify.items()
             if (now - to_float(v.get("ts"), 0.0)) < pending_max_s
-            and v.get("cooldown_key") not in alerted_items
+            and not is_cooldown_blocked(
+                alerted_items,
+                v.get("cooldown_key"),
+                to_float((v.get("stage1_verdict") or {}).get("preco_promo_eur"), 0.0) or None,
+                drop_pct=drop_bypass_pct,
+            )[0]
         }
         verifier_usage = {
             m: [t for t in ts_list if to_float(t, 0.0) >= get_model_day_start_ts(m)]
@@ -4788,6 +5448,14 @@ def main() -> None:
             max_days=history_days,
             now_ts=now,
         )
+        if not isinstance(state.get("dynamic_excludes"), list):
+            state["dynamic_excludes"] = []
+        if not isinstance(state.get("watchlist"), list):
+            state["watchlist"] = []
+        if not isinstance(state.get("recent_rejections"), list):
+            state["recent_rejections"] = []
+        else:
+            state["recent_rejections"] = state["recent_rejections"][-MAX_RECENT_REJECTIONS:]
         state["exhausted_models"] = exhausted_models
 
         pending_candidates: list[dict] = list(pending_verify.values())
@@ -4886,15 +5554,16 @@ def main() -> None:
                             continue
 
                         for post in new_posts:
-                            if not passes_local_filter(post["text"], ch):
+                            if not passes_local_filter(post["text"], ch, state.get("dynamic_excludes")):
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
                                 log.info("[%s] Ignorado (filtro local): %s", ch_name, post["id"])
                                 continue
 
+                            wl_match = find_watchlist_match(post["text"], state.get("watchlist"))
                             strong_signal = has_strong_signal(post["text"], cfg)
                             is_amazon_brand = is_amazon_own_brand(post["text"])
-                            if is_amazon_brand and not strong_signal:
+                            if is_amazon_brand and not strong_signal and not wl_match:
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
                                 log.info(
@@ -4918,18 +5587,43 @@ def main() -> None:
                                 continue
 
                             cooldown_key = make_cooldown_key(final_url, asin)
+                            post_price = extract_promo_price_eur(post["text"])
 
-                            if cooldown_key and cooldown_key in alerted_items:
+                            alert_blocked, prev_alert_p = is_cooldown_blocked(
+                                alerted_items, cooldown_key, post_price, drop_pct=drop_bypass_pct
+                            )
+                            if alert_blocked:
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
                                 log.info("[%s] Ignorado (cooldown alerta %s): %s", ch_name, cooldown_key, post["id"])
                                 continue
+                            if cooldown_key and cooldown_key in alerted_items and prev_alert_p and post_price:
+                                log.info(
+                                    "[%s] Cooldown alerta levantado por baixa de preço (%s: %.2f -> %.2f EUR): %s",
+                                    ch_name,
+                                    cooldown_key,
+                                    prev_alert_p,
+                                    post_price,
+                                    post["id"],
+                                )
 
-                            if cooldown_key and cooldown_key in evaluated_items:
+                            eval_blocked, prev_eval_p = is_cooldown_blocked(
+                                evaluated_items, cooldown_key, post_price, drop_pct=drop_bypass_pct
+                            )
+                            if eval_blocked:
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
                                 log.info("[%s] Ignorado (já avaliado %s): %s", ch_name, cooldown_key, post["id"])
                                 continue
+                            if cooldown_key and cooldown_key in evaluated_items and prev_eval_p and post_price:
+                                log.info(
+                                    "[%s] Cooldown avaliação levantado por baixa de preço (%s: %.2f -> %.2f EUR): %s",
+                                    ch_name,
+                                    cooldown_key,
+                                    prev_eval_p,
+                                    post_price,
+                                    post["id"],
+                                )
 
                             fp = extract_product_fingerprint(post["text"])
                             dup_fp = (
@@ -4940,7 +5634,7 @@ def main() -> None:
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
                                 if cooldown_key:
-                                    state["evaluated_items"][cooldown_key] = time.time()
+                                    state["evaluated_items"][cooldown_key] = make_cooldown_entry(time.time(), post_price)
                                 log.info(
                                     "[%s] Ignorado (duplicado entre canais — já avaliado em %s / %s): %s",
                                     ch_name,
@@ -5000,7 +5694,7 @@ def main() -> None:
                                 is_amazon_deal=is_amz_deal,
                                 state=state,
                                 cfg=cfg,
-                                allow_serpapi=(strong_signal and not is_amazon_brand),
+                                allow_serpapi=((strong_signal or bool(wl_match)) and not is_amazon_brand),
                             )
                             if search_meta["results"] == 0:
                                 if search_meta.get("had_error"):
@@ -5013,7 +5707,7 @@ def main() -> None:
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
                                 if cooldown_key:
-                                    state["evaluated_items"][cooldown_key] = time.time()
+                                    state["evaluated_items"][cooldown_key] = make_cooldown_entry(time.time(), post_price)
                                 if len(fp.get("tokens", [])) >= 3:
                                     evaluated_fingerprints.append(
                                         {
@@ -5058,21 +5752,28 @@ def main() -> None:
                             evaluated_count += 1
                             last_stage1_model = used_model
 
+                            s1_promo_eur = to_float(verdict.get("preco_promo_eur"), 0.0)
+                            eff_price = s1_promo_eur if s1_promo_eur > 0 else post_price
+                            if not wl_match and verdict.get("produto"):
+                                wl_match = find_watchlist_match(str(verdict.get("produto")), state.get("watchlist"))
+
                             state["seen_ids"].append(post["id"])
                             seen_set.add(post["id"])
                             if cooldown_key:
-                                state["evaluated_items"][cooldown_key] = time.time()
+                                state["evaluated_items"][cooldown_key] = make_cooldown_entry(time.time(), eff_price)
                             if len(fp.get("tokens", [])) >= 3:
+                                fp_rec = dict(fp)
+                                if eff_price and eff_price > 0:
+                                    fp_rec["price"] = round(eff_price, 2)
                                 evaluated_fingerprints.append(
                                     {
-                                        **fp,
+                                        **fp_rec,
                                         "ts": time.time(),
                                         "channel": ch_name,
                                         "post_id": post["id"],
                                     }
                                 )
 
-                            s1_promo_eur = to_float(verdict.get("preco_promo_eur"), 0.0)
                             channel_hist_summary = summarize_channel_history(
                                 state,
                                 cooldown_key,
@@ -5089,6 +5790,7 @@ def main() -> None:
                                 allow_contradiction_recovery=has_verifiers,
                                 is_amazon_deal=is_amz_deal,
                                 evidence_has_amazon_history=bool(search_meta.get("has_amazon_history")),
+                                watchlist_match=wl_match,
                             ):
                                 cand = {
                                     "channel_name": ch_name,
@@ -5096,6 +5798,7 @@ def main() -> None:
                                     "strong_signal": strong_signal,
                                     "is_amazon_brand": is_amazon_brand,
                                     "is_amazon_deal": is_amz_deal,
+                                    "watchlist_match": dict(wl_match) if isinstance(wl_match, dict) else None,
                                     "post": {
                                         "id": post["id"],
                                         "text": post["text"],
@@ -5116,17 +5819,19 @@ def main() -> None:
                                 if has_verifiers:
                                     pending_candidates.append(cand)
                                     rec_tag = " [recuperado de contradição]" if verdict.get("recovered_from_contradiction") else ""
+                                    wl_tag = " [watchlist]" if wl_match else ""
                                     log.info(
-                                        "[%s] Candidato aprovado no crivo Python (%s EUR vs mediana %s EUR, -%s%%, %s)%s -> fila 2.ª auditoria.",
+                                        "[%s] Candidato aprovado no crivo Python (%s EUR vs mediana %s EUR, -%s%%, %s)%s%s -> fila 2.ª auditoria.",
                                         ch_name,
                                         verdict.get("preco_promo_eur"),
                                         verdict.get("preco_mercado_habitual_eur"),
                                         verdict.get("desconto_real_pct"),
                                         used_model,
                                         rec_tag,
+                                        wl_tag,
                                     )
                                 else:
-                                    dup_reason = find_alerted_duplicate(cand, verdict, state)
+                                    dup_reason = find_alerted_duplicate(cand, verdict, state, cfg)
                                     if dup_reason:
                                         log.info(
                                             "[%s] Ignorado antes do Telegram (duplicado de %s): %s",
@@ -5135,11 +5840,24 @@ def main() -> None:
                                             verdict.get("produto", post["id"]),
                                         )
                                     else:
-                                        send_deal_alert(
-                                            http, cand, verdict, f"Etapa 1 ({used_model})", used_model, run_url, image_cache
-                                        )
+                                        if not verdict.get("watchlist_only"):
+                                            send_deal_alert(
+                                                http, cand, verdict, f"Etapa 1 ({used_model})", used_model, run_url, image_cache
+                                            )
+                                        if wl_match and should_notify_watchlist(verdict, wl_match, cfg):
+                                            send_watchlist_alert(
+                                                http, cand, verdict, wl_match, f"Etapa 1 ({used_model})", used_model, run_url, cfg
+                                            )
                                         record_alerted(cand, verdict, state)
                             else:
+                                record_recent_rejection(
+                                    state,
+                                    ch_name,
+                                    post["id"],
+                                    verdict,
+                                    f"Etapa 1 ({used_model})",
+                                    final_url or post.get("tg_url", ""),
+                                )
                                 log.info(
                                     "[%s] Rejeitado (%s | %s): %s — %s",
                                     ch_name,
