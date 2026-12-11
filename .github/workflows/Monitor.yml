@@ -137,6 +137,31 @@ jobs:
                   p_merged[day_k] = max(int(p_rem.get(day_k, 0) or 0), int(p_loc.get(day_k, 0) or 0))
               s_usage[prov] = dict(sorted(p_merged.items())[-35:])
           merged["search_usage"] = s_usage
+
+          c_hist = {}
+          rem_ch = rem.get("channel_price_history") if isinstance(rem.get("channel_price_history"), dict) else {}
+          loc_ch = loc.get("channel_price_history") if isinstance(loc.get("channel_price_history"), dict) else {}
+          for item_k in set(rem_ch) | set(loc_ch):
+              raw_list = (rem_ch.get(item_k) if isinstance(rem_ch.get(item_k), list) else []) + (
+                  loc_ch.get(item_k) if isinstance(loc_ch.get(item_k), list) else []
+              )
+              by_slot = {}
+              for e in raw_list:
+                  if not isinstance(e, dict):
+                      continue
+                  ts = int(float(e.get("ts", 0) or 0))
+                  p = round(float(e.get("p", 0) or 0), 2)
+                  if ts > 0 and p > 0:
+                      slot = (ts // 3600, p)
+                      if slot not in by_slot or ts > by_slot[slot]["ts"]:
+                          by_slot[slot] = {"ts": ts, "p": p, "ch": str(e.get("ch", ""))[:40]}
+              if by_slot:
+                  c_hist[item_k] = sorted(by_slot.values(), key=lambda x: x["ts"])[-25:]
+          if len(c_hist) > 1500:
+              keep_k = sorted(c_hist.keys(), key=lambda k: c_hist[k][-1]["ts"])[-1500:]
+              c_hist = {k: c_hist[k] for k in keep_k}
+          merged["channel_price_history"] = c_hist
+
           merged["tg_update_offset"] = max(
               int(rem.get("tg_update_offset", 0) or 0),
               int(loc.get("tg_update_offset", 0) or 0),
