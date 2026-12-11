@@ -1836,7 +1836,7 @@ def search_serpapi_shopping(
             seen_stores.add(store_norm)
 
             price_str = f"{price_num:.2f} EUR"
-            link = normalize_http_url(str(item.get("product_link") or item.get("link") or ""))
+            link = normalize_http_url(str(item.get("link") or item.get("product_link") or ""))
             delivery = str(item.get("delivery") or "").strip()
             body_parts = [f"Google Shopping ({gl.upper()})", f"Loja: {store}", f"Preço: {price_str}"]
             if delivery:
@@ -1974,6 +1974,60 @@ def count_relevant_independent_domains(enriched: list[dict], query: str) -> int:
     return len(rel_doms)
 
 
+SEARCH_ENGINE_HOST_RE = re.compile(
+    r"(?:^|\.)(?:google\.[a-z.]+|bing\.com|duckduckgo\.com|search\.yahoo\.com|yandex\.[a-z.]+)$",
+    re.IGNORECASE,
+)
+
+
+def is_search_engine_url(url: str) -> bool:
+    if not _valid_http_url(url):
+        return False
+    try:
+        host = urlparse(url).netloc.lower()
+        return bool(host and SEARCH_ENGINE_HOST_RE.search(host))
+    except Exception:
+        return False
+
+
+def unwrap_direct_store_url(url: str) -> str:
+    cur = normalize_http_url(url)
+    if not _valid_http_url(cur):
+        return ""
+    for _ in range(3):
+        changed = False
+        try:
+            parsed = urlparse(cur)
+            host = parsed.netloc.lower()
+            qs = parse_qs(parsed.query)
+            if "google." in host:
+                for param in ("q", "url", "adurl"):
+                    vals = qs.get(param)
+                    if vals:
+                        cand = normalize_http_url(unquote(vals[0]).strip())
+                        if _valid_http_url(cand) and cand != cur:
+                            cur = cand
+                            changed = True
+                            break
+            elif "duckduckgo.com" in host:
+                vals = qs.get("uddg")
+                if vals:
+                    cand = normalize_http_url(unquote(vals[0]).strip())
+                    if _valid_http_url(cand) and cand != cur:
+                        cur = cand
+                        changed = True
+            if not changed:
+                unwrapped = unwrap_affiliate_url(cur)
+                if unwrapped != cur and _valid_http_url(unwrapped):
+                    cur = unwrapped
+                    changed = True
+        except Exception:
+            break
+        if not changed:
+            break
+    return cur
+
+
 def extract_store_links(
     enriched: list[dict],
     is_amazon_deal: bool = False,
@@ -1981,17 +2035,6 @@ def extract_store_links(
 ) -> list[dict]:
     if not enriched or max_links <= 0:
         return []
-
-    def _is_generic_shopping_root(url: str) -> bool:
-        try:
-            parsed = urlparse(url)
-            return (
-                "google." in parsed.netloc.lower()
-                and parsed.path.rstrip("/").lower() == "/shopping"
-                and not parsed.query
-            )
-        except Exception:
-            return False
 
     def _collect(only_priced: bool) -> list[dict]:
         candidates: list[tuple[int, str, str, str]] = []
@@ -2003,12 +2046,12 @@ def extract_store_links(
                 continue
 
             raw_href = str(r.get("href") or "").strip()
-            url = normalize_http_url(raw_href)
+            url = unwrap_direct_store_url(raw_href)
             if (
                 not _valid_http_url(url)
                 or any(ch.isspace() for ch in url)
                 or is_image_url(url)
-                or _is_generic_shopping_root(url)
+                or is_search_engine_url(url)
             ):
                 continue
 
@@ -2076,8 +2119,8 @@ def get_store_links(search_meta: dict | None, max_links: int = 5) -> list[dict]:
         if not isinstance(item, dict):
             continue
         label = str(item.get("label") or "").strip()
-        url = normalize_http_url(str(item.get("url") or "").strip())
-        if not label or not _valid_http_url(url) or any(ch.isspace() for ch in url):
+        url = unwrap_direct_store_url(str(item.get("url") or "").strip())
+        if not label or not _valid_http_url(url) or any(ch.isspace() for ch in url) or is_search_engine_url(url):
             continue
         if url in seen_urls:
             continue
