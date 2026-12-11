@@ -130,12 +130,24 @@ jobs:
 
           merged["pending_verify"] = {**rem.get("pending_verify", {}), **loc.get("pending_verify", {})}
 
-          usage = {}
-          for m in set(rem.get("verifier_usage", {})) | set(loc.get("verifier_usage", {})):
-              usage[m] = sorted(set(
-                  rem.get("verifier_usage", {}).get(m, []) + loc.get("verifier_usage", {}).get(m, [])
-              ))
-          merged["verifier_usage"] = usage
+          for u_field in ("verifier_usage", "stage1_usage"):
+              rem_u = rem.get(u_field) if isinstance(rem.get(u_field), dict) else {}
+              loc_u = loc.get(u_field) if isinstance(loc.get(u_field), dict) else {}
+              usage = {}
+              for m in set(rem_u) | set(loc_u):
+                  usage[m] = sorted(set(
+                      (rem_u.get(m) if isinstance(rem_u.get(m), list) else [])
+                      + (loc_u.get(m) if isinstance(loc_u.get(m), list) else [])
+                  ))
+              merged[u_field] = usage
+
+          rem_pe = rem.get("search_provider_errors") if isinstance(rem.get("search_provider_errors"), dict) else {}
+          loc_pe = loc.get("search_provider_errors") if isinstance(loc.get("search_provider_errors"), dict) else {}
+          p_errs = dict(rem_pe)
+          for prov, info in loc_pe.items():
+              if prov not in p_errs or _entry_ts(info) >= _entry_ts(p_errs[prov]):
+                  p_errs[prov] = info
+          merged["search_provider_errors"] = p_errs
           merged["serpapi_usage"] = sorted(set(
               rem.get("serpapi_usage", []) + loc.get("serpapi_usage", [])
           ))
