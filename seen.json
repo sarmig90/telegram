@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/304875",
-    "portugalgeek/304876",
-    "portugalgeek/304877",
     "portugalgeek/304878",
     "portugalgeek/304879",
     "portugalgeek/304880",
@@ -2005,7 +2002,10 @@
     "chollometro/90619",
     "descontosAinanas/181863",
     "descontosAinanas/181864",
-    "descontosAinanas/181865"
+    "descontosAinanas/181865",
+    "descontosAinanas/181866",
+    "descontosAinanas/181867",
+    "descontosAinanas/181868"
   ],
   "alerted_items": {
     "asin:B0DSZJMWN3": 1796939150.3204653,
@@ -2970,31 +2970,13 @@
     "asin:B001AMGEIO": {
       "ts": 1797024655,
       "price": 8.12
+    },
+    "asin:B0DB4H2L74": {
+      "ts": 1797025560,
+      "price": 37.23
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "blaupunkt",
-        "coluna",
-        "bluetooth",
-        "portatil",
-        "bateria",
-        "integrada",
-        "maos-livres",
-        "usb",
-        "cartao",
-        "sd",
-        "iluminacao",
-        "led"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": null,
-      "ts": 1796941243.9513023,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287045"
-    },
     {
       "tokens": [
         "kit",
@@ -13039,6 +13021,27 @@
       "ts": 1797024655.6737144,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/181863"
+    },
+    {
+      "tokens": [
+        "perfume",
+        "hugo",
+        "boss",
+        "bottled",
+        "absolu",
+        "parfum",
+        "intense",
+        "homem",
+        "notas",
+        "couro",
+        "tostado"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 37.23,
+      "ts": 1797025560.8648858,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181867"
     }
   ],
   "pending_verify": {},
@@ -15741,7 +15744,7 @@
     },
     "tinysearch": {
       "2026-12-10": 186,
-      "2026-12-11": 642
+      "2026-12-11": 643
     },
     "google_shopping": {
       "2026-12-11": 8
@@ -17206,24 +17209,18 @@
         "p": 8.12,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DB4H2L74": [
+      {
+        "ts": 1797025560,
+        "p": 37.23,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797020756,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287352",
-      "produto": "PYJLBX Conjunto de 56 ímanes redondos transparentes 3 cm",
-      "promo": 8.12,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Trata-se de um produto genérico sem presença em retalhistas independentes na evidência e sem histórico de preço verificado, impedindo a validação rigorosa de u…",
-      "url": "https://www.amazon.es/dp/B0CQP3W2GD"
-    },
     {
       "ts": 1797020778,
       "channel": "Dezcontos.pt",
@@ -17405,6 +17402,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 8,12 € fica abaixo da mediana de mercado encontrada (10,75 €), mas existe uma loja concorrente a vender por 7,50 €, tornando o desconto…",
       "url": "https://www.amazon.es/dp/B001AMGEIO"
+    },
+    {
+      "ts": 1797025560,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181867",
+      "produto": "Hugo Boss Bottled Absolu Parfum Intense 50 ml",
+      "promo": 37.23,
+      "market": 75.0,
+      "disc": 50,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Embora o preço aparente seja muito competitivo face ao volume, a oferta carece de histórico de preço verificado na Amazon e não existem fontes independentes su…",
+      "url": "https://www.amazon.es/dp/B0DB4H2L74"
     }
   ],
   "stage1_usage": {
@@ -17446,7 +17456,8 @@
       1797022535.4743783,
       1797023446.323939,
       1797024336.6074743,
-      1797024655.6736956
+      1797024655.6736956,
+      1797025560.8648684
     ]
   },
   "search_provider_errors": {
