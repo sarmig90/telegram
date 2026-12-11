@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286343",
-    "bilbiamtengarsada/286344",
     "bilbiamtengarsada/286345",
     "bilbiamtengarsada/286346",
     "bilbiamtengarsada/286347",
@@ -2005,10 +2003,11 @@
     "bilbiamtengarsada/287336",
     "portugalgeek/305223",
     "portugalgeek/305224",
-    "portugalgeek/305225"
+    "portugalgeek/305225",
+    "bilbiamtengarsada/287337",
+    "chollometro/90616"
   ],
   "alerted_items": {
-    "asin:B0GQLJN5TB": 1796931703.8289163,
     "asin:B0FJTM2NK8": 1796932449.3432035,
     "asin:B0H87PQQ73": 1796932890.256311,
     "asin:B086WNYTPZ": 1796933189.916833,
@@ -2184,9 +2183,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0GZLGN7P1": 1796931650.334726,
-    "asin:B0GQLJN5TB": 1796931672.8912816,
-    "asin:B0CNTWY3VM": 1796931699.0974388,
     "asin:B07SKV5P12": 1796931949.9947753,
     "asin:B0FMPH93WG": 1796932252.2597823,
     "asin:B0FJTM2NK8": 1796932446.069399,
@@ -2829,27 +2825,17 @@
     "url:portugalgeek.com/R441gP": {
       "ts": 1797018107,
       "price": 37.1
+    },
+    "asin:B0D2J2KYS8": {
+      "ts": 1797018345,
+      "price": 5.58
+    },
+    "url:chollometro.com/ofertas/jvc-ha-np1t-t-nearphones-auriculares-abiertos-granate-2112363": {
+      "ts": 1797018347,
+      "price": 59.77
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "barbie",
-        "petal",
-        "pop",
-        "boneca",
-        "perfumada",
-        "acessorios",
-        "tulipa",
-        "cor-de-rosa"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": null,
-      "ts": 1796932446.0694017,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287007"
-    },
     {
       "tokens": [
         "timex",
@@ -12898,6 +12884,24 @@
       "ts": 1797018107.4350874,
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/305225"
+    },
+    {
+      "tokens": [
+        "reebok",
+        "ashland",
+        "carteira",
+        "homem",
+        "poliester",
+        "porta-moedas",
+        "preta",
+        "13"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 5.58,
+      "ts": 1797018345.4672348,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287337"
     }
   ],
   "pending_verify": {},
@@ -13015,25 +13019,6 @@
     "gemini-3.8-flash": 1796998025.268667
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "anker",
-        "nano",
-        "45w",
-        "usb-c",
-        "charger",
-        "unidade"
-      ],
-      "codes": [
-        "45w"
-      ],
-      "strong_codes": [],
-      "price": 26.42,
-      "ts": 1796931703.8289163,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181669",
-      "produto": "Anker Nano 45W USB-C Charger, 1 unidade"
-    },
     {
       "tokens": [
         "mattel",
@@ -15686,7 +15671,7 @@
     },
     "tinysearch": {
       "2026-12-10": 186,
-      "2026-12-11": 584
+      "2026-12-11": 585
     },
     "google_shopping": {
       "2026-12-11": 8
@@ -16885,6 +16870,13 @@
         "p": 37.1,
         "ch": "PortugalGeek"
       }
+    ],
+    "asin:B0D2J2KYS8": [
+      {
+        "ts": 1797018345,
+        "p": 5.58,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -17071,6 +17063,25 @@
       "stage": "2.ª auditoria",
       "reason": "Só uma fonte independente encontrada; preço promocional 27,48 € parece muito baixo mas falta verificação robusta. [Bloqueado Python: relação qualidade/preço ba…",
       "url": "https://portugalgeek.com/Dixa55"
+    },
+    {
+      "ts": 1797018345,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287337",
+      "produto": "Reebok Ashland | Carteira para homem em poliéster com porta-moedas, preta, 13 x 8 x 2,5 cm",
+      "promo": 5.58,
+      "market": 8.99,
+      "disc": 38,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o desconto parecer atrativo face ao mercado, a ausência de um histórico de preço verificado na evidência impede a validação rigorosa de um mínimo his…",
+      "url": "https://www.amazon.es/dp/B0D2J2KYS8"
     }
-  ]
+  ],
+  "stage1_usage": {
+    "gemini-3.5-flash-lite": [
+      1797018345.4672115
+    ]
+  },
+  "search_provider_errors": {}
 }
