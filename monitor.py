@@ -533,6 +533,46 @@ def prune_search_usage(raw_usage: dict | None) -> dict[str, dict[str, int]]:
     return cleaned
 
 
+def prune_search_provider_errors(
+    raw_errors: dict | None,
+    day_start_ts: float | None = None,
+) -> dict[str, dict]:
+    if not isinstance(raw_errors, dict):
+        return {}
+    cutoff = day_start_ts if day_start_ts is not None else get_utc_day_start_ts()
+    cleaned: dict[str, dict] = {}
+    for prov, info in raw_errors.items():
+        p = str(prov).strip().lower()
+        if not p or not isinstance(info, dict):
+            continue
+        ts = to_float(info.get("ts"), 0.0)
+        reason = str(info.get("reason") or "").strip()[:60]
+        if ts >= cutoff and reason:
+            cleaned[p] = {"ts": int(ts), "reason": reason}
+    return cleaned
+
+
+def record_search_provider_error(state: dict | None, provider: str, reason: str) -> None:
+    if not isinstance(state, dict) or not provider or not reason:
+        return
+    errs = state.setdefault("search_provider_errors", {})
+    if not isinstance(errs, dict):
+        errs = {}
+        state["search_provider_errors"] = errs
+    errs[str(provider).strip().lower()] = {
+        "ts": int(time.time()),
+        "reason": str(reason).strip()[:60],
+    }
+
+
+def clear_search_provider_error(state: dict | None, provider: str) -> None:
+    if not isinstance(state, dict) or not provider:
+        return
+    errs = state.get("search_provider_errors")
+    if isinstance(errs, dict):
+        errs.pop(str(provider).strip().lower(), None)
+
+
 def get_search_provider_cap(provider: str, cfg: dict | None) -> int:
     if not isinstance(cfg, dict):
         return 0
@@ -905,7 +945,7 @@ def sanitize_search_query(query: str) -> str:
 
 
 def is_unit_price_teaser_line(line: str) -> bool:
-    stripped = line.strip()
+    stripped = unicodedata.normalize("NFKC", line).strip()
     if not stripped or "🔹" in stripped or "🔸" in stripped:
         return False
     if not UNIT_PRICE_TEASER_RE.search(stripped):
@@ -916,7 +956,7 @@ def is_unit_price_teaser_line(line: str) -> bool:
 
 
 def is_non_product_line(line: str) -> bool:
-    stripped = line.strip()
+    stripped = unicodedata.normalize("NFKC", line).strip()
     if not stripped:
         return True
     if "🔹" in stripped or "🔸" in stripped:
@@ -929,7 +969,7 @@ def is_non_product_line(line: str) -> bool:
 
 
 def _clean_query_line(line: str) -> list[str]:
-    s = line.replace("\u2139", " ").replace("\ufe0f", "")
+    s = unicodedata.normalize("NFKC", line).replace("\u2139", " ").replace("\ufe0f", "")
     s = URL_RE.sub(" ", s)
     s = HASHTAG_RE.sub(" ", s)
     s = TEMP_VOTE_RE.sub(" ", s)
@@ -1948,6 +1988,7 @@ def search_tinysearch(
     location: str = "PT",
     language: str = "pt",
     purpose: str = "",
+    state: dict | None = None,
 ) -> tuple[list[dict], bool, bool]:
     if not TINYSEARCH_API_KEY:
         return [], True, False
@@ -1981,6 +2022,7 @@ def search_tinysearch(
                 "TinySearch indisponível/sem saldo (%d) — a avançar na cadeia de pesquisa.",
                 resp.status_code,
             )
+            record_search_provider_error(state, "tinysearch", f"erro {resp.status_code}")
             return [], True, True
         if resp.status_code == 429:
             body_low = resp.text.lower()
@@ -1996,12 +2038,14 @@ def search_tinysearch(
                 "TinySearch atingiu limite 429 (%s) — a avançar na cadeia de pesquisa.",
                 "quota diária" if is_daily else "limite por minuto",
             )
+            record_search_provider_error(state, "tinysearch", "quota 429" if is_daily else "limite 429")
             return [], is_daily, True
         if resp.status_code in (500, 502, 503, 504):
             log.warning(
                 "TinySearch temporariamente indisponível (%d) — a avançar na cadeia de pesquisa.",
                 resp.status_code,
             )
+            record_search_provider_error(state, "tinysearch", f"erro {resp.status_code}")
             return [], False, True
         resp.raise_for_status()
         data = resp.json()
@@ -2014,13 +2058,18 @@ def search_tinysearch(
             for r in (data.get("results") or [])
             if isinstance(r, dict)
         ]
+        clear_search_provider_error(state, "tinysearch")
         return results, False, False
     except Exception as exc:
         log.warning("Erro temporário na TinySearch (%s) — a avançar na cadeia de pesquisa.", exc)
         return [], False, True
 
 
-def search_tavily(http: httpx.Client, query: str) -> tuple[list[dict], bool, bool]:
+def search_tavily(
+    http: httpx.Client,
+    query: str,
+    state: dict | None = None,
+) -> tuple[list[dict], bool, bool]:
     if not TAVILY_API_KEY:
         return [], True, False
     try:
@@ -2040,6 +2089,7 @@ def search_tavily(http: httpx.Client, query: str) -> tuple[list[dict], bool, boo
                 "Tavily indisponível/limite atingido (%d) — a avançar na cadeia de pesquisa.",
                 resp.status_code,
             )
+            record_search_provider_error(state, "tavily", f"erro {resp.status_code}")
             return [], True, True
         resp.raise_for_status()
         data = resp.json()
@@ -2051,6 +2101,7 @@ def search_tavily(http: httpx.Client, query: str) -> tuple[list[dict], bool, boo
             }
             for r in data.get("results", [])
         ]
+        clear_search_provider_error(state, "tavily")
         return results, False, False
     except Exception as exc:
         log.warning("Erro temporário no Tavily (%s) — a avançar na cadeia de pesquisa.", exc)
@@ -2061,6 +2112,7 @@ def search_exa(
     http: httpx.Client,
     query: str,
     search_type: str = "auto",
+    state: dict | None = None,
 ) -> tuple[list[dict], bool, bool]:
     if not EXA_API_KEY:
         return [], True, False
@@ -2100,6 +2152,7 @@ def search_exa(
                 "Exa indisponível/limite atingido (%d) — a avançar na cadeia de pesquisa.",
                 resp.status_code,
             )
+            record_search_provider_error(state, "exa", f"erro {resp.status_code}")
             return [], True, True
         resp.raise_for_status()
         data = resp.json()
@@ -2117,6 +2170,7 @@ def search_exa(
                     "body": body,
                 }
             )
+        clear_search_provider_error(state, "exa")
         return results, False, False
     except Exception as exc:
         log.warning("Erro temporário na Exa (%s) — a avançar na cadeia de pesquisa.", exc)
@@ -2150,6 +2204,7 @@ def search_serpapi_shopping(
     gl: str = "pt",
     hl: str = "pt",
     google_domain: str = "google.pt",
+    state: dict | None = None,
 ) -> tuple[list[dict], bool, bool, bool]:
     """Devolve (enriched_items, disable_provider, had_error, was_cached)."""
     if not SERPAPI_API_KEY:
@@ -2174,6 +2229,7 @@ def search_serpapi_shopping(
                 "SerpApi indisponível/limite atingido (%d) — desativado nesta execução.",
                 resp.status_code,
             )
+            record_search_provider_error(state, "google_shopping", f"erro {resp.status_code}")
             return [], True, True, False
         resp.raise_for_status()
         data = resp.json()
@@ -2184,6 +2240,7 @@ def search_serpapi_shopping(
                 for tok in ("out of searches", "invalid api key", "quota", "limit", "account")
             )
             log.warning("SerpApi devolveu erro (%s).", err_txt[:160])
+            record_search_provider_error(state, "google_shopping", err_txt[:40])
             return [], disable, True, False
 
         meta = data.get("search_metadata") or {}
@@ -2252,6 +2309,7 @@ def search_serpapi_shopping(
             if len(enriched) >= 10:
                 break
 
+        clear_search_provider_error(state, "google_shopping")
         return enriched, False, False, was_cached
     except Exception as exc:
         log.warning("Erro temporário na SerpApi (%s) — a continuar sem Google Shopping.", exc)
@@ -2719,15 +2777,16 @@ def _run_amazon_history_search(
                 location=ts_loc,
                 language=ts_lang,
                 purpose="Encontrar histórico de preços em EUR na Amazon.es (CamelCamelCamel, Keepa, Savemoney) para este produto.",
+                state=state,
             )
             if disable:
                 p_state["disabled"] = True
         elif provider == "tavily":
-            results, disable, err = search_tavily(http, hist_query)
+            results, disable, err = search_tavily(http, hist_query, state=state)
             if disable:
                 p_state["disabled"] = True
         elif provider == "exa":
-            results, disable, err = search_exa(http, hist_query, search_type=exa_search_type)
+            results, disable, err = search_exa(http, hist_query, search_type=exa_search_type, state=state)
             if disable:
                 p_state["disabled"] = True
         elif provider == "ddgs":
@@ -2867,15 +2926,16 @@ def run_web_search(
                         location=ts_loc,
                         language=ts_lang,
                         purpose="Encontrar preços atuais em EUR em lojas online de Portugal e Espanha para comparar o preço habitual de mercado deste produto.",
+                        state=state,
                     )
                     if disable:
                         p_state["disabled"] = True
                 elif provider == "tavily":
-                    results, disable, err = search_tavily(http, query)
+                    results, disable, err = search_tavily(http, query, state=state)
                     if disable:
                         p_state["disabled"] = True
                 elif provider == "exa":
-                    results, disable, err = search_exa(http, query, search_type=exa_search_type)
+                    results, disable, err = search_exa(http, query, search_type=exa_search_type, state=state)
                     if disable:
                         p_state["disabled"] = True
                 elif provider == "ddgs":
@@ -2962,6 +3022,7 @@ def run_web_search(
                 gl=gl,
                 hl=hl,
                 google_domain=g_dom,
+                state=state,
             )
             if disable_serp:
                 serp_state["disabled"] = True
@@ -3138,15 +3199,16 @@ def fetch_review_evidence(
                 location="",
                 language="",
                 purpose="Encontrar análises independentes, opiniões de utilizadores, defeitos crónicos, durabilidade e relação qualidade-preço deste produto e marca.",
+                state=state,
             )
             if disable:
                 p_state["disabled"] = True
         elif provider == "tavily":
-            res, disable, err = search_tavily(http, query)
+            res, disable, err = search_tavily(http, query, state=state)
             if disable:
                 p_state["disabled"] = True
         elif provider == "exa":
-            res, disable, err = search_exa(http, query, search_type=exa_type)
+            res, disable, err = search_exa(http, query, search_type=exa_type, state=state)
             if disable:
                 p_state["disabled"] = True
         elif provider == "ddgs":
@@ -3733,6 +3795,12 @@ def evaluate_deal_with_pool(
             is_amazon_brand=is_amazon_brand,
         )
         if err_kind in ("ok", "other_error"):
+            s1_usage = state.setdefault("stage1_usage", {})
+            if isinstance(s1_usage, dict):
+                m_start = get_model_day_start_ts(model_name)
+                ts_list = [t for t in s1_usage.get(model_name, []) if to_float(t, 0.0) >= m_start]
+                ts_list.append(time.time())
+                s1_usage[model_name] = ts_list
             return verdict, model_name
 
         if err_kind == "daily_exhausted":
@@ -4578,19 +4646,45 @@ def send_watchlist_alert(
 
 def format_status_telegram_html(state: dict, cfg: dict) -> str:
     esc = html.escape
-    lines = ["📊 <b>Estado do Monitor Ofertas</b>", ""]
+    utc_start = get_utc_day_start_ts()
+    prov_errors = prune_search_provider_errors(state.get("search_provider_errors"), day_start_ts=utc_start)
+    prov_keys = {
+        "tinysearch": bool(TINYSEARCH_API_KEY),
+        "tavily": bool(TAVILY_API_KEY),
+        "exa": bool(EXA_API_KEY),
+        "google_shopping": bool(SERPAPI_API_KEY),
+        "ddgs": True,
+    }
 
+    lines = ["📊 <b>Estado do Monitor Ofertas</b>", ""]
     lines.append("<b>Pesquisa (hoje / mês):</b>")
     for prov in ("tinysearch", "tavily", "exa", "google_shopping", "ddgs"):
         t_cnt, m_cnt = get_search_usage_counts(state, prov)
         cap = get_search_provider_cap(prov, cfg)
         if prov == "google_shopping":
-            utc_start = get_utc_day_start_ts()
             serp_today = len([t for t in state.get("serpapi_usage", []) if to_float(t, 0.0) >= utc_start])
             t_cnt = max(t_cnt, serp_today)
             m_cnt = max(m_cnt, t_cnt)
         today_str = f"{t_cnt}/{cap}" if cap > 0 else str(t_cnt)
-        lines.append(f"• <code>{esc(prov)}</code>: {today_str} hoje | {m_cnt} mês")
+
+        status_tag = ""
+        if not prov_keys.get(prov, True):
+            status_tag = " ⚠️ sem chave"
+        elif cap > 0 and t_cnt >= cap:
+            status_tag = " ⛔ teto"
+        elif prov in prov_errors:
+            status_tag = f" ⚠️ {esc(prov_errors[prov]['reason'])}"
+
+        lines.append(f"• <code>{esc(prov)}</code>: {today_str} hoje | {m_cnt} mês{status_tag}")
+
+    exhausted = state.get("exhausted_models") or {}
+    s1_usage = state.get("stage1_usage") or {}
+    lines.extend(["", "<b>Etapa 1 (hoje):</b>"])
+    for m in get_stage1_models(cfg):
+        m_start = get_model_day_start_ts(m)
+        used_s1 = len([t for t in s1_usage.get(m, []) if to_float(t, 0.0) >= m_start])
+        s1_tag = " ⛔ esgotado" if to_float(exhausted.get(m), 0.0) >= m_start else ""
+        lines.append(f"• <code>{esc(m)}</code>: {used_s1} hoje{s1_tag}")
 
     priority_v, standard_v, fallback_v = get_verifier_pools(cfg)
     all_v = list(dict.fromkeys(priority_v + standard_v + fallback_v))
@@ -4599,22 +4693,21 @@ def format_status_telegram_html(state: dict, cfg: dict) -> str:
     fallback_cap = int(cfg.get("fallback_daily_cap", 300))
     groq_cap = int(cfg.get("groq_daily_cap", 150))
     v_usage = state.get("verifier_usage") or {}
-    exhausted = state.get("exhausted_models") or {}
 
     lines.extend(["", "<b>Modelos de auditoria (hoje):</b>"])
     for m in all_v:
         m_start = get_model_day_start_ts(m)
         used = len([t for t in v_usage.get(m, []) if to_float(t, 0.0) >= m_start])
         cap = groq_cap if is_groq_model(m) else (fallback_cap if m in fallback_set else standard_cap)
-        paused = " ⛔ esgotado" if to_float(exhausted.get(m), 0.0) >= m_start else ""
-        lines.append(f"• <code>{esc(m)}</code>: {used}/{cap}{paused}")
-
-    paused_s1 = [
-        m for m in get_stage1_models(cfg)
-        if to_float(exhausted.get(m), 0.0) >= get_model_day_start_ts(m)
-    ]
-    if paused_s1:
-        lines.extend(["", f"<b>Etapa 1 em pausa hoje:</b> {', '.join(esc(m) for m in paused_s1)}"])
+        if is_groq_model(m) and not GROQ_API_KEY:
+            tag = " ⚠️ sem chave"
+        elif to_float(exhausted.get(m), 0.0) >= m_start:
+            tag = " ⛔ esgotado"
+        elif cap > 0 and used >= cap:
+            tag = " ⛔ teto"
+        else:
+            tag = ""
+        lines.append(f"• <code>{esc(m)}</code>: {used}/{cap}{tag}")
 
     lines.extend(
         [
@@ -5094,11 +5187,12 @@ def _verify_alternative_price(
                 location=ts_loc,
                 language=ts_lang,
                 purpose="Encontrar o preço atual em EUR e link de loja online em Portugal ou Espanha para este produto alternativo.",
+                state=state,
             )
             if disable:
                 p_state["disabled"] = True
         elif provider == "tavily":
-            results, disable, err = search_tavily(http, clean_q)
+            results, disable, err = search_tavily(http, clean_q, state=state)
             if disable:
                 p_state["disabled"] = True
         elif provider == "ddgs":
@@ -5832,9 +5926,11 @@ def main() -> None:
                 "evaluated_items": {},
                 "evaluated_fingerprints": [],
                 "pending_verify": {},
+                "stage1_usage": {},
                 "verifier_usage": {},
                 "serpapi_usage": [],
                 "search_usage": {},
+                "search_provider_errors": {},
                 "channel_price_history": {},
                 "dynamic_excludes": [],
                 "watchlist": [],
@@ -5938,10 +6034,25 @@ def main() -> None:
             if isinstance(raw_serp_usage, list)
             else []
         )
+        raw_s1_usage = state.get("stage1_usage")
+        stage1_usage = (
+            {
+                m: [t for t in ts_list if to_float(t, 0.0) >= get_model_day_start_ts(m)]
+                for m, ts_list in raw_s1_usage.items()
+                if isinstance(ts_list, list)
+            }
+            if isinstance(raw_s1_usage, dict)
+            else {}
+        )
+        state["stage1_usage"] = stage1_usage
         state["verifier_usage"] = verifier_usage
         state["serpapi_usage"] = serpapi_usage
         history_days = int(cfg.get("channel_history_days", DEFAULT_CHANNEL_HISTORY_DAYS) or DEFAULT_CHANNEL_HISTORY_DAYS)
         state["search_usage"] = prune_search_usage(state.get("search_usage"))
+        state["search_provider_errors"] = prune_search_provider_errors(
+            state.get("search_provider_errors"),
+            day_start_ts=utc_day_start,
+        )
         state["channel_price_history"] = prune_channel_price_history(
             state.get("channel_price_history"),
             max_days=history_days,
