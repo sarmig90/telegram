@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286351",
-    "bilbiamtengarsada/286352",
-    "bilbiamtengarsada/286353",
     "bilbiamtengarsada/286354",
     "bilbiamtengarsada/286355",
     "bilbiamtengarsada/286356",
@@ -2005,11 +2002,12 @@
     "bilbiamtengarsada/287370",
     "descontosAinanas/181854",
     "descontosAinanas/181855",
-    "chollometro/90618"
+    "chollometro/90618",
+    "descontosAinanas/181856",
+    "descontosAinanas/181857",
+    "descontosAinanas/181858"
   ],
   "alerted_items": {
-    "asin:B0GR5CF79Z": 1796936745.0668488,
-    "asin:B08C974HPW": 1796936849.0584033,
     "asin:B0DQ1QLL9J": 1796937348.8460975,
     "asin:B0DSZJMWN3": 1796939150.3204653,
     "asin:B09QT2C1BL": 1796943360.7636058,
@@ -2212,9 +2210,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0GR5CF79Z": 1796936740.9722009,
-    "asin:B0C6FB258Y": 1796936829.8300323,
-    "asin:B08C974HPW": 1796936845.274084,
     "asin:B08H1D1CZG": 1796937037.9450161,
     "asin:B0DQ1QLL9J": 1796937345.9878724,
     "asin:B0G13VDJ7D": 1796939139.5761485,
@@ -2966,27 +2961,13 @@
     "asin:B07L3DG8DK": {
       "ts": 1797022535,
       "price": 17.28
+    },
+    "asin:B07KBJSSZM": {
+      "ts": 1797023446,
+      "price": 13.03
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "lacoste",
-        "lisbon",
-        "collection",
-        "relogio",
-        "quartzo",
-        "tres",
-        "ponteiros",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": null,
-      "ts": 1796937345.9878747,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287043"
-    },
     {
       "tokens": [
         "conjunto",
@@ -13040,6 +13021,28 @@
       "ts": 1797022535.4743984,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287369"
+    },
+    {
+      "tokens": [
+        "papel",
+        "higienico",
+        "jumbo",
+        "renovagreen",
+        "pack",
+        "12",
+        "rolos",
+        "folhas",
+        "120",
+        "metros"
+      ],
+      "codes": [
+        "120"
+      ],
+      "strong_codes": [],
+      "price": 13.03,
+      "ts": 1797023446.3239567,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181858"
     }
   ],
   "pending_verify": {},
@@ -13168,40 +13171,6 @@
     "gemini-3.8-flash": 1796998025.268667
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "fagor",
-        "mealmate",
-        "one",
-        "comedouro",
-        "automatico",
-        "programavel"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 34.99,
-      "ts": 1796936745.0668488,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287040",
-      "produto": "Fagor MealMate One Comedouro automático programável 4 L (1 un.)"
-    },
-    {
-      "tokens": [
-        "timex",
-        "t80",
-        "unissexo",
-        "1x"
-      ],
-      "codes": [
-        "t80"
-      ],
-      "strong_codes": [],
-      "price": 38.26,
-      "ts": 1796936849.0584033,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181675",
-      "produto": "Timex T80 unissexo 1x"
-    },
     {
       "tokens": [
         "lacoste",
@@ -15796,7 +15765,7 @@
     },
     "tinysearch": {
       "2026-12-10": 186,
-      "2026-12-11": 639
+      "2026-12-11": 640
     },
     "google_shopping": {
       "2026-12-11": 8
@@ -17240,24 +17209,18 @@
         "p": 17.28,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B07KBJSSZM": [
+      {
+        "ts": 1797023446,
+        "p": 13.03,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797020463,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287349",
-      "produto": "CubicFun Touch & Go Dino Dinossauro Musical Interativo",
-      "promo": 18.89,
-      "market": 19.54,
-      "disc": 3,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto apenas se encontra listado na Amazon, não havendo histórico de preços verificado nem retalhistas independentes suficientes para validar uma poupança…",
-      "url": "https://www.amazon.es/dp/B082G4QRKL"
-    },
     {
       "ts": 1797020477,
       "channel": "Dezcontos.pt",
@@ -17439,6 +17402,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um preço total de 17,28€ para 96 rolos (0,18€/rolo) recorrendo ao Subscreva e Poupe. Embora exista apenas uma fonte externa de comparação di…",
       "url": "https://www.amazon.es/dp/B07L3DG8DK"
+    },
+    {
+      "ts": 1797023446,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181858",
+      "produto": "Papel higiénico Jumbo Renovagreen, pack de 12 rolos (120 metros)",
+      "promo": 13.03,
+      "market": 15.94,
+      "disc": 18,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um preço de 13,03€ com Subscreva e Poupe, mas existe apenas uma fonte de mercado independente verificada para esta versão específica de 120m…",
+      "url": "https://www.amazon.es/dp/B07KBJSSZM"
     }
   ],
   "stage1_usage": {
@@ -17477,7 +17453,8 @@
       1797021994.9643447,
       1797022112.635548,
       1797022244.3722508,
-      1797022535.4743783
+      1797022535.4743783,
+      1797023446.323939
     ]
   },
   "search_provider_errors": {
