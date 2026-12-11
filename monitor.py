@@ -546,7 +546,7 @@ def get_search_usage_counts(state: dict | None, provider: str) -> tuple[int, int
 
 
 def increment_search_usage(state: dict | None, provider: str) -> tuple[int, int]:
-    if not isinstance(state, dict) or provider not in ("tinysearch", "tavily", "exa", "google_shopping"):
+    if not isinstance(state, dict) or provider not in ("tinysearch", "tavily", "exa", "ddgs", "google_shopping"):
         return 0, 0
     usage = state.setdefault("search_usage", {})
     if not isinstance(usage, dict):
@@ -2300,6 +2300,65 @@ def get_store_links(search_meta: dict | None, max_links: int = 5) -> list[dict]:
     return out
 
 
+def _merge_enriched_results(
+    base: list[dict],
+    incoming: list[dict],
+    max_items: int = 12,
+    prefer_incoming_order: bool = False,
+) -> list[dict]:
+    items = (list(incoming) + list(base)) if prefer_incoming_order else (list(base) + list(incoming))
+    by_key: dict[str, dict] = {}
+    order: list[str] = []
+
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        raw_href = str(item.get("href") or "").strip()
+        canon_url = unwrap_direct_store_url(raw_href) or raw_href
+        shop_store = str(item.get("shopping_store") or "").strip()
+        if canon_url:
+            key = f"url:{canon_url.lower()}"
+        elif shop_store:
+            key = f"shop:{normalize_store_name(shop_store)}:{item.get('page_price') or ''}"
+        else:
+            key = f"title:{normalize_text(str(item.get('title') or ''))[:80]}"
+
+        prev = by_key.get(key)
+        if prev is None:
+            by_key[key] = item
+            order.append(key)
+        else:
+            prev_has_p = bool(prev.get("page_price") or prev.get("has_text_price"))
+            cur_has_p = bool(item.get("page_price") or item.get("has_text_price"))
+            if (cur_has_p and not prev_has_p) or (item.get("page_price") and not prev.get("page_price")):
+                by_key[key] = item
+
+    deduped = [by_key[k] for k in order]
+
+    def _rank(r: dict) -> int:
+        has_p = bool(r.get("page_price") or r.get("has_text_price"))
+        shop_store = str(r.get("shopping_store") or "").strip()
+        if shop_store and has_p:
+            st = normalize_store_name(shop_store)
+            return 2 if is_plain_amazon_store_name(st) else 1
+        href = str(r.get("href") or "")
+        if has_p and is_amazon_history_domain(href):
+            return 0
+        if has_p and is_independent_retailer_domain(href):
+            return 1
+        if has_p:
+            return 2
+        return 3
+
+    if prefer_incoming_order:
+        priced = [r for r in deduped if r.get("page_price") or r.get("has_text_price")]
+        unpriced = [r for r in deduped if not (r.get("page_price") or r.get("has_text_price"))]
+        return (priced + unpriced)[:max_items]
+
+    deduped.sort(key=_rank)
+    return deduped[:max_items]
+
+
 def _format_compact_evidence(enriched: list[dict], header_line: str) -> str:
     compact_lines: list[str] = [header_line]
     priced_added = 0
@@ -2451,8 +2510,10 @@ def _run_amazon_history_search(
         if err:
             continue
 
+        if provider not in search_stats.setdefault("sources", []):
+            search_stats["sources"].append(provider)
         usage_tag = ""
-        if provider in ("tinysearch", "tavily", "exa"):
+        if provider in ("tinysearch", "tavily", "exa", "ddgs"):
             t_cnt, m_cnt = increment_search_usage(state, provider)
             badge = format_provider_usage_badge(provider, t_cnt, m_cnt, cap)
             if badge:
@@ -2524,12 +2585,18 @@ def run_web_search(
             ddgs_queries.append(asin_query)
 
     providers = search_providers or ["tinysearch", "tavily", "exa", "ddgs"]
-    chosen: tuple[list[dict], str, str, int, int] | None = None
-    best_unpriced: tuple[list[dict], str, str, int, int] | None = None
+    cfg_min_indep = max(1, int((cfg or {}).get("search_min_independent_domains", 2) or 2))
+    target_indep = 1 if is_amazon_brand else cfg_min_indep
+    enriched: list[dict] = []
+    compact = ""
+    jsonld_hits = 0
     had_any_error = False
     any_clean_response = False
+    indep_cnt, hist_cnt, amz_cnt = 0, 0, 0
+    rel_indep_cnt = 0
 
     if primary_query:
+        enough_evidence = False
         for provider in providers:
             p_state = provider_state.setdefault(provider, {"disabled": False})
             if p_state.get("disabled"):
@@ -2580,8 +2647,10 @@ def run_web_search(
                     break
 
                 any_clean_response = True
+                if provider not in search_stats["sources"]:
+                    search_stats["sources"].append(provider)
                 usage_tag = ""
-                if provider in ("tinysearch", "tavily", "exa"):
+                if provider in ("tinysearch", "tavily", "exa", "ddgs"):
                     t_cnt, m_cnt = increment_search_usage(state, provider)
                     badge = format_provider_usage_badge(provider, t_cnt, m_cnt, cap)
                     if badge:
@@ -2592,40 +2661,39 @@ def run_web_search(
                     log.info("Pesquisa web [%s] '%s' -> 0 resultados%s", provider, query, usage_tag)
                     continue
 
-                enriched, compact, priced_count, jsonld_hits = _enrich_search_results(
+                prov_enriched, _prov_compact, priced_count, prov_jsonld_hits = _enrich_search_results(
                     http, results, provider, query
                 )
+                jsonld_hits += prov_jsonld_hits
+                enriched = _merge_enriched_results(enriched, prov_enriched, max_items=12)
+                indep_cnt, hist_cnt, amz_cnt = classify_evidence_domains(enriched)
+                rel_indep_cnt = count_relevant_independent_domains(enriched, primary_query)
+                qual_indep = min(indep_cnt, rel_indep_cnt)
                 log.info(
-                    "Pesquisa web [%s] '%s' -> %d resultados (%d com preço)%s",
+                    "Pesquisa web [%s] '%s' -> %d resultados (%d com preço | acumulado: %d/%d lojas indep. relevantes)%s",
                     provider,
                     query,
-                    len(enriched),
+                    len(prov_enriched),
                     priced_count,
+                    qual_indep,
+                    target_indep,
                     usage_tag,
                 )
-                if priced_count >= 1:
-                    chosen = (enriched, compact, provider, priced_count, jsonld_hits)
+                if qual_indep >= target_indep or (is_amazon_brand and hist_cnt >= 1):
+                    enough_evidence = True
                     break
-                if best_unpriced is None:
-                    best_unpriced = (enriched, compact, provider, priced_count, jsonld_hits)
 
-            if chosen is not None:
+            if enough_evidence:
                 break
 
-    final_pick = chosen or best_unpriced
-    enriched: list[dict] = []
-    compact = ""
-    jsonld_hits = 0
-    if final_pick:
-        enriched, compact, source, _priced, jsonld_hits = final_pick
-        if source not in search_stats["sources"]:
-            search_stats["sources"].append(source)
-
-    indep_cnt, hist_cnt, amz_cnt = classify_evidence_domains(enriched)
-    rel_indep_cnt = count_relevant_independent_domains(enriched, primary_query)
+    if enriched:
+        header = f"Q1 [{', '.join(search_stats['sources'])}]: {search_stats['queries'][-1]}"
+        compact = _format_compact_evidence(enriched, header)
+        indep_cnt, hist_cnt, amz_cnt = classify_evidence_domains(enriched)
+        rel_indep_cnt = count_relevant_independent_domains(enriched, primary_query)
 
     serp_state = provider_state.setdefault("serpapi", {"disabled": not bool(SERPAPI_API_KEY)})
-    if allow_serpapi and min(indep_cnt, rel_indep_cnt) < 2 and primary_query and not serp_state.get("disabled"):
+    if allow_serpapi and min(indep_cnt, rel_indep_cnt) < target_indep and primary_query and not serp_state.get("disabled"):
         serp_cap = int((cfg or {}).get("serpapi_daily_cap", 8))
         utc_day_start = get_utc_day_start_ts()
         serp_usage = (
@@ -2672,19 +2740,13 @@ def run_web_search(
                     gs_badge or f"{len(serp_usage)}/{serp_cap} hoje",
                     ", cache" if was_cached else "",
                 )
-                if shop_enriched:
-                    merged: list[dict] = list(shop_enriched)
-                    seen_urls = {str(x.get("href", "")).strip() for x in merged if x.get("href")}
-                    for item in enriched:
-                        u = str(item.get("href", "")).strip()
-                        if u and u in seen_urls:
-                            continue
-                        if u:
-                            seen_urls.add(u)
-                        merged.append(item)
-                    enriched = merged[:10]
+                if (not was_cached) or shop_enriched:
                     if "google_shopping" not in search_stats["sources"]:
                         search_stats["sources"].append("google_shopping")
+                if shop_enriched:
+                    enriched = _merge_enriched_results(
+                        enriched, shop_enriched, max_items=12, prefer_incoming_order=True
+                    )
                     header = f"Q1 [{', '.join(search_stats['sources'])}]: {shop_query}"
                     compact = _format_compact_evidence(enriched, header)
                     indep_cnt, hist_cnt, amz_cnt = classify_evidence_domains(enriched)
@@ -2707,16 +2769,9 @@ def run_web_search(
                 http, hist_query, provider_state, providers, exa_search_type, search_stats, state=state, cfg=cfg
             )
             if hist_enriched:
-                seen_urls: set[str] = set()
-                merged: list[dict] = []
-                for item in hist_enriched + enriched:
-                    u = str(item.get("href", "")).strip()
-                    if u and u in seen_urls:
-                        continue
-                    if u:
-                        seen_urls.add(u)
-                    merged.append(item)
-                enriched = merged[:10]
+                enriched = _merge_enriched_results(
+                    enriched, hist_enriched, max_items=12, prefer_incoming_order=True
+                )
                 jsonld_hits += hist_jsonld
                 if hist_source and hist_source not in search_stats["sources"]:
                     search_stats["sources"].append(hist_source)
@@ -2858,11 +2913,18 @@ def fetch_review_evidence(
             continue
 
         usage_tag = ""
-        if provider in ("tinysearch", "tavily", "exa"):
+        badge = ""
+        if provider in ("tinysearch", "tavily", "exa", "ddgs"):
             t_cnt, m_cnt = increment_search_usage(state, provider)
             badge = format_provider_usage_badge(provider, t_cnt, m_cnt, cap)
             if badge:
                 usage_tag = f" [{badge}]"
+        s_meta = cand.get("search_meta")
+        if isinstance(s_meta, dict):
+            if provider not in s_meta.setdefault("sources", []):
+                s_meta["sources"].append(provider)
+            if badge:
+                s_meta.setdefault("source_usage", {})[provider] = badge
 
         filtered = []
         for r in res:
