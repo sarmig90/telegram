@@ -95,11 +95,25 @@ jobs:
               rem.get("seen_ids", []) + loc.get("seen_ids", [])
           ))[-2000:]
 
-          for k in ("alerted_items", "evaluated_items", "exhausted_models"):
+          def _entry_ts(val):
+              if isinstance(val, dict):
+                  return float(val.get("ts", 0) or 0)
+              try:
+                  return float(val or 0)
+              except (TypeError, ValueError):
+                  return 0.0
+
+          for k in ("alerted_items", "evaluated_items"):
               d = dict(rem.get(k, {}))
-              for item_k, ts in loc.get(k, {}).items():
-                  d[item_k] = max(d.get(item_k, 0), ts)
+              for item_k, val in loc.get(k, {}).items():
+                  if item_k not in d or _entry_ts(val) >= _entry_ts(d[item_k]):
+                      d[item_k] = val
               merged[k] = d
+
+          d_ex = dict(rem.get("exhausted_models", {}))
+          for item_k, ts in loc.get("exhausted_models", {}).items():
+              d_ex[item_k] = max(_entry_ts(d_ex.get(item_k, 0)), _entry_ts(ts))
+          merged["exhausted_models"] = d_ex
 
           for fp_field in ("evaluated_fingerprints", "alerted_fingerprints"):
               fps_by_key = {}
@@ -162,10 +176,32 @@ jobs:
               c_hist = {k: c_hist[k] for k in keep_k}
           merged["channel_price_history"] = c_hist
 
-          merged["tg_update_offset"] = max(
-              int(rem.get("tg_update_offset", 0) or 0),
-              int(loc.get("tg_update_offset", 0) or 0),
-          )
+          rem_off = int(rem.get("tg_update_offset", 0) or 0)
+          loc_off = int(loc.get("tg_update_offset", 0) or 0)
+          merged["tg_update_offset"] = max(rem_off, loc_off)
+
+          if loc_off >= rem_off:
+              if isinstance(loc.get("dynamic_excludes"), list):
+                  merged["dynamic_excludes"] = loc["dynamic_excludes"][:100]
+              if isinstance(loc.get("watchlist"), list):
+                  merged["watchlist"] = loc["watchlist"][:50]
+          else:
+              if isinstance(rem.get("dynamic_excludes"), list):
+                  merged["dynamic_excludes"] = rem["dynamic_excludes"][:100]
+              if isinstance(rem.get("watchlist"), list):
+                  merged["watchlist"] = rem["watchlist"][:50]
+
+          rej_by_key = {}
+          for r in (rem.get("recent_rejections") or []) + (loc.get("recent_rejections") or []):
+              if not isinstance(r, dict):
+                  continue
+              rk = f"{r.get('post_id') or r.get('produto')}:{int(float(r.get('ts', 0) or 0)) // 60}"
+              prev = rej_by_key.get(rk)
+              if prev is None or float(r.get("ts", 0) or 0) >= float(prev.get("ts", 0) or 0):
+                  rej_by_key[rk] = r
+          merged["recent_rejections"] = sorted(
+              rej_by_key.values(), key=lambda x: float(x.get("ts", 0) or 0)
+          )[-15:]
 
           Path("seen.json").write_text(
               json.dumps(merged, indent=2, ensure_ascii=False) + "\n",
