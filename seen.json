@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/304872",
     "portugalgeek/304873",
     "portugalgeek/304874",
     "portugalgeek/304875",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/181860",
     "descontosAinanas/181861",
     "descontosAinanas/181862",
-    "chollometro/90619"
+    "chollometro/90619",
+    "descontosAinanas/181863"
   ],
   "alerted_items": {
     "asin:B0DSZJMWN3": 1796939150.3204653,
@@ -2966,29 +2966,13 @@
     "asin:B09QM9V1LQ": {
       "ts": 1797024336,
       "price": 22.78
+    },
+    "asin:B001AMGEIO": {
+      "ts": 1797024655,
+      "price": 8.12
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "brinquedo",
-        "banho",
-        "robo",
-        "alive",
-        "junior",
-        "baby",
-        "shark",
-        "zuru",
-        "canta",
-        "famosa"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 13.2,
-      "ts": 1796940663.9062514,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181694"
-    },
     {
       "tokens": [
         "blaupunkt",
@@ -13037,6 +13021,24 @@
       "ts": 1797024336.6074917,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/181860"
+    },
+    {
+      "tokens": [
+        "pack",
+        "puzzles",
+        "madeira",
+        "educa",
+        "animal",
+        "friends",
+        "50",
+        "pecas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 8.12,
+      "ts": 1797024655.6737144,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181863"
     }
   ],
   "pending_verify": {},
@@ -15739,7 +15741,7 @@
     },
     "tinysearch": {
       "2026-12-10": 186,
-      "2026-12-11": 641
+      "2026-12-11": 642
     },
     "google_shopping": {
       "2026-12-11": 8
@@ -17197,24 +17199,18 @@
         "p": 22.78,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B001AMGEIO": [
+      {
+        "ts": 1797024655,
+        "p": 8.12,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797020745,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287351",
-      "produto": "Hot Wheels City Conjunto de Brincadeira Croc Pizza Attack com carro (JHL93) - 1 un.",
-      "promo": 19.0,
-      "market": 22.21,
-      "disc": 14,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O conjunto Hot Wheels Croc Pizza Attack está disponível na Amazon por 19,00€, abaixo da referência de mercado de 22,21€ encontrada em retalhistas online. [Bloq…",
-      "url": "https://www.amazon.es/dp/B0G1V2SRD3"
-    },
     {
       "ts": 1797020756,
       "channel": "Dezcontos.pt",
@@ -17396,6 +17392,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar de o preço promocional parecer atrativo, a oferta carece de histórico de preço verificado na Amazon e não existem dados suficientes de preços de mercado…",
       "url": "https://www.amazon.es/dp/B09QM9V1LQ"
+    },
+    {
+      "ts": 1797024655,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181863",
+      "produto": "Educa, Pack de 2 Puzzles de Madeira Animal Friends (Disney) 2x50 peças",
+      "promo": 8.12,
+      "market": 13.99,
+      "disc": 42,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 8,12 € fica abaixo da mediana de mercado encontrada (10,75 €), mas existe uma loja concorrente a vender por 7,50 €, tornando o desconto…",
+      "url": "https://www.amazon.es/dp/B001AMGEIO"
     }
   ],
   "stage1_usage": {
@@ -17436,7 +17445,8 @@
       1797022244.3722508,
       1797022535.4743783,
       1797023446.323939,
-      1797024336.6074743
+      1797024336.6074743,
+      1797024655.6736956
     ]
   },
   "search_provider_errors": {
