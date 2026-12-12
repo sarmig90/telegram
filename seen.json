@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181425",
     "descontosAinanas/181426",
     "descontosAinanas/181427",
     "descontosAinanas/181428",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/287544",
     "bilbiamtengarsada/287545",
     "bilbiamtengarsada/287546",
-    "bilbiamtengarsada/287547"
+    "bilbiamtengarsada/287547",
+    "chollometro/90647"
   ],
   "alerted_items": {
     "asin:B0G7M35GFN": 1797007571.368807,
@@ -3607,6 +3607,10 @@
     "asin:B003BKFSFI": {
       "ts": 1797091876,
       "price": 3.92
+    },
+    "url:chollometro.com/ofertas/sony-sel70350g-objetivo-70-350-mm-f45-63-g-superteleobjetivo-zoom-aps-c-con-oss-2113425": {
+      "ts": 1797092739,
+      "price": 566.5
     }
   },
   "evaluated_fingerprints": [
@@ -10555,6 +10559,34 @@
       "ts": 1797091876.716411,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287546"
+    },
+    {
+      "tokens": [
+        "sony",
+        "sel70350g",
+        "objetivo",
+        "70-350",
+        "mm",
+        "f4.5-6.3",
+        "superteleobjetivo",
+        "zoom",
+        "aps-c",
+        "oss"
+      ],
+      "codes": [
+        "sel70350g",
+        "70-350",
+        "f4.5-6.3"
+      ],
+      "strong_codes": [
+        "sel70350g",
+        "70-350",
+        "f4.5-6.3"
+      ],
+      "price": 566.5,
+      "ts": 1797092739.5077784,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90647"
     }
   ],
   "pending_verify": {},
@@ -12718,12 +12750,12 @@
     "exa": {
       "2026-12-10": 89,
       "2026-12-11": 45,
-      "2026-12-12": 36
+      "2026-12-12": 37
     },
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 278
+      "2026-12-12": 279
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15663,24 +15695,18 @@
         "p": 3.92,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "url:chollometro.com/ofertas/sony-sel70350g-objetivo-70-350-mm-f45-63-g-superteleobjetivo-zoom-aps-c-con-oss-2113425": [
+      {
+        "ts": 1797092739,
+        "p": 566.5,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797090409,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287517",
-      "produto": "AMICHI Porta-moedas pequeno preto para mulher, 1 unidade",
-      "promo": 6.61,
-      "market": 24.95,
-      "disc": 74,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Existe apenas uma única loja desconhecida como referência externa, sem histórico de preços na Amazon ou comparadores consolidados, não cumprindo os critérios m…",
-      "url": "https://www.amazon.es/dp/B0H8YVTDX3"
-    },
     {
       "ts": 1797090643,
       "channel": "Dezcontos.pt",
@@ -15862,6 +15888,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 3,92€ fica ligeiramente abaixo da média de mercado (4,69€), traduzindo-se num desconto real de 16%, o que não atinge o limiar de 25% nec…",
       "url": "https://www.amazon.es/dp/B003BKFSFI"
+    },
+    {
+      "ts": 1797092739,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90647",
+      "produto": "Sony SEL70350G, Objetivo 70-350 mm F4.5-6.3 G Superteleobjetivo zoom APS-C (1 unidade)",
+      "promo": 566.5,
+      "market": 680.52,
+      "disc": 17,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 566.50€ fica abaixo da mediana de mercado e representa um desconto real de 21% face ao concorrente mais próximo em Portugal (PcComponent…",
+      "url": "https://www.chollometro.com/ofertas/sony-sel70350g-objetivo-70-350-mm-f45-63-g-superteleobjetivo-zoom-aps-c-con-oss-2113425?utm_source=telegram&utm_medium=social&utm_content=chollometro"
     }
   ],
   "stage1_usage": {
@@ -16031,7 +16070,8 @@
       1797091844.4152284,
       1797091857.2001328,
       1797091867.0295122,
-      1797091876.7163916
+      1797091876.7163916,
+      1797092739.5077586
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
@@ -16048,7 +16088,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797091541,
+      "ts": 1797092733,
       "reason": "erro 432"
     }
   }
