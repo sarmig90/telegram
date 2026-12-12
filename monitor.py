@@ -169,13 +169,15 @@ UNIT_PRICE_TEASER_RE = re.compile(
 REJECTION_JUSTIFICATION_RE = re.compile(
     r"\b(?:"
     r"rejeitad[oa]|descartad[oa]|"
-    r"n[ãa]o\s+(?:compensa|vale\s+a\s+pena|justifica|[ée]\s+um|se\s+trata\s+de|representa|cumpre|atinge|h[áa]\s+desconto)|"
+    r"n[ãa]o\s+(?:compensa|vale\s+a\s+pena|justifica|[ée]\s+um|se\s+trata\s+de|representa|cumpre|atinge|h[áa]\s+desconto|foi\s+poss[íi]vel|h[áa]\s+(?:evid[êe]ncia|refer[êe]ncia|dados|hist[óo]rico))|"
     r"em\s+linha\s+com\s+o\s+mercado|ao\s+pre[çc]o\s+normal|sem\s+desconto\s+real|"
     r"abaixo\s+do\s+limiar|desconto\s+(?:real\s+)?(?:insuficiente|reduzido|baixo|irris[óo]rio)|"
     r"marca\s+(?:gen[ée]rica|pr[óo]pria|desconhecida)|dropshipping|"
     r"modelo\s+diferente|vers[ãa]o\s+(?:diferente|superior|inferior)|produto\s+diferente|"
     r"pvpr\s+inflacionad|cup[ãa]o\s+falso|recondicionad|segunda\s+m[ãa]o|esgotad[oa]|"
-    r"sem\s+refer[êe]ncia|evid[êe]ncia\s+insuficiente|confian[çc]a\s+baixa"
+    r"sem\s+refer[êe]ncia|evid[êe]ncia\s+insuficiente|confian[çc]a\s+baixa|"
+    r"carece\s+de|falta(?:m)?\s+(?:de\s+)?(?:evid[êe]ncia|refer[êe]ncia|hist[óo]rico|dados|fontes)|"
+    r"incerteza|duvidos[oa]|apenas\s+(?:uma|1)\s+(?:loja|fonte)"
     r")\b",
     re.IGNORECASE,
 )
@@ -3338,10 +3340,20 @@ def format_evidence_for_model(
     return (header + "\n".join(lines))[:max_chars]
 
 
+def to_bool(val) -> bool:
+    if isinstance(val, bool):
+        return val
+    if isinstance(val, (int, float)):
+        return val != 0
+    if isinstance(val, str):
+        return val.strip().lower() in ("true", "1", "sim", "yes")
+    return False
+
+
 def should_notify(verdict: dict, cfg: dict) -> bool:
-    if not verdict.get("imperdivel"):
+    if not to_bool(verdict.get("imperdivel")):
         return False
-    if str(verdict.get("confianca", "")).lower() != "alta":
+    if str(verdict.get("confianca", "")).strip().lower() != "alta":
         return False
 
     promo = to_float(verdict.get("preco_promo_eur"))
@@ -3418,6 +3430,60 @@ def passes_amazon_reference_gate(audited: dict, cand: dict) -> bool:
             ).strip()
             return False
 
+    return True
+
+
+def reconcile_audited_verdict(audited: dict, cand: dict, cfg: dict) -> bool:
+    """Recupera contradições óbvias da 2.ª auditoria (ex.: 4 retalhistas, -31%, justificação positiva, mas confianca='baixa')."""
+    if not isinstance(audited, dict) or not isinstance(cand, dict):
+        return False
+    if normalize_quality_rating(audited.get("valor_compra")) == "baixo":
+        return False
+    if should_notify(audited, cfg):
+        return False
+    if (cand.get("stage1_verdict") or {}).get("watchlist_only"):
+        return False
+
+    just_text = str(audited.get("justificacao") or "").strip()
+    if not just_text or REJECTION_JUSTIFICATION_RE.search(just_text):
+        return False
+
+    fontes_text = str(audited.get("fontes") or "").strip()
+    if not fontes_text:
+        return False
+
+    search_meta = cand.get("search_meta") or {}
+    indep_cnt = int(search_meta.get("independent_priced_domains", 0) or 0)
+    has_hist = bool(search_meta.get("has_amazon_history"))
+    strong_signal = bool(cand.get("strong_signal"))
+    min_sources = (
+        int(cfg.get("strong_signal_min_market_sources", 1))
+        if strong_signal
+        else int(cfg.get("min_market_sources", 2))
+    )
+    if indep_cnt < min_sources and not (has_hist and min_sources <= 1):
+        return False
+
+    probe = dict(audited)
+    probe["imperdivel"] = True
+    probe["confianca"] = "alta"
+    if not should_notify(probe, cfg):
+        return False
+    if not passes_amazon_reference_gate(probe, cand):
+        return False
+
+    audited["imperdivel"] = True
+    audited["confianca"] = "alta"
+    audited["poupanca_eur"] = probe["poupanca_eur"]
+    audited["desconto_real_pct"] = probe["desconto_real_pct"]
+    audited["recovered_stage2_contradiction"] = True
+    log.info(
+        "[%s] Contradição recuperada na 2.ª auditoria (%d lojas indep., -%s%%): %s",
+        cand.get("channel_name", "?"),
+        indep_cnt,
+        probe.get("desconto_real_pct", "?"),
+        audited.get("produto", "?"),
+    )
     return True
 
 
@@ -3600,15 +3666,23 @@ def evaluate_deal_single(
         final_url, asin, post.get("text", "")
     )
     has_amz_hist = bool(search_meta.get("has_amazon_history"))
+    indep_priced_cnt = int(search_meta.get("independent_priced_domains", 0) or 0)
     banner_parts = []
     if strong_signal:
         banner_parts.append(
             f"Sinal forte detetado no post (erro/bug/mínimo): SIM | Marca própria Amazon: {'SIM' if is_amazon_brand else 'NÃO'}"
         )
     if is_amz_deal:
-        banner_parts.append(
-            f"Oferta Amazon: SIM | Histórico de preço Amazon verificado na evidência: {'SIM' if has_amz_hist else 'NÃO'}"
-        )
+        if indep_priced_cnt >= min_sources:
+            banner_parts.append(
+                f"Oferta Amazon: SIM | Retalhistas independentes com preço na evidência: {indep_priced_cnt} "
+                "(histórico Amazon dispensável — compara diretamente contra os retalhistas independentes)"
+            )
+        else:
+            banner_parts.append(
+                f"Oferta Amazon: SIM | Retalhistas independentes na evidência: {indep_priced_cnt} | "
+                f"Histórico de preço Amazon verificado na evidência: {'SIM' if has_amz_hist else 'NÃO'}"
+            )
     signal_banner = ("\n".join(banner_parts) + "\n") if banner_parts else ""
 
     prompt = f"""Atua como analista de preços rigoroso e cético para o mercado português (Amazon.es e retalho em Portugal). A publicação pode estar em português ou espanhol; responde sempre em português de Portugal.
@@ -3631,7 +3705,7 @@ Protocolo obrigatório de auditoria:
 2. Validação da marca e dos preços externos (`precos_mercado_encontrados`):
 {brand_rule}
    - É PROIBIDO usar o PVPR/PVP/preço riscado do post como referência de mercado.
-   - REGRA AMAZON OBRIGATÓRIA: em ofertas da Amazon, é PROIBIDO usar o preço atual/base/habitual da própria Amazon (ex.: "Amazon.es") como referência em `precos_mercado_encontrados`. Quando a Amazon for a única loja onde o produto existe, SÓ podes aprovar se existir histórico de preço real verificado na evidência (CamelCamelCamel, Keepa, Savemoney ou Hagglezon) — se não existir histórico verificado nem retalhistas independentes, define obrigatoriamente `confianca`: "baixa" e `imperdivel`: false.
+   - REGRA AMAZON OBRIGATÓRIA: em ofertas da Amazon, é PROIBIDO usar o preço atual/base/habitual da própria Amazon (ex.: "Amazon.es") como referência em `precos_mercado_encontrados`. Se existirem >= {min_sources} retalhistas independentes válidos na evidência para o mesmo produto, aprova normalmente com base nesses retalhistas (NÃO exijas histórico Amazon nem reduzas `confianca` para `"baixa"` nesse caso). SÓ exijas histórico de preço verificado na evidência (CamelCamelCamel, Keepa, Savemoney ou Hagglezon) quando NÃO existirem retalhistas independentes suficientes — se faltarem ambos, define obrigatoriamente `confianca`: "baixa" e `imperdivel`: false.
    - Normalização obrigatória de quantidade: cada `preco_eur` em `precos_mercado_encontrados` TEM de corresponder exatamente à MESMA quantidade/volume total usada em `preco_promo_eur` (ex.: se a oferta obriga a comprar 2 unidades e a loja externa vende 1 unidade a 18 EUR, regista 36.0 EUR e indica "2x 18 EUR" em `fontes`).
    - Em consumíveis/perfumes/alimentação, valida o preço por unidade/litro/kg/dose face a formatos normais em Portugal.
 3. Decisão final (critério estritamente percentual):
@@ -3640,13 +3714,13 @@ Protocolo obrigatório de auditoria:
    - Define "imperdivel": true APENAS se o preço for <= {max_price} EUR e cumprir uma destas vias face à mediana dos preços encontrados:
      a) desconto real >= {min_disc}%;
      b) mínimo histórico genuíno E desconto real >= {hist_low_min_disc}%.
-   - Coerência obrigatória: se "confianca" for "alta" e o desconto calculado cumprir a via (a) ou (b) sem motivo de rejeição, define obrigatoriamente "imperdivel": true (não deixes o valor false do exemplo abaixo).
+   - Coerência obrigatória: se existirem >= {min_sources} fontes externas válidas e o desconto calculado cumprir a via (a) ou (b) sem motivo de rejeição, define obrigatoriamente `"confianca": "alta"` e `"imperdivel": true`.
 
 Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
 {{
-  "imperdivel": false,
-  "confianca": "baixa",
-  "minimo_historico_real": false,
+  "imperdivel": <true ou false>,
+  "confianca": "alta | baixa",
+  "minimo_historico_real": <true ou false>,
   "produto": "Marca, modelo exato e quantidade total (ex.: 2x ou Pack 100 un.)",
   "preco_promo_eur": 0.0,
   "preco_mercado_habitual_eur": 0.0,
@@ -3995,35 +4069,41 @@ def verify_deals_batch_single(
     raw_thinking = str(cfg.get("verifier_thinking_level", "LOW")).strip().upper()
     thinking_level = "" if is_gemma_model(verifier_model) else raw_thinking
 
+    min_mkt_sources = int(cfg.get("min_market_sources", 2))
     payload_items = []
     for cand in batch:
         s1 = cand["stage1_verdict"]
-        payload_items.append(
-            {
-                "id": cand["post"]["id"],
-                "canal": cand["channel_name"],
-                "url": cand["final_url"],
-                "sinal_forte": bool(cand.get("strong_signal")),
-                "marca_amazon": bool(cand.get("is_amazon_brand")),
-                "oferta_amazon": bool(cand.get("is_amazon_deal") or cand.get("asin")),
-                "historico_amazon_na_evidencia": bool((cand.get("search_meta") or {}).get("has_amazon_history")),
-                "texto_post": cand["post"]["text"][:800],
-                "etapa_1": {
-                    "produto": s1.get("produto"),
-                    "preco_promo_eur": s1.get("preco_promo_eur"),
-                    "preco_mercado_mediana_eur": s1.get("preco_mercado_habitual_eur"),
-                    "desconto_real_pct": s1.get("desconto_real_pct"),
-                    "minimo_historico_real": s1.get("minimo_historico_real"),
-                    "condicoes": s1.get("condicoes"),
-                    "precos_mercado_encontrados": s1.get("precos_mercado_encontrados"),
-                    "mediana_fontes": s1.get("mediana_fontes"),
-                    "justificacao": s1.get("justificacao"),
-                },
-                "evidencia_pesquisa": cand["compact_evidence"][:2200],
-                "evidencia_reviews": str(cand.get("review_evidence") or "Sem reviews externas encontradas.")[:900],
-                "historico_canais_90d": str(cand.get("channel_history_summary") or "Sem registos anteriores nos canais."),
-            }
-        )
+        s_meta = cand.get("search_meta") or {}
+        indep_cnt = int(s_meta.get("independent_priced_domains", 0) or 0)
+        has_hist = bool(s_meta.get("has_amazon_history"))
+        is_amz = bool(cand.get("is_amazon_deal") or cand.get("asin"))
+        item_payload: dict = {
+            "id": cand["post"]["id"],
+            "canal": cand["channel_name"],
+            "url": cand["final_url"],
+            "sinal_forte": bool(cand.get("strong_signal")),
+            "marca_amazon": bool(cand.get("is_amazon_brand")),
+            "oferta_amazon": is_amz,
+            "retalhistas_independentes_na_evidencia": indep_cnt,
+            "texto_post": cand["post"]["text"][:800],
+            "etapa_1": {
+                "produto": s1.get("produto"),
+                "preco_promo_eur": s1.get("preco_promo_eur"),
+                "preco_mercado_mediana_eur": s1.get("preco_mercado_habitual_eur"),
+                "desconto_real_pct": s1.get("desconto_real_pct"),
+                "minimo_historico_real": s1.get("minimo_historico_real"),
+                "condicoes": s1.get("condicoes"),
+                "precos_mercado_encontrados": s1.get("precos_mercado_encontrados"),
+                "mediana_fontes": s1.get("mediana_fontes"),
+                "justificacao": s1.get("justificacao"),
+            },
+            "evidencia_pesquisa": cand["compact_evidence"][:2200],
+            "evidencia_reviews": str(cand.get("review_evidence") or "Sem reviews externas encontradas.")[:900],
+            "historico_canais_90d": str(cand.get("channel_history_summary") or "Sem registos anteriores nos canais."),
+        }
+        if is_amz and (indep_cnt < min_mkt_sources or has_hist):
+            item_payload["historico_amazon_na_evidencia"] = has_hist
+        payload_items.append(item_payload)
 
     prompt = f"""Atuas como auditor sénior e cético (2.ª verificação em lote). Avalia de forma independente CADA oferta da lista abaixo: confirma tanto a solidez factual do desconto como a relação qualidade/preço real da marca e do produto ao preço promocional final. Responde sempre em português de Portugal.
 
@@ -4033,7 +4113,7 @@ Candidatos a auditar (JSON):
 Regras obrigatórias para CADA candidato (critério estritamente percentual, sem mínimo em euros):
 1. Confirma se `preco_promo_eur` bate certo com `texto_post` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). Assume envio gratuito em Amazon Prime e retalhistas PT; SÓ soma portes a `preco_promo_eur` se o texto indicar explicitamente um custo de envio. Subscreva e Poupe / Compra recurrente (cancelável após envio), compras múltiplas e portes explícitos são válidos desde que declarados em `condicoes`.
 2. Confirma se os preços em `precos_mercado_encontrados` existem mesmo em `evidencia_pesquisa` para o MESMO modelo/marca e se estão normalizados para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se `preco_promo_eur` é para 2 unidades, o preço de mercado tem de ser para 2 unidades; se a Etapa 1 misturou unidade com pack ou multiplicou mal, corrige ambos os valores para a mesma base total antes de decidir; rejeita se a comparação for com versão superior ou marca diferente).
-3. REGRA AMAZON E MARCAS: se `oferta_amazon` for true, é PROIBIDO aprovar usando apenas o preço atual/base da própria Amazon.es como referência; quando não existirem retalhistas independentes, exige obrigatoriamente histórico de preço real verificado na `evidencia_pesquisa` (CamelCamelCamel, Keepa, Savemoney ou Hagglezon) com `historico_amazon_na_evidencia: true` — caso contrário rejeita com `confianca: "baixa"`. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= 2 fontes independentes fiáveis; se `sinal_forte` for true, exige máximo ceticismo contra PVPR inflacionado, cupões falsos ou preços normais de mercado. Nota: `historico_canais_90d` serve apenas como contexto de recorrência promocional nos canais (NUNCA o uses como preço habitual de mercado nem em substituição de retalhistas independentes ou histórico Amazon).
+3. REGRA AMAZON E MARCAS: se `oferta_amazon` for true, é PROIBIDO aprovar usando apenas o preço atual/base da própria Amazon.es como referência. Contudo, se existirem >= {min_mkt_sources} retalhistas independentes válidos na `evidencia_pesquisa` para o mesmo produto/modelo, o histórico de preço Amazon é DISPENSÁVEL — NÃO reduzas `confianca` para `"baixa"` pela ausência de CamelCamelCamel/Keepa. SÓ exijas histórico de preço verificado na evidência (`historico_amazon_na_evidencia: true`) quando não existirem retalhistas independentes suficientes; se faltarem ambos, rejeita com `confianca: "baixa"`. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= {min_mkt_sources} fontes independentes fiáveis; se `sinal_forte` for true, exige máximo ceticismo contra PVPR inflacionado, cupões falsos ou preços normais de mercado. Nota: `historico_canais_90d` serve apenas como contexto de recorrência promocional nos canais (NUNCA o uses como preço habitual de mercado nem em substituição de retalhistas independentes ou histórico Amazon).
 4. Relação qualidade/preço (objetiva, sem preferências pessoais — não rejeites por ser nicho ou produto infantil): avalia a marca e o modelo ao `preco_promo_eur` final com base em `evidencia_reviews` e conhecimento técnico verificado, segundo 4 critérios:
    a) Reputação real da marca na categoria (marca técnica/especialista vs. marca de moda a licenciar relógios/eletrónica ou marca genérica fraca).
    b) Obsolescência ou especificações claramente ultrapassadas para o preço promocional final.
@@ -4042,19 +4122,21 @@ Regras obrigatórias para CADA candidato (critério estritamente percentual, sem
    - Define `valor_compra` como `"alto"`, `"medio"`, `"baixo"` ou `"neutro"` (regra de abstinência: se não houver reviews conclusivas nem conhecimento seguro da referência, usa `"neutro"` sem inventar defeitos nem elogios).
    - Preenche `nota_qualidade` com 1 frase curta e factual (máx. 140 caracteres) sobre a marca/modelo e qualidade/preço.
    - Se `valor_compra` for `"baixo"` (ex.: fashion watch caro mesmo com desconto, modelo obsoleto ou defeito crónico grave), define obrigatoriamente `"imperdivel": false` e explica porquê em `justificacao`.
-5. Só mantém "imperdivel": true e "confianca": "alta" se `valor_compra` não for `"baixo"`, o preço for <= {max_price} EUR e cumprir uma destas vias face ao preço real validado na mesma base de quantidade:
-   a) desconto real >= {min_disc}%;
-   b) mínimo histórico comprovado E desconto real >= {hist_low_min_disc}%.
+5. Decisão final e coerência obrigatória:
+   - Define obrigatoriamente `"imperdivel": true` e `"confianca": "alta"` sempre que `valor_compra` não for `"baixo"`, o preço for <= {max_price} EUR, existirem fontes externas válidas confirmadas e cumprir uma destas vias face ao preço real validado na mesma base de quantidade:
+     a) desconto real >= {min_disc}%;
+     b) mínimo histórico comprovado E desconto real >= {hist_low_min_disc}%.
+   - Caso contrário, define `"imperdivel": false` (usa `"confianca": "baixa"` apenas quando faltarem fontes fiáveis ou houver dúvida no modelo/quantidade). Nunca aproves o desconto na `justificacao` deixando `"confianca": "baixa"` ou `"imperdivel": false`.
 
 Responde APENAS com JSON válido contendo TODOS os IDs enviados:
 {{
   "avaliacoes": [
     {{
       "id": "ID exato do candidato",
-      "imperdivel": false,
-      "confianca": "baixa",
-      "minimo_historico_real": false,
-      "valor_compra": "neutro",
+      "imperdivel": <true ou false>,
+      "confianca": "alta | baixa",
+      "minimo_historico_real": <true ou false>,
+      "valor_compra": "alto | medio | baixo | neutro",
       "nota_qualidade": "1 frase curta e objetiva sobre qualidade/preço da marca e modelo.",
       "produto": "Marca, modelo exato e quantidade total",
       "preco_promo_eur": 0.0,
@@ -4943,6 +5025,8 @@ def process_verify_group(
                 pending_verify.pop(pid, None)
                 audited = results_by_id[pid]
                 qual_ok = passes_quality_gate(audited, cfg)
+                if qual_ok:
+                    reconcile_audited_verdict(audited, cand, cfg)
                 amz_ok = passes_amazon_reference_gate(audited, cand)
                 channel_ok = qual_ok and should_notify(audited, cfg) and amz_ok
 
@@ -5633,6 +5717,7 @@ def suggest_manual_alternatives(
     image_bytes: bytes | None = None,
     final_url: str = "",
     asin: str | None = None,
+    approved: bool = False,
 ) -> dict:
     if not cfg.get("manual_suggest_alternatives", True):
         return {"identified_item": "", "cheaper_same": [], "other_brands": [], "model": ""}
@@ -5650,17 +5735,21 @@ def suggest_manual_alternatives(
     )
 
     # 2. Always identify the article AND suggest 1 to 2 concrete alternatives of the SAME product type
-    #    even when no cheaper or better value-for-money option exists.
+    #    whether the deal was approved or rejected, even when no cheaper or better value option exists.
     price_ctx = f"{promo_eur:.2f} EUR" if promo_eur > 0 else "não especificado"
     url_ctx = final_url or "N/A"
-    prompt = f"""O utilizador encaminhou manualmente uma publicação porque tem interesse neste tipo de artigo. Mesmo que a oferta não compense OU mesmo que NÃO exista nenhuma alternativa mais barata nem com melhor relação qualidade/preço no mercado, tens de:
+    if approved:
+        eval_ctx = f"Estado da avaliação: APROVADA ({just or 'desconto real confirmado face ao mercado'})."
+    else:
+        eval_ctx = f"Motivo da rejeição: {just or 'Desconto insuficiente ou sem referências externas confirmadas.'}"
+    prompt = f"""O utilizador encaminhou manualmente uma publicação porque tem interesse neste tipo de artigo. Quer a oferta compense quer não compense — e mesmo que NÃO exista nenhuma alternativa mais barata nem com melhor relação qualidade/preço no mercado — tens de:
 1) Identificar claramente que artigo/categoria é (ex.: "Frigideira antiaderente 28 cm", "Coluna Bluetooth portátil", "Aparador de barba elétrico"), usando o texto, o URL e a imagem (se anexada).
 2) Recomendar SEMPRE 1 a 2 alternativas concretas e atuais da MESMA CATEGORIA/FUNÇÃO de OUTRA MARCA (ex.: se o artigo encaminhado for uma frigideira e não houver nada mais barato, recomenda na mesma 1 a 2 boas frigideiras de referência de outra marca).
 
 Artigo detetado: {fallback_label}
 Preço da oferta encaminhada: {price_ctx}
 URL da oferta: {url_ctx}
-Motivo da rejeição: {just or 'Desconto insuficiente ou sem referências externas confirmadas.'}
+{eval_ctx}
 Texto original: {post_text[:500]}
 
 Regras obrigatórias:
@@ -6213,11 +6302,13 @@ def process_manual_messages(
             )
             if pseudo_post["id"] in res_by_id:
                 audited = res_by_id[pseudo_post["id"]]
-                final_approved = (
-                    passes_quality_gate(audited, cfg)
-                    and should_notify(audited, cfg)
-                    and passes_amazon_reference_gate(audited, cand)
-                )
+                if not audited.get("precos_mercado_encontrados") and verdict.get("precos_mercado_encontrados"):
+                    audited["precos_mercado_encontrados"] = verdict["precos_mercado_encontrados"]
+                qual_ok = passes_quality_gate(audited, cfg)
+                if qual_ok:
+                    reconcile_audited_verdict(audited, cand, cfg)
+                amz_ok = passes_amazon_reference_gate(audited, cand)
+                final_approved = qual_ok and should_notify(audited, cfg) and amz_ok
                 final_verdict = audited
                 audit_status = v_status
             else:
@@ -6236,27 +6327,26 @@ def process_manual_messages(
         if manual_cooldown_key and final_promo_eur > 0:
             record_channel_price(state, manual_cooldown_key, final_promo_eur, source_label)
 
-        manual_alternatives: dict | None = None
-        if not final_approved:
-            manual_alternatives = suggest_manual_alternatives(
-                client=client,
-                http=http,
-                post_text=post_text,
-                verdict=final_verdict,
-                enriched_results=enriched_results,
-                search_meta=search_meta,
-                provider_state=provider_state,
-                state=state,
-                cfg=cfg,
-                stage1_models=stage1_models,
-                fallback_verifiers=fallback_verifiers,
-                disabled_stage1=disabled_stage1,
-                disabled_verifiers=disabled_verifiers,
-                is_amazon_deal=is_amz_deal,
-                image_bytes=image_bytes,
-                final_url=final_url or deal_url,
-                asin=asin,
-            )
+        manual_alternatives = suggest_manual_alternatives(
+            client=client,
+            http=http,
+            post_text=post_text,
+            verdict=final_verdict,
+            enriched_results=enriched_results,
+            search_meta=search_meta,
+            provider_state=provider_state,
+            state=state,
+            cfg=cfg,
+            stage1_models=stage1_models,
+            fallback_verifiers=fallback_verifiers,
+            disabled_stage1=disabled_stage1,
+            disabled_verifiers=disabled_verifiers,
+            is_amazon_deal=is_amz_deal,
+            image_bytes=image_bytes,
+            final_url=final_url or deal_url,
+            asin=asin,
+            approved=final_approved,
+        )
 
         reply_html = format_manual_verdict_html(
             source_label=source_label,
