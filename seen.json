@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181446",
-    "descontosAinanas/181447",
-    "descontosAinanas/181448",
     "bilbiamtengarsada/286636",
     "bilbiamtengarsada/286637",
     "bilbiamtengarsada/286638",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/287595",
     "bilbiamtengarsada/287596",
     "bilbiamtengarsada/287597",
-    "chollometro/90656"
+    "chollometro/90656",
+    "bilbiamtengarsada/287598",
+    "bilbiamtengarsada/287599",
+    "bilbiamtengarsada/287600"
   ],
   "alerted_items": {
     "asin:B00B4RPH8S": {
@@ -2457,14 +2457,6 @@
     "asin:B082BQGL8Y": {
       "ts": 1797058241,
       "price": 11.68
-    },
-    "asin:B0GHQKHXG7": {
-      "ts": 1797019540,
-      "price": 81.32
-    },
-    "asin:B0CS6HTHTF": {
-      "ts": 1797019557,
-      "price": 21.22
     },
     "asin:B00SP2ZO3I": {
       "ts": 1797020155,
@@ -3734,48 +3726,13 @@
     "asin:B07Q5Q6RWZ": {
       "ts": 1797105958,
       "price": 3.0
+    },
+    "url:prozis.com/bilbia": {
+      "ts": 1797106246,
+      "price": 200.0
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "yuan",
-        "caderno",
-        "digital",
-        "inteligente",
-        "conjunto",
-        "papel",
-        "real",
-        "sincronizacao",
-        "instantanea",
-        "preto",
-        "laranja"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 81.32,
-      "ts": 1797019540.1247275,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287344"
-    },
-    {
-      "tokens": [
-        "reebok",
-        "ashland",
-        "bolsa",
-        "viagem",
-        "poliester",
-        "54",
-        "65",
-        "29"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 21.22,
-      "ts": 1797019557.1513095,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287345"
-    },
     {
       "tokens": [
         "bulk",
@@ -12347,7 +12304,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 390
+      "2026-12-12": 391
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15809,19 +15766,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1797103273,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182060",
-      "produto": "Garmin Varia RTL515 (ou equivalente)",
-      "promo": 121.93,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Não existem preços de mercado independentes suficientes na evidência para validar o desconto real face à mediana de mercado.",
-      "url": "https://www.amazon.es/dp/B08923YLTD"
-    },
-    {
       "ts": 1797103856,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287579",
@@ -16002,6 +15946,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O produto é comercializado na Amazon sem histórico de preço verificado nas evidências e sem comparáveis diretos no retalho nacional para o formato XXL de orige…",
       "url": "https://www.amazon.es/dp/B07Q5Q6RWZ"
+    },
+    {
+      "ts": 1797106246,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287598",
+      "produto": "Prozis, Proteína Whey selecionada e barras Whey Protein & Oats (Oferta)",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta consiste numa promoção de marca própria (Prozis) sem dados comparáveis de preços noutros retalhistas independentes na evidência, impedindo uma validaç…",
+      "url": "https://www.prozis.com/bilbia"
     }
   ],
   "stage1_usage": {
@@ -16243,7 +16200,8 @@
       1797105692.617276,
       1797105717.1707933,
       1797105944.7739027,
-      1797105958.008988
+      1797105958.008988,
+      1797106246.2912588
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
@@ -16262,7 +16220,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797105935,
+      "ts": 1797106240,
       "reason": "erro 432"
     }
   }
