@@ -5086,67 +5086,83 @@ def _call_fast_json_llm(
     cfg: dict,
     disabled_stage1: set[str],
     disabled_verifiers: set[str],
+    image_bytes: bytes | None = None,
+    prefer_vision: bool = False,
 ) -> tuple[dict | None, str]:
     groq_cap = int(cfg.get("groq_daily_cap", 150))
     usage = state.setdefault("verifier_usage", {})
     exhausted = state.setdefault("exhausted_models", {})
 
-    # 1. Prefer fast Groq models from fallback_verifiers
-    for model_name in fallback_verifiers:
-        if not is_groq_model(model_name) or not GROQ_API_KEY:
-            continue
-        if model_name in disabled_verifiers:
-            continue
-        m_day_start = get_model_day_start_ts(model_name)
-        if to_float(exhausted.get(model_name), 0.0) >= m_day_start:
-            continue
-        ts_list = [t for t in usage.get(model_name, []) if to_float(t, 0.0) >= m_day_start]
-        usage[model_name] = ts_list
-        if len(ts_list) >= groq_cap:
-            continue
-        ts_list.append(time.time())
-        raw_text, _status, err_kind = _call_groq_verifier_text(http, prompt, model_name, "LOW")
-        if err_kind == "ok":
-            parsed = parse_json_response(raw_text)
-            if parsed:
-                return parsed, model_name
-            continue
-        if err_kind in ("bad_model", "daily_exhausted", "server_unavailable"):
-            ts_list.pop()
-        if err_kind == "daily_exhausted":
-            exhausted[model_name] = time.time()
-        if err_kind in ("bad_model", "daily_exhausted", "server_unavailable", "transient"):
-            disabled_verifiers.add(model_name)
+    def _try_groq() -> tuple[dict | None, str]:
+        for model_name in fallback_verifiers:
+            if not is_groq_model(model_name) or not GROQ_API_KEY:
+                continue
+            if model_name in disabled_verifiers:
+                continue
+            m_day_start = get_model_day_start_ts(model_name)
+            if to_float(exhausted.get(model_name), 0.0) >= m_day_start:
+                continue
+            ts_list = [t for t in usage.get(model_name, []) if to_float(t, 0.0) >= m_day_start]
+            usage[model_name] = ts_list
+            if len(ts_list) >= groq_cap:
+                continue
+            ts_list.append(time.time())
+            raw_text, _status, err_kind = _call_groq_verifier_text(http, prompt, model_name, "LOW")
+            if err_kind == "ok":
+                parsed = parse_json_response(raw_text)
+                if parsed:
+                    return parsed, model_name
+                continue
+            if err_kind in ("bad_model", "daily_exhausted", "server_unavailable"):
+                ts_list.pop()
+            if err_kind == "daily_exhausted":
+                exhausted[model_name] = time.time()
+            if err_kind in ("bad_model", "daily_exhausted", "server_unavailable", "transient"):
+                disabled_verifiers.add(model_name)
+        return None, ""
 
-    # 2. Fallback to Stage 1 Gemini/Gemma pool
-    day_start_ts = get_gemini_day_start_ts()
-    for model_name in stage1_models:
-        if model_name in disabled_stage1:
-            continue
-        if to_float(exhausted.get(model_name), 0.0) >= day_start_ts:
-            continue
-        try:
-            response = client.models.generate_content(
-                model=model_name,
-                contents=[prompt],
-                config=types.GenerateContentConfig(temperature=0.2),
-            )
-            parsed = parse_json_response((response.text or "").strip())
-            if parsed:
-                return parsed, model_name
-        except genai_errors.APIError as exc:
-            if exc.code in (400, 404):
-                disabled_stage1.add(model_name)
-            elif exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
-                if is_daily_quota_error(exc):
-                    exhausted[model_name] = time.time()
-                disabled_stage1.add(model_name)
-            elif exc.code in (500, 502, 503, 504):
-                disabled_stage1.add(model_name)
-        except Exception as exc:
-            log.warning("Erro ao gerar alternativas com %s: %s", model_name, exc)
+    def _try_gemini() -> tuple[dict | None, str]:
+        day_start_ts = get_gemini_day_start_ts()
+        contents: list = [prompt]
+        if image_bytes:
+            contents.append(types.Part.from_bytes(data=image_bytes, mime_type="image/jpeg"))
+        for model_name in stage1_models:
+            if model_name in disabled_stage1:
+                continue
+            if to_float(exhausted.get(model_name), 0.0) >= day_start_ts:
+                continue
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=contents,
+                    config=types.GenerateContentConfig(temperature=0.2),
+                )
+                parsed = parse_json_response((response.text or "").strip())
+                if parsed:
+                    return parsed, model_name
+            except genai_errors.APIError as exc:
+                if exc.code in (400, 404):
+                    disabled_stage1.add(model_name)
+                elif exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
+                    if is_daily_quota_error(exc):
+                        exhausted[model_name] = time.time()
+                    disabled_stage1.add(model_name)
+                elif exc.code in (500, 502, 503, 504):
+                    disabled_stage1.add(model_name)
+            except Exception as exc:
+                log.warning("Erro ao gerar alternativas com %s: %s", model_name, exc)
+        return None, ""
 
-    return None, ""
+    if prefer_vision and image_bytes:
+        parsed, m = _try_gemini()
+        if parsed:
+            return parsed, m
+        return _try_groq()
+
+    parsed, m = _try_groq()
+    if parsed:
+        return parsed, m
+    return _try_gemini()
 
 
 def _verify_alternative_price(
@@ -5292,6 +5308,39 @@ def _verify_alternative_price(
     return {"price_eur": None, "store_label": fallback_link[0], "url": fallback_link[1]}
 
 
+def _derive_fallback_article_label(
+    verdict: dict | None,
+    post_text: str,
+    final_url: str = "",
+    asin: str | None = None,
+    has_image: bool = False,
+) -> str:
+    v = verdict if isinstance(verdict, dict) else {}
+    v_prod = str(v.get("produto") or "").strip()
+    if v_prod and any(ch.isalnum() for ch in v_prod) and normalize_text(v_prod) not in (
+        "produto nao identificado",
+        "nao identificado",
+        "desconhecido",
+    ):
+        return truncate_utf16(v_prod, 120)
+
+    prod_words = _extract_product_words(post_text, min_first_line_words=2)
+    cleaned_q = " ".join(prod_words[:10]).strip()
+    if cleaned_q and any(ch.isalnum() for ch in cleaned_q) and not cleaned_q.lower().startswith("link enviado"):
+        return truncate_utf16(cleaned_q, 120)
+
+    url_q = build_manual_fallback_query(final_url, asin)
+    if url_q and any(ch.isalnum() for ch in url_q):
+        return truncate_utf16(url_q, 120)
+
+    for ln in post_text.splitlines():
+        s = URL_RE.sub("", ln).strip()
+        if s and any(ch.isalnum() for ch in s) and not s.lower().startswith("link enviado"):
+            return truncate_utf16(s, 120)
+
+    return "Artigo da publicação encaminhada" if not has_image else "Artigo da imagem encaminhada"
+
+
 def suggest_manual_alternatives(
     client: genai.Client,
     http: httpx.Client,
@@ -5307,16 +5356,17 @@ def suggest_manual_alternatives(
     disabled_stage1: set[str],
     disabled_verifiers: set[str],
     is_amazon_deal: bool = False,
+    image_bytes: bytes | None = None,
+    final_url: str = "",
+    asin: str | None = None,
 ) -> dict:
     if not cfg.get("manual_suggest_alternatives", True):
-        return {"cheaper_same": [], "other_brands": [], "model": ""}
+        return {"identified_item": "", "cheaper_same": [], "other_brands": [], "model": ""}
 
     v = verdict if isinstance(verdict, dict) else {}
-    produto = str(v.get("produto") or "").strip()
-    if not produto:
-        primary_q, _ = build_search_queries(post_text)
-        produto = _clean_shopping_query(primary_q) or post_text.splitlines()[0][:120]
-
+    fallback_label = _derive_fallback_article_label(
+        v, post_text, final_url=final_url, asin=asin, has_image=bool(image_bytes)
+    )
     promo_eur = to_float(v.get("preco_promo_eur"), 0.0) or to_float(extract_promo_price_eur(post_text), 0.0)
     just = str(v.get("justificacao") or "").strip()
 
@@ -5325,31 +5375,40 @@ def suggest_manual_alternatives(
         v, enriched_results, promo_eur, is_amazon_deal=is_amazon_deal, max_items=2
     )
 
-    # 2. Always suggest 1 to 2 best alternatives from OTHER brands
+    # 2. Always identify the article AND suggest 1 to 2 concrete alternatives of the SAME product type
+    #    even when no cheaper or better value-for-money option exists.
     price_ctx = f"{promo_eur:.2f} EUR" if promo_eur > 0 else "não especificado"
-    prompt = f"""O utilizador encaminhou manualmente uma oferta que NÃO compensou ou não teve evidência suficiente. Ele tem interesse neste tipo de produto e quer SEMPRE receber a melhor alternativa possível de OUTRA MARCA disponível em Portugal/Espanha (Amazon.es, Worten, Fnac, KuantoKusta, etc.). Responde sempre em português de Portugal.
+    url_ctx = final_url or "N/A"
+    prompt = f"""O utilizador encaminhou manualmente uma publicação porque tem interesse neste tipo de artigo. Mesmo que a oferta não compense OU mesmo que NÃO exista nenhuma alternativa mais barata nem com melhor relação qualidade/preço no mercado, tens de:
+1) Identificar claramente que artigo/categoria é (ex.: "Frigideira antiaderente 28 cm", "Coluna Bluetooth portátil", "Aparador de barba elétrico"), usando o texto, o URL e a imagem (se anexada).
+2) Recomendar SEMPRE 1 a 2 alternativas concretas e atuais da MESMA CATEGORIA/FUNÇÃO de OUTRA MARCA (ex.: se o artigo encaminhado for uma frigideira e não houver nada mais barato, recomenda na mesma 1 a 2 boas frigideiras de referência de outra marca).
 
-Artigo encaminhado: {produto}
+Artigo detetado: {fallback_label}
 Preço da oferta encaminhada: {price_ctx}
-Motivo da rejeição: {just or 'Desconto insuficiente ou sem referências válidas.'}
+URL da oferta: {url_ctx}
+Motivo da rejeição: {just or 'Desconto insuficiente ou sem referências externas confirmadas.'}
 Texto original: {post_text[:500]}
 
 Regras obrigatórias:
-1. Sugere SEMPRE 1 a 2 alternativas concretas e atuais de OUTRA MARCA (nunca a mesma marca do artigo encaminhado, nunca devolvas lista vazia — mesmo para perfumes, LEGO, consumíveis ou produtos de nicho, escolhe o concorrente mais próximo na mesma função/categoria com melhor relação qualidade/preço ou menor preço real).
-2. Mantém o orçamento na mesma faixa (idealmente igual ou inferior a {price_ctx}, ou até +15% se o salto de qualidade for claro).
-3. Para cada alternativa, fornece uma `query_pesquisa` curta e direta para confirmar o preço atual em Portugal/Espanha (ex.: "Marca Modelo preço Portugal Espanha") e um `motivo` objetivo em 1 frase curta (máx. 140 caracteres).
+- NUNCA devolvas `alternativas` vazia e NUNCA digas que não há alternativas.
+- Dá prioridade a opções mais baratas ou com melhor relação qualidade/preço na mesma faixa de orçamento; se não existir nenhuma mais barata (por ex., o artigo já é muito barato ou de nicho), recomenda os melhores modelos de referência dessa mesma categoria de produto (mesmo que sejam mais caros que {price_ctx}).
+- Evita repetir a mesma marca do artigo encaminhado sempre que existam marcas concorrentes.
+- Para cada alternativa, indica `relacao` ("mais barata", "melhor qualidade/preço" ou "referência na categoria"), uma `query_pesquisa` curta para confirmar preço em Portugal/Espanha e um `motivo` factual em 1 frase curta (máx. 140 caracteres). Responde sempre em português de Portugal.
 
 Responde APENAS com JSON válido:
 {{
+  "artigo_identificado": "Tipo/categoria e descrição objetiva do artigo encaminhado",
   "alternativas": [
     {{
-      "produto": "Marca e modelo exato (outra marca)",
+      "produto": "Marca e modelo concreto (outra marca)",
+      "relacao": "mais barata | melhor qualidade/preço | referência na categoria",
       "query_pesquisa": "Marca Modelo preço Portugal Espanha",
-      "motivo": "1 frase curta e factual sobre porque compensa mais."
+      "motivo": "1 frase curta e factual sobre porque é uma boa escolha nesta categoria."
     }}
   ]
 }}"""
 
+    text_is_sparse = len(_clean_query_line(post_text)) < 3
     parsed, used_model = _call_fast_json_llm(
         client=client,
         http=http,
@@ -5360,7 +5419,15 @@ Responde APENAS com JSON válido:
         cfg=cfg,
         disabled_stage1=disabled_stage1,
         disabled_verifiers=disabled_verifiers,
+        image_bytes=image_bytes,
+        prefer_vision=bool(image_bytes and text_is_sparse),
     )
+
+    identified_item = ""
+    if isinstance(parsed, dict):
+        identified_item = truncate_utf16(str(parsed.get("artigo_identificado") or "").strip(), 130)
+    if not identified_item:
+        identified_item = fallback_label
 
     other_brands: list[dict] = []
     raw_alts = parsed.get("alternativas") if isinstance(parsed, dict) else None
@@ -5370,6 +5437,7 @@ Responde APENAS com JSON válido:
             if not isinstance(alt, dict):
                 continue
             alt_prod = truncate_utf16(str(alt.get("produto") or "").strip(), 110)
+            alt_rel = truncate_utf16(str(alt.get("relacao") or "").strip(), 40)
             alt_reason = truncate_utf16(str(alt.get("motivo") or "").strip(), 150)
             alt_query = str(alt.get("query_pesquisa") or "").strip() or f"{alt_prod} preço Portugal Espanha"
             if not alt_prod:
@@ -5386,11 +5454,12 @@ Responde APENAS com JSON válido:
                 state=state,
                 cfg=cfg,
                 search_meta=search_meta,
-                ref_price_eur=promo_eur,
+                ref_price_eur=0.0,
             )
             other_brands.append(
                 {
                     "produto": alt_prod,
+                    "relacao": alt_rel,
                     "motivo": alt_reason,
                     "price_eur": verified.get("price_eur"),
                     "store_label": verified.get("store_label", ""),
@@ -5400,7 +5469,31 @@ Responde APENAS com JSON válido:
             if len(other_brands) >= 2:
                 break
 
+    # 3. Deterministic safety net: if all LLMs failed or returned empty, still search & recommend an alternative
+    if not other_brands and identified_item:
+        cat_query = f"{identified_item} melhor alternativa comprar Portugal Espanha"
+        verified_fb = _verify_alternative_price(
+            http=http,
+            query=cat_query,
+            provider_state=provider_state,
+            state=state,
+            cfg=cfg,
+            search_meta=search_meta,
+            ref_price_eur=0.0,
+        )
+        other_brands.append(
+            {
+                "produto": f"Alternativa na categoria: {identified_item}",
+                "relacao": "referência na categoria",
+                "motivo": "Sugestão automática na mesma categoria para comparação direta.",
+                "price_eur": verified_fb.get("price_eur"),
+                "store_label": verified_fb.get("store_label", ""),
+                "url": verified_fb.get("url", ""),
+            }
+        )
+
     return {
+        "identified_item": identified_item,
         "cheaper_same": cheaper_same,
         "other_brands": other_brands,
         "model": used_model,
@@ -5412,6 +5505,11 @@ def format_manual_alternatives_lines(alternatives: dict | None) -> list[str]:
         return []
     esc = html.escape
     lines: list[str] = []
+
+    identified = str(alternatives.get("identified_item") or "").strip()
+    if identified:
+        lines.append("")
+        lines.append(f"<b>Artigo identificado:</b> {esc(identified)}")
 
     cheaper_same = alternatives.get("cheaper_same") or []
     if isinstance(cheaper_same, list) and cheaper_same:
@@ -5435,13 +5533,14 @@ def format_manual_alternatives_lines(alternatives: dict | None) -> list[str]:
     other_brands = alternatives.get("other_brands") or []
     if isinstance(other_brands, list) and other_brands:
         lines.append("")
-        lines.append("<b>Alternativa(s) de outra marca:</b>")
+        lines.append("<b>Alternativa(s) recomendada(s):</b>")
         for item in other_brands[:2]:
             if not isinstance(item, dict):
                 continue
             prod = str(item.get("produto") or "").strip()
             if not prod:
                 continue
+            rel = str(item.get("relacao") or "").strip()
             motivo = str(item.get("motivo") or "").strip()
             price = item.get("price_eur")
             store_lbl = str(item.get("store_label") or "").strip()
@@ -5454,9 +5553,12 @@ def format_manual_alternatives_lines(alternatives: dict | None) -> list[str]:
                 else:
                     meta_parts.append(f"~{price:.2f} €")
             elif _valid_http_url(url) and store_lbl:
-                meta_parts.append(f'preço a confirmar em <a href="{esc(url, quote=True)}">{esc(store_lbl)}</a>')
+                meta_parts.append(f'ver em <a href="{esc(url, quote=True)}">{esc(store_lbl)}</a>')
             else:
                 meta_parts.append("preço a confirmar")
+
+            if rel:
+                meta_parts.append(rel)
 
             head = f"• <b>{esc(prod)}</b> ({', '.join(meta_parts)})"
             if motivo:
@@ -5663,6 +5765,7 @@ def process_manual_messages(
             asin or "-",
         )
 
+        image_bytes = fetch_telegram_file_bytes(http, photo_file_id) if photo_file_id else None
         manual_providers = get_manual_search_providers(cfg)
         enriched_results, compact_evidence, search_meta = run_web_search(
             http,
@@ -5701,6 +5804,9 @@ def process_manual_messages(
                     disabled_stage1=disabled_stage1,
                     disabled_verifiers=disabled_verifiers,
                     is_amazon_deal=is_amz_deal,
+                    image_bytes=image_bytes,
+                    final_url=final_url or deal_url,
+                    asin=asin,
                 )
                 msg_lines = [
                     "⚠️ <b>Sem preços externos encontrados</b>",
@@ -5732,8 +5838,6 @@ def process_manual_messages(
             )
             if needed > 0 and (time.monotonic() + needed) < stage1_deadline:
                 time.sleep(needed)
-
-        image_bytes = fetch_telegram_file_bytes(http, photo_file_id) if photo_file_id else None
         pseudo_post = {
             "id": f"manual/{chat_id}/{msg_id}",
             "text": post_text,
@@ -5864,6 +5968,9 @@ def process_manual_messages(
                 disabled_stage1=disabled_stage1,
                 disabled_verifiers=disabled_verifiers,
                 is_amazon_deal=is_amz_deal,
+                image_bytes=image_bytes,
+                final_url=final_url or deal_url,
+                asin=asin,
             )
 
         reply_html = format_manual_verdict_html(
