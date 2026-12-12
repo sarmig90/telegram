@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/304916",
     "portugalgeek/304917",
     "portugalgeek/304918",
     "descontosAinanas/181464",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/287620",
     "bilbiamtengarsada/287621",
     "bilbiamtengarsada/287622",
-    "descontosAinanas/182092"
+    "descontosAinanas/182092",
+    "bilbiamtengarsada/287623"
   ],
   "alerted_items": {
     "asin:B0CP1927QY": {
@@ -3658,6 +3658,10 @@
     "asin:B08TJ1Z1NP": {
       "ts": 1797117659,
       "price": 33.53
+    },
+    "asin:B0DG2JW6FN": {
+      "ts": 1797117932,
+      "price": 144.6
     }
   },
   "evaluated_fingerprints": [
@@ -9655,6 +9659,29 @@
       "ts": 1797117659.7880654,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287622"
+    },
+    {
+      "tokens": [
+        "severin",
+        "sevento",
+        "2350",
+        "grelhador",
+        "raclette",
+        "pessoas",
+        "filtro",
+        "carvao",
+        "ativo"
+      ],
+      "codes": [
+        "2350"
+      ],
+      "strong_codes": [
+        "2350"
+      ],
+      "price": 144.6,
+      "ts": 1797117932.4715889,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287623"
     }
   ],
   "pending_verify": {},
@@ -9764,7 +9791,8 @@
       1797115862.921257,
       1797116172.8497527,
       1797116503.4832642,
-      1797117662.4901536
+      1797117662.4901536,
+      1797117934.1359253
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [],
@@ -11879,7 +11907,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 460
+      "2026-12-12": 462
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15632,24 +15660,18 @@
         "p": 33.53,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DG2JW6FN": [
+      {
+        "ts": 1797117932,
+        "p": 144.6,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797114945,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287603",
-      "produto": "Ravensburger Especiarias de Todo o Mundo, Puzzle 1000 peças (70x50cm)",
-      "promo": 11.33,
-      "market": 17.45,
-      "disc": 35,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional não está indicado no texto, impedindo a verificação; os preços de mercado confirmados são 14.90 € e 20.00 €, medianamente 17.45 €, resultan…",
-      "url": "https://www.amazon.es/dp/B0CQ85NPTG"
-    },
     {
       "ts": 1797115202,
       "channel": "Dezcontos.pt",
@@ -15831,6 +15853,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A evidência fornecida não contém dados de preços de mercado externos ou histórico verificado em plataformas independentes (como Keepa/CamelCamelCamel), impedin…",
       "url": "https://www.amazon.es/dp/B07SJ3N6S3"
+    },
+    {
+      "ts": 1797117935,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287623",
+      "produto": "Severin SEVENTO RG 2350 Grelhador de raclette para 8 pessoas",
+      "promo": 144.6,
+      "market": 279.0,
+      "disc": 48,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 144,60 € corresponde a 48 % de desconto face ao PVP oficial de 279,00 €; porém, falta fonte independente adicional e histórico de preço…",
+      "url": "https://www.amazon.es/dp/B0DG2JW6FN"
     }
   ],
   "stage1_usage": {
@@ -16117,7 +16152,8 @@
       1797117055.352608,
       1797117349.4352238,
       1797117650.475247,
-      1797117659.7880418
+      1797117659.7880418,
+      1797117932.4715686
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
