@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181451",
     "descontosAinanas/181452",
     "descontosAinanas/181453",
     "descontosAinanas/181454",
@@ -2005,7 +2004,8 @@
     "chollometro/90658",
     "descontosAinanas/182063",
     "descontosAinanas/182064",
-    "descontosAinanas/182065"
+    "descontosAinanas/182065",
+    "descontosAinanas/182066"
   ],
   "alerted_items": {
     "asin:B0GTWLS9M1": {
@@ -3606,6 +3606,10 @@
     "asin:B0D6PXCLL7": {
       "ts": 1797110154,
       "price": 42.03
+    },
+    "asin:B0F979GZ8B": {
+      "ts": 1797110451,
+      "price": 10.06
     }
   },
   "evaluated_fingerprints": [
@@ -9382,6 +9386,23 @@
       "ts": 1797110164.258466,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182065"
+    },
+    {
+      "tokens": [
+        "jogo",
+        "bluff",
+        "uno",
+        "liars",
+        "mattel",
+        "games",
+        "jogadores"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.06,
+      "ts": 1797110451.0647383,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182066"
     }
   ],
   "pending_verify": {},
@@ -11585,7 +11606,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 401
+      "2026-12-12": 402
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11593,7 +11614,7 @@
     },
     "ddgs": {
       "2026-12-11": 111,
-      "2026-12-12": 20
+      "2026-12-12": 21
     }
   },
   "channel_price_history": {
@@ -15081,24 +15102,18 @@
         "p": 42.03,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0F979GZ8B": [
+      {
+        "ts": 1797110451,
+        "p": 10.06,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797104753,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287587",
-      "produto": "Globlazer F61 | Árvore para gatos com 2 grutas, 156 cm, 1 unidade",
-      "promo": 68.65,
-      "market": 69.52,
-      "disc": 1,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 68,65 € é praticamente idêntico ao valor registado por vendedores externos na Amazon.es (69,52 €), resultando num desconto real inferior…",
-      "url": "https://www.amazon.es/dp/B0F9FFKWSR"
-    },
     {
       "ts": 1797104768,
       "channel": "Dezcontos.pt",
@@ -15280,6 +15295,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço no texto (18,25 €) não coincide com o valor indicado na etapa 1 (17,30 €); a mediana de mercado é 26,78 €, gerando cerca de 32 % de desconto, mas a inc…",
       "url": "https://www.amazon.es/dp/B0DDZV5V7K"
+    },
+    {
+      "ts": 1797110451,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182066",
+      "produto": "Mattel Games Jogo de Cartas UNO Liars Tin Box (Ref. JLH68)",
+      "promo": 10.06,
+      "market": 11.9,
+      "disc": 15,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 10,06€ na Amazon.es fica próximo dos valores praticados noutras lojas (a partir de 9,89€), resultando num desconto real modesto de cerca…",
+      "url": "https://www.amazon.es/dp/B0F979GZ8B"
     }
   ],
   "stage1_usage": {
@@ -15528,7 +15556,8 @@
       1797109533.6036487,
       1797110144.3212802,
       1797110154.3324118,
-      1797110164.2584481
+      1797110164.2584481,
+      1797110451.0647173
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
@@ -15547,7 +15576,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797106506,
+      "ts": 1797110441,
       "reason": "erro 432"
     }
   }
