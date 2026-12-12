@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181415",
-    "bilbiamtengarsada/286534",
     "bilbiamtengarsada/286535",
     "bilbiamtengarsada/286536",
     "bilbiamtengarsada/286537",
@@ -2005,7 +2003,9 @@
     "chollometro/90644",
     "descontosAinanas/182009",
     "descontosAinanas/182010",
-    "descontosAinanas/182011"
+    "descontosAinanas/182011",
+    "descontosAinanas/182012",
+    "descontosAinanas/182013"
   ],
   "alerted_items": {
     "asin:B0748MM3ZM": 1797001560.5312061,
@@ -3475,6 +3475,14 @@
     "asin:B0DHD6SFJB": {
       "ts": 1797087352,
       "price": 303.94
+    },
+    "asin:B0H2L9YKGF": {
+      "ts": 1797087672,
+      "price": 18.8
+    },
+    "asin:B0DV9W7RDS": {
+      "ts": 1797087683,
+      "price": 369.0
     }
   },
   "evaluated_fingerprints": [
@@ -10122,6 +10130,53 @@
       "ts": 1797087352.1391594,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182011"
+    },
+    {
+      "tokens": [
+        "modelador",
+        "cabelo",
+        "bestope",
+        "pro",
+        "25mm",
+        "aquecimento",
+        "30s",
+        "ecra",
+        "lcd",
+        "15"
+      ],
+      "codes": [
+        "25mm",
+        "30s"
+      ],
+      "strong_codes": [],
+      "price": 18.8,
+      "ts": 1797087672.8444314,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182012"
+    },
+    {
+      "tokens": [
+        "robo",
+        "aspirador",
+        "esfregona",
+        "irobot",
+        "roomba",
+        "plus",
+        "405",
+        "combo",
+        "base",
+        "autowash",
+        "navegacao",
+        "lidar"
+      ],
+      "codes": [
+        "405"
+      ],
+      "strong_codes": [],
+      "price": 369.0,
+      "ts": 1797087683.6479168,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182013"
     }
   ],
   "pending_verify": {},
@@ -10174,7 +10229,8 @@
       1797079575.869734,
       1797080160.7810283,
       1797085279.5978458,
-      1797087354.0882227
+      1797087354.0882227,
+      1797087685.342957
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -12196,7 +12252,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 233
+      "2026-12-12": 236
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14926,37 +14982,25 @@
         "p": 303.94,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0H2L9YKGF": [
+      {
+        "ts": 1797087672,
+        "p": 18.8,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0DV9W7RDS": [
+      {
+        "ts": 1797087683,
+        "p": 369.0,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797079864,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287509",
-      "produto": "Puma Teamgoal Casuals Hoody Sweatshirt com capuz para mulher (1 unidade)",
-      "promo": 29.16,
-      "market": 29.16,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta é exclusiva da Amazon e não existem preços de referência externos ou histórico verificado na evidência para validar o desconto real de mercado.",
-      "url": "https://www.amazon.es/dp/B0C4PFNQXQ"
-    },
-    {
-      "ts": 1797080135,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287510",
-      "produto": "GilletteLabs | Recargas de lâminas de barbear para homem, pack de 9",
-      "promo": 27.04,
-      "market": 55.9,
-      "disc": 52,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta é exclusiva da Amazon.es e a evidência fornecida não inclui histórico de preço verificado nem comparações diretas para o pack de 9 unidades no mercado…",
-      "url": "https://www.amazon.es/dp/B097JSTC99"
-    },
     {
       "ts": 1797080158,
       "channel": "Dezcontos.pt",
@@ -15125,6 +15169,32 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional de 303,94€ é competitivo e bate a PCDIGA e KuantoKusta, mas face ao preço habitual de referência (379,90€) o desconto real é de 20%, e com…",
       "url": "https://www.amazon.es/dp/B0DHD6SFJB"
+    },
+    {
+      "ts": 1797087672,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182012",
+      "produto": "BESTOPE PRO Modelador de cabelo 25mm",
+      "promo": 18.8,
+      "market": 29.47,
+      "disc": 36,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 36% na Amazon.es, mas a confissão é baixa por falta de histórico de preços verificado e ausência de comparáveis diretos na ev…",
+      "url": "https://www.amazon.es/dp/B0H2L9YKGF"
+    },
+    {
+      "ts": 1797087737,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182013",
+      "produto": "iRobot Roomba Plus 405 Combo com base AutoWash",
+      "promo": 369.0,
+      "market": 449.0,
+      "disc": 18,
+      "conf": "media",
+      "stage": "2.ª auditoria",
+      "reason": "O preço de mercado de referência situa-se atualmente nos 449,00€ na loja oficial (com a Euronics a ter tido oferta a 329,99€), pelo que o desconto real é de ap…",
+      "url": "https://www.amazon.es/dp/B0DV9W7RDS"
     }
   ],
   "stage1_usage": {
@@ -15264,7 +15334,9 @@
       1797085544.6302993,
       1797087055.7244163,
       1797087339.1674454,
-      1797087352.1391358
+      1797087352.1391358,
+      1797087672.8444111,
+      1797087683.6478963
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
