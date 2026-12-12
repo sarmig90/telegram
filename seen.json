@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286537",
     "descontosAinanas/181416",
     "chollometro/90538",
     "bilbiamtengarsada/286538",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/182012",
     "descontosAinanas/182013",
     "descontosAinanas/182014",
-    "descontosAinanas/182015"
+    "descontosAinanas/182015",
+    "descontosAinanas/182016"
   ],
   "alerted_items": {
     "asin:B00008XWOZ": 1797002182.238219,
@@ -2380,8 +2380,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0D17BT943": 1797001839.1648517,
-    "asin:B08835Q74B": 1797001840.330547,
     "asin:B0G5YXF5VN": 1797002146.6333718,
     "asin:B00008XWOZ": 1797002168.6862,
     "asin:B0DY83S37Y": 1797002178.4615016,
@@ -3486,6 +3484,10 @@
     "asin:B07KS31D96": {
       "ts": 1797088254,
       "price": 9.03
+    },
+    "asin:B0GBZFQG6Z": {
+      "ts": 1797088544,
+      "price": 118.69
     }
   },
   "evaluated_fingerprints": [
@@ -10131,6 +10133,25 @@
       "ts": 1797088254.6871932,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182015"
+    },
+    {
+      "tokens": [
+        "auriculares",
+        "ouvido",
+        "aberto",
+        "sony",
+        "linkbuds",
+        "clip",
+        "ajuste",
+        "chamadas",
+        "claras"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 118.69,
+      "ts": 1797088544.5847764,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182016"
     }
   ],
   "pending_verify": {},
@@ -12185,7 +12206,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 238
+      "2026-12-12": 239
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14943,24 +14964,18 @@
         "p": 9.03,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0GBZFQG6Z": [
+      {
+        "ts": 1797088544,
+        "p": 118.69,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797083736,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181991",
-      "produto": "Gillette Venus Comfortglide Breeze Recargas de Lâminas, Pack de 10 unidades",
-      "promo": 19.3,
-      "market": 16.99,
-      "disc": 49,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O pack de 10 recargas apresenta-se a 19,30€, superando as referências de mercado encontradas e garantindo um excelente desconto face ao PVP habitual de 37,60€.…",
-      "url": "https://www.amazon.es/dp/B0BYT66JQG"
-    },
     {
       "ts": 1797084339,
       "channel": "Descontos AINANAS",
@@ -15142,6 +15157,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O produto é de uma marca exclusiva da Amazon sem histórico de preços verificado nem presença em retalhistas independentes, impedindo uma validação rigorosa de…",
       "url": "https://www.amazon.es/dp/B07KS31D96"
+    },
+    {
+      "ts": 1797088544,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182016",
+      "produto": "Sony LinkBuds Clip WF-LC900 1 unidade",
+      "promo": 118.69,
+      "market": 150.15,
+      "disc": 21,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 118,69€ fica abaixo da média de mercado (cerca de 150€), representando um desconto real de 23% face aos retalhistas nacionais. [Bloquead…",
+      "url": "https://www.amazon.es/dp/B0GBZFQG6Z"
     }
   ],
   "stage1_usage": {
@@ -15285,7 +15313,8 @@
       1797087672.8444111,
       1797087683.6478963,
       1797088244.5965805,
-      1797088254.687171
+      1797088254.687171,
+      1797088544.5847573
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
