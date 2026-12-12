@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286393",
-    "bilbiamtengarsada/286394",
-    "bilbiamtengarsada/286395",
     "descontosAinanas/181343",
     "bilbiamtengarsada/286396",
     "bilbiamtengarsada/286397",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/181900",
     "chollometro/90624",
     "descontosAinanas/181901",
-    "descontosAinanas/181902"
+    "descontosAinanas/181902",
+    "descontosAinanas/181903",
+    "descontosAinanas/181904",
+    "chollometro/90625"
   ],
   "alerted_items": {
     "asin:B01EOX0B6Q": 1796977250.680415,
@@ -3125,6 +3125,10 @@
     "asin:B0F1DC52X8": {
       "ts": 1797059145,
       "price": 19.2
+    },
+    "asin:B097DWG9MN": {
+      "ts": 1797061542,
+      "price": 198.69
     }
   },
   "evaluated_fingerprints": [
@@ -13094,6 +13098,26 @@
       "ts": 1797059145.4499424,
       "channel": "Chollometro",
       "post_id": "chollometro/90623"
+    },
+    {
+      "tokens": [
+        "monitor",
+        "lancamento",
+        "golfe",
+        "prgr",
+        "portatil",
+        "radar",
+        "doppler",
+        "ecra",
+        "lcd",
+        "medicoes"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 198.69,
+      "ts": 1797061542.624456,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181903"
     }
   ],
   "pending_verify": {},
@@ -15905,7 +15929,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 11
+      "2026-12-12": 12
     },
     "google_shopping": {
       "2026-12-11": 8
@@ -17608,24 +17632,18 @@
         "p": 19.2,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B097DWG9MN": [
+      {
+        "ts": 1797061542,
+        "p": 198.69,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797029738,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287371",
-      "produto": "FOHERE Yogurteira Máquina de iogurte com 12 frascos de 180 ml e visor LCD",
-      "promo": 36.58,
-      "market": 46.99,
-      "disc": 22,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto apresenta um desconto de cerca de 22% face a modelos equivalentes no mercado (Todeco a 46,99 €), mas fica ligeiramente abaixo do limiar de 25% exigid…",
-      "url": "https://www.amazon.es/dp/B0FNRDG5VX"
-    },
     {
       "ts": 1797030023,
       "channel": "Dezcontos.pt",
@@ -17807,6 +17825,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "Apesar de existirem produtos JOOLA no mercado, não foi possível encontrar o pack específico de 15 unidades em retalhistas independentes para validar o preço de…",
       "url": "https://www.amazon.es/dp/B08ZJM3S1L"
+    },
+    {
+      "ts": 1797061542,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181903",
+      "produto": "Monitor de lançamento de golfe portátil PRGR (Black Pocket Launch Monitor)",
+      "promo": 198.69,
+      "market": 224.99,
+      "disc": 12,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço de 198,69€ é competitivo face ao valor de mercado de 224,99€, representando uma poupança real de cerca de 12%. Não cumpre o critério de 25% de desconto…",
+      "url": "https://www.amazon.es/dp/B097DWG9MN"
     }
   ],
   "stage1_usage": {
@@ -17885,7 +17916,8 @@
       1797039645.3648434,
       1797042048.8762944,
       1797058241.903688,
-      1797059145.4499192
+      1797059145.4499192,
+      1797061542.6244376
     ]
   },
   "search_provider_errors": {
