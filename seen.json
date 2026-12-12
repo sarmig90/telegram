@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286400",
-    "bilbiamtengarsada/286401",
     "descontosAinanas/181344",
     "bilbiamtengarsada/286402",
     "descontosAinanas/181345",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/181907",
     "descontosAinanas/181908",
     "chollometro/90626",
-    "descontosAinanas/181909"
+    "descontosAinanas/181909",
+    "descontosAinanas/181910",
+    "descontosAinanas/181911"
   ],
   "alerted_items": {
     "asin:B01EOX0B6Q": 1796977250.680415,
@@ -2270,6 +2270,10 @@
     "asin:B0DHHJFG65": {
       "ts": 1797063065,
       "price": 19.7
+    },
+    "asin:B0DHSD9VPK": {
+      "ts": 1797063363,
+      "price": 19.75
     }
   },
   "evaluated_items": {
@@ -3141,6 +3145,14 @@
     "asin:B0DHHJFG65": {
       "ts": 1797063055,
       "price": 19.7
+    },
+    "asin:B0F3WMBGY8": {
+      "ts": 1797063346,
+      "price": 12.66
+    },
+    "asin:B0DHSD9VPK": {
+      "ts": 1797063355,
+      "price": 19.75
     }
   },
   "evaluated_fingerprints": [
@@ -13162,11 +13174,58 @@
       "ts": 1797063055.6852188,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/181909"
+    },
+    {
+      "tokens": [
+        "torneira",
+        "lavatorio",
+        "ibergrif",
+        "agua",
+        "fria",
+        "saida",
+        "70",
+        "mm",
+        "comando",
+        "lateral"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.66,
+      "ts": 1797063346.0473797,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181910"
+    },
+    {
+      "tokens": [
+        "carro",
+        "formula",
+        "lego",
+        "speed",
+        "champions",
+        "williams",
+        "racing",
+        "fw46",
+        "263",
+        "pecas"
+      ],
+      "codes": [
+        "fw46",
+        "263"
+      ],
+      "strong_codes": [
+        "fw46"
+      ],
+      "price": 19.75,
+      "ts": 1797063355.673475,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181911"
     }
   ],
   "pending_verify": {},
   "verifier_usage": {
-    "gemini-3.6-flash": [],
+    "gemini-3.6-flash": [
+      1797063357.3859713
+    ],
     "gemini-4-hydrogen": [
       1797063057.426594
     ],
@@ -15946,6 +16005,34 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/181909",
       "produto": "Gant Core Trunk Pack de 3 Boxers para Homem"
+    },
+    {
+      "tokens": [
+        "lego",
+        "speed",
+        "champions",
+        "carro",
+        "corrida",
+        "williams",
+        "racing",
+        "fw46",
+        "f1",
+        "ref",
+        "77249"
+      ],
+      "codes": [
+        "fw46",
+        "77249"
+      ],
+      "strong_codes": [
+        "fw46",
+        "77249"
+      ],
+      "price": 19.75,
+      "ts": 1797063363.4858902,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181911",
+      "produto": "LEGO Speed Champions Carro de Corrida Williams Racing FW46 F1 (ref. 77249), 1 un."
     }
   ],
   "tg_update_offset": 162590745,
@@ -15959,7 +16046,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 15
+      "2026-12-12": 18
     },
     "google_shopping": {
       "2026-12-11": 8
@@ -17683,24 +17770,25 @@
         "p": 19.7,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0F3WMBGY8": [
+      {
+        "ts": 1797063346,
+        "p": 12.66,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0DHSD9VPK": [
+      {
+        "ts": 1797063355,
+        "p": 19.75,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797030360,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287378",
-      "produto": "Fa Cap Tonique | Gel de duche, pack de 6 x 250 ml",
-      "promo": 5.24,
-      "market": 6.5,
-      "disc": 19,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 5.24 EUR está muito próximo do mínimo histórico registado de 5.20 EUR, mas o desconto face à mediana de mercado (6.50 EUR) é de 19%, fic…",
-      "url": "https://www.amazon.es/dp/B01KMEUT5O"
-    },
     {
       "ts": 1797030375,
       "channel": "Dezcontos.pt",
@@ -17882,12 +17970,27 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 54,18€ é superior ao preço de mercado oficial na Dickies ES (40,00€), não constituindo um desconto real.",
       "url": "https://www.amazon.es/dp/B0D51GVVG8"
+    },
+    {
+      "ts": 1797063346,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181910",
+      "produto": "Torneira de lavatório Ibergrif M18103 água fria",
+      "promo": 12.66,
+      "market": 14.06,
+      "disc": 10,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apenas existe uma fonte externa independente verificada (Botacalor a 14,06 €), o que impede uma confiança alta e resulta num desconto real de apenas 10% face a…",
+      "url": "https://www.amazon.es/dp/B0F3WMBGY8"
     }
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
       1797062751.3453417,
-      1797063055.6851993
+      1797063055.6851993,
+      1797063346.0473607,
+      1797063355.6734166
     ],
     "gemini-3.1-flash-lite": []
   },
