@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181386",
-    "descontosAinanas/181387",
-    "descontosAinanas/181388",
     "bilbiamtengarsada/286528",
     "descontosAinanas/181389",
     "descontosAinanas/181390",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/287503",
     "bilbiamtengarsada/287504",
     "bilbiamtengarsada/287505",
-    "descontosAinanas/181986"
+    "descontosAinanas/181986",
+    "bilbiamtengarsada/287506",
+    "bilbiamtengarsada/287507",
+    "descontosAinanas/181987"
   ],
   "alerted_items": {
     "asin:B0CD3197RV": 1796994145.778023,
@@ -3448,6 +3448,18 @@
     "asin:B0GF7RS625": {
       "ts": 1797078938,
       "price": 25.51
+    },
+    "asin:B0HGRGTW89": {
+      "ts": 1797079550,
+      "price": 3.55
+    },
+    "asin:B09BHTV3HL": {
+      "ts": 1797079562,
+      "price": 13.75
+    },
+    "asin:B092VX2JNK": {
+      "ts": 1797079573,
+      "price": 19.79
     }
   },
   "evaluated_fingerprints": [
@@ -10629,6 +10641,59 @@
       "ts": 1797078938.2263923,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287505"
+    },
+    {
+      "tokens": [
+        "jada",
+        "disney",
+        "nano",
+        "metalfigs",
+        "figura",
+        "surpresa",
+        "metal",
+        "cm",
+        "modelo",
+        "sortido"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 3.55,
+      "ts": 1797079550.459803,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287506"
+    },
+    {
+      "tokens": [
+        "disponivel",
+        "varios",
+        "tamanhos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 13.75,
+      "ts": 1797079562.711606,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287507"
+    },
+    {
+      "tokens": [
+        "argila",
+        "modelar",
+        "secagem",
+        "ao",
+        "ar",
+        "sunclay",
+        "45",
+        "cores",
+        "livro",
+        "tutorial"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 19.79,
+      "ts": 1797079573.812713,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181987"
     }
   ],
   "pending_verify": {},
@@ -10677,7 +10742,8 @@
       1797070925.9856915,
       1797073542.535398,
       1797074860.2825017,
-      1797074872.5696993
+      1797074872.5696993,
+      1797079575.869734
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -12938,12 +13004,12 @@
     "exa": {
       "2026-12-10": 89,
       "2026-12-11": 45,
-      "2026-12-12": 27
+      "2026-12-12": 28
     },
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 204
+      "2026-12-12": 208
     },
     "google_shopping": {
       "2026-12-11": 8
@@ -15520,50 +15586,32 @@
         "p": 25.51,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0HGRGTW89": [
+      {
+        "ts": 1797079550,
+        "p": 3.55,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B09BHTV3HL": [
+      {
+        "ts": 1797079562,
+        "p": 13.75,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B092VX2JNK": [
+      {
+        "ts": 1797079573,
+        "p": 19.79,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797075650,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181972",
-      "produto": "Disney Toy Story, Conjunto de 18 vernizes de 7 ml",
-      "promo": 10.16,
-      "market": 13.2,
-      "disc": 23,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto é exclusivo na Amazon.es sem histórico de preços verificado na evidência e sem concorrentes independentes suficientes para validar o preço de mercado.",
-      "url": "https://www.amazon.es/dp/B0FJLY3NZJ"
-    },
-    {
-      "ts": 1797077510,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287491",
-      "produto": "Emsa OneClick | Conjunto de 5 recipientes para alimentos em laranja",
-      "promo": 25.51,
-      "market": 25.51,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta é exclusiva da Amazon.es e a evidência web não apresenta histórico de preço verificado (CamelCamelCamel/Keepa) nem retalhistas independentes com o mes…",
-      "url": "https://www.amazon.es/dp/B0FSCNFMZR"
-    },
-    {
-      "ts": 1797077541,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287489",
-      "produto": "Princess Aspirador vertical sem fios 150 AW (1 unidade)",
-      "promo": 109.99,
-      "market": 119.99,
-      "disc": 8,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço de mercado de 199,99€ é um PVPR inflacionado; o produto é vendido correntemente entre 119,99€ e 131,08€ no mercado, tornando o desconto real de apenas…",
-      "url": "https://www.amazon.es/dp/B0H95KQ65J"
-    },
     {
       "ts": 1797077744,
       "channel": "Dezcontos.pt",
@@ -15719,6 +15767,45 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Não existem dados suficientes nas fontes externas para verificar o preço de mercado ou histórico real deste pack de t-shirts, impossibilitando a validação rigo…",
       "url": "https://www.amazon.es/dp/B0GF7RS625"
+    },
+    {
+      "ts": 1797079562,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287507",
+      "produto": "PROETRADE | Meias térmicas desportivas em lã merino para homem (Pack)",
+      "promo": 13.75,
+      "market": 17.27,
+      "disc": 20,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Como a oferta é exclusiva da Amazon.es e não existe histórico de preço verificado na evidência nem comparadores externos válidos, a confiança é baixa e a oport…",
+      "url": "https://www.amazon.es/dp/B09BHTV3HL"
+    },
+    {
+      "ts": 1797079573,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181987",
+      "produto": "SUNCLAY Argila de modelar de secagem ao ar, 45 cores, livro, 9 ferramentas e 5 acessórios",
+      "promo": 19.79,
+      "market": 24.38,
+      "disc": 19,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O produto é exclusivo da Amazon e não existem dados de retalhistas independentes ou histórico verificado na evidência para validar se o desconto face ao preço…",
+      "url": "https://www.amazon.es/dp/B092VX2JNK"
+    },
+    {
+      "ts": 1797079624,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287506",
+      "produto": "Jada Disney Nano Metalfigs Figura surpresa de metal 4 cm (Blind Bag)",
+      "promo": 3.55,
+      "market": 3.99,
+      "disc": 11,
+      "conf": "media",
+      "stage": "2.ª auditoria",
+      "reason": "O preço de venda no mercado situa-se nos 3,99 €, pelo que a oferta a 3,55 € representa um desconto real de apenas 11%, ficando muito aquém do limiar mínimo de…",
+      "url": "https://www.amazon.es/dp/B0HGRGTW89"
     }
   ],
   "stage1_usage": {
@@ -15836,7 +15923,10 @@
       1797078666.1029296,
       1797078676.651673,
       1797078701.2041256,
-      1797078938.2263727
+      1797078938.2263727,
+      1797079550.4597826,
+      1797079562.7115657,
+      1797079573.8126929
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
@@ -15853,7 +15943,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797078663,
+      "ts": 1797079554,
       "reason": "erro 432"
     }
   }
