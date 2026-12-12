@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90533",
     "bilbiamtengarsada/286531",
     "descontosAinanas/181395",
     "bilbiamtengarsada/286532",
@@ -2005,10 +2004,10 @@
     "bilbiamtengarsada/287512",
     "bilbiamtengarsada/287513",
     "bilbiamtengarsada/287514",
-    "bilbiamtengarsada/287515"
+    "bilbiamtengarsada/287515",
+    "chollometro/90640"
   ],
   "alerted_items": {
-    "asin:B0CD3197RV": 1796994145.778023,
     "asin:B0BQNFZXTQ": 1796994737.3984094,
     "asin:B076F7XBRF": 1796997067.18639,
     "asin:B0BDPCVVJ2": 1796997359.8889017,
@@ -2391,7 +2390,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0CD3197RV": 1796994075.2726645,
     "asin:B097HF5MRK": 1796994340.2306647,
     "asin:B0FQF32239": 1796994353.9424825,
     "asin:B0BQNFZXTQ": 1796994644.7187414,
@@ -3480,26 +3478,13 @@
     "asin:B01LIGIRGI": {
       "ts": 1797080158,
       "price": 31.21
+    },
+    "asin:B00H8L15OE": {
+      "ts": 1797080733,
+      "price": 12.2
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "mattel",
-        "games",
-        "uno",
-        "amazing",
-        "spider-man",
-        "jogo",
-        "cartas"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": null,
-      "ts": 1796994075.2726674,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287197"
-    },
     {
       "tokens": [
         "colorbaby",
@@ -10712,6 +10697,23 @@
       "ts": 1797080158.2051194,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287514"
+    },
+    {
+      "tokens": [
+        "tomb",
+        "raider",
+        "definitive",
+        "edition",
+        "ps4"
+      ],
+      "codes": [
+        "ps4"
+      ],
+      "strong_codes": [],
+      "price": 12.2,
+      "ts": 1797080733.471802,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90640"
     }
   ],
   "pending_verify": {},
@@ -10778,29 +10780,6 @@
   },
   "exhausted_models": {},
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "mattel",
-        "games",
-        "uno",
-        "amazing",
-        "spider-man",
-        "ref",
-        "hxy08",
-        "unidade"
-      ],
-      "codes": [
-        "hxy08"
-      ],
-      "strong_codes": [
-        "hxy08"
-      ],
-      "price": 5.07,
-      "ts": 1796994145.778023,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287197",
-      "produto": "Mattel Games UNO The Amazing Spider-Man (Ref. HXY08) - 1 unidade"
-    },
     {
       "tokens": [
         "moose",
@@ -13052,7 +13031,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 214
+      "2026-12-12": 215
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15686,24 +15665,18 @@
         "p": 31.21,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B00H8L15OE": [
+      {
+        "ts": 1797080733,
+        "p": 12.2,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797078079,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181983",
-      "produto": "LEGO Speed Champions Máquina do Tempo do Regresso ao Futuro (77256) - 357 peças",
-      "promo": 22.76,
-      "market": 27.99,
-      "disc": 19,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço de mercado habitual em Portugal é 27,99€, situando o desconto real na casa dos 19%, o que fica abaixo do limiar de 25% exigido para ser considerado imp…",
-      "url": "https://www.amazon.es/dp/B0FPXDXXYR"
-    },
     {
       "ts": 1797078346,
       "channel": "Dezcontos.pt",
@@ -15885,6 +15858,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 31,21 € bate a concorrência atual (mínimo de mercado a 34,99 €), representando um excelente valor para um perfume de 100 ml. [Bloqueado…",
       "url": "https://www.amazon.es/dp/B01LIGIRGI"
+    },
+    {
+      "ts": 1797080733,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90640",
+      "produto": "Square Enix, Tomb Raider: Definitive Edition PS4 (1 unidade física)",
+      "promo": 12.2,
+      "market": 14.99,
+      "disc": 19,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 12,20 € fica ligeiramente abaixo da mediana de mercado de 14,99 €, mas o desconto real de 19% não atinge o limiar mínimo de 25% exigido…",
+      "url": "https://www.amazon.es/dp/B00H8L15OE"
     }
   ],
   "stage1_usage": {
@@ -16010,7 +15996,8 @@
       1797079864.0240045,
       1797080135.8115473,
       1797080147.485201,
-      1797080158.2051024
+      1797080158.2051024,
+      1797080733.47178
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
