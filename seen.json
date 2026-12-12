@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286383",
     "descontosAinanas/181339",
     "bilbiamtengarsada/286384",
     "bilbiamtengarsada/286385",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/181888",
     "descontosAinanas/181889",
     "descontosAinanas/181890",
-    "descontosAinanas/181891"
+    "descontosAinanas/181891",
+    "descontosAinanas/181892"
   ],
   "alerted_items": {
     "asin:B01EOX0B6Q": 1796977250.680415,
@@ -3098,6 +3098,10 @@
     "asin:B0FX3DVFGV": {
       "ts": 1797036044,
       "price": 23.88
+    },
+    "asin:B0HD6QG8QV": {
+      "ts": 1797038734,
+      "price": 25.31
     }
   },
   "evaluated_fingerprints": [
@@ -12983,6 +12987,29 @@
       "ts": 1797036044.459908,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/181888"
+    },
+    {
+      "tokens": [
+        "almofada",
+        "eletrica",
+        "pescoco",
+        "cecotec",
+        "heatconfort",
+        "thermaneck",
+        "100w",
+        "10",
+        "niveis",
+        "temperatura",
+        "temporizador"
+      ],
+      "codes": [
+        "100w"
+      ],
+      "strong_codes": [],
+      "price": 25.31,
+      "ts": 1797038734.0733,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181892"
     }
   ],
   "pending_verify": {},
@@ -15723,7 +15750,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 2
+      "2026-12-12": 3
     },
     "google_shopping": {
       "2026-12-11": 8
@@ -17398,24 +17425,18 @@
         "p": 23.88,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0HD6QG8QV": [
+      {
+        "ts": 1797038734,
+        "p": 25.31,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797026494,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181874",
-      "produto": "Colgate Max White Instant Pack de 4x75ml",
-      "promo": 7.08,
-      "market": 17.96,
-      "disc": 61,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto tem apenas uma fonte independente de retalho tradicional na evidência (Continente a 4,49€/unidade) e falta histórico de preço verificado na Amazon, p…",
-      "url": "https://www.amazon.es/dp/B0BNNYNFRQ"
-    },
     {
       "ts": 1797028535,
       "channel": "Chollometro",
@@ -17597,6 +17618,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "Embora o desconto face à mediana de mercado (aprox. 33€) seja atrativo, a confiança é classificada como baixa por não existir histórico de preços verificado e…",
       "url": "https://www.amazon.es/dp/B0FX3DVFGV"
+    },
+    {
+      "ts": 1797038734,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181892",
+      "produto": "Almofada elétrica Cecotec HeatConfort ThermaNeck 100W",
+      "promo": 25.31,
+      "market": 27.65,
+      "disc": 8,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 25,31€ é praticamente idêntico ao preço de venda direta no site oficial da marca (24,90€), não representando um desconto real significat…",
+      "url": "https://www.amazon.es/dp/B0HD6QG8QV"
     }
   ],
   "stage1_usage": {
@@ -17670,7 +17704,8 @@
       1797032153.5486333,
       1797032750.3800256,
       1797032761.1979475,
-      1797036044.4598765
+      1797036044.4598765,
+      1797038734.073286
     ]
   },
   "search_provider_errors": {
