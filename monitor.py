@@ -2540,13 +2540,15 @@ def extract_store_links(
                 label = truncate_utf16(dom, 28)
                 dedup_key = f"dom:{dom}"
 
-            candidates.append((prio, dedup_key, label, url))
+            is_cat_url, pdp_s = _url_product_page_signals(url)
+            cat_rank = 1 if (is_cat_url and not is_amazon_history_domain(url)) else 0
+            candidates.append(((cat_rank, prio, -pdp_s), dedup_key, label, url))
 
         candidates.sort(key=lambda item: item[0])
         out: list[dict] = []
         seen_keys: set[str] = set()
         seen_urls: set[str] = set()
-        for _prio, dedup_key, label, url in candidates:
+        for _rank_key, dedup_key, label, url in candidates:
             if dedup_key in seen_keys or url in seen_urls:
                 continue
             seen_keys.add(dedup_key)
@@ -5165,6 +5167,288 @@ def _call_fast_json_llm(
     return _try_gemini()
 
 
+URL_LOCALE_SEGMENTS = frozenset(
+    {
+        "pt", "es", "en", "eu", "fr", "de", "it", "nl", "uk", "gb",
+        "pt-pt", "es-es", "en-gb", "en-eu", "en-pt", "pt-br", "en-us",
+    }
+)
+URL_LISTING_SEGMENTS = frozenset(
+    {
+        "c", "cat", "category", "categories", "categoria", "categorias",
+        "collection", "collections", "colecao", "coleccion", "colecciones",
+        "search", "searchresult", "pesquisa", "buscar", "busqueda", "find",
+        "s", "b", "w", "tag", "tags", "brand", "brands", "marca", "marcas",
+        "departamento", "department", "departments", "browse", "catalog", "catalogo",
+        "outlet", "saldos", "sale", "sales", "promocoes", "promociones", "ofertas",
+        "novidades", "novedades", "new-arrivals", "best-sellers", "top-vendas",
+        "all", "todos", "tudo", "shop", "store", "loja", "tienda",
+    }
+)
+URL_TAXONOMY_WORDS = frozenset(
+    {
+        "kids", "kid", "crianca", "criancas", "nino", "ninos", "nina", "ninas",
+        "infantil", "junior", "jr", "youth", "teen", "men", "mens", "man",
+        "homem", "hombre", "hombres", "women", "womens", "woman", "mulher",
+        "mujer", "mujeres", "boy", "boys", "girl", "girls", "unisex",
+        "bebe", "bebes", "baby", "adulto", "adultos", "toddlers", "toddler",
+        "footwear", "shoes", "shoe", "trainers", "trainer", "sneakers", "sneaker",
+        "boots", "boot", "sandals", "sapatilhas", "sapatilha", "tenis", "calcado",
+        "calzado", "zapatillas", "zapatos", "botas", "chinelos", "sandalias",
+        "clothing", "clothes", "apparel", "ropa", "roupa", "vestuario",
+        "jackets", "jacket", "coats", "coat", "casacos", "casaco", "abrigos",
+        "tshirts", "tshirt", "shirts", "shirt", "camisolas", "camisetas",
+        "calcas", "pantalones", "pants", "trousers", "shorts", "hoodies",
+        "accessories", "acessorios", "accesorios", "bags", "mochilas",
+        "sport", "sports", "desporto", "deporte", "deportes", "running",
+        "training", "fitness", "football", "futebol", "futbol", "basketball",
+        "outdoor", "hiking", "trail", "cycling", "ciclismo", "natacao", "swimming",
+        "casa", "home", "hogar", "cozinha", "cocina", "kitchen",
+        "frigideiras", "sartenes", "panelas", "tachos", "cookware",
+        "eletrodomesticos", "electrodomesticos", "appliances", "aspiradores",
+        "tecnologia", "tech", "informatica", "electronics", "eletronica",
+        "audio", "tv", "smartphones", "telemoveis", "moviles", "portateis",
+        "auriculares", "headphones", "earbuds", "colunas", "speakers", "altavoces",
+        "relogios", "relojes", "watches", "smartwatches",
+        "brinquedos", "toys", "juguetes", "jogos", "games", "juegos",
+        "beleza", "beauty", "belleza", "saude", "salud", "health",
+        "perfumes", "cosmetica", "higiene", "barbear", "cabelo",
+        "bricolage", "bricolaje", "jardim", "jardin", "animais", "mascotas", "pets",
+        "auto", "moto", "mercearia", "supermercado", "papelaria",
+        "produtos", "productos", "products", "artigos", "articulos", "items",
+        "todos", "tudo", "all", "os", "as", "de", "da", "do", "das", "dos",
+        "para", "com", "con", "em", "en", "y", "e", "for", "and", "the", "of",
+        "baratas", "baratos", "online", "portugal", "espanha", "espana", "comprar",
+    }
+)
+URL_SEARCH_QUERY_PARAMS = frozenset(
+    {"q", "k", "s", "query", "search", "keyword", "keywords", "filter", "filters", "sort", "orderby", "page"}
+)
+PDP_EXPLICIT_SEGMENTS = frozenset(
+    {"dp", "p", "pd", "pr", "product", "producto", "produto", "articulo", "item", "t", "sku", "buy"}
+)
+ALT_GENERIC_MODEL_TOKENS = URL_TAXONOMY_WORDS | FP_STOPWORDS | frozenset(
+    {"pro", "plus", "max", "mini", "lite", "air", "sport", "classic", "original", "essential", "essentials", "base", "basic", "new"}
+)
+
+
+def _extract_alt_product_tokens(product_name: str) -> tuple[str, set[str], set[str]]:
+    norm = normalize_text(product_name or "")
+    raw_tokens = [tok for tok in re.findall(r"[a-z0-9]+", norm) if len(tok) >= 2 or tok.isdigit()]
+    if not raw_tokens:
+        return "", set(), set()
+
+    brand = ""
+    for tok in raw_tokens:
+        if len(tok) >= 2 and tok not in URL_TAXONOMY_WORDS and tok not in FP_STOPWORDS and not tok.isdigit():
+            brand = tok
+            break
+
+    all_tokens = {
+        tok
+        for tok in raw_tokens
+        if (len(tok) >= 2 or tok.isdigit()) and tok not in FP_STOPWORDS
+    }
+    distinctive = {
+        tok
+        for tok in all_tokens
+        if tok != brand and tok not in ALT_GENERIC_MODEL_TOKENS
+    }
+    if not distinctive:
+        distinctive = {tok for tok in all_tokens if tok != brand and tok not in URL_TAXONOMY_WORDS}
+    return brand, all_tokens, distinctive
+
+
+def _url_product_page_signals(url: str) -> tuple[bool, int]:
+    """Devolve (is_category_or_listing, pdp_strength 0..3)."""
+    if not _valid_http_url(url):
+        return True, 0
+    try:
+        parsed = urlparse(url)
+    except Exception:
+        return True, 0
+
+    raw_segs = [unquote(s).strip() for s in parsed.path.split("/") if s.strip()]
+    segs_low = [s.lower() for s in raw_segs]
+
+    # Strip leading locale segments (e.g. /en/kids, /pt/en/pd/...)
+    idx = 0
+    while idx < len(segs_low) and segs_low[idx] in URL_LOCALE_SEGMENTS:
+        idx += 1
+    segs = segs_low[idx:]
+    if not segs:
+        return True, 0
+
+    path_low = "/" + "/".join(segs)
+    leaf = segs[-1]
+    leaf_base = re.sub(r"\.(?:html?|php|aspx?)$", "", leaf)
+    qs = parse_qs(parsed.query)
+    has_search_param = any(k.lower() in URL_SEARCH_QUERY_PARAMS for k in qs)
+
+    # Strong PDP markers
+    pdp_strength = 0
+    if extract_asin(url) or "/dp/" in path_low or "/gp/product/" in path_low:
+        pdp_strength = 3
+    elif any(seg in PDP_EXPLICIT_SEGMENTS for seg in segs[:-1]):
+        pdp_strength = 3
+    elif re.match(r"^a\d{5,}$", leaf_base):  # Fnac /a12345678
+        pdp_strength = 3
+    elif re.search(r"/a\d{6,}(?:/|$)", path_low):  # El Corte Ingles /A12345678
+        pdp_strength = 3
+    elif re.search(r"(?:-p-\d+|mrkean-\d+|r-p-[a-z0-9]+|-\d{5,})$", leaf_base):
+        pdp_strength = 3
+    elif re.match(r"^\d{5,}$", leaf_base) or re.match(r"^[a-z]{1,4}\d{4,}[a-z0-9-]*$", leaf_base):
+        pdp_strength = 3
+    elif leaf.endswith(".html") and (
+        re.search(r"\d", leaf_base) or len([w for w in re.split(r"[-_]+", leaf_base) if w]) >= 3
+    ):
+        pdp_strength = 3
+
+    # Explicit listing / search / category paths when no strong PDP signal exists
+    if pdp_strength < 3:
+        if any(seg in URL_LISTING_SEGMENTS for seg in segs):
+            return True, 0
+        if has_search_param:
+            return True, 0
+        if segs[0] in ("produtos", "productos", "products") and len(segs) >= 2:
+            # e.g. /produtos/cozinha/frigideiras -> category unless leaf is a rich product slug
+            leaf_words = [w for w in re.split(r"[-_]+", leaf_base) if w]
+            non_tax_leaf = [w for w in leaf_words if w not in URL_TAXONOMY_WORDS]
+            if len(leaf_words) < 3 or not non_tax_leaf:
+                return True, 0
+
+    # Check if every token across all segments is generic taxonomy (e.g. /kids/footwear/trainers, /en/kids)
+    all_path_words: list[str] = []
+    for seg in segs:
+        seg_clean = re.sub(r"\.(?:html?|php|aspx?)$", "", seg)
+        all_path_words.extend(w for w in re.findall(r"[a-z0-9]+", normalize_text(seg_clean)) if w)
+
+    non_tax_words = [
+        w for w in all_path_words if w not in URL_TAXONOMY_WORDS and w not in URL_LOCALE_SEGMENTS
+    ]
+    if pdp_strength < 3 and not non_tax_words:
+        return True, 0
+
+    if pdp_strength == 0:
+        leaf_words = [w for w in re.findall(r"[a-z0-9]+", normalize_text(leaf_base)) if w]
+        non_tax_leaf = [w for w in leaf_words if w not in URL_TAXONOMY_WORDS and w not in URL_LOCALE_SEGMENTS]
+        if len(leaf_words) >= 3 and len(non_tax_leaf) >= 2:
+            pdp_strength = 2
+        elif len(leaf_words) >= 2 and any(any(ch.isdigit() for ch in w) for w in non_tax_leaf):
+            pdp_strength = 2
+        elif len(non_tax_leaf) >= 2:
+            pdp_strength = 1
+        else:
+            return True, 0
+
+    return False, pdp_strength
+
+
+def _evaluate_alternative_candidates(
+    http: httpx.Client,
+    raw_results: list[dict],
+    product_name: str,
+    ref_price_eur: float = 0.0,
+) -> tuple[list[tuple], list[tuple]]:
+    """Filtra resultados mantendo APENAS páginas de produto (nunca categorias/listagens)."""
+    brand, all_tokens, distinctive_tokens = _extract_alt_product_tokens(product_name)
+    is_generic_fallback = product_name.lower().startswith("alternativa na categoria:")
+
+    priced_candidates: list[tuple] = []
+    unpriced_candidates: list[tuple] = []
+    fetch_attempts = 0
+    seen_urls: set[str] = set()
+
+    for r in raw_results[:10]:
+        if not isinstance(r, dict):
+            continue
+        raw_href = str(r.get("href") or "").strip()
+        url = unwrap_direct_store_url(raw_href)
+        if not _valid_http_url(url) or is_image_url(url) or is_search_engine_url(url) or url in seen_urls:
+            continue
+
+        parsed = urlparse(url)
+        host = parsed.netloc.lower()
+        dom = host.removeprefix("www.")
+        if not dom or any(bad in host for bad in NON_RETAILER_DOMAINS):
+            continue
+        if is_amazon_history_domain(url):
+            continue
+        if any(bad in normalize_store_name(dom) for bad in SHOPPING_EXCLUDED_STORES):
+            continue
+
+        is_cat, pdp_strength = _url_product_page_signals(url)
+        if is_cat or pdp_strength <= 0:
+            continue
+
+        title = str(r.get("title") or "")
+        body = str(r.get("body") or "")
+        path_tokens = set(re.findall(r"[a-z0-9]+", normalize_text(unquote(parsed.path))))
+        host_tokens = set(re.findall(r"[a-z0-9]+", normalize_text(dom)))
+        title_tokens = set(re.findall(r"[a-z0-9]+", normalize_text(title)))
+
+        path_model_hits = len(distinctive_tokens & path_tokens)
+        title_model_hits = len(distinctive_tokens & title_tokens)
+        brand_hit = bool(brand and (brand in path_tokens or brand in host_tokens or brand in title_tokens))
+
+        if not is_generic_fallback and product_name:
+            if distinctive_tokens:
+                if path_model_hits == 0 and not (pdp_strength >= 3 and title_model_hits >= 1):
+                    continue
+                if pdp_strength < 3 and path_model_hits == 0:
+                    continue
+                if brand and not brand_hit and title_model_hits < 2 and path_model_hits < 2:
+                    continue
+            elif all_tokens:
+                if len(all_tokens & (path_tokens | title_tokens)) < min(2, len(all_tokens)):
+                    continue
+
+        seen_urls.add(url)
+        match_score = (
+            path_model_hits * 4
+            + title_model_hits * 2
+            + (2 if brand_hit else 0)
+            + pdp_strength * 2
+        )
+
+        text_blob = f"{title} {body}"
+        has_text_price = bool(PRICE_RE.search(text_blob))
+        page_price = r.get("page_price")
+        if not page_price and not has_text_price and fetch_attempts < 3 and is_price_page_fetchable(url):
+            fetch_attempts += 1
+            page_price = extract_page_price(http, url)
+
+        nums: list[float] = []
+        if page_price:
+            for m in PRICE_RE.findall(str(page_price)):
+                val = round(to_float(m, -1.0), 2)
+                if 1.0 <= val < 50000:
+                    nums.append(val)
+        if not nums and has_text_price:
+            for m in PRICE_RE.findall(text_blob):
+                val = round(to_float(m, -1.0), 2)
+                if 1.0 <= val < 50000:
+                    nums.append(val)
+
+        label = truncate_utf16(dom, 28)
+        if nums:
+            plausible = nums
+            if ref_price_eur >= 15.0:
+                filtered_nums = [n for n in nums if ref_price_eur * 0.20 <= n <= ref_price_eur * 2.2]
+                if filtered_nums:
+                    plausible = filtered_nums
+            chosen_price = min(plausible)
+            has_jsonld = 1 if page_price else 0
+            # Sort key: higher match_score, higher pdp_strength, JSON-LD price, then lower price
+            priced_candidates.append(
+                (-match_score, -pdp_strength, -has_jsonld, chosen_price, label, url)
+            )
+        else:
+            unpriced_candidates.append((-match_score, -pdp_strength, label, url))
+
+    return priced_candidates, unpriced_candidates
+
+
 def _verify_alternative_price(
     http: httpx.Client,
     query: str,
@@ -5173,6 +5457,7 @@ def _verify_alternative_price(
     cfg: dict | None,
     search_meta: dict | None,
     ref_price_eur: float = 0.0,
+    product_name: str = "",
 ) -> dict:
     clean_q = sanitize_search_query(query)
     if not clean_q:
@@ -5180,7 +5465,23 @@ def _verify_alternative_price(
 
     cfg_d = cfg if isinstance(cfg, dict) else {}
     alt_providers = ["tinysearch", "tavily", "ddgs"]
-    enriched: list[dict] = []
+
+    # Build up to 2 product-focused queries so we hit direct PDPs rather than category pages
+    queries_to_try: list[str] = []
+    if product_name and not product_name.lower().startswith("alternativa na categoria:"):
+        pdp_q = sanitize_search_query(f"{product_name} comprar preço")
+        if pdp_q:
+            queries_to_try.append(pdp_q)
+        amz_q = sanitize_search_query(f"{product_name} amazon.es")
+        if amz_q and amz_q.lower() not in {q.lower() for q in queries_to_try}:
+            queries_to_try.append(amz_q)
+    if clean_q.lower() not in {q.lower() for q in queries_to_try}:
+        queries_to_try.append(clean_q)
+    queries_to_try = queries_to_try[:2]
+
+    all_priced: list[tuple] = []
+    all_unpriced: list[tuple] = []
+    total_calls = 0
 
     for provider in alt_providers:
         p_state = provider_state.setdefault(provider, {"disabled": False})
@@ -5194,118 +5495,91 @@ def _verify_alternative_price(
                 p_state["disabled"] = True
                 continue
 
-        if provider == "tinysearch":
-            ts_loc = str(cfg_d.get("tinysearch_location", "PT")).strip() or "PT"
-            ts_lang = str(cfg_d.get("tinysearch_language", "pt")).strip() or "pt"
-            results, disable, err = search_tinysearch(
-                http,
-                clean_q,
-                location=ts_loc,
-                language=ts_lang,
-                purpose="Encontrar o preço atual em EUR e link de loja online em Portugal ou Espanha para este produto alternativo.",
-                state=state,
+        for q_try in queries_to_try:
+            if total_calls >= 2:
+                break
+            total_calls += 1
+
+            if provider == "tinysearch":
+                ts_loc = str(cfg_d.get("tinysearch_location", "PT")).strip() or "PT"
+                ts_lang = str(cfg_d.get("tinysearch_language", "pt")).strip() or "pt"
+                results, disable, err = search_tinysearch(
+                    http,
+                    q_try,
+                    location=ts_loc,
+                    language=ts_lang,
+                    purpose=(
+                        f"Encontrar a página direta do produto exato '{product_name or q_try}' com preço atual em EUR "
+                        "em lojas online de Portugal ou Espanha (evitar páginas de categoria ou listagens genéricas)."
+                    ),
+                    state=state,
+                )
+                if disable:
+                    p_state["disabled"] = True
+            elif provider == "tavily":
+                results, disable, err = search_tavily(http, q_try, state=state)
+                if disable:
+                    p_state["disabled"] = True
+            elif provider == "ddgs":
+                results, err = search_ddgs(q_try)
+            else:
+                continue
+
+            if err:
+                break
+
+            usage_tag = ""
+            badge = ""
+            if provider in ("tinysearch", "tavily", "exa", "ddgs"):
+                t_cnt, m_cnt = increment_search_usage(state, provider)
+                badge = format_provider_usage_badge(provider, t_cnt, m_cnt, cap)
+                if badge:
+                    usage_tag = f" [{badge}]"
+
+            if isinstance(search_meta, dict):
+                if provider not in search_meta.setdefault("sources", []):
+                    search_meta["sources"].append(provider)
+                if badge:
+                    search_meta.setdefault("source_usage", {})[provider] = badge
+
+            if not results:
+                log.info("[Manual] Pesquisa alternativa [%s] '%s' -> 0 resultados%s", provider, q_try, usage_tag)
+                continue
+
+            priced_c, unpriced_c = _evaluate_alternative_candidates(
+                http=http,
+                raw_results=results,
+                product_name=product_name,
+                ref_price_eur=ref_price_eur,
             )
-            if disable:
-                p_state["disabled"] = True
-        elif provider == "tavily":
-            results, disable, err = search_tavily(http, clean_q, state=state)
-            if disable:
-                p_state["disabled"] = True
-        elif provider == "ddgs":
-            results, err = search_ddgs(clean_q)
-        else:
-            continue
+            log.info(
+                "[Manual] Pesquisa alternativa [%s] '%s' -> %d resultado(s) (%d PDP com preço, %d PDP sem preço)%s",
+                provider,
+                q_try,
+                len(results),
+                len(priced_c),
+                len(unpriced_c),
+                usage_tag,
+            )
+            all_priced.extend(priced_c)
+            all_unpriced.extend(unpriced_c)
+            if all_priced:
+                break
 
-        if err:
-            continue
-
-        usage_tag = ""
-        badge = ""
-        if provider in ("tinysearch", "tavily", "exa", "ddgs"):
-            t_cnt, m_cnt = increment_search_usage(state, provider)
-            badge = format_provider_usage_badge(provider, t_cnt, m_cnt, cap)
-            if badge:
-                usage_tag = f" [{badge}]"
-
-        if isinstance(search_meta, dict):
-            if provider not in search_meta.setdefault("sources", []):
-                search_meta["sources"].append(provider)
-            if badge:
-                search_meta.setdefault("source_usage", {})[provider] = badge
-
-        if not results:
-            log.info("[Manual] Pesquisa alternativa [%s] '%s' -> 0 resultados%s", provider, clean_q, usage_tag)
-            continue
-
-        prov_enriched, _compact, priced_cnt, _jld = _enrich_search_results(http, results, provider, clean_q)
-        log.info(
-            "[Manual] Pesquisa alternativa [%s] '%s' -> %d resultado(s) (%d com preço)%s",
-            provider,
-            clean_q,
-            len(prov_enriched),
-            priced_cnt,
-            usage_tag,
-        )
-        enriched = prov_enriched
-        if priced_cnt >= 1:
+        if all_priced or total_calls >= 2:
             break
 
-    if not enriched:
-        return {"price_eur": None, "store_label": "", "url": ""}
-
-    # Pick best verified EUR price and direct retailer URL
-    best_priced: list[tuple[int, float, str, str]] = []
-    fallback_link: tuple[str, str] = ("", "")
-
-    for r in enriched:
-        raw_href = str(r.get("href") or "").strip()
-        url = unwrap_direct_store_url(raw_href)
-        if not _valid_http_url(url) or is_image_url(url) or is_search_engine_url(url):
-            continue
-        host = urlparse(url).netloc.lower()
-        dom = host.removeprefix("www.")
-        if not dom or any(bad in host for bad in NON_RETAILER_DOMAINS):
-            continue
-        if is_amazon_history_domain(url):
-            continue
-        if any(bad in normalize_store_name(dom) for bad in SHOPPING_EXCLUDED_STORES):
-            continue
-
-        if not fallback_link[1]:
-            fallback_link = (truncate_utf16(dom, 28), url)
-
-        nums: list[float] = []
-        if r.get("page_price"):
-            for m in PRICE_RE.findall(str(r["page_price"])):
-                val = round(to_float(m, -1.0), 2)
-                if 1.0 <= val < 50000:
-                    nums.append(val)
-        if not nums:
-            text_blob = f"{r.get('title', '')} {r.get('body', '')}"
-            for m in PRICE_RE.findall(text_blob):
-                val = round(to_float(m, -1.0), 2)
-                if 1.0 <= val < 50000:
-                    nums.append(val)
-
-        if not nums:
-            continue
-
-        # Filter out obvious accessory/shipping noise if we have a reference price
-        plausible = nums
-        if ref_price_eur >= 15.0:
-            filtered_nums = [n for n in nums if ref_price_eur * 0.20 <= n <= ref_price_eur * 2.2]
-            if filtered_nums:
-                plausible = filtered_nums
-        chosen_price = min(plausible)
-        prio = 0 if is_independent_retailer_domain(url) else 1
-        best_priced.append((prio, chosen_price, truncate_utf16(dom, 28), url))
-
-    if best_priced:
-        best_priced.sort(key=lambda x: (x[0], x[1]))
-        _prio, price_val, label, url = best_priced[0]
+    if all_priced:
+        all_priced.sort()
+        _ms, _ps, _jl, price_val, label, url = all_priced[0]
         return {"price_eur": price_val, "store_label": label, "url": url}
 
-    return {"price_eur": None, "store_label": fallback_link[0], "url": fallback_link[1]}
+    if all_unpriced:
+        all_unpriced.sort()
+        _ms, _ps, label, url = all_unpriced[0]
+        return {"price_eur": None, "store_label": label, "url": url}
+
+    return {"price_eur": None, "store_label": "", "url": ""}
 
 
 def _derive_fallback_article_label(
@@ -5391,19 +5665,20 @@ Texto original: {post_text[:500]}
 
 Regras obrigatórias:
 - NUNCA devolvas `alternativas` vazia e NUNCA digas que não há alternativas.
+- Indica sempre o NOME E VERSÃO EXATOS de modelos reais e atualmente à venda (ex.: "Nike Flex Runner 3" em vez de "Nike Flex Runner Kids", "Puma Flyer Runner Jr" em vez de "Puma Kids Ignite").
 - Dá prioridade a opções mais baratas ou com melhor relação qualidade/preço na mesma faixa de orçamento; se não existir nenhuma mais barata (por ex., o artigo já é muito barato ou de nicho), recomenda os melhores modelos de referência dessa mesma categoria de produto (mesmo que sejam mais caros que {price_ctx}).
 - Evita repetir a mesma marca do artigo encaminhado sempre que existam marcas concorrentes.
-- Para cada alternativa, indica `relacao` ("mais barata", "melhor qualidade/preço" ou "referência na categoria"), uma `query_pesquisa` curta para confirmar preço em Portugal/Espanha e um `motivo` factual em 1 frase curta (máx. 140 caracteres). Responde sempre em português de Portugal.
+- Para cada alternativa, indica `relacao` ("mais barata", "melhor qualidade/preço" ou "referência na categoria"), uma `query_pesquisa` curta e direta para encontrar a página do produto (ex.: "Nike Flex Runner 3 comprar") e um `motivo` factual em 1 frase curta (máx. 140 caracteres) SEM inventar preços em euros (o preço real será verificado automaticamente na web). Responde sempre em português de Portugal.
 
 Responde APENAS com JSON válido:
 {{
   "artigo_identificado": "Tipo/categoria e descrição objetiva do artigo encaminhado",
   "alternativas": [
     {{
-      "produto": "Marca e modelo concreto (outra marca)",
+      "produto": "Marca e modelo exato atual (outra marca)",
       "relacao": "mais barata | melhor qualidade/preço | referência na categoria",
-      "query_pesquisa": "Marca Modelo preço Portugal Espanha",
-      "motivo": "1 frase curta e factual sobre porque é uma boa escolha nesta categoria."
+      "query_pesquisa": "Marca Modelo comprar",
+      "motivo": "1 frase curta e factual sobre qualidade/conforto/desempenho sem citar preços estimados."
     }}
   ]
 }}"""
@@ -5439,7 +5714,7 @@ Responde APENAS com JSON válido:
             alt_prod = truncate_utf16(str(alt.get("produto") or "").strip(), 110)
             alt_rel = truncate_utf16(str(alt.get("relacao") or "").strip(), 40)
             alt_reason = truncate_utf16(str(alt.get("motivo") or "").strip(), 150)
-            alt_query = str(alt.get("query_pesquisa") or "").strip() or f"{alt_prod} preço Portugal Espanha"
+            alt_query = str(alt.get("query_pesquisa") or "").strip() or f"{alt_prod} comprar"
             if not alt_prod:
                 continue
             norm_alt = normalize_text(alt_prod)
@@ -5455,13 +5730,22 @@ Responde APENAS com JSON válido:
                 cfg=cfg,
                 search_meta=search_meta,
                 ref_price_eur=0.0,
+                product_name=alt_prod,
             )
+            ver_price = verified.get("price_eur")
+            if (
+                promo_eur > 0
+                and isinstance(ver_price, (int, float))
+                and ver_price > promo_eur
+                and normalize_text(alt_rel) == "mais barata"
+            ):
+                alt_rel = "referência na categoria"
             other_brands.append(
                 {
                     "produto": alt_prod,
                     "relacao": alt_rel,
                     "motivo": alt_reason,
-                    "price_eur": verified.get("price_eur"),
+                    "price_eur": ver_price,
                     "store_label": verified.get("store_label", ""),
                     "url": verified.get("url", ""),
                 }
@@ -5471,7 +5755,7 @@ Responde APENAS com JSON válido:
 
     # 3. Deterministic safety net: if all LLMs failed or returned empty, still search & recommend an alternative
     if not other_brands and identified_item:
-        cat_query = f"{identified_item} melhor alternativa comprar Portugal Espanha"
+        cat_query = f"{identified_item} comprar"
         verified_fb = _verify_alternative_price(
             http=http,
             query=cat_query,
@@ -5480,6 +5764,7 @@ Responde APENAS com JSON válido:
             cfg=cfg,
             search_meta=search_meta,
             ref_price_eur=0.0,
+            product_name=f"Alternativa na categoria: {identified_item}",
         )
         other_brands.append(
             {
