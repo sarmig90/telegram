@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286465",
-    "bilbiamtengarsada/286466",
-    "descontosAinanas/181375",
     "descontosAinanas/181376",
     "bilbiamtengarsada/286467",
     "descontosAinanas/181377",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/287462",
     "descontosAinanas/181950",
     "descontosAinanas/181951",
-    "descontosAinanas/181952"
+    "descontosAinanas/181952",
+    "bilbiamtengarsada/287463",
+    "bilbiamtengarsada/287464",
+    "chollometro/90634"
   ],
   "alerted_items": {
     "asin:B0DYGHRZ2F": 1796987479.7053037,
@@ -2336,8 +2336,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0F5B56X84": 1796985646.7206485,
-    "asin:B07GXS35PG": 1796985659.9200659,
     "asin:B0CY2W5SLY": 1796985945.2965353,
     "asin:B08G6C9ZHD": 1796986534.1276484,
     "asin:B0FPXCTW4P": 1796987140.7170732,
@@ -3267,53 +3265,13 @@
     "asin:B0CPYH9DTB": {
       "ts": 1797072119,
       "price": 5.13
+    },
+    "asin:B0DSPVK9QJ": {
+      "ts": 1797072349,
+      "price": 111.61
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "cmf",
-        "by",
-        "nothing",
-        "buds",
-        "pro",
-        "auriculares",
-        "fios",
-        "ouvido",
-        "aberto",
-        "som"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": null,
-      "ts": 1796985646.7206507,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287148"
-    },
-    {
-      "tokens": [
-        "bissell",
-        "spotclean",
-        "proheat",
-        "36988",
-        "aspirador",
-        "portatil",
-        "carpetes",
-        "estofos",
-        "330"
-      ],
-      "codes": [
-        "36988",
-        "330"
-      ],
-      "strong_codes": [
-        "36988"
-      ],
-      "price": null,
-      "ts": 1796985659.920069,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287149"
-    },
     {
       "tokens": [
         "pantufas",
@@ -10588,6 +10546,26 @@
       "ts": 1797072119.288942,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/181952"
+    },
+    {
+      "tokens": [
+        "amazfit",
+        "active",
+        "premium",
+        "relogio",
+        "inteligente",
+        "44",
+        "mm",
+        "nfc",
+        "gps",
+        "autonomia"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 111.61,
+      "ts": 1797072349.0664642,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287463"
     }
   ],
   "pending_verify": {},
@@ -12824,7 +12802,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 135
+      "2026-12-12": 137
     },
     "google_shopping": {
       "2026-12-11": 8
@@ -15078,24 +15056,18 @@
         "p": 5.13,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DSPVK9QJ": [
+      {
+        "ts": 1797072349,
+        "p": 111.61,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797070655,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181946",
-      "produto": "Ibergrif Torneira de lavatório monocomando compacta (B081HDTLB4) - 1 unidade",
-      "promo": 22.99,
-      "market": 30.99,
-      "disc": 26,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um preço promocional de 22,99€ na Amazon.es, mas a ausência de preços de referência em retalhistas independentes nas evidências impede a val…",
-      "url": "https://www.amazon.es/dp/B081HDTLB4"
-    },
     {
       "ts": 1797070737,
       "channel": "Dezcontos.pt",
@@ -15277,6 +15249,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um preço de 5,13€ (abaixo do habitual de 9,14€), mas a confiança é baixa devido à ausência de histórico de preços verificado e de referência…",
       "url": "https://www.amazon.es/dp/B0CPYH9DTB"
+    },
+    {
+      "ts": 1797072349,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287463",
+      "produto": "Amazfit Active 2 Premium (W2433EU1N)",
+      "promo": 111.61,
+      "market": 139.0,
+      "disc": 20,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 111,61 € representa um desconto de cerca de 20% face ao mercado português, mas não atinge o limiar de 25% necessário para ser considerad…",
+      "url": "https://www.amazon.es/dp/B0DSPVK9QJ"
     }
   ],
   "stage1_usage": {
@@ -15348,7 +15333,8 @@
       1797072074.9204707,
       1797072089.4083529,
       1797072107.4876955,
-      1797072119.2889225
+      1797072119.2889225,
+      1797072349.0664434
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
