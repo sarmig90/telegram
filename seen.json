@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181449",
     "descontosAinanas/181450",
     "bilbiamtengarsada/286639",
     "bilbiamtengarsada/286640",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/287600",
     "descontosAinanas/182061",
     "chollometro/90657",
-    "descontosAinanas/182062"
+    "descontosAinanas/182062",
+    "chollometro/90658"
   ],
   "alerted_items": {
     "asin:B0GTWLS9M1": {
@@ -3594,6 +3594,10 @@
     "asin:B0G44PTJBX": {
       "ts": 1797107736,
       "price": 8.12
+    },
+    "asin:B0DNYF9P6M": {
+      "ts": 1797109533,
+      "price": 11.37
     }
   },
   "evaluated_fingerprints": [
@@ -9312,6 +9316,27 @@
       "ts": 1797107736.588492,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182061"
+    },
+    {
+      "tokens": [
+        "gorra",
+        "salomon",
+        "logo",
+        "algodon",
+        "malla",
+        "transpirable",
+        "visera",
+        "curvada",
+        "bordado",
+        "talla",
+        "s-m"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 11.37,
+      "ts": 1797109533.6036675,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90658"
     }
   ],
   "pending_verify": {},
@@ -11496,7 +11521,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 395
+      "2026-12-12": 396
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14966,24 +14991,18 @@
         "p": 8.12,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DNYF9P6M": [
+      {
+        "ts": 1797109533,
+        "p": 11.37,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797103874,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287580",
-      "produto": "Fairy Poder Sem Demolha | Spray de pré-tratamento para loiça limão, Pack 2x 500 ml (Spray…",
-      "promo": 6.73,
-      "market": 7.98,
-      "disc": 16,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 6,73€ na Amazon.es para o pack de 2x 500ml apresenta um desconto real de cerca de 16% face ao retalho nacional (Auchan a 7,98€), ficando…",
-      "url": "https://www.amazon.es/dp/B0DTTTNPMZ"
-    },
     {
       "ts": 1797104449,
       "channel": "Dezcontos.pt",
@@ -15165,6 +15184,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O produto é vendido exclusivamente na Amazon.es sem histórico de preço verificado nas evidências, impedindo a validação rigorosa do desconto de mercado.",
       "url": "https://www.amazon.es/dp/B0G44PTJBX"
+    },
+    {
+      "ts": 1797109533,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90658",
+      "produto": "Salomon Gorra Logo (1 unidade)",
+      "promo": 11.37,
+      "market": 21.0,
+      "disc": 46,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o preço promocional ser de 11.37€ face à única referência externa encontrada de 21.00€ (Barrabes), a confissão é baixa por existir apenas uma fonte i…",
+      "url": "https://www.amazon.es/dp/B0DNYF9P6M"
     }
   ],
   "stage1_usage": {
@@ -15409,7 +15441,8 @@
       1797105958.008988,
       1797106246.2912588,
       1797106510.5248098,
-      1797107736.588471
+      1797107736.588471,
+      1797109533.6036487
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
