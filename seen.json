@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286576",
-    "bilbiamtengarsada/286577",
     "bilbiamtengarsada/286578",
     "bilbiamtengarsada/286579",
     "bilbiamtengarsada/286580",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/182035",
     "descontosAinanas/182036",
     "descontosAinanas/182037",
-    "descontosAinanas/182038"
+    "descontosAinanas/182038",
+    "descontosAinanas/182039",
+    "chollometro/90652"
   ],
   "alerted_items": {
     "asin:B07GZ4BWZ2": 1797014839.1368787,
@@ -2426,8 +2426,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0DK4G3FMS": 1797013279.3015337,
-    "asin:B0CGMBK1XQ": 1797013366.400259,
     "asin:B0HBB7QKKM": 1797013579.631814,
     "asin:B0HF8SMV7T": 1797013616.5390334,
     "asin:B0F6NMB536": 1797013664.803449,
@@ -3621,45 +3619,13 @@
     "asin:B0GWD6R9C1": {
       "ts": 1797099356,
       "price": 47.04
+    },
+    "url:prozis.com/26bcG": {
+      "ts": 1797099949,
+      "price": 18.0
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "jvc",
-        "ha-np1t-t",
-        "auriculares",
-        "abertos"
-      ],
-      "codes": [
-        "ha-np1t-t"
-      ],
-      "strong_codes": [
-        "ha-np1t-t"
-      ],
-      "price": null,
-      "ts": 1797013279.3015368,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287306"
-    },
-    {
-      "tokens": [
-        "samsonite",
-        "litebeam",
-        "mala",
-        "cabine",
-        "45",
-        "cm",
-        "rodas",
-        "26"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": null,
-      "ts": 1797013366.4002626,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287307"
-    },
     {
       "tokens": [
         "huawei",
@@ -9812,6 +9778,28 @@
       "ts": 1797099356.8834045,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182036"
+    },
+    {
+      "tokens": [
+        "wowww",
+        "estao",
+        "oferecidas",
+        "podes",
+        "escolher",
+        "varias",
+        "cores",
+        "preto",
+        "caqui",
+        "verde",
+        "tropa",
+        "nao"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 18.0,
+      "ts": 1797099949.2460382,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182039"
     }
   ],
   "pending_verify": {},
@@ -11934,12 +11922,12 @@
     "exa": {
       "2026-12-10": 89,
       "2026-12-11": 45,
-      "2026-12-12": 38
+      "2026-12-12": 39
     },
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 296
+      "2026-12-12": 297
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14963,24 +14951,18 @@
         "p": 47.04,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "url:prozis.com/26bcG": [
+      {
+        "ts": 1797099949,
+        "p": 18.0,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797091287,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287532",
-      "produto": "AMICHI Mochila de viagem de cabine 40 x 20 x 25 cm (1 unidade)",
-      "promo": 16.41,
-      "market": 45.95,
-      "disc": 64,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do preço promocional de 16,41 € parecer atrativo na Amazon.es, não existem dados de histórico de preço real verificados na evidência para esta referênci…",
-      "url": "https://www.amazon.es/dp/B0DQYSKJZ4"
-    },
     {
       "ts": 1797091302,
       "channel": "Dezcontos.pt",
@@ -15162,6 +15144,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O produto é vendido exclusivamente na Amazon e não existe histórico de preço verificado na evidência nem concorrentes independentes para validação.",
       "url": "https://www.amazon.es/dp/B0GWD6R9C1"
+    },
+    {
+      "ts": 1797099949,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182039",
+      "produto": "Prozis, Calças Cargo Trekk, 1 unidade",
+      "promo": 18.0,
+      "market": 59.99,
+      "disc": 70,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o desconto anunciado ser de 70%, não existem preços de mercado independentes suficientes na evidência para confirmar o valor habitual de forma rigoro…",
+      "url": "https://prozis.com/26bcG"
     }
   ],
   "stage1_usage": {
@@ -15341,7 +15336,8 @@
       1797098136.0328376,
       1797098745.1127524,
       1797099345.2677002,
-      1797099356.8833826
+      1797099356.8833826,
+      1797099949.246017
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
@@ -15360,7 +15356,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797096057,
+      "ts": 1797099943,
       "reason": "erro 432"
     }
   }
