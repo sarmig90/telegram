@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286399",
     "bilbiamtengarsada/286400",
     "bilbiamtengarsada/286401",
     "descontosAinanas/181344",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/181906",
     "descontosAinanas/181907",
     "descontosAinanas/181908",
-    "chollometro/90626"
+    "chollometro/90626",
+    "descontosAinanas/181909"
   ],
   "alerted_items": {
     "asin:B01EOX0B6Q": 1796977250.680415,
@@ -2266,6 +2266,10 @@
     "asin:B0F1DC52X8": {
       "ts": 1797059148,
       "price": 19.2
+    },
+    "asin:B0DHHJFG65": {
+      "ts": 1797063065,
+      "price": 19.7
     }
   },
   "evaluated_items": {
@@ -3133,6 +3137,10 @@
     "asin:B0D51GVVG8": {
       "ts": 1797062751,
       "price": 54.18
+    },
+    "asin:B0DHHJFG65": {
+      "ts": 1797063055,
+      "price": 19.7
     }
   },
   "evaluated_fingerprints": [
@@ -13137,12 +13145,31 @@
       "ts": 1797062751.3453617,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/181907"
+    },
+    {
+      "tokens": [
+        "pack",
+        "cuecas",
+        "boxer",
+        "gant",
+        "core",
+        "trunk",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 19.7,
+      "ts": 1797063055.6852188,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181909"
     }
   ],
   "pending_verify": {},
   "verifier_usage": {
     "gemini-3.6-flash": [],
-    "gemini-4-hydrogen": [],
+    "gemini-4-hydrogen": [
+      1797063057.426594
+    ],
     "gemini-3.5-flash-lite": [],
     "gemini-3-flash-preview": [],
     "gemini-3.8-flash": [],
@@ -15902,6 +15929,23 @@
       "channel": "Chollometro",
       "post_id": "chollometro/90623",
       "produto": "Ariel Detergente Líquido Original, Pack 2x60 (120 lavagens)"
+    },
+    {
+      "tokens": [
+        "gant",
+        "core",
+        "trunk",
+        "pack",
+        "boxers",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 19.7,
+      "ts": 1797063065.8286173,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181909",
+      "produto": "Gant Core Trunk Pack de 3 Boxers para Homem"
     }
   ],
   "tg_update_offset": 162590745,
@@ -15915,7 +15959,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 13
+      "2026-12-12": 15
     },
     "google_shopping": {
       "2026-12-11": 8
@@ -17632,6 +17676,13 @@
         "p": 54.18,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DHHJFG65": [
+      {
+        "ts": 1797063055,
+        "p": 19.7,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -17835,7 +17886,8 @@
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
-      1797062751.3453417
+      1797062751.3453417,
+      1797063055.6851993
     ],
     "gemini-3.1-flash-lite": []
   },
