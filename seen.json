@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286650",
-    "bilbiamtengarsada/286651",
-    "bilbiamtengarsada/286652",
     "bilbiamtengarsada/286653",
     "bilbiamtengarsada/286654",
     "bilbiamtengarsada/286655",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/182085",
     "descontosAinanas/182086",
     "descontosAinanas/182087",
-    "bilbiamtengarsada/287601"
+    "bilbiamtengarsada/287601",
+    "bilbiamtengarsada/287602",
+    "bilbiamtengarsada/287603",
+    "chollometro/90660"
   ],
   "alerted_items": {
     "asin:B0HKNPLTTH": {
@@ -2449,10 +2449,6 @@
     "asin:B082BQGL8Y": {
       "ts": 1797058241,
       "price": 11.68
-    },
-    "url:chollometro.com/ofertas/roborock-qrevo-2-pro-robot-aspirador-succion-extrema-de-25000-pa-mopa-flexiarm-secado-aire-caliente-45-c-autolimpieza-temperatura-75c-2112645": {
-      "ts": 1797028535,
-      "price": 299.0
     },
     "asin:B0FNRDG5VX": {
       "ts": 1797029738,
@@ -3666,24 +3662,13 @@
     "asin:B0DJMNQ1W8": {
       "ts": 1797114660,
       "price": 12.19
+    },
+    "asin:B0CQ85NPTG": {
+      "ts": 1797114940,
+      "price": 11.33
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "robot",
-        "aspirador",
-        "roborock",
-        "qrevo",
-        "pro"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 299.0,
-      "ts": 1797028535.6219416,
-      "channel": "Chollometro",
-      "post_id": "chollometro/90621"
-    },
     {
       "tokens": [
         "fohere",
@@ -9651,6 +9636,29 @@
       "ts": 1797114660.754297,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287601"
+    },
+    {
+      "tokens": [
+        "ravensburger",
+        "especiarias",
+        "todo",
+        "mundo",
+        "puzzle",
+        "1000",
+        "pecas",
+        "adultos",
+        "70"
+      ],
+      "codes": [
+        "1000"
+      ],
+      "strong_codes": [
+        "1000"
+      ],
+      "price": 11.33,
+      "ts": 1797114940.940504,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287603"
     }
   ],
   "pending_verify": {},
@@ -9753,7 +9761,8 @@
       1797113747.4729972,
       1797114057.420116,
       1797114060.9276476,
-      1797114384.7756176
+      1797114384.7756176,
+      1797114943.9316885
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [],
@@ -11955,7 +11964,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 431
+      "2026-12-12": 433
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15568,24 +15577,18 @@
         "p": 12.19,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0CQ85NPTG": [
+      {
+        "ts": 1797114940,
+        "p": 11.33,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797106246,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287598",
-      "produto": "Prozis, Proteína Whey selecionada e barras Whey Protein & Oats (Oferta)",
-      "promo": 0.0,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta consiste numa promoção de marca própria (Prozis) sem dados comparáveis de preços noutros retalhistas independentes na evidência, impedindo uma validaç…",
-      "url": "https://www.prozis.com/bilbia"
-    },
     {
       "ts": 1797107736,
       "channel": "Descontos AINANAS",
@@ -15767,6 +15770,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A evidência apresentada baseia-se apenas no histórico interno da própria Amazon, sem verificação cruzada externa independente em retalhistas terceiros.",
       "url": "https://www.amazon.es/dp/B0DJMNQ1W8"
+    },
+    {
+      "ts": 1797114945,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287603",
+      "produto": "Ravensburger Especiarias de Todo o Mundo, Puzzle 1000 peças (70x50cm)",
+      "promo": 11.33,
+      "market": 17.45,
+      "disc": 35,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional não está indicado no texto, impedindo a verificação; os preços de mercado confirmados são 14.90 € e 20.00 €, medianamente 17.45 €, resultan…",
+      "url": "https://www.amazon.es/dp/B0CQ85NPTG"
     }
   ],
   "stage1_usage": {
@@ -16033,7 +16049,8 @@
       1797114351.5457358,
       1797114370.7916613,
       1797114383.3779964,
-      1797114660.7542756
+      1797114660.7542756,
+      1797114940.9404855
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
