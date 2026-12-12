@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286653",
-    "bilbiamtengarsada/286654",
-    "bilbiamtengarsada/286655",
     "bilbiamtengarsada/286656",
     "bilbiamtengarsada/286657",
     "bilbiamtengarsada/286658",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/287601",
     "bilbiamtengarsada/287602",
     "bilbiamtengarsada/287603",
-    "chollometro/90660"
+    "chollometro/90660",
+    "bilbiamtengarsada/287604",
+    "bilbiamtengarsada/287605",
+    "descontosAinanas/182088"
   ],
   "alerted_items": {
     "asin:B0HKNPLTTH": {
@@ -3666,6 +3666,18 @@
     "asin:B0CQ85NPTG": {
       "ts": 1797114940,
       "price": 11.33
+    },
+    "asin:B0CL2SLLJH": {
+      "ts": 1797115202,
+      "price": 16.99
+    },
+    "asin:B00X9USF64": {
+      "ts": 1797115219,
+      "price": 4.12
+    },
+    "asin:B0F2F712DK": {
+      "ts": 1797115237,
+      "price": 27.44
     }
   },
   "evaluated_fingerprints": [
@@ -9659,6 +9671,60 @@
       "ts": 1797114940.940504,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287603"
+    },
+    {
+      "tokens": [
+        "disponivel",
+        "tambem",
+        "branco"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.99,
+      "ts": 1797115202.89686,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287604"
+    },
+    {
+      "tokens": [
+        "gliss",
+        "oil",
+        "nutritive",
+        "serum",
+        "nutritivo",
+        "reparador",
+        "pontas",
+        "espigadas",
+        "cabelo",
+        "seco",
+        "danificado"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 4.12,
+      "ts": 1797115219.754692,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287605"
+    },
+    {
+      "tokens": [
+        "caixa",
+        "registadora",
+        "brincar",
+        "kizjorya",
+        "calculadora",
+        "leitor",
+        "luz",
+        "som",
+        "gaveta",
+        "automatica"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 27.44,
+      "ts": 1797115237.423909,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182088"
     }
   ],
   "pending_verify": {},
@@ -11964,7 +12030,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 433
+      "2026-12-12": 436
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11972,7 +12038,7 @@
     },
     "ddgs": {
       "2026-12-11": 111,
-      "2026-12-12": 25
+      "2026-12-12": 26
     }
   },
   "channel_price_history": {
@@ -15584,50 +15650,32 @@
         "p": 11.33,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0CL2SLLJH": [
+      {
+        "ts": 1797115202,
+        "p": 16.99,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B00X9USF64": [
+      {
+        "ts": 1797115219,
+        "p": 4.12,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0F2F712DK": [
+      {
+        "ts": 1797115237,
+        "p": 27.44,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797107736,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182061",
-      "produto": "Pack de 8 pilhas recarregáveis AA POWEROWL 2800mAh",
-      "promo": 8.12,
-      "market": 12.19,
-      "disc": 33,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto é vendido exclusivamente na Amazon.es sem histórico de preço verificado nas evidências, impedindo a validação rigorosa do desconto de mercado.",
-      "url": "https://www.amazon.es/dp/B0G44PTJBX"
-    },
-    {
-      "ts": 1797109533,
-      "channel": "Chollometro",
-      "post_id": "chollometro/90658",
-      "produto": "Salomon Gorra Logo (1 unidade)",
-      "promo": 11.37,
-      "market": 21.0,
-      "disc": 46,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o preço promocional ser de 11.37€ face à única referência externa encontrada de 21.00€ (Barrabes), a confissão é baixa por existir apenas uma fonte i…",
-      "url": "https://www.amazon.es/dp/B0DNYF9P6M"
-    },
-    {
-      "ts": 1797110144,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182063",
-      "produto": "Escova de dentes elétrica Oral-B iO 6 com 3 cabeças e estojo",
-      "promo": 127.02,
-      "market": 154.35,
-      "disc": 18,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 127,02€ fica abaixo da mediana de mercado (cerca de 154€), traduzindo-se num desconto real de 18%, insuficiente para o patamar de imperd…",
-      "url": "https://www.amazon.es/dp/B0DDQF57MQ"
-    },
     {
       "ts": 1797110170,
       "channel": "Descontos AINANAS",
@@ -15783,6 +15831,45 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional não está indicado no texto, impedindo a verificação; os preços de mercado confirmados são 14.90 € e 20.00 €, medianamente 17.45 €, resultan…",
       "url": "https://www.amazon.es/dp/B0CQ85NPTG"
+    },
+    {
+      "ts": 1797115202,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287604",
+      "produto": "Adidas PWR 3 Graphic T-shirt desportiva de manga curta para mulher, 1 unidade",
+      "promo": 16.99,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Não existem preços de mercado alternativos verificados na evidência nem histórico de preço comprovado para validar a oferta da Amazon.",
+      "url": "https://www.amazon.es/dp/B0CL2SLLJH"
+    },
+    {
+      "ts": 1797115219,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287605",
+      "produto": "Schwarzkopf Gliss Oil Nutritive Sérum reparador de pontas espigadas 50 ml",
+      "promo": 4.12,
+      "market": 6.27,
+      "disc": 34,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O produto tem um preço de mercado de referência na mediana de 6.27 € e a oferta na Amazon fica a 4.12 € com Subscreva e Poupe, representando um desconto real d…",
+      "url": "https://www.amazon.es/dp/B00X9USF64"
+    },
+    {
+      "ts": 1797115237,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182088",
+      "produto": "KIZJORYA Caixa registadora de brincar B0F2F712DK (1 unidade)",
+      "promo": 27.44,
+      "market": 36.58,
+      "disc": 25,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A marca KIZJORYA não possui presença comercial em retalhistas independentes em Portugal nas evidências e não há histórico verificado, pelo que a confiança é ba…",
+      "url": "https://www.amazon.es/dp/B0F2F712DK"
     }
   ],
   "stage1_usage": {
@@ -16050,7 +16137,10 @@
       1797114370.7916613,
       1797114383.3779964,
       1797114660.7542756,
-      1797114940.9404855
+      1797114940.9404855,
+      1797115202.8968408,
+      1797115219.7546542,
+      1797115237.4238904
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
@@ -16069,7 +16159,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797114654,
+      "ts": 1797115197,
       "reason": "erro 432"
     }
   }
