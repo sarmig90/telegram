@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286389",
     "bilbiamtengarsada/286390",
     "bilbiamtengarsada/286391",
     "descontosAinanas/181342",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/181896",
     "descontosAinanas/181897",
     "descontosAinanas/181898",
-    "descontosAinanas/181899"
+    "descontosAinanas/181899",
+    "chollometro/90623"
   ],
   "alerted_items": {
     "asin:B01EOX0B6Q": 1796977250.680415,
@@ -2262,6 +2262,10 @@
     "asin:B082BQGL8Y": {
       "ts": 1797058246,
       "price": 11.68
+    },
+    "asin:B0F1DC52X8": {
+      "ts": 1797059148,
+      "price": 19.2
     }
   },
   "evaluated_items": {
@@ -3117,6 +3121,10 @@
     "asin:B08ZJM3S1L": {
       "ts": 1797042048,
       "price": 4.32
+    },
+    "asin:B0F1DC52X8": {
+      "ts": 1797059145,
+      "price": 19.2
     }
   },
   "evaluated_fingerprints": [
@@ -13066,6 +13074,26 @@
       "ts": 1797058241.9037082,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/181896"
+    },
+    {
+      "tokens": [
+        "ariel",
+        "detergente",
+        "liquido",
+        "lavadora",
+        "original",
+        "120",
+        "lavados",
+        "total"
+      ],
+      "codes": [
+        "120"
+      ],
+      "strong_codes": [],
+      "price": 19.2,
+      "ts": 1797059145.4499424,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90623"
     }
   ],
   "pending_verify": {},
@@ -13109,7 +13137,8 @@
     "gemini-3-flash": [],
     "groq:openai/gpt-oss-120b": [
       1797039648.5224018,
-      1797058243.594242
+      1797058243.594242,
+      1797059146.274364
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [],
@@ -15839,6 +15868,30 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/181896",
       "produto": "Finish Power Gel 0% (Pack 2 × 60 doses = 120 doses)"
+    },
+    {
+      "tokens": [
+        "ariel",
+        "detergente",
+        "liquido",
+        "original",
+        "pack",
+        "2x60",
+        "120",
+        "lavagens"
+      ],
+      "codes": [
+        "2x60",
+        "120"
+      ],
+      "strong_codes": [
+        "2x60"
+      ],
+      "price": 19.2,
+      "ts": 1797059148.947577,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90623",
+      "produto": "Ariel Detergente Líquido Original, Pack 2x60 (120 lavagens)"
     }
   ],
   "tg_update_offset": 162590745,
@@ -15852,7 +15905,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 8
+      "2026-12-12": 11
     },
     "google_shopping": {
       "2026-12-11": 8
@@ -17548,6 +17601,13 @@
         "p": 4.32,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0F1DC52X8": [
+      {
+        "ts": 1797059145,
+        "p": 19.2,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -17824,7 +17884,8 @@
       1797038734.073286,
       1797039645.3648434,
       1797042048.8762944,
-      1797058241.903688
+      1797058241.903688,
+      1797059145.4499192
     ]
   },
   "search_provider_errors": {
