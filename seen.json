@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286649",
     "bilbiamtengarsada/286650",
     "bilbiamtengarsada/286651",
     "bilbiamtengarsada/286652",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/182084",
     "descontosAinanas/182085",
     "descontosAinanas/182086",
-    "descontosAinanas/182087"
+    "descontosAinanas/182087",
+    "bilbiamtengarsada/287601"
   ],
   "alerted_items": {
     "asin:B0HKNPLTTH": {
@@ -3662,6 +3662,10 @@
     "asin:B009I4A1TE": {
       "ts": 1797114383,
       "price": 34.96
+    },
+    "asin:B0DJMNQ1W8": {
+      "ts": 1797114660,
+      "price": 12.19
     }
   },
   "evaluated_fingerprints": [
@@ -9633,6 +9637,20 @@
       "ts": 1797114383.3780155,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182087"
+    },
+    {
+      "tokens": [
+        "stock",
+        "disponivel",
+        "varias",
+        "cores"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.19,
+      "ts": 1797114660.754297,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287601"
     }
   ],
   "pending_verify": {},
@@ -11937,7 +11955,7 @@
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 430
+      "2026-12-12": 431
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11945,7 +11963,7 @@
     },
     "ddgs": {
       "2026-12-11": 111,
-      "2026-12-12": 24
+      "2026-12-12": 25
     }
   },
   "channel_price_history": {
@@ -15543,24 +15561,18 @@
         "p": 34.96,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DJMNQ1W8": [
+      {
+        "ts": 1797114660,
+        "p": 12.19,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797105958,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287597",
-      "produto": "Alfapac Pack de 15 sacos de congelação XXL 42x70 cm",
-      "promo": 3.0,
-      "market": 3.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto é comercializado na Amazon sem histórico de preço verificado nas evidências e sem comparáveis diretos no retalho nacional para o formato XXL de orige…",
-      "url": "https://www.amazon.es/dp/B07Q5Q6RWZ"
-    },
     {
       "ts": 1797106246,
       "channel": "Dezcontos.pt",
@@ -15742,6 +15754,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apenas foi encontrada uma fonte independente na evidência com preço comparável (PcComponentes), o que impede atingir o nível de confiança alta exigido pelo pro…",
       "url": "https://www.amazon.es/dp/B09498CPHB"
+    },
+    {
+      "ts": 1797114660,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287601",
+      "produto": "GAMUSI Toalha de mesa retangular de Natal em jacquard com fio dourado, 100 x 140 cm (1 un…",
+      "promo": 12.19,
+      "market": 17.82,
+      "disc": 32,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A evidência apresentada baseia-se apenas no histórico interno da própria Amazon, sem verificação cruzada externa independente em retalhistas terceiros.",
+      "url": "https://www.amazon.es/dp/B0DJMNQ1W8"
     }
   ],
   "stage1_usage": {
@@ -16007,7 +16032,8 @@
       1797114339.9751112,
       1797114351.5457358,
       1797114370.7916613,
-      1797114383.3779964
+      1797114383.3779964,
+      1797114660.7542756
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
@@ -16026,7 +16052,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797114359,
+      "ts": 1797114654,
       "reason": "erro 432"
     }
   }
