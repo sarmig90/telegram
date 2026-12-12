@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286397",
-    "chollometro/90519",
-    "bilbiamtengarsada/286398",
     "bilbiamtengarsada/286399",
     "bilbiamtengarsada/286400",
     "bilbiamtengarsada/286401",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/181904",
     "chollometro/90625",
     "descontosAinanas/181905",
-    "descontosAinanas/181906"
+    "descontosAinanas/181906",
+    "descontosAinanas/181907",
+    "descontosAinanas/181908",
+    "chollometro/90626"
   ],
   "alerted_items": {
     "asin:B01EOX0B6Q": 1796977250.680415,
@@ -3129,6 +3129,10 @@
     "asin:B097DWG9MN": {
       "ts": 1797061542,
       "price": 198.69
+    },
+    "asin:B0D51GVVG8": {
+      "ts": 1797062751,
+      "price": 54.18
     }
   },
   "evaluated_fingerprints": [
@@ -13118,6 +13122,21 @@
       "ts": 1797061542.624456,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/181903"
+    },
+    {
+      "tokens": [
+        "casaco",
+        "acolchoado",
+        "dickies",
+        "diamond",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 54.18,
+      "ts": 1797062751.3453617,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181907"
     }
   ],
   "pending_verify": {},
@@ -15891,12 +15910,12 @@
     "exa": {
       "2026-12-10": 89,
       "2026-12-11": 45,
-      "2026-12-12": 1
+      "2026-12-12": 2
     },
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 12
+      "2026-12-12": 13
     },
     "google_shopping": {
       "2026-12-11": 8
@@ -17606,24 +17625,18 @@
         "p": 198.69,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0D51GVVG8": [
+      {
+        "ts": 1797062751,
+        "p": 54.18,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797030023,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287373",
-      "produto": "Samsung Galaxy Watch9 44 mm LTE",
-      "promo": 353.92,
-      "market": 429.0,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 353.92 EUR representa um desconto real de cerca de 18% face à referência de mercado de 429.00 EUR, ficando abaixo do limiar de 25% neces…",
-      "url": "https://www.amazon.es/dp/B0H5K2Q3B1"
-    },
     {
       "ts": 1797030360,
       "channel": "Dezcontos.pt",
@@ -17805,15 +17818,30 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço de 198,69€ é competitivo face ao valor de mercado de 224,99€, representando uma poupança real de cerca de 12%. Não cumpre o critério de 25% de desconto…",
       "url": "https://www.amazon.es/dp/B097DWG9MN"
+    },
+    {
+      "ts": 1797062751,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181907",
+      "produto": "Casaco acolchoado Dickies Diamond para homem (1 unidade)",
+      "promo": 54.18,
+      "market": 40.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 54,18€ é superior ao preço de mercado oficial na Dickies ES (40,00€), não constituindo um desconto real.",
+      "url": "https://www.amazon.es/dp/B0D51GVVG8"
     }
   ],
   "stage1_usage": {
-    "gemini-3.5-flash-lite": [],
+    "gemini-3.5-flash-lite": [
+      1797062751.3453417
+    ],
     "gemini-3.1-flash-lite": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797036040,
+      "ts": 1797062748,
       "reason": "erro 432"
     }
   }
