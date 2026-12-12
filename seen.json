@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286379",
     "bilbiamtengarsada/286380",
     "bilbiamtengarsada/286381",
     "bilbiamtengarsada/286382",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/287400",
     "bilbiamtengarsada/287401",
     "bilbiamtengarsada/287402",
-    "bilbiamtengarsada/287403"
+    "bilbiamtengarsada/287403",
+    "descontosAinanas/181888"
   ],
   "alerted_items": {
     "asin:B01EOX0B6Q": 1796977250.680415,
@@ -2257,7 +2257,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0CLV5RSY9": 1796949338.4108324,
     "asin:B0FJRHK615": 1796971251.878605,
     "asin:B01EOX0B6Q": 1796977242.770353,
     "asin:B0BSLGLKV6": 1796977540.5630398,
@@ -3095,6 +3094,10 @@
     "asin:B0D8BZDPXB": {
       "ts": 1797032761,
       "price": 111.77
+    },
+    "asin:B0FX3DVFGV": {
+      "ts": 1797036044,
+      "price": 23.88
     }
   },
   "evaluated_fingerprints": [
@@ -12959,6 +12962,27 @@
       "ts": 1797032761.197969,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287401"
+    },
+    {
+      "tokens": [
+        "calendario",
+        "advento",
+        "mattel",
+        "jurassic",
+        "world",
+        "24",
+        "pecas",
+        "19",
+        "mini",
+        "dinossauros",
+        "figura"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 23.88,
+      "ts": 1797036044.459908,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181888"
     }
   ],
   "pending_verify": {},
@@ -15693,11 +15717,13 @@
   "search_usage": {
     "exa": {
       "2026-12-10": 89,
-      "2026-12-11": 45
+      "2026-12-11": 45,
+      "2026-12-12": 1
     },
     "tinysearch": {
       "2026-12-10": 186,
-      "2026-12-11": 690
+      "2026-12-11": 690,
+      "2026-12-12": 2
     },
     "google_shopping": {
       "2026-12-11": 8
@@ -17365,24 +17391,18 @@
         "p": 111.77,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FX3DVFGV": [
+      {
+        "ts": 1797036044,
+        "p": 23.88,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797025560,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181867",
-      "produto": "Hugo Boss Bottled Absolu Parfum Intense 50 ml",
-      "promo": 37.23,
-      "market": 75.0,
-      "disc": 50,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Embora o preço aparente seja muito competitivo face ao volume, a oferta carece de histórico de preço verificado na Amazon e não existem fontes independentes su…",
-      "url": "https://www.amazon.es/dp/B0DB4H2L74"
-    },
     {
       "ts": 1797026494,
       "channel": "Descontos AINANAS",
@@ -17564,6 +17584,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de histórico de preço verificado (CamelCamelCamel/Keepa) para oferta Amazon, exigido pelas regras. O desconto real face à mediana de mercad…",
       "url": "https://www.amazon.es/dp/B0D8BZDPXB"
+    },
+    {
+      "ts": 1797036044,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/181888",
+      "produto": "Mattel Jurassic World Island Visitor Advent Calendar (JLD23)",
+      "promo": 23.88,
+      "market": 33.49,
+      "disc": 29,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "Embora o desconto face à mediana de mercado (aprox. 33€) seja atrativo, a confiança é classificada como baixa por não existir histórico de preços verificado e…",
+      "url": "https://www.amazon.es/dp/B0FX3DVFGV"
     }
   ],
   "stage1_usage": {
@@ -17636,8 +17669,14 @@
       1797032138.6453576,
       1797032153.5486333,
       1797032750.3800256,
-      1797032761.1979475
+      1797032761.1979475,
+      1797036044.4598765
     ]
   },
-  "search_provider_errors": {}
+  "search_provider_errors": {
+    "tavily": {
+      "ts": 1797036040,
+      "reason": "erro 432"
+    }
+  }
 }
