@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90536",
-    "chollometro/90537",
     "descontosAinanas/181415",
     "bilbiamtengarsada/286534",
     "bilbiamtengarsada/286535",
@@ -2005,10 +2003,11 @@
     "descontosAinanas/182007",
     "descontosAinanas/182008",
     "chollometro/90644",
-    "descontosAinanas/182009"
+    "descontosAinanas/182009",
+    "descontosAinanas/182010",
+    "descontosAinanas/182011"
   ],
   "alerted_items": {
-    "asin:B0DJ2PCZKH": 1797000831.6712701,
     "asin:B0748MM3ZM": 1797001560.5312061,
     "asin:B00008XWOZ": 1797002182.238219,
     "asin:B0839SFC84": 1797002499.1060288,
@@ -2382,10 +2381,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0DGLKFKNG": 1797000653.91634,
-    "asin:B0C3HBB3MT": 1797000686.2806363,
-    "asin:B0FTZFTCHJ": 1797000814.3384945,
-    "asin:B0DJ2PCZKH": 1797000825.0614917,
     "asin:B01J9WQP76": 1797001277.4686992,
     "asin:B0CZLMYJXW": 1797001291.9659703,
     "asin:B0748MM3ZM": 1797001540.9077652,
@@ -3472,66 +3467,17 @@
     "asin:B0FHPS5LXC": {
       "ts": 1797087055,
       "price": 111.8
+    },
+    "asin:B0GBZ833QV": {
+      "ts": 1797087339,
+      "price": 141.3
+    },
+    "asin:B0DHD6SFJB": {
+      "ts": 1797087352,
+      "price": 303.94
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "stowbin",
-        "escorredor",
-        "loica",
-        "niveis",
-        "suporte",
-        "utensilios",
-        "tabuleiro"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": null,
-      "ts": 1797000653.9163427,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287235"
-    },
-    {
-      "tokens": [
-        "artdot",
-        "kit",
-        "pintura",
-        "diamantes",
-        "conjunto",
-        "38",
-        "autocolantes",
-        "criancas"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": null,
-      "ts": 1797000686.280639,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287236"
-    },
-    {
-      "tokens": [
-        "beurer",
-        "ts",
-        "17",
-        "cobre-colchao",
-        "eletrico",
-        "tecido",
-        "macio",
-        "150",
-        "80",
-        "cm"
-      ],
-      "codes": [
-        "150"
-      ],
-      "strong_codes": [],
-      "price": null,
-      "ts": 1797000825.0614944,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287238"
-    },
     {
       "tokens": [
         "philips",
@@ -10130,6 +10076,52 @@
       "ts": 1797087055.7244356,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182009"
+    },
+    {
+      "tokens": [
+        "auriculares",
+        "sony",
+        "linkbuds",
+        "clip",
+        "ouvido",
+        "aberto",
+        "chamadas",
+        "nitidas",
+        "ia",
+        "ligacao",
+        "multiponto"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 141.3,
+      "ts": 1797087339.1674647,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182010"
+    },
+    {
+      "tokens": [
+        "action",
+        "cam",
+        "insta360",
+        "ace",
+        "pro",
+        "8k",
+        "lente",
+        "leica",
+        "sensor",
+        "1/1"
+      ],
+      "codes": [
+        "insta360",
+        "1/1"
+      ],
+      "strong_codes": [
+        "insta360"
+      ],
+      "price": 303.94,
+      "ts": 1797087352.1391594,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182011"
     }
   ],
   "pending_verify": {},
@@ -10181,7 +10173,8 @@
       1797074872.5696993,
       1797079575.869734,
       1797080160.7810283,
-      1797085279.5978458
+      1797085279.5978458,
+      1797087354.0882227
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -10198,27 +10191,6 @@
   },
   "exhausted_models": {},
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "beurer",
-        "ts",
-        "17",
-        "cobre-colchao",
-        "eletrico",
-        "150",
-        "80",
-        "cm"
-      ],
-      "codes": [
-        "150"
-      ],
-      "strong_codes": [],
-      "price": 25.4,
-      "ts": 1797000831.6712701,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287238",
-      "produto": "Beurer TS 17 Cobre-colchão elétrico 150 x 80 cm"
-    },
     {
       "tokens": [
         "aeg",
@@ -12219,12 +12191,12 @@
     "exa": {
       "2026-12-10": 89,
       "2026-12-11": 45,
-      "2026-12-12": 32
+      "2026-12-12": 33
     },
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
-      "2026-12-12": 230
+      "2026-12-12": 233
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14940,37 +14912,25 @@
         "p": 111.8,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0GBZ833QV": [
+      {
+        "ts": 1797087339,
+        "p": 141.3,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0DHD6SFJB": [
+      {
+        "ts": 1797087352,
+        "p": 303.94,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797079624,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287506",
-      "produto": "Jada Disney Nano Metalfigs Figura surpresa de metal 4 cm (Blind Bag)",
-      "promo": 3.55,
-      "market": 3.99,
-      "disc": 11,
-      "conf": "media",
-      "stage": "2.ª auditoria",
-      "reason": "O preço de venda no mercado situa-se nos 3,99 €, pelo que a oferta a 3,55 € representa um desconto real de apenas 11%, ficando muito aquém do limiar mínimo de…",
-      "url": "https://www.amazon.es/dp/B0HGRGTW89"
-    },
-    {
-      "ts": 1797079846,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287508",
-      "produto": "ZWILLING Passador em aço inoxidável, 15,7 cm (1 unidade)",
-      "promo": 8.28,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Não existem preços de referência externos suficientes na evidência para validar o desconto face ao mercado, aplicando-se a regra de ceticismo obrigatória para…",
-      "url": "https://www.amazon.es/dp/B086FTSL1Y"
-    },
     {
       "ts": 1797079864,
       "channel": "Dezcontos.pt",
@@ -15139,6 +15099,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 111,80 € representa um desconto de 25% face ao preço regular de 149,99 € praticado na Amazon.es.",
       "url": "https://www.amazon.es/dp/B0FHPS5LXC"
+    },
+    {
+      "ts": 1797087339,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182010",
+      "produto": "Sony LinkBuds Clip WF-LC900 Auriculares Open-Ear (1 unidade)",
+      "promo": 141.3,
+      "market": 135.99,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 141,30 € é superior ao menor preço encontrado no mercado (135,99 € na Worten), pelo que não se trata de um desconto real.",
+      "url": "https://www.amazon.es/dp/B0GBZ833QV"
+    },
+    {
+      "ts": 1797087434,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182011",
+      "produto": "Action Cam Insta360 Ace Pro 2 8K com lente Leica (Pack standard)",
+      "promo": 303.94,
+      "market": 379.9,
+      "disc": 20,
+      "conf": "media",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 303,94€ é competitivo e bate a PCDIGA e KuantoKusta, mas face ao preço habitual de referência (379,90€) o desconto real é de 20%, e com…",
+      "url": "https://www.amazon.es/dp/B0DHD6SFJB"
     }
   ],
   "stage1_usage": {
@@ -15276,7 +15262,9 @@
       1797085278.0827777,
       1797085534.2422853,
       1797085544.6302993,
-      1797087055.7244163
+      1797087055.7244163,
+      1797087339.1674454,
+      1797087352.1391358
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
@@ -15293,7 +15281,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797087038,
+      "ts": 1797087336,
       "reason": "erro 432"
     }
   }
