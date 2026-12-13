@@ -6,13 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286758",
-    "bilbiamtengarsada/286759",
-    "descontosAinanas/181525",
-    "descontosAinanas/181526",
-    "bilbiamtengarsada/286760",
-    "bilbiamtengarsada/286761",
-    "bilbiamtengarsada/286762",
     "bilbiamtengarsada/286763",
     "portugalgeek/304959",
     "portugalgeek/304960",
@@ -2005,7 +1998,14 @@
     "bilbiamtengarsada/287731",
     "bilbiamtengarsada/287732",
     "descontosAinanas/182166",
-    "descontosAinanas/182167"
+    "descontosAinanas/182167",
+    "bilbiamtengarsada/287733",
+    "bilbiamtengarsada/287734",
+    "bilbiamtengarsada/287735",
+    "bilbiamtengarsada/287736",
+    "descontosAinanas/182168",
+    "descontosAinanas/182169",
+    "descontosAinanas/182170"
   ],
   "alerted_items": {
     "asin:B0BKWJWTWQ": {
@@ -3808,6 +3808,10 @@
     "asin:B0F1N2K3QW": {
       "ts": 1797162423,
       "price": 222.1
+    },
+    "asin:B0FWYN8CH3": {
+      "ts": 1797162592,
+      "price": 12.19
     }
   },
   "evaluated_fingerprints": [
@@ -10342,6 +10346,25 @@
       "ts": 1797162423.6070368,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182167"
+    },
+    {
+      "tokens": [
+        "cooljoin",
+        "blocos",
+        "magneticos",
+        "construcao",
+        "conjunto",
+        "48",
+        "pecas",
+        "criancas",
+        "partir"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.19,
+      "ts": 1797162592.007027,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287735"
     }
   ],
   "pending_verify": {},
@@ -12771,7 +12794,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 219
+      "2026-12-13": 220
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17527,24 +17550,18 @@
         "p": 222.1,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FWYN8CH3": [
+      {
+        "ts": 1797162592,
+        "p": 12.19,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797160542,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182155",
-      "produto": "Christina Aguilera Violet Noir Eau de Parfum, 15ml",
-      "promo": 7.44,
-      "market": 5.4,
-      "disc": 53,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O perfume de 15ml é comercializado na Amazon a 7,44€, representando um excelente desconto face aos formatos habituais de 50ml no mercado nacional. [Bloqueado P…",
-      "url": "https://www.amazon.es/dp/B07FRKHCGX"
-    },
     {
       "ts": 1797160891,
       "channel": "Descontos AINANAS",
@@ -17726,6 +17743,19 @@
       "stage": "2.ª auditoria",
       "reason": "Marca genérica/white-label sem histórico em retalhistas independentes e com comparação de mercado artificial, inviabilizando a validação do desconto. [Bloquead…",
       "url": "https://www.amazon.es/dp/B0HJQ88528"
+    },
+    {
+      "ts": 1797162592,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287735",
+      "produto": "COOLJOIN Blocos Magnéticos de Construção, Conjunto de 48 peças",
+      "promo": 12.19,
+      "market": 14.99,
+      "disc": 19,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O conjunto de 48 peças da COOLJOIN encontra-se a 12,19 EUR na Amazon.es, abaixo do preço praticado por retalhistas independentes em Portugal para produtos equi…",
+      "url": "https://www.amazon.es/dp/B0FWYN8CH3"
     }
   ],
   "stage1_usage": {
@@ -17830,7 +17860,8 @@
       1797162381.4304252,
       1797162393.0399644,
       1797162403.082225,
-      1797162423.6070065
+      1797162423.6070065,
+      1797162592.0070052
     ],
     "gemini-3.1-flash-lite": []
   },
