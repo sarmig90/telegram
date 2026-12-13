@@ -6788,30 +6788,51 @@ def _build_vinted_search_query(product_label: str) -> str:
 
 
 def _build_vinted_keywords_and_core(
-    preferred_query: str,
+    preferred_queries: str | list[str] | tuple[str, ...],
     product_label: str,
     target_type: str,
 ) -> tuple[list[str], str]:
-    raw_q = _build_vinted_search_query(preferred_query) or _build_vinted_search_query(product_label)
-    if not raw_q:
+    raw_list: list[str] = []
+    if isinstance(preferred_queries, (list, tuple)):
+        for q in preferred_queries:
+            cleaned = _build_vinted_search_query(str(q or ""))
+            if cleaned and cleaned.lower() not in {x.lower() for x in raw_list}:
+                raw_list.append(cleaned)
+    elif isinstance(preferred_queries, str) and preferred_queries.strip():
+        cleaned = _build_vinted_search_query(preferred_queries)
+        if cleaned:
+            raw_list.append(cleaned)
+
+    if not raw_list:
+        fb = _build_vinted_search_query(product_label)
+        if fb:
+            raw_list.append(fb)
+    if not raw_list:
         return [], ""
 
-    core_q = _strip_vinted_type_words(raw_q)
+    primary_q = raw_list[0]
+    core_q = _strip_vinted_type_words(primary_q)
     if len(core_q.split()) < 2:
-        core_q = raw_q
+        core_q = primary_q
 
     if target_type in VINTED_APPAREL_STRICT_TYPES:
         suffixes = VINTED_TYPE_QUERY_SUFFIXES.get(target_type, ())
         keywords: list[str] = []
-        base_for_kw = core_q if len(core_q.split()) >= 2 else raw_q
+        base_for_kw = core_q if len(core_q.split()) >= 2 else primary_q
+        for q in raw_list[:2]:
+            if _detect_vinted_item_types(q) & {target_type}:
+                if q.lower() not in {k.lower() for k in keywords}:
+                    keywords.append(q)
         for suf in suffixes[:2]:
+            if len(keywords) >= 2:
+                break
             kw = f"{base_for_kw} {suf}".strip()
             if kw.lower() not in {k.lower() for k in keywords}:
                 keywords.append(kw)
         if keywords:
-            return keywords, core_q
+            return keywords[:2], core_q
 
-    return [raw_q], core_q
+    return raw_list[:2], core_q
 
 
 def _is_vinted_eligible_item(product_label: str, post_text: str, identified_item: str = "") -> bool:
@@ -6819,6 +6840,137 @@ def _is_vinted_eligible_item(product_label: str, post_text: str, identified_item
     if VINTED_EXCLUDED_CATEGORIES_RE.search(blob):
         return False
     return True
+
+
+def _filter_vinted_candidates_with_llm(
+    client: genai.Client | None,
+    http: httpx.Client,
+    product_label: str,
+    identified_item: str,
+    promo_eur: float,
+    candidates: list[dict],
+    stage1_models: list[str] | None,
+    fallback_verifiers: list[str] | None,
+    state: dict | None,
+    cfg: dict | None,
+    disabled_stage1: set[str] | None,
+    disabled_verifiers: set[str] | None,
+) -> tuple[list[dict], bool]:
+    """Filtra semanticamente candidatos da Vinted (PT/ES/FR/IT/EN/DE/NL) para garantir o MESMO produto."""
+    if not candidates:
+        return [], True
+    if client is None or not (stage1_models or fallback_verifiers):
+        return candidates, False
+
+    cand_lines: list[str] = []
+    for idx, c in enumerate(candidates, 1):
+        parts = [f"Título: {c['title']}"]
+        if c.get("brand_title"):
+            parts.append(f"Marca: {c['brand_title']}")
+        if c.get("size_label"):
+            parts.append(f"Tam.: {c['size_label']}")
+        if c.get("status_label"):
+            parts.append(f"Estado: {c['status_label']}")
+        parts.append(f"Preço: {c['asking_eur']:.2f} EUR")
+        cand_lines.append(f"{idx}. " + " | ".join(parts))
+
+    target_desc = product_label
+    if identified_item and normalize_text(identified_item) != normalize_text(product_label):
+        target_desc = f"{product_label} ({identified_item})"
+    price_s = f"{promo_eur:.2f} EUR" if promo_eur > 0 else "N/A"
+
+    prompt = f"""Atuas como validador rigoroso de equivalência de produtos para anúncios da Vinted europeia (os títulos podem estar em português, espanhol, francês, italiano, inglês, alemão ou neerlandês).
+
+Artigo alvo (oferta que o utilizador quer comprar):
+{target_desc}
+Preço da oferta nova: {price_s}
+
+Anúncios candidatos na Vinted:
+{chr(10).join(cand_lines)}
+
+Regras estritas — aprova APENAS os números (IDs) que sejam claramente o MESMO produto (ou exatamente o mesmo modelo/tipo e função na mesma marca):
+1. REJEITA sempre produtos de tipo/categoria diferente, mesmo sendo da mesma marca (ex.: pistola de brincar ou mala/bolso quando o alvo é pista de berlindes; t-shirt, meias ou calções quando o alvo são calças; mala de viagem quando o alvo é porta-cartões).
+2. REJEITA anúncios com título vago/incompleto onde não seja possível confirmar que se trata do mesmo artigo (ex.: apenas "Bolso niña" ou apenas o nome da marca).
+3. REJEITA acessórios avulsos, peças soltas, caixas vazias ou conjuntos de outros artigos.
+4. REJEITA incompatibilidade de público/género/faixa etária (ex.: artigo de criança/8 anos quando o alvo é adulto ou bebé de 1 ano; mulher quando o alvo é homem).
+5. ACEITA traduções válidas do mesmo artigo noutra língua (ex.: "pista de berlindes" = "pista de canicas" = "circuit à billes" = "pista per biglie" = "marble run"; "calças" = "pantalon" = "trousers").
+6. Na dúvida, REJEITA (é preferível devolver lista vazia do que mostrar um artigo errado).
+
+Responde APENAS com JSON válido:
+{{"aprovados": [1, 2]}}"""
+
+    parsed, used_m = _call_fast_json_llm(
+        client=client,
+        http=http,
+        prompt=prompt,
+        stage1_models=list(stage1_models or []),
+        fallback_verifiers=list(fallback_verifiers or []),
+        state=state if isinstance(state, dict) else {},
+        cfg=cfg if isinstance(cfg, dict) else {},
+        disabled_stage1=disabled_stage1 if isinstance(disabled_stage1, set) else set(),
+        disabled_verifiers=disabled_verifiers if isinstance(disabled_verifiers, set) else set(),
+    )
+    if not isinstance(parsed, dict) or not isinstance(parsed.get("aprovados"), list):
+        return candidates, False
+
+    approved_ids: set[int] = set()
+    for x in parsed.get("aprovados") or []:
+        try:
+            n = int(x)
+            if 1 <= n <= len(candidates):
+                approved_ids.add(n)
+        except (TypeError, ValueError):
+            continue
+
+    kept = [c for idx, c in enumerate(candidates, 1) if idx in approved_ids]
+    log.info(
+        "[Manual] Validação semântica Vinted (%s): %d/%d candidato(s) confirmado(s).",
+        used_m or "?",
+        len(kept),
+        len(candidates),
+    )
+    return kept, True
+
+
+def _deterministic_vinted_fallback_match(
+    cand: dict,
+    product_label: str,
+    identified_item: str,
+    core_query: str,
+    target_type: str,
+) -> bool:
+    """Filtro determinístico estrito (usado apenas se a validação semântica LLM falhar)."""
+    title = str(cand.get("title") or "")
+    brand_title = str(cand.get("brand_title") or "")
+    item_types = _detect_vinted_item_types(title)
+    if not target_type and (item_types & (VINTED_APPAREL_STRICT_TYPES | {"shoes", "bag"})):
+        return False
+
+    brand_toks = set(re.findall(r"[a-z0-9]+", normalize_text(brand_title)))
+    brand_lead, _all_q, dist_q = _extract_alt_product_tokens(core_query)
+    if brand_lead:
+        brand_toks.add(brand_lead)
+
+    # Check non-brand distinctive tokens in title (never satisfied by brand_title alone!)
+    title_tokens = set(re.findall(r"[a-z0-9]+", normalize_text(title)))
+    non_brand_title = title_tokens - brand_toks
+
+    _, _, label_dist = _extract_alt_product_tokens(f"{product_label} {identified_item}")
+    non_brand_target = (dist_q | label_dist) - brand_toks
+    if not non_brand_target:
+        return bool(non_brand_title)
+
+    if non_brand_target & non_brand_title:
+        return True
+
+    # Allow concatenated model spellings (e.g., "Alufit" for "Alu Fit")
+    joined = "".join(
+        t for t in re.findall(r"[a-z0-9]+", normalize_text(core_query)) if t in non_brand_target
+    )
+    if len(joined) >= 5 and joined in re.sub(r"[^a-z0-9]+", "", normalize_text(title)):
+        return True
+
+    return False
 
 
 def search_vinted_manual_alternatives(
@@ -6831,7 +6983,12 @@ def search_vinted_manual_alternatives(
     state: dict | None,
     cfg: dict | None,
     search_meta: dict | None = None,
-    preferred_query: str = "",
+    preferred_query: str | list[str] = "",
+    client: genai.Client | None = None,
+    stage1_models: list[str] | None = None,
+    fallback_verifiers: list[str] | None = None,
+    disabled_stage1: set[str] | None = None,
+    disabled_verifiers: set[str] | None = None,
 ) -> tuple[list[dict], bool]:
     if not APIFY_API_TOKEN:
         return [], False
@@ -6867,7 +7024,15 @@ def search_vinted_manual_alternatives(
     actor_slug = actor_id.replace("/", "~")
     country = str(cfg_d.get("vinted_country") or "pt").strip().lower() or "pt"
     cfg_max_p = int(cfg_d.get("vinted_max_products", 8) or 8)
-    max_products = max(3, min(20, max(cfg_max_p, 12) if target_type in VINTED_APPAREL_STRICT_TYPES else cfg_max_p))
+    max_products = max(
+        3,
+        min(
+            20,
+            max(cfg_max_p, 12)
+            if (target_type in VINTED_APPAREL_STRICT_TYPES or len(vinted_keywords) >= 2)
+            else cfg_max_p,
+        ),
+    )
     raw_conds = cfg_d.get("vinted_conditions")
     if isinstance(raw_conds, list) and raw_conds:
         conditions = [str(c).strip() for c in raw_conds if str(c).strip()]
@@ -6928,7 +7093,8 @@ def search_vinted_manual_alternatives(
             log.info("[Manual] Vinted '%s' -> 0 resultados%s", kw_log, f" [{badge}]" if badge else "")
             return [], True
 
-        brand, all_tokens, distinctive_tokens = _extract_alt_product_tokens(core_query)
+        brand, _all_core, _dist_core = _extract_alt_product_tokens(core_query)
+        kw_tokens = set(re.findall(r"[a-z0-9]+", normalize_text(" ".join(vinted_keywords)))) - FP_STOPWORDS
         target_norm = normalize_text(f"{product_label} {core_query}")
         active_noise = [w for w in VINTED_ACCESSORY_NOISE_WORDS if w not in target_norm]
         enforce_adult = (
@@ -6936,7 +7102,7 @@ def search_vinted_manual_alternatives(
             or (target_type in (VINTED_APPAREL_STRICT_TYPES | {"shoes"}) and not target_aud["kids"])
         )
 
-        scored: list[tuple] = []
+        pre_scored: list[tuple] = []
         seen_urls: set[str] = set()
 
         for item in raw_items:
@@ -6994,13 +7160,16 @@ def search_vinted_manual_alternatives(
                 continue
 
             # 1. Garment / product type compatibility check
+            item_types = _detect_vinted_item_types(title)
             if target_type:
-                item_types = _detect_vinted_item_types(title)
                 if target_type in VINTED_APPAREL_STRICT_TYPES:
                     if target_type not in item_types:
                         continue
                 elif item_types and target_type not in item_types:
                     continue
+            elif item_types & (VINTED_APPAREL_STRICT_TYPES | {"shoes"}):
+                # Target is not apparel/shoes, so reject obvious clothing/shoes listings
+                continue
 
             # 2. Audience (adult vs kids, men vs women) compatibility check
             item_aud = _detect_vinted_audience(f"{title} {size_title}")
@@ -7015,55 +7184,74 @@ def search_vinted_manual_alternatives(
 
             item_tokens = set(re.findall(r"[a-z0-9]+", norm_blob))
             brand_hit = bool(brand and brand in item_tokens)
-            dist_hits = len(distinctive_tokens & item_tokens)
-            all_hits = len(all_tokens & item_tokens)
-
             if brand and not brand_hit:
-                continue
-            if distinctive_tokens:
-                short_alpha_pair = (
-                    len(distinctive_tokens) == 2
-                    and all(t.isalpha() and len(t) <= 3 for t in distinctive_tokens)
-                )
-                need_dist = 2 if (len(distinctive_tokens) >= 3 or short_alpha_pair) else 1
-                if dist_hits < need_dist:
-                    # Also allow concatenated model spellings (e.g. "Alufit" for "Alu Fit")
-                    joined_model = "".join(
-                        t for t in re.findall(r"[a-z0-9]+", normalize_text(core_query))
-                        if t in distinctive_tokens
-                    )
-                    norm_nospace = re.sub(r"[^a-z0-9]+", "", norm_blob)
-                    if not (short_alpha_pair and len(joined_model) >= 5 and joined_model in norm_nospace):
-                        continue
-            elif all_tokens and all_hits < min(2, len(all_tokens)):
                 continue
 
             seen_urls.add(url)
-            match_score = dist_hits * 4 + (3 if brand_hit else 0) + all_hits
-            scored.append(
+            title_tokens = set(re.findall(r"[a-z0-9]+", normalize_text(title)))
+            brand_toks = set(re.findall(r"[a-z0-9]+", normalize_text(brand_title)))
+            if brand:
+                brand_toks.add(brand)
+            kw_title_hits = len((kw_tokens - brand_toks) & title_tokens)
+            pre_scored.append(
                 (
-                    -match_score,
+                    -kw_title_hits,
                     status_prio,
                     est_total_eur,
                     {
                         "title": truncate_utf16(title, 70),
+                        "brand_title": truncate_utf16(brand_title, 40),
                         "asking_eur": asking_eur,
                         "est_total_eur": est_total_eur,
                         "savings_eur": round(promo_eur - est_total_eur, 2) if promo_eur > 0 else 0.0,
                         "status_label": status_label,
                         "size_label": truncate_utf16(size_title, 20) if size_title else "",
                         "url": url,
+                        "_status_prio": status_prio,
                     },
                 )
             )
 
-        scored.sort(key=lambda x: (x[0], x[1], x[2]))
-        matches = [row[3] for row in scored[:2]]
+        pre_scored.sort(key=lambda x: (x[0], x[1], x[2]))
+        pre_candidates = [row[3] for row in pre_scored[:12]]
+
+        if pre_candidates:
+            verified_cands, llm_used = _filter_vinted_candidates_with_llm(
+                client=client,
+                http=http,
+                product_label=product_label,
+                identified_item=identified_item,
+                promo_eur=promo_eur,
+                candidates=pre_candidates,
+                stage1_models=stage1_models,
+                fallback_verifiers=fallback_verifiers,
+                state=state,
+                cfg=cfg,
+                disabled_stage1=disabled_stage1,
+                disabled_verifiers=disabled_verifiers,
+            )
+            if not llm_used:
+                verified_cands = [
+                    c
+                    for c in pre_candidates
+                    if _deterministic_vinted_fallback_match(
+                        c, product_label, identified_item, core_query, target_type
+                    )
+                ]
+        else:
+            verified_cands = []
+
+        verified_cands.sort(key=lambda c: (c["_status_prio"], c["est_total_eur"]))
+        matches = [
+            {k: v for k, v in c.items() if k not in ("brand_title", "_status_prio")}
+            for c in verified_cands[:2]
+        ]
         log.info(
-            "[Manual] Vinted '%s' (tipo=%s) -> %d anúncio(s) bruto(s), %d válido(s) mais barato(s)%s",
+            "[Manual] Vinted '%s' (tipo=%s) -> %d anúncio(s) bruto(s), %d pré-filtrado(s), %d válido(s)%s",
             kw_log,
             target_type or "-",
             len(raw_items),
+            len(pre_candidates),
             len(matches),
             f" [{badge}]" if badge else "",
         )
@@ -7158,7 +7346,7 @@ def suggest_manual_alternatives(
         eval_ctx = f"Motivo da rejeição: {just or 'Desconto insuficiente ou sem referências externas confirmadas.'}"
     prompt = f"""O utilizador encaminhou manualmente uma publicação porque tem interesse neste tipo de artigo. Quer a oferta compense quer não compense — e mesmo que NÃO exista nenhuma alternativa mais barata nem com melhor relação qualidade/preço no mercado — tens de:
 1) Identificar claramente que artigo/categoria é (ex.: "Frigideira antiaderente 28 cm", "Coluna Bluetooth portátil", "Aparador de barba elétrico"), usando o texto, o URL e a imagem (se anexada).
-2) Gerar uma `query_vinted` curta e eficaz para pesquisar este artigo exato na Vinted europeia (PT/ES/FR/IT): em eletrónica, malas ou calçado com modelo único usa "Marca Modelo" sem categoria (ex.: "Samsonite Alu Fit", "Adidas Tensaur 3.0", "Sony WH-1000XM5"); em linhas de roupa/vestuário que abrangem várias peças (ex.: Puma teamGOAL, Nike Park, Adidas Entrada), inclui SEMPRE o tipo de peça (ex.: "Puma teamGOAL pantalon", "Nike Club hoodie").
+2) Gerar `queries_vinted` (lista de 1 a 2 pesquisas curtas e específicas para a Vinted europeia PT/ES/FR/IT): a) em eletrónica, malas ou calçado com nome de modelo único, usa 1 pesquisa "Marca Modelo" (ex.: ["Samsonite Alu Fit"], ["Adidas Tensaur 3.0"]); b) em linhas de vestuário com várias peças, inclui SEMPRE o tipo de peça em 2 idiomas (ex.: ["Puma teamGOAL pantalon", "Puma teamGOAL calças"]); c) em brinquedos, casa ou artigos SEM código de modelo único (ex.: "Lehoo Castle Pista de berlindes Montessori"), NUNCA metas só o nome da marca — combina SEMPRE Marca + palavra-chave do produto em francês e espanhol/português (ex.: ["Lehoo Castle circuit billes", "Lehoo Castle canicas"]).
 3) Recomendar SEMPRE 1 a 2 alternativas concretas e atuais da MESMA CATEGORIA/FUNÇÃO de OUTRA MARCA (ex.: se o artigo encaminhado for uma frigideira e não houver nada mais barato, recomenda na mesma 1 a 2 boas frigideiras de referência de outra marca).
 
 Artigo detetado: {fallback_label}
@@ -7177,7 +7365,7 @@ Regras obrigatórias:
 Responde APENAS com JSON válido:
 {{
   "artigo_identificado": "Tipo/categoria e descrição objetiva do artigo encaminhado",
-  "query_vinted": "Marca Modelo (sem categoria em português quando existir modelo)",
+  "queries_vinted": ["Marca Modelo ou Marca + termo-chave em FR/ES"],
   "alternativas": [
     {{
       "produto": "Marca e modelo exato atual (outra marca)",
@@ -7282,11 +7470,15 @@ Responde APENAS com JSON válido:
             }
         )
 
-    llm_vinted_query = (
-        str(parsed.get("query_vinted") or "").strip()
-        if isinstance(parsed, dict)
-        else ""
-    )
+    llm_vinted_queries: list[str] = []
+    if isinstance(parsed, dict):
+        raw_vq = parsed.get("queries_vinted")
+        if isinstance(raw_vq, list):
+            llm_vinted_queries = [str(x).strip() for x in raw_vq if str(x).strip()]
+        elif isinstance(raw_vq, str) and raw_vq.strip():
+            llm_vinted_queries = [raw_vq.strip()]
+        elif parsed.get("query_vinted"):
+            llm_vinted_queries = [str(parsed.get("query_vinted")).strip()]
     vinted_target = str(v.get("produto") or "").strip() or fallback_label
     vinted_same, vinted_searched = search_vinted_manual_alternatives(
         http=http,
@@ -7298,7 +7490,12 @@ Responde APENAS com JSON válido:
         state=state,
         cfg=cfg,
         search_meta=search_meta,
-        preferred_query=llm_vinted_query,
+        preferred_query=llm_vinted_queries,
+        client=client,
+        stage1_models=stage1_models,
+        fallback_verifiers=fallback_verifiers,
+        disabled_stage1=disabled_stage1,
+        disabled_verifiers=disabled_verifiers,
     )
 
     return {
