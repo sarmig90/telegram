@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181591",
-    "descontosAinanas/181592",
     "descontosAinanas/181593",
     "bilbiamtengarsada/286904",
     "bilbiamtengarsada/286905",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/182292",
     "descontosAinanas/182293",
     "bilbiamtengarsada/287859",
-    "bilbiamtengarsada/287860"
+    "bilbiamtengarsada/287860",
+    "bilbiamtengarsada/287861",
+    "bilbiamtengarsada/287862"
   ],
   "alerted_items": {
     "asin:B08TJ1Z1NP": {
@@ -3959,6 +3959,10 @@
     "asin:B0H2W1951K": {
       "ts": 1797203165,
       "price": 47.53
+    },
+    "asin:B0DPZQZFYS": {
+      "ts": 1797203445,
+      "price": 9.64
     }
   },
   "evaluated_fingerprints": [
@@ -10410,6 +10414,26 @@
       "ts": 1797203165.0794733,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287860"
+    },
+    {
+      "tokens": [
+        "stem",
+        "match",
+        "conjunto",
+        "35",
+        "blocos",
+        "magneticos",
+        "construcao",
+        "caixa",
+        "portatil",
+        "criancas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.64,
+      "ts": 1797203445.882525,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287861"
     }
   ],
   "pending_verify": {},
@@ -10560,10 +10584,12 @@
       1797202699.2045171,
       1797202902.2875283,
       1797202903.363042,
-      1797203168.7082238
+      1797203168.7082238,
+      1797203448.1234016
     ],
     "groq:openai/gpt-oss-20b": [
-      1797198679.1066227
+      1797198679.1066227,
+      1797203448.3021045
     ]
   },
   "exhausted_models": {
@@ -13690,7 +13716,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 543
+      "2026-12-13": 545
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -19678,24 +19704,18 @@
         "p": 47.53,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DPZQZFYS": [
+      {
+        "ts": 1797203445,
+        "p": 9.64,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797200765,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305232",
-      "produto": "Braun Aparador de Barba Series 7 BT7520 / BT7540 com 6 acessórios",
-      "promo": 46.13,
-      "market": 55.99,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 46,13€ bate claramente o valor habitual de mercado que ronda os 51,99€ a 59,99€, traduzindo-se num desconto real de 23% face ao mínimo d…",
-      "url": "https://portugalgeek.com/qykqYg"
-    },
     {
       "ts": 1797200870,
       "channel": "Dezcontos.pt",
@@ -19877,6 +19897,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto anunciado face ao preço base, a ausência de histórico de preço fiável ou concorrentes independentes na evidência impede a confirmação rigoro…",
       "url": "https://www.amazon.es/dp/B0H2W1951K"
+    },
+    {
+      "ts": 1797203449,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287861",
+      "produto": "STEM MATCH, Conjunto de 35 blocos magnéticos de construção em caixa portátil",
+      "promo": 9.64,
+      "market": 24.04,
+      "disc": 60,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 9,64 EUR não tem respaldo de pelo menos dois retalhistas independentes; a única referência é Etsy a 24,04 EUR, o que gera alta incerteza…",
+      "url": "https://www.amazon.es/dp/B0DPZQZFYS"
     }
   ],
   "stage1_usage": {
@@ -20169,7 +20202,8 @@
       1797202881.0877123,
       1797202898.498986,
       1797203151.8876011,
-      1797203165.0794506
+      1797203165.0794506,
+      1797203445.8825035
     ],
     "gemini-3.1-flash-lite": []
   },
