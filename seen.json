@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/304931",
     "descontosAinanas/181485",
     "portugalgeek/304932",
     "portugalgeek/304933",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/287655",
     "bilbiamtengarsada/287656",
     "bilbiamtengarsada/287657",
-    "bilbiamtengarsada/287658"
+    "bilbiamtengarsada/287658",
+    "bilbiamtengarsada/287659"
   ],
   "alerted_items": {
     "asin:B0DP2JPJ4F": {
@@ -3802,6 +3802,10 @@
     "asin:B0H4LYTRHW": {
       "ts": 1797122476,
       "price": 13.32
+    },
+    "asin:B0CN2N7VWG": {
+      "ts": 1797124562,
+      "price": 5.64
     }
   },
   "evaluated_fingerprints": [
@@ -10302,6 +10306,21 @@
       "ts": 1797122476.2959926,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287658"
+    },
+    {
+      "tokens": [
+        "voltou",
+        "stock",
+        "sao",
+        "18",
+        "copos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 5.64,
+      "ts": 1797124562.4705372,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287659"
     }
   ],
   "pending_verify": {},
@@ -12657,13 +12676,13 @@
       "2026-12-10": 89,
       "2026-12-11": 45,
       "2026-12-12": 45,
-      "2026-12-13": 3
+      "2026-12-13": 4
     },
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 28
+      "2026-12-13": 29
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12672,10 +12691,11 @@
     },
     "ddgs": {
       "2026-12-11": 111,
-      "2026-12-12": 34
+      "2026-12-12": 34,
+      "2026-12-13": 1
     },
     "tinyfetch": {
-      "2026-12-13": 4
+      "2026-12-13": 10
     }
   },
   "channel_price_history": {
@@ -16658,24 +16678,18 @@
         "p": 13.32,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0CN2N7VWG": [
+      {
+        "ts": 1797124562,
+        "p": 5.64,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797119035,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287633",
-      "produto": "Ghd Max Styler Alisador de Cabelo Profissional (1 unidade)",
-      "promo": 160.64,
-      "market": 199.99,
-      "disc": 20,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 160,64 € na Amazon.es apresenta um desconto de cerca de 20% face ao valor praticado no mercado nacional (199,99 € na Loja Shampoo), send…",
-      "url": "https://www.amazon.es/dp/B0CCYQDKK4"
-    },
     {
       "ts": 1797119144,
       "channel": "Dezcontos.pt",
@@ -16857,6 +16871,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do preço promocional atrativo, a evidência fornecida não contém preços de retalhistas independentes ou histórico verificável para validar o desconto rea…",
       "url": "https://www.amazon.es/dp/B0DNYFR62T"
+    },
+    {
+      "ts": 1797124562,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287659",
+      "produto": "Quid Gala Conjunto de 18 copos baixos de vidro 26 cl",
+      "promo": 5.64,
+      "market": 5.64,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A evidência web não apresenta preços de retalhistas independentes concorrentes para validar o valor de mercado, impedindo a confirmação de um desconto real.",
+      "url": "https://www.amazon.es/dp/B0CN2N7VWG"
     }
   ],
   "stage1_usage": {
@@ -17177,7 +17204,8 @@
       1797121877.3338382,
       1797121889.5655062,
       1797122139.542381,
-      1797122476.2959719
+      1797122476.2959719,
+      1797124562.4705172
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
@@ -17196,7 +17224,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797122467,
+      "ts": 1797124552,
       "reason": "erro 432"
     }
   }
