@@ -41,6 +41,7 @@ TINYSEARCH_API_KEY = os.environ.get("TINYSEARCH_API_KEY", "").strip()
 TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "").strip()
 EXA_API_KEY = os.environ.get("EXA_API_KEY", "").strip()
 SERPAPI_API_KEY = os.environ.get("SERPAPI_API_KEY", "").strip()
+APIFY_API_TOKEN = os.environ.get("APIFY_API_TOKEN", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"].strip()
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
 TELEGRAM_ADMIN_USER_ID = os.environ.get("TELEGRAM_ADMIN_USER_ID", "").strip()
@@ -472,6 +473,73 @@ MD_PRICE_NOISE_LINE_RE = re.compile(
     re.IGNORECASE,
 )
 MD_STRIKE_PRICE_RE = re.compile(r"~~[^~]{0,40}~~")
+VINTED_STATUS_LABELS = {
+    6: "Novo c/ etiqueta",
+    1: "Novo s/ etiqueta",
+    2: "Muito bom",
+    3: "Bom",
+    4: "Satisfatório",
+}
+VINTED_GOOD_STATUS_IDS = frozenset({6, 1, 2})
+VINTED_GOOD_STATUS_RE = re.compile(
+    r"(?:\bnew\b|\bnovo\b|\bnuevo\b|\bneuf\b|\bnuovo\b|\bneu\b|"
+    r"muito\s+bom|muy\s+buen[oa]|very\s+good|tr[èe]s\s+bon|ottim[oe]|sehr\s+gut)",
+    re.IGNORECASE,
+)
+VINTED_EXCLUDED_CATEGORIES_RE = re.compile(
+    r"\b(?:"
+    r"fraldas?|pa[ñn]al(?:es)?|toalhitas?|toallitas?|dodot|pampers|huggies|"
+    r"detergentes?|amaciador(?:es)?|suavizante|lix[íi]via|lej[íi]a|lava[- ]?lou[çc]a|lavavajillas|"
+    r"c[áa]psulas?\s+(?:de\s+)?(?:caf[ée]|detergente|roupa|lou[çc]a)|pastilhas?\s+(?:de\s+)?(?:lou[çc]a|m[áa]quina)|"
+    r"caf[ée]\s+em\s+gr[ãa]o|caf[ée]\s+mo[íi]do|nespresso|dolce\s+gusto|delta\s+q|ch[áa]\b|"
+    r"azeite|aceite|chocolate|bolachas?|galletas?|cereais|cereales|leite\s+em\s+p[óo]|f[óo]rmula\s+infantil|papa\s+l[áa]ctea|"
+    r"prote[íi]na|whey|creatina|colag[ée]nio|suplementos?|vitaminas?|magn[ée]sio|[óo]mega\s*3|zinco|probi[óo]ticos?|"
+    r"champ[ôo]|shampoo|condicionador|gel\s+de\s+banho|sabonete|desodorizante|desodorante|"
+    r"creme\s+(?:facial|hidratante|solar|corpo)|s[ée]rum|protetor\s+solar|protector\s+solar|"
+    r"pasta\s+de\s+dentes|dent[íi]frico|fio\s+dent[áa]rio|elixir\s+bucal|"
+    r"l[âa]minas?\s+de\s+barbear|recargas?\s+(?:de\s+)?(?:l[âa]minas|escova|cabe[çc]as|ambientador)|"
+    r"papel\s+higi[ée]nico|rolos?\s+de\s+cozinha|guardanapos?|sacos?\s+de\s+lixo|"
+    r"ra[çc][ãa]o|pienso|comida\s+(?:de\s+|para\s+)?(?:c[ãa]o|gato|perro)|areia\s+(?:de\s+|para\s+)?gato|"
+    r"pilhas?\s+(?:aa|aaa|alcalinas)|preservativos?|pensos?\s+higi[ée]nicos|tamp[õo]es"
+    r")\b",
+    re.IGNORECASE,
+)
+VINTED_ACCESSORY_NOISE_WORDS = (
+    "caixa vazia",
+    "caja vacia",
+    "boite vide",
+    "empty box",
+    "apenas caixa",
+    "solo caja",
+    "para pecas",
+    "para piezas",
+    "pour pieces",
+    "avariado",
+    "averiado",
+    "estragado",
+    "no funciona",
+    "nao funciona",
+    "defeito",
+    "defecto",
+    "roto",
+    "carregador",
+    "cargador",
+    "chargeur",
+    "capa",
+    "funda",
+    "coque",
+    "pelicula",
+    "protector",
+    "cabo",
+    "cable",
+    "comando",
+    "mando",
+    "adaptador",
+    "recarga",
+    "recambio",
+    "manual",
+    "instrucoes",
+)
 
 SKIP_PRICE_TLDS = (
     ".br",
@@ -684,6 +752,10 @@ def get_search_provider_cap(provider: str, cfg: dict | None) -> int:
         return max(0, int(cfg_d.get("exa_daily_cap", 0) or 0))
     if provider == "google_shopping":
         return max(0, int(cfg_d.get("serpapi_daily_cap", 8) or 0))
+    if provider == "vinted":
+        if "vinted_daily_cap" in cfg_d:
+            return max(0, int(cfg_d.get("vinted_daily_cap") or 0))
+        return 10
     return 0
 
 
@@ -710,7 +782,7 @@ def get_search_usage_counts(state: dict | None, provider: str) -> tuple[int, int
 def increment_search_usage(state: dict | None, provider: str, count: int = 1) -> tuple[int, int]:
     if (
         not isinstance(state, dict)
-        or provider not in ("tinysearch", "tinyfetch", "tavily", "exa", "ddgs", "google_shopping")
+        or provider not in ("tinysearch", "tinyfetch", "tavily", "exa", "ddgs", "google_shopping", "vinted")
         or int(count) <= 0
     ):
         return 0, 0
@@ -5092,12 +5164,13 @@ def format_status_telegram_html(state: dict, cfg: dict) -> str:
         "tavily": bool(TAVILY_API_KEY),
         "exa": bool(EXA_API_KEY),
         "google_shopping": bool(SERPAPI_API_KEY),
+        "vinted": bool(APIFY_API_TOKEN),
         "ddgs": True,
     }
 
     lines = ["📊 <b>Estado do Monitor Ofertas</b>", ""]
     lines.append("<b>Pesquisa (hoje / mês):</b>")
-    for prov in ("tinysearch", "tinyfetch", "tavily", "exa", "google_shopping", "ddgs"):
+    for prov in ("tinysearch", "tinyfetch", "tavily", "exa", "google_shopping", "vinted", "ddgs"):
         t_cnt, m_cnt = get_search_usage_counts(state, prov)
         cap = get_search_provider_cap(prov, cfg)
         if prov == "google_shopping":
@@ -6067,6 +6140,252 @@ def _verify_alternative_price(
     return {"price_eur": None, "store_label": "", "url": ""}
 
 
+def _parse_vinted_money(val) -> tuple[float, str]:
+    if isinstance(val, dict):
+        amt = round(to_float(val.get("amount"), 0.0), 2)
+        curr = str(val.get("currency_code") or val.get("currency") or "").strip().upper()
+        return amt, curr
+    if isinstance(val, (int, float)):
+        return round(float(val), 2), ""
+    if isinstance(val, str) and val.strip():
+        s = val.strip()
+        curr = "EUR" if ("€" in s or "eur" in s.lower()) else ""
+        return round(to_float(s, 0.0), 2), curr
+    return 0.0, ""
+
+
+def _build_vinted_search_query(product_label: str) -> str:
+    cleaned = str(product_label or "").strip()
+    if not cleaned:
+        return ""
+    for _ in range(2):
+        cleaned = REVIEW_QTY_SUFFIX_RE.sub("", cleaned).strip(" ,;-–—()")
+    words = _clean_query_line(cleaned)
+    if not words:
+        words = [w for w in re.sub(r"[^\w\s\-'.+/]", " ", cleaned).split() if w]
+    if len(words) < 2:
+        return ""
+    return " ".join(words[:6]).strip()
+
+
+def _is_vinted_eligible_item(product_label: str, post_text: str, identified_item: str = "") -> bool:
+    blob = f"{product_label}\n{identified_item}\n{post_text[:400]}"
+    if VINTED_EXCLUDED_CATEGORIES_RE.search(blob):
+        return False
+    return True
+
+
+def search_vinted_manual_alternatives(
+    http: httpx.Client,
+    product_label: str,
+    promo_eur: float,
+    post_text: str,
+    identified_item: str,
+    provider_state: dict | None,
+    state: dict | None,
+    cfg: dict | None,
+    search_meta: dict | None = None,
+) -> list[dict]:
+    if not APIFY_API_TOKEN:
+        return []
+    cfg_d = cfg if isinstance(cfg, dict) else {}
+    if not cfg_d.get("vinted_enabled", True):
+        return []
+
+    if not _is_vinted_eligible_item(product_label, post_text, identified_item):
+        log.info("[Manual] Vinted ignorada (categoria consumível/higiene): %s", product_label[:80])
+        return []
+
+    p_map = provider_state if isinstance(provider_state, dict) else {}
+    v_state = p_map.setdefault("vinted", {"disabled": False})
+    if v_state.get("disabled"):
+        return []
+
+    cap = get_search_provider_cap("vinted", cfg_d)
+    today_cnt, _month_cnt = get_search_usage_counts(state, "vinted")
+    if cap > 0 and today_cnt >= cap:
+        log.info("[Manual] Vinted no teto diário (%d/%d) — a saltar.", today_cnt, cap)
+        v_state["disabled"] = True
+        return []
+
+    vinted_query = _build_vinted_search_query(product_label)
+    if not vinted_query:
+        return []
+
+    shipping_eur = max(0.0, to_float(cfg_d.get("vinted_estimated_shipping_eur", 3.0), 3.0))
+
+    actor_id = str(cfg_d.get("vinted_actor_id") or "epicscrapers/vinted-search-scraper").strip()
+    actor_slug = actor_id.replace("/", "~")
+    country = str(cfg_d.get("vinted_country") or "pt").strip().lower() or "pt"
+    max_products = max(3, min(20, int(cfg_d.get("vinted_max_products", 8) or 8)))
+    raw_conds = cfg_d.get("vinted_conditions")
+    if isinstance(raw_conds, list) and raw_conds:
+        conditions = [str(c).strip() for c in raw_conds if str(c).strip()]
+    else:
+        conditions = ["new_with_tags", "new_without_tags", "very_good"]
+
+    payload: dict = {
+        "keywords": [vinted_query],
+        "country": country,
+        "sortBy": "price_low_to_high",
+        "conditions": conditions,
+        "maxProducts": max_products,
+        "includeDetails": False,
+        "includeSellerProfile": False,
+        "includeSellerReviews": False,
+        "trackPriceChanges": False,
+    }
+    if promo_eur > 0:
+        payload["maxPrice"] = round(promo_eur, 2)
+
+    try:
+        resp = http.post(
+            f"https://api.apify.com/v2/acts/{actor_slug}/run-sync-get-dataset-items",
+            params={"format": "json", "clean": "true"},
+            headers={
+                "Authorization": f"Bearer {APIFY_API_TOKEN}",
+                "Content-Type": "application/json",
+            },
+            json=payload,
+            timeout=45,
+        )
+        if resp.status_code in (401, 402, 403):
+            log.warning("Apify Vinted indisponível/sem saldo (%d) — desativado nesta execução.", resp.status_code)
+            record_search_provider_error(state, "vinted", f"erro {resp.status_code}")
+            v_state["disabled"] = True
+            return []
+        if resp.status_code == 429:
+            log.warning("Apify Vinted atingiu limite 429.")
+            record_search_provider_error(state, "vinted", "limite 429")
+            return []
+        if resp.status_code >= 400:
+            log.warning("Apify Vinted devolveu %d (%s).", resp.status_code, resp.text[:160])
+            record_search_provider_error(state, "vinted", f"erro {resp.status_code}")
+            return []
+
+        raw_items = resp.json()
+        clear_search_provider_error(state, "vinted")
+        t_cnt, m_cnt = increment_search_usage(state, "vinted")
+        badge = format_provider_usage_badge("vinted", t_cnt, m_cnt, cap)
+        if isinstance(search_meta, dict):
+            if "vinted" not in search_meta.setdefault("sources", []):
+                search_meta["sources"].append("vinted")
+            if badge:
+                search_meta.setdefault("source_usage", {})["vinted"] = badge
+
+        if not isinstance(raw_items, list) or not raw_items:
+            log.info("[Manual] Vinted '%s' -> 0 resultados%s", vinted_query, f" [{badge}]" if badge else "")
+            return []
+
+        brand, all_tokens, distinctive_tokens = _extract_alt_product_tokens(vinted_query)
+        target_norm = normalize_text(f"{product_label} {vinted_query}")
+        active_noise = [w for w in VINTED_ACCESSORY_NOISE_WORDS if w not in target_norm]
+
+        scored: list[tuple] = []
+        seen_urls: set[str] = set()
+
+        for item in raw_items:
+            if not isinstance(item, dict):
+                continue
+            url = normalize_http_url(str(item.get("url") or "").strip())
+            if not _valid_http_url(url) or url in seen_urls:
+                continue
+
+            status_id = item.get("status_id")
+            try:
+                status_id_int = int(status_id) if status_id is not None else None
+            except (TypeError, ValueError):
+                status_id_int = None
+            status_raw = str(item.get("status") or "").strip()
+
+            if status_id_int is not None:
+                if status_id_int not in VINTED_GOOD_STATUS_IDS:
+                    continue
+                status_label = VINTED_STATUS_LABELS.get(status_id_int, status_raw or "Bom estado")
+                status_prio = {6: 0, 1: 1, 2: 2}.get(status_id_int, 3)
+            else:
+                if not status_raw or not VINTED_GOOD_STATUS_RE.search(status_raw):
+                    continue
+                status_label = truncate_utf16(status_raw, 24)
+                status_prio = 2
+
+            asking_eur, curr_code = _parse_vinted_money(item.get("price"))
+            if curr_code and curr_code != "EUR":
+                continue
+            if asking_eur <= 0:
+                continue
+
+            total_item_eur, tot_curr = _parse_vinted_money(item.get("total_item_price"))
+            if tot_curr and tot_curr != "EUR":
+                continue
+            if total_item_eur < asking_eur:
+                fee_eur, _ = _parse_vinted_money(item.get("service_fee"))
+                if fee_eur <= 0:
+                    fee_eur = round(asking_eur * 0.05 + 0.70, 2)
+                total_item_eur = round(asking_eur + fee_eur, 2)
+
+            est_total_eur = round(total_item_eur + shipping_eur, 2)
+            if promo_eur > 0 and est_total_eur >= promo_eur:
+                continue
+
+            title = str(item.get("title") or "").strip()
+            brand_title = str(item.get("brand_title") or "").strip()
+            size_title = str(item.get("size_title") or "").strip()
+            if not title:
+                continue
+
+            norm_blob = normalize_text(f"{title} {brand_title}")
+            if any(re.search(rf"\b{re.escape(w)}\b", norm_blob) for w in active_noise):
+                continue
+
+            item_tokens = set(re.findall(r"[a-z0-9]+", norm_blob))
+            brand_hit = bool(brand and brand in item_tokens)
+            dist_hits = len(distinctive_tokens & item_tokens)
+            all_hits = len(all_tokens & item_tokens)
+
+            if brand and not brand_hit:
+                continue
+            if distinctive_tokens:
+                need_dist = 1 if len(distinctive_tokens) <= 2 else 2
+                if dist_hits < need_dist:
+                    continue
+            elif all_tokens and all_hits < min(2, len(all_tokens)):
+                continue
+
+            seen_urls.add(url)
+            match_score = dist_hits * 4 + (3 if brand_hit else 0) + all_hits
+            scored.append(
+                (
+                    -match_score,
+                    status_prio,
+                    est_total_eur,
+                    {
+                        "title": truncate_utf16(title, 70),
+                        "asking_eur": asking_eur,
+                        "est_total_eur": est_total_eur,
+                        "savings_eur": round(promo_eur - est_total_eur, 2) if promo_eur > 0 else 0.0,
+                        "status_label": status_label,
+                        "size_label": truncate_utf16(size_title, 20) if size_title else "",
+                        "url": url,
+                    },
+                )
+            )
+
+        scored.sort(key=lambda x: (x[0], x[1], x[2]))
+        matches = [row[3] for row in scored[:2]]
+        log.info(
+            "[Manual] Vinted '%s' -> %d anúncio(s) bruto(s), %d válido(s) mais barato(s)%s",
+            vinted_query,
+            len(raw_items),
+            len(matches),
+            f" [{badge}]" if badge else "",
+        )
+        return matches
+    except Exception as exc:
+        log.warning("Erro temporário na Apify Vinted (%s).", exc)
+        return []
+
+
 def _derive_fallback_article_label(
     verdict: dict | None,
     post_text: str,
@@ -6121,7 +6440,7 @@ def suggest_manual_alternatives(
     approved: bool = False,
 ) -> dict:
     if not cfg.get("manual_suggest_alternatives", True):
-        return {"identified_item": "", "cheaper_same": [], "other_brands": [], "model": ""}
+        return {"identified_item": "", "cheaper_same": [], "vinted_same": [], "other_brands": [], "model": ""}
 
     v = verdict if isinstance(verdict, dict) else {}
     fallback_label = _derive_fallback_article_label(
@@ -6267,9 +6586,23 @@ Responde APENAS com JSON válido:
             }
         )
 
+    vinted_target = str(v.get("produto") or "").strip() or fallback_label
+    vinted_same = search_vinted_manual_alternatives(
+        http=http,
+        product_label=vinted_target,
+        promo_eur=promo_eur,
+        post_text=post_text,
+        identified_item=identified_item,
+        provider_state=provider_state,
+        state=state,
+        cfg=cfg,
+        search_meta=search_meta,
+    )
+
     return {
         "identified_item": identified_item,
         "cheaper_same": cheaper_same,
+        "vinted_same": vinted_same,
         "other_brands": other_brands,
         "model": used_model,
     }
@@ -6304,6 +6637,34 @@ def format_manual_alternatives_lines(alternatives: dict | None) -> list[str]:
             )
             sav_txt = f" (-{sav:.2f} €)" if sav > 0 else ""
             lines.append(f"• {store_html} — <b>{price:.2f} €</b>{esc(sav_txt)}")
+
+    vinted_same = alternatives.get("vinted_same") or []
+    if isinstance(vinted_same, list) and vinted_same:
+        lines.append("")
+        lines.append("<b>Na Vinted (em bom estado):</b>")
+        for item in vinted_same[:2]:
+            if not isinstance(item, dict):
+                continue
+            title = str(item.get("title") or "Anúncio Vinted").strip()
+            asking = to_float(item.get("asking_eur"), 0.0)
+            est_tot = to_float(item.get("est_total_eur"), 0.0)
+            status_lbl = str(item.get("status_label") or "").strip()
+            size_lbl = str(item.get("size_label") or "").strip()
+            url = normalize_http_url(str(item.get("url") or ""))
+            title_html = (
+                f'<a href="{esc(url, quote=True)}">{esc(title)}</a>'
+                if _valid_http_url(url)
+                else esc(title)
+            )
+            details: list[str] = []
+            if status_lbl:
+                details.append(status_lbl)
+            if size_lbl:
+                details.append(f"Tam. {size_lbl}")
+            det_txt = f" · {' · '.join(details)}" if details else ""
+            lines.append(
+                f"• {title_html} — <b>{asking:.2f} €</b> (~{est_tot:.2f} € c/ taxas e portes){esc(det_txt)}"
+            )
 
     other_brands = alternatives.get("other_brands") or []
     if isinstance(other_brands, list) and other_brands:
@@ -6972,6 +7333,7 @@ def main() -> None:
             "tavily": {"disabled": not bool(TAVILY_API_KEY)},
             "exa": {"disabled": not bool(EXA_API_KEY)},
             "serpapi": {"disabled": not bool(SERPAPI_API_KEY)},
+            "vinted": {"disabled": not bool(APIFY_API_TOKEN)},
             "ddgs": {"disabled": False},
         }
         if "tinysearch" in search_providers and provider_state["tinysearch"]["disabled"]:
