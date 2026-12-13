@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286845",
     "bilbiamtengarsada/286846",
     "bilbiamtengarsada/286847",
     "bilbiamtengarsada/286848",
@@ -2005,7 +2004,8 @@
     "chollometro/90684",
     "descontosAinanas/182208",
     "descontosAinanas/182209",
-    "descontosAinanas/182210"
+    "descontosAinanas/182210",
+    "descontosAinanas/182211"
   ],
   "alerted_items": {
     "asin:B0DY1X7ZFQ": {
@@ -2598,10 +2598,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0CZ3LHG49": {
-      "ts": 1797098136,
-      "price": 20.31
-    },
     "asin:B0DY1X7ZFQ": {
       "ts": 1797098478,
       "price": 6.09
@@ -3989,28 +3985,13 @@
     "asin:B0GF1J99S4": {
       "ts": 1797182161,
       "price": 102.15
+    },
+    "asin:B0H7HWLW57": {
+      "ts": 1797184865,
+      "price": 8.13
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "karaoke",
-        "infantil",
-        "ankuka",
-        "microfones",
-        "fios",
-        "bluetooth",
-        "luzes",
-        "led",
-        "efeitos"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 20.31,
-      "ts": 1797098136.032855,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182031"
-    },
     {
       "tokens": [
         "aparador",
@@ -10825,6 +10806,26 @@
       "ts": 1797182161.2207487,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182205"
+    },
+    {
+      "tokens": [
+        "peluche",
+        "colecionavel",
+        "animal",
+        "hospital",
+        "detalhes",
+        "bordados",
+        "perfeito",
+        "acrescentares",
+        "tua",
+        "colecao"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 8.13,
+      "ts": 1797184865.5990965,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182211"
     }
   ],
   "pending_verify": {},
@@ -13891,7 +13892,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 390
+      "2026-12-13": 391
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -19290,24 +19291,18 @@
         "p": 102.15,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0H7HWLW57": [
+      {
+        "ts": 1797184865,
+        "p": 8.13,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797175867,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287790",
-      "produto": "BARBERBOSS QR-8411 Alisador de cabelo profissional em cerâmica com placas móveis e tecnol…",
-      "promo": 14.82,
-      "market": 15.18,
-      "disc": 2,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 14,82 € na Amazon.es alinha-se com o valor de mercado mais baixo encontrado (14,60 €), mas representa uma poupança de 58% face à média h…",
-      "url": "https://www.amazon.es/dp/B0GJ6MLJRN"
-    },
     {
       "ts": 1797175889,
       "channel": "Dezcontos.pt",
@@ -19489,6 +19484,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 771,55 € fica abaixo da mediana de mercado encontrada (1124,00 €), traduzindo-se num desconto real de cerca de 31% face a essa referênci…",
       "url": "https://www.amazon.es/dp/B0GH7HVQV4"
+    },
+    {
+      "ts": 1797184865,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182211",
+      "produto": "Peluche colecionável Animal Hospital, 1 unidade",
+      "promo": 8.13,
+      "market": 14.22,
+      "disc": 43,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 43%, mas a evidência web não disponibiliza preços de retalhistas independentes suficientes para o mesmo modelo exato.",
+      "url": "https://www.amazon.es/dp/B0H7HWLW57"
     }
   ],
   "stage1_usage": {
@@ -19692,7 +19700,8 @@
       1797180345.3015368,
       1797180357.5774899,
       1797182146.676798,
-      1797182161.2207258
+      1797182161.2207258,
+      1797184865.599079
     ],
     "gemini-3.1-flash-lite": []
   },
