@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/304976",
-    "portugalgeek/304977",
     "portugalgeek/304978",
     "portugalgeek/304979",
     "portugalgeek/304980",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/182268",
     "chollometro/90692",
     "bilbiamtengarsada/287837",
-    "portugalgeek/305230"
+    "portugalgeek/305230",
+    "bilbiamtengarsada/287838",
+    "bilbiamtengarsada/287839"
   ],
   "alerted_items": {
     "asin:B0FKBKVXWH": {
@@ -2611,17 +2611,13 @@
     "url:portugalgeek.com/aCOo6e": {
       "ts": 1797198681,
       "price": 41.21
+    },
+    "asin:B076H6C54C": {
+      "ts": 1797198971,
+      "price": 14.23
     }
   },
   "evaluated_items": {
-    "asin:B0DQF481TM": {
-      "ts": 1797112245,
-      "price": 9.43
-    },
-    "asin:B07KMY9PYJ": {
-      "ts": 1797112268,
-      "price": 17.04
-    },
     "asin:B0DS3QYSRW": {
       "ts": 1797112871,
       "price": 13.45
@@ -3894,44 +3890,17 @@
     "url:portugalgeek.com/aCOo6e": {
       "ts": 1797198674,
       "price": 41.21
+    },
+    "asin:B076H6C54C": {
+      "ts": 1797198953,
+      "price": 14.23
+    },
+    "asin:B086W4S676": {
+      "ts": 1797198966,
+      "price": 15.33
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "meias",
-        "termicas",
-        "soxco",
-        "unissexo",
-        "pack",
-        "pares"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 9.43,
-      "ts": 1797112245.5723233,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182074"
-    },
-    {
-      "tokens": [
-        "cortinas",
-        "translucidas",
-        "topfinel",
-        "ilhos",
-        "conjunto",
-        "pecas",
-        "filtram",
-        "suavemente",
-        "luz"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 17.04,
-      "ts": 1797112268.7923086,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182075"
-    },
     {
       "tokens": [
         "tapete",
@@ -10159,6 +10128,37 @@
       "ts": 1797198674.4111373,
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/305230"
+    },
+    {
+      "tokens": [
+        "kipling",
+        "supertaboo",
+        "saco",
+        "ginasio",
+        "fecho",
+        "cordoes"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.23,
+      "ts": 1797198953.9138753,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287838"
+    },
+    {
+      "tokens": [
+        "reebok",
+        "maryna",
+        "soutien",
+        "desportivo",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 15.33,
+      "ts": 1797198966.9001622,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287839"
     }
   ],
   "pending_verify": {},
@@ -10295,7 +10295,8 @@
     "groq:qwen/qwen3.8-27b": [
       1797198128.6406415,
       1797198441.1213682,
-      1797198678.996289
+      1797198678.996289,
+      1797198969.709114
     ],
     "groq:openai/gpt-oss-20b": [
       1797198679.1066227
@@ -13308,6 +13309,24 @@
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/305230",
       "produto": "Mandarina Duck Revival Moire Duffle, Mulher, A92"
+    },
+    {
+      "tokens": [
+        "kipling",
+        "saco",
+        "ginasio",
+        "supertaboo",
+        "15l"
+      ],
+      "codes": [
+        "15l"
+      ],
+      "strong_codes": [],
+      "price": 14.23,
+      "ts": 1797198971.6077716,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287838",
+      "produto": "Kipling Saco de ginásio Supertaboo 15L (1 unidade)"
     }
   ],
   "tg_update_offset": 162590756,
@@ -13332,7 +13351,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 484
+      "2026-12-13": 487
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13342,10 +13361,10 @@
     "ddgs": {
       "2026-12-11": 111,
       "2026-12-12": 34,
-      "2026-12-13": 41
+      "2026-12-13": 43
     },
     "tinyfetch": {
-      "2026-12-13": 159
+      "2026-12-13": 162
     },
     "vinted": {
       "2026-12-13": 6
@@ -19076,24 +19095,25 @@
         "p": 41.21,
         "ch": "PortugalGeek"
       }
+    ],
+    "asin:B076H6C54C": [
+      {
+        "ts": 1797198953,
+        "p": 14.23,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B086W4S676": [
+      {
+        "ts": 1797198966,
+        "p": 15.33,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797189951,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182244",
-      "produto": "Pack de 8 velas perfumadas com aromas variados em latas decorativas",
-      "promo": 13.75,
-      "market": 20.32,
-      "disc": 32,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado de 32%, a evidência web não dispõe de pelo menos 2 retalhistas independentes para o modelo exato nem de histórico verificado, impo…",
-      "url": "https://www.amazon.es/dp/B09QMB9MG6"
-    },
     {
       "ts": 1797193285,
       "channel": "Dezcontos.pt",
@@ -19275,6 +19295,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de pelo menos 2 retalhistas independentes válidos na evidência para confirmar o preço de mercado de 14,99€, sendo a única fonte um site ale…",
       "url": "https://www.amazon.es/dp/B09ZYNV7HL"
+    },
+    {
+      "ts": 1797198966,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287839",
+      "produto": "Reebok Maryna | Soutien desportivo para mulher (1 unidade)",
+      "promo": 15.33,
+      "market": 19.0,
+      "disc": 19,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O soutien desportivo Reebok Maryna encontra-se a 15,33 € na Amazon, abaixo do preço praticado na SportsDirect.pt (19,00 €), representando um desconto real de 1…",
+      "url": "https://www.amazon.es/dp/B086W4S676"
     }
   ],
   "stage1_usage": {
@@ -19531,13 +19564,15 @@
       1797198423.1784143,
       1797198435.228976,
       1797198647.2368796,
-      1797198674.411118
+      1797198674.411118,
+      1797198953.9138577,
+      1797198966.9001422
     ],
     "gemini-3.1-flash-lite": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797198659,
+      "ts": 1797198943,
       "reason": "erro 432"
     }
   }
