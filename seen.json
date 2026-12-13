@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286786",
-    "bilbiamtengarsada/286787",
     "bilbiamtengarsada/286788",
     "descontosAinanas/181547",
     "bilbiamtengarsada/286789",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/287776",
     "bilbiamtengarsada/287777",
     "bilbiamtengarsada/287778",
-    "descontosAinanas/182176"
+    "descontosAinanas/182176",
+    "bilbiamtengarsada/287779",
+    "descontosAinanas/182177"
   ],
   "alerted_items": {
     "asin:B0C5JS7GRX": {
@@ -3894,6 +3894,10 @@
     "asin:B00VBRMDA6": {
       "ts": 1797169551,
       "price": 34.49
+    },
+    "asin:B0FD9RQ2JP": {
+      "ts": 1797169871,
+      "price": 14.48
     }
   },
   "evaluated_fingerprints": [
@@ -10669,6 +10673,23 @@
       "ts": 1797169551.5315087,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182176"
+    },
+    {
+      "tokens": [
+        "fenrad",
+        "jogo",
+        "palavras",
+        "tempestade",
+        "eletronico",
+        "temporizador",
+        "jogadores"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.48,
+      "ts": 1797169871.0098815,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287779"
     }
   ],
   "pending_verify": {},
@@ -13350,13 +13371,13 @@
       "2026-12-10": 89,
       "2026-12-11": 45,
       "2026-12-12": 45,
-      "2026-12-13": 38
+      "2026-12-13": 39
     },
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 289
+      "2026-12-13": 291
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13369,7 +13390,7 @@
       "2026-12-13": 15
     },
     "tinyfetch": {
-      "2026-12-13": 90
+      "2026-12-13": 92
     },
     "vinted": {
       "2026-12-13": 4
@@ -18390,24 +18411,18 @@
         "p": 34.49,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FD9RQ2JP": [
+      {
+        "ts": 1797169871,
+        "p": 14.48,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797163854,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287755",
-      "produto": "Thrustmaster T-GT III | Volante gaming para PS5 e PC (1 un.)",
-      "promo": 649.56,
-      "market": 699.9,
-      "disc": 7,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 649,56 € fica abaixo da referência de mercado de 699,90 €, mas o desconto real de 7% fica abaixo do limiar de 25% necessário para ser co…",
-      "url": "https://www.amazon.es/dp/B0HHNLZYX6"
-    },
     {
       "ts": 1797163911,
       "channel": "Descontos AINANAS",
@@ -18589,6 +18604,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A evidência não apresenta preços de retalhistas independentes suficientes para o modelo exato LTB Justin, impedindo uma validação rigorosa de mercado. O descon…",
       "url": "https://www.amazon.es/dp/B00VBRMDA6"
+    },
+    {
+      "ts": 1797169871,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287779",
+      "produto": "Fenrad Jogo de Palavras Tempestade | Jogo eletrónico (1 unidade)",
+      "promo": 14.48,
+      "market": 18.99,
+      "disc": 24,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 14,48 € fica abaixo do concorrente direto na Amazon.es a 18,99 €, resultando num desconto real de 24%, ligeiramente abaixo do limiar de…",
+      "url": "https://www.amazon.es/dp/B0FD9RQ2JP"
     }
   ],
   "stage1_usage": {
@@ -18735,13 +18763,14 @@
       1797168658.633135,
       1797168978.4746664,
       1797169258.732348,
-      1797169551.5314867
+      1797169551.5314867,
+      1797169871.0098357
     ],
     "gemini-3.1-flash-lite": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797169547,
+      "ts": 1797169868,
       "reason": "erro 432"
     }
   }
