@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181482",
-    "descontosAinanas/181483",
     "descontosAinanas/181484",
     "portugalgeek/304930",
     "portugalgeek/304931",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/287651",
     "bilbiamtengarsada/287652",
     "bilbiamtengarsada/287653",
-    "bilbiamtengarsada/287654"
+    "bilbiamtengarsada/287654",
+    "bilbiamtengarsada/287655",
+    "bilbiamtengarsada/287656"
   ],
   "alerted_items": {
     "asin:B0DP2JPJ4F": {
@@ -2447,6 +2447,10 @@
     "asin:B0DT8SBVXP": {
       "ts": 1797121565,
       "price": 100.64
+    },
+    "asin:B0GGSMGRJF": {
+      "ts": 1797121894,
+      "price": 19.98
     }
   },
   "evaluated_items": {
@@ -3778,6 +3782,14 @@
     "asin:B0HBNCPYPV": {
       "ts": 1797121560,
       "price": 16.25
+    },
+    "asin:B0DNYFR62T": {
+      "ts": 1797121877,
+      "price": 11.51
+    },
+    "asin:B0GGSMGRJF": {
+      "ts": 1797121889,
+      "price": 19.98
     }
   },
   "evaluated_fingerprints": [
@@ -10239,6 +10251,29 @@
       "ts": 1797121560.8326974,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287654"
+    },
+    {
+      "tokens": [
+        "lego",
+        "editions",
+        "vinilo",
+        "olivia",
+        "rodrigo",
+        "43028",
+        "conjunto",
+        "construcao",
+        "colecionavel"
+      ],
+      "codes": [
+        "43028"
+      ],
+      "strong_codes": [
+        "43028"
+      ],
+      "price": 19.98,
+      "ts": 1797121889.5655284,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287656"
     }
   ],
   "pending_verify": {},
@@ -10307,7 +10342,8 @@
       1797120355.201402,
       1797120679.600967,
       1797121289.0424778,
-      1797121563.1684036
+      1797121563.1684036,
+      1797121891.8339918
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [],
@@ -12520,6 +12556,28 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287653",
       "produto": "Fossil Everett FS6105 Relógio analógico para homem 44 mm"
+    },
+    {
+      "tokens": [
+        "lego",
+        "editions",
+        "olivia",
+        "rodrigo's",
+        "vinyl",
+        "43028",
+        "unidade"
+      ],
+      "codes": [
+        "43028"
+      ],
+      "strong_codes": [
+        "43028"
+      ],
+      "price": 19.98,
+      "ts": 1797121894.1750612,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287656",
+      "produto": "LEGO Editions Olivia Rodrigo's Vinyl 43028, 1 unidade"
     }
   ],
   "tg_update_offset": 162590748,
@@ -12529,13 +12587,13 @@
       "2026-12-10": 89,
       "2026-12-11": 45,
       "2026-12-12": 45,
-      "2026-12-13": 1
+      "2026-12-13": 2
     },
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 21
+      "2026-12-13": 24
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12546,7 +12604,7 @@
       "2026-12-12": 34
     },
     "tinyfetch": {
-      "2026-12-13": 2
+      "2026-12-13": 4
     }
   },
   "channel_price_history": {
@@ -16501,24 +16559,25 @@
         "p": 16.25,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DNYFR62T": [
+      {
+        "ts": 1797121877,
+        "p": 11.51,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0GGSMGRJF": [
+      {
+        "ts": 1797121889,
+        "p": 19.98,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797118848,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287630",
-      "produto": "WoodWick Hourglass Vela perfumada de amora especiada 600 g",
-      "promo": 12.04,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do preço atrativo na Amazon, a falta de histórico verificado e de comparáveis de mercado impede validar um desconto real fiável.",
-      "url": "https://www.amazon.es/dp/B07N866B5V"
-    },
     {
       "ts": 1797119035,
       "channel": "Dezcontos.pt",
@@ -16700,6 +16759,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 16,25 € representa um desconto de apenas 9% face ao mercado independente (17,86 €), ficando abaixo do limiar de 25% necessário para ser…",
       "url": "https://www.amazon.es/dp/B0HBNCPYPV"
+    },
+    {
+      "ts": 1797121877,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287655",
+      "produto": "Salomon Logo | Boné de basebol",
+      "promo": 11.51,
+      "market": 35.58,
+      "disc": 68,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do preço promocional atrativo, a evidência fornecida não contém preços de retalhistas independentes ou histórico verificável para validar o desconto rea…",
+      "url": "https://www.amazon.es/dp/B0DNYFR62T"
     }
   ],
   "stage1_usage": {
@@ -17016,7 +17088,9 @@
       1797121262.6639073,
       1797121284.778752,
       1797121543.3629825,
-      1797121560.8326776
+      1797121560.8326776,
+      1797121877.3338382,
+      1797121889.5655062
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
@@ -17035,7 +17109,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797121275,
+      "ts": 1797121870,
       "reason": "erro 432"
     }
   }
