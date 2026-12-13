@@ -378,6 +378,101 @@ SKIP_PRICE_DOMAINS = (
     "infopedia.pt",
     "rae.es",
 )
+TINYSEARCH_AGGREGATOR_DOMAINS = (
+    "chollometro.com",
+    "chollo.to",
+    "dezcontos.pt",
+    "portugalgeek.pt",
+    "descontosainanas.pt",
+    "boacena.pt",
+)
+TINYSEARCH_EXCLUDE_DOMAINS = TINYSEARCH_AGGREGATOR_DOMAINS + (
+    "aliexpress.com",
+    "temu.com",
+    "shein.com",
+    "wish.com",
+    "ebay.com",
+    "ebay.es",
+    "wallapop.com",
+    "vinted.pt",
+    "vinted.es",
+    "olx.pt",
+    "custojusto.pt",
+    "dhgate.com",
+    "banggood.com",
+    "youtube.com",
+    "facebook.com",
+    "instagram.com",
+    "tiktok.com",
+    "reddit.com",
+    "x.com",
+    "twitter.com",
+)
+TINYFETCH_SKIP_DOMAINS = (
+    "keepa.com",
+    "chollometro.com",
+    "chollo.to",
+    "youtube.com",
+    "youtu.be",
+    "wikipedia.org",
+    "reddit.com",
+    "facebook.com",
+    "instagram.com",
+    "tiktok.com",
+    "x.com",
+    "twitter.com",
+    "t.me",
+    "dezcontos.pt",
+    "portugalgeek.",
+    "descontosainanas.",
+    "boacena.pt",
+    "aliexpress.",
+    "temu.",
+    "shein.",
+    "wish.",
+    "ebay.",
+    "wallapop.",
+    "vinted.",
+    "olx.",
+    "custojusto.",
+    "dhgate.",
+    "banggood.",
+    "rocketreach.",
+    "yelp.",
+    "pitchbook.",
+    "tavily.",
+    "cnbc.",
+    "linkedin.",
+    "crunchbase.",
+    "dnb.com",
+    "zoominfo.",
+    "spanishdict.com",
+    "wordhippo.com",
+    "linguee.",
+    "reverso.",
+    "deepl.com",
+    "translate.google.",
+    "wiktionary.org",
+    "priberam.pt",
+    "infopedia.pt",
+    "rae.es",
+)
+MD_PRICE_STOP_SECTION_RE = re.compile(
+    r"(?:produtos?\s+relacionad|productos?\s+relacionad|tamb[ée]m\s+(?:pode|poder[áa])\s+gostar|"
+    r"quem\s+viu\s+este|clientes\s+tamb[ée]m|otros\s+clientes|recomenda[çc][õo]es|recomendados\s+para|"
+    r"outros\s+produtos|similar\s+products|related\s+products|you\s+may\s+also\s+like|frequently\s+bought)",
+    re.IGNORECASE,
+)
+MD_PRICE_NOISE_LINE_RE = re.compile(
+    r"(?:env[ií]o\s+gr[áa]tis|portes\s+gr[áa]tis|free\s+shipping|a\s+partir\s+de|acima\s+de|"
+    r"sem\s+juros|sin\s+intereses|presta[çc][õo]es|mensalidade|cuota(?:s)?|/m[êe]s\b|por\s+m[êe]s|"
+    r"poupe\s+|poupa\s+|ahorra\s+|economize\s+|desconto\s+de|descuento\s+de|cup[ãa]o\s+de|cup[óo]n\s+de|"
+    r"vale\s+de|cashback|pontos|puntos|cart[ãa]o\s+de\s+cr[ée]dito|financiamento|financiaci[óo]n|"
+    r"\b(?:antes|pvpr|pvp\s+recomendado|pre[çc]o\s+anterior|precio\s+anterior)\b)",
+    re.IGNORECASE,
+)
+MD_STRIKE_PRICE_RE = re.compile(r"~~[^~]{0,40}~~")
+
 SKIP_PRICE_TLDS = (
     ".br",
     ".mx",
@@ -576,16 +671,19 @@ def clear_search_provider_error(state: dict | None, provider: str) -> None:
 
 
 def get_search_provider_cap(provider: str, cfg: dict | None) -> int:
-    if not isinstance(cfg, dict):
-        return 0
+    cfg_d = cfg if isinstance(cfg, dict) else {}
     if provider == "tinysearch":
-        return max(0, int(cfg.get("tinysearch_daily_cap", 0) or 0))
+        return max(0, int(cfg_d.get("tinysearch_daily_cap", 0) or 0))
+    if provider == "tinyfetch":
+        if "tinyfetch_daily_cap" in cfg_d:
+            return max(0, int(cfg_d.get("tinyfetch_daily_cap") or 0))
+        return 900
     if provider == "tavily":
-        return max(0, int(cfg.get("tavily_daily_cap", 0) or 0))
+        return max(0, int(cfg_d.get("tavily_daily_cap", 0) or 0))
     if provider == "exa":
-        return max(0, int(cfg.get("exa_daily_cap", 0) or 0))
+        return max(0, int(cfg_d.get("exa_daily_cap", 0) or 0))
     if provider == "google_shopping":
-        return max(0, int(cfg.get("serpapi_daily_cap", 8) or 0))
+        return max(0, int(cfg_d.get("serpapi_daily_cap", 8) or 0))
     return 0
 
 
@@ -609,8 +707,12 @@ def get_search_usage_counts(state: dict | None, provider: str) -> tuple[int, int
     return today_cnt, month_cnt
 
 
-def increment_search_usage(state: dict | None, provider: str) -> tuple[int, int]:
-    if not isinstance(state, dict) or provider not in ("tinysearch", "tavily", "exa", "ddgs", "google_shopping"):
+def increment_search_usage(state: dict | None, provider: str, count: int = 1) -> tuple[int, int]:
+    if (
+        not isinstance(state, dict)
+        or provider not in ("tinysearch", "tinyfetch", "tavily", "exa", "ddgs", "google_shopping")
+        or int(count) <= 0
+    ):
         return 0, 0
     usage = state.setdefault("search_usage", {})
     if not isinstance(usage, dict):
@@ -621,7 +723,7 @@ def increment_search_usage(state: dict | None, provider: str) -> tuple[int, int]
         days_map = {}
         usage[provider] = days_map
     today_str = get_utc_date_str()
-    days_map[today_str] = int(days_map.get(today_str, 0) or 0) + 1
+    days_map[today_str] = int(days_map.get(today_str, 0) or 0) + int(count)
     return get_search_usage_counts(state, provider)
 
 
@@ -1984,6 +2086,179 @@ def extract_page_price(http: httpx.Client, url: str) -> str | None:
     return ", ".join(unique)
 
 
+def is_tinyfetch_price_fetchable(url: str, allow_amazon: bool = False) -> bool:
+    if not _valid_http_url(url) or is_search_engine_url(url):
+        return False
+    parsed = urlparse(url)
+    host = parsed.netloc.lower()
+    path = parsed.path.lower()
+    if (
+        not host
+        or any(dom in host for dom in TINYFETCH_SKIP_DOMAINS)
+        or host.endswith(SKIP_PRICE_TLDS)
+        or path.endswith(SKIP_PRICE_EXTS)
+    ):
+        return False
+    if not allow_amazon and ("amazon." in host or "amzn." in host):
+        return False
+    return True
+
+
+def extract_prices_from_markdown(md_text: str) -> str | None:
+    if not md_text:
+        return None
+    snippet = md_text[:6000]
+    found: list[str] = []
+    for raw_line in snippet.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if MD_PRICE_STOP_SECTION_RE.search(line):
+            break
+        cleaned = MD_STRIKE_PRICE_RE.sub(" ", line)
+        if MD_PRICE_NOISE_LINE_RE.search(cleaned):
+            continue
+        for m in PRICE_RE.findall(cleaned):
+            num = to_float(m, -1.0)
+            if 0.5 <= num < 50000:
+                val_s = f"{num:.2f} EUR"
+                if val_s not in found:
+                    found.append(val_s)
+                    if len(found) >= 3:
+                        return ", ".join(found)
+    return ", ".join(found) if found else None
+
+
+def fetch_tinyfetch_prices(
+    http: httpx.Client,
+    urls: list[str],
+    provider_state: dict | None,
+    state: dict | None,
+    cfg: dict | None,
+    search_meta: dict | None = None,
+) -> dict[str, str]:
+    if not TINYSEARCH_API_KEY or not urls:
+        return {}
+    cfg_d = cfg if isinstance(cfg, dict) else {}
+    if not cfg_d.get("tinyfetch_enabled", True):
+        return {}
+
+    p_map = provider_state if isinstance(provider_state, dict) else {}
+    tf_state = p_map.setdefault("tinyfetch", {"disabled": False})
+    if tf_state.get("disabled"):
+        return {}
+
+    cap = get_search_provider_cap("tinyfetch", cfg_d)
+    today_cnt, _month_cnt = get_search_usage_counts(state, "tinyfetch")
+    if cap > 0 and today_cnt >= cap:
+        log.info("TinyFetch no teto diário (%d/%d) — a saltar.", today_cnt, cap)
+        tf_state["disabled"] = True
+        return {}
+
+    dedup_urls: list[str] = []
+    for u in urls:
+        nu = unwrap_direct_store_url(u) or normalize_http_url(u)
+        if _valid_http_url(nu) and nu not in dedup_urls:
+            dedup_urls.append(nu)
+    if not dedup_urls:
+        return {}
+
+    max_batch = 4
+    if cap > 0:
+        max_batch = min(max_batch, max(0, cap - today_cnt))
+    if max_batch <= 0:
+        tf_state["disabled"] = True
+        return {}
+    batch_urls = dedup_urls[:max_batch]
+
+    try:
+        resp = http.post(
+            "https://api.fetch.tinyfish.ai",
+            headers={
+                "X-API-Key": TINYSEARCH_API_KEY,
+                "Content-Type": "application/json",
+            },
+            json={
+                "urls": batch_urls,
+                "format": "markdown",
+                "ttl": 0,
+            },
+            timeout=20,
+        )
+        if resp.status_code in (401, 402, 403, 404):
+            log.warning(
+                "TinyFetch indisponível/sem saldo (%d) — desativado nesta execução.",
+                resp.status_code,
+            )
+            record_search_provider_error(state, "tinyfetch", f"erro {resp.status_code}")
+            tf_state["disabled"] = True
+            return {}
+        if resp.status_code == 429:
+            body_low = resp.text.lower()
+            is_daily = any(
+                tok in body_low
+                for tok in (
+                    "free_allowance_exhausted",
+                    "daily_limit_exceeded",
+                    "insufficient_credits",
+                )
+            )
+            log.warning(
+                "TinyFetch atingiu limite 429 (%s).",
+                "quota diária" if is_daily else "limite por minuto",
+            )
+            record_search_provider_error(state, "tinyfetch", "quota 429" if is_daily else "limite 429")
+            if is_daily:
+                tf_state["disabled"] = True
+            return {}
+        if resp.status_code in (500, 502, 503, 504):
+            log.warning("TinyFetch temporariamente indisponível (%d).", resp.status_code)
+            record_search_provider_error(state, "tinyfetch", f"erro {resp.status_code}")
+            return {}
+
+        resp.raise_for_status()
+        data = resp.json()
+        raw_results = data.get("results") or []
+        prices_by_url: dict[str, str] = {}
+        succeeded_urls = 0
+
+        for idx, item in enumerate(raw_results):
+            if not isinstance(item, dict):
+                continue
+            item_url = str(item.get("url") or (batch_urls[idx] if idx < len(batch_urls) else "")).strip()
+            md_text = str(item.get("text") or item.get("markdown") or item.get("content") or "").strip()
+            if not md_text:
+                continue
+            succeeded_urls += 1
+            extracted = extract_prices_from_markdown(md_text)
+            if extracted and item_url:
+                prices_by_url[item_url] = extracted
+                canon = unwrap_direct_store_url(item_url)
+                if canon:
+                    prices_by_url[canon] = extracted
+
+        clear_search_provider_error(state, "tinyfetch")
+        if succeeded_urls > 0:
+            t_cnt, m_cnt = increment_search_usage(state, "tinyfetch", count=succeeded_urls)
+            badge = format_provider_usage_badge("tinyfetch", t_cnt, m_cnt, cap)
+            if isinstance(search_meta, dict) and prices_by_url:
+                if "tinyfetch" not in search_meta.setdefault("sources", []):
+                    search_meta["sources"].append("tinyfetch")
+                if badge:
+                    search_meta.setdefault("source_usage", {})["tinyfetch"] = badge
+            log.info(
+                "TinyFetch: %d/%d URL(s) lidos -> %d preço(s) extraído(s)%s",
+                succeeded_urls,
+                len(batch_urls),
+                len({v for v in prices_by_url.values()}),
+                f" [{badge}]" if badge else "",
+            )
+        return prices_by_url
+    except Exception as exc:
+        log.warning("Erro temporário na TinyFetch (%s).", exc)
+        return {}
+
+
 def search_tinysearch(
     http: httpx.Client,
     query: str,
@@ -1991,6 +2266,7 @@ def search_tinysearch(
     language: str = "pt",
     purpose: str = "",
     state: dict | None = None,
+    exclude_domains: str | list[str] | tuple[str, ...] | None = None,
 ) -> tuple[list[dict], bool, bool]:
     if not TINYSEARCH_API_KEY:
         return [], True, False
@@ -2005,9 +2281,28 @@ def search_tinysearch(
         params["language"] = language
     if purpose:
         params["purpose"] = purpose[:2000]
+    if exclude_domains:
+        if isinstance(exclude_domains, str):
+            excl_str = exclude_domains.strip()
+        else:
+            excl_str = ",".join(dict.fromkeys(str(d).strip() for d in exclude_domains if str(d).strip()))
+        if excl_str:
+            params["exclude_domains"] = excl_str
 
     try:
         resp = http.get("https://api.search.tinyfish.ai/", headers=headers, params=params, timeout=15)
+        if resp.status_code == 400 and "exclude_domains" in params:
+            log.warning(
+                "TinySearch devolveu 400 com exclude_domains (%s) — a repetir sem exclude_domains.",
+                resp.text[:160],
+            )
+            params_no_excl = {k: v for k, v in params.items() if k != "exclude_domains"}
+            resp = http.get(
+                "https://api.search.tinyfish.ai/",
+                headers=headers,
+                params=params_no_excl,
+                timeout=15,
+            )
         if resp.status_code == 400 and len(params) > 1:
             log.warning(
                 "TinySearch devolveu 400 (%s) — a repetir apenas com query.",
@@ -2683,6 +2978,8 @@ def _format_compact_evidence(enriched: list[dict], header_line: str) -> str:
         short_title = " ".join(title.split())[:75]
         if shop_store and page_price:
             price_tag = f" [{page_price}]"
+        elif page_price and r.get("tinyfetch_price"):
+            price_tag = f" [TinyFetch: {page_price}]"
         elif page_price:
             price_tag = f" [JSON-LD: {page_price}]"
         else:
@@ -2710,6 +3007,12 @@ def _enrich_search_results(
     results: list[dict],
     source: str,
     used_query: str,
+    provider_state: dict | None = None,
+    state: dict | None = None,
+    cfg: dict | None = None,
+    search_meta: dict | None = None,
+    target_indep: int = 2,
+    allow_tinyfetch: bool = False,
 ) -> tuple[list[dict], str, int, int]:
     enriched: list[dict] = []
     fetch_attempts = 0
@@ -2740,6 +3043,42 @@ def _enrich_search_results(
                 "has_text_price": has_text_price,
             }
         )
+
+    if allow_tinyfetch and enriched:
+        indep_now, _hist_now, _amz_now = classify_evidence_domains(enriched)
+        if indep_now < target_indep:
+            tf_candidates: list[tuple[int, int, str]] = []
+            for idx, item in enumerate(enriched):
+                if item.get("page_price") or item.get("has_text_price"):
+                    continue
+                href = str(item.get("href") or "").strip()
+                if not is_tinyfetch_price_fetchable(href, allow_amazon=False):
+                    continue
+                is_cat, pdp_s = _url_product_page_signals(href)
+                tf_candidates.append((1 if is_cat else 0, -pdp_s, href))
+            if tf_candidates:
+                tf_candidates.sort()
+                tf_urls = [u for _c, _p, u in tf_candidates[:3]]
+                tf_prices = fetch_tinyfetch_prices(
+                    http=http,
+                    urls=tf_urls,
+                    provider_state=provider_state,
+                    state=state,
+                    cfg=cfg,
+                    search_meta=search_meta,
+                )
+                if tf_prices:
+                    for item in enriched:
+                        if item.get("page_price") or item.get("has_text_price"):
+                            continue
+                        href = str(item.get("href") or "").strip()
+                        canon = unwrap_direct_store_url(href) or href
+                        tf_p = tf_prices.get(href) or tf_prices.get(canon)
+                        if tf_p:
+                            item["page_price"] = tf_p
+                            item["tinyfetch_price"] = True
+                            priced_count += 1
+                            jsonld_hits += 1
 
     compact = _format_compact_evidence(enriched, f"Q1 [{source}]: {used_query}")
     return enriched, compact, priced_count, jsonld_hits
@@ -2782,6 +3121,7 @@ def _run_amazon_history_search(
                 language=ts_lang,
                 purpose="Encontrar histórico de preços em EUR na Amazon.es (CamelCamelCamel, Keepa, Savemoney) para este produto.",
                 state=state,
+                exclude_domains=TINYSEARCH_AGGREGATOR_DOMAINS,
             )
             if disable:
                 p_state["disabled"] = True
@@ -2924,6 +3264,9 @@ def run_web_search(
                 if provider == "tinysearch":
                     ts_loc = str((cfg or {}).get("tinysearch_location", "PT")).strip() or "PT"
                     ts_lang = str((cfg or {}).get("tinysearch_language", "pt")).strip() or "pt"
+                    ts_excl = list(TINYSEARCH_EXCLUDE_DOMAINS)
+                    if amz_deal and not is_amazon_brand:
+                        ts_excl.extend(["amazon.es", "amazon.com"])
                     results, disable, err = search_tinysearch(
                         http,
                         query,
@@ -2931,6 +3274,7 @@ def run_web_search(
                         language=ts_lang,
                         purpose="Encontrar preços atuais em EUR em lojas online de Portugal e Espanha para comparar o preço habitual de mercado deste produto.",
                         state=state,
+                        exclude_domains=ts_excl,
                     )
                     if disable:
                         p_state["disabled"] = True
@@ -2967,7 +3311,16 @@ def run_web_search(
                     continue
 
                 prov_enriched, _prov_compact, priced_count, prov_jsonld_hits = _enrich_search_results(
-                    http, results, provider, query
+                    http,
+                    results,
+                    provider,
+                    query,
+                    provider_state=provider_state,
+                    state=state,
+                    cfg=cfg,
+                    search_meta=search_stats,
+                    target_indep=target_indep,
+                    allow_tinyfetch=True,
                 )
                 jsonld_hits += prov_jsonld_hits
                 enriched = _merge_enriched_results(enriched, prov_enriched, max_items=12)
@@ -3204,6 +3557,7 @@ def fetch_review_evidence(
                 language="",
                 purpose="Encontrar análises independentes, opiniões de utilizadores, defeitos crónicos, durabilidade e relação qualidade-preço deste produto e marca.",
                 state=state,
+                exclude_domains=TINYSEARCH_AGGREGATOR_DOMAINS,
             )
             if disable:
                 p_state["disabled"] = True
@@ -4734,6 +5088,7 @@ def format_status_telegram_html(state: dict, cfg: dict) -> str:
     prov_errors = prune_search_provider_errors(state.get("search_provider_errors"), day_start_ts=utc_start)
     prov_keys = {
         "tinysearch": bool(TINYSEARCH_API_KEY),
+        "tinyfetch": bool(TINYSEARCH_API_KEY),
         "tavily": bool(TAVILY_API_KEY),
         "exa": bool(EXA_API_KEY),
         "google_shopping": bool(SERPAPI_API_KEY),
@@ -4742,7 +5097,7 @@ def format_status_telegram_html(state: dict, cfg: dict) -> str:
 
     lines = ["📊 <b>Estado do Monitor Ofertas</b>", ""]
     lines.append("<b>Pesquisa (hoje / mês):</b>")
-    for prov in ("tinysearch", "tavily", "exa", "google_shopping", "ddgs"):
+    for prov in ("tinysearch", "tinyfetch", "tavily", "exa", "google_shopping", "ddgs"):
         t_cnt, m_cnt = get_search_usage_counts(state, prov)
         cap = get_search_provider_cap(prov, cfg)
         if prov == "google_shopping":
@@ -5433,6 +5788,10 @@ def _evaluate_alternative_candidates(
     raw_results: list[dict],
     product_name: str,
     ref_price_eur: float = 0.0,
+    provider_state: dict | None = None,
+    state: dict | None = None,
+    cfg: dict | None = None,
+    search_meta: dict | None = None,
 ) -> tuple[list[tuple], list[tuple]]:
     """Filtra resultados mantendo APENAS páginas de produto (nunca categorias/listagens)."""
     brand, all_tokens, distinctive_tokens = _extract_alt_product_tokens(product_name)
@@ -5530,6 +5889,43 @@ def _evaluate_alternative_candidates(
         else:
             unpriced_candidates.append((-match_score, -pdp_strength, label, url))
 
+    if not priced_candidates and unpriced_candidates:
+        unpriced_candidates.sort()
+        tf_alt_urls = [
+            u
+            for _ms, _ps, _lbl, u in unpriced_candidates[:2]
+            if is_tinyfetch_price_fetchable(u, allow_amazon=True)
+        ]
+        if tf_alt_urls:
+            tf_prices = fetch_tinyfetch_prices(
+                http=http,
+                urls=tf_alt_urls,
+                provider_state=provider_state,
+                state=state,
+                cfg=cfg,
+                search_meta=search_meta,
+            )
+            if tf_prices:
+                remaining_unpriced: list[tuple] = []
+                for neg_ms, neg_ps, lbl, u in unpriced_candidates:
+                    tf_p = tf_prices.get(u) or tf_prices.get(unwrap_direct_store_url(u))
+                    if tf_p:
+                        tf_nums = [
+                            round(to_float(m, -1.0), 2)
+                            for m in PRICE_RE.findall(tf_p)
+                            if 1.0 <= to_float(m, -1.0) < 50000
+                        ]
+                        if tf_nums:
+                            plausible = tf_nums
+                            if ref_price_eur >= 15.0:
+                                f_nums = [n for n in tf_nums if ref_price_eur * 0.20 <= n <= ref_price_eur * 2.2]
+                                if f_nums:
+                                    plausible = f_nums
+                            priced_candidates.append((neg_ms, neg_ps, -1, min(plausible), lbl, u))
+                            continue
+                    remaining_unpriced.append((neg_ms, neg_ps, lbl, u))
+                unpriced_candidates = remaining_unpriced
+
     return priced_candidates, unpriced_candidates
 
 
@@ -5597,6 +5993,7 @@ def _verify_alternative_price(
                         "em lojas online de Portugal ou Espanha (evitar páginas de categoria ou listagens genéricas)."
                     ),
                     state=state,
+                    exclude_domains=TINYSEARCH_EXCLUDE_DOMAINS,
                 )
                 if disable:
                     p_state["disabled"] = True
@@ -5635,6 +6032,10 @@ def _verify_alternative_price(
                 raw_results=results,
                 product_name=product_name,
                 ref_price_eur=ref_price_eur,
+                provider_state=provider_state,
+                state=state,
+                cfg=cfg,
+                search_meta=search_meta,
             )
             log.info(
                 "[Manual] Pesquisa alternativa [%s] '%s' -> %d resultado(s) (%d PDP com preço, %d PDP sem preço)%s",
@@ -6567,6 +6968,7 @@ def main() -> None:
         )
         provider_state = {
             "tinysearch": {"disabled": not bool(TINYSEARCH_API_KEY)},
+            "tinyfetch": {"disabled": not bool(TINYSEARCH_API_KEY)},
             "tavily": {"disabled": not bool(TAVILY_API_KEY)},
             "exa": {"disabled": not bool(EXA_API_KEY)},
             "serpapi": {"disabled": not bool(SERPAPI_API_KEY)},
