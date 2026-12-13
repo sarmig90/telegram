@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181495",
-    "bilbiamtengarsada/286683",
     "bilbiamtengarsada/286684",
     "bilbiamtengarsada/286685",
     "bilbiamtengarsada/286686",
@@ -2005,13 +2003,11 @@
     "descontosAinanas/182107",
     "descontosAinanas/182108",
     "descontosAinanas/182109",
-    "descontosAinanas/182110"
+    "descontosAinanas/182110",
+    "descontosAinanas/182111",
+    "descontosAinanas/182112"
   ],
   "alerted_items": {
-    "asin:B0DHSD9VPK": {
-      "ts": 1797063363,
-      "price": 19.75
-    },
     "asin:B0CLWCJPB3": {
       "ts": 1797064299,
       "price": 44.72
@@ -2467,6 +2463,10 @@
     "asin:B0F4RCJG4W": {
       "ts": 1797148902,
       "price": 56.84
+    },
+    "asin:B0FR9RDLWM": {
+      "ts": 1797150184,
+      "price": 9.17
     }
   },
   "evaluated_items": {
@@ -2477,14 +2477,6 @@
     "asin:B0GSWYM8Q2": {
       "ts": 1797085252,
       "price": 1015.51
-    },
-    "asin:B0F3WMBGY8": {
-      "ts": 1797063346,
-      "price": 12.66
-    },
-    "asin:B0DHSD9VPK": {
-      "ts": 1797063355,
-      "price": 19.75
     },
     "asin:B0CLWCJPB3": {
       "ts": 1797064262,
@@ -3830,54 +3822,13 @@
     "asin:B0HF4HRB75": {
       "ts": 1797149748,
       "price": 17.27
+    },
+    "asin:B0FR9RDLWM": {
+      "ts": 1797150063,
+      "price": 9.17
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "torneira",
-        "lavatorio",
-        "ibergrif",
-        "agua",
-        "fria",
-        "saida",
-        "70",
-        "mm",
-        "comando",
-        "lateral"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 12.66,
-      "ts": 1797063346.0473797,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181910"
-    },
-    {
-      "tokens": [
-        "carro",
-        "formula",
-        "lego",
-        "speed",
-        "champions",
-        "williams",
-        "racing",
-        "fw46",
-        "263",
-        "pecas"
-      ],
-      "codes": [
-        "fw46",
-        "263"
-      ],
-      "strong_codes": [
-        "fw46"
-      ],
-      "price": 19.75,
-      "ts": 1797063355.673475,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181911"
-    },
     {
       "tokens": [
         "columbia",
@@ -10455,11 +10406,34 @@
       "ts": 1797149748.8044903,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182110"
+    },
+    {
+      "tokens": [
+        "serum",
+        "branqueador",
+        "dentario",
+        "colgate",
+        "max",
+        "white",
+        "roxo",
+        "pigmento",
+        "corretor",
+        "cor",
+        "minerais"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.17,
+      "ts": 1797150063.8192937,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182111"
     }
   ],
   "pending_verify": {},
   "verifier_usage": {
-    "gemini-3.6-flash": [],
+    "gemini-3.6-flash": [
+      1797150155.7227473
+    ],
     "gemini-4-hydrogen": [
       1797148891.8558366
     ],
@@ -10489,34 +10463,6 @@
   },
   "exhausted_models": {},
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "lego",
-        "speed",
-        "champions",
-        "carro",
-        "corrida",
-        "williams",
-        "racing",
-        "fw46",
-        "f1",
-        "ref",
-        "77249"
-      ],
-      "codes": [
-        "fw46",
-        "77249"
-      ],
-      "strong_codes": [
-        "fw46",
-        "77249"
-      ],
-      "price": 19.75,
-      "ts": 1797063363.4858902,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181911",
-      "produto": "LEGO Speed Champions Carro de Corrida Williams Racing FW46 F1 (ref. 77249), 1 un."
-    },
     {
       "tokens": [
         "columbia",
@@ -12786,6 +12732,27 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182108",
       "produto": "Sapatilhas Calvin Klein Runner Mulher (1 par)"
+    },
+    {
+      "tokens": [
+        "colgate",
+        "serum",
+        "branqueador",
+        "dentario",
+        "max",
+        "white",
+        "roxo",
+        "40ml"
+      ],
+      "codes": [
+        "40ml"
+      ],
+      "strong_codes": [],
+      "price": 9.17,
+      "ts": 1797150184.9103603,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182111",
+      "produto": "Colgate Sérum Branqueador Dentário Max White Roxo 40ml"
     }
   ],
   "tg_update_offset": 162590748,
@@ -12803,7 +12770,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 49
+      "2026-12-13": 51
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16888,6 +16855,13 @@
         "p": 56.84,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FR9RDLWM": [
+      {
+        "ts": 1797150063,
+        "p": 9.17,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -17093,7 +17067,8 @@
     "gemini-3.5-flash-lite": [
       1797148873.7115078,
       1797148889.3027906,
-      1797149748.804473
+      1797149748.804473,
+      1797150063.8192747
     ],
     "gemini-3.1-flash-lite": []
   },
