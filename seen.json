@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181500",
-    "descontosAinanas/181501",
     "descontosAinanas/181502",
     "descontosAinanas/181503",
     "bilbiamtengarsada/286694",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/182123",
     "chollometro/90666",
     "descontosAinanas/182124",
-    "descontosAinanas/182125"
+    "descontosAinanas/182125",
+    "descontosAinanas/182126",
+    "descontosAinanas/182127"
   ],
   "alerted_items": {
     "asin:B076X8YRLC": {
@@ -2423,6 +2423,14 @@
     "asin:B0DGQTHX28": {
       "ts": 1797151861,
       "price": 6.76
+    },
+    "asin:B079BNC8DZ": {
+      "ts": 1797152584,
+      "price": 7.1
+    },
+    "asin:B005I5M2F8": {
+      "ts": 1797152585,
+      "price": 7.21
     }
   },
   "evaluated_items": {
@@ -3738,6 +3746,14 @@
     "asin:B0DGQTHX28": {
       "ts": 1797151855,
       "price": 6.76
+    },
+    "asin:B079BNC8DZ": {
+      "ts": 1797152470,
+      "price": 7.1
+    },
+    "asin:B005I5M2F8": {
+      "ts": 1797152485,
+      "price": 7.21
     }
   },
   "evaluated_fingerprints": [
@@ -10095,13 +10111,49 @@
       "ts": 1797151855.210433,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182125"
+    },
+    {
+      "tokens": [
+        "t-shirt",
+        "jack",
+        "jones",
+        "basic",
+        "v-neck",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.1,
+      "ts": 1797152470.0243528,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182126"
+    },
+    {
+      "tokens": [
+        "jogo",
+        "cartas",
+        "uno",
+        "mattel",
+        "classico",
+        "10",
+        "jogadores",
+        "combina",
+        "cores"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.21,
+      "ts": 1797152485.0600693,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182127"
     }
   ],
   "pending_verify": {},
   "verifier_usage": {
     "gemini-3.6-flash": [
       1797150155.7227473,
-      1797150969.6540413
+      1797150969.6540413,
+      1797152580.0672657
     ],
     "gemini-4-hydrogen": [
       1797148891.8558366,
@@ -12208,6 +12260,42 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182125",
       "produto": "L'Oréal Paris Plump Ambition Hyaluron Lip Oil 5ml"
+    },
+    {
+      "tokens": [
+        "jack",
+        "jones",
+        "t-shirt",
+        "basic",
+        "v-neck",
+        "homem",
+        "unidade"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.1,
+      "ts": 1797152584.974539,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182126",
+      "produto": "Jack & Jones T-shirt Basic V-Neck para homem (1 unidade)"
+    },
+    {
+      "tokens": [
+        "mattel",
+        "games",
+        "uno",
+        "jogo",
+        "cartas",
+        "classico",
+        "unidade"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.21,
+      "ts": 1797152585.3511868,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182127",
+      "produto": "Mattel Games UNO Jogo de Cartas Clássico (1 unidade)"
     }
   ],
   "tg_update_offset": 162590748,
@@ -12219,13 +12307,13 @@
       "2026-12-10": 89,
       "2026-12-11": 45,
       "2026-12-12": 45,
-      "2026-12-13": 9
+      "2026-12-13": 10
     },
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 64
+      "2026-12-13": 68
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16387,6 +16475,20 @@
         "p": 6.76,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B079BNC8DZ": [
+      {
+        "ts": 1797152470,
+        "p": 7.1,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B005I5M2F8": [
+      {
+        "ts": 1797152485,
+        "p": 7.21,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -16603,13 +16705,15 @@
       1797151314.7400303,
       1797151329.8472276,
       1797151550.763488,
-      1797151855.2104146
+      1797151855.2104146,
+      1797152470.0243318,
+      1797152485.0600479
     ],
     "gemini-3.1-flash-lite": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797151852,
+      "ts": 1797152475,
       "reason": "erro 432"
     }
   }
