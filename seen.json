@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286686",
-    "descontosAinanas/181496",
-    "descontosAinanas/181497",
     "descontosAinanas/181498",
     "descontosAinanas/181499",
     "bilbiamtengarsada/286687",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/182111",
     "descontosAinanas/182112",
     "descontosAinanas/182113",
-    "chollometro/90665"
+    "chollometro/90665",
+    "descontosAinanas/182114",
+    "descontosAinanas/182115",
+    "descontosAinanas/182116"
   ],
   "alerted_items": {
     "asin:B0CLWCJPB3": {
@@ -3826,6 +3826,10 @@
     "asin:B0FR9RDLWM": {
       "ts": 1797150063,
       "price": 9.17
+    },
+    "asin:B0HF8G5M8N": {
+      "ts": 1797150673,
+      "price": 13.75
     }
   },
   "evaluated_fingerprints": [
@@ -10427,6 +10431,24 @@
       "ts": 1797150063.8192937,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182111"
+    },
+    {
+      "tokens": [
+        "pack",
+        "aquecedores",
+        "maos",
+        "magneticos",
+        "arbibino",
+        "niveis",
+        "calor",
+        "aquecimento"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 13.75,
+      "ts": 1797150673.2008832,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182114"
     }
   ],
   "pending_verify": {},
@@ -12770,7 +12792,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 51
+      "2026-12-13": 52
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16862,24 +16884,18 @@
         "p": 9.17,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0HF8G5M8N": [
+      {
+        "ts": 1797150673,
+        "p": 13.75,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797120339,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287642",
-      "produto": "EuroGraphics Dolomites, Alpes Italianos | Puzzle 1000 peças (6000-5706)",
-      "promo": 15.61,
-      "market": 17.06,
-      "disc": 8,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O puzzle de 1000 peças está disponível por 15,61€ na Amazon.es, batendo o preço de retalhistas independentes e a média de mercado habitual de 17,63€. [Bloquead…",
-      "url": "https://www.amazon.es/dp/B09ZPDPN1H"
-    },
     {
       "ts": 1797120356,
       "channel": "Dezcontos.pt",
@@ -17061,6 +17077,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A evidência web não apresenta pelo menos duas fontes independentes com o preço de mercado para este modelo exato da T-SUN, impedindo uma validação fiável do de…",
       "url": "https://www.amazon.es/dp/B0HF4HRB75"
+    },
+    {
+      "ts": 1797150673,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182114",
+      "produto": "Pack de 2 aquecedores de mãos magnéticos Arbibino",
+      "promo": 13.75,
+      "market": 15.24,
+      "disc": 10,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de apenas 10% face ao preço recomendado e a evidência não contém o mínimo de 2 preços em retalhistas independentes para validaçã…",
+      "url": "https://www.amazon.es/dp/B0HF8G5M8N"
     }
   ],
   "stage1_usage": {
@@ -17068,7 +17097,8 @@
       1797148873.7115078,
       1797148889.3027906,
       1797149748.804473,
-      1797150063.8192747
+      1797150063.8192747,
+      1797150673.2008655
     ],
     "gemini-3.1-flash-lite": []
   },
