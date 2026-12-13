@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181490",
-    "chollometro/90548",
     "bilbiamtengarsada/286677",
     "bilbiamtengarsada/286678",
     "bilbiamtengarsada/286679",
@@ -2005,7 +2003,9 @@
     "chollometro/90662",
     "descontosAinanas/182098",
     "descontosAinanas/182099",
-    "chollometro/90663"
+    "chollometro/90663",
+    "descontosAinanas/182100",
+    "descontosAinanas/182101"
   ],
   "alerted_items": {
     "asin:B0DHHJFG65": {
@@ -3798,6 +3798,10 @@
     "asin:B0G39JM8CW": {
       "ts": 1797145542,
       "price": 98.59
+    },
+    "asin:B0CHFCP9ZW": {
+      "ts": 1797147073,
+      "price": 24.16
     }
   },
   "evaluated_fingerprints": [
@@ -10306,6 +10310,29 @@
       "ts": 1797145542.7388015,
       "channel": "Chollometro",
       "post_id": "chollometro/90662"
+    },
+    {
+      "tokens": [
+        "capsulas",
+        "antiqueda",
+        "vr6",
+        "hair",
+        "60",
+        "unidades",
+        "biotina",
+        "zinco",
+        "vitaminas",
+        "b5",
+        "b6"
+      ],
+      "codes": [
+        "vr6"
+      ],
+      "strong_codes": [],
+      "price": 24.16,
+      "ts": 1797147073.4106398,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182101"
     }
   ],
   "pending_verify": {},
@@ -12620,7 +12647,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 36
+      "2026-12-13": 37
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16658,24 +16685,18 @@
         "p": 98.59,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0CHFCP9ZW": [
+      {
+        "ts": 1797147073,
+        "p": 24.16,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797119773,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287637",
-      "produto": "FISURA Felpudo de coco com design de gatos, preto 60x40 cm (1 un.)",
-      "promo": 8.62,
-      "market": 17.49,
-      "disc": 51,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 8.62 € não pôde ser confirmado por fontes externas; os preços de mercado indicados (Leroy Merlin 17.99 €, GoonShop 17.00 €) não aparecem…",
-      "url": "https://www.amazon.es/dp/B09F6NX3YT"
-    },
     {
       "ts": 1797120076,
       "channel": "Dezcontos.pt",
@@ -16857,6 +16878,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 98,59 € fica ligeiramente acima da referência mais baixa encontrada (79,99 €), não atingindo o limiar de desconto necessário para ser co…",
       "url": "https://www.amazon.es/dp/B0G39JM8CW"
+    },
+    {
+      "ts": 1797147073,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182101",
+      "produto": "VR6 Hair Cápsulas Antiqueda 60 unidades",
+      "promo": 24.16,
+      "market": 74.9,
+      "disc": 68,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apenas foi encontrada uma fonte independente válida na pesquisa, não atingindo o mínimo de duas exigido para validação com alta confiança.",
+      "url": "https://www.amazon.es/dp/B0CHFCP9ZW"
     }
   ],
   "stage1_usage": {
@@ -17183,7 +17217,8 @@
       1797144654.5163157,
       1797145271.7291148,
       1797145285.1013873,
-      1797145542.7387838
+      1797145542.7387838,
+      1797147073.4106224
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
