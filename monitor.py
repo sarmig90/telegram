@@ -2306,20 +2306,7 @@ def is_price_page_fetchable(url: str) -> bool:
     return True
 
 
-def extract_page_price(http: httpx.Client, url: str) -> str | None:
-    if not is_price_page_fetchable(url):
-        return None
-
-    try:
-        resp = http.get(url, timeout=4.0)
-        if resp.status_code != 200:
-            return None
-        if "text/html" not in resp.headers.get("content-type", "").lower():
-            return None
-        soup = BeautifulSoup(resp.text[:300000], "html.parser")
-    except Exception:
-        return None
-
+def _extract_price_from_html_soup(soup) -> str | None:
     found: list[str] = []
     for script in soup.select('script[type="application/ld+json"]'):
         raw_ld = script.string or script.get_text()
@@ -2353,6 +2340,23 @@ def extract_page_price(http: httpx.Client, url: str) -> str | None:
         return None
     unique = list(dict.fromkeys(found))[:3]
     return ", ".join(unique)
+
+
+def extract_page_price(http: httpx.Client, url: str) -> str | None:
+    if not is_price_page_fetchable(url):
+        return None
+
+    try:
+        resp = http.get(url, timeout=4.0)
+        if resp.status_code != 200:
+            return None
+        if "text/html" not in resp.headers.get("content-type", "").lower():
+            return None
+        soup = BeautifulSoup(resp.text[:300000], "html.parser")
+    except Exception:
+        return None
+
+    return _extract_price_from_html_soup(soup)
 
 
 def is_tinyfetch_price_fetchable(url: str, allow_amazon: bool = False) -> bool:
@@ -3049,6 +3053,178 @@ def unwrap_direct_store_url(url: str) -> str:
     return cur
 
 
+PT_COM_DOMAINS = frozenset({"pcdiga.com"})
+NON_EU_LOCALE_PATH_RE = re.compile(
+    r"^/(?:us|en[-_]us|gb|uk|en[-_]gb|ca|en[-_]ca|fr[-_]ca|au|en[-_]au|nz|en[-_]nz|"
+    r"br|pt[-_]br|mx|es[-_]mx|ar|es[-_]ar|cl|es[-_]cl|co|es[-_]co|pe|es[-_]pe|"
+    r"jp|ja[-_]jp|cn|zh[-_]cn|kr|ko[-_]kr|in|en[-_]in)(?:/|$)",
+    re.IGNORECASE,
+)
+PT_LOCALE_PATH_RE = re.compile(
+    r"^/(?:pt(?:/pt)?|pt[-_]pt|en[-_]pt)(?:/|$)",
+    re.IGNORECASE,
+)
+ES_LOCALE_PATH_RE = re.compile(
+    r"^/(?:es(?:/es)?|es[-_]es)(?:/|$)",
+    re.IGNORECASE,
+)
+SOFT_404_TITLE_RE = re.compile(
+    r"\b(?:404|not\s+found|p[áa]gina\s+n[ãa]o\s+encontrada|n[ãa]o\s+encontrad[oa]|no\s+encontrad[oa]|error\s+404)\b",
+    re.IGNORECASE,
+)
+PT_LOCALIZABLE_TLDS = (".com.be", ".co.uk", ".es", ".com", ".eu", ".de", ".fr", ".it", ".nl", ".be")
+PT_OWN_STORE_BRANDS = ("ikea", "decathlon", "leroy merlin", "jysk", "continente", "auchan", "worten", "fnac")
+
+
+def _url_region_priority(url: str) -> int:
+    """Devolve prioridade regional: 0=PT, 1=ES/Amazon.es, 2=outro EU EUR, 3=fora EUR."""
+    if not _valid_http_url(url):
+        return 3
+    try:
+        parsed = urlparse(url)
+    except Exception:
+        return 3
+    dom = parsed.netloc.lower().removeprefix("www.")
+    path = parsed.path.lower()
+    if not dom:
+        return 3
+    if dom.endswith(SKIP_PRICE_TLDS) or dom in (
+        "amazon.com",
+        "amazon.co.uk",
+        "amazon.ca",
+        "amazon.com.br",
+        "amazon.com.mx",
+    ):
+        return 3
+    if NON_EU_LOCALE_PATH_RE.match(path):
+        return 3
+    if dom.endswith(".pt") or dom in PT_COM_DOMAINS or dom.startswith("pt."):
+        return 0
+    if PT_LOCALE_PATH_RE.match(path):
+        return 0
+    if dom.endswith(".es") or dom == "pccomponentes.com" or dom.startswith("es.") or ES_LOCALE_PATH_RE.match(path):
+        return 1
+    return 2
+
+
+def _format_store_label(url: str) -> str:
+    if not _valid_http_url(url):
+        return ""
+    try:
+        parsed = urlparse(url)
+    except Exception:
+        return ""
+    dom = parsed.netloc.lower().removeprefix("www.")
+    path = parsed.path.lower()
+    if dom and not dom.endswith(".pt") and not NON_EU_LOCALE_PATH_RE.match(path) and PT_LOCALE_PATH_RE.match(path):
+        return truncate_utf16(f"{dom}/pt", 28)
+    return truncate_utf16(dom, 28)
+
+
+def _build_pt_url_candidates(url: str) -> list[str]:
+    if not _valid_http_url(url) or _url_region_priority(url) == 0:
+        return []
+    try:
+        parsed = urlparse(url)
+    except Exception:
+        return []
+    host = parsed.netloc.lower()
+    dom = host.removeprefix("www.")
+    path = parsed.path or "/"
+    scheme = parsed.scheme or "https"
+    cands: list[str] = []
+
+    def _add(u: str) -> None:
+        if u and u != url and u not in cands:
+            cands.append(u)
+
+    # 1. IKEA Portugal uses ikea.com/pt/pt/p/-<article_id>/ (resolves to PT slug if sold in PT)
+    if dom == "ikea.com" or dom.endswith(".ikea.com"):
+        m_id = re.search(r"/p/[^/]*?-((?:s)?\d{8})(?:/|$)", path, re.IGNORECASE)
+        if m_id:
+            _add(f"https://www.ikea.com/pt/pt/p/-{m_id.group(1).lower()}/")
+        m_loc = re.match(r"^/[a-z]{2}/[a-z]{2}(/.*)$", path, re.IGNORECASE)
+        if m_loc:
+            _add(f"https://www.ikea.com/pt/pt{m_loc.group(1)}")
+        return cands[:2]
+
+    # 2. Global .com/.eu sites with locale path prefix (/es/es/, /en-us/, /us/en/, /es/, /de/, etc.)
+    if not is_amazon_domain(url):
+        m_two = re.match(r"^/([a-z]{2})/([a-z]{2})(/.*)$", path, re.IGNORECASE)
+        if m_two and not (m_two.group(1).lower() == "pt" and m_two.group(2).lower() == "pt"):
+            _add(f"{scheme}://{host}/pt/pt{m_two.group(3)}")
+        else:
+            m_hyph = re.match(r"^/([a-z]{2})([-_])([a-z]{2})(/.*)$", path, re.IGNORECASE)
+            if m_hyph and not (m_hyph.group(1).lower() == "pt" and m_hyph.group(3).lower() == "pt"):
+                sep = m_hyph.group(2)
+                _add(f"{scheme}://{host}/pt{sep}pt{m_hyph.group(4)}")
+            else:
+                m_one = re.match(r"^/(?:es|en|de|fr|it|nl|be|us|uk|gb)(/.*)$", path, re.IGNORECASE)
+                if m_one:
+                    _add(f"{scheme}://{host}/pt{m_one.group(1)}")
+
+    # 3. Domain TLD swap to .pt (e.g., fnac.es -> fnac.pt, samsonite.es -> samsonite.pt, worten.es -> worten.pt)
+    if not is_amazon_domain(url) and not dom.endswith(".pt") and dom not in PT_COM_DOMAINS:
+        for tld in PT_LOCALIZABLE_TLDS:
+            if dom.endswith(tld):
+                base_dom = dom[: -len(tld)]
+                if base_dom and "." not in base_dom:
+                    prefix = "www." if host.startswith("www.") else ""
+                    _add(f"https://{prefix}{base_dom}.pt{path}")
+                break
+
+    return cands[:2]
+
+
+def _try_localize_pt_url(
+    http: httpx.Client,
+    url: str,
+    current_price: float | None = None,
+) -> tuple[str, float | None]:
+    """Tenta converter URL estrangeiro para variante .pt ou /pt/pt/ verificada por HTTP 200."""
+    cands = _build_pt_url_candidates(url)
+    if not cands:
+        return url, current_price
+
+    for cand in cands:
+        try:
+            resp = http.get(cand, timeout=4.0)
+            if resp.status_code != 200:
+                continue
+            ct = str(resp.headers.get("content-type") or "").lower()
+            if "text/html" not in ct:
+                continue
+            final_cand = unwrap_direct_store_url(str(resp.url)) or cand
+            if _url_region_priority(final_cand) != 0:
+                continue
+            is_cat_cand, pdp_s_cand = _url_product_page_signals(final_cand)
+            if is_cat_cand or pdp_s_cand <= 0:
+                continue
+            soup = BeautifulSoup(resp.text[:300000], "html.parser")
+            title_tag = soup.find("title")
+            title_txt = title_tag.get_text(" ", strip=True) if title_tag else ""
+            if title_txt and SOFT_404_TITLE_RE.search(title_txt):
+                continue
+
+            new_price = current_price
+            extracted = _extract_price_from_html_soup(soup)
+            if extracted:
+                nums = [
+                    round(to_float(m, -1.0), 2)
+                    for m in PRICE_RE.findall(extracted)
+                    if 1.0 <= to_float(m, -1.0) < 50000
+                ]
+                if nums:
+                    new_price = min(nums)
+
+            log.info("[Manual] URL localizado para PT: %s -> %s", url, final_cand)
+            return final_cand, new_price
+        except Exception:
+            continue
+
+    return url, current_price
+
+
 def extract_store_links(
     enriched: list[dict],
     is_amazon_deal: bool = False,
@@ -3103,12 +3279,13 @@ def extract_store_links(
                     prio = 2
                 else:
                     continue
-                label = truncate_utf16(dom, 28)
+                label = _format_store_label(url)
                 dedup_key = f"dom:{dom}"
 
             is_cat_url, pdp_s = _url_product_page_signals(url)
             cat_rank = 1 if (is_cat_url and not is_amazon_history_domain(url)) else 0
-            candidates.append(((cat_rank, prio, -pdp_s), dedup_key, label, url))
+            reg_prio = _url_region_priority(url)
+            candidates.append(((cat_rank, prio, reg_prio, -pdp_s), dedup_key, label, url))
 
         candidates.sort(key=lambda item: item[0])
         out: list[dict] = []
@@ -6090,6 +6267,8 @@ def _evaluate_alternative_candidates(
             continue
         if is_amazon_history_domain(url):
             continue
+        if host.endswith(SKIP_PRICE_TLDS):
+            continue
         if any(bad in normalize_store_name(dom) for bad in SHOPPING_EXCLUDED_STORES):
             continue
 
@@ -6146,7 +6325,8 @@ def _evaluate_alternative_candidates(
                 if 1.0 <= val < 50000:
                     nums.append(val)
 
-        label = truncate_utf16(dom, 28)
+        reg_prio = _url_region_priority(url)
+        label = _format_store_label(url)
         if nums:
             plausible = nums
             if ref_price_eur >= 15.0:
@@ -6155,18 +6335,18 @@ def _evaluate_alternative_candidates(
                     plausible = filtered_nums
             chosen_price = min(plausible)
             has_jsonld = 1 if page_price else 0
-            # Sort key: higher match_score, higher pdp_strength, JSON-LD price, then lower price
+            # Sort key: PT > ES/Amazon.es > other EU > non-EU, then match/PDP/JSON-LD/price
             priced_candidates.append(
-                (-match_score, -pdp_strength, -has_jsonld, chosen_price, label, url)
+                (reg_prio, -match_score, -pdp_strength, -has_jsonld, chosen_price, label, url)
             )
         else:
-            unpriced_candidates.append((-match_score, -pdp_strength, label, url))
+            unpriced_candidates.append((reg_prio, -match_score, -pdp_strength, label, url))
 
     if not priced_candidates and unpriced_candidates:
         unpriced_candidates.sort()
         tf_alt_urls = [
             u
-            for _ms, _ps, _lbl, u in unpriced_candidates[:2]
+            for _rp, _ms, _ps, _lbl, u in unpriced_candidates[:2]
             if is_tinyfetch_price_fetchable(u, allow_amazon=True)
         ]
         if tf_alt_urls:
@@ -6180,7 +6360,7 @@ def _evaluate_alternative_candidates(
             )
             if tf_prices:
                 remaining_unpriced: list[tuple] = []
-                for neg_ms, neg_ps, lbl, u in unpriced_candidates:
+                for rp, neg_ms, neg_ps, lbl, u in unpriced_candidates:
                     tf_p = tf_prices.get(u) or tf_prices.get(unwrap_direct_store_url(u))
                     if tf_p:
                         tf_nums = [
@@ -6194,9 +6374,9 @@ def _evaluate_alternative_candidates(
                                 f_nums = [n for n in tf_nums if ref_price_eur * 0.20 <= n <= ref_price_eur * 2.2]
                                 if f_nums:
                                     plausible = f_nums
-                            priced_candidates.append((neg_ms, neg_ps, -1, min(plausible), lbl, u))
+                            priced_candidates.append((rp, neg_ms, neg_ps, -1, min(plausible), lbl, u))
                             continue
-                    remaining_unpriced.append((neg_ms, neg_ps, lbl, u))
+                    remaining_unpriced.append((rp, neg_ms, neg_ps, lbl, u))
                 unpriced_candidates = remaining_unpriced
 
     return priced_candidates, unpriced_candidates
@@ -6219,15 +6399,19 @@ def _verify_alternative_price(
     cfg_d = cfg if isinstance(cfg, dict) else {}
     alt_providers = ["tinysearch", "tavily", "ddgs"]
 
-    # Build up to 2 product-focused queries so we hit direct PDPs rather than category pages
+    # Build up to 2 PT-first product-focused queries so we hit Portuguese PDPs rather than foreign domains
     queries_to_try: list[str] = []
     if product_name and not product_name.lower().startswith("alternativa na categoria:"):
-        pdp_q = sanitize_search_query(f"{product_name} comprar preço")
+        pdp_q = sanitize_search_query(f"{product_name} preço Portugal")
         if pdp_q:
             queries_to_try.append(pdp_q)
-        amz_q = sanitize_search_query(f"{product_name} amazon.es")
-        if amz_q and amz_q.lower() not in {q.lower() for q in queries_to_try}:
-            queries_to_try.append(amz_q)
+        norm_pname = normalize_text(product_name)
+        if any(b in norm_pname for b in PT_OWN_STORE_BRANDS):
+            second_q = sanitize_search_query(f"{product_name} Portugal pt")
+        else:
+            second_q = sanitize_search_query(f"{product_name} amazon.es")
+        if second_q and second_q.lower() not in {q.lower() for q in queries_to_try}:
+            queries_to_try.append(second_q)
     if clean_q.lower() not in {q.lower() for q in queries_to_try}:
         queries_to_try.append(clean_q)
     queries_to_try = queries_to_try[:2]
@@ -6321,21 +6505,34 @@ def _verify_alternative_price(
             )
             all_priced.extend(priced_c)
             all_unpriced.extend(unpriced_c)
-            if all_priced:
+            if any(c[0] == 0 for c in all_priced):
                 break
 
-        if all_priced or total_calls >= 2:
+        if any(c[0] == 0 for c in all_priced) or total_calls >= 2:
             break
 
     if all_priced:
         all_priced.sort()
-        _ms, _ps, _jl, price_val, label, url = all_priced[0]
+        reg_p, _ms, _ps, _jl, price_val, label, url = all_priced[0]
+        if reg_p > 0:
+            loc_url, loc_price = _try_localize_pt_url(http, url, price_val)
+            if loc_url != url:
+                url = loc_url
+                label = _format_store_label(loc_url)
+                price_val = loc_price
         return {"price_eur": price_val, "store_label": label, "url": url}
 
     if all_unpriced:
         all_unpriced.sort()
-        _ms, _ps, label, url = all_unpriced[0]
-        return {"price_eur": None, "store_label": label, "url": url}
+        reg_p, _ms, _ps, label, url = all_unpriced[0]
+        price_val = None
+        if reg_p > 0:
+            loc_url, loc_price = _try_localize_pt_url(http, url, None)
+            if loc_url != url:
+                url = loc_url
+                label = _format_store_label(loc_url)
+                price_val = loc_price
+        return {"price_eur": price_val, "store_label": label, "url": url}
 
     return {"price_eur": None, "store_label": "", "url": ""}
 
