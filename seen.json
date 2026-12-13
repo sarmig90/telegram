@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/304958",
     "descontosAinanas/181519",
     "descontosAinanas/181520",
     "bilbiamtengarsada/286747",
@@ -2005,13 +2004,10 @@
     "bilbiamtengarsada/287716",
     "bilbiamtengarsada/287717",
     "bilbiamtengarsada/287718",
-    "bilbiamtengarsada/287719"
+    "bilbiamtengarsada/287719",
+    "bilbiamtengarsada/287720"
   ],
   "alerted_items": {
-    "asin:B0DWDZ44TK": {
-      "ts": 1797075077,
-      "price": 12.19
-    },
     "asin:B0F9YFBX1K": {
       "ts": 1797075371,
       "price": 7.22
@@ -2469,14 +2465,6 @@
     "asin:B0GSWYM8Q2": {
       "ts": 1797085252,
       "price": 1015.51
-    },
-    "asin:B0771Q7SNS": {
-      "ts": 1797075057,
-      "price": 5.93
-    },
-    "asin:B0DWDZ44TK": {
-      "ts": 1797075069,
-      "price": 12.19
     },
     "asin:B0F9YFBX1K": {
       "ts": 1797075332,
@@ -3772,48 +3760,13 @@
     "asin:B09HR1VB22": {
       "ts": 1797161496,
       "price": 12.19
+    },
+    "asin:B00DN9P0LO": {
+      "ts": 1797161738,
+      "price": 2.52
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "fila",
-        "tennis",
-        "fashion",
-        "meias",
-        "tenis",
-        "cano",
-        "medio",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 5.93,
-      "ts": 1797075057.4876344,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287484"
-    },
-    {
-      "tokens": [
-        "conjunto",
-        "lego",
-        "creator",
-        "tucano",
-        "tropical",
-        "225",
-        "pecas",
-        "construir",
-        "um"
-      ],
-      "codes": [
-        "225"
-      ],
-      "strong_codes": [],
-      "price": 12.19,
-      "ts": 1797075069.1570735,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181968"
-    },
     {
       "tokens": [
         "sanex",
@@ -10165,6 +10118,26 @@
       "ts": 1797161496.418418,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287719"
+    },
+    {
+      "tokens": [
+        "artemisbio",
+        "cha",
+        "branco",
+        "infusao",
+        "biologica",
+        "comercio",
+        "justo",
+        "20",
+        "saquetas",
+        "28"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 2.52,
+      "ts": 1797161738.1547253,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287720"
     }
   ],
   "pending_verify": {},
@@ -10237,31 +10210,6 @@
   },
   "exhausted_models": {},
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "lego",
-        "creator",
-        "animais",
-        "selvagens",
-        "tucano",
-        "tropical",
-        "31173",
-        "225",
-        "pecas"
-      ],
-      "codes": [
-        "31173",
-        "225"
-      ],
-      "strong_codes": [
-        "31173"
-      ],
-      "price": 12.19,
-      "ts": 1797075077.4054463,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181968",
-      "produto": "LEGO Creator 3 em 1 Animais Selvagens: Tucano Tropical (31173) - 225 peças"
-    },
     {
       "tokens": [
         "sanex",
@@ -12532,7 +12480,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 196
+      "2026-12-13": 197
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17199,24 +17147,18 @@
         "p": 12.19,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B00DN9P0LO": [
+      {
+        "ts": 1797161738,
+        "p": 2.52,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797158786,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287691",
-      "produto": "Oral-B Pro Series 1 Escova de dentes elétrica rotativa com 1 cabeça, preta",
-      "promo": 30.44,
-      "market": 39.99,
-      "disc": 24,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 30.44 EUR fica ligeiramente abaixo dos 39.99 EUR praticados no Continente, mas o desconto real de 24% não atinge o limiar mínimo de 25%…",
-      "url": "https://www.dezcontos.pt/oferta/oral-b-pro-series-1-or-escova--172135"
-    },
     {
       "ts": 1797158853,
       "channel": "Dezcontos.pt",
@@ -17398,6 +17340,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto anunciado face ao preço base da Amazon, a oferta carece de validação independente em pelo menos duas lojas externas distintas devido à insuf…",
       "url": "https://www.amazon.es/dp/B08DJ41QBS"
+    },
+    {
+      "ts": 1797161738,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287720",
+      "produto": "Artemisbio Chá Branco Infusão Biológica de Comércio Justo, 20 saquetas (28 g)",
+      "promo": 2.52,
+      "market": 1.95,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 2,52€ na Amazon é superior ao preço praticado por retalhistas independentes no mercado, que ronda os 1,95€.",
+      "url": "https://www.amazon.es/dp/B00DN9P0LO"
     }
   ],
   "stage1_usage": {
@@ -17489,7 +17444,8 @@
       1797161455.787419,
       1797161468.583873,
       1797161482.7266934,
-      1797161496.4184005
+      1797161496.4184005,
+      1797161738.154686
     ],
     "gemini-3.1-flash-lite": []
   },
