@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286795",
-    "bilbiamtengarsada/286796",
-    "descontosAinanas/181550",
     "bilbiamtengarsada/286797",
     "bilbiamtengarsada/286798",
     "bilbiamtengarsada/286799",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/287782",
     "descontosAinanas/182182",
     "bilbiamtengarsada/287783",
-    "descontosAinanas/182183"
+    "descontosAinanas/182183",
+    "bilbiamtengarsada/287784",
+    "descontosAinanas/182184",
+    "descontosAinanas/182185"
   ],
   "alerted_items": {
     "asin:B0BY8NFY7C": {
@@ -2535,6 +2535,10 @@
     "asin:B0CXD2Y8LH": {
       "ts": 1797171358,
       "price": 65.99
+    },
+    "asin:B0D5RJ636Z": {
+      "ts": 1797171598,
+      "price": 8.99
     }
   },
   "evaluated_items": {
@@ -3918,6 +3922,14 @@
     "asin:B0CXD2Y8LH": {
       "ts": 1797171354,
       "price": 65.99
+    },
+    "asin:B0CL6X7SGV": {
+      "ts": 1797171582,
+      "price": 29.26
+    },
+    "asin:B0D5RJ636Z": {
+      "ts": 1797171594,
+      "price": 8.99
     }
   },
   "evaluated_fingerprints": [
@@ -10707,6 +10719,44 @@
       "ts": 1797171354.857504,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287783"
+    },
+    {
+      "tokens": [
+        "tamanho",
+        "dkny",
+        "warriors",
+        "pack",
+        "t-shirts",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 29.26,
+      "ts": 1797171582.5926883,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287784"
+    },
+    {
+      "tokens": [
+        "eau",
+        "parfum",
+        "adidas",
+        "vibes",
+        "chill",
+        "zone",
+        "100ml",
+        "notas",
+        "lavanda",
+        "baunilha"
+      ],
+      "codes": [
+        "100ml"
+      ],
+      "strong_codes": [],
+      "price": 8.99,
+      "ts": 1797171594.6971655,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182185"
     }
   ],
   "pending_verify": {},
@@ -10793,7 +10843,8 @@
       1797170781.4089952,
       1797170784.4766529,
       1797171082.2524073,
-      1797171356.9152968
+      1797171356.9152968,
+      1797171596.5110648
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [],
@@ -13446,6 +13497,26 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287783",
       "produto": "Acmeenjoy Máquina de fazer gelo portátil e autolimpante (1 unidade)"
+    },
+    {
+      "tokens": [
+        "adidas",
+        "vibes",
+        "chill",
+        "zone",
+        "eau",
+        "parfum",
+        "100ml"
+      ],
+      "codes": [
+        "100ml"
+      ],
+      "strong_codes": [],
+      "price": 8.99,
+      "ts": 1797171598.8709826,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182185",
+      "produto": "Adidas Vibes Chill Zone Eau de Parfum 100ml"
     }
   ],
   "tg_update_offset": 162590754,
@@ -13468,7 +13539,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 302
+      "2026-12-13": 305
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -18551,24 +18622,25 @@
         "p": 65.99,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0CL6X7SGV": [
+      {
+        "ts": 1797171582,
+        "p": 29.26,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0D5RJ636Z": [
+      {
+        "ts": 1797171594,
+        "p": 8.99,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797163928,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182172",
-      "produto": "Calças de ganga LTB Molly para mulher, 1 unidade",
-      "promo": 32.59,
-      "market": 69.95,
-      "disc": 53,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado de 54%, a oferta carece de validação cruzada com pelo menos 2 retalhistas independentes para o modelo exato na evidência fornecida…",
-      "url": "https://www.amazon.es/dp/B08P5X9D7G"
-    },
     {
       "ts": 1797164143,
       "channel": "Descontos AINANAS",
@@ -18750,6 +18822,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 7,11€ na Amazon.es alinha-se com a mediana de mercado de 7,63€ em retalhistas independentes, representando um desconto real de 46% face…",
       "url": "https://www.amazon.es/dp/B0D231R98V"
+    },
+    {
+      "ts": 1797171582,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287784",
+      "produto": "DKNY Warriors | Pack de 3 t-shirts de manga larga para homem (Tamanho M)",
+      "promo": 29.26,
+      "market": 33.0,
+      "disc": 11,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O pack de 3 t-shirts DKNY Warriors está disponível por 29,26 EUR na Amazon.es, abaixo do preço praticado na SportsDirect.es (33,00 EUR). [Bloqueado Python: med…",
+      "url": "https://www.amazon.es/dp/B0CL6X7SGV"
     }
   ],
   "stage1_usage": {
@@ -18903,7 +18988,9 @@
       1797170779.7631097,
       1797171044.886881,
       1797171078.0031676,
-      1797171354.857488
+      1797171354.857488,
+      1797171582.5926678,
+      1797171594.697143
     ],
     "gemini-3.1-flash-lite": []
   },
