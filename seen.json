@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181477",
-    "descontosAinanas/181478",
     "portugalgeek/304923",
     "portugalgeek/304924",
     "descontosAinanas/181480",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/287638",
     "bilbiamtengarsada/287639",
     "bilbiamtengarsada/287640",
-    "bilbiamtengarsada/287641"
+    "bilbiamtengarsada/287641",
+    "bilbiamtengarsada/287642",
+    "bilbiamtengarsada/287644"
   ],
   "alerted_items": {
     "asin:B0DP2JPJ4F": {
@@ -3714,6 +3714,14 @@
     "asin:B0CFTMNZ3V": {
       "ts": 1797120086,
       "price": 6.97
+    },
+    "asin:B09ZPDPN1H": {
+      "ts": 1797120339,
+      "price": 15.61
+    },
+    "asin:B0GT4R98L8": {
+      "ts": 1797120352,
+      "price": 7.56
     }
   },
   "evaluated_fingerprints": [
@@ -9971,6 +9979,42 @@
       "ts": 1797120086.6366878,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287641"
+    },
+    {
+      "tokens": [
+        "eurographics",
+        "dolomites",
+        "alpes",
+        "italianos",
+        "puzzle"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 15.61,
+      "ts": 1797120339.6887228,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287642"
+    },
+    {
+      "tokens": [
+        "fisura",
+        "saco",
+        "tote",
+        "praia",
+        "reversivel",
+        "algodao",
+        "as",
+        "riscas",
+        "azuis",
+        "mensagem",
+        "bon"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.56,
+      "ts": 1797120352.5417478,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287644"
     }
   ],
   "pending_verify": {},
@@ -10035,7 +10079,8 @@
     "gemma-4-31b-it": [],
     "gemini-3-flash": [],
     "groq:openai/gpt-oss-120b": [
-      1797120089.6762757
+      1797120089.6762757,
+      1797120355.201402
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [],
@@ -12167,7 +12212,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 4
+      "2026-12-13": 7
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16053,37 +16098,25 @@
         "p": 6.97,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B09ZPDPN1H": [
+      {
+        "ts": 1797120339,
+        "p": 15.61,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0GT4R98L8": [
+      {
+        "ts": 1797120352,
+        "p": 7.56,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797117935,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287623",
-      "produto": "Severin SEVENTO RG 2350 Grelhador de raclette para 8 pessoas",
-      "promo": 144.6,
-      "market": 279.0,
-      "disc": 48,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 144,60 € corresponde a 48 % de desconto face ao PVP oficial de 279,00 €; porém, falta fonte independente adicional e histórico de preço…",
-      "url": "https://www.amazon.es/dp/B0DG2JW6FN"
-    },
-    {
-      "ts": 1797118259,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287624",
-      "produto": "Diesel Only The Brave Eau de Toilette para homem, 30 ml",
-      "promo": 21.75,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Não existem dados suficientes de preços de mercado na evidência para o formato exato de 30 ml em lojas independentes, nem histórico de preço verificado na Amaz…",
-      "url": "https://www.amazon.es/dp/B00IOEEOCE"
-    },
     {
       "ts": 1797118269,
       "channel": "Dezcontos.pt",
@@ -16252,6 +16285,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A ausência de histórico de preços verificado na evidência impede confirmar se o valor promocional representa um desconto real face ao mercado.",
       "url": "https://www.amazon.es/dp/B0CFTMNZ3V"
+    },
+    {
+      "ts": 1797120339,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287642",
+      "produto": "EuroGraphics Dolomites, Alpes Italianos | Puzzle 1000 peças (6000-5706)",
+      "promo": 15.61,
+      "market": 17.06,
+      "disc": 8,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O puzzle de 1000 peças está disponível por 15,61€ na Amazon.es, batendo o preço de retalhistas independentes e a média de mercado habitual de 17,63€. [Bloquead…",
+      "url": "https://www.amazon.es/dp/B09ZPDPN1H"
+    },
+    {
+      "ts": 1797120356,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287644",
+      "produto": "FISURA Saco tote de praia reversível em algodão às riscas azuis Bon Voyage, 1 unidade",
+      "promo": 7.56,
+      "market": 19.99,
+      "disc": 62,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 7.56 EUR corresponde a 62 % de desconto face ao preço de 19.99 EUR encontrado em lecamaleon; porém só há uma fonte independente e falta…",
+      "url": "https://www.amazon.es/dp/B0GT4R98L8"
     }
   ],
   "stage1_usage": {
@@ -16557,7 +16616,9 @@
       1797119769.9435718,
       1797120067.5924895,
       1797120076.7838254,
-      1797120086.6366677
+      1797120086.6366677,
+      1797120339.6887047,
+      1797120352.541726
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
