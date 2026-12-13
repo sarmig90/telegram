@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286702",
-    "chollometro/90550",
     "bilbiamtengarsada/286703",
     "bilbiamtengarsada/286704",
     "bilbiamtengarsada/286705",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/182133",
     "chollometro/90668",
     "descontosAinanas/182134",
-    "descontosAinanas/182135"
+    "descontosAinanas/182135",
+    "descontosAinanas/182136",
+    "descontosAinanas/182137"
   ],
   "alerted_items": {
     "asin:B09B7FWX3R": {
@@ -2441,18 +2441,6 @@
     "asin:B0GSWYM8Q2": {
       "ts": 1797085252,
       "price": 1015.51
-    },
-    "asin:B0DSC4KJPB": {
-      "ts": 1797068134,
-      "price": 5.67
-    },
-    "asin:B079X4YDJM": {
-      "ts": 1797068160,
-      "price": 7.95
-    },
-    "asin:B09B7FWX3R": {
-      "ts": 1797068443,
-      "price": 37.56
     },
     "asin:B09Z2LVWVY": {
       "ts": 1797068459,
@@ -3730,60 +3718,13 @@
     "asin:B079G2F915": {
       "ts": 1797154362,
       "price": 3.18
+    },
+    "asin:B0BRT8BJXY": {
+      "ts": 1797154852,
+      "price": 15.0
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "dunlop",
-        "pro",
-        "coach",
-        "pack",
-        "bolas",
-        "tenis"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 5.67,
-      "ts": 1797068134.7426965,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287429"
-    },
-    {
-      "tokens": [
-        "christina",
-        "aguilera",
-        "by",
-        "night",
-        "eau",
-        "parfum",
-        "mulher",
-        "15",
-        "ml"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 7.95,
-      "ts": 1797068160.6487513,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287430"
-    },
-    {
-      "tokens": [
-        "alpina",
-        "glace",
-        "oculos",
-        "sol",
-        "ciclismo",
-        "unissexo"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 37.56,
-      "ts": 1797068443.0078883,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287431"
-    },
     {
       "tokens": [
         "kithome",
@@ -9983,6 +9924,25 @@
       "ts": 1797154362.0206225,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182135"
+    },
+    {
+      "tokens": [
+        "conjunto",
+        "figuras",
+        "acao",
+        "dc",
+        "comics",
+        "batman",
+        "adventures",
+        "vs",
+        "joker"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 15.0,
+      "ts": 1797154852.7310064,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182137"
     }
   ],
   "pending_verify": {},
@@ -12181,7 +12141,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 84
+      "2026-12-13": 85
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16409,24 +16369,18 @@
         "p": 3.18,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0BRT8BJXY": [
+      {
+        "ts": 1797154852,
+        "p": 15.0,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797145271,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182096",
-      "produto": "DC Shoes Mochila Chalkers 28L Black One Size (1 unidade)",
-      "promo": 37.61,
-      "market": 42.99,
-      "disc": 13,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto encontra-se a 37,61€ na Amazon, apresentando um desconto real de cerca de 13% face aos 42,99€ encontrados noutras plataformas. [Bloqueado Python: ape…",
-      "url": "https://www.amazon.es/dp/B0BNQ4WWDT"
-    },
     {
       "ts": 1797145285,
       "channel": "Descontos AINANAS",
@@ -16608,6 +16562,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 16,98€ fica abaixo dos 22,00€ praticados habitualmente por retalhistas independentes, representando uma poupança sólida para este autobr…",
       "url": "https://www.amazon.es/dp/B09PCC2969"
+    },
+    {
+      "ts": 1797154852,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182137",
+      "produto": "DC Comics Batman Adventures Conjunto de 2 Figuras de Ação Batman vs The Joker (30 cm)",
+      "promo": 15.0,
+      "market": 25.4,
+      "disc": 41,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O conjunto de figuras desce para 15,00€ na Amazon.es, representando um desconto real de cerca de 41% face ao preço médio de mercado de 25,40€. [Bloqueado Pytho…",
+      "url": "https://www.amazon.es/dp/B0BRT8BJXY"
     }
   ],
   "stage1_usage": {
@@ -16634,7 +16601,8 @@
       1797153980.198455,
       1797154304.8566725,
       1797154331.4300838,
-      1797154362.0206017
+      1797154362.0206017,
+      1797154852.7309868
     ],
     "gemini-3.1-flash-lite": []
   },
