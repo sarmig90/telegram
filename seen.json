@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286896",
     "bilbiamtengarsada/286897",
     "portugalgeek/304994",
     "portugalgeek/304995",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/287844",
     "bilbiamtengarsada/287845",
     "portugalgeek/305233",
-    "portugalgeek/305234"
+    "portugalgeek/305234",
+    "bilbiamtengarsada/287846"
   ],
   "alerted_items": {
     "asin:B0CTSMF5KZ": {
@@ -3934,6 +3934,10 @@
     "url:portugalgeek.com/OOif6E": {
       "ts": 1797200896,
       "price": 20.16
+    },
+    "asin:B0D9MM8Z9X": {
+      "ts": 1797201066,
+      "price": 21.99
     }
   },
   "evaluated_fingerprints": [
@@ -10323,6 +10327,26 @@
       "ts": 1797200896.5943255,
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/305234"
+    },
+    {
+      "tokens": [
+        "sonive",
+        "edredao",
+        "todo",
+        "ano",
+        "suave",
+        "branco",
+        "200",
+        "cm"
+      ],
+      "codes": [
+        "200"
+      ],
+      "strong_codes": [],
+      "price": 21.99,
+      "ts": 1797201066.2822757,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287846"
     }
   ],
   "pending_verify": {},
@@ -10465,7 +10489,8 @@
       1797199913.1114264,
       1797200168.6691046,
       1797200499.0740387,
-      1797200898.2719429
+      1797200898.2719429,
+      1797201069.2687445
     ],
     "groq:openai/gpt-oss-20b": [
       1797198679.1066227
@@ -13564,7 +13589,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 512
+      "2026-12-13": 514
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -19427,24 +19452,18 @@
         "p": 20.16,
         "ch": "PortugalGeek"
       }
+    ],
+    "asin:B0D9MM8Z9X": [
+      {
+        "ts": 1797201066,
+        "p": 21.99,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797197743,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287828",
-      "produto": "Lixstyea 3 em 1 Massajador elétrico para pés e tornozelos (unidade)",
-      "promo": 11.32,
-      "market": 21.44,
-      "disc": 47,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado, não existem fontes externas ou histórico de preços válidos na evidência para confirmar o valor de mercado habitual de forma rigor…",
-      "url": "https://www.amazon.es/dp/B0GY844X2P"
-    },
     {
       "ts": 1797197773,
       "channel": "Descontos AINANAS",
@@ -19626,6 +19645,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 12,60€ fica 28% abaixo da mediana de mercado (~17,50€), cumprindo o critério de desconto superior a 25%. [Bloqueado Python: mediana real…",
       "url": "https://portugalgeek.com/ldCfPF"
+    },
+    {
+      "ts": 1797201070,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287846",
+      "produto": "Sonive Edredão para todo o ano, suave, branco, 200 x 200 cm",
+      "promo": 21.99,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes válidas para a marca Sonive. A comparação de mercado na Etapa 1 baseou-se em marcas diferentes (vidaXL e Home&Comfo…",
+      "url": "https://www.amazon.es/dp/B0D9MM8Z9X"
     }
   ],
   "stage1_usage": {
@@ -19899,7 +19931,8 @@
       1797200765.506432,
       1797200870.855927,
       1797200881.808067,
-      1797200896.594306
+      1797200896.594306,
+      1797201066.2822552
     ],
     "gemini-3.1-flash-lite": []
   },
