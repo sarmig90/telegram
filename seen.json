@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286874",
-    "bilbiamtengarsada/286875",
-    "bilbiamtengarsada/286876",
-    "bilbiamtengarsada/286877",
     "bilbiamtengarsada/286878",
     "bilbiamtengarsada/286879",
     "chollometro/90569",
@@ -2005,7 +2001,11 @@
     "descontosAinanas/182247",
     "descontosAinanas/182248",
     "descontosAinanas/182249",
-    "chollometro/90690"
+    "chollometro/90690",
+    "descontosAinanas/182250",
+    "descontosAinanas/182251",
+    "descontosAinanas/182252",
+    "descontosAinanas/182253"
   ],
   "alerted_items": {
     "asin:B0D6PXCLL7": {
@@ -2597,10 +2597,6 @@
     "asin:B07P3DKPZT": {
       "ts": 1797111085,
       "price": 10.05
-    },
-    "asin:B0DNYF9P6M": {
-      "ts": 1797109533,
-      "price": 11.37
     },
     "asin:B0DDQF57MQ": {
       "ts": 1797110144,
@@ -3822,30 +3818,13 @@
     "asin:B0G392Y83X": {
       "ts": 1797195676,
       "price": 9.14
+    },
+    "asin:B0F19ZRRBJ": {
+      "ts": 1797196262,
+      "price": 15.85
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "gorra",
-        "salomon",
-        "logo",
-        "algodon",
-        "malla",
-        "transpirable",
-        "visera",
-        "curvada",
-        "bordado",
-        "talla",
-        "s-m"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 11.37,
-      "ts": 1797109533.6036675,
-      "channel": "Chollometro",
-      "post_id": "chollometro/90658"
-    },
     {
       "tokens": [
         "escova",
@@ -9862,6 +9841,27 @@
       "ts": 1797195676.6161547,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182249"
+    },
+    {
+      "tokens": [
+        "conjunto",
+        "mattel",
+        "harry",
+        "potter",
+        "hermione",
+        "granger",
+        "boneca",
+        "articulada",
+        "uniforme",
+        "hogwarts",
+        "13"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 15.85,
+      "ts": 1797196262.9705458,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182250"
     }
   ],
   "pending_verify": {},
@@ -12881,7 +12881,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 447
+      "2026-12-13": 449
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12891,7 +12891,7 @@
     "ddgs": {
       "2026-12-11": 111,
       "2026-12-12": 34,
-      "2026-12-13": 34
+      "2026-12-13": 36
     },
     "tinyfetch": {
       "2026-12-13": 146
@@ -18489,24 +18489,18 @@
         "p": 9.14,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0F19ZRRBJ": [
+      {
+        "ts": 1797196262,
+        "p": 15.85,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797179154,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287815",
-      "produto": "caraseoul Bakuchiol | Bálsamo desmaquilhante fundente com efeito preenchedor, 10 ml",
-      "promo": 4.58,
-      "market": 7.99,
-      "disc": 43,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A evidência web não apresenta preços de mercado externos suficientes para validar o valor real de referência, impedindo uma auditoria de preço cem por cento fi…",
-      "url": "https://www.amazon.es/dp/B0H5NZ8WYR"
-    },
     {
       "ts": 1797179166,
       "channel": "Dezcontos.pt",
@@ -18688,6 +18682,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apenas foi encontrado um retalhista independente com preço normalizado comparável para o mesmo volume (Primor a 18.32€ para 800ml), falhando o requisito mínimo…",
       "url": "https://www.amazon.es/dp/B0G392Y83X"
+    },
+    {
+      "ts": 1797196262,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182250",
+      "produto": "Mattel Harry Potter, Hermione Granger Polyjuice Potions Playset (B0F19ZRRBJ)",
+      "promo": 15.85,
+      "market": 24.59,
+      "disc": 36,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do desconto anunciado de 32% face ao preço anterior da Amazon, a evidência web não dispõe de pelo menos dois retalhistas independentes para validação ri…",
+      "url": "https://www.amazon.es/dp/B0F19ZRRBJ"
     }
   ],
   "stage1_usage": {
@@ -18923,13 +18930,14 @@
       1797193857.7570767,
       1797193891.6539514,
       1797195346.4747105,
-      1797195676.616135
+      1797195676.616135,
+      1797196262.9705248
     ],
     "gemini-3.1-flash-lite": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797193552,
+      "ts": 1797196246,
       "reason": "erro 432"
     }
   }
