@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286785",
     "chollometro/90560",
     "descontosAinanas/181546",
     "bilbiamtengarsada/286786",
@@ -2005,7 +2004,8 @@
     "chollometro/90676",
     "bilbiamtengarsada/287774",
     "bilbiamtengarsada/287775",
-    "bilbiamtengarsada/287776"
+    "bilbiamtengarsada/287776",
+    "bilbiamtengarsada/287777"
   ],
   "alerted_items": {
     "asin:B0C5JS7GRX": {
@@ -3886,6 +3886,10 @@
     "asin:B0DHX7R4GD": {
       "ts": 1797168978,
       "price": 22.18
+    },
+    "asin:B0GJCGYZHQ": {
+      "ts": 1797169258,
+      "price": 16.54
     }
   },
   "evaluated_fingerprints": [
@@ -10631,6 +10635,22 @@
       "ts": 1797168978.474685,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287776"
+    },
+    {
+      "tokens": [
+        "seachrgif",
+        "rosa",
+        "eterna",
+        "artificial",
+        "vermelha",
+        "decorativa"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.54,
+      "ts": 1797169258.7323678,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287777"
     }
   ],
   "pending_verify": {},
@@ -10686,7 +10706,8 @@
       1797166968.653147,
       1797167508.6446605,
       1797168074.638078,
-      1797168360.1886234
+      1797168360.1886234,
+      1797169260.6501236
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -13311,13 +13332,13 @@
       "2026-12-10": 89,
       "2026-12-11": 45,
       "2026-12-12": 45,
-      "2026-12-13": 36
+      "2026-12-13": 37
     },
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 286
+      "2026-12-13": 288
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -18337,24 +18358,18 @@
         "p": 22.18,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GJCGYZHQ": [
+      {
+        "ts": 1797169258,
+        "p": 16.54,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797163309,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287749",
-      "produto": "Rieker H1514 | Mala de ombro preta para mulher",
-      "promo": 30.89,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do preço promocional de 30,89 € indicado na imagem, a evidência de pesquisa web não contém preços de retalhistas independentes ou histórico verificado p…",
-      "url": "https://www.amazon.es/dp/B0BW9LGZNR"
-    },
     {
       "ts": 1797163555,
       "channel": "Chollometro",
@@ -18536,6 +18551,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço de 26,67€ é apelativo e representa um bom desconto de 24% face à mediana de mercado de 34,99€, mas fica imediatamente abaixo do limiar de 25% para prom…",
       "url": "https://www.amazon.es/dp/B0FPXCRQV5"
+    },
+    {
+      "ts": 1797169313,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287777",
+      "produto": "Seachrgif Rosa Eterna sob cúpula de vidro com LED (1 unidade)",
+      "promo": 16.54,
+      "market": 16.54,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Trata-se de um artigo genérico de marca branca sem retalhistas independentes para o mesmo modelo exato. A comparação da Etapa 1 foi feita com artigos não equiv…",
+      "url": "https://www.amazon.es/dp/B0GJCGYZHQ"
     }
   ],
   "stage1_usage": {
@@ -18680,13 +18708,14 @@
       1797168070.1292164,
       1797168357.2539642,
       1797168658.633135,
-      1797168978.4746664
+      1797168978.4746664,
+      1797169258.732348
     ],
     "gemini-3.1-flash-lite": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797168964,
+      "ts": 1797169251,
       "reason": "erro 432"
     }
   }
