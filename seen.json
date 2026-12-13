@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/304965",
-    "portugalgeek/304966",
-    "portugalgeek/304967",
-    "portugalgeek/304968",
     "portugalgeek/304969",
     "portugalgeek/304970",
     "descontosAinanas/181588",
@@ -2005,7 +2001,11 @@
     "bilbiamtengarsada/287829",
     "descontosAinanas/182260",
     "descontosAinanas/182261",
-    "descontosAinanas/182262"
+    "descontosAinanas/182262",
+    "bilbiamtengarsada/287830",
+    "bilbiamtengarsada/287831",
+    "bilbiamtengarsada/287832",
+    "bilbiamtengarsada/287833"
   ],
   "alerted_items": {
     "asin:B0CPMFPG4K": {
@@ -2587,6 +2587,14 @@
     "asin:B09KPWTD38": {
       "ts": 1797197789,
       "price": 46.25
+    },
+    "asin:B0GX1MBYXT": {
+      "ts": 1797198132,
+      "price": 788.86
+    },
+    "asin:B0916J5W4X": {
+      "ts": 1797198132,
+      "price": 12.55
     }
   },
   "evaluated_items": {
@@ -3834,6 +3842,18 @@
     "asin:B084CKPD5M": {
       "ts": 1797197786,
       "price": 49.38
+    },
+    "asin:B0GX1MBYXT": {
+      "ts": 1797198098,
+      "price": 788.86
+    },
+    "asin:B000GX8W2O": {
+      "ts": 1797198111,
+      "price": 42.0
+    },
+    "asin:B0916J5W4X": {
+      "ts": 1797198124,
+      "price": 12.55
     }
   },
   "evaluated_fingerprints": [
@@ -9928,6 +9948,70 @@
       "ts": 1797197786.1916156,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182262"
+    },
+    {
+      "tokens": [
+        "haier",
+        "3d",
+        "70",
+        "series",
+        "htw7720cnmm",
+        "frigorifico",
+        "combinado",
+        "frost",
+        "486"
+      ],
+      "codes": [
+        "htw7720cnmm",
+        "486"
+      ],
+      "strong_codes": [
+        "htw7720cnmm"
+      ],
+      "price": 788.86,
+      "ts": 1797198098.275973,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287831"
+    },
+    {
+      "tokens": [
+        "invicta",
+        "pro",
+        "diver",
+        "relogio",
+        "quartzo",
+        "aco",
+        "inoxidavel",
+        "bicolor",
+        "mostrador",
+        "preto",
+        "37",
+        "mm"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 42.0,
+      "ts": 1797198111.005759,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287832"
+    },
+    {
+      "tokens": [
+        "janod",
+        "puzzle",
+        "familia",
+        "ursos",
+        "54",
+        "pecas",
+        "criancas",
+        "partir"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.55,
+      "ts": 1797198124.219303,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287833"
     }
   ],
   "pending_verify": {},
@@ -10057,14 +10141,18 @@
       1797193893.6652448,
       1797196568.3021111,
       1797197188.017584,
-      1797197787.6147964
+      1797197787.6147964,
+      1797198062.2921586
     ],
     "groq:llama-3.3-70b-versatile": [],
-    "groq:qwen/qwen3.8-27b": [],
+    "groq:qwen/qwen3.8-27b": [
+      1797198128.6406415
+    ],
     "groq:openai/gpt-oss-20b": []
   },
   "exhausted_models": {
-    "gemini-3.6-flash": 1797164740.465605
+    "gemini-3.6-flash": 1797164740.465605,
+    "groq:openai/gpt-oss-120b": 1797198128.640612
   },
   "alerted_fingerprints": [
     {
@@ -12936,9 +13024,56 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287829",
       "produto": "Grundig VCP 4130 Aspirador vertical sem fios 2 em 1, 1 unidade"
+    },
+    {
+      "tokens": [
+        "haier",
+        "3d",
+        "70",
+        "series",
+        "htw7720cnmm",
+        "frigorifico",
+        "combinado",
+        "486"
+      ],
+      "codes": [
+        "htw7720cnmm",
+        "486"
+      ],
+      "strong_codes": [
+        "htw7720cnmm"
+      ],
+      "price": 788.86,
+      "ts": 1797198132.1064231,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287831",
+      "produto": "Haier 3D 70 Series 7 HTW7720CNMM Frigorífico Combinado 486 L"
+    },
+    {
+      "tokens": [
+        "janod",
+        "puzzle",
+        "familia",
+        "ursos",
+        "54",
+        "pecas",
+        "ref",
+        "j02610"
+      ],
+      "codes": [
+        "j02610"
+      ],
+      "strong_codes": [
+        "j02610"
+      ],
+      "price": 12.55,
+      "ts": 1797198132.631823,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287833",
+      "produto": "Janod Puzzle Família de Ursos 54 peças (Ref. J02610)"
     }
   ],
-  "tg_update_offset": 162590755,
+  "tg_update_offset": 162590756,
   "serpapi_usage": [
     1797122473.831783,
     1797157626.230119,
@@ -12960,7 +13095,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 462
+      "2026-12-13": 471
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12973,10 +13108,10 @@
       "2026-12-13": 38
     },
     "tinyfetch": {
-      "2026-12-13": 148
+      "2026-12-13": 149
     },
     "vinted": {
-      "2026-12-13": 5
+      "2026-12-13": 6
     }
   },
   "channel_price_history": {
@@ -18641,24 +18776,32 @@
         "p": 49.38,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0GX1MBYXT": [
+      {
+        "ts": 1797198098,
+        "p": 788.86,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B000GX8W2O": [
+      {
+        "ts": 1797198111,
+        "p": 42.0,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0916J5W4X": [
+      {
+        "ts": 1797198124,
+        "p": 12.55,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797189364,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182236",
-      "produto": "Ravensburger Jogo de Cartas Lobisomem (Licántropo Luna Piena)",
-      "promo": 9.95,
-      "market": 15.23,
-      "disc": 35,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O jogo está disponível por 9,95€ na Amazon.es, abaixo do preço praticado noutros retalhistas como a Hipergol (15,23€), traduzindo-se num desconto real de cerca…",
-      "url": "https://www.amazon.es/dp/B09SHMZFSB"
-    },
     {
       "ts": 1797189405,
       "channel": "Descontos AINANAS",
@@ -18840,6 +18983,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 49,38€ apresenta um desconto real de 31% face à mediana dos preços de mercado encontrados, superando o limiar de 25% para o modelo Campe…",
       "url": "https://www.amazon.es/dp/B084CKPD5M"
+    },
+    {
+      "ts": 1797198132,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287832",
+      "produto": "Invicta Pro Diver Relógio de quartzo em aço inoxidável bicolor, 37 mm",
+      "promo": 42.0,
+      "market": 77.97,
+      "disc": 46,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de correspondência de modelo: os preços de mercado encontrados referem-se a referências diferentes (47578 e 44524) e não ao modelo 37mm bic…",
+      "url": "https://www.amazon.es/dp/B000GX8W2O"
     }
   ],
   "stage1_usage": {
@@ -19086,13 +19242,17 @@
       1797197743.957778,
       1797197762.7519193,
       1797197773.9756613,
-      1797197786.1915967
+      1797197786.1915967,
+      1797198062.2917762,
+      1797198098.2759547,
+      1797198111.0057151,
+      1797198124.2192852
     ],
     "gemini-3.1-flash-lite": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797197749,
+      "ts": 1797198053,
       "reason": "erro 432"
     }
   }
