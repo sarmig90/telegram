@@ -6554,6 +6554,222 @@ def _parse_vinted_money(val) -> tuple[float, str]:
 VINTED_QUERY_FILLER_WORDS = frozenset(
     {"comprar", "preco", "precio", "portugal", "espanha", "espana", "vinted", "usado", "usada", "novo", "nova"}
 )
+VINTED_PHRASE_TYPE_RULES: tuple[tuple[str, str], ...] = (
+    (r"\bpantalon(?:es)?\s+cortos?\b", "shorts"),
+    (r"\bpantalon\s+court\b", "shorts"),
+    (r"\bcal[çc][õo]es?\s+de\s+banho\b", "shorts"),
+    (r"\bt\s*[-\s]?shirts?\b", "tshirt"),
+    (r"\bsweat\s*[-\s]?shirts?\b", "sweatshirt"),
+    (r"\bfato\s+de\s+treino\b", "tracksuit"),
+    (r"\bchandal\s+completo\b", "tracksuit"),
+    (r"\bensemble\s+surv[êe]tement\b", "tracksuit"),
+    (r"\bsurv[êe]tement\s+complet\b", "tracksuit"),
+    (r"\bporta\s*[-\s]?cart[õo]es\b", "bag"),
+    (r"\bporte\s*[-\s]?cartes\b", "bag"),
+    (r"\bcard\s*holder\b", "bag"),
+    (r"\bsleeve\s+socks?\b", "socks"),
+)
+VINTED_TYPE_TOKEN_MAP: dict[str, frozenset[str]] = {
+    "pants": frozenset(
+        {
+            "calca", "calcas", "pantalon", "pantalones", "pantalons", "pantaloni",
+            "pants", "pant", "trousers", "trouser", "jogger", "joggers", "jogging",
+            "sweatpants", "trackpants", "jeans", "vaqueros", "chino", "chinos",
+            "leggings", "legging", "mallas", "hose", "hosen", "trainingshose",
+            "jogginghose", "bas", "bottoms",
+        }
+    ),
+    "shorts": frozenset(
+        {
+            "calcao", "calcoes", "short", "shorts", "bermuda", "bermudas", "cuissard",
+        }
+    ),
+    "tshirt": frozenset(
+        {
+            "tshirt", "tshirts", "camiseta", "camisetas", "tee", "maillot", "maillots",
+            "jersey", "jerseys", "polo", "polos", "camisa", "camisas", "chemise",
+            "shirt", "shirts", "maglietta", "trikot", "haut",
+        }
+    ),
+    "sweatshirt": frozenset(
+        {
+            "sweat", "sweats", "sweatshirt", "sweatshirts", "hoodie", "hoodies",
+            "sudadera", "sudaderas", "pull", "pullover", "felpa", "sweater",
+            "fleece", "polar", "cardigan", "zippe", "zippee", "halfzip",
+        }
+    ),
+    "jacket": frozenset(
+        {
+            "casaco", "casacos", "chaqueta", "chaquetas", "cazadora", "veste", "vestes",
+            "blouson", "jacket", "jackets", "parka", "anorak", "impermeavel",
+            "cortaviento", "cortavientos", "windbreaker", "abrigo", "manteau",
+            "coat", "giacca", "jacke", "colete", "chaleco", "gilet", "vest", "doudoune",
+        }
+    ),
+    "socks": frozenset(
+        {
+            "meia", "meias", "meiao", "meioes", "calcetin", "calcetines", "chaussette",
+            "chaussettes", "sock", "socks", "calzini", "socken", "stutzen",
+        }
+    ),
+    "shoes": frozenset(
+        {
+            "sapatilha", "sapatilhas", "tenis", "zapatilla", "zapatillas", "baskets",
+            "basket", "sneakers", "sneaker", "shoes", "shoe", "chaussures", "scarpe",
+            "bota", "botas", "boots", "boot", "chuteiras", "crampons", "chinelo",
+            "chinelos", "sandalia", "sandalias", "chanclas", "slides", "claquettes",
+            "schuhe",
+        }
+    ),
+    "bag": frozenset(
+        {
+            "mochila", "mochilas", "sac", "sacs", "bolsa", "bolsas", "bolso", "bolsos",
+            "mala", "maleta", "backpack", "bag", "bags", "duffle", "trolley",
+            "carteira", "cartera", "portefeuille", "wallet", "riñonera", "banane",
+        }
+    ),
+    "underwear": frozenset(
+        {
+            "boxer", "boxers", "cueca", "cuecas", "calzoncillo", "calzoncillos",
+            "slip", "slips", "soutien", "sujetador", "bra", "calecon",
+        }
+    ),
+    "dress_skirt": frozenset(
+        {
+            "vestido", "vestidos", "robe", "robes", "dress", "saia", "saias",
+            "falda", "jupe", "skirt",
+        }
+    ),
+    "cap_hat": frozenset(
+        {
+            "bone", "bones", "gorra", "gorras", "casquette", "cap", "gorro",
+            "beanie", "bonnet", "chapeu", "sombrero", "hat",
+        }
+    ),
+    "ball": frozenset({"bola", "bolas", "balon", "ballon", "ball"}),
+    "tracksuit": frozenset({"chandal", "survetement", "tracksuit", "tuta", "conjunto"}),
+}
+VINTED_APPAREL_STRICT_TYPES = frozenset(
+    {"pants", "shorts", "tshirt", "sweatshirt", "jacket", "socks", "underwear", "dress_skirt", "cap_hat", "tracksuit"}
+)
+VINTED_TYPE_QUERY_SUFFIXES: dict[str, tuple[str, ...]] = {
+    "pants": ("pantalon", "calças"),
+    "shorts": ("short", "calções"),
+    "tshirt": ("t-shirt", "camiseta"),
+    "sweatshirt": ("sweat", "sudadera"),
+    "jacket": ("veste", "chaqueta"),
+    "socks": ("chaussettes", "calcetines"),
+    "underwear": ("boxer",),
+    "dress_skirt": ("robe", "vestido"),
+    "cap_hat": ("casquette", "gorra"),
+    "tracksuit": ("survetement", "chandal"),
+}
+VINTED_ALL_TYPE_WORDS = frozenset().union(*VINTED_TYPE_TOKEN_MAP.values()) | frozenset(
+    {"corto", "cortos", "court", "sleeve", "camisola", "camisolas", "fato", "treino", "conjunto"}
+)
+VINTED_KIDS_AUDIENCE_RE = re.compile(
+    r"\b(?:crian[çc]as?|infantil|junior|jr\.?|kids?|ni[ñn][oa]s?|enfants?|gar[çc]ons?|"
+    r"filles?|beb[ée]s?|baby|toddler|youth|menin[oa]s?|boys?|girls?|kinder|"
+    r"bambin[oa]s?|ragazz[oa]|jungen|m[äa]dchen)\b",
+    re.IGNORECASE,
+)
+VINTED_KIDS_SIZE_RE = re.compile(
+    r"\b(?:"
+    r"\d{1,2}\s*(?:[-/aà]\s*\d{1,2}\s*)?(?:ans|anos|a[ñn]os|years?|yrs|mois|meses|months?)|"
+    r"\d{1,2}\s*[-–]\s*\d{1,2}\s*y|"
+    r"(?:[2-9]|1[0-6])\s*y|"
+    r"(?:86|92|98|104|110|116|122|128|134|140|146|152|158|164|170|176)\s*(?:cm|/(?:92|98|104|110|116|122|128|134|140|146|152|158|164|170|176))"
+    r")\b",
+    re.IGNORECASE,
+)
+VINTED_MEN_AUDIENCE_RE = re.compile(
+    r"\b(?:homem|homens|hombre|hombres|homme|hommes|masculin[oa]s?|men|mens|man|uomo|herren)\b",
+    re.IGNORECASE,
+)
+VINTED_WOMEN_AUDIENCE_RE = re.compile(
+    r"\b(?:mulher|mulheres|mujer|mujeres|femme|femmes|feminin[oa]s?|women|womens|woman|donna|damen|senhora)\b",
+    re.IGNORECASE,
+)
+VINTED_UNISEX_AUDIENCE_RE = re.compile(r"\b(?:unisex|unissexo?)\b", re.IGNORECASE)
+
+
+def _detect_vinted_item_types(text: str) -> set[str]:
+    norm = normalize_text(text or "")
+    if not norm:
+        return set()
+    found: set[str] = set()
+    cleaned = norm
+    for pat, tname in VINTED_PHRASE_TYPE_RULES:
+        if re.search(pat, cleaned, re.IGNORECASE):
+            found.add(tname)
+            cleaned = re.sub(pat, " ", cleaned, flags=re.IGNORECASE)
+
+    tokens = set(re.findall(r"[a-z0-9]+", cleaned))
+    for tname, vocab in VINTED_TYPE_TOKEN_MAP.items():
+        if tokens & vocab:
+            found.add(tname)
+
+    # Disambiguate "pantalon survêtement" / "calças fato de treino" -> pants (not full tracksuit)
+    if "pants" in found and "tracksuit" in found:
+        if not re.search(r"\b(?:conjunto|ensemble|complet[oa]?|set)\b", norm):
+            found.discard("tracksuit")
+    # Disambiguate "short" + "pantalon" (e.g. "pantalon short") -> shorts
+    if "shorts" in found and "pants" in found and re.search(r"\b(?:short|corto|court|bermuda)\b", norm):
+        found.discard("pants")
+    return found
+
+
+def _detect_vinted_target_type(product_label: str, identified_item: str = "") -> str:
+    # Prefer the most specific type found in product_label first, then identified_item
+    priority = (
+        "shorts",
+        "pants",
+        "socks",
+        "tshirt",
+        "sweatshirt",
+        "jacket",
+        "shoes",
+        "bag",
+        "underwear",
+        "dress_skirt",
+        "cap_hat",
+        "tracksuit",
+        "ball",
+    )
+    for txt in (product_label, identified_item):
+        types_found = _detect_vinted_item_types(txt)
+        for t in priority:
+            if t in types_found:
+                return t
+    return ""
+
+
+def _detect_vinted_audience(text: str) -> dict[str, bool]:
+    raw = str(text or "")
+    is_kids = bool(VINTED_KIDS_AUDIENCE_RE.search(raw) or VINTED_KIDS_SIZE_RE.search(raw))
+    is_unisex = bool(VINTED_UNISEX_AUDIENCE_RE.search(raw))
+    is_men = bool(VINTED_MEN_AUDIENCE_RE.search(raw)) and not is_unisex
+    is_women = bool(VINTED_WOMEN_AUDIENCE_RE.search(raw)) and not is_unisex
+    if is_men and is_women:
+        is_men = False
+        is_women = False
+    return {
+        "kids": is_kids,
+        "men": is_men and not is_kids,
+        "women": is_women and not is_kids,
+    }
+
+
+def _strip_vinted_type_words(query: str) -> str:
+    words = [w for w in str(query or "").split() if w]
+    kept = [
+        w
+        for w in words
+        if normalize_text(w).strip(".-+/'") not in VINTED_ALL_TYPE_WORDS
+        and not VINTED_MEN_AUDIENCE_RE.fullmatch(w)
+        and not VINTED_WOMEN_AUDIENCE_RE.fullmatch(w)
+    ]
+    return " ".join(kept).strip()
 
 
 def _build_vinted_search_query(product_label: str) -> str:
@@ -6569,6 +6785,33 @@ def _build_vinted_search_query(product_label: str) -> str:
     if len(words) < 2:
         return ""
     return " ".join(words[:6]).strip()
+
+
+def _build_vinted_keywords_and_core(
+    preferred_query: str,
+    product_label: str,
+    target_type: str,
+) -> tuple[list[str], str]:
+    raw_q = _build_vinted_search_query(preferred_query) or _build_vinted_search_query(product_label)
+    if not raw_q:
+        return [], ""
+
+    core_q = _strip_vinted_type_words(raw_q)
+    if len(core_q.split()) < 2:
+        core_q = raw_q
+
+    if target_type in VINTED_APPAREL_STRICT_TYPES:
+        suffixes = VINTED_TYPE_QUERY_SUFFIXES.get(target_type, ())
+        keywords: list[str] = []
+        base_for_kw = core_q if len(core_q.split()) >= 2 else raw_q
+        for suf in suffixes[:2]:
+            kw = f"{base_for_kw} {suf}".strip()
+            if kw.lower() not in {k.lower() for k in keywords}:
+                keywords.append(kw)
+        if keywords:
+            return keywords, core_q
+
+    return [raw_q], core_q
 
 
 def _is_vinted_eligible_item(product_label: str, post_text: str, identified_item: str = "") -> bool:
@@ -6612,8 +6855,10 @@ def search_vinted_manual_alternatives(
         v_state["disabled"] = True
         return [], False
 
-    vinted_query = _build_vinted_search_query(preferred_query) or _build_vinted_search_query(product_label)
-    if not vinted_query:
+    target_type = _detect_vinted_target_type(product_label, identified_item)
+    target_aud = _detect_vinted_audience(f"{product_label} {identified_item} {post_text[:300]}")
+    vinted_keywords, core_query = _build_vinted_keywords_and_core(preferred_query, product_label, target_type)
+    if not vinted_keywords or not core_query:
         return [], False
 
     shipping_eur = max(0.0, to_float(cfg_d.get("vinted_estimated_shipping_eur", 3.0), 3.0))
@@ -6621,7 +6866,8 @@ def search_vinted_manual_alternatives(
     actor_id = str(cfg_d.get("vinted_actor_id") or "epicscrapers/vinted-search-scraper").strip()
     actor_slug = actor_id.replace("/", "~")
     country = str(cfg_d.get("vinted_country") or "pt").strip().lower() or "pt"
-    max_products = max(3, min(20, int(cfg_d.get("vinted_max_products", 8) or 8)))
+    cfg_max_p = int(cfg_d.get("vinted_max_products", 8) or 8)
+    max_products = max(3, min(20, max(cfg_max_p, 12) if target_type in VINTED_APPAREL_STRICT_TYPES else cfg_max_p))
     raw_conds = cfg_d.get("vinted_conditions")
     if isinstance(raw_conds, list) and raw_conds:
         conditions = [str(c).strip() for c in raw_conds if str(c).strip()]
@@ -6629,7 +6875,7 @@ def search_vinted_manual_alternatives(
         conditions = ["new_with_tags", "new_without_tags", "very_good"]
 
     payload: dict = {
-        "keywords": [vinted_query],
+        "keywords": vinted_keywords,
         "country": country,
         "sortBy": "price_low_to_high",
         "conditions": conditions,
@@ -6677,13 +6923,18 @@ def search_vinted_manual_alternatives(
             if badge:
                 search_meta.setdefault("source_usage", {})["vinted"] = badge
 
+        kw_log = " | ".join(vinted_keywords)
         if not isinstance(raw_items, list) or not raw_items:
-            log.info("[Manual] Vinted '%s' -> 0 resultados%s", vinted_query, f" [{badge}]" if badge else "")
+            log.info("[Manual] Vinted '%s' -> 0 resultados%s", kw_log, f" [{badge}]" if badge else "")
             return [], True
 
-        brand, all_tokens, distinctive_tokens = _extract_alt_product_tokens(vinted_query)
-        target_norm = normalize_text(f"{product_label} {vinted_query}")
+        brand, all_tokens, distinctive_tokens = _extract_alt_product_tokens(core_query)
+        target_norm = normalize_text(f"{product_label} {core_query}")
         active_noise = [w for w in VINTED_ACCESSORY_NOISE_WORDS if w not in target_norm]
+        enforce_adult = (
+            (target_aud["men"] or target_aud["women"])
+            or (target_type in (VINTED_APPAREL_STRICT_TYPES | {"shoes"}) and not target_aud["kids"])
+        )
 
         scored: list[tuple] = []
         seen_urls: set[str] = set()
@@ -6742,6 +6993,26 @@ def search_vinted_manual_alternatives(
             if any(re.search(rf"\b{re.escape(w)}\b", norm_blob) for w in active_noise):
                 continue
 
+            # 1. Garment / product type compatibility check
+            if target_type:
+                item_types = _detect_vinted_item_types(title)
+                if target_type in VINTED_APPAREL_STRICT_TYPES:
+                    if target_type not in item_types:
+                        continue
+                elif item_types and target_type not in item_types:
+                    continue
+
+            # 2. Audience (adult vs kids, men vs women) compatibility check
+            item_aud = _detect_vinted_audience(f"{title} {size_title}")
+            if enforce_adult and item_aud["kids"]:
+                continue
+            if target_aud["kids"] and (item_aud["men"] or item_aud["women"]):
+                continue
+            if target_aud["men"] and item_aud["women"]:
+                continue
+            if target_aud["women"] and item_aud["men"]:
+                continue
+
             item_tokens = set(re.findall(r"[a-z0-9]+", norm_blob))
             brand_hit = bool(brand and brand in item_tokens)
             dist_hits = len(distinctive_tokens & item_tokens)
@@ -6758,7 +7029,7 @@ def search_vinted_manual_alternatives(
                 if dist_hits < need_dist:
                     # Also allow concatenated model spellings (e.g. "Alufit" for "Alu Fit")
                     joined_model = "".join(
-                        t for t in re.findall(r"[a-z0-9]+", normalize_text(vinted_query))
+                        t for t in re.findall(r"[a-z0-9]+", normalize_text(core_query))
                         if t in distinctive_tokens
                     )
                     norm_nospace = re.sub(r"[^a-z0-9]+", "", norm_blob)
@@ -6789,8 +7060,9 @@ def search_vinted_manual_alternatives(
         scored.sort(key=lambda x: (x[0], x[1], x[2]))
         matches = [row[3] for row in scored[:2]]
         log.info(
-            "[Manual] Vinted '%s' -> %d anúncio(s) bruto(s), %d válido(s) mais barato(s)%s",
-            vinted_query,
+            "[Manual] Vinted '%s' (tipo=%s) -> %d anúncio(s) bruto(s), %d válido(s) mais barato(s)%s",
+            kw_log,
+            target_type or "-",
             len(raw_items),
             len(matches),
             f" [{badge}]" if badge else "",
@@ -6886,7 +7158,7 @@ def suggest_manual_alternatives(
         eval_ctx = f"Motivo da rejeição: {just or 'Desconto insuficiente ou sem referências externas confirmadas.'}"
     prompt = f"""O utilizador encaminhou manualmente uma publicação porque tem interesse neste tipo de artigo. Quer a oferta compense quer não compense — e mesmo que NÃO exista nenhuma alternativa mais barata nem com melhor relação qualidade/preço no mercado — tens de:
 1) Identificar claramente que artigo/categoria é (ex.: "Frigideira antiaderente 28 cm", "Coluna Bluetooth portátil", "Aparador de barba elétrico"), usando o texto, o URL e a imagem (se anexada).
-2) Gerar uma `query_vinted` curta e neutra em idioma para pesquisar este artigo exato na Vinted europeia (PT/ES/FR/IT): usa APENAS "Marca Modelo" sem palavras de categoria em português (ex.: "Samsonite Alu Fit", "Adidas Tensaur 3.0", "Sony WH-1000XM5"). Só mantenhas a descrição da categoria se o artigo NÃO tiver nome de modelo identificável (ex.: camisola básica de uma marca).
+2) Gerar uma `query_vinted` curta e eficaz para pesquisar este artigo exato na Vinted europeia (PT/ES/FR/IT): em eletrónica, malas ou calçado com modelo único usa "Marca Modelo" sem categoria (ex.: "Samsonite Alu Fit", "Adidas Tensaur 3.0", "Sony WH-1000XM5"); em linhas de roupa/vestuário que abrangem várias peças (ex.: Puma teamGOAL, Nike Park, Adidas Entrada), inclui SEMPRE o tipo de peça (ex.: "Puma teamGOAL pantalon", "Nike Club hoodie").
 3) Recomendar SEMPRE 1 a 2 alternativas concretas e atuais da MESMA CATEGORIA/FUNÇÃO de OUTRA MARCA (ex.: se o artigo encaminhado for uma frigideira e não houver nada mais barato, recomenda na mesma 1 a 2 boas frigideiras de referência de outra marca).
 
 Artigo detetado: {fallback_label}
