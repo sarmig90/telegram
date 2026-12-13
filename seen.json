@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181563",
     "descontosAinanas/181564",
     "descontosAinanas/181565",
     "chollometro/90564",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/287815",
     "bilbiamtengarsada/287816",
     "bilbiamtengarsada/287817",
-    "chollometro/90682"
+    "chollometro/90682",
+    "bilbiamtengarsada/287818"
   ],
   "alerted_items": {
     "asin:B0FJG3NRSD": {
@@ -2610,10 +2610,6 @@
     }
   },
   "evaluated_items": {
-    "url:chollometro.com/ofertas/sony-sel70350g-objetivo-70-350-mm-f45-63-g-superteleobjetivo-zoom-aps-c-con-oss-2113425": {
-      "ts": 1797092739,
-      "price": 566.5
-    },
     "asin:B0B6ZJCTRR": {
       "ts": 1797096054,
       "price": 3.69
@@ -4018,37 +4014,13 @@
     "url:chollometro.com/ofertas/queen-bohemian-rhapsody-banda-sonora-original-cd-2114716": {
       "ts": 1797179194,
       "price": 6.99
+    },
+    "asin:B0FPXDKRC2": {
+      "ts": 1797179460,
+      "price": 40.65
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "sony",
-        "sel70350g",
-        "objetivo",
-        "70-350",
-        "mm",
-        "f4.5-6.3",
-        "superteleobjetivo",
-        "zoom",
-        "aps-c",
-        "oss"
-      ],
-      "codes": [
-        "sel70350g",
-        "70-350",
-        "f4.5-6.3"
-      ],
-      "strong_codes": [
-        "sel70350g",
-        "70-350",
-        "f4.5-6.3"
-      ],
-      "price": 566.5,
-      "ts": 1797092739.5077784,
-      "channel": "Chollometro",
-      "post_id": "chollometro/90647"
-    },
     {
       "tokens": [
         "capsulas",
@@ -10887,6 +10859,29 @@
       "ts": 1797179194.7356315,
       "channel": "Chollometro",
       "post_id": "chollometro/90682"
+    },
+    {
+      "tokens": [
+        "lego",
+        "casa",
+        "bonecas",
+        "gabby",
+        "amigos",
+        "felinos",
+        "11215",
+        "set",
+        "construcao"
+      ],
+      "codes": [
+        "11215"
+      ],
+      "strong_codes": [
+        "11215"
+      ],
+      "price": 40.65,
+      "ts": 1797179460.7791395,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287818"
     }
   ],
   "pending_verify": {},
@@ -14002,7 +13997,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 381
+      "2026-12-13": 382
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -19387,24 +19382,18 @@
         "p": 6.99,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0FPXDKRC2": [
+      {
+        "ts": 1797179460,
+        "p": 40.65,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797173152,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182193",
-      "produto": "Patins em linha Kuxuan ajustáveis com rodas luminosas",
-      "promo": 40.65,
-      "market": 40.65,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A evidência de pesquisa não contém preços suficientes de retalhistas independentes para o modelo exato, impedindo a validação rigorosa do desconto anunciado.",
-      "url": "https://www.amazon.es/dp/B0D7RKQQ2P"
-    },
     {
       "ts": 1797174961,
       "channel": "Descontos AINANAS",
@@ -19586,6 +19575,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar de o desconto anunciado parecer atrativo, a evidência de pesquisa web não contém fontes externas comparáveis suficientes (histórico Amazon ou retalhista…",
       "url": "https://www.amazon.es/dp/B0HFZHNJBW"
+    },
+    {
+      "ts": 1797179460,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287818",
+      "produto": "LEGO Casa de Bonecas da Gabby Amigos Felinos 11215",
+      "promo": 40.65,
+      "market": 49.95,
+      "disc": 19,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O conjunto LEGO 11215 é encontrado habitualmente a 49.90€ nos retalhistas em Portugal, pelo que o preço promocional de 40.65€ representa um desconto real de ce…",
+      "url": "https://www.amazon.es/dp/B0FPXDKRC2"
     }
   ],
   "stage1_usage": {
@@ -19783,7 +19785,8 @@
       1797179154.8620036,
       1797179166.646395,
       1797179180.5398288,
-      1797179194.7356143
+      1797179194.7356143,
+      1797179460.7791219
     ],
     "gemini-3.1-flash-lite": []
   },
