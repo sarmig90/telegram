@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286679",
-    "descontosAinanas/181491",
     "bilbiamtengarsada/286680",
     "bilbiamtengarsada/286681",
     "bilbiamtengarsada/286682",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/182100",
     "descontosAinanas/182101",
     "descontosAinanas/182102",
-    "chollometro/90664"
+    "chollometro/90664",
+    "descontosAinanas/182103",
+    "descontosAinanas/182104"
   ],
   "alerted_items": {
     "asin:B0DHHJFG65": {
@@ -2455,6 +2455,10 @@
     "asin:B0CSPNWRR9": {
       "ts": 1797147949,
       "price": 37.43
+    },
+    "asin:B0CQ8G4P8P": {
+      "ts": 1797148263,
+      "price": 7.11
     }
   },
   "evaluated_items": {
@@ -2465,10 +2469,6 @@
     "asin:B0GSWYM8Q2": {
       "ts": 1797085252,
       "price": 1015.51
-    },
-    "asin:B097DWG9MN": {
-      "ts": 1797061542,
-      "price": 198.69
     },
     "asin:B0D51GVVG8": {
       "ts": 1797062751,
@@ -3810,29 +3810,17 @@
     "asin:B0CSPNWRR9": {
       "ts": 1797147945,
       "price": 37.43
+    },
+    "asin:B0CQ8G4P8P": {
+      "ts": 1797148246,
+      "price": 7.11
+    },
+    "asin:B079NH35BX": {
+      "ts": 1797148259,
+      "price": 80.3
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "monitor",
-        "lancamento",
-        "golfe",
-        "prgr",
-        "portatil",
-        "radar",
-        "doppler",
-        "ecra",
-        "lcd",
-        "medicoes"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 198.69,
-      "ts": 1797061542.624456,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181903"
-    },
     {
       "tokens": [
         "casaco",
@@ -10361,6 +10349,48 @@
       "ts": 1797147945.4299517,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182102"
+    },
+    {
+      "tokens": [
+        "puzzle",
+        "ravensburger",
+        "pokemon",
+        "500",
+        "pecas",
+        "adultos",
+        "partir",
+        "14",
+        "anos",
+        "desafia"
+      ],
+      "codes": [
+        "500"
+      ],
+      "strong_codes": [],
+      "price": 7.11,
+      "ts": 1797148246.75375,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182103"
+    },
+    {
+      "tokens": [
+        "aspirador",
+        "saco",
+        "bosch",
+        "serie",
+        "700w",
+        "litros",
+        "filtro",
+        "pureair"
+      ],
+      "codes": [
+        "700w"
+      ],
+      "strong_codes": [],
+      "price": 80.3,
+      "ts": 1797148259.8135574,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182104"
     }
   ],
   "pending_verify": {},
@@ -10434,7 +10464,8 @@
       1797122141.7960975,
       1797122479.056552,
       1797125184.0958648,
-      1797147946.9841843
+      1797147946.9841843,
+      1797148261.3747954
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [],
@@ -12675,6 +12706,24 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182102",
       "produto": "Columbia, Fast Trek III, 1 unidade"
+    },
+    {
+      "tokens": [
+        "ravensburger",
+        "puzzle",
+        "pokemon",
+        "500",
+        "pecas"
+      ],
+      "codes": [
+        "500"
+      ],
+      "strong_codes": [],
+      "price": 7.11,
+      "ts": 1797148263.5519013,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182103",
+      "produto": "Ravensburger Puzzle Pokémon 500 peças"
     }
   ],
   "tg_update_offset": 162590748,
@@ -12692,7 +12741,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 39
+      "2026-12-13": 42
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16744,24 +16793,25 @@
         "p": 37.43,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0CQ8G4P8P": [
+      {
+        "ts": 1797148246,
+        "p": 7.11,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B079NH35BX": [
+      {
+        "ts": 1797148259,
+        "p": 80.3,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797120076,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287640",
-      "produto": "PUMA Quarter Plain, Pack de 5 meias desportivas",
-      "promo": 5.94,
-      "market": 9.99,
-      "disc": 41,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o preço promocional ser de 5,94€ na Amazon, a evidência web não apresenta pelo menos 2 retalhistas independentes com o pack exato de 5 unidades para…",
-      "url": "https://www.amazon.es/dp/B0CVB7Q4B1"
-    },
     {
       "ts": 1797120086,
       "channel": "Dezcontos.pt",
@@ -16943,6 +16993,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apenas foi encontrada uma fonte independente válida na pesquisa, não atingindo o mínimo de duas exigido para validação com alta confiança.",
       "url": "https://www.amazon.es/dp/B0CHFCP9ZW"
+    },
+    {
+      "ts": 1797148259,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182104",
+      "produto": "Aspirador sem saco Bosch Serie 2 (700W, 1.5l)",
+      "promo": 80.3,
+      "market": 93.91,
+      "disc": 14,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 80,30€ fica abaixo da mediana de mercado recolhida (cerca de 101,60€), representando uma poupança sólida para este modelo. [Bloqueado Py…",
+      "url": "https://www.amazon.es/dp/B079NH35BX"
     }
   ],
   "stage1_usage": {
@@ -17271,7 +17334,9 @@
       1797145285.1013873,
       1797145542.7387838,
       1797147073.4106224,
-      1797147945.4299343
+      1797147945.4299343,
+      1797148246.7537255,
+      1797148259.8135362
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
