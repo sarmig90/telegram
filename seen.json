@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181568",
     "descontosAinanas/181569",
     "descontosAinanas/181570",
     "descontosAinanas/181571",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/182212",
     "descontosAinanas/182213",
     "descontosAinanas/182214",
-    "descontosAinanas/182215"
+    "descontosAinanas/182215",
+    "descontosAinanas/182216"
   ],
   "alerted_items": {
     "asin:B0F24PY2C5": {
@@ -2602,14 +2602,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0H9S96H66": {
-      "ts": 1797099345,
-      "price": 21.23
-    },
-    "asin:B0GWD6R9C1": {
-      "ts": 1797099356,
-      "price": 47.04
-    },
     "url:prozis.com/26bcG": {
       "ts": 1797099949,
       "price": 18.0
@@ -3993,48 +3985,13 @@
     "asin:B0916BCWT8": {
       "ts": 1797185758,
       "price": 7.11
+    },
+    "asin:B0CSP5R5NZ": {
+      "ts": 1797186046,
+      "price": 5.58
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "licor",
-        "creme",
-        "ruavieja",
-        "salted",
-        "caramel",
-        "pack",
-        "garrafas",
-        "700ml",
-        "descobre",
-        "um"
-      ],
-      "codes": [
-        "700ml"
-      ],
-      "strong_codes": [],
-      "price": 21.23,
-      "ts": 1797099345.2677183,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182035"
-    },
-    {
-      "tokens": [
-        "picadora",
-        "eletrica",
-        "linkchef",
-        "5l",
-        "velocidades",
-        "laminas",
-        "niveis"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 47.04,
-      "ts": 1797099356.8834045,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182036"
-    },
     {
       "tokens": [
         "wowww",
@@ -10851,6 +10808,28 @@
       "ts": 1797185769.1245842,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182215"
+    },
+    {
+      "tokens": [
+        "puzzle",
+        "educa",
+        "caezinhos",
+        "100",
+        "pecas",
+        "recomendado",
+        "partir",
+        "anos",
+        "mede",
+        "40"
+      ],
+      "codes": [
+        "100"
+      ],
+      "strong_codes": [],
+      "price": 5.58,
+      "ts": 1797186046.6077979,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182216"
     }
   ],
   "pending_verify": {},
@@ -13936,7 +13915,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 398
+      "2026-12-13": 399
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -19368,24 +19347,18 @@
         "p": 7.11,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0CSP5R5NZ": [
+      {
+        "ts": 1797186046,
+        "p": 5.58,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797175921,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287792",
-      "produto": "MALACASA Série LUNA - Conjunto de 6 taças de porcelana de 640 ml",
-      "promo": 27.04,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A evidência fornecida não apresenta retalhistas independentes comparáveis para o mesmo conjunto de 6 taças, impedindo uma validação rigorosa do preço de mercad…",
-      "url": "https://www.amazon.es/dp/B0DC6B44VV"
-    },
     {
       "ts": 1797176818,
       "channel": "Descontos AINANAS",
@@ -19567,6 +19540,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O número de retalhistas independentes válidos na evidência é insuficiente para cumprir o critério estrito de desconto percentual real necessário para o estatut…",
       "url": "https://www.amazon.es/dp/B0G595FYMY"
+    },
+    {
+      "ts": 1797186046,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182216",
+      "produto": "Puzzle Educa Cãezinhos com 100 peças",
+      "promo": 5.58,
+      "market": 9.4,
+      "disc": 41,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O puzzle é comercializado por 9,40 € noutros retalhistas, pelo que o preço promocional de 5,58 € na Amazon representa um desconto real de cerca de 40%. [Bloque…",
+      "url": "https://www.amazon.es/dp/B0CSP5R5NZ"
     }
   ],
   "stage1_usage": {
@@ -19775,7 +19761,8 @@
       1797185452.739397,
       1797185746.3195927,
       1797185758.8835073,
-      1797185769.1245642
+      1797185769.1245642,
+      1797186046.6077757
     ],
     "gemini-3.1-flash-lite": []
   },
