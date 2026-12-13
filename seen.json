@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181493",
-    "descontosAinanas/181494",
     "descontosAinanas/181495",
     "bilbiamtengarsada/286683",
     "bilbiamtengarsada/286684",
@@ -2005,13 +2003,11 @@
     "descontosAinanas/182105",
     "descontosAinanas/182106",
     "descontosAinanas/182107",
-    "descontosAinanas/182108"
+    "descontosAinanas/182108",
+    "descontosAinanas/182109",
+    "descontosAinanas/182110"
   ],
   "alerted_items": {
-    "asin:B0DHHJFG65": {
-      "ts": 1797063065,
-      "price": 19.7
-    },
     "asin:B0DHSD9VPK": {
       "ts": 1797063363,
       "price": 19.75
@@ -2481,10 +2477,6 @@
     "asin:B0GSWYM8Q2": {
       "ts": 1797085252,
       "price": 1015.51
-    },
-    "asin:B0DHHJFG65": {
-      "ts": 1797063055,
-      "price": 19.7
     },
     "asin:B0F3WMBGY8": {
       "ts": 1797063346,
@@ -3834,26 +3826,13 @@
     "asin:B0F4RCJG4W": {
       "ts": 1797148889,
       "price": 56.84
+    },
+    "asin:B0HF4HRB75": {
+      "ts": 1797149748,
+      "price": 17.27
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "pack",
-        "cuecas",
-        "boxer",
-        "gant",
-        "core",
-        "trunk",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 19.7,
-      "ts": 1797063055.6852188,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181909"
-    },
     {
       "tokens": [
         "torneira",
@@ -10450,6 +10429,32 @@
       "ts": 1797148889.3028142,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182108"
+    },
+    {
+      "tokens": [
+        "mini",
+        "lanterna",
+        "led",
+        "recarregavel",
+        "t-sun",
+        "11",
+        "modos",
+        "base",
+        "magnetica",
+        "clip",
+        "traseiro",
+        "resistencia"
+      ],
+      "codes": [
+        "ip66"
+      ],
+      "strong_codes": [
+        "ip66"
+      ],
+      "price": 17.27,
+      "ts": 1797149748.8044903,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182110"
     }
   ],
   "pending_verify": {},
@@ -10484,23 +10489,6 @@
   },
   "exhausted_models": {},
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "gant",
-        "core",
-        "trunk",
-        "pack",
-        "boxers",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 19.7,
-      "ts": 1797063065.8286173,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/181909",
-      "produto": "Gant Core Trunk Pack de 3 Boxers para Homem"
-    },
     {
       "tokens": [
         "lego",
@@ -12815,7 +12803,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 48
+      "2026-12-13": 49
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13736,6 +13724,11 @@
     "asin:B0HF4HRB75": [
       {
         "ts": 1797014834,
+        "p": 17.27,
+        "ch": "Descontos AINANAS"
+      },
+      {
+        "ts": 1797149748,
         "p": 17.27,
         "ch": "Descontos AINANAS"
       }
@@ -16901,19 +16894,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1797120086,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287641",
-      "produto": "Hopton, 16 molas e elásticos para o cabelo com motivos de Natal para crianças",
-      "promo": 6.97,
-      "market": 6.97,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A ausência de histórico de preços verificado na evidência impede confirmar se o valor promocional representa um desconto real face ao mercado.",
-      "url": "https://www.amazon.es/dp/B0CFTMNZ3V"
-    },
-    {
       "ts": 1797120339,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287642",
@@ -17094,12 +17074,26 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 80,30€ fica abaixo da mediana de mercado recolhida (cerca de 101,60€), representando uma poupança sólida para este modelo. [Bloqueado Py…",
       "url": "https://www.amazon.es/dp/B079NH35BX"
+    },
+    {
+      "ts": 1797149748,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182110",
+      "produto": "T-SUN Mini Lanterna LED Recarregável 650mAh 11 modos (1 unidade)",
+      "promo": 17.27,
+      "market": 17.27,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A evidência web não apresenta pelo menos duas fontes independentes com o preço de mercado para este modelo exato da T-SUN, impedindo uma validação fiável do de…",
+      "url": "https://www.amazon.es/dp/B0HF4HRB75"
     }
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
       1797148873.7115078,
-      1797148889.3027906
+      1797148889.3027906,
+      1797149748.804473
     ],
     "gemini-3.1-flash-lite": []
   },
