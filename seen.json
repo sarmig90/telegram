@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286871",
-    "chollometro/90568",
-    "bilbiamtengarsada/286872",
     "bilbiamtengarsada/286873",
     "bilbiamtengarsada/286874",
     "bilbiamtengarsada/286875",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/287827",
     "descontosAinanas/182245",
     "chollometro/90689",
-    "descontosAinanas/182246"
+    "descontosAinanas/182246",
+    "descontosAinanas/182247",
+    "descontosAinanas/182248",
+    "descontosAinanas/182249"
   ],
   "alerted_items": {
     "asin:B0D6PXCLL7": {
@@ -3818,6 +3818,10 @@
     "asin:B09QLFHT1H": {
       "ts": 1797195346,
       "price": 37.59
+    },
+    "asin:B0G392Y83X": {
+      "ts": 1797195676,
+      "price": 9.14
     }
   },
   "evaluated_fingerprints": [
@@ -9837,6 +9841,27 @@
       "ts": 1797195346.4747314,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182246"
+    },
+    {
+      "tokens": [
+        "champo",
+        "anticaspa",
+        "dermaxpro",
+        "calmante",
+        "800ml",
+        "aloe",
+        "vera",
+        "ceramidas",
+        "alivia"
+      ],
+      "codes": [
+        "800ml"
+      ],
+      "strong_codes": [],
+      "price": 9.14,
+      "ts": 1797195676.6161547,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182249"
     }
   ],
   "pending_verify": {},
@@ -12856,7 +12881,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 446
+      "2026-12-13": 447
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -18457,24 +18482,18 @@
         "p": 37.59,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0G392Y83X": [
+      {
+        "ts": 1797195676,
+        "p": 9.14,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797179137,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287814",
-      "produto": "Reebok Glide Sapatilhas casuais unissexo - 1 par",
-      "promo": 27.96,
-      "market": 71.16,
-      "disc": 61,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A evidência fornecida não apresenta dados de retalhistas independentes ou histórico de preços verificável para o modelo exato. Deste modo, não é possível confi…",
-      "url": "https://www.amazon.es/dp/B0B1MYYFDH"
-    },
     {
       "ts": 1797179154,
       "channel": "Dezcontos.pt",
@@ -18656,6 +18675,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 37.59€ na Amazon.es é o mais baixo do mercado, ficando abaixo dos 39.99€ da Outlet PC e dos 49.71€ da PcComponentes, traduzindo-se numa…",
       "url": "https://www.amazon.es/dp/B09QLFHT1H"
+    },
+    {
+      "ts": 1797195676,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182249",
+      "produto": "Head & Shoulders Champô anticaspa H&S DermaXPro Calmante 800ml",
+      "promo": 9.14,
+      "market": 18.32,
+      "disc": 50,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apenas foi encontrado um retalhista independente com preço normalizado comparável para o mesmo volume (Primor a 18.32€ para 800ml), falhando o requisito mínimo…",
+      "url": "https://www.amazon.es/dp/B0G392Y83X"
     }
   ],
   "stage1_usage": {
@@ -18890,7 +18922,8 @@
       1797193576.364349,
       1797193857.7570767,
       1797193891.6539514,
-      1797195346.4747105
+      1797195346.4747105,
+      1797195676.616135
     ],
     "gemini-3.1-flash-lite": []
   },
