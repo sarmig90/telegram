@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286676",
     "descontosAinanas/181487",
     "descontosAinanas/181488",
     "descontosAinanas/181489",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/182094",
     "descontosAinanas/182095",
     "descontosAinanas/182096",
-    "descontosAinanas/182097"
+    "descontosAinanas/182097",
+    "chollometro/90662"
   ],
   "alerted_items": {
     "asin:B0F1DC52X8": {
@@ -3802,6 +3802,10 @@
     "asin:B0FWKYGK92": {
       "ts": 1797145285,
       "price": 21.88
+    },
+    "asin:B0G39JM8CW": {
+      "ts": 1797145542,
+      "price": 98.59
     }
   },
   "evaluated_fingerprints": [
@@ -10307,6 +10311,29 @@
       "ts": 1797145285.1014125,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182097"
+    },
+    {
+      "tokens": [
+        "vasagle",
+        "marco",
+        "cama",
+        "flotante",
+        "160",
+        "200",
+        "cm",
+        "led",
+        "tomas",
+        "corriente"
+      ],
+      "codes": [
+        "160",
+        "200"
+      ],
+      "strong_codes": [],
+      "price": 98.59,
+      "ts": 1797145542.7388015,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90662"
     }
   ],
   "pending_verify": {},
@@ -12645,7 +12672,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 35
+      "2026-12-13": 36
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16676,24 +16703,18 @@
         "p": 21.88,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0G39JM8CW": [
+      {
+        "ts": 1797145542,
+        "p": 98.59,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797119769,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287638",
-      "produto": "SALOMON Cap Trucker, 1 unidade",
-      "promo": 17.79,
-      "market": 35.58,
-      "disc": 50,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o post indicar um desconto de 50%, a evidência web fornecida não contém dados suficientes de preços de mercado ou histórico verificável para validar…",
-      "url": "https://www.amazon.es/dp/B0DHKKZJRT"
-    },
     {
       "ts": 1797119773,
       "channel": "Dezcontos.pt",
@@ -16875,6 +16896,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar de o preço promocional ser de 21,88€ face aos 29,99€ praticados na Zalando, existe apenas uma fonte independente fiável na evidência para o modelo exato…",
       "url": "https://www.amazon.es/dp/B0FWKYGK92"
+    },
+    {
+      "ts": 1797145542,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90662",
+      "produto": "VASAGLE Marco de Cama Flotante, 160 x 200 cm, LED, 2 Tomas de Corriente, 1 unidade",
+      "promo": 98.59,
+      "market": 92.49,
+      "disc": 6,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 98,59 € fica ligeiramente acima da referência mais baixa encontrada (79,99 €), não atingindo o limiar de desconto necessário para ser co…",
+      "url": "https://www.amazon.es/dp/B0G39JM8CW"
     }
   ],
   "stage1_usage": {
@@ -17200,7 +17234,8 @@
       1797125182.3913949,
       1797144654.5163157,
       1797145271.7291148,
-      1797145285.1013873
+      1797145285.1013873,
+      1797145542.7387838
     ],
     "gemini-3.1-flash-lite": [
       1797067547.8894203,
