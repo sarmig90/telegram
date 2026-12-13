@@ -3731,8 +3731,8 @@ def run_web_search(
 
 
 REVIEW_QTY_SUFFIX_RE = re.compile(
-    r"(?:,|\(|\-|\s)+(?:\d+\s*(?:x|un\.?|unidade(?:s)?|pack|pcs|pe[çc]as|c[áa]psulas|latas|garrafas|rolos|sacos|barritas)"
-    r"|pack\s*(?:de\s*)?\d+\b|\d+\s*(?:ml|cl|l|g|kg)\s*(?:x\s*\d+)?)[^,]*$",
+    r"(?:,|\(|\-|\s)+(?:\d+\s*(?:x(?:\b|\s*\d)|un\.?(?!\w)|unidade(?:s)?\b|pack\b|pcs\b|pe[çc]as\b|c[áa]psulas\b|latas\b|garrafas\b|rolos\b|sacos\b|barritas\b)"
+    r"|pack\s*(?:de\s*)?\d+(?:\b|x\b|x\s*\d)|\d+\s*(?:ml|cl|l|g|kg)\b(?:\s*x\s*\d+\b)?)[^,]*$",
     re.IGNORECASE,
 )
 
@@ -6354,6 +6354,11 @@ def _parse_vinted_money(val) -> tuple[float, str]:
     return 0.0, ""
 
 
+VINTED_QUERY_FILLER_WORDS = frozenset(
+    {"comprar", "preco", "precio", "portugal", "espanha", "espana", "vinted", "usado", "usada", "novo", "nova"}
+)
+
+
 def _build_vinted_search_query(product_label: str) -> str:
     cleaned = str(product_label or "").strip()
     if not cleaned:
@@ -6363,6 +6368,7 @@ def _build_vinted_search_query(product_label: str) -> str:
     words = _clean_query_line(cleaned)
     if not words:
         words = [w for w in re.sub(r"[^\w\s\-'.+/]", " ", cleaned).split() if w]
+    words = [w for w in words if normalize_text(w) not in VINTED_QUERY_FILLER_WORDS]
     if len(words) < 2:
         return ""
     return " ".join(words[:6]).strip()
@@ -6385,32 +6391,33 @@ def search_vinted_manual_alternatives(
     state: dict | None,
     cfg: dict | None,
     search_meta: dict | None = None,
-) -> list[dict]:
+    preferred_query: str = "",
+) -> tuple[list[dict], bool]:
     if not APIFY_API_TOKEN:
-        return []
+        return [], False
     cfg_d = cfg if isinstance(cfg, dict) else {}
     if not cfg_d.get("vinted_enabled", True):
-        return []
+        return [], False
 
     if not _is_vinted_eligible_item(product_label, post_text, identified_item):
         log.info("[Manual] Vinted ignorada (categoria consumível/higiene): %s", product_label[:80])
-        return []
+        return [], False
 
     p_map = provider_state if isinstance(provider_state, dict) else {}
     v_state = p_map.setdefault("vinted", {"disabled": False})
     if v_state.get("disabled"):
-        return []
+        return [], False
 
     cap = get_search_provider_cap("vinted", cfg_d)
     today_cnt, _month_cnt = get_search_usage_counts(state, "vinted")
     if cap > 0 and today_cnt >= cap:
         log.info("[Manual] Vinted no teto diário (%d/%d) — a saltar.", today_cnt, cap)
         v_state["disabled"] = True
-        return []
+        return [], False
 
-    vinted_query = _build_vinted_search_query(product_label)
+    vinted_query = _build_vinted_search_query(preferred_query) or _build_vinted_search_query(product_label)
     if not vinted_query:
-        return []
+        return [], False
 
     shipping_eur = max(0.0, to_float(cfg_d.get("vinted_estimated_shipping_eur", 3.0), 3.0))
 
@@ -6453,15 +6460,15 @@ def search_vinted_manual_alternatives(
             log.warning("Apify Vinted indisponível/sem saldo (%d) — desativado nesta execução.", resp.status_code)
             record_search_provider_error(state, "vinted", f"erro {resp.status_code}")
             v_state["disabled"] = True
-            return []
+            return [], False
         if resp.status_code == 429:
             log.warning("Apify Vinted atingiu limite 429.")
             record_search_provider_error(state, "vinted", "limite 429")
-            return []
+            return [], False
         if resp.status_code >= 400:
             log.warning("Apify Vinted devolveu %d (%s).", resp.status_code, resp.text[:160])
             record_search_provider_error(state, "vinted", f"erro {resp.status_code}")
-            return []
+            return [], False
 
         raw_items = resp.json()
         clear_search_provider_error(state, "vinted")
@@ -6475,7 +6482,7 @@ def search_vinted_manual_alternatives(
 
         if not isinstance(raw_items, list) or not raw_items:
             log.info("[Manual] Vinted '%s' -> 0 resultados%s", vinted_query, f" [{badge}]" if badge else "")
-            return []
+            return [], True
 
         brand, all_tokens, distinctive_tokens = _extract_alt_product_tokens(vinted_query)
         target_norm = normalize_text(f"{product_label} {vinted_query}")
@@ -6546,9 +6553,20 @@ def search_vinted_manual_alternatives(
             if brand and not brand_hit:
                 continue
             if distinctive_tokens:
-                need_dist = 1 if len(distinctive_tokens) <= 2 else 2
+                short_alpha_pair = (
+                    len(distinctive_tokens) == 2
+                    and all(t.isalpha() and len(t) <= 3 for t in distinctive_tokens)
+                )
+                need_dist = 2 if (len(distinctive_tokens) >= 3 or short_alpha_pair) else 1
                 if dist_hits < need_dist:
-                    continue
+                    # Also allow concatenated model spellings (e.g. "Alufit" for "Alu Fit")
+                    joined_model = "".join(
+                        t for t in re.findall(r"[a-z0-9]+", normalize_text(vinted_query))
+                        if t in distinctive_tokens
+                    )
+                    norm_nospace = re.sub(r"[^a-z0-9]+", "", norm_blob)
+                    if not (short_alpha_pair and len(joined_model) >= 5 and joined_model in norm_nospace):
+                        continue
             elif all_tokens and all_hits < min(2, len(all_tokens)):
                 continue
 
@@ -6580,10 +6598,10 @@ def search_vinted_manual_alternatives(
             len(matches),
             f" [{badge}]" if badge else "",
         )
-        return matches
+        return matches, True
     except Exception as exc:
         log.warning("Erro temporário na Apify Vinted (%s).", exc)
-        return []
+        return [], False
 
 
 def _derive_fallback_article_label(
@@ -6640,7 +6658,14 @@ def suggest_manual_alternatives(
     approved: bool = False,
 ) -> dict:
     if not cfg.get("manual_suggest_alternatives", True):
-        return {"identified_item": "", "cheaper_same": [], "vinted_same": [], "other_brands": [], "model": ""}
+        return {
+            "identified_item": "",
+            "cheaper_same": [],
+            "vinted_same": [],
+            "vinted_searched": False,
+            "other_brands": [],
+            "model": "",
+        }
 
     v = verdict if isinstance(verdict, dict) else {}
     fallback_label = _derive_fallback_article_label(
@@ -6664,7 +6689,8 @@ def suggest_manual_alternatives(
         eval_ctx = f"Motivo da rejeição: {just or 'Desconto insuficiente ou sem referências externas confirmadas.'}"
     prompt = f"""O utilizador encaminhou manualmente uma publicação porque tem interesse neste tipo de artigo. Quer a oferta compense quer não compense — e mesmo que NÃO exista nenhuma alternativa mais barata nem com melhor relação qualidade/preço no mercado — tens de:
 1) Identificar claramente que artigo/categoria é (ex.: "Frigideira antiaderente 28 cm", "Coluna Bluetooth portátil", "Aparador de barba elétrico"), usando o texto, o URL e a imagem (se anexada).
-2) Recomendar SEMPRE 1 a 2 alternativas concretas e atuais da MESMA CATEGORIA/FUNÇÃO de OUTRA MARCA (ex.: se o artigo encaminhado for uma frigideira e não houver nada mais barato, recomenda na mesma 1 a 2 boas frigideiras de referência de outra marca).
+2) Gerar uma `query_vinted` curta e neutra em idioma para pesquisar este artigo exato na Vinted europeia (PT/ES/FR/IT): usa APENAS "Marca Modelo" sem palavras de categoria em português (ex.: "Samsonite Alu Fit", "Adidas Tensaur 3.0", "Sony WH-1000XM5"). Só mantenhas a descrição da categoria se o artigo NÃO tiver nome de modelo identificável (ex.: camisola básica de uma marca).
+3) Recomendar SEMPRE 1 a 2 alternativas concretas e atuais da MESMA CATEGORIA/FUNÇÃO de OUTRA MARCA (ex.: se o artigo encaminhado for uma frigideira e não houver nada mais barato, recomenda na mesma 1 a 2 boas frigideiras de referência de outra marca).
 
 Artigo detetado: {fallback_label}
 Preço da oferta encaminhada: {price_ctx}
@@ -6682,6 +6708,7 @@ Regras obrigatórias:
 Responde APENAS com JSON válido:
 {{
   "artigo_identificado": "Tipo/categoria e descrição objetiva do artigo encaminhado",
+  "query_vinted": "Marca Modelo (sem categoria em português quando existir modelo)",
   "alternativas": [
     {{
       "produto": "Marca e modelo exato atual (outra marca)",
@@ -6786,8 +6813,13 @@ Responde APENAS com JSON válido:
             }
         )
 
+    llm_vinted_query = (
+        str(parsed.get("query_vinted") or "").strip()
+        if isinstance(parsed, dict)
+        else ""
+    )
     vinted_target = str(v.get("produto") or "").strip() or fallback_label
-    vinted_same = search_vinted_manual_alternatives(
+    vinted_same, vinted_searched = search_vinted_manual_alternatives(
         http=http,
         product_label=vinted_target,
         promo_eur=promo_eur,
@@ -6797,12 +6829,14 @@ Responde APENAS com JSON válido:
         state=state,
         cfg=cfg,
         search_meta=search_meta,
+        preferred_query=llm_vinted_query,
     )
 
     return {
         "identified_item": identified_item,
         "cheaper_same": cheaper_same,
         "vinted_same": vinted_same,
+        "vinted_searched": vinted_searched,
         "other_brands": other_brands,
         "model": used_model,
     }
@@ -6839,6 +6873,7 @@ def format_manual_alternatives_lines(alternatives: dict | None) -> list[str]:
             lines.append(f"• {store_html} — <b>{price:.2f} €</b>{esc(sav_txt)}")
 
     vinted_same = alternatives.get("vinted_same") or []
+    vinted_searched = bool(alternatives.get("vinted_searched"))
     if isinstance(vinted_same, list) and vinted_same:
         lines.append("")
         lines.append("<b>Na Vinted (em bom estado):</b>")
@@ -6865,6 +6900,9 @@ def format_manual_alternatives_lines(alternatives: dict | None) -> list[str]:
             lines.append(
                 f"• {title_html} — <b>{asking:.2f} €</b> (~{est_tot:.2f} € c/ taxas e portes){esc(det_txt)}"
             )
+    elif vinted_searched:
+        lines.append("")
+        lines.append("<b>Na Vinted (em bom estado):</b> sem anúncios mais baratos encontrados.")
 
     other_brands = alternatives.get("other_brands") or []
     if isinstance(other_brands, list) and other_brands:
