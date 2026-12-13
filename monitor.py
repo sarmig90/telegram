@@ -268,6 +268,34 @@ INVALID_STORE_WORDS = (
     "post",
     "promocional",
     "preco base",
+    "evidencia grafica",
+    "grafico",
+    "imagem",
+    "captura",
+    "screenshot",
+    "telegram",
+    "canal",
+    "publicacao",
+    "anuncio",
+)
+DEAL_AGGREGATOR_STORE_WORDS = (
+    "portugal geek",
+    "portugalgeek",
+    "dezcontos",
+    "descontos bilbicos",
+    "chollometro",
+    "chollo",
+    "descontosainanas",
+    "ainanas",
+    "boacena",
+    "promofans",
+    "poupadinhos",
+    "deco proteste",
+    "proteste",
+    "compradiccion",
+    "xataka",
+    "pplware",
+    "4gnews",
 )
 AMAZON_HISTORY_DOMAINS = (
     "camelcamelcamel.com",
@@ -308,6 +336,13 @@ SHOPPING_EXCLUDED_STORES = (
     "banggood",
     "chollometro",
     "dezcontos",
+    "portugalgeek",
+    "portugal geek",
+    "descontosainanas",
+    "ainanas",
+    "boacena",
+    "deco proteste",
+    "proteste",
 )
 SHOPPING_USED_WORDS = (
     "recondicionad",
@@ -329,6 +364,22 @@ NON_RETAILER_DOMAINS = (
     "portugalgeek.",
     "descontosainanas.",
     "boacena.pt",
+    "promofans.",
+    "poupadinhos.",
+    "descontos.sapo.pt",
+    "deco.proteste.pt",
+    "proteste.pt",
+    "ocu.org",
+    "quechoisir.org",
+    "rtings.com",
+    "techradar.com",
+    "tomsguide.com",
+    "xataka.com",
+    "compradiccion.com",
+    "pplware.sapo.pt",
+    "4gnews.pt",
+    "tek.sapo.pt",
+    "leak.pt",
     "t.me",
     "youtube.com",
     "youtu.be",
@@ -3465,7 +3516,18 @@ def _enrich_search_results(
     priced_count = 0
     jsonld_hits = 0
 
-    for r in results[:6]:
+    filtered_results: list[dict] = []
+    for r in results:
+        if not isinstance(r, dict):
+            continue
+        href_raw = str(r.get("href") or "").strip()
+        if _valid_http_url(href_raw) and not is_amazon_history_domain(href_raw):
+            h_low = urlparse(href_raw).netloc.lower()
+            if h_low and any(dom in h_low for dom in NON_RETAILER_DOMAINS):
+                continue
+        filtered_results.append(r)
+
+    for r in filtered_results[:6]:
         title = r.get("title", "")
         href = r.get("href", "")
         body = r.get("body", "")
@@ -4188,7 +4250,45 @@ def is_plain_amazon_store_name(store: str) -> bool:
     return bool(re.search(r"\bamazon\b", store)) and not is_amazon_history_store_name(store)
 
 
+def is_invalid_market_store_name(store: str) -> bool:
+    norm = normalize_store_name(store)
+    if not norm:
+        return True
+    if any(w in norm for w in INVALID_STORE_WORDS):
+        return True
+    if any(w in norm for w in DEAL_AGGREGATOR_STORE_WORDS):
+        return True
+    return False
+
+
+def _strip_non_retailer_phrases(text_norm: str) -> str:
+    cleaned = text_norm
+    for phrase in DEAL_AGGREGATOR_STORE_WORDS + INVALID_STORE_WORDS:
+        if phrase:
+            cleaned = re.sub(rf"\b{re.escape(phrase)}\b", " ", cleaned)
+    return cleaned
+
+
 def passes_amazon_reference_gate(audited: dict, cand: dict) -> bool:
+    fontes_raw_pre = str(audited.get("fontes", "")).strip()
+    if fontes_raw_pre:
+        f_pre_norm = normalize_text(fontes_raw_pre)
+        if any(w in f_pre_norm for w in DEAL_AGGREGATOR_STORE_WORDS):
+            f_stripped = re.sub(r"\b\d+(?:[.,]\d+)?x?\b", " ", _strip_non_retailer_phrases(PRICE_RE.sub(" ", f_pre_norm)))
+            leftover = [
+                tok
+                for tok in re.findall(r"[a-z0-9]+", f_stripped)
+                if len(tok) >= 2 and tok not in FONTES_NOISE_WORDS and not is_amazon_history_store_name(tok)
+            ]
+            if not leftover:
+                audited["imperdivel"] = False
+                audited["confianca"] = "baixa"
+                just = str(audited.get("justificacao", "")).strip()
+                audited["justificacao"] = (
+                    f"{just} [Bloqueado Python: referência exclusiva de blog/agregador de descontos, não de retalhista]"
+                ).strip()
+                return False
+
     is_amz_deal = bool(cand.get("is_amazon_deal")) or is_amazon_deal_context(
         str(cand.get("final_url", "")),
         cand.get("asin"),
@@ -4207,6 +4307,7 @@ def passes_amazon_reference_gate(audited: dict, cand: dict) -> bool:
     mentions_amz = bool(re.search(r"\bamazon\b", fontes_norm))
 
     cleaned_fontes = PRICE_RE.sub(" ", fontes_norm)
+    cleaned_fontes = _strip_non_retailer_phrases(cleaned_fontes)
     cleaned_fontes = re.sub(r"\b\d+(?:[.,]\d+)?x?\b", " ", cleaned_fontes)
     rem_tokens = [
         tok
@@ -4333,7 +4434,7 @@ def apply_median_gate(
                 continue
             store = normalize_store_name(str(item.get("loja", "")))
             price = to_float(item.get("preco_eur"), -1.0)
-            if not store or any(w in store for w in INVALID_STORE_WORDS):
+            if is_invalid_market_store_name(store):
                 continue
             if is_amazon_deal:
                 if is_plain_amazon_store_name(store):
@@ -4507,7 +4608,8 @@ Protocolo obrigatório de auditoria:
    - Ofertas com Subscreva e Poupe / Compra recurrente (cancelável após envio) e compras múltiplas são válidas, desde que o desconto real cumpra os critérios e a exigência fique explícita em `condicoes`.
 2. Validação da marca e dos preços externos (`precos_mercado_encontrados`):
 {brand_rule}
-   - É PROIBIDO usar o PVPR/PVP/preço riscado do post como referência de mercado.
+   - É PROIBIDO usar o PVPR/PVP/preço riscado do post, blogs/agregadores de promoções (Portugal Geek, Dezcontos, Chollometro, Ainanas, Boacena) ou sites de reviews (DECO Proteste) como referência de mercado.
+   - Se a imagem ou o texto do post mostrar uma "Média 90 dias" ou preço médio recente inferior às lojas externas, NUNCA a ignores para inflacionar o desconto (usa-a como teto máximo do preço habitual real, mas nunca como fonte única para aprovar sem evidência externa).
    - REGRA AMAZON OBRIGATÓRIA: em ofertas da Amazon, é PROIBIDO usar o preço atual/base/habitual da própria Amazon (ex.: "Amazon.es") como referência em `precos_mercado_encontrados`. Se existirem >= {min_sources} retalhistas independentes válidos na evidência para o mesmo produto, aprova normalmente com base nesses retalhistas (NÃO exijas histórico Amazon nem reduzas `confianca` para `"baixa"` nesse caso). SÓ exijas histórico de preço verificado na evidência (CamelCamelCamel, Keepa, Savemoney ou Hagglezon) quando NÃO existirem retalhistas independentes suficientes — se faltarem ambos, define obrigatoriamente `confianca`: "baixa" e `imperdivel`: false.
    - Normalização obrigatória de quantidade: cada `preco_eur` em `precos_mercado_encontrados` TEM de corresponder exatamente à MESMA quantidade/volume total usada em `preco_promo_eur` (ex.: se a oferta obriga a comprar 2 unidades e a loja externa vende 1 unidade a 18 EUR, regista 36.0 EUR e indica "2x 18 EUR" em `fontes`).
    - Em consumíveis/perfumes/alimentação, valida o preço por unidade/litro/kg/dose face a formatos normais em Portugal.
@@ -4915,7 +5017,7 @@ Candidatos a auditar (JSON):
 
 Regras obrigatórias para CADA candidato (critério estritamente percentual, sem mínimo em euros):
 1. Confirma se `preco_promo_eur` bate certo com `texto_post` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). Assume envio gratuito em Amazon Prime e retalhistas PT; SÓ soma portes a `preco_promo_eur` se o texto indicar explicitamente um custo de envio. Subscreva e Poupe / Compra recurrente (cancelável após envio), compras múltiplas e portes explícitos são válidos desde que declarados em `condicoes`.
-2. Confirma se os preços em `precos_mercado_encontrados` existem mesmo em `evidencia_pesquisa` para o MESMO modelo/marca e se estão normalizados para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se `preco_promo_eur` é para 2 unidades, o preço de mercado tem de ser para 2 unidades; se a Etapa 1 misturou unidade com pack ou multiplicou mal, corrige ambos os valores para a mesma base total antes de decidir; rejeita se a comparação for com versão superior ou marca diferente).
+2. Confirma se os preços em `precos_mercado_encontrados` provêm de RETALHISTAS/COMPARADORES REAIS presentes em `evidencia_pesquisa` para o MESMO modelo/marca (REJEITA imediatamente se a referência vier de blogs/agregadores de promoções como Portugal Geek, Dezcontos, Chollometro, Ainanas, Boacena ou sites de reviews como DECO Proteste) e se estão normalizados para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se `preco_promo_eur` é para 2 unidades, o preço de mercado tem de ser para 2 unidades; se a Etapa 1 misturou unidade com pack ou multiplicou mal, corrige ambos os valores para a mesma base total antes de decidir; rejeita se a comparação for com versão superior ou marca diferente).
 3. REGRA AMAZON E MARCAS: se `oferta_amazon` for true, é PROIBIDO aprovar usando apenas o preço atual/base da própria Amazon.es como referência. Contudo, se existirem >= {min_mkt_sources} retalhistas independentes válidos na `evidencia_pesquisa` para o mesmo produto/modelo, o histórico de preço Amazon é DISPENSÁVEL — NÃO reduzas `confianca` para `"baixa"` pela ausência de CamelCamelCamel/Keepa. SÓ exijas histórico de preço verificado na evidência (`historico_amazon_na_evidencia: true`) quando não existirem retalhistas independentes suficientes; se faltarem ambos, rejeita com `confianca: "baixa"`. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= {min_mkt_sources} fontes independentes fiáveis; se `sinal_forte` for true, exige máximo ceticismo contra PVPR inflacionado, cupões falsos ou preços normais de mercado. Nota: `historico_canais_90d` serve apenas como contexto de recorrência promocional nos canais (NUNCA o uses como preço habitual de mercado nem em substituição de retalhistas independentes ou histórico Amazon).
 4. Relação qualidade/preço (objetiva, sem preferências pessoais — não rejeites por ser nicho ou produto infantil): avalia a marca e o modelo ao `preco_promo_eur` final com base em `evidencia_reviews` e conhecimento técnico verificado, segundo 4 critérios:
    a) Reputação real da marca na categoria (marca técnica/especialista vs. marca de moda a licenciar relógios/eletrónica ou marca genérica fraca).
@@ -5942,7 +6044,7 @@ def find_cheaper_same_product_offers(
         raw_store = str(item.get("loja") or "").strip()
         norm_store = normalize_store_name(raw_store)
         price = round(to_float(item.get("preco_eur"), 0.0), 2)
-        if not norm_store or any(w in norm_store for w in INVALID_STORE_WORDS):
+        if is_invalid_market_store_name(norm_store):
             continue
         if is_amazon_history_store_name(norm_store):
             continue
@@ -7358,7 +7460,7 @@ Texto original: {post_text[:500]}
 Regras obrigatórias:
 - NUNCA devolvas `alternativas` vazia e NUNCA digas que não há alternativas.
 - Indica sempre o NOME E VERSÃO EXATOS de modelos reais e atualmente à venda (ex.: "Nike Flex Runner 3" em vez de "Nike Flex Runner Kids", "Puma Flyer Runner Jr" em vez de "Puma Kids Ignite").
-- Dá prioridade a opções mais baratas ou com melhor relação qualidade/preço na mesma faixa de orçamento; se não existir nenhuma mais barata (por ex., o artigo já é muito barato ou de nicho), recomenda os melhores modelos de referência dessa mesma categoria de produto (mesmo que sejam mais caros que {price_ctx}).
+- Mantém-te SEMPRE numa faixa de orçamento realista face a {price_ctx} (idealmente até ~2× esse valor quando existirem concorrentes na mesma gama; ex.: para um aspirador de 46 €, sugere modelos económicos/gama de entrada comparáveis e NÃO saltes para modelos premium de 250–350 €). Só ultrapasses essa faixa se o artigo for de nicho sem alternativas próximas.
 - Evita repetir a mesma marca do artigo encaminhado sempre que existam marcas concorrentes.
 - Para cada alternativa, indica `relacao` ("mais barata", "melhor qualidade/preço" ou "referência na categoria"), uma `query_pesquisa` curta e direta para encontrar a página do produto (ex.: "Nike Flex Runner 3 comprar") e um `motivo` factual em 1 frase curta (máx. 140 caracteres) SEM inventar preços em euros (o preço real será verificado automaticamente na web). Responde sempre em português de Portugal.
 
