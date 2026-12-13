@@ -143,7 +143,7 @@ PROMO_ONLY_LINE_RE = re.compile(
     r"brutal|bomba|pechincha|ganga|imperd[íi]vel|imperdible|oportunidade|oportunidad|"
     r"excelente|[oó]pt?im[oa]|fant[aá]stic[oa]|magn[ií]fic[oa]|liquida[çc][ãa]o|liquidaci[óo]n|"
     r"espetacular|espectacular|incr[íi]vel|incre[íi]ble|urgente|"
-    r"prime|amazon|worten|fnac|pcdiga)$",
+    r"compensa|watchlist|imperd[íi]vel|unidade|unidades|prime|amazon|worten|fnac|pcdiga)$",
     re.IGNORECASE,
 )
 INFO_NOTICE_LINE_RE = re.compile(
@@ -153,6 +153,20 @@ INFO_NOTICE_LINE_RE = re.compile(
     r"(?:\b(?:seleciona|selecciona|ativa|activa|marca)\b.{0,30}\b(?:subscreva\s+e\s+poupe|compra\s+recurrente|suscr[ií]bete\s+y\s+ahorra|cup[ãa]o|cup[óo]n|caixa|casilla)\b)|"
     r"(?:\b(?:cancel[áa]vel|cancelable)\s+(?:a\s+qualquer|ap[óo]s|en\s+cualquier|tras|cuando)\b)|"
     r"(?:\b(?:vendido\s+e\s+enviado|envio\s+gr[áa]tis\s+a\s+partir|portes\s+gr[áa]tis\s+a\s+partir|clica\s+no\s+link|segue-nos|siga-nos|descobre\s+mais\s+promos)\b)",
+    re.IGNORECASE,
+)
+BOT_ALERT_PREFIX_RE = re.compile(
+    r"^\s*(?:✅|❌|⚠️?|🎯)?\s*(?:COMPENSA|NÃO\s+COMPENSA|NAO\s+COMPENSA|SEM\s+EVID[ÊE]NCIA\s+SUFICIENTE|WATCHLIST(?:\s*\([^)]*\))?)\s*[—–\-:]\s*",
+    re.IGNORECASE,
+)
+BOT_META_LINE_RE = re.compile(
+    r"^\s*(?:Promo|Pre[çc]o|Origem|Refer[êe]ncias|Lojas\s+pesquisadas|Hist[óo]rico\s+canais|"
+    r"Qualidade/pre[çc]o|Publica[çc][ãa]o\s+original|Pesquisa|Artigo\s+identificado|"
+    r"Mesmo\s+artigo\s+mais\s+barato|Na\s+Vinted|Alternativa\(s\)\s+recomendada\(s\))\s*:",
+    re.IGNORECASE,
+)
+SINGLE_UNIT_PAREN_RE = re.compile(
+    r"\(\s*1\s*(?:unidade|un\.?|ud\.?|pe[çc]a|pieza)\s*\)",
     re.IGNORECASE,
 )
 UNIT_PRICE_TEASER_RE = re.compile(
@@ -1135,6 +1149,8 @@ def is_non_product_line(line: str) -> bool:
     stripped = unicodedata.normalize("NFKC", line).strip()
     if not stripped:
         return True
+    if BOT_META_LINE_RE.match(stripped):
+        return True
     if "🔹" in stripped or "🔸" in stripped:
         after_marker = re.split(r"[🔹🔸]", stripped, maxsplit=1)[1].strip()
         if after_marker and not INFO_NOTICE_LINE_RE.search(after_marker):
@@ -1146,6 +1162,8 @@ def is_non_product_line(line: str) -> bool:
 
 def _clean_query_line(line: str) -> list[str]:
     s = unicodedata.normalize("NFKC", line).replace("\u2139", " ").replace("\ufe0f", "")
+    s = BOT_ALERT_PREFIX_RE.sub("", s)
+    s = SINGLE_UNIT_PAREN_RE.sub(" ", s)
     s = URL_RE.sub(" ", s)
     s = HASHTAG_RE.sub(" ", s)
     s = TEMP_VOTE_RE.sub(" ", s)
@@ -1642,6 +1660,22 @@ def fetch_telegram_file_bytes(http: httpx.Client, file_id: str) -> bytes | None:
     return None
 
 
+def _is_github_actions_log_url(url: str) -> bool:
+    low = (url or "").lower()
+    return "github.com/" in low and "/actions" in low
+
+
+def _utf16_offset_to_py_index(text: str, utf16_offset: int) -> int:
+    if utf16_offset <= 0:
+        return 0
+    units = 0
+    for idx, ch in enumerate(text):
+        if units >= utf16_offset:
+            return idx
+        units += 2 if ord(ch) > 0xFFFF else 1
+    return len(text)
+
+
 def extract_urls_from_tg_message(msg: dict) -> list[str]:
     found: list[str] = []
 
@@ -1649,26 +1683,51 @@ def extract_urls_from_tg_message(msg: dict) -> list[str]:
         if not raw_url:
             return
         cleaned = normalize_http_url(raw_url.rstrip(".,);]>"))
-        if _valid_http_url(cleaned) and cleaned not in found:
+        if _valid_http_url(cleaned) and not _is_github_actions_log_url(cleaned) and cleaned not in found:
             found.append(cleaned)
 
-    for ent_key in ("entities", "caption_entities"):
-        entities = msg.get(ent_key)
-        if isinstance(entities, list):
-            for ent in entities:
-                if isinstance(ent, dict) and ent.get("type") == "text_link":
-                    _add(str(ent.get("url", "")))
-
+    # 1. Prioritize inline keyboard deal buttons ("Abrir oferta", "Comprar", etc.)
     rm = msg.get("reply_markup")
     if isinstance(rm, dict):
         kb = rm.get("inline_keyboard")
         if isinstance(kb, list):
+            primary_btns: list[str] = []
+            secondary_btns: list[str] = []
             for row in kb:
                 if not isinstance(row, list):
                     continue
                 for btn in row:
-                    if isinstance(btn, dict) and btn.get("url"):
-                        _add(str(btn["url"]))
+                    if not isinstance(btn, dict) or not btn.get("url"):
+                        continue
+                    b_txt = normalize_text(str(btn.get("text") or ""))
+                    b_url = str(btn["url"])
+                    if "ver log" in b_txt or _is_github_actions_log_url(b_url):
+                        continue
+                    if any(tok in b_txt for tok in ("abrir oferta", "ver oferta", "comprar", "ir al chollo", "oferta")):
+                        primary_btns.append(b_url)
+                    elif "ver post" not in b_txt:
+                        secondary_btns.append(b_url)
+            for u in primary_btns + secondary_btns:
+                _add(u)
+
+    # 2. Inline text_link entities (skipping "Lojas pesquisadas:" lines on bot alert cards)
+    for txt_key, ent_key in (("text", "entities"), ("caption", "caption_entities")):
+        body_txt = str(msg.get(txt_key) or "")
+        entities = msg.get(ent_key)
+        if not isinstance(entities, list):
+            continue
+        for ent in entities:
+            if not isinstance(ent, dict) or ent.get("type") != "text_link":
+                continue
+            off = int(ent.get("offset", 0) or 0)
+            if body_txt:
+                py_idx = _utf16_offset_to_py_index(body_txt, off)
+                line_start = body_txt.rfind("\n", 0, py_idx) + 1
+                line_end = body_txt.find("\n", py_idx)
+                line_txt = body_txt[line_start : (line_end if line_end != -1 else len(body_txt))]
+                if re.match(r"^\s*(?:Lojas\s+pesquisadas|Alternativa\(s\)|Na\s+Vinted|Mesmo\s+artigo)\s*:", line_txt, re.IGNORECASE):
+                    continue
+            _add(str(ent.get("url", "")))
 
     full_text = f"{msg.get('text', '')}\n{msg.get('caption', '')}"
     for m in URL_RE.findall(full_text):
@@ -1678,12 +1737,150 @@ def extract_urls_from_tg_message(msg: dict) -> list[str]:
 
 
 def pick_manual_deal_url(urls: list[str]) -> str:
-    non_tg = [u for u in urls if "t.me/" not in u.lower() and not is_image_url(u)]
+    non_tg = [
+        u
+        for u in urls
+        if "t.me/" not in u.lower()
+        and not is_image_url(u)
+        and not _is_github_actions_log_url(u)
+    ]
     if not non_tg:
         return ""
     ignore_home = ("dezcontos.pt", "portugalgeek.pt", "ainanas.", "boacena.pt", "chollometro.com", "s.chollo.to")
     preferred = next((u for u in non_tg if not any(dom in u.lower() for dom in ignore_home)), None)
     return preferred or non_tg[0]
+
+
+def _extract_store_links_from_bot_msg(msg: dict) -> list[dict]:
+    out: list[dict] = []
+    seen: set[str] = set()
+    for txt_key, ent_key in (("text", "entities"), ("caption", "caption_entities")):
+        body_txt = str(msg.get(txt_key) or "")
+        entities = msg.get(ent_key)
+        if not body_txt or not isinstance(entities, list):
+            continue
+        for ent in entities:
+            if not isinstance(ent, dict) or ent.get("type") != "text_link":
+                continue
+            off = int(ent.get("offset", 0) or 0)
+            length = int(ent.get("length", 0) or 0)
+            py_start = _utf16_offset_to_py_index(body_txt, off)
+            py_end = _utf16_offset_to_py_index(body_txt, off + length)
+            line_start = body_txt.rfind("\n", 0, py_start) + 1
+            line_end = body_txt.find("\n", py_start)
+            line_txt = body_txt[line_start : (line_end if line_end != -1 else len(body_txt))]
+            if not re.match(r"^\s*Lojas\s+pesquisadas\s*:", line_txt, re.IGNORECASE):
+                continue
+            url = unwrap_direct_store_url(str(ent.get("url") or "").strip())
+            label = body_txt[py_start:py_end].strip() or urlparse(url).netloc.removeprefix("www.")
+            if _valid_http_url(url) and url not in seen:
+                seen.add(url)
+                out.append({"label": truncate_utf16(label, 28), "url": url})
+    return out[:5]
+
+
+def parse_own_approved_channel_alert(msg: dict, raw_text: str) -> dict | None:
+    """Deteta e extrai dados de um alerta '✅ COMPENSA' já auditado pelo próprio canal."""
+    if not raw_text:
+        return None
+    lines = [ln.strip() for ln in raw_text.splitlines()]
+    non_empty = [ln for ln in lines if ln]
+    if not non_empty:
+        return None
+
+    first = non_empty[0]
+    if not re.match(r"^\s*✅?\s*COMPENSA\s*[—–\-:]\s*", first, re.IGNORECASE):
+        return None
+
+    origin = msg.get("forward_origin")
+    fwd_chat = (
+        (origin.get("chat") or origin.get("sender_chat"))
+        if isinstance(origin, dict)
+        else msg.get("forward_from_chat")
+    )
+    fwd_chat_id = str((fwd_chat or {}).get("id") or "").strip() if isinstance(fwd_chat, dict) else ""
+    from_own_channel = bool(fwd_chat_id and TELEGRAM_CHAT_ID and fwd_chat_id == TELEGRAM_CHAT_ID)
+
+    has_promo = any(re.match(r"^Promo\s*:", ln, re.IGNORECASE) for ln in non_empty)
+    has_origem = any(re.match(r"^Origem\s*:", ln, re.IGNORECASE) for ln in non_empty)
+    has_audit_footer = any(("Etapa 1:" in ln or "Auditoria:" in ln or "Publicação original:" in ln) for ln in non_empty)
+    if not (from_own_channel or (has_promo and has_origem and has_audit_footer)):
+        return None
+
+    produto = BOT_ALERT_PREFIX_RE.sub("", first).strip()
+    if not produto:
+        return None
+
+    promo_eur = 0.0
+    market_eur = 0.0
+    min_hist = False
+    condicoes = "Nenhuma"
+    fontes = ""
+    valor_compra = ""
+    nota_qualidade = ""
+    orig_stage1 = ""
+    orig_audit = ""
+    just_parts: list[str] = []
+
+    for ln in non_empty[1:]:
+        if re.match(r"^Promo\s*:", ln, re.IGNORECASE):
+            m_p = re.search(r"Promo\s*:\s*([\d.,]+)\s*€", ln, re.IGNORECASE)
+            m_m = re.search(r"Habitual\s*:\s*([\d.,]+)\s*€", ln, re.IGNORECASE)
+            if m_p:
+                promo_eur = round(to_float(m_p.group(1), 0.0), 2)
+            if m_m:
+                market_eur = round(to_float(m_m.group(1), 0.0), 2)
+            if "mínimo histórico" in ln.lower() or "minimo historico" in ln.lower():
+                min_hist = True
+        elif re.match(r"^Origem\s*:", ln, re.IGNORECASE):
+            m_c = re.search(r"Condi[çc][õo]es\s*:\s*(.+)$", ln, re.IGNORECASE)
+            if m_c:
+                condicoes = m_c.group(1).strip()
+        elif re.match(r"^Refer[êe]ncias\s*:", ln, re.IGNORECASE):
+            fontes = re.sub(r"^Refer[êe]ncias\s*:\s*", "", ln, flags=re.IGNORECASE).strip()
+        elif re.match(r"^Qualidade/pre[çc]o\s*:", ln, re.IGNORECASE):
+            q_val = re.sub(r"^Qualidade/pre[çc]o\s*:\s*", "", ln, flags=re.IGNORECASE).strip()
+            if "—" in q_val:
+                lvl, nota = q_val.split("—", 1)
+                valor_compra = normalize_quality_rating(lvl.strip())
+                nota_qualidade = nota.strip()
+            else:
+                valor_compra = normalize_quality_rating(q_val)
+                if not valor_compra:
+                    nota_qualidade = q_val
+        elif re.match(r"^(?:Lojas\s+pesquisadas|Hist[óo]rico\s+canais|Publica[çc][ãa]o\s+original)\s*:", ln, re.IGNORECASE):
+            continue
+        elif re.match(r"^Pesquisa\s*:", ln, re.IGNORECASE):
+            m_s1 = re.search(r"Etapa\s*1\s*:\s*([^|]+)", ln, re.IGNORECASE)
+            m_au = re.search(r"Auditoria\s*:\s*(.+)$", ln, re.IGNORECASE)
+            if m_s1:
+                orig_stage1 = m_s1.group(1).strip()
+            if m_au:
+                orig_audit = m_au.group(1).strip()
+        else:
+            just_parts.append(ln)
+
+    verdict = {
+        "imperdivel": True,
+        "confianca": "alta",
+        "minimo_historico_real": min_hist,
+        "produto": produto,
+        "preco_promo_eur": promo_eur,
+        "preco_mercado_habitual_eur": market_eur,
+        "poupanca_eur": round(market_eur - promo_eur, 2) if (promo_eur > 0 and market_eur > promo_eur) else 0.0,
+        "desconto_real_pct": round(((market_eur - promo_eur) / market_eur) * 100) if (promo_eur > 0 and market_eur > promo_eur) else 0,
+        "condicoes": condicoes,
+        "fontes": fontes,
+        "valor_compra": valor_compra,
+        "nota_qualidade": nota_qualidade,
+        "justificacao": " ".join(just_parts).strip() or "Oferta já auditada e aprovada no canal.",
+    }
+    return {
+        "verdict": verdict,
+        "store_links": _extract_store_links_from_bot_msg(msg),
+        "stage1_model": orig_stage1 or "validado no canal",
+        "audit_status": f"Já validado no canal ({orig_audit})" if orig_audit else "Já validado no canal",
+    }
 
 
 def extract_forward_source(msg: dict) -> str:
@@ -3258,6 +3455,7 @@ def run_web_search(
     state: dict | None = None,
     cfg: dict | None = None,
     allow_serpapi: bool = False,
+    min_indep_override: int | None = None,
 ) -> tuple[list[dict], str, dict]:
     primary_query, short_query = build_search_queries(post_text)
     base_query = build_base_search_query(post_text)
@@ -3292,6 +3490,8 @@ def run_web_search(
 
     providers = search_providers or ["tinysearch", "tavily", "exa", "ddgs"]
     cfg_min_indep = max(1, int((cfg or {}).get("search_min_independent_domains", 2) or 2))
+    if isinstance(min_indep_override, int) and min_indep_override > 0:
+        cfg_min_indep = max(cfg_min_indep, min_indep_override)
     target_indep = 1 if is_amazon_brand else cfg_min_indep
     enriched: list[dict] = []
     compact = ""
@@ -6871,6 +7071,70 @@ def process_manual_messages(
         is_amazon_brand = is_amazon_own_brand(post_text)
         is_amz_deal = is_amazon_deal_context(final_url or deal_url, asin, post_text)
 
+        own_alert = parse_own_approved_channel_alert(msg, raw_text)
+        if own_alert is not None:
+            log.info(
+                "[Manual] Alerta já aprovado no canal detetado (%s) — a pesquisar Vinted e alternativas sem contradizer a auditoria.",
+                own_alert["verdict"].get("produto", "?"),
+            )
+            image_bytes = fetch_telegram_file_bytes(http, photo_file_id) if photo_file_id else None
+            own_search_meta: dict = {
+                "sources": [],
+                "source_usage": {},
+                "store_links": own_alert.get("store_links") or [],
+            }
+            own_verdict = own_alert["verdict"]
+            manual_cooldown_key = make_cooldown_key(final_url, asin)
+            history_days = int(cfg.get("channel_history_days", DEFAULT_CHANNEL_HISTORY_DAYS) or DEFAULT_CHANNEL_HISTORY_DAYS)
+            own_promo_eur = to_float(own_verdict.get("preco_promo_eur"), 0.0)
+            channel_hist_summary = summarize_channel_history(
+                state,
+                manual_cooldown_key,
+                current_price_eur=own_promo_eur,
+                max_days=history_days,
+            )
+            own_alts = suggest_manual_alternatives(
+                client=client,
+                http=http,
+                post_text=post_text,
+                verdict=own_verdict,
+                enriched_results=[],
+                search_meta=own_search_meta,
+                provider_state=provider_state,
+                state=state,
+                cfg=cfg,
+                stage1_models=stage1_models,
+                fallback_verifiers=fallback_verifiers,
+                disabled_stage1=disabled_stage1,
+                disabled_verifiers=disabled_verifiers,
+                is_amazon_deal=is_amz_deal,
+                image_bytes=image_bytes,
+                final_url=final_url or deal_url,
+                asin=asin,
+                approved=True,
+            )
+            reply_html = format_manual_verdict_html(
+                source_label=source_label,
+                verdict=own_verdict,
+                approved=True,
+                stage1_model=own_alert["stage1_model"],
+                audit_status=own_alert["audit_status"],
+                search_meta=own_search_meta,
+                channel_history_summary=channel_hist_summary,
+                alternatives=own_alts,
+            )
+            send_telegram(
+                http,
+                html_text=reply_html,
+                deal_url=final_url or deal_url,
+                run_url=run_url,
+                chat_id=chat_id,
+                reply_to_message_id=msg_id,
+            )
+            handled_evals += 1
+            state["tg_update_offset"] = upd_id + 1
+            continue
+
         available_stage1 = [
             m
             for m in stage1_models
@@ -6915,6 +7179,7 @@ def process_manual_messages(
             state=state,
             cfg=cfg,
             allow_serpapi=True,
+            min_indep_override=int(cfg.get("manual_search_min_independent_domains", 3) or 3),
         )
 
         if search_meta["results"] == 0:
@@ -7014,6 +7279,94 @@ def process_manual_messages(
 
         handled_evals += 1
         last_model = used_model
+
+        # Second-chance evidence boost in manual mode when Stage 1 flags baixa confidence
+        # and backup search engines (tavily/exa/google_shopping) were not yet queried.
+        if (
+            str(verdict.get("confianca", "")).strip().lower() != "alta"
+            and time.monotonic() + 10 < stage1_deadline
+        ):
+            used_srcs = set(search_meta.get("sources") or [])
+            untried_provs = [
+                p for p in manual_providers
+                if p not in used_srcs and not provider_state.get(p, {}).get("disabled")
+            ]
+            can_serp = (
+                "google_shopping" not in used_srcs
+                and not provider_state.get("serpapi", {}).get("disabled")
+            )
+            if untried_provs or can_serp:
+                boost_query = str(verdict.get("produto") or "").strip() or search_input
+                log.info(
+                    "[Manual] Etapa 1 devolveu confiança baixa — a reforçar pesquisa (%s%s) para '%s'...",
+                    ",".join(untried_provs) or "-",
+                    "+google_shopping" if can_serp else "",
+                    boost_query[:80],
+                )
+                boost_enriched, _boost_compact, boost_meta = run_web_search(
+                    http,
+                    boost_query,
+                    provider_state,
+                    search_providers=untried_provs if untried_provs else ["ddgs"],
+                    exa_search_type=exa_search_type,
+                    asin=asin,
+                    is_amazon_brand=is_amazon_brand,
+                    is_amazon_deal=is_amz_deal,
+                    state=state,
+                    cfg=cfg,
+                    allow_serpapi=can_serp,
+                    min_indep_override=3,
+                )
+                if boost_enriched:
+                    enriched_results = _merge_enriched_results(
+                        enriched_results, boost_enriched, max_items=12, prefer_incoming_order=True
+                    )
+                    for b_src in boost_meta.get("sources") or []:
+                        if b_src not in search_meta.setdefault("sources", []):
+                            search_meta["sources"].append(b_src)
+                    for b_k, b_v in (boost_meta.get("source_usage") or {}).items():
+                        search_meta.setdefault("source_usage", {})[b_k] = b_v
+                    for b_q in boost_meta.get("queries") or []:
+                        if b_q not in search_meta.setdefault("queries", []):
+                            search_meta["queries"].append(b_q)
+                    indep_b, hist_b, amz_b = classify_evidence_domains(enriched_results)
+                    search_meta["results"] = len(enriched_results)
+                    search_meta["independent_priced_domains"] = indep_b
+                    search_meta["history_priced_domains"] = hist_b
+                    search_meta["amazon_priced_domains"] = amz_b
+                    search_meta["has_amazon_history"] = hist_b > 0
+                    search_meta["store_links"] = extract_store_links(
+                        enriched_results, is_amazon_deal=is_amz_deal, max_links=5
+                    )
+                    compact_evidence = _format_compact_evidence(
+                        enriched_results,
+                        f"Q1 [{', '.join(search_meta['sources'])}]: {search_meta['queries'][-1]}",
+                    )
+                    try:
+                        verdict2, used_model2 = evaluate_deal_with_pool(
+                            client,
+                            stage1_models,
+                            state,
+                            disabled_stage1,
+                            bad_stage1,
+                            source_label,
+                            pseudo_post,
+                            image_bytes,
+                            final_url,
+                            asin,
+                            enriched_results,
+                            search_meta,
+                            cfg,
+                            stage1_deadline,
+                            strong_signal=strong_signal,
+                            is_amazon_brand=is_amazon_brand,
+                        )
+                        if verdict2:
+                            verdict = verdict2
+                            used_model = used_model2
+                            last_model = used_model2
+                    except (RateLimitReached, TimeBudgetReached):
+                        pass
 
         manual_cooldown_key = make_cooldown_key(final_url, asin)
         history_days = int(cfg.get("channel_history_days", DEFAULT_CHANNEL_HISTORY_DAYS) or DEFAULT_CHANNEL_HISTORY_DAYS)
