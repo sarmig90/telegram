@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286708",
     "bilbiamtengarsada/286709",
     "bilbiamtengarsada/286710",
     "bilbiamtengarsada/286711",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/182141",
     "bilbiamtengarsada/287660",
     "descontosAinanas/182142",
-    "descontosAinanas/182143"
+    "descontosAinanas/182143",
+    "chollometro/90669"
   ],
   "alerted_items": {
     "asin:B0FM82MTYR": {
@@ -3698,6 +3698,10 @@
     "asin:B08MPK68X5": {
       "ts": 1797156104,
       "price": 42.42
+    },
+    "asin:B08NWVJNZS": {
+      "ts": 1797156339,
+      "price": 35.61
     }
   },
   "evaluated_fingerprints": [
@@ -9832,6 +9836,27 @@
       "ts": 1797156104.7993224,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182143"
+    },
+    {
+      "tokens": [
+        "vasagle",
+        "libreria",
+        "niveles",
+        "estanteria",
+        "industrial",
+        "39",
+        "30",
+        "187",
+        "cm"
+      ],
+      "codes": [
+        "187"
+      ],
+      "strong_codes": [],
+      "price": 35.61,
+      "ts": 1797156339.9546304,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90669"
     }
   ],
   "pending_verify": {},
@@ -9848,7 +9873,8 @@
       1797151857.185412,
       1797153653.6328285,
       1797153981.4790769,
-      1797154363.7756288
+      1797154363.7756288,
+      1797156341.0673237
     ],
     "gemini-3.5-flash-lite": [],
     "gemini-3-flash-preview": [],
@@ -11959,7 +11985,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 95
+      "2026-12-13": 97
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16229,24 +16255,18 @@
         "p": 42.42,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B08NWVJNZS": [
+      {
+        "ts": 1797156339,
+        "p": 35.61,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797148259,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182104",
-      "produto": "Aspirador sem saco Bosch Serie 2 (700W, 1.5l)",
-      "promo": 80.3,
-      "market": 93.91,
-      "disc": 14,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 80,30€ fica abaixo da mediana de mercado recolhida (cerca de 101,60€), representando uma poupança sólida para este modelo. [Bloqueado Py…",
-      "url": "https://www.amazon.es/dp/B079NH35BX"
-    },
     {
       "ts": 1797149748,
       "channel": "Descontos AINANAS",
@@ -16428,6 +16448,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço de 36,58€ fica muito próximo do praticado em retalhistas como a YellowShop (38,99€) e a Decathlon PT (39,95€), resultando num desconto real de apenas 8…",
       "url": "https://www.amazon.es/dp/B0B1N32FRD"
+    },
+    {
+      "ts": 1797156345,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90669",
+      "produto": "VASAGLE Estante Industrial de 6 Níveis (39,6 x 30 x 187 cm)",
+      "promo": 35.61,
+      "market": 37.99,
+      "disc": 6,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "A Etapa 1 comparou o modelo estreito (39,6 cm) com a versão larga de 120 cm (87,99-89,99 €). Para as dimensões exatas do anúncio existe apenas uma fonte indepe…",
+      "url": "https://www.amazon.es/dp/B08NWVJNZS"
     }
   ],
   "stage1_usage": {
@@ -16460,7 +16493,8 @@
       1797155480.3057933,
       1797156066.0254185,
       1797156078.187777,
-      1797156104.7993045
+      1797156104.7993045,
+      1797156339.9546149
     ],
     "gemini-3.1-flash-lite": []
   },
