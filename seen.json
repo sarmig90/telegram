@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/304974",
-    "portugalgeek/304975",
     "portugalgeek/304976",
     "portugalgeek/304977",
     "portugalgeek/304978",
@@ -2005,13 +2003,11 @@
     "descontosAinanas/182266",
     "descontosAinanas/182267",
     "descontosAinanas/182268",
-    "chollometro/90692"
+    "chollometro/90692",
+    "bilbiamtengarsada/287837",
+    "portugalgeek/305230"
   ],
   "alerted_items": {
-    "asin:B0CPMFPG4K": {
-      "ts": 1797111950,
-      "price": 39.44
-    },
     "asin:B0FKBKVXWH": {
       "ts": 1797113749,
       "price": 18.33
@@ -2607,13 +2603,17 @@
     "asin:B0H2BTV1Z6": {
       "ts": 1797198445,
       "price": 6.08
+    },
+    "asin:B08LWNZ24R": {
+      "ts": 1797198681,
+      "price": 7.09
+    },
+    "url:portugalgeek.com/aCOo6e": {
+      "ts": 1797198681,
+      "price": 41.21
     }
   },
   "evaluated_items": {
-    "asin:B0CPMFPG4K": {
-      "ts": 1797111947,
-      "price": 39.44
-    },
     "asin:B0DQF481TM": {
       "ts": 1797112245,
       "price": 9.43
@@ -3886,24 +3886,17 @@
     "asin:B0H2BTV1Z6": {
       "ts": 1797198435,
       "price": 6.08
+    },
+    "asin:B08LWNZ24R": {
+      "ts": 1797198647,
+      "price": 7.09
+    },
+    "url:portugalgeek.com/aCOo6e": {
+      "ts": 1797198674,
+      "price": 41.21
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "botas",
-        "chelsea",
-        "geox",
-        "shaylax",
-        "crianca"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 39.44,
-      "ts": 1797111947.0929277,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182073"
-    },
     {
       "tokens": [
         "meias",
@@ -10122,6 +10115,50 @@
       "ts": 1797198435.2289922,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182266"
+    },
+    {
+      "tokens": [
+        "l'oreal",
+        "paris",
+        "infaillible",
+        "24h",
+        "fresh",
+        "wear",
+        "base",
+        "maquilhagem",
+        "po",
+        "longa",
+        "duracao"
+      ],
+      "codes": [
+        "24h"
+      ],
+      "strong_codes": [],
+      "price": 7.09,
+      "ts": 1797198647.2368963,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287837"
+    },
+    {
+      "tokens": [
+        "mandarina",
+        "duck",
+        "revival",
+        "moire",
+        "duffle",
+        "mulher",
+        "a92",
+        "cm",
+        "92"
+      ],
+      "codes": [
+        "a92"
+      ],
+      "strong_codes": [],
+      "price": 41.21,
+      "ts": 1797198674.4111373,
+      "channel": "PortugalGeek",
+      "post_id": "portugalgeek/305230"
     }
   ],
   "pending_verify": {},
@@ -10257,32 +10294,18 @@
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
       1797198128.6406415,
-      1797198441.1213682
+      1797198441.1213682,
+      1797198678.996289
     ],
-    "groq:openai/gpt-oss-20b": []
+    "groq:openai/gpt-oss-20b": [
+      1797198679.1066227
+    ]
   },
   "exhausted_models": {
     "gemini-3.6-flash": 1797164740.465605,
     "groq:openai/gpt-oss-120b": 1797198128.640612
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "geox",
-        "shaylax",
-        "botas",
-        "chelsea",
-        "crianca",
-        "par"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 39.44,
-      "ts": 1797111950.8014984,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182073",
-      "produto": "Geox Shaylax Botas Chelsea para criança, 1 par"
-    },
     {
       "tokens": [
         "thinkfun",
@@ -13240,6 +13263,51 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182266",
       "produto": "Mr. Wonderful Estojo extensível de silicone + caneta apagável Bo-Bo Morsa"
+    },
+    {
+      "tokens": [
+        "l'oreal",
+        "paris",
+        "infaillible",
+        "24h",
+        "fresh",
+        "wear",
+        "base",
+        "maquilhagem",
+        "po",
+        "tom",
+        "140"
+      ],
+      "codes": [
+        "24h",
+        "140"
+      ],
+      "strong_codes": [],
+      "price": 7.09,
+      "ts": 1797198681.1102214,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287837",
+      "produto": "L'Oréal Paris Infaillible 24H Fresh Wear Base de maquilhagem em pó 1 unidade (Tom 140 Golden Beige)"
+    },
+    {
+      "tokens": [
+        "mandarina",
+        "duck",
+        "revival",
+        "moire",
+        "duffle",
+        "mulher",
+        "a92"
+      ],
+      "codes": [
+        "a92"
+      ],
+      "strong_codes": [],
+      "price": 41.21,
+      "ts": 1797198681.4725268,
+      "channel": "PortugalGeek",
+      "post_id": "portugalgeek/305230",
+      "produto": "Mandarina Duck Revival Moire Duffle, Mulher, A92"
     }
   ],
   "tg_update_offset": 162590756,
@@ -13264,7 +13332,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 480
+      "2026-12-13": 484
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13274,10 +13342,10 @@
     "ddgs": {
       "2026-12-11": 111,
       "2026-12-12": 34,
-      "2026-12-13": 40
+      "2026-12-13": 41
     },
     "tinyfetch": {
-      "2026-12-13": 157
+      "2026-12-13": 159
     },
     "vinted": {
       "2026-12-13": 6
@@ -18994,6 +19062,20 @@
         "p": 6.08,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B08LWNZ24R": [
+      {
+        "ts": 1797198647,
+        "p": 7.09,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "url:portugalgeek.com/aCOo6e": [
+      {
+        "ts": 1797198674,
+        "p": 41.21,
+        "ch": "PortugalGeek"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -19447,13 +19529,15 @@
       1797198348.0672064,
       1797198363.834726,
       1797198423.1784143,
-      1797198435.228976
+      1797198435.228976,
+      1797198647.2368796,
+      1797198674.411118
     ],
     "gemini-3.1-flash-lite": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797198408,
+      "ts": 1797198659,
       "reason": "erro 432"
     }
   }
