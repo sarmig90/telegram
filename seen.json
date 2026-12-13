@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286870",
     "bilbiamtengarsada/286871",
     "chollometro/90568",
     "bilbiamtengarsada/286872",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/287826",
     "bilbiamtengarsada/287827",
     "descontosAinanas/182245",
-    "chollometro/90689"
+    "chollometro/90689",
+    "descontosAinanas/182246"
   ],
   "alerted_items": {
     "asin:B0D6PXCLL7": {
@@ -3814,6 +3814,10 @@
     "asin:B00712Y1K0": {
       "ts": 1797193891,
       "price": 50.02
+    },
+    "asin:B09QLFHT1H": {
+      "ts": 1797195346,
+      "price": 37.59
     }
   },
   "evaluated_fingerprints": [
@@ -9810,6 +9814,29 @@
       "ts": 1797193891.6539705,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287827"
+    },
+    {
+      "tokens": [
+        "caixa",
+        "pc",
+        "msi",
+        "mag",
+        "forge",
+        "m100r",
+        "placas",
+        "micro-atx",
+        "mini-itx"
+      ],
+      "codes": [
+        "m100r"
+      ],
+      "strong_codes": [
+        "m100r"
+      ],
+      "price": 37.59,
+      "ts": 1797195346.4747314,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182246"
     }
   ],
   "pending_verify": {},
@@ -12829,7 +12856,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 445
+      "2026-12-13": 446
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -18423,24 +18450,18 @@
         "p": 50.02,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B09QLFHT1H": [
+      {
+        "ts": 1797195346,
+        "p": 37.59,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797178286,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287809",
-      "produto": "Solpex, Pack de 10 luzes solares de chão IP65 branco frio",
-      "promo": 20.32,
-      "market": 38.62,
-      "disc": 47,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o preço promocional de 20,32 € apresentar um desconto aparente face a referências de mercado de 38,62 €, a ausência de um histórico de preços verific…",
-      "url": "https://www.amazon.es/dp/B0FX4RZCC2"
-    },
     {
       "ts": 1797179137,
       "channel": "Dezcontos.pt",
@@ -18622,6 +18643,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 50,02 € fica significativamente abaixo do PVP de referência oficial de 84,99 €, traduzindo-se num desconto real de 41%. [Bloqueado Pytho…",
       "url": "https://www.amazon.es/dp/B00712Y1K0"
+    },
+    {
+      "ts": 1797195346,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182246",
+      "produto": "Caixa de PC MSI MAG Forge M100R (1 unidade)",
+      "promo": 37.59,
+      "market": 44.85,
+      "disc": 16,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 37.59€ na Amazon.es é o mais baixo do mercado, ficando abaixo dos 39.99€ da Outlet PC e dos 49.71€ da PcComponentes, traduzindo-se numa…",
+      "url": "https://www.amazon.es/dp/B09QLFHT1H"
     }
   ],
   "stage1_usage": {
@@ -18855,7 +18889,8 @@
       1797193566.3305333,
       1797193576.364349,
       1797193857.7570767,
-      1797193891.6539514
+      1797193891.6539514,
+      1797195346.4747105
     ],
     "gemini-3.1-flash-lite": []
   },
