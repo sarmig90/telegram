@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181585",
-    "bilbiamtengarsada/286867",
-    "descontosAinanas/181586",
     "bilbiamtengarsada/286868",
     "bilbiamtengarsada/286869",
     "bilbiamtengarsada/286870",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/287821",
     "bilbiamtengarsada/287822",
     "bilbiamtengarsada/287823",
-    "bilbiamtengarsada/287824"
+    "bilbiamtengarsada/287824",
+    "bilbiamtengarsada/287825",
+    "bilbiamtengarsada/287826",
+    "bilbiamtengarsada/287827"
   ],
   "alerted_items": {
     "asin:B0D6PXCLL7": {
@@ -2583,6 +2583,10 @@
     "asin:B0DXLFJY9T": {
       "ts": 1797193583,
       "price": 15.03
+    },
+    "asin:B0CHSCBKMV": {
+      "ts": 1797193895,
+      "price": 419.22
     }
   },
   "evaluated_items": {
@@ -3806,6 +3810,14 @@
     "asin:B0DXLFJY9T": {
       "ts": 1797193576,
       "price": 15.03
+    },
+    "asin:B0CHSCBKMV": {
+      "ts": 1797193857,
+      "price": 419.22
+    },
+    "asin:B00712Y1K0": {
+      "ts": 1797193891,
+      "price": 50.02
     }
   },
   "evaluated_fingerprints": [
@@ -9781,6 +9793,50 @@
       "ts": 1797193576.3643696,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287824"
+    },
+    {
+      "tokens": [
+        "bosch",
+        "serie",
+        "sms4emi06e",
+        "maquina",
+        "lavar",
+        "loica",
+        "silenciosa",
+        "classe",
+        "home",
+        "connect"
+      ],
+      "codes": [
+        "sms4emi06e"
+      ],
+      "strong_codes": [
+        "sms4emi06e"
+      ],
+      "price": 419.22,
+      "ts": 1797193857.7570944,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287826"
+    },
+    {
+      "tokens": [
+        "hape",
+        "master",
+        "workbench",
+        "bancada",
+        "trabalho",
+        "madeira",
+        "35",
+        "pecas",
+        "altura",
+        "ajustavel"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 50.02,
+      "ts": 1797193891.6539705,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287827"
     }
   ],
   "pending_verify": {},
@@ -9906,7 +9962,8 @@
       1797189402.8863995,
       1797189657.9538562,
       1797193287.6460447,
-      1797193579.7121153
+      1797193579.7121153,
+      1797193893.6652448
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [],
@@ -12751,6 +12808,30 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287824",
       "produto": "Bandai Namco Little Nightmares III, Jogo para Nintendo Switch, 1 unidade"
+    },
+    {
+      "tokens": [
+        "bosch",
+        "serie",
+        "sms4emi06e",
+        "maquina",
+        "lavar",
+        "loica",
+        "14",
+        "conjuntos",
+        "inox"
+      ],
+      "codes": [
+        "sms4emi06e"
+      ],
+      "strong_codes": [
+        "sms4emi06e"
+      ],
+      "price": 419.22,
+      "ts": 1797193895.5847416,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287826",
+      "produto": "Bosch Serie 4 SMS4EMI06E Máquina de lavar loiça 14 conjuntos inox"
     }
   ],
   "tg_update_offset": 162590755,
@@ -12775,7 +12856,7 @@
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
-      "2026-12-13": 442
+      "2026-12-13": 445
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12788,7 +12869,7 @@
       "2026-12-13": 34
     },
     "tinyfetch": {
-      "2026-12-13": 145
+      "2026-12-13": 146
     },
     "vinted": {
       "2026-12-13": 5
@@ -18355,24 +18436,25 @@
         "p": 15.03,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0CHSCBKMV": [
+      {
+        "ts": 1797193857,
+        "p": 419.22,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B00712Y1K0": [
+      {
+        "ts": 1797193891,
+        "p": 50.02,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797177948,
-      "channel": "Chollometro",
-      "post_id": "chollometro/90681",
-      "produto": "Sabotage Studios, Sea of Stars para Nintendo Switch (1 unidade)",
-      "promo": 22.9,
-      "market": 23.87,
-      "disc": 4,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 22,90€ é apenas marginalmente inferior à mediana de mercado de 23,87€, traduzindo-se num desconto real de apenas 4%.",
-      "url": "https://www.amazon.es/dp/B0CST899LB"
-    },
     {
       "ts": 1797178286,
       "channel": "Dezcontos.pt",
@@ -18554,6 +18636,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Não existem retalhistas independentes suficientes na evidência de pesquisa para validar o preço de mercado, impedindo a confirmação de um desconto real verific…",
       "url": "https://www.amazon.es/dp/B0F4KG6SNC"
+    },
+    {
+      "ts": 1797193891,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287827",
+      "produto": "Hape Master Workbench E3000 (Bancada de trabalho de madeira com 35 peças)",
+      "promo": 50.02,
+      "market": 84.99,
+      "disc": 41,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 50,02 € fica significativamente abaixo do PVP de referência oficial de 84,99 €, traduzindo-se num desconto real de 41%. [Bloqueado Pytho…",
+      "url": "https://www.amazon.es/dp/B00712Y1K0"
     }
   ],
   "stage1_usage": {
@@ -18785,7 +18880,9 @@
       1797193245.9293153,
       1797193285.643362,
       1797193566.3305333,
-      1797193576.364349
+      1797193576.364349,
+      1797193857.7570767,
+      1797193891.6539514
     ],
     "gemini-3.1-flash-lite": []
   },
