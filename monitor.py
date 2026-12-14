@@ -697,12 +697,12 @@ def to_float(val, default: float = 0.0) -> float:
     return default
 
 
-def get_gemini_day_start_ts() -> float:
+def get_gemini_day_start_ts(ref_dt: datetime | None = None) -> float:
     try:
         tz = ZoneInfo("America/Los_Angeles")
     except ZoneInfoNotFoundError:
         tz = timezone(timedelta(hours=-8))
-    now_pt = datetime.now(tz)
+    now_pt = ref_dt.astimezone(tz) if ref_dt is not None else datetime.now(tz)
     midnight_pt = now_pt.replace(hour=0, minute=0, second=0, microsecond=0)
     return midnight_pt.timestamp()
 
@@ -725,14 +725,15 @@ def is_daily_quota_error(exc: Exception) -> bool:
     return False
 
 
-def get_utc_day_start_ts() -> float:
-    now_utc = datetime.now(timezone.utc)
+def get_utc_day_start_ts(ref_dt: datetime | None = None) -> float:
+    now_utc = ref_dt.astimezone(timezone.utc) if ref_dt is not None else datetime.now(timezone.utc)
     midnight_utc = now_utc.replace(hour=0, minute=0, second=0, microsecond=0)
     return midnight_utc.timestamp()
 
 
-def get_utc_date_str() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+def get_utc_date_str(ref_dt: datetime | None = None) -> str:
+    now_utc = ref_dt.astimezone(timezone.utc) if ref_dt is not None else datetime.now(timezone.utc)
+    return now_utc.strftime("%Y-%m-%d")
 
 
 def prune_search_usage(raw_usage: dict | None) -> dict[str, dict[str, int]]:
@@ -824,7 +825,11 @@ def get_search_provider_cap(provider: str, cfg: dict | None) -> int:
     return 0
 
 
-def get_search_usage_counts(state: dict | None, provider: str) -> tuple[int, int]:
+def get_search_usage_counts(
+    state: dict | None,
+    provider: str,
+    ref_dt: datetime | None = None,
+) -> tuple[int, int]:
     if not isinstance(state, dict):
         return 0, 0
     usage = state.get("search_usage")
@@ -833,13 +838,13 @@ def get_search_usage_counts(state: dict | None, provider: str) -> tuple[int, int
     days_map = usage.get(provider)
     if not isinstance(days_map, dict):
         return 0, 0
-    today_str = get_utc_date_str()
+    today_str = get_utc_date_str(ref_dt)
     month_prefix = today_str[:8]
     today_cnt = int(days_map.get(today_str, 0) or 0)
     month_cnt = sum(
         int(v or 0)
         for k, v in days_map.items()
-        if isinstance(k, str) and k.startswith(month_prefix)
+        if isinstance(k, str) and k.startswith(month_prefix) and (ref_dt is None or k <= today_str)
     )
     return today_cnt, month_cnt
 
@@ -1171,8 +1176,8 @@ def strip_groq_prefix(model_name: str) -> str:
     return s[5:].strip() if s.lower().startswith("groq:") else s
 
 
-def get_model_day_start_ts(model_name: str) -> float:
-    return get_utc_day_start_ts() if is_groq_model(model_name) else get_gemini_day_start_ts()
+def get_model_day_start_ts(model_name: str, ref_dt: datetime | None = None) -> float:
+    return get_utc_day_start_ts(ref_dt) if is_groq_model(model_name) else get_gemini_day_start_ts(ref_dt)
 
 
 def sanitize_search_query(query: str) -> str:
@@ -5633,10 +5638,31 @@ def send_watchlist_alert(
     )
 
 
-def format_status_telegram_html(state: dict, cfg: dict) -> str:
+def format_status_telegram_html(
+    state: dict,
+    cfg: dict,
+    ref_dt: datetime | None = None,
+    title_override: str = "",
+) -> str:
     esc = html.escape
-    utc_start = get_utc_day_start_ts()
-    prov_errors = prune_search_provider_errors(state.get("search_provider_errors"), day_start_ts=utc_start)
+    utc_start = get_utc_day_start_ts(ref_dt)
+    ref_end_ts = ref_dt.timestamp() if ref_dt is not None else None
+    raw_prov_errors = prune_search_provider_errors(state.get("search_provider_errors"), day_start_ts=utc_start)
+    if ref_end_ts is not None:
+        prov_errors = {
+            k: v for k, v in raw_prov_errors.items() if to_float(v.get("ts"), 0.0) <= ref_end_ts
+        }
+    else:
+        prov_errors = raw_prov_errors
+
+    def _in_window(ts_val, start_ts: float) -> bool:
+        t = to_float(ts_val, 0.0)
+        if t < start_ts:
+            return False
+        if ref_end_ts is not None and t > ref_end_ts:
+            return False
+        return True
+
     prov_keys = {
         "tinysearch": bool(TINYSEARCH_API_KEY),
         "tinyfetch": bool(TINYSEARCH_API_KEY),
@@ -5647,13 +5673,14 @@ def format_status_telegram_html(state: dict, cfg: dict) -> str:
         "ddgs": True,
     }
 
-    lines = ["📊 <b>Estado do Monitor Ofertas</b>", ""]
+    header = title_override or "📊 <b>Estado do Monitor Ofertas</b>"
+    lines = [header, ""]
     lines.append("<b>Pesquisa (hoje / mês):</b>")
     for prov in ("tinysearch", "tinyfetch", "tavily", "exa", "google_shopping", "vinted", "ddgs"):
-        t_cnt, m_cnt = get_search_usage_counts(state, prov)
+        t_cnt, m_cnt = get_search_usage_counts(state, prov, ref_dt=ref_dt)
         cap = get_search_provider_cap(prov, cfg)
         if prov == "google_shopping":
-            serp_today = len([t for t in state.get("serpapi_usage", []) if to_float(t, 0.0) >= utc_start])
+            serp_today = len([t for t in state.get("serpapi_usage", []) if _in_window(t, utc_start)])
             t_cnt = max(t_cnt, serp_today)
             m_cnt = max(m_cnt, t_cnt)
         today_str = f"{t_cnt}/{cap}" if cap > 0 else str(t_cnt)
@@ -5672,9 +5699,9 @@ def format_status_telegram_html(state: dict, cfg: dict) -> str:
     s1_usage = state.get("stage1_usage") or {}
     lines.extend(["", "<b>Etapa 1 (hoje):</b>"])
     for m in get_stage1_models(cfg):
-        m_start = get_model_day_start_ts(m)
-        used_s1 = len([t for t in s1_usage.get(m, []) if to_float(t, 0.0) >= m_start])
-        s1_tag = " ⛔ esgotado" if to_float(exhausted.get(m), 0.0) >= m_start else ""
+        m_start = get_model_day_start_ts(m, ref_dt=ref_dt)
+        used_s1 = len([t for t in s1_usage.get(m, []) if _in_window(t, m_start)])
+        s1_tag = " ⛔ esgotado" if _in_window(exhausted.get(m), m_start) else ""
         lines.append(f"• <code>{esc(m)}</code>: {used_s1} hoje{s1_tag}")
 
     priority_v, standard_v, fallback_v = get_verifier_pools(cfg)
@@ -5687,12 +5714,12 @@ def format_status_telegram_html(state: dict, cfg: dict) -> str:
 
     lines.extend(["", "<b>Modelos de auditoria (hoje):</b>"])
     for m in all_v:
-        m_start = get_model_day_start_ts(m)
-        used = len([t for t in v_usage.get(m, []) if to_float(t, 0.0) >= m_start])
+        m_start = get_model_day_start_ts(m, ref_dt=ref_dt)
+        used = len([t for t in v_usage.get(m, []) if _in_window(t, m_start)])
         cap = groq_cap if is_groq_model(m) else (fallback_cap if m in fallback_set else standard_cap)
         if is_groq_model(m) and not GROQ_API_KEY:
             tag = " ⚠️ sem chave"
-        elif to_float(exhausted.get(m), 0.0) >= m_start:
+        elif _in_window(exhausted.get(m), m_start):
             tag = " ⛔ esgotado"
         elif cap > 0 and used >= cap:
             tag = " ⛔ teto"
@@ -5709,6 +5736,85 @@ def format_status_telegram_html(state: dict, cfg: dict) -> str:
         ]
     )
     return "\n".join(lines)
+
+
+def _get_daily_status_tz(cfg: dict):
+    tz_name = str(cfg.get("daily_status_timezone") or "Europe/Lisbon").strip() or "Europe/Lisbon"
+    try:
+        return ZoneInfo(tz_name)
+    except ZoneInfoNotFoundError:
+        return timezone.utc
+
+
+def _parse_daily_status_time(cfg: dict) -> tuple[int, int]:
+    raw = str(cfg.get("daily_status_time") or "23:55").strip()
+    m = re.match(r"^(\d{1,2}):(\d{2})$", raw)
+    if m:
+        hh, mm = int(m.group(1)), int(m.group(2))
+        if 0 <= hh <= 23 and 0 <= mm <= 59:
+            return hh, mm
+    return 23, 55
+
+
+def maybe_send_daily_status(
+    http: httpx.Client,
+    state: dict,
+    cfg: dict,
+    allow_catchup_only: bool = False,
+    now_utc: datetime | None = None,
+) -> bool:
+    if not cfg.get("daily_status_enabled", True):
+        return False
+    admin_ids = sorted(get_allowed_admin_ids(cfg))
+    if not admin_ids:
+        return False
+
+    tz = _get_daily_status_tz(cfg)
+    now_u = now_utc.astimezone(timezone.utc) if now_utc is not None else datetime.now(timezone.utc)
+    now_local = now_u.astimezone(tz)
+    target_h, target_m = _parse_daily_status_time(cfg)
+    last_sent = str(state.get("last_daily_status_date") or "").strip()
+    today_str = now_local.strftime("%Y-%m-%d")
+
+    report_date_str = ""
+    report_display = ""
+    ref_dt: datetime | None = None
+
+    if allow_catchup_only:
+        if now_local.hour == 0 and now_local.minute <= 30:
+            yest_local = now_local - timedelta(days=1)
+            yest_str = yest_local.strftime("%Y-%m-%d")
+            if last_sent not in (yest_str, today_str):
+                report_date_str = yest_str
+                report_display = yest_local.strftime("%d/%m/%Y")
+                ref_dt = yest_local.replace(hour=23, minute=59, second=59, microsecond=0).astimezone(timezone.utc)
+    else:
+        if (now_local.hour, now_local.minute) >= (target_h, target_m) and last_sent != today_str:
+            report_date_str = today_str
+            report_display = now_local.strftime("%d/%m/%Y")
+            ref_dt = None
+
+    if not report_date_str:
+        return False
+
+    title = f"📊 <b>Resumo diário ({report_display})</b>"
+    html_msg = format_status_telegram_html(state, cfg, ref_dt=ref_dt, title_override=title)
+    sent_any = False
+    for admin_id in admin_ids:
+        try:
+            send_telegram(http, html_text=html_msg, chat_id=admin_id)
+            sent_any = True
+        except Exception as exc:
+            log.warning("Falha ao enviar resumo diário /status para %s: %s", admin_id, exc)
+
+    if sent_any:
+        state["last_daily_status_date"] = report_date_str
+        log.info(
+            "Resumo diário /status enviado no privado (%s%s).",
+            report_date_str,
+            " [recuperação pós-00:00]" if allow_catchup_only else "",
+        )
+    return sent_any
 
 
 def format_resumo_telegram_html(state: dict) -> str:
@@ -8340,6 +8446,7 @@ def main() -> None:
                 "recent_rejections": [],
                 "exhausted_models": {},
                 "tg_update_offset": 0,
+                "last_daily_status_date": "",
             },
         )
 
@@ -8380,6 +8487,8 @@ def main() -> None:
         priority_verifiers, standard_verifiers, fallback_verifiers = get_verifier_pools(cfg)
         has_verifiers = bool(priority_verifiers or standard_verifiers or fallback_verifiers)
         fallback_set = set(fallback_verifiers)
+
+        maybe_send_daily_status(http, state, cfg, allow_catchup_only=True)
 
         now = time.time()
         day_start_ts = get_gemini_day_start_ts()
@@ -8903,6 +9012,8 @@ def main() -> None:
                         state, cfg, disabled_verifiers, default_stage1_model, run_url, image_cache,
                         provider_state=provider_state,
                     )
+
+            maybe_send_daily_status(http, state, cfg, allow_catchup_only=False)
         except FatalAPIError as exc:
             log.error("%s", exc)
             try:
