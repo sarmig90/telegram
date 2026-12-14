@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287003",
     "descontosAinanas/181668",
     "bilbiamtengarsada/287004",
     "descontosAinanas/181669",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/182335",
     "bilbiamtengarsada/287968",
     "bilbiamtengarsada/287969",
-    "chollometro/90702"
+    "chollometro/90702",
+    "bilbiamtengarsada/287970"
   ],
   "alerted_items": {
     "asin:B0FDCSQJSX": {
@@ -4400,6 +4400,10 @@
     "asin:B0DWDW4FWJ": {
       "ts": 1797241628,
       "price": 33.33
+    },
+    "asin:B0HGGSZRVP": {
+      "ts": 1797241847,
+      "price": 167.18
     }
   },
   "evaluated_fingerprints": [
@@ -12325,6 +12329,26 @@
       "ts": 1797241628.4357343,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287969"
+    },
+    {
+      "tokens": [
+        "ghd",
+        "gold",
+        "conjunto",
+        "edicao",
+        "limitada",
+        "alisador",
+        "cabelo",
+        "profissional",
+        "bege",
+        "caxemira"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 167.18,
+      "ts": 1797241847.0337164,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287970"
     }
   ],
   "pending_verify": {},
@@ -16028,7 +16052,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 215
+      "2026-12-14": 216
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -22999,24 +23023,18 @@
         "p": 33.33,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0HGGSZRVP": [
+      {
+        "ts": 1797241847,
+        "p": 167.18,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797240596,
-      "channel": "Chollometro",
-      "post_id": "chollometro/90701",
-      "produto": "WOLFANG Dashcam 2.5K FHD (Doble Lente)",
-      "promo": 29.98,
-      "market": 49.99,
-      "disc": 40,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço promocional de 29,98€ representa um desconto real de 40% face ao preço de mercado habitual de 49,99€ verificado em múltiplas fontes independentes. [Blo…",
-      "url": "https://www.amazon.es/dp/B0F2MX4FJQ"
-    },
     {
       "ts": 1797240699,
       "channel": "PortugalGeek",
@@ -23198,6 +23216,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 20,07€ apresenta um desconto real de cerca de 15% face à mediana de mercado encontrada (23,74€), ficando abaixo do limiar de 25% exigido…",
       "url": "https://portugalgeek.com/TLhnyT"
+    },
+    {
+      "ts": 1797241847,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287970",
+      "produto": "Ghd Gold Conjunto de edição limitada com alisador de cabelo profissional em bege caxemira",
+      "promo": 167.18,
+      "market": 187.96,
+      "disc": 11,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O conjunto ghd Gold encontra-se a 167,18 €, superando o preço praticado noutros retalhistas nacionais (a partir de 179,01 €) e representando uma excelente opor…",
+      "url": "https://www.amazon.es/dp/B0HGGSZRVP"
     }
   ],
   "stage1_usage": {
@@ -23278,7 +23309,8 @@
       1797241349.7372046,
       1797241365.3262587,
       1797241593.576666,
-      1797241628.4357135
+      1797241628.4357135,
+      1797241847.0336995
     ],
     "gemini-3.1-flash-lite": [
       1797239486.447885,
