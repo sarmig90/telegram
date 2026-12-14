@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287091",
-    "bilbiamtengarsada/287092",
     "bilbiamtengarsada/287093",
     "portugalgeek/305075",
     "portugalgeek/305076",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/288128",
     "bilbiamtengarsada/288129",
     "bilbiamtengarsada/288130",
-    "bilbiamtengarsada/288131"
+    "bilbiamtengarsada/288131",
+    "bilbiamtengarsada/288132",
+    "bilbiamtengarsada/288133"
   ],
   "alerted_items": {
     "asin:B07TY24376": {
@@ -4703,6 +4703,13 @@
     "asin:B08YP1LPF5": {
       "ts": 1797256871,
       "price": 21.43
+    },
+    "asin:B00XI87KV8": {
+      "ts": 1797257163,
+      "price": 10.36
+    },
+    "asin:B0DSC8JF59": {
+      "ts": 1797257164
     }
   },
   "evaluated_fingerprints": [
@@ -13621,6 +13628,26 @@
       "ts": 1797256871.6241016,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288131"
+    },
+    {
+      "tokens": [
+        "basics",
+        "tripe",
+        "camara",
+        "ajustavel",
+        "127",
+        "cm",
+        "bolsa",
+        "transporte"
+      ],
+      "codes": [
+        "127"
+      ],
+      "strong_codes": [],
+      "price": 10.36,
+      "ts": 1797257163.8794262,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288132"
     }
   ],
   "pending_verify": {},
@@ -17680,7 +17707,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 485
+      "2026-12-14": 487
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25783,24 +25810,18 @@
         "p": 21.43,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B00XI87KV8": [
+      {
+        "ts": 1797257163,
+        "p": 10.36,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797254145,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288102",
-      "produto": "SONOFF SNZB-09P | Sirene de interior Zigbee",
-      "promo": 21.24,
-      "market": 25.85,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 21,24€ fica abaixo da média de mercado (cerca de 25,85€), representando um desconto real de 18%, insuficiente para o patamar de imperdív…",
-      "url": "https://www.amazon.es/dp/B0H875ZMKF"
-    },
     {
       "ts": 1797254233,
       "channel": "Dezcontos.pt",
@@ -25982,6 +26003,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O produto apresenta apenas uma fonte externa de preço na evidência (23,00 EUR), resultando num desconto real inferior a 25% face à oferta (21,43 EUR).",
       "url": "https://www.amazon.es/dp/B08YP1LPF5"
+    },
+    {
+      "ts": 1797257163,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288132",
+      "produto": "Amazon Basics Tripé para Câmara 50 polegadas (127 cm)",
+      "promo": 10.36,
+      "market": 12.19,
+      "disc": 15,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 10,36 € apresenta um desconto real de cerca de 15% face ao valor habitual de referência de 12,19 €, ficando abaixo do limite de 25% exig…",
+      "url": "https://www.amazon.es/dp/B00XI87KV8"
     }
   ],
   "stage1_usage": {
@@ -26222,7 +26256,8 @@
       1797256563.1651192,
       1797256587.0251987,
       1797256609.5964365,
-      1797256871.6240816
+      1797256871.6240816,
+      1797257163.8794065
     ],
     "gemini-3.1-flash-lite": [
       1797239486.447885,
