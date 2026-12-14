@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287112",
-    "portugalgeek/305154",
-    "portugalgeek/305155",
-    "portugalgeek/305156",
     "portugalgeek/305157",
     "portugalgeek/305158",
     "portugalgeek/305159",
@@ -2005,7 +2001,11 @@
     "descontosAinanas/182422",
     "descontosAinanas/182423",
     "descontosAinanas/182424",
-    "descontosAinanas/182425"
+    "descontosAinanas/182425",
+    "bilbiamtengarsada/288193",
+    "bilbiamtengarsada/288194",
+    "descontosAinanas/182426",
+    "chollometro/90721"
   ],
   "alerted_items": {
     "asin:B0GPXHKH4M": {
@@ -4750,6 +4750,18 @@
     "asin:B0FDKFMJM9": {
       "ts": 1797268882,
       "price": 38.41
+    },
+    "asin:B0C213881X": {
+      "ts": 1797269138,
+      "price": 6.88
+    },
+    "asin:B0D14LYLYT": {
+      "ts": 1797269191,
+      "price": 51.98
+    },
+    "asin:B0B1N5RL1Q": {
+      "ts": 1797269192,
+      "price": 25.4
     }
   },
   "evaluated_fingerprints": [
@@ -14040,6 +14052,49 @@
       "ts": 1797268882.3420804,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182424"
+    },
+    {
+      "tokens": [
+        "sanex",
+        "cuidado",
+        "experto",
+        "pro",
+        "hydrate",
+        "gel",
+        "duche",
+        "hidratante",
+        "pele",
+        "seca",
+        "600",
+        "ml"
+      ],
+      "codes": [
+        "600"
+      ],
+      "strong_codes": [],
+      "price": 6.88,
+      "ts": 1797269138.6723,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288193"
+    },
+    {
+      "tokens": [
+        "roland",
+        "go",
+        "podcast",
+        "estudio",
+        "video",
+        "smartphones",
+        "transmissao",
+        "direto",
+        "microfone"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 51.98,
+      "ts": 1797269191.636649,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288194"
     }
   ],
   "pending_verify": {},
@@ -14162,7 +14217,8 @@
       1797267967.5693626,
       1797268278.756251,
       1797268562.7801778,
-      1797268886.1307507
+      1797268886.1307507,
+      1797269195.1647618
     ],
     "groq:openai/gpt-oss-20b": [
       1797209498.465148,
@@ -17993,7 +18049,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 603
+      "2026-12-14": 606
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -18005,7 +18061,7 @@
       "2026-12-11": 111,
       "2026-12-12": 34,
       "2026-12-13": 66,
-      "2026-12-14": 57
+      "2026-12-14": 58
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -26577,37 +26633,25 @@
         "p": 696.44,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0C213881X": [
+      {
+        "ts": 1797269138,
+        "p": 6.88,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0D14LYLYT": [
+      {
+        "ts": 1797269191,
+        "p": 51.98,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797262460,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288171",
-      "produto": "RayNeo GT Max | Óculos de vídeo AR/XR (1 unidade)",
-      "promo": 422.52,
-      "market": 489.0,
-      "disc": 14,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 422,52 € na Amazon.es fica abaixo dos 489,00 € praticados na loja oficial da marca, representando um desconto real de 14%. [Bloqueado Py…",
-      "url": "https://www.amazon.es/dp/B0H86ZYVR8"
-    },
-    {
-      "ts": 1797262557,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288172",
-      "produto": "Stanley Baú de ferramentas com rodas Essential STST1-80150 (50L, 1 un.)",
-      "promo": 42.37,
-      "market": 56.65,
-      "disc": 25,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de fontes independentes suficientes (apenas 1 comparador) e ausência de histórico de preço verificado na Amazon, exigido pela regra 3 para…",
-      "url": "https://www.amazon.es/dp/B06XCP1XFP"
-    },
     {
       "ts": 1797262868,
       "channel": "Dezcontos.pt",
@@ -26776,6 +26820,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 49.21 € para a versão de 200 ml representa um desconto real de 58% face ao preço de mercado de referência na Notino (117.00 €). [Bloquea…",
       "url": "https://www.amazon.es/dp/B0CRSS3BF7"
+    },
+    {
+      "ts": 1797269138,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288193",
+      "produto": "Sanex Cuidado Experto Pro Hydrate Gel de duche hidratante 600 ml x 3",
+      "promo": 6.88,
+      "market": 8.97,
+      "disc": 23,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O pack de 3 unidades fica a 6,88€ na Amazon comparado com os 8,97€ habituais no Continente e Druni, resultando num desconto real de 23% (abaixo do limiar de 25…",
+      "url": "https://www.amazon.es/dp/B0C213881X"
+    },
+    {
+      "ts": 1797269196,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288194",
+      "produto": "Roland GO:Podcast (B0D14LYLYT) - 1 unidade",
+      "promo": 51.98,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por erro de identificação do produto: a evidência de pesquisa e os preços de mercado referem-se ao modelo 'GO:LIVECAST', enquanto a oferta é para o '…",
+      "url": "https://www.amazon.es/dp/B0D14LYLYT"
     }
   ],
   "stage1_usage": {
@@ -27081,7 +27151,9 @@
       1797268558.5056734,
       1797268848.2522295,
       1797268864.5854769,
-      1797268882.3420615
+      1797268882.3420615,
+      1797269138.6722825,
+      1797269191.6366265
     ],
     "gemini-3.1-flash-lite": [
       1797239486.447885,
@@ -27109,7 +27181,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797268244,
+      "ts": 1797269147,
       "reason": "erro 432"
     }
   }
