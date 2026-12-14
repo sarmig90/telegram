@@ -6,11 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286933",
-    "descontosAinanas/181633",
-    "chollometro/90574",
-    "bilbiamtengarsada/286934",
-    "bilbiamtengarsada/286935",
     "bilbiamtengarsada/286936",
     "bilbiamtengarsada/286937",
     "descontosAinanas/181634",
@@ -2005,7 +2000,12 @@
     "bilbiamtengarsada/287904",
     "descontosAinanas/182321",
     "descontosAinanas/182322",
-    "descontosAinanas/182323"
+    "descontosAinanas/182323",
+    "bilbiamtengarsada/287905",
+    "bilbiamtengarsada/287906",
+    "bilbiamtengarsada/287907",
+    "bilbiamtengarsada/287908",
+    "descontosAinanas/182324"
   ],
   "alerted_items": {
     "asin:B0FR9RDLWM": {
@@ -4024,35 +4024,17 @@
     "asin:B0F7ZFWVTC": {
       "ts": 1797236242,
       "price": 38.62
+    },
+    "url:dezcontos.pt/oferta/marshall-major-v-or-auscultado-153639": {
+      "ts": 1797236445,
+      "price": 73.55
+    },
+    "asin:B0DTXGMQTZ": {
+      "ts": 1797236458,
+      "price": 32.83
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "mini",
-        "lanterna",
-        "led",
-        "recarregavel",
-        "t-sun",
-        "11",
-        "modos",
-        "base",
-        "magnetica",
-        "clip",
-        "traseiro",
-        "resistencia"
-      ],
-      "codes": [
-        "ip66"
-      ],
-      "strong_codes": [
-        "ip66"
-      ],
-      "price": 17.27,
-      "ts": 1797149748.8044903,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182110"
-    },
     {
       "tokens": [
         "serum",
@@ -10761,11 +10743,53 @@
       "ts": 1797236242.619847,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182323"
+    },
+    {
+      "tokens": [
+        "marshall",
+        "major",
+        "auscultadores",
+        "bluetooth",
+        "supra-aurais",
+        "fios",
+        "autonomia",
+        "100",
+        "horas"
+      ],
+      "codes": [
+        "100"
+      ],
+      "strong_codes": [],
+      "price": 73.55,
+      "ts": 1797236445.2777905,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287905"
+    },
+    {
+      "tokens": [
+        "duas",
+        "cores",
+        "echo",
+        "show",
+        "11",
+        "suporte",
+        "ajustavel",
+        "branco",
+        "modelos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 32.83,
+      "ts": 1797236458.5582445,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287906"
     }
   ],
   "pending_verify": {},
   "verifier_usage": {
-    "gemini-3.6-flash": [],
+    "gemini-3.6-flash": [
+      1797236552.0725965
+    ],
     "gemini-4-hydrogen": [],
     "gemini-3.5-flash-lite": [],
     "gemini-3-flash-preview": [],
@@ -13948,14 +13972,14 @@
       "2026-12-11": 45,
       "2026-12-12": 45,
       "2026-12-13": 45,
-      "2026-12-14": 14
+      "2026-12-14": 15
     },
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 92
+      "2026-12-14": 95
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20385,37 +20409,25 @@
         "p": 38.62,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "url:dezcontos.pt/oferta/marshall-major-v-or-auscultado-153639": [
+      {
+        "ts": 1797236445,
+        "p": 73.55,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0DTXGMQTZ": [
+      {
+        "ts": 1797236458,
+        "p": 32.83,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797212446,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182304",
-      "produto": "Fairy Spray Poder 3 em 1 Limão, pack de 2 x 500ml (Spray + Recarga)",
-      "promo": 6.73,
-      "market": 8.99,
-      "disc": 25,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o desconto anunciado atingir 25% face ao PVPR, existe apenas 1 preço externo independente validado na evidência, impedindo a classificação de alta co…",
-      "url": "https://www.amazon.es/dp/B0DTTTNPMZ"
-    },
-    {
-      "ts": 1797212749,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182305",
-      "produto": "AIDEA Esponjas de limpeza, Pack de 12 unidades",
-      "promo": 9.14,
-      "market": 13.2,
-      "disc": 31,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um preço promocional de 9,14€ face a 13,20€, mas a ausência de preços de referência em retalhistas independentes na evidência impede uma val…",
-      "url": "https://www.amazon.es/amazonprime?linkCode=sl2&tag=a1n4n45tv-21&linkId=6f3bdf0341ea4307662931d3139ba78a&ref_=as_li_ss_tl&ascsubtag=srctok-62594d3987d6f1e9&btn_type=ss&btn_ref=srctok-62594d3987d6f1e9"
-    },
     {
       "ts": 1797213342,
       "channel": "Descontos AINANAS",
@@ -20584,6 +20596,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A evidência web fornecida não contém preços de retalhistas independentes suficientes para validar o preço de mercado deste modelo específico da Amazon.",
       "url": "https://www.amazon.es/dp/B0F7ZFWVTC"
+    },
+    {
+      "ts": 1797236458,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287906",
+      "produto": "Amazon Suporte ajustável branco para Echo Show 8 e 11 (modelos de 2025)",
+      "promo": 32.83,
+      "market": 40.65,
+      "disc": 19,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A evidência fornecida não contém preços de retalhistas independentes nem histórico de preços verificável para este acessório específico, impossibilitando a val…",
+      "url": "https://www.amazon.es/dp/B0DTXGMQTZ"
+    },
+    {
+      "ts": 1797236566,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287905",
+      "produto": "Marshall Major V Auscultadores Bluetooth supra-aurais (1 unidade)",
+      "promo": 73.55,
+      "market": 86.4,
+      "disc": 15,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "Apesar de o preço de 73,55€ ser um ótimo valor para o modelo, existem lojas alternativas com preços a partir de 80,66€ a 86,40€, fixando o desconto real face a…",
+      "url": "https://www.dezcontos.pt/oferta/marshall-major-v-or-auscultado-153639"
     }
   ],
   "stage1_usage": {
@@ -20594,13 +20632,15 @@
       1797235845.88186,
       1797236155.4890013,
       1797236176.5197399,
-      1797236242.6198087
+      1797236242.6198087,
+      1797236445.2777715,
+      1797236458.558224
     ],
     "gemini-3.1-flash-lite": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797236189,
+      "ts": 1797236449,
       "reason": "erro 432"
     },
     "google_shopping": {
