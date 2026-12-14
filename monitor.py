@@ -870,6 +870,142 @@ def increment_search_usage(state: dict | None, provider: str, count: int = 1) ->
     return get_search_usage_counts(state, provider)
 
 
+def get_local_date_str(cfg: dict | None = None, ref_dt: datetime | None = None) -> str:
+    tz = _get_daily_status_tz(cfg if isinstance(cfg, dict) else {})
+    now_u = ref_dt.astimezone(timezone.utc) if ref_dt is not None else datetime.now(timezone.utc)
+    return now_u.astimezone(tz).strftime("%Y-%m-%d")
+
+
+def prune_channel_activity(
+    raw_activity: dict | None,
+    cfg: dict | None = None,
+) -> dict[str, dict[str, dict[str, int]]]:
+    if not isinstance(raw_activity, dict):
+        return {}
+    tz = _get_daily_status_tz(cfg if isinstance(cfg, dict) else {})
+    now_local = datetime.now(timezone.utc).astimezone(tz)
+    cutoff_str = (now_local - timedelta(days=35)).strftime("%Y-%m-%d")
+    month_prefix = now_local.strftime("%Y-%m-")
+    cleaned: dict[str, dict[str, dict[str, int]]] = {}
+    for slug, days_map in raw_activity.items():
+        s_key = str(slug or "").strip().lstrip("@").lower()
+        if not s_key or not isinstance(days_map, dict):
+            continue
+        kept_days: dict[str, dict[str, int]] = {}
+        for day_k, metrics in days_map.items():
+            day_s = str(day_k).strip()
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", day_s):
+                continue
+            if day_s < cutoff_str and not day_s.startswith(month_prefix):
+                continue
+            if not isinstance(metrics, dict):
+                continue
+            row: dict[str, int] = {}
+            for m_key in ("seen", "evaluated", "published"):
+                try:
+                    val = int(metrics.get(m_key, 0) or 0)
+                except (TypeError, ValueError):
+                    val = 0
+                if val > 0:
+                    row[m_key] = val
+            if row:
+                kept_days[day_s] = row
+        if kept_days:
+            cleaned[s_key] = dict(sorted(kept_days.items()))
+    return cleaned
+
+
+def increment_channel_activity(
+    state: dict | None,
+    channel_slug: str,
+    cfg: dict | None = None,
+    seen: int = 0,
+    evaluated: int = 0,
+    published: int = 0,
+    ref_dt: datetime | None = None,
+) -> None:
+    if not isinstance(state, dict):
+        return
+    s_key = str(channel_slug or "").strip().lstrip("@").lower()
+    if not s_key:
+        return
+    if int(seen) <= 0 and int(evaluated) <= 0 and int(published) <= 0:
+        return
+    act = state.setdefault("channel_activity", {})
+    if not isinstance(act, dict):
+        act = {}
+        state["channel_activity"] = act
+    days_map = act.setdefault(s_key, {})
+    if not isinstance(days_map, dict):
+        days_map = {}
+        act[s_key] = days_map
+    day_s = get_local_date_str(cfg, ref_dt=ref_dt)
+    row = days_map.setdefault(day_s, {})
+    if not isinstance(row, dict):
+        row = {}
+        days_map[day_s] = row
+    if int(seen) > 0:
+        row["seen"] = int(row.get("seen", 0) or 0) + int(seen)
+    if int(evaluated) > 0:
+        row["evaluated"] = int(row.get("evaluated", 0) or 0) + int(evaluated)
+    if int(published) > 0:
+        row["published"] = int(row.get("published", 0) or 0) + int(published)
+
+
+def get_channel_activity_counts(
+    state: dict | None,
+    channel_slug: str,
+    cfg: dict | None = None,
+    ref_dt: datetime | None = None,
+) -> tuple[int, int, int, int]:
+    """Devolve (analisadas_hoje, lidas_hoje, publicadas_hoje, analisadas_mes)."""
+    if not isinstance(state, dict):
+        return 0, 0, 0, 0
+    s_key = str(channel_slug or "").strip().lstrip("@").lower()
+    if not s_key:
+        return 0, 0, 0, 0
+    act = state.get("channel_activity")
+    if not isinstance(act, dict):
+        return 0, 0, 0, 0
+    days_map = act.get(s_key)
+    if not isinstance(days_map, dict):
+        return 0, 0, 0, 0
+    today_str = get_local_date_str(cfg, ref_dt=ref_dt)
+    month_prefix = today_str[:8]
+    today_row = days_map.get(today_str)
+    if not isinstance(today_row, dict):
+        today_row = {}
+    eval_today = int(today_row.get("evaluated", 0) or 0)
+    seen_today = int(today_row.get("seen", 0) or 0)
+    pub_today = int(today_row.get("published", 0) or 0)
+    eval_month = 0
+    for day_k, row in days_map.items():
+        if not isinstance(day_k, str) or not isinstance(row, dict):
+            continue
+        if day_k.startswith(month_prefix) and (ref_dt is None or day_k <= today_str):
+            eval_month += int(row.get("evaluated", 0) or 0)
+    return eval_today, seen_today, pub_today, eval_month
+
+
+def _resolve_cand_channel_slug(cand: dict | None, cfg: dict | None = None) -> str:
+    if not isinstance(cand, dict):
+        return ""
+    explicit = str(cand.get("channel_slug") or "").strip().lstrip("@").lower()
+    if explicit:
+        return explicit
+    pid = str((cand.get("post") or {}).get("id") or "").strip()
+    if "/" in pid:
+        prefix = pid.split("/", 1)[0].strip().lstrip("@").lower()
+        if prefix and prefix != "manual":
+            return prefix
+    ch_name = normalize_text(str(cand.get("channel_name") or ""))
+    if ch_name and isinstance(cfg, dict):
+        for ch_item in get_channels(cfg):
+            if normalize_text(str(ch_item.get("name") or "")) == ch_name:
+                return str(ch_item.get("slug") or "").strip().lstrip("@").lower()
+    return ""
+
+
 def format_provider_usage_badge(provider: str, today_cnt: int, month_cnt: int, cap: int = 0) -> str:
     if today_cnt <= 0 and month_cnt <= 0:
         return ""
@@ -6261,6 +6397,31 @@ def format_status_telegram_html(
             tag = ""
         lines.append(f"• <code>{esc(m)}</code>: {used}/{cap}{tag}")
 
+    channels_list = get_channels(cfg)
+    if channels_list:
+        lines.extend(["", "<b>Publicações por canal (hoje | mês):</b>"])
+        tot_eval = 0
+        tot_seen = 0
+        tot_pub = 0
+        tot_eval_m = 0
+        for ch_item in channels_list:
+            ch_slug = str(ch_item.get("slug") or "").strip().lstrip("@")
+            ch_label = str(ch_item.get("name") or ch_slug).strip()
+            if not ch_slug:
+                continue
+            e_t, s_t, p_t, e_m = get_channel_activity_counts(state, ch_slug, cfg=cfg, ref_dt=ref_dt)
+            tot_eval += e_t
+            tot_seen += s_t
+            tot_pub += p_t
+            tot_eval_m += e_m
+            lines.append(
+                f"• <code>{esc(ch_label)}</code>: {e_t} analisadas ({s_t} lidas, {p_t} pub.) | {e_m} mês"
+            )
+        if len(channels_list) > 1:
+            lines.append(
+                f"• <b>Total</b>: {tot_eval} analisadas ({tot_seen} lidas, {tot_pub} pub.) | {tot_eval_m} mês"
+            )
+
     lines.extend(
         [
             "",
@@ -6620,6 +6781,9 @@ def process_verify_group(
                         send_deal_alert(
                             http, cand, audited, audit_status, used_stage1, run_url, image_cache
                         )
+                        ch_slug_pub = _resolve_cand_channel_slug(cand, cfg)
+                        if ch_slug_pub:
+                            increment_channel_activity(state, ch_slug_pub, cfg=cfg, published=1)
                     if wl_ok and wl_match:
                         send_watchlist_alert(
                             http, cand, audited, wl_match, audit_status, used_stage1, run_url, cfg
@@ -9055,6 +9219,7 @@ def main() -> None:
                 "serpapi_usage": [],
                 "search_usage": {},
                 "search_provider_errors": {},
+                "channel_activity": {},
                 "channel_price_history": {},
                 "dynamic_excludes": [],
                 "watchlist": [],
@@ -9176,6 +9341,7 @@ def main() -> None:
         state["serpapi_usage"] = serpapi_usage
         history_days = int(cfg.get("channel_history_days", DEFAULT_CHANNEL_HISTORY_DAYS) or DEFAULT_CHANNEL_HISTORY_DAYS)
         state["search_usage"] = prune_search_usage(state.get("search_usage"))
+        state["channel_activity"] = prune_channel_activity(state.get("channel_activity"), cfg=cfg)
         state["search_provider_errors"] = prune_search_provider_errors(
             state.get("search_provider_errors"),
             day_start_ts=utc_day_start,
@@ -9296,6 +9462,7 @@ def main() -> None:
                             if not passes_local_filter(post["text"], ch, state.get("dynamic_excludes")):
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
+                                increment_channel_activity(state, slug, cfg=cfg, seen=1)
                                 log.info("[%s] Ignorado (filtro local): %s", ch_name, post["id"])
                                 continue
 
@@ -9305,6 +9472,7 @@ def main() -> None:
                             if is_amazon_brand and not strong_signal and not wl_match:
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
+                                increment_channel_activity(state, slug, cfg=cfg, seen=1)
                                 log.info(
                                     "[%s] Ignorado (marca exclusiva Amazon sem sinal forte): %s",
                                     ch_name,
@@ -9315,6 +9483,7 @@ def main() -> None:
                             if is_excluded_url(post["url"], ch):
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
+                                increment_channel_activity(state, slug, cfg=cfg, seen=1)
                                 log.info("[%s] Ignorado (URL excluído): %s", ch_name, post["id"])
                                 continue
 
@@ -9322,6 +9491,7 @@ def main() -> None:
                             if is_excluded_url(final_url, ch):
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
+                                increment_channel_activity(state, slug, cfg=cfg, seen=1)
                                 log.info("[%s] Ignorado (URL resolvido excluído): %s", ch_name, post["id"])
                                 continue
 
@@ -9334,6 +9504,7 @@ def main() -> None:
                             if alert_blocked:
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
+                                increment_channel_activity(state, slug, cfg=cfg, seen=1)
                                 log.info("[%s] Ignorado (cooldown alerta %s): %s", ch_name, cooldown_key, post["id"])
                                 continue
                             if cooldown_key and cooldown_key in alerted_items and prev_alert_p and post_price:
@@ -9352,6 +9523,7 @@ def main() -> None:
                             if eval_blocked:
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
+                                increment_channel_activity(state, slug, cfg=cfg, seen=1)
                                 log.info("[%s] Ignorado (já avaliado %s): %s", ch_name, cooldown_key, post["id"])
                                 continue
                             if cooldown_key and cooldown_key in evaluated_items and prev_eval_p and post_price:
@@ -9372,6 +9544,7 @@ def main() -> None:
                             if dup_fp:
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
+                                increment_channel_activity(state, slug, cfg=cfg, seen=1)
                                 if cooldown_key:
                                     state["evaluated_items"][cooldown_key] = make_cooldown_entry(time.time(), post_price)
                                 log.info(
@@ -9445,6 +9618,7 @@ def main() -> None:
                                     continue
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
+                                increment_channel_activity(state, slug, cfg=cfg, seen=1)
                                 if cooldown_key:
                                     state["evaluated_items"][cooldown_key] = make_cooldown_entry(time.time(), post_price)
                                 if len(fp.get("tokens", [])) >= 3:
@@ -9498,6 +9672,7 @@ def main() -> None:
 
                             state["seen_ids"].append(post["id"])
                             seen_set.add(post["id"])
+                            increment_channel_activity(state, slug, cfg=cfg, seen=1, evaluated=1)
                             if cooldown_key:
                                 state["evaluated_items"][cooldown_key] = make_cooldown_entry(time.time(), eff_price)
                             if len(fp.get("tokens", [])) >= 3:
@@ -9560,6 +9735,7 @@ def main() -> None:
                             if stage1_ok:
                                 cand = {
                                     "channel_name": ch_name,
+                                    "channel_slug": slug,
                                     "stage1_model": used_model,
                                     "strong_signal": strong_signal,
                                     "is_amazon_brand": is_amazon_brand,
@@ -9632,6 +9808,7 @@ def main() -> None:
                                             send_deal_alert(
                                                 http, cand, verdict, f"Etapa 1 ({used_model})", used_model, run_url, image_cache
                                             )
+                                            increment_channel_activity(state, slug, cfg=cfg, published=1)
                                         if wl_match and should_notify_watchlist(verdict, wl_match, cfg):
                                             send_watchlist_alert(
                                                 http, cand, verdict, wl_match, f"Etapa 1 ({used_model})", used_model, run_url, cfg
