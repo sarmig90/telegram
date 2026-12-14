@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286967",
-    "bilbiamtengarsada/286968",
-    "bilbiamtengarsada/286969",
     "bilbiamtengarsada/286970",
     "bilbiamtengarsada/286971",
     "bilbiamtengarsada/286972",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/287937",
     "bilbiamtengarsada/287938",
     "bilbiamtengarsada/287939",
-    "bilbiamtengarsada/287940"
+    "bilbiamtengarsada/287940",
+    "bilbiamtengarsada/287941",
+    "bilbiamtengarsada/287942",
+    "bilbiamtengarsada/287943"
   ],
   "alerted_items": {
     "asin:B079BNC8DZ": {
@@ -4169,6 +4169,10 @@
     "asin:B0B89SNLMG": {
       "ts": 1797238592,
       "price": 20.84
+    },
+    "asin:B0GF8673QX": {
+      "ts": 1797238878,
+      "price": 15.14
     }
   },
   "evaluated_fingerprints": [
@@ -11351,6 +11355,22 @@
       "ts": 1797238592.8625648,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287940"
+    },
+    {
+      "tokens": [
+        "grifema",
+        "adaptador",
+        "viagem",
+        "universal",
+        "usb-c",
+        "20"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 15.14,
+      "ts": 1797238878.519777,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287943"
     }
   ],
   "pending_verify": {},
@@ -14840,26 +14860,29 @@
     }
   ],
   "tg_update_offset": 162590756,
-  "serpapi_usage": [],
+  "serpapi_usage": [
+    1797238875.8088682
+  ],
   "search_usage": {
     "exa": {
       "2026-12-10": 89,
       "2026-12-11": 45,
       "2026-12-12": 45,
       "2026-12-13": 45,
-      "2026-12-14": 21
+      "2026-12-14": 22
     },
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 144
+      "2026-12-14": 145
     },
     "google_shopping": {
       "2026-12-11": 8,
       "2026-12-12": 8,
-      "2026-12-13": 8
+      "2026-12-13": 8,
+      "2026-12-14": 1
     },
     "ddgs": {
       "2026-12-11": 111,
@@ -14869,7 +14892,7 @@
     },
     "tinyfetch": {
       "2026-12-13": 194,
-      "2026-12-14": 48
+      "2026-12-14": 50
     },
     "vinted": {
       "2026-12-13": 6
@@ -21504,24 +21527,18 @@
         "p": 20.84,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GF8673QX": [
+      {
+        "ts": 1797238878,
+        "p": 15.14,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797236566,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287905",
-      "produto": "Marshall Major V Auscultadores Bluetooth supra-aurais (1 unidade)",
-      "promo": 73.55,
-      "market": 86.4,
-      "disc": 15,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Apesar de o preço de 73,55€ ser um ótimo valor para o modelo, existem lojas alternativas com preços a partir de 80,66€ a 86,40€, fixando o desconto real face a…",
-      "url": "https://www.dezcontos.pt/oferta/marshall-major-v-or-auscultado-153639"
-    },
     {
       "ts": 1797236734,
       "channel": "Dezcontos.pt",
@@ -21703,6 +21720,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar de o desconto aparente face ao preço riscado ser de 23%, a ausência de preços de mercado concorrentes na evidência obriga a uma classificação de confian…",
       "url": "https://www.amazon.es/dp/B0B89SNLMG"
+    },
+    {
+      "ts": 1797238878,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287943",
+      "produto": "GRIFEMA Adaptador de viagem universal 5 em 1 com USB-C de 20 W",
+      "promo": 15.14,
+      "market": 18.29,
+      "disc": 17,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O produto encontra-se a 15.14 EUR na Amazon.es, face a um preço habitual de mercado de 18.29 EUR, o que representa um desconto real de 17% (abaixo do limiar de…",
+      "url": "https://www.amazon.es/dp/B0GF8673QX"
     }
   ],
   "stage1_usage": {
@@ -21745,18 +21775,15 @@
       1797238250.8473732,
       1797238557.1764274,
       1797238579.3015792,
-      1797238592.862543
+      1797238592.862543,
+      1797238878.519757
     ],
     "gemini-3.1-flash-lite": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797238246,
+      "ts": 1797238870,
       "reason": "erro 432"
-    },
-    "google_shopping": {
-      "ts": 1797207941,
-      "reason": "Google hasn't returned any results for t"
     }
   }
 }
