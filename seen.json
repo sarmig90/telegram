@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181723",
-    "descontosAinanas/181724",
     "descontosAinanas/181725",
     "bilbiamtengarsada/287084",
     "portugalgeek/305022",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/182373",
     "chollometro/90708",
     "bilbiamtengarsada/288072",
-    "descontosAinanas/182374"
+    "descontosAinanas/182374",
+    "descontosAinanas/182375",
+    "descontosAinanas/182376"
   ],
   "alerted_items": {
     "asin:B0GY89KMYB": {
@@ -4527,6 +4527,10 @@
     "asin:B07JLFJKPQ": {
       "ts": 1797251463,
       "price": 33.17
+    },
+    "asin:B0FQP2W4Z4": {
+      "ts": 1797252075,
+      "price": 770.53
     }
   },
   "evaluated_fingerprints": [
@@ -12802,6 +12806,25 @@
       "ts": 1797251463.6226323,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288072"
+    },
+    {
+      "tokens": [
+        "super",
+        "compra",
+        "tv",
+        "lg",
+        "oled",
+        "evo",
+        "c5",
+        "48",
+        "polegadas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 770.53,
+      "ts": 1797252075.506602,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182376"
     }
   ],
   "pending_verify": {},
@@ -16632,7 +16655,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 397
+      "2026-12-14": 398
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16648,7 +16671,7 @@
     },
     "tinyfetch": {
       "2026-12-13": 194,
-      "2026-12-14": 141
+      "2026-12-14": 144
     },
     "vinted": {
       "2026-12-13": 6
@@ -19762,6 +19785,11 @@
     "asin:B0FQP2W4Z4": [
       {
         "ts": 1797100285,
+        "p": 770.53,
+        "ch": "Descontos AINANAS"
+      },
+      {
+        "ts": 1797252075,
         "p": 770.53,
         "ch": "Descontos AINANAS"
       }
@@ -24400,19 +24428,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1797249098,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288049",
-      "produto": "Calvin Klein Euphoria Bold Elixir Perfume Intenso Mulher, 100 ml",
-      "promo": 43.53,
-      "market": 71.14,
-      "disc": 39,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado face ao preço riscado, faltam fontes externas de retalhistas independentes na evidência de pesquisa para confirmar de forma rigoro…",
-      "url": "https://www.amazon.es/dp/B0FXMNMTL2"
-    },
-    {
       "ts": 1797249133,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182364",
@@ -24593,6 +24608,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 33,17 € fica abaixo da média dos retalhistas independentes verificados (cerca de 45,60 €), garantindo um desconto real superior a 25%. […",
       "url": "https://www.amazon.es/dp/B07JLFJKPQ"
+    },
+    {
+      "ts": 1797252080,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182376",
+      "produto": "TV LG OLED evo C5 48 polegadas (OLED48C5ELB.AEU)",
+      "promo": 770.53,
+      "market": 754.49,
+      "disc": -2,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 770,53€ é superior à mediana dos preços praticados por retalhistas independentes no mercado (754,49€), pelo que não constitui um descont…",
+      "url": "https://www.amazon.es/dp/B0FQP2W4Z4"
     }
   ],
   "stage1_usage": {
@@ -24787,7 +24815,8 @@
       1797250696.0460317,
       1797250894.95615,
       1797251145.0163214,
-      1797251463.622614
+      1797251463.622614,
+      1797252075.50658
     ],
     "gemini-3.1-flash-lite": [
       1797239486.447885,
