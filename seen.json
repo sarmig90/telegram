@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90575",
-    "bilbiamtengarsada/286962",
     "bilbiamtengarsada/286963",
     "bilbiamtengarsada/286964",
     "bilbiamtengarsada/286965",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/287934",
     "descontosAinanas/182329",
     "descontosAinanas/182330",
-    "chollometro/90699"
+    "chollometro/90699",
+    "bilbiamtengarsada/287935",
+    "bilbiamtengarsada/287936"
   ],
   "alerted_items": {
     "asin:B0DGQTHX28": {
@@ -2691,6 +2691,10 @@
     "asin:B0DSY4654X": {
       "ts": 1797238077,
       "price": 23.18
+    },
+    "asin:B0HFZZHT9P": {
+      "ts": 1797238260,
+      "price": 50.41
     }
   },
   "evaluated_items": {
@@ -2705,10 +2709,6 @@
     "asin:B0HBNCPYPV": {
       "ts": 1797161178,
       "price": 16.25
-    },
-    "asin:B0FDWV4M4G": {
-      "ts": 1797151550,
-      "price": 13.45
     },
     "asin:B0DGQTHX28": {
       "ts": 1797151855,
@@ -4157,29 +4157,13 @@
     "asin:B0DHGG9VK7": {
       "ts": 1797238051,
       "price": 17.42
+    },
+    "asin:B0HFZZHT9P": {
+      "ts": 1797238250,
+      "price": 50.41
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "best",
-        "seller",
-        "organizador",
-        "lava-loica",
-        "makenrry",
-        "suporte",
-        "esponja",
-        "bandeja",
-        "autodrenante",
-        "barra"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 13.45,
-      "ts": 1797151550.7635074,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182124"
-    },
     {
       "tokens": [
         "oleo",
@@ -11292,6 +11276,32 @@
       "ts": 1797238051.4907117,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182330"
+    },
+    {
+      "tokens": [
+        "philips",
+        "serie",
+        "9000",
+        "hc9721/15",
+        "maquina",
+        "cortar",
+        "cabelo",
+        "28",
+        "posicoes",
+        "comprimento"
+      ],
+      "codes": [
+        "9000",
+        "hc9721/15"
+      ],
+      "strong_codes": [
+        "9000",
+        "hc9721/15"
+      ],
+      "price": 50.41,
+      "ts": 1797238250.8473926,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287936"
     }
   ],
   "pending_verify": {},
@@ -11303,7 +11313,8 @@
     ],
     "gemini-4-hydrogen": [
       1797237396.3202827,
-      1797238062.467596
+      1797238062.467596,
+      1797238252.963036
     ],
     "gemini-3.5-flash-lite": [],
     "gemini-3-flash-preview": [],
@@ -14753,6 +14764,30 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182329",
       "produto": "Calças de ganga Calvin Klein Slim Fit para homem"
+    },
+    {
+      "tokens": [
+        "philips",
+        "serie",
+        "9000",
+        "hc9721/15",
+        "maquina",
+        "cortar",
+        "cabelo"
+      ],
+      "codes": [
+        "9000",
+        "hc9721/15"
+      ],
+      "strong_codes": [
+        "9000",
+        "hc9721/15"
+      ],
+      "price": 50.41,
+      "ts": 1797238260.797717,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287936",
+      "produto": "Philips Série 9000 HC9721/15 Máquina de cortar cabelo (1 un.)"
     }
   ],
   "tg_update_offset": 162590756,
@@ -14763,14 +14798,14 @@
       "2026-12-11": 45,
       "2026-12-12": 45,
       "2026-12-13": 45,
-      "2026-12-14": 20
+      "2026-12-14": 21
     },
     "tinysearch": {
       "2026-12-10": 186,
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 138
+      "2026-12-14": 140
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21392,6 +21427,13 @@
         "p": 17.42,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0HFZZHT9P": [
+      {
+        "ts": 1797238250,
+        "p": 50.41,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -21629,13 +21671,14 @@
       1797238014.3831594,
       1797238025.44684,
       1797238035.5178423,
-      1797238051.490696
+      1797238051.490696,
+      1797238250.8473732
     ],
     "gemini-3.1-flash-lite": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797237971,
+      "ts": 1797238246,
       "reason": "erro 432"
     },
     "google_shopping": {
