@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90592",
     "bilbiamtengarsada/287091",
     "bilbiamtengarsada/287092",
     "bilbiamtengarsada/287093",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/288127",
     "bilbiamtengarsada/288128",
     "bilbiamtengarsada/288129",
-    "bilbiamtengarsada/288130"
+    "bilbiamtengarsada/288130",
+    "bilbiamtengarsada/288131"
   ],
   "alerted_items": {
     "asin:B07TY24376": {
@@ -4699,6 +4699,10 @@
     "asin:B0BZ56KRRJ": {
       "ts": 1797256609,
       "price": 202.29
+    },
+    "asin:B08YP1LPF5": {
+      "ts": 1797256871,
+      "price": 21.43
     }
   },
   "evaluated_fingerprints": [
@@ -13597,6 +13601,26 @@
       "ts": 1797256609.5964541,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288130"
+    },
+    {
+      "tokens": [
+        "healthy",
+        "fusion",
+        "whey",
+        "protein",
+        "proteina",
+        "colagenio",
+        "magnesio",
+        "vitamina",
+        "b6",
+        "sabor"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 21.43,
+      "ts": 1797256871.6241016,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288131"
     }
   ],
   "pending_verify": {},
@@ -17656,7 +17680,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 484
+      "2026-12-14": 485
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25752,24 +25776,18 @@
         "p": 202.29,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B08YP1LPF5": [
+      {
+        "ts": 1797256871,
+        "p": 21.43,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797254061,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288100",
-      "produto": "DAHTEC Aquecedor a Gás 30 kW (1 unidade)",
-      "promo": 101.65,
-      "market": 151.46,
-      "disc": 33,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado porque as fontes de mercado referem-se a modelos equivalentes de outras marcas (Unicraft, Ravvire) e não ao modelo exato DAHTEC, impossibilitando a v…",
-      "url": "https://www.amazon.es/dp/B0FG7S318N"
-    },
     {
       "ts": 1797254145,
       "channel": "Dezcontos.pt",
@@ -25951,6 +25969,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de fontes independentes suficientes (apenas 1 retalhista) e ausência de histórico de preço verificado na Amazon, violando a regra de cetici…",
       "url": "https://www.amazon.es/dp/B0HGXC9GQP"
+    },
+    {
+      "ts": 1797256871,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288131",
+      "produto": "Healthy Fusion Whey Protein Baunilha 1 kg",
+      "promo": 21.43,
+      "market": 23.0,
+      "disc": 7,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O produto apresenta apenas uma fonte externa de preço na evidência (23,00 EUR), resultando num desconto real inferior a 25% face à oferta (21,43 EUR).",
+      "url": "https://www.amazon.es/dp/B08YP1LPF5"
     }
   ],
   "stage1_usage": {
@@ -26190,7 +26221,8 @@
       1797256546.855993,
       1797256563.1651192,
       1797256587.0251987,
-      1797256609.5964365
+      1797256609.5964365,
+      1797256871.6240816
     ],
     "gemini-3.1-flash-lite": [
       1797239486.447885,
