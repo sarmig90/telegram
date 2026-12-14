@@ -193,6 +193,10 @@ jobs:
           loc_off = int(loc.get("tg_update_offset", 0) or 0)
           merged["tg_update_offset"] = max(rem_off, loc_off)
 
+          rem_ds = str(rem.get("last_daily_status_date") or "").strip()
+          loc_ds = str(loc.get("last_daily_status_date") or "").strip()
+          merged["last_daily_status_date"] = max(rem_ds, loc_ds)
+
           if loc_off >= rem_off:
               if isinstance(loc.get("dynamic_excludes"), list):
                   merged["dynamic_excludes"] = loc["dynamic_excludes"][:100]
