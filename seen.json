@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/286928",
     "bilbiamtengarsada/286929",
     "bilbiamtengarsada/286930",
     "bilbiamtengarsada/286931",
@@ -2005,7 +2004,8 @@
     "chollometro/90698",
     "descontosAinanas/182317",
     "descontosAinanas/182318",
-    "descontosAinanas/182319"
+    "descontosAinanas/182319",
+    "descontosAinanas/182320"
   ],
   "alerted_items": {
     "asin:B0FR9RDLWM": {
@@ -4012,6 +4012,10 @@
     "asin:B0CZXX465Z": {
       "ts": 1797235560,
       "price": 225.99
+    },
+    "asin:B0D7VWWQFV": {
+      "ts": 1797235845,
+      "price": 30.8
     }
   },
   "evaluated_fingerprints": [
@@ -10666,6 +10670,31 @@
       "ts": 1797235560.6065297,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182319"
+    },
+    {
+      "tokens": [
+        "escova",
+        "eletrica",
+        "rotativa",
+        "fydee",
+        "cabecas",
+        "substituiveis",
+        "impermeavel",
+        "ipx7",
+        "cabo",
+        "extensivel",
+        "24"
+      ],
+      "codes": [
+        "ipx7"
+      ],
+      "strong_codes": [
+        "ipx7"
+      ],
+      "price": 30.8,
+      "ts": 1797235845.881879,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182320"
     }
   ],
   "pending_verify": {},
@@ -13860,7 +13889,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 87
+      "2026-12-14": 88
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20262,24 +20291,18 @@
         "p": 225.99,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0D7VWWQFV": [
+      {
+        "ts": 1797235845,
+        "p": 30.8,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797210683,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287892",
-      "produto": "PUMA Phase 091173 | Bolsa tiracolo desportiva azul-marinho (1 unidade)",
-      "promo": 9.75,
-      "market": 14.9,
-      "disc": 35,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de fontes independentes suficientes. A regra exige >= 2 retalhistas independentes para dispensar o histórico de preço Amazon, mas a evidênc…",
-      "url": "https://www.amazon.es/dp/B0D5CBWPP5"
-    },
     {
       "ts": 1797211270,
       "channel": "Dezcontos.pt",
@@ -20461,13 +20484,27 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 225,99€ representa um desconto real de cerca de 16% face ao PVP habitual de 269,99€ praticado pela marca, ficando ligeiramente abaixo do…",
       "url": "https://www.amazon.es/dp/B0CZXX465Z"
+    },
+    {
+      "ts": 1797235845,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182320",
+      "produto": "FYDEE Escova elétrica rotativa com 7 cabeças e cabo extensível",
+      "promo": 30.8,
+      "market": 40.63,
+      "disc": 24,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 24% face ao preço anterior na Amazon, mas a ausência de preços em retalhistas independentes na evidência impede uma validação…",
+      "url": "https://www.amazon.es/dp/B0D7VWWQFV"
     }
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
       1797235287.99662,
       1797235548.6060498,
-      1797235560.6065075
+      1797235560.6065075,
+      1797235845.88186
     ],
     "gemini-3.1-flash-lite": []
   },
