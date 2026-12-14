@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287094",
-    "portugalgeek/305086",
     "portugalgeek/305087",
     "portugalgeek/305088",
     "portugalgeek/305089",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/288139",
     "descontosAinanas/182386",
     "descontosAinanas/182387",
-    "descontosAinanas/182388"
+    "descontosAinanas/182388",
+    "bilbiamtengarsada/288140",
+    "bilbiamtengarsada/288141"
   ],
   "alerted_items": {
     "asin:B08CSD198N": {
@@ -4709,6 +4709,14 @@
     "asin:B0FM8LZ89W": {
       "ts": 1797258066,
       "price": 111.81
+    },
+    "asin:B0BV29JJ83": {
+      "ts": 1797258351,
+      "price": 234.39
+    },
+    "asin:B0DBLV32BB": {
+      "ts": 1797258379,
+      "price": 4.98
     }
   },
   "evaluated_fingerprints": [
@@ -13664,6 +13672,52 @@
       "ts": 1797258064.9726157,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288139"
+    },
+    {
+      "tokens": [
+        "hisense",
+        "hs622e10w",
+        "maquina",
+        "lavar",
+        "loica",
+        "60",
+        "cm",
+        "livre",
+        "instalacao",
+        "13",
+        "servicos",
+        "classe"
+      ],
+      "codes": [
+        "hs622e10w"
+      ],
+      "strong_codes": [
+        "hs622e10w"
+      ],
+      "price": 234.39,
+      "ts": 1797258351.1778147,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288140"
+    },
+    {
+      "tokens": [
+        "wizarding",
+        "world",
+        "harry",
+        "potter",
+        "micro",
+        "magical",
+        "moments",
+        "ano",
+        "conjunto",
+        "figuras"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 4.98,
+      "ts": 1797258379.539931,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288141"
     }
   ],
   "pending_verify": {},
@@ -13764,7 +13818,8 @@
       1797256257.4072776,
       1797256620.9726653,
       1797257561.1142004,
-      1797257819.351598
+      1797257819.351598,
+      1797258383.0554516
     ],
     "groq:openai/gpt-oss-20b": [
       1797209498.465148,
@@ -17692,7 +17747,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 502
+      "2026-12-14": 505
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17704,11 +17759,11 @@
       "2026-12-11": 111,
       "2026-12-12": 34,
       "2026-12-13": 66,
-      "2026-12-14": 40
+      "2026-12-14": 42
     },
     "tinyfetch": {
       "2026-12-13": 194,
-      "2026-12-14": 221
+      "2026-12-14": 223
     },
     "vinted": {
       "2026-12-13": 6,
@@ -25858,37 +25913,25 @@
         "p": 40.66,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0BV29JJ83": [
+      {
+        "ts": 1797258351,
+        "p": 234.39,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0DBLV32BB": [
+      {
+        "ts": 1797258379,
+        "p": 4.98,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797255070,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288115",
-      "produto": "Cecotec Máquina de lavar roupa Bolero Dresscode 7150 Inverter A, 7 kg, 1400 rpm",
-      "promo": 247.83,
-      "market": 259.0,
-      "disc": 4,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 247,83 € está muito próximo do valor praticado habitualmente pela própria marca (249,00 €), traduzindo-se num desconto real inferior a 5…",
-      "url": "https://www.amazon.es/dp/B0BQ1VD7X2"
-    },
-    {
-      "ts": 1797255652,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288120",
-      "produto": "Black+Decker KR1102K-QS | Berbequim com percussão de 1100 W e 2 velocidades, com mala e a…",
-      "promo": 85.19,
-      "market": 105.34,
-      "disc": 19,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A evidência web não apresenta preços concretos em lojas independentes para o modelo exato, impedindo uma validação rigorosa de mercado.",
-      "url": "https://www.amazon.es/dp/B006QVQ768"
-    },
     {
       "ts": 1797255681,
       "channel": "Dezcontos.pt",
@@ -26057,6 +26100,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto anunciado de 56%, a falta de retalhistas independentes ou histórico de preços verificado na evidência impede a validação rigorosa do preço d…",
       "url": "https://www.amazon.es/dp/B0G2BZFMBT"
+    },
+    {
+      "ts": 1797258379,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288141",
+      "produto": "Spin Master Wizarding World Harry Potter Micro Magical Moments Ano 4 (Harry, Hermione e R…",
+      "promo": 4.98,
+      "market": 6.41,
+      "disc": 22,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 4,98 € apresenta um desconto de cerca de 22% face ao valor anterior na Amazon (6,41 €), mas a ausência de preços concorrentes externos s…",
+      "url": "https://www.amazon.es/dp/B0DBLV32BB"
+    },
+    {
+      "ts": 1797258384,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288140",
+      "produto": "Hisense HS622E10W Máquina de lavar loiça 60 cm 13 serviços Branco (1 unidade)",
+      "promo": 234.39,
+      "market": 307.0,
+      "disc": 24,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real de 24% face à mediana de mercado (307.00 EUR) não atinge o limiar de 25% exigido para aprovação automática, apesar de o preço ser competitivo e…",
+      "url": "https://www.amazon.es/dp/B0BV29JJ83"
     }
   ],
   "stage1_usage": {
@@ -26303,7 +26372,9 @@
       1797257747.25187,
       1797257780.256569,
       1797257817.6014352,
-      1797258064.972594
+      1797258064.972594,
+      1797258351.1777961,
+      1797258379.5399086
     ],
     "gemini-3.1-flash-lite": [
       1797239486.447885,
@@ -26328,7 +26399,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797258055,
+      "ts": 1797258358,
       "reason": "erro 432"
     }
   }
