@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287118",
     "bilbiamtengarsada/287119",
     "bilbiamtengarsada/287120",
     "bilbiamtengarsada/287121",
@@ -2005,7 +2004,8 @@
     "chollometro/90722",
     "bilbiamtengarsada/288214",
     "bilbiamtengarsada/288215",
-    "descontosAinanas/182434"
+    "descontosAinanas/182434",
+    "descontosAinanas/182435"
   ],
   "alerted_items": {
     "asin:B0GPXHKH4M": {
@@ -4884,6 +4884,10 @@
     "asin:B0HG6ZTKQV": {
       "ts": 1797271595,
       "price": 252.03
+    },
+    "asin:B0B462FXCY": {
+      "ts": 1797271847,
+      "price": 7.11
     }
   },
   "evaluated_fingerprints": [
@@ -14708,6 +14712,26 @@
       "ts": 1797271595.5714967,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288215"
+    },
+    {
+      "tokens": [
+        "caneca",
+        "super",
+        "mario",
+        "325ml",
+        "caixa",
+        "luigi",
+        "peach",
+        "yoshi"
+      ],
+      "codes": [
+        "325ml"
+      ],
+      "strong_codes": [],
+      "price": 7.11,
+      "ts": 1797271847.5168335,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182435"
     }
   ],
   "pending_verify": {},
@@ -18792,7 +18816,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 643
+      "2026-12-14": 644
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27558,24 +27582,18 @@
         "p": 252.03,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0B462FXCY": [
+      {
+        "ts": 1797271847,
+        "p": 7.11,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797269746,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288200",
-      "produto": "Mattel, Barbie Signature Ken Boas Festas 2026 Boneco colecionável loiro (1 unidade)",
-      "promo": 35.78,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de fontes independentes válidas para o modelo específico 'Ken Boas Festas 2026'. As evidências de preço referem-se a bonecas Barbie ou a um…",
-      "url": "https://www.amazon.es/dp/B0G3XCM5SR"
-    },
     {
       "ts": 1797270065,
       "channel": "Dezcontos.pt",
@@ -27757,6 +27775,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por erro factual grave: a evidência de pesquisa apresenta preços para o HP OMEN 34c G2 (165Hz/180Hz), não para o G3 (200Hz) indicado na oferta. A com…",
       "url": "https://www.amazon.es/dp/B0HG6ZTKQV"
+    },
+    {
+      "ts": 1797271847,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182435",
+      "produto": "Stor Caneca Cerâmica Super Mario 325ml",
+      "promo": 7.11,
+      "market": 8.99,
+      "disc": 21,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 7,11€ fica ligeiramente acima do valor mais baixo encontrado no mercado (6,99€), não atingindo o desconto mínimo de 25% face à mediana.",
+      "url": "https://www.amazon.es/dp/B0B462FXCY"
     }
   ],
   "stage1_usage": {
@@ -28089,7 +28120,8 @@
       1797271382.771133,
       1797271412.4266574,
       1797271576.6014743,
-      1797271595.5714724
+      1797271595.5714724,
+      1797271847.5168114
     ],
     "gemini-3.1-flash-lite": [
       1797239486.447885,
