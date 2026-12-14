@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/305162",
     "descontosAinanas/181741",
     "bilbiamtengarsada/287113",
     "bilbiamtengarsada/287114",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/288196",
     "bilbiamtengarsada/288197",
     "bilbiamtengarsada/288198",
-    "bilbiamtengarsada/288199"
+    "bilbiamtengarsada/288199",
+    "bilbiamtengarsada/288200"
   ],
   "alerted_items": {
     "asin:B0GPXHKH4M": {
@@ -4785,6 +4785,10 @@
     "asin:B09BZWZS6S": {
       "ts": 1797269533,
       "price": 142.3
+    },
+    "asin:B0G3XCM5SR": {
+      "ts": 1797269742,
+      "price": 35.78
     }
   },
   "evaluated_fingerprints": [
@@ -14193,6 +14197,27 @@
       "ts": 1797269533.5167267,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288199"
+    },
+    {
+      "tokens": [
+        "barbie",
+        "signature",
+        "ken",
+        "boas",
+        "festas",
+        "2026",
+        "boneco",
+        "colecionavel",
+        "loiro"
+      ],
+      "codes": [
+        "2026"
+      ],
+      "strong_codes": [],
+      "price": 35.78,
+      "ts": 1797269742.7139554,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288200"
     }
   ],
   "pending_verify": {},
@@ -14317,7 +14342,8 @@
       1797268562.7801778,
       1797268886.1307507,
       1797269195.1647618,
-      1797269547.6371806
+      1797269547.6371806,
+      1797269745.9379303
     ],
     "groq:openai/gpt-oss-20b": [
       1797209498.465148,
@@ -18171,7 +18197,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 611
+      "2026-12-14": 613
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26797,24 +26823,18 @@
         "p": 142.3,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0G3XCM5SR": [
+      {
+        "ts": 1797269742,
+        "p": 35.78,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797267056,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288179",
-      "produto": "Runpeak Massajador elétrico de pés sem fios 3 em 1 (1 un.)",
-      "promo": 12.6,
-      "market": 24.58,
-      "disc": 49,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O massajador de pés Runpeak desce para 12,60 EUR, representando um desconto real de 49% face à média recente de 24,58 EUR. [Bloqueado Python: Amazon é a única…",
-      "url": "https://www.amazon.es/dp/B0H256WTBR"
-    },
     {
       "ts": 1797267071,
       "channel": "Dezcontos.pt",
@@ -26996,6 +27016,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O produto encontra-se a 142,30 € face a uma mediana de mercado de 174,60 €, traduzindo-se num desconto real de 19%, o que não atinge o limiar de 25% necessário…",
       "url": "https://www.amazon.es/dp/B09BZWZS6S"
+    },
+    {
+      "ts": 1797269746,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288200",
+      "produto": "Mattel, Barbie Signature Ken Boas Festas 2026 Boneco colecionável loiro (1 unidade)",
+      "promo": 35.78,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes válidas para o modelo específico 'Ken Boas Festas 2026'. As evidências de preço referem-se a bonecas Barbie ou a um…",
+      "url": "https://www.amazon.es/dp/B0G3XCM5SR"
     }
   ],
   "stage1_usage": {
@@ -27307,7 +27340,8 @@
       1797269472.2967153,
       1797269494.3593514,
       1797269508.587618,
-      1797269533.5167081
+      1797269533.5167081,
+      1797269742.7139342
     ],
     "gemini-3.1-flash-lite": [
       1797239486.447885,
