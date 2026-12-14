@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181621",
-    "descontosAinanas/181622",
     "descontosAinanas/181623",
     "descontosAinanas/181624",
     "descontosAinanas/181625",
@@ -2005,13 +2003,11 @@
     "bilbiamtengarsada/287898",
     "bilbiamtengarsada/287899",
     "bilbiamtengarsada/287900",
-    "bilbiamtengarsada/287901"
+    "bilbiamtengarsada/287901",
+    "bilbiamtengarsada/287903",
+    "descontosAinanas/182303"
   ],
   "alerted_items": {
-    "asin:B0DT479KZG": {
-      "ts": 1797125187,
-      "price": 28.96
-    },
     "asin:B0CSPNWRR9": {
       "ts": 1797147949,
       "price": 37.43
@@ -2677,10 +2673,6 @@
     "asin:B0HBNCPYPV": {
       "ts": 1797161178,
       "price": 16.25
-    },
-    "asin:B0DT479KZG": {
-      "ts": 1797125182,
-      "price": 28.96
     },
     "asin:B0CGZ3DY44": {
       "ts": 1797144654,
@@ -4020,28 +4012,17 @@
     "asin:B0B21RT4SP": {
       "ts": 1797211601,
       "price": 159.69
+    },
+    "asin:B0FMRY5WXG": {
+      "ts": 1797211915,
+      "price": 7.9
+    },
+    "asin:B0D7N6YJ7M": {
+      "ts": 1797212023,
+      "price": 15.65
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "maquina",
-        "barbear",
-        "gillettelabs",
-        "recargas",
-        "barra",
-        "esfoliante",
-        "integrada",
-        "estojo",
-        "viagem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 28.96,
-      "ts": 1797125182.3914137,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182093"
-    },
     {
       "tokens": [
         "cadeira",
@@ -10597,6 +10578,44 @@
       "ts": 1797211601.5237768,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/287901"
+    },
+    {
+      "tokens": [
+        "stock",
+        "disney",
+        "lilo",
+        "stitch",
+        "mochila",
+        "infantil",
+        "3d",
+        "capacidade"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.9,
+      "ts": 1797211915.150046,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287903"
+    },
+    {
+      "tokens": [
+        "blocos",
+        "construcao",
+        "melissa",
+        "doug",
+        "blockables",
+        "quinta",
+        "56",
+        "pecas",
+        "criares",
+        "animais"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 15.65,
+      "ts": 1797212023.2968497,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182303"
     }
   ],
   "pending_verify": {},
@@ -10686,25 +10705,6 @@
     "groq:openai/gpt-oss-120b": 1797209494.0870192
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "gillette",
-        "labs",
-        "maquina",
-        "barbear",
-        "recargas",
-        "estojo",
-        "viagem",
-        "suporte"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 28.96,
-      "ts": 1797125187.0472019,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182093",
-      "produto": "Gillette Labs Máquina de Barbear com 5 recargas, estojo de viagem e suporte"
-    },
     {
       "tokens": [
         "columbia",
@@ -13915,7 +13915,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 62
+      "2026-12-14": 65
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13930,7 +13930,7 @@
     },
     "tinyfetch": {
       "2026-12-13": 194,
-      "2026-12-14": 14
+      "2026-12-14": 16
     },
     "vinted": {
       "2026-12-13": 6
@@ -20218,37 +20218,25 @@
         "p": 159.69,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FMRY5WXG": [
+      {
+        "ts": 1797211915,
+        "p": 7.9,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0D7N6YJ7M": [
+      {
+        "ts": 1797212023,
+        "p": 15.65,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797207946,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287869",
-      "produto": "Mattel Barbie Cutie Reveal - Boneca de gatinha roxa com acessórios, série Cuddly (1 unida…",
-      "promo": 19.62,
-      "market": 35.57,
-      "disc": 45,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do preço promocional de 19,62 € apresentar um forte desconto face ao preço riscado de 35,57 €, a evidência web não fornece retalhistas independentes ou…",
-      "url": "https://www.amazon.es/dp/B0FGFPG8D9"
-    },
-    {
-      "ts": 1797207958,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287870",
-      "produto": "Ubisoft Rayman Legends Retold (Nintendo Switch 2)",
-      "promo": 31.01,
-      "market": 37.4,
-      "disc": 17,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 31,01€ na Amazon.es bate o mínimo atual de mercado de 36,90€, estabelecendo um novo mínimo histórico real com um desconto de 16%. [Bloqu…",
-      "url": "https://www.amazon.es/dp/B0H3P88ZNY"
-    },
     {
       "ts": 1797208250,
       "channel": "Dezcontos.pt",
@@ -20417,6 +20405,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar de o post indicar um desconto de 25% face ao preço anterior de 60,98€, a evidência de pesquisa web não contém pelo menos 2 retalhistas independentes com…",
       "url": "https://www.amazon.es/dp/B0H29TTQWT"
+    },
+    {
+      "ts": 1797211915,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/287903",
+      "produto": "Disney Lilo & Stitch Mochila infantil 3D 7L 25 x 30 cm",
+      "promo": 7.9,
+      "market": 12.29,
+      "disc": 36,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do desconto indicado face à média de 90 dias, a falta de fontes externas independentes na evidência impede uma validação rigorosa da oferta.",
+      "url": "https://www.amazon.es/dp/B0FMRY5WXG"
+    },
+    {
+      "ts": 1797212023,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182303",
+      "produto": "Melissa & Doug Blockables Quinta 56 Peças",
+      "promo": 15.65,
+      "market": 18.45,
+      "disc": 15,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O produto encontra-se a 15,65€ na Amazon.es, abaixo do preço praticado no mercado nacional (Spinkids a 18,45€), representando um desconto real de 15%. [Bloquea…",
+      "url": "https://www.amazon.es/dp/B0D7N6YJ7M"
     }
   ],
   "stage1_usage": {
@@ -20754,7 +20768,9 @@
       1797211270.5877662,
       1797211287.1241403,
       1797211306.7741826,
-      1797211601.5237563
+      1797211601.5237563,
+      1797211915.1500263,
+      1797212023.2968302
     ],
     "gemini-3.1-flash-lite": []
   },
