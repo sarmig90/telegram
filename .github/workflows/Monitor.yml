@@ -165,6 +165,27 @@ jobs:
               s_usage[prov] = dict(sorted(p_merged.items())[-35:])
           merged["search_usage"] = s_usage
 
+          c_act = {}
+          rem_ca = rem.get("channel_activity") if isinstance(rem.get("channel_activity"), dict) else {}
+          loc_ca = loc.get("channel_activity") if isinstance(loc.get("channel_activity"), dict) else {}
+          for slug_k in set(rem_ca) | set(loc_ca):
+              r_days = rem_ca.get(slug_k) if isinstance(rem_ca.get(slug_k), dict) else {}
+              l_days = loc_ca.get(slug_k) if isinstance(loc_ca.get(slug_k), dict) else {}
+              d_merged = {}
+              for day_k in set(r_days) | set(l_days):
+                  r_row = r_days.get(day_k) if isinstance(r_days.get(day_k), dict) else {}
+                  l_row = l_days.get(day_k) if isinstance(l_days.get(day_k), dict) else {}
+                  row_m = {}
+                  for mk in ("seen", "evaluated", "published"):
+                      v = max(int(r_row.get(mk, 0) or 0), int(l_row.get(mk, 0) or 0))
+                      if v > 0:
+                          row_m[mk] = v
+                  if row_m:
+                      d_merged[day_k] = row_m
+              if d_merged:
+                  c_act[slug_k] = dict(sorted(d_merged.items())[-35:])
+          merged["channel_activity"] = c_act
+
           c_hist = {}
           rem_ch = rem.get("channel_price_history") if isinstance(rem.get("channel_price_history"), dict) else {}
           loc_ch = loc.get("channel_price_history") if isinstance(loc.get("channel_price_history"), dict) else {}
