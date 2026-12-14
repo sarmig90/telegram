@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90590",
-    "descontosAinanas/181722",
     "descontosAinanas/181723",
     "descontosAinanas/181724",
     "descontosAinanas/181725",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/182371",
     "descontosAinanas/182372",
     "descontosAinanas/182373",
-    "chollometro/90708"
+    "chollometro/90708",
+    "bilbiamtengarsada/288072",
+    "descontosAinanas/182374"
   ],
   "alerted_items": {
     "asin:B0GY89KMYB": {
@@ -2777,10 +2777,6 @@
     "asin:B08CSD198N": {
       "ts": 1797171935,
       "price": 14.52
-    },
-    "asin:B0G44G71VF": {
-      "ts": 1797164738,
-      "price": 61.01
     },
     "asin:B0GY89KMYB": {
       "ts": 1797166890,
@@ -4527,35 +4523,13 @@
     "asin:B07W42FDZ1": {
       "ts": 1797250894,
       "price": 18.47
+    },
+    "asin:B07JLFJKPQ": {
+      "ts": 1797251463,
+      "price": 33.17
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "colchao",
-        "viscoelastico",
-        "trap",
-        "120x190cm",
-        "14cm",
-        "altura",
-        "firmeza",
-        "alta",
-        "suporte",
-        "adaptavel",
-        "superficie"
-      ],
-      "codes": [
-        "120x190cm",
-        "14cm"
-      ],
-      "strong_codes": [
-        "120x190cm"
-      ],
-      "price": 61.01,
-      "ts": 1797164738.6817493,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182175"
-    },
     {
       "tokens": [
         "lucky",
@@ -12805,6 +12779,29 @@
       "ts": 1797251145.0163436,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182373"
+    },
+    {
+      "tokens": [
+        "playmobil",
+        "family",
+        "fun",
+        "70088",
+        "conjunto",
+        "caravana",
+        "verao",
+        "criancas",
+        "partir"
+      ],
+      "codes": [
+        "70088"
+      ],
+      "strong_codes": [
+        "70088"
+      ],
+      "price": 33.17,
+      "ts": 1797251463.6226323,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288072"
     }
   ],
   "pending_verify": {},
@@ -16635,7 +16632,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 396
+      "2026-12-14": 397
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -24390,24 +24387,18 @@
         "p": 18.47,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B07JLFJKPQ": [
+      {
+        "ts": 1797251463,
+        "p": 33.17,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797249086,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288048",
-      "produto": "Philips Hue Dimmer Switch V2 (Modelo mais recente)",
-      "promo": 17.64,
-      "market": 19.1,
-      "disc": 8,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 17.64 € fica ligeiramente abaixo da mediana de mercado de 19.10 €, traduzindo-se num desconto real de apenas 8%, insuficiente para ser c…",
-      "url": "https://www.amazon.es/dp/B08PKMT2DV"
-    },
     {
       "ts": 1797249098,
       "channel": "Dezcontos.pt",
@@ -24589,6 +24580,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A falta de pelo menos duas fontes comerciais independentes na evidência impede a validação rigorosa do preço de mercado habitual, resultando numa confiança bai…",
       "url": "https://www.amazon.es/dp/B0BY6YLJQV"
+    },
+    {
+      "ts": 1797251463,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288072",
+      "produto": "PLAYMOBIL Family Fun 70088 Conjunto de caravana de verão (135 peças)",
+      "promo": 33.17,
+      "market": 38.22,
+      "disc": 13,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 33,17 € fica abaixo da média dos retalhistas independentes verificados (cerca de 45,60 €), garantindo um desconto real superior a 25%. […",
+      "url": "https://www.amazon.es/dp/B07JLFJKPQ"
     }
   ],
   "stage1_usage": {
@@ -24782,7 +24786,8 @@
       1797250682.8945403,
       1797250696.0460317,
       1797250894.95615,
-      1797251145.0163214
+      1797251145.0163214,
+      1797251463.622614
     ],
     "gemini-3.1-flash-lite": [
       1797239486.447885,
