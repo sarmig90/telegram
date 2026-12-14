@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/305148",
-    "portugalgeek/305149",
     "descontosAinanas/181739",
     "descontosAinanas/181740",
     "chollometro/90594",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/182416",
     "bilbiamtengarsada/288189",
     "bilbiamtengarsada/288190",
-    "descontosAinanas/182417"
+    "descontosAinanas/182417",
+    "descontosAinanas/182418",
+    "descontosAinanas/182419"
   ],
   "alerted_items": {
     "asin:B0GF1J99S4": {
@@ -2747,6 +2747,10 @@
     "asin:B0DSC8GLRX": {
       "ts": 1797267981,
       "price": 234.39
+    },
+    "asin:B07KY927NT": {
+      "ts": 1797268280,
+      "price": 32.72
     }
   },
   "evaluated_items": {
@@ -4714,6 +4718,14 @@
     "asin:B0DSC8GLRX": {
       "ts": 1797267941,
       "price": 234.39
+    },
+    "asin:B0F2B39TCG": {
+      "ts": 1797268264,
+      "price": 7.3
+    },
+    "asin:B07KY927NT": {
+      "ts": 1797268276,
+      "price": 32.72
     }
   },
   "evaluated_fingerprints": [
@@ -13954,6 +13966,20 @@
       "ts": 1797267941.1954753,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288189"
+    },
+    {
+      "tokens": [
+        "eastpak",
+        "delegate",
+        "bolsa",
+        "tiracolo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 32.72,
+      "ts": 1797268276.4569848,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182419"
     }
   ],
   "pending_verify": {},
@@ -14073,7 +14099,8 @@
       1797266802.7883804,
       1797267070.159593,
       1797267764.4457035,
-      1797267967.5693626
+      1797267967.5693626,
+      1797268278.756251
     ],
     "groq:openai/gpt-oss-20b": [
       1797209498.465148,
@@ -17823,6 +17850,25 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288189",
       "produto": "Garmin Instinct 3 50 mm AMOLED Relógio inteligente com GPS (1 unidade)"
+    },
+    {
+      "tokens": [
+        "eastpak",
+        "delegate",
+        "bolsa",
+        "tiracolo",
+        "20l",
+        "black"
+      ],
+      "codes": [
+        "20l"
+      ],
+      "strong_codes": [],
+      "price": 32.72,
+      "ts": 1797268280.6868584,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182419",
+      "produto": "Eastpak Delegate Bolsa Tiracolo 20L (Black)"
     }
   ],
   "tg_update_offset": 162590757,
@@ -17849,7 +17895,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 593
+      "2026-12-14": 596
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17861,11 +17907,11 @@
       "2026-12-11": 111,
       "2026-12-12": 34,
       "2026-12-13": 66,
-      "2026-12-14": 56
+      "2026-12-14": 57
     },
     "tinyfetch": {
       "2026-12-13": 194,
-      "2026-12-14": 313
+      "2026-12-14": 316
     },
     "vinted": {
       "2026-12-13": 6,
@@ -26391,24 +26437,25 @@
         "p": 234.39,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0F2B39TCG": [
+      {
+        "ts": 1797268264,
+        "p": 7.3,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B07KY927NT": [
+      {
+        "ts": 1797268276,
+        "p": 32.72,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797262364,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288169",
-      "produto": "HYES | Conjunto de arco e flechas para crianças com ventosas e alvo móvel",
-      "promo": 30.49,
-      "market": 44.99,
-      "disc": 32,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A falta de fontes externas verificáveis na evidência impede uma validação rigorosa do preço de mercado habitual, resultando numa confiança baixa.",
-      "url": "https://www.amazon.es/dp/B0CHM3ZYZL"
-    },
     {
       "ts": 1797262419,
       "channel": "Dezcontos.pt",
@@ -26590,6 +26637,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto anunciado de 40% face ao preço de referência, a ausência de pelo menos duas fontes independentes na evidência impede a atribuição de confian…",
       "url": "https://www.amazon.es/dp/B0044X1JP4"
+    },
+    {
+      "ts": 1797268264,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182418",
+      "produto": "Amaciador Mimosín Caricias Concentrado Peles Sensíveis 3x 56 lavagens (168 lavagens)",
+      "promo": 7.3,
+      "market": 11.85,
+      "disc": 38,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do preço atrativo por 168 lavagens através da promoção e subscrição, a falta de dados suficientes em retalhistas independentes na evidência impede uma v…",
+      "url": "https://www.amazon.es/dp/B0F2B39TCG"
     }
   ],
   "stage1_usage": {
@@ -26889,7 +26949,9 @@
       1797267744.1038985,
       1797267756.5882347,
       1797267941.1954572,
-      1797267964.877817
+      1797267964.877817,
+      1797268264.3479564,
+      1797268276.456962
     ],
     "gemini-3.1-flash-lite": [
       1797239486.447885,
@@ -26917,7 +26979,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797267952,
+      "ts": 1797268244,
       "reason": "erro 432"
     }
   }
