@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/305169",
-    "portugalgeek/305170",
-    "portugalgeek/305171",
     "portugalgeek/305172",
     "portugalgeek/305173",
     "portugalgeek/305174",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/288206",
     "bilbiamtengarsada/288207",
     "descontosAinanas/182429",
-    "descontosAinanas/182430"
+    "descontosAinanas/182430",
+    "bilbiamtengarsada/288208",
+    "bilbiamtengarsada/288209",
+    "bilbiamtengarsada/288210"
   ],
   "alerted_items": {
     "asin:B0GPXHKH4M": {
@@ -2775,6 +2775,10 @@
     "asin:B0FST1L5YB": {
       "ts": 1797270741,
       "price": 23.37
+    },
+    "asin:B0DJT98H53": {
+      "ts": 1797271029,
+      "price": 255.89
     }
   },
   "evaluated_items": {
@@ -4832,6 +4836,18 @@
     "asin:B0DSZDYQZG": {
       "ts": 1797270678,
       "price": 52.32
+    },
+    "asin:B08Q58QX91": {
+      "ts": 1797270958,
+      "price": 29.58
+    },
+    "asin:B0DJT98H53": {
+      "ts": 1797270988,
+      "price": 255.89
+    },
+    "asin:B0GLGLHYM2": {
+      "ts": 1797271004,
+      "price": 7.11
     }
   },
   "evaluated_fingerprints": [
@@ -14413,6 +14429,71 @@
       "ts": 1797270733.6408699,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182429"
+    },
+    {
+      "tokens": [
+        "razer",
+        "ring",
+        "light",
+        "iluminador",
+        "led",
+        "circular",
+        "12",
+        "polegadas",
+        "tripe",
+        "brilho",
+        "ajustavel"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 29.58,
+      "ts": 1797270958.785749,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288208"
+    },
+    {
+      "tokens": [
+        "asus",
+        "zenscreen",
+        "smart",
+        "ms27uc",
+        "monitor",
+        "ips",
+        "4k",
+        "27",
+        "polegadas",
+        "google",
+        "tv",
+        "colunas"
+      ],
+      "codes": [
+        "ms27uc"
+      ],
+      "strong_codes": [
+        "ms27uc"
+      ],
+      "price": 255.89,
+      "ts": 1797270988.1890914,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288209"
+    },
+    {
+      "tokens": [
+        "deyanse",
+        "aneis",
+        "abertos",
+        "ajustaveis",
+        "prata",
+        "motivos",
+        "variados",
+        "zirconias"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.11,
+      "ts": 1797271004.4233625,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288210"
     }
   ],
   "pending_verify": {},
@@ -14541,7 +14622,8 @@
       1797269745.9379303,
       1797270068.2127242,
       1797270426.1334703,
-      1797270738.571422
+      1797270738.571422,
+      1797271010.064671
     ],
     "groq:openai/gpt-oss-20b": [
       1797209498.465148,
@@ -18428,6 +18510,25 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288206",
       "produto": "JBL Tune 530 - Auriculares com fios pretos, 1 unidade"
+    },
+    {
+      "tokens": [
+        "asus",
+        "zenscreen",
+        "smart",
+        "ms27uc"
+      ],
+      "codes": [
+        "ms27uc"
+      ],
+      "strong_codes": [
+        "ms27uc"
+      ],
+      "price": 255.89,
+      "ts": 1797271029.180671,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288209",
+      "produto": "ASUS ZenScreen Smart MS27UC (1 unidade)"
     }
   ],
   "tg_update_offset": 162590757,
@@ -18454,7 +18555,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 625
+      "2026-12-14": 631
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -18466,11 +18567,11 @@
       "2026-12-11": 111,
       "2026-12-12": 34,
       "2026-12-13": 66,
-      "2026-12-14": 59
+      "2026-12-14": 64
     },
     "tinyfetch": {
       "2026-12-13": 194,
-      "2026-12-14": 336
+      "2026-12-14": 344
     },
     "vinted": {
       "2026-12-13": 6,
@@ -27136,37 +27237,32 @@
         "p": 52.32,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B08Q58QX91": [
+      {
+        "ts": 1797270958,
+        "p": 29.58,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0DJT98H53": [
+      {
+        "ts": 1797270988,
+        "p": 255.89,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0GLGLHYM2": [
+      {
+        "ts": 1797271004,
+        "p": 7.11,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797267697,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288184",
-      "produto": "Xiaomi Monitor gaming curvo WQHD de 34 polegadas C34WQDA-RGGL (G34WQi), 1 un.",
-      "promo": 209.19,
-      "market": 239.5,
-      "disc": 13,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O monitor Xiaomi G34WQi está a 209,19€ na Amazon.es, abaixo do preço de mercado habitual de 262,01€ encontrado nos comparadores, representando um desconto real…",
-      "url": "https://www.amazon.es/dp/B0GTR33L2Y"
-    },
-    {
-      "ts": 1797267744,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288186",
-      "produto": "Mercusys MP500P Kit | Rede Powerline AV1000 com porta Gigabit e tomada de passagem (2 ada…",
-      "promo": 36.96,
-      "market": 38.9,
-      "disc": 5,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 36.96 € representa um desconto de apenas 5% face ao preço praticado por retalhistas independentes em Portugal (38.90 €), ficando abaixo…",
-      "url": "https://www.amazon.es/dp/B0FFTNNMWV"
-    },
     {
       "ts": 1797267964,
       "channel": "Descontos AINANAS",
@@ -27335,6 +27431,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O produto apresenta um desconto real de 44% face ao preço habitual registado na Amazon.es, superando largamente o limiar de exigência para o mercado português.…",
       "url": "https://www.amazon.es/dp/B0DSZDYQZG"
+    },
+    {
+      "ts": 1797270958,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288208",
+      "produto": "Razer Ring Light 12\" (RZ19-03660100-R3M1) com tripé",
+      "promo": 29.58,
+      "market": 29.58,
+      "disc": 59,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 29,58 EUR iguala o mínimo de mercado e representa um desconto superior a 59% face ao PVP habitual de referência. [Bloqueado Python: medi…",
+      "url": "https://www.amazon.es/dp/B08Q58QX91"
+    },
+    {
+      "ts": 1797271029,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288210",
+      "produto": "Deyanse Anéis abertos ajustáveis em prata (1 unidade)",
+      "promo": 7.11,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes para o modelo específico 'Deyanse'; a comparação com marcas premium (Tous/Oro Vivo) não valida o desconto real de u…",
+      "url": "https://www.amazon.es/dp/B0GLGLHYM2"
     }
   ],
   "stage1_usage": {
@@ -27655,7 +27777,10 @@
       1797270424.4199557,
       1797270660.0623353,
       1797270678.2321563,
-      1797270733.640841
+      1797270733.640841,
+      1797270958.7857275,
+      1797270988.1890662,
+      1797271004.4233437
     ],
     "gemini-3.1-flash-lite": [
       1797239486.447885,
@@ -27683,7 +27808,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797270642,
+      "ts": 1797270936,
       "reason": "erro 432"
     }
   }
