@@ -161,6 +161,7 @@ BOT_ALERT_PREFIX_RE = re.compile(
 )
 BOT_META_LINE_RE = re.compile(
     r"^\s*(?:Promo|Pre[çc]o|Origem|Refer[êe]ncias|Lojas\s+pesquisadas|Hist[óo]rico\s+canais|"
+    r"Mais\s+barato\s+na\s+Amazon\s+EU|"
     r"Qualidade/pre[çc]o|Publica[çc][ãa]o\s+original|Pesquisa|Artigo\s+identificado|"
     r"Mesmo\s+artigo\s+mais\s+barato|Na\s+Vinted|Alternativa\(s\)\s+recomendada\(s\))\s*:",
     re.IGNORECASE,
@@ -1781,7 +1782,7 @@ def extract_urls_from_tg_message(msg: dict) -> list[str]:
                 line_start = body_txt.rfind("\n", 0, py_idx) + 1
                 line_end = body_txt.find("\n", py_idx)
                 line_txt = body_txt[line_start : (line_end if line_end != -1 else len(body_txt))]
-                if re.match(r"^\s*(?:Lojas\s+pesquisadas|Alternativa\(s\)|Na\s+Vinted|Mesmo\s+artigo)\s*:", line_txt, re.IGNORECASE):
+                if re.match(r"^\s*(?:Lojas\s+pesquisadas|Mais\s+barato\s+na\s+Amazon\s+EU|Alternativa\(s\)|Na\s+Vinted|Mesmo\s+artigo)\s*:", line_txt, re.IGNORECASE):
                     continue
             _add(str(ent.get("url", "")))
 
@@ -1904,7 +1905,7 @@ def parse_own_approved_channel_alert(msg: dict, raw_text: str) -> dict | None:
                 valor_compra = normalize_quality_rating(q_val)
                 if not valor_compra:
                     nota_qualidade = q_val
-        elif re.match(r"^(?:Lojas\s+pesquisadas|Hist[óo]rico\s+canais|Publica[çc][ãa]o\s+original)\s*:", ln, re.IGNORECASE):
+        elif re.match(r"^(?:Lojas\s+pesquisadas|Hist[óo]rico\s+canais|Mais\s+barato\s+na\s+Amazon\s+EU|Publica[çc][ãa]o\s+original)\s*:", ln, re.IGNORECASE):
             continue
         elif re.match(r"^Pesquisa\s*:", ln, re.IGNORECASE):
             m_s1 = re.search(r"Etapa\s*1\s*:\s*([^|]+)", ln, re.IGNORECASE)
@@ -2586,6 +2587,500 @@ def fetch_tinyfetch_prices(
     except Exception as exc:
         log.warning("Erro temporário na TinyFetch (%s).", exc)
         return {}
+
+
+PT_VAT_RATE = 1.23
+AMAZON_EU_MARKETS: tuple[dict, ...] = (
+    {"code": "de", "label": "Amazon.de", "domain": "www.amazon.de", "vat": 1.19},
+    {"code": "fr", "label": "Amazon.fr", "domain": "www.amazon.fr", "vat": 1.20},
+    {"code": "it", "label": "Amazon.it", "domain": "www.amazon.it", "vat": 1.22},
+    {"code": "es", "label": "Amazon.es", "domain": "www.amazon.es", "vat": 1.21, "shipping_pt": 0.0},
+)
+AMAZON_EU_CAPTCHA_RE = re.compile(
+    r"(?:captcha|enter\s+the\s+characters\s+you\s+see|type\s+the\s+characters|"
+    r"make\s+sure\s+you(?:'|’)?re\s+not\s+a\s+robot|robot\s+check|"
+    r"geben\s+sie\s+die\s+zeichen\s+ein|saisissez\s+les\s+caract[èe]res|"
+    r"inserisci\s+i\s+caratteri|dogsofamazon|sorry!\s+we\s+couldn(?:'|’)?t\s+find\s+that\s+page|"
+    r"seite\s+wurde\s+nicht\s+gefunden|page\s+introuvable|pagina\s+non\s+trovata)",
+    re.IGNORECASE,
+)
+AMAZON_EU_UNAVAILABLE_RE = re.compile(
+    r"(?:currently\s+unavailable|temporarily\s+out\s+of\s+stock|"
+    r"derzeit\s+nicht\s+verf[üu]gbar|vor[üu]bergehend\s+nicht\s+auf\s+lager|"
+    r"actuellement\s+indisponible|temporairement\s+en\s+rupture|"
+    r"attualmente\s+non\s+disponibile|temporaneamente\s+non\s+disponibile|"
+    r"no\s+disponible\s+por\s+el\s+momento|temporalmente\s+sin\s+stock)",
+    re.IGNORECASE,
+)
+AMAZON_EU_ADD_TO_CART_RE = re.compile(
+    r"(?:in\s+den\s+einkaufswagen|jetzt\s+kaufen|"
+    r"ajouter\s+au\s+panier|acheter\s+cet\s+article|"
+    r"aggiungi\s+al\s+carrello|acquista\s+ora|"
+    r"a[ñn]adir\s+a\s+la\s+cesta|comprar\s+ya|"
+    r"add\s+to\s+basket|add\s+to\s+cart|buy\s+now)",
+    re.IGNORECASE,
+)
+AMAZON_EU_FBA_RE = re.compile(
+    r"(?:"
+    r"versand(?:\s+und\s+verkauf)?\s*(?:durch|:)\s*[\*\[\]\s]{0,6}amazon|"
+    r"verkauf\s+und\s+versand\s+durch\s+[\*\[\]\s]{0,6}amazon|"
+    r"versender\s*[:|\s]{1,4}[\*\[\]\s]{0,6}amazon|"
+    r"verk[äa]ufer\s*[:|\s]{1,4}[\*\[\]\s]{0,6}amazon|"
+    r"exp[ée]di[ée]\s+par\s+[\*\[\]\s]{0,6}amazon|"
+    r"vendu\s+et\s+exp[ée]di[ée]\s+par\s+[\*\[\]\s]{0,6}amazon|"
+    r"exp[ée]diteur\s*[:|\s]{1,4}[\*\[\]\s]{0,6}amazon|"
+    r"vendeur\s*[:|\s]{1,4}[\*\[\]\s]{0,6}amazon|"
+    r"spedito\s+da\s+[\*\[\]\s]{0,6}amazon|"
+    r"venduto\s+e\s+spedito\s+da\s+[\*\[\]\s]{0,6}amazon|"
+    r"spedizione\s*[:|\s]{1,4}[\*\[\]\s]{0,6}amazon|"
+    r"venditore\s*[:|\s]{1,4}[\*\[\]\s]{0,6}amazon|"
+    r"enviado\s+por\s+[\*\[\]\s]{0,6}amazon|"
+    r"vendido\s+y\s+enviado\s+por\s+[\*\[\]\s]{0,6}amazon|"
+    r"ships\s+from\s*[:|\s]{1,4}[\*\[\]\s]{0,6}amazon|"
+    r"dispatched\s+from\s+(?:and\s+sold\s+by\s+)?[\*\[\]\s]{0,6}amazon|"
+    r"fulfilled\s+by\s+[\*\[\]\s]{0,6}amazon|"
+    r"sold\s+by\s*[:|\s]{1,4}[\*\[\]\s]{0,6}amazon"
+    r")",
+    re.IGNORECASE,
+)
+AMAZON_EU_STOP_RE = re.compile(
+    r"(?:[äa]hnliche\s+produkte|kunden,\s+die\s+diesen\s+artikel|gesponserte\s+produkte|"
+    r"wird\s+oft\s+zusammen\s+gekauft|weitere\s+artikel\s+entdecken|"
+    r"produits\s+similaires|produits\s+sponsoris[ée]s|fr[ée]quemment\s+achet[ée]s\s+ensemble|"
+    r"les\s+clients\s+ayant\s+consult[ée]|autres\s+vendeurs|"
+    r"prodotti\s+simili|prodotti\s+sponsorizzati|spesso\s+comprati\s+insieme|"
+    r"i\s+clienti\s+che\s+hanno\s+visto|altri\s+venditori|"
+    r"productos\s+relacionados|productos\s+patrocinados|comprados\s+juntos\s+habitualmente|"
+    r"sponsored\s+products|frequently\s+bought\s+together|customers\s+who\s+viewed)",
+    re.IGNORECASE,
+)
+AMAZON_EU_NOISE_LINE_RE = re.compile(
+    r"(?:\buvp\b|\bstatt\b|bisheriger\s+preis|unverbindliche\s+preisempfehlung|mittlerer\s+preis|"
+    r"sparen\s+sie|pro\s+monat|monatlich|monatsraten|versandkosten|gratis\s+versand|kostenlose\s+lieferung|"
+    r"gebraucht|retourenkauf|secondhand|general[üu]berholt|versicherung|schutzplan|geschenkkarte|gutschein|"
+    r"prix\s+conseill[ée]|ancien\s+prix|prix\s+m[ée]dian|prix\s+le\s+plus\s+bas|[ée]conomisez|"
+    r"par\s+mois|mensualit[ée]s|en\s+\d+x|frais\s+de\s+livraison|livraison\s+gratuite|"
+    r"d['’]occasion|\boccasion\b|reconditionn[ée]|seconde\s+main|assurance|carte\s+cadeau|"
+    r"prezzo\s+consigliato|prezzo\s+mediano|prezzo\s+pi[ùu]\s+basso|prezzo\s+precedente|risparmi|"
+    r"al\s+mese|\brate\b|spese\s+di\s+spedizione|spedizione\s+gratuita|"
+    r"\busato\b|ricondizionato|seconda\s+mano|protezione|buono\s+regalo|"
+    r"precio\s+recomendado|precio\s+mediano|precio\s+anterior|ahorras|al\s+mes|cuotas|"
+    r"segunda\s+mano|reacondicionado|refurbished|renewed|\bused\b|warehouse|protect\+)",
+    re.IGNORECASE,
+)
+AMAZON_EU_UNIT_PRICE_RE = re.compile(
+    r"(?:\(\s*(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*)\s*/[^)]{1,24}\))|"
+    r"(?:(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*)\s*/\s*[a-zA-ZÀ-ÿ]+)",
+    re.IGNORECASE,
+)
+AMAZON_EU_SPLIT_PRICE_RE = re.compile(
+    r"(?<!\d)(\d{1,3}(?:[.,]\d{3})*)[.,]\s*\n\s*(\d{2})\s*€"
+)
+AMAZON_EU_SPLIT_PRICE_PRE_RE = re.compile(
+    r"€\s*(\d{1,3}(?:[.,]\d{3})*)[.,]\s*\n\s*(\d{2})(?!\d)"
+)
+AMAZON_EU_MULTI_UNIT_RE = re.compile(
+    r"(?:\b[2-9]\s*x\b|\b(?:leve|lleva|compra(?:r)?|na\s+compra\s+de)\s+[2-9]\b|"
+    r"\b2\.?[ªa]\s+unidade?\b|\bcompra\s+m[úu]ltipla\b|\bpack\s+obrigat[óo]rio\b)",
+    re.IGNORECASE,
+)
+AMAZON_EU_RESCUE_DISQUALIFY_RE = re.compile(
+    r"\b(?:marca\s+(?:gen[ée]rica|pr[óo]pria|desconhecida)|dropshipping|"
+    r"modelo\s+diferente|vers[ãa]o\s+(?:diferente|superior|inferior)|produto\s+diferente|"
+    r"pvpr\s+inflacionad|cup[ãa]o\s+falso|recondicionad|segunda\s+m[ãa]o|esgotad[oa])\b",
+    re.IGNORECASE,
+)
+
+
+def _parse_amazon_eu_offer_markdown(
+    md_text: str,
+    ref_price_eur: float,
+    require_fba: bool = True,
+) -> tuple[float | None, str]:
+    """Extrai o preço Buy Box em EUR de uma página Amazon EU em markdown (devolve (preço, motivo))."""
+    if not md_text or len(md_text.strip()) < 80:
+        return None, "vazio"
+
+    head = md_text[:12000]
+    if AMAZON_EU_CAPTCHA_RE.search(head[:4000]):
+        return None, "captcha"
+
+    # Truncate at related/sponsored carousels to stay inside main product Buy Box
+    stop_m = AMAZON_EU_STOP_RE.search(head)
+    main_section = head[: stop_m.start()] if stop_m and stop_m.start() > 250 else head[:7000]
+
+    if AMAZON_EU_UNAVAILABLE_RE.search(main_section[:4500]) and not AMAZON_EU_ADD_TO_CART_RE.search(main_section):
+        return None, "indisponivel"
+
+    if require_fba and not AMAZON_EU_FBA_RE.search(head[:9000]):
+        return None, "nao_fba"
+
+    # Rejoin split whole+fraction Amazon prices (e.g. "129,\n99 €" -> "129,99 €")
+    normalized_md = AMAZON_EU_SPLIT_PRICE_RE.sub(r"\1,\2 €", main_section)
+    normalized_md = AMAZON_EU_SPLIT_PRICE_PRE_RE.sub(r"€\1,\2", normalized_md)
+
+    min_plausible = max(10.0, ref_price_eur * 0.40) if ref_price_eur > 0 else 10.0
+    max_plausible = ref_price_eur * 1.80 if ref_price_eur > 0 else 50000.0
+
+    for raw_line in normalized_md.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if MD_PRICE_STOP_SECTION_RE.search(line) or AMAZON_EU_STOP_RE.search(line):
+            break
+        cleaned = MD_STRIKE_PRICE_RE.sub(" ", line)
+        cleaned = AMAZON_EU_UNIT_PRICE_RE.sub(" ", cleaned)
+        if MD_PRICE_NOISE_LINE_RE.search(cleaned) or AMAZON_EU_NOISE_LINE_RE.search(cleaned):
+            continue
+        for m in PRICE_RE.findall(cleaned):
+            num = round(to_float(m, -1.0), 2)
+            if min_plausible <= num <= max_plausible:
+                return num, "ok"
+
+    return None, "sem_preco"
+
+
+def _detect_amazon_market_code(url: str) -> str:
+    if not _valid_http_url(url):
+        return ""
+    host = urlparse(url).netloc.lower()
+    for m in AMAZON_EU_MARKETS:
+        if host.endswith(f"amazon.{m['code']}"):
+            return m["code"]
+    return ""
+
+
+def check_amazon_eu_cheaper(
+    http: httpx.Client,
+    asin: str | None,
+    current_promo_eur: float,
+    final_url: str,
+    product_label: str,
+    condicoes: str,
+    provider_state: dict | None,
+    state: dict | None,
+    cfg: dict | None,
+    search_meta: dict | None = None,
+    market_eur: float = 0.0,
+) -> dict | None:
+    """Verifica amazon.de/.fr/.it via TinyFetch em lote; devolve a melhor oferta SE compensar em PT (IVA 23% + portes)."""
+    cfg_d = cfg if isinstance(cfg, dict) else {}
+    if not cfg_d.get("amazon_eu_compare_enabled", True):
+        return None
+    if not TINYSEARCH_API_KEY or not cfg_d.get("tinyfetch_enabled", True):
+        return None
+    asin_clean = str(asin or "").strip().upper()
+    if not asin_clean or not re.match(r"^[A-Z0-9]{10}$", asin_clean):
+        return None
+
+    min_price = to_float(cfg_d.get("amazon_eu_min_price_eur", 40.0), 40.0)
+    if current_promo_eur < min_price:
+        return None
+
+    if AMAZON_EU_MULTI_UNIT_RE.search(f"{product_label} {condicoes}"):
+        return None
+
+    p_map = provider_state if isinstance(provider_state, dict) else {}
+    tf_state = p_map.setdefault("tinyfetch", {"disabled": False})
+    if tf_state.get("disabled"):
+        return None
+
+    cap = get_search_provider_cap("tinyfetch", cfg_d)
+    today_cnt, _month_cnt = get_search_usage_counts(state, "tinyfetch")
+    if cap > 0 and today_cnt >= cap:
+        tf_state["disabled"] = True
+        return None
+
+    src_code = _detect_amazon_market_code(final_url) or "es"
+    target_markets = [m for m in AMAZON_EU_MARKETS if m["code"] != src_code][:3]
+    if cap > 0:
+        remaining = max(0, cap - today_cnt)
+        if remaining == 0:
+            tf_state["disabled"] = True
+            return None
+        target_markets = target_markets[:remaining]
+    if not target_markets:
+        return None
+
+    url_to_market: dict[str, dict] = {}
+    batch_urls: list[str] = []
+    for m in target_markets:
+        u = f"https://{m['domain']}/dp/{asin_clean}"
+        batch_urls.append(u)
+        url_to_market[u] = m
+
+    shipping_default = max(0.0, to_float(cfg_d.get("amazon_eu_shipping_eur", 9.50), 9.50))
+    min_sav_eur = max(0.0, to_float(cfg_d.get("amazon_eu_min_savings_eur", 5.0), 5.0))
+    min_sav_pct = max(0.0, to_float(cfg_d.get("amazon_eu_min_savings_pct", 5.0), 5.0))
+    require_fba = bool(cfg_d.get("amazon_eu_require_fulfilled_by_amazon", True))
+    ref_p = max(current_promo_eur, market_eur) if market_eur > 0 else current_promo_eur
+
+    try:
+        resp = http.post(
+            "https://api.fetch.tinyfish.ai",
+            headers={
+                "X-API-Key": TINYSEARCH_API_KEY,
+                "Content-Type": "application/json",
+            },
+            json={
+                "urls": batch_urls,
+                "format": "markdown",
+                "ttl": 0,
+            },
+            timeout=22,
+        )
+        if resp.status_code in (401, 402, 403, 404):
+            log.warning("TinyFetch (Amazon EU) indisponível (%d) — desativado nesta execução.", resp.status_code)
+            record_search_provider_error(state, "tinyfetch", f"erro {resp.status_code}")
+            tf_state["disabled"] = True
+            return None
+        if resp.status_code == 429:
+            body_low = resp.text.lower()
+            is_daily = any(tok in body_low for tok in ("free_allowance_exhausted", "daily_limit_exceeded", "insufficient_credits"))
+            record_search_provider_error(state, "tinyfetch", "quota 429" if is_daily else "limite 429")
+            if is_daily:
+                tf_state["disabled"] = True
+            return None
+        if resp.status_code >= 500:
+            record_search_provider_error(state, "tinyfetch", f"erro {resp.status_code}")
+            return None
+
+        resp.raise_for_status()
+        data = resp.json()
+        raw_results = data.get("results") or []
+        clear_search_provider_error(state, "tinyfetch")
+
+        succeeded_urls = 0
+        stats = {"ok": 0, "captcha": 0, "indisponivel": 0, "nao_fba": 0, "sem_preco": 0}
+        candidates: list[dict] = []
+
+        for idx, item in enumerate(raw_results):
+            if not isinstance(item, dict):
+                continue
+            item_url = str(item.get("url") or (batch_urls[idx] if idx < len(batch_urls) else "")).strip()
+            md_text = str(item.get("text") or item.get("markdown") or item.get("content") or "").strip()
+            if not md_text:
+                continue
+            succeeded_urls += 1
+
+            market = url_to_market.get(item_url)
+            if market is None:
+                m_code = _detect_amazon_market_code(item_url)
+                market = next((m for m in target_markets if m["code"] == m_code), None)
+            if market is None:
+                continue
+
+            local_price, reason = _parse_amazon_eu_offer_markdown(
+                md_text,
+                ref_price_eur=ref_p,
+                require_fba=require_fba,
+            )
+            stats[reason] = stats.get(reason, 0) + 1
+            if local_price is None:
+                continue
+
+            pt_vat_price = round(local_price * (PT_VAT_RATE / float(market["vat"])), 2)
+            ship = float(market["shipping_pt"]) if "shipping_pt" in market else shipping_default
+            est_total = round(pt_vat_price + ship, 2)
+            sav_eur = round(current_promo_eur - est_total, 2)
+            sav_pct = round((sav_eur / current_promo_eur) * 100, 1) if current_promo_eur > 0 else 0.0
+
+            candidates.append(
+                {
+                    "code": market["code"],
+                    "store": market["label"],
+                    "url": f"https://{market['domain']}/dp/{asin_clean}",
+                    "local_price_eur": local_price,
+                    "pt_vat_price_eur": pt_vat_price,
+                    "shipping_eur": round(ship, 2),
+                    "est_total_eur": est_total,
+                    "savings_vs_es_eur": sav_eur,
+                    "savings_vs_es_pct": round(sav_pct),
+                    "orig_promo_eur": round(current_promo_eur, 2),
+                    "orig_store": f"Amazon.{src_code}",
+                }
+            )
+
+        badge = ""
+        if succeeded_urls > 0:
+            t_cnt, m_cnt = increment_search_usage(state, "tinyfetch", count=succeeded_urls)
+            badge = format_provider_usage_badge("tinyfetch", t_cnt, m_cnt, cap)
+
+        better = [
+            c
+            for c in candidates
+            if c["savings_vs_es_eur"] >= min_sav_eur
+            and (c["savings_vs_es_eur"] / current_promo_eur) * 100.0 >= min_sav_pct
+        ]
+        better.sort(key=lambda c: c["est_total_eur"])
+        best = better[0] if better else None
+
+        if best and isinstance(search_meta, dict):
+            if "tinyfetch" not in search_meta.setdefault("sources", []):
+                search_meta["sources"].append("tinyfetch")
+            if badge:
+                search_meta.setdefault("source_usage", {})["tinyfetch"] = badge
+
+        if best:
+            log.info(
+                "Amazon EU [%s]: %d/%d lidas (ok=%d, captcha=%d, indisp=%d, nao_fba=%d) -> melhor %s %.2f € (~%.2f € PT) vs %.2f € (-%.2f €)%s",
+                asin_clean,
+                succeeded_urls,
+                len(batch_urls),
+                stats["ok"],
+                stats["captcha"],
+                stats["indisponivel"],
+                stats["nao_fba"],
+                best["store"],
+                best["local_price_eur"],
+                best["est_total_eur"],
+                current_promo_eur,
+                best["savings_vs_es_eur"],
+                f" [{badge}]" if badge else "",
+            )
+        else:
+            log.info(
+                "Amazon EU [%s]: %d/%d lidas (ok=%d, captcha=%d, indisp=%d, nao_fba=%d) -> nenhuma mais barata que %.2f €%s",
+                asin_clean,
+                succeeded_urls,
+                len(batch_urls),
+                stats["ok"],
+                stats["captcha"],
+                stats["indisponivel"],
+                stats["nao_fba"],
+                current_promo_eur,
+                f" [{badge}]" if badge else "",
+            )
+        return best
+    except Exception as exc:
+        log.warning("Erro temporário na comparação Amazon EU [%s] (%s).", asin_clean, exc)
+        return None
+
+
+def _extract_verified_external_market_prices(
+    verdict: dict,
+    is_amazon_deal: bool,
+    evidence_has_amazon_history: bool,
+) -> dict[str, float]:
+    raw_prices = verdict.get("precos_mercado_encontrados")
+    by_store: dict[str, float] = {}
+    if not isinstance(raw_prices, list):
+        return by_store
+    for item in raw_prices:
+        if not isinstance(item, dict):
+            continue
+        store = normalize_store_name(str(item.get("loja", "")))
+        price = to_float(item.get("preco_eur"), -1.0)
+        if is_invalid_market_store_name(store):
+            continue
+        if is_amazon_deal:
+            if is_plain_amazon_store_name(store):
+                continue
+            if is_amazon_history_store_name(store) and not evidence_has_amazon_history:
+                continue
+        if 0 < price < 50000:
+            by_store[store] = min(by_store.get(store, price), price)
+    return by_store
+
+
+def try_rescue_with_amazon_eu(
+    http: httpx.Client,
+    verdict: dict,
+    asin: str | None,
+    final_url: str,
+    cfg: dict,
+    provider_state: dict | None,
+    state: dict | None,
+    search_meta: dict | None,
+    strong_signal: bool = False,
+    is_amazon_deal: bool = True,
+    evidence_has_amazon_history: bool = False,
+) -> tuple[bool, dict | None, bool]:
+    """Modo 2: tenta resgatar oferta Amazon rejeitada na Etapa 1 se outra Amazon EU atingir o desconto mínimo.
+    Devolve (rescued, best_eu_offer_if_any, tinyfetch_was_checked)."""
+    if not cfg.get("amazon_eu_compare_enabled", True) or not cfg.get("amazon_eu_rescue_enabled", True):
+        return False, None, False
+    if not is_amazon_deal or not asin:
+        return False, None, False
+    if str(verdict.get("confianca", "")).strip().lower() != "alta":
+        return False, None, False
+
+    just_text = str(verdict.get("justificacao") or "").strip()
+    if just_text and AMAZON_EU_RESCUE_DISQUALIFY_RE.search(just_text):
+        return False, None, False
+
+    s1_promo = to_float(verdict.get("preco_promo_eur"), 0.0)
+    min_price = to_float(cfg.get("amazon_eu_min_price_eur", 40.0), 40.0)
+    if s1_promo < min_price:
+        return False, None, False
+
+    min_sources = (
+        int(cfg.get("strong_signal_min_market_sources", 1))
+        if strong_signal
+        else int(cfg.get("min_market_sources", 2))
+    )
+    by_store = _extract_verified_external_market_prices(
+        verdict,
+        is_amazon_deal=is_amazon_deal,
+        evidence_has_amazon_history=evidence_has_amazon_history,
+    )
+    if len(by_store) < min_sources:
+        return False, None, False
+
+    median_market = round(statistics.median(by_store.values()), 2)
+    if median_market < min_price:
+        return False, None, False
+
+    eu_offer = check_amazon_eu_cheaper(
+        http=http,
+        asin=asin,
+        current_promo_eur=s1_promo,
+        final_url=final_url,
+        product_label=str(verdict.get("produto") or ""),
+        condicoes=str(verdict.get("condicoes") or ""),
+        provider_state=provider_state,
+        state=state,
+        cfg=cfg,
+        search_meta=search_meta,
+        market_eur=median_market,
+    )
+    if not eu_offer:
+        return False, None, True
+
+    probe = dict(verdict)
+    probe["imperdivel"] = True
+    probe["confianca"] = "alta"
+    probe["preco_promo_eur"] = eu_offer["est_total_eur"]
+    probe["preco_mercado_habitual_eur"] = median_market
+    if not should_notify(probe, cfg):
+        return False, eu_offer, True
+
+    verdict["imperdivel"] = True
+    verdict["confianca"] = "alta"
+    verdict["preco_promo_eur"] = eu_offer["est_total_eur"]
+    verdict["preco_mercado_habitual_eur"] = median_market
+    verdict["poupanca_eur"] = probe["poupanca_eur"]
+    verdict["desconto_real_pct"] = probe["desconto_real_pct"]
+    verdict["mediana_fontes"] = [f"{k}: {v:.2f} EUR" for k, v in by_store.items()]
+    verdict["amazon_eu_rescued"] = True
+    verdict["amazon_eu_offer"] = eu_offer
+
+    eu_cond = (
+        f"Compra na {eu_offer['store']} ({eu_offer['local_price_eur']:.2f} € + ajuste IVA 23%"
+        + (f" + ~{eu_offer['shipping_eur']:.2f} € portes)" if eu_offer["shipping_eur"] > 0 else ")")
+    )
+    prev_cond = str(verdict.get("condicoes") or "").strip()
+    if prev_cond and normalize_text(prev_cond) != "nenhuma":
+        verdict["condicoes"] = f"{eu_cond}; {prev_cond}"
+    else:
+        verdict["condicoes"] = eu_cond
+
+    verdict["justificacao"] = (
+        f"Resgatado via {eu_offer['store']}: {eu_offer['local_price_eur']:.2f} € "
+        f"(~{eu_offer['est_total_eur']:.2f} € em PT c/ IVA 23% e portes) vs {s1_promo:.2f} € na {eu_offer['orig_store']} "
+        f"e mediana externa de {median_market:.2f} € (-{probe['desconto_real_pct']}%)."
+    )
+    return True, eu_offer, True
 
 
 def search_tinysearch(
@@ -5013,6 +5508,8 @@ def verify_deals_batch_single(
         }
         if is_amz and (indep_cnt < min_mkt_sources or has_hist):
             item_payload["historico_amazon_na_evidencia"] = has_hist
+        if isinstance(cand.get("amazon_eu_offer"), dict) and cand.get("amazon_eu_rescued"):
+            item_payload["amazon_eu_resgatada"] = cand["amazon_eu_offer"]
         payload_items.append(item_payload)
 
     prompt = f"""Atuas como auditor sénior e cético (2.ª verificação em lote). Avalia de forma independente CADA oferta da lista abaixo: confirma tanto a solidez factual do desconto como a relação qualidade/preço real da marca e do produto ao preço promocional final. Responde sempre em português de Portugal.
@@ -5021,7 +5518,7 @@ Candidatos a auditar (JSON):
 {json.dumps(payload_items, ensure_ascii=False, indent=2)}
 
 Regras obrigatórias para CADA candidato (critério estritamente percentual, sem mínimo em euros):
-1. Confirma se `preco_promo_eur` bate certo com `texto_post` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). Assume envio gratuito em Amazon Prime e retalhistas PT; SÓ soma portes a `preco_promo_eur` se o texto indicar explicitamente um custo de envio. Subscreva e Poupe / Compra recurrente (cancelável após envio), compras múltiplas e portes explícitos são válidos desde que declarados em `condicoes`.
+1. Confirma se `preco_promo_eur` bate certo com `texto_post` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). EXCEÇÃO AMAZON EU: se existir `amazon_eu_resgatada` no JSON do candidato, valida `preco_promo_eur` contra `est_total_eur` dessa oferta verificada noutra loja Amazon europeia (já com acerto IVA 23% e portes) em vez do preço de `texto_post`, mantendo essa condição explícita em `condicoes`. Nos restantes casos, assume envio gratuito em Amazon Prime e retalhistas PT; SÓ soma portes se o texto indicar explicitamente um custo de envio.
 2. Confirma se os preços em `precos_mercado_encontrados` provêm de RETALHISTAS/COMPARADORES REAIS presentes em `evidencia_pesquisa` para o MESMO modelo/marca (REJEITA imediatamente se a referência vier de blogs/agregadores de promoções como Portugal Geek, Dezcontos, Chollometro, Ainanas, Boacena ou sites de reviews como DECO Proteste) e se estão normalizados para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se `preco_promo_eur` é para 2 unidades, o preço de mercado tem de ser para 2 unidades; se a Etapa 1 misturou unidade com pack ou multiplicou mal, corrige ambos os valores para a mesma base total antes de decidir; rejeita se a comparação for com versão superior ou marca diferente).
 3. REGRA AMAZON E MARCAS: se `oferta_amazon` for true, é PROIBIDO aprovar usando apenas o preço atual/base da própria Amazon.es como referência. Contudo, se existirem >= {min_mkt_sources} retalhistas independentes válidos na `evidencia_pesquisa` para o mesmo produto/modelo, o histórico de preço Amazon é DISPENSÁVEL — NÃO reduzas `confianca` para `"baixa"` pela ausência de CamelCamelCamel/Keepa. SÓ exijas histórico de preço verificado na evidência (`historico_amazon_na_evidencia: true`) quando não existirem retalhistas independentes suficientes; se faltarem ambos, rejeita com `confianca: "baixa"`. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= {min_mkt_sources} fontes independentes fiáveis; se `sinal_forte` for true, exige máximo ceticismo contra PVPR inflacionado, cupões falsos ou preços normais de mercado. Nota: `historico_canais_90d` serve apenas como contexto de recorrência promocional nos canais (NUNCA o uses como preço habitual de mercado nem em substituição de retalhistas independentes ou histórico Amazon).
 4. Relação qualidade/preço (objetiva, sem preferências pessoais — não rejeites por ser nicho ou produto infantil): avalia a marca e o modelo ao `preco_promo_eur` final com base em `evidencia_reviews` e conhecimento técnico verificado, segundo 4 critérios:
@@ -5266,6 +5763,29 @@ def verify_deals_with_pool(
     return {}, last_status, had_transient
 
 
+def format_amazon_eu_alt_parts(eu_alt: dict | None) -> tuple[str, str]:
+    if not isinstance(eu_alt, dict):
+        return "", ""
+    store = str(eu_alt.get("store") or "").strip()
+    url = normalize_http_url(str(eu_alt.get("url") or ""))
+    local_p = to_float(eu_alt.get("local_price_eur"), 0.0)
+    est_tot = to_float(eu_alt.get("est_total_eur"), 0.0)
+    sav = to_float(eu_alt.get("savings_vs_es_eur"), 0.0)
+    if not store or local_p <= 0 or est_tot <= 0:
+        return "", ""
+    esc = html.escape
+    ship = to_float(eu_alt.get("shipping_eur"), 0.0)
+    cost_note = "c/ IVA 23% e portes" if ship > 0 else "c/ IVA 23%"
+    sav_txt = f" · poupas {sav:.2f} €" if sav > 0 else ""
+    plain = f"Mais barato na Amazon EU: {store} — {local_p:.2f} € (~{est_tot:.2f} € {cost_note}{sav_txt})"
+    store_html = f'<a href="{esc(url, quote=True)}">{esc(store)}</a>' if _valid_http_url(url) else esc(store)
+    html_line = (
+        f"<b>Mais barato na Amazon EU:</b> {store_html} — <b>{local_p:.2f} €</b> "
+        f"(~{est_tot:.2f} € {esc(cost_note)}{esc(sav_txt)})"
+    )
+    return plain, html_line
+
+
 def format_deal_telegram_html(
     ch_name: str,
     verdict: dict,
@@ -5275,6 +5795,7 @@ def format_deal_telegram_html(
     search_meta: dict | None = None,
     tg_url: str = "",
     channel_history_summary: str = "",
+    amazon_eu_alt: dict | None = None,
 ) -> str:
     esc = html.escape
     max_units = 990 if has_photo else 3900
@@ -5331,11 +5852,12 @@ def format_deal_telegram_html(
     footer_plain = f"Pesquisa: {sources_used} | Etapa 1: {s1_label} | Auditoria: {audit_label}"
     footer_html = f"<i>{esc(footer_plain)}</i>"
 
+    eu_alt_plain, eu_alt_html = format_amazon_eu_alt_parts(amazon_eu_alt)
     norm_tg_url = normalize_http_url(tg_url)
     has_tg_link = _valid_http_url(norm_tg_url)
     tg_link_text = norm_tg_url.removeprefix("https://").removeprefix("http://") if has_tg_link else ""
 
-    def _build_plain(p: str, c: str, f: str, links: list[dict], h: str, q: str, j: str) -> str:
+    def _build_plain(p: str, c: str, f: str, links: list[dict], eu_p: str, h: str, q: str, j: str) -> str:
         pl = [
             f"✅ COMPENSA — {p}",
             price_plain,
@@ -5345,6 +5867,8 @@ def format_deal_telegram_html(
             pl.append(f"Referências: {f}")
         if links:
             pl.append(f"Lojas pesquisadas: {' · '.join(item['label'] for item in links)}")
+        if eu_p:
+            pl.append(eu_p)
         if h:
             pl.append(f"Histórico canais: {h}")
         if q:
@@ -5357,24 +5881,24 @@ def format_deal_telegram_html(
         return "\n".join(pl)
 
     # Fit strictly inside Telegram UTF-16 visible length limit without cutting HTML tags
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) > max_units and just:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) > max_units and just:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) - max_units
         just = truncate_utf16(just, max(60, utf16_len(just) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) > max_units and qualidade:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) > max_units and qualidade:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) - max_units
         qualidade = truncate_utf16(qualidade, max(40, utf16_len(qualidade) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) > max_units and fontes:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) > max_units and fontes:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) - max_units
         fontes = truncate_utf16(fontes, max(40, utf16_len(fontes) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) > max_units and cond:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) > max_units and cond:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) - max_units
         cond = truncate_utf16(cond, max(20, utf16_len(cond) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) > max_units and ch_hist:
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) > max_units and ch_hist:
         ch_hist = ""
-    while store_links and utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) > max_units:
+    while store_links and utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) > max_units:
         store_links.pop()
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) > max_units and just:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) - max_units
+    if utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) > max_units and just:
+        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) - max_units
         just = truncate_utf16(just, max(0, utf16_len(just) - overflow))
 
     lines = [
@@ -5390,6 +5914,8 @@ def format_deal_telegram_html(
             for item in store_links
         )
         lines.append(f"<b>Lojas pesquisadas:</b> {links_html}")
+    if eu_alt_html:
+        lines.append(eu_alt_html)
     if ch_hist:
         lines.append(f"<b>Histórico canais:</b> {esc(ch_hist)}")
     if qualidade:
@@ -5414,6 +5940,13 @@ def send_deal_alert(
     image_cache: dict[str, bytes],
 ) -> None:
     ch_name = cand["channel_name"]
+    rescued_offer = cand.get("amazon_eu_offer") if cand.get("amazon_eu_rescued") else None
+    display_ch_name = (
+        f"{ch_name} (via {rescued_offer['store']})"
+        if isinstance(rescued_offer, dict) and rescued_offer.get("store")
+        else ch_name
+    )
+    eu_alt = None if rescued_offer else cand.get("amazon_eu_alt")
     post = cand["post"]
     final_url = cand["final_url"]
     pid = post["id"]
@@ -5423,7 +5956,7 @@ def send_deal_alert(
         image_bytes = fetch_image_bytes(http, post.get("image_url"))
 
     html_msg = format_deal_telegram_html(
-        ch_name=ch_name,
+        ch_name=display_ch_name,
         verdict=verdict,
         has_photo=bool(image_bytes),
         stage1_model=stage1_model,
@@ -5431,6 +5964,7 @@ def send_deal_alert(
         search_meta=cand.get("search_meta") or {},
         tg_url=post.get("tg_url", ""),
         channel_history_summary=str(cand.get("channel_history_summary") or ""),
+        amazon_eu_alt=eu_alt,
     )
     send_telegram(
         http,
@@ -6066,6 +6600,23 @@ def process_verify_group(
                         )
                         continue
                     if channel_ok:
+                        if not cand.get("amazon_eu_checked") and not cand.get("amazon_eu_rescued") and cand.get("asin"):
+                            eu_alt = check_amazon_eu_cheaper(
+                                http=http,
+                                asin=cand.get("asin"),
+                                current_promo_eur=to_float(audited.get("preco_promo_eur"), 0.0),
+                                final_url=str(cand.get("final_url") or ""),
+                                product_label=str(audited.get("produto") or ""),
+                                condicoes=str(audited.get("condicoes") or ""),
+                                provider_state=p_state,
+                                state=state,
+                                cfg=cfg,
+                                search_meta=cand.get("search_meta"),
+                                market_eur=to_float(audited.get("preco_mercado_habitual_eur"), 0.0),
+                            )
+                            cand["amazon_eu_checked"] = True
+                            if eu_alt:
+                                cand["amazon_eu_alt"] = eu_alt
                         send_deal_alert(
                             http, cand, audited, audit_status, used_stage1, run_url, image_cache
                         )
@@ -7521,11 +8072,15 @@ def suggest_manual_alternatives(
     final_url: str = "",
     asin: str | None = None,
     approved: bool = False,
+    prechecked_amazon_eu: dict | None = None,
+    amazon_eu_already_checked: bool = False,
+    amazon_eu_rescued: bool = False,
 ) -> dict:
     if not cfg.get("manual_suggest_alternatives", True):
         return {
             "identified_item": "",
             "cheaper_same": [],
+            "amazon_eu_cheaper": None,
             "vinted_same": [],
             "vinted_searched": False,
             "other_brands": [],
@@ -7706,9 +8261,29 @@ Responde APENAS com JSON válido:
         disabled_verifiers=disabled_verifiers,
     )
 
+    amazon_eu_cheaper = None
+    if not amazon_eu_rescued:
+        if amazon_eu_already_checked:
+            amazon_eu_cheaper = prechecked_amazon_eu
+        elif asin and promo_eur > 0:
+            amazon_eu_cheaper = check_amazon_eu_cheaper(
+                http=http,
+                asin=asin,
+                current_promo_eur=promo_eur,
+                final_url=final_url,
+                product_label=vinted_target,
+                condicoes=str(v.get("condicoes") or ""),
+                provider_state=provider_state,
+                state=state,
+                cfg=cfg,
+                search_meta=search_meta,
+                market_eur=to_float(v.get("preco_mercado_habitual_eur"), 0.0),
+            )
+
     return {
         "identified_item": identified_item,
         "cheaper_same": cheaper_same,
+        "amazon_eu_cheaper": amazon_eu_cheaper,
         "vinted_same": vinted_same,
         "vinted_searched": vinted_searched,
         "other_brands": other_brands,
@@ -7745,6 +8320,13 @@ def format_manual_alternatives_lines(alternatives: dict | None) -> list[str]:
             )
             sav_txt = f" (-{sav:.2f} €)" if sav > 0 else ""
             lines.append(f"• {store_html} — <b>{price:.2f} €</b>{esc(sav_txt)}")
+
+    eu_alt = alternatives.get("amazon_eu_cheaper")
+    if isinstance(eu_alt, dict):
+        _eu_p, eu_h = format_amazon_eu_alt_parts(eu_alt)
+        if eu_h:
+            lines.append("")
+            lines.append(eu_h)
 
     vinted_same = alternatives.get("vinted_same") or []
     vinted_searched = bool(alternatives.get("vinted_searched"))
@@ -8298,6 +8880,33 @@ def process_manual_messages(
             is_amazon_deal=is_amz_deal,
             evidence_has_amazon_history=bool(search_meta.get("has_amazon_history")),
         )
+        manual_eu_rescued = False
+        manual_eu_offer: dict | None = None
+        manual_eu_checked = False
+        if not stage1_passed and is_amz_deal and asin:
+            manual_eu_rescued, manual_eu_offer, manual_eu_checked = try_rescue_with_amazon_eu(
+                http=http,
+                verdict=verdict,
+                asin=asin,
+                final_url=final_url,
+                cfg=cfg,
+                provider_state=provider_state,
+                state=state,
+                search_meta=search_meta,
+                strong_signal=strong_signal,
+                is_amazon_deal=is_amz_deal,
+                evidence_has_amazon_history=bool(search_meta.get("has_amazon_history")),
+            )
+            if manual_eu_rescued and manual_eu_offer:
+                stage1_passed = True
+                final_url = manual_eu_offer["url"]
+                source_label = f"{source_label} (via {manual_eu_offer['store']})"
+                compact_evidence = (
+                    f"{compact_evidence}\n- {manual_eu_offer['store']} (TinyFetch verificado) | "
+                    f"{manual_eu_offer['local_price_eur']:.2f} EUR "
+                    f"(~{manual_eu_offer['est_total_eur']:.2f} EUR PT c/ IVA 23% e portes)"
+                )[:2200]
+
         final_verdict = verdict
         final_approved = stage1_passed
         audit_status = "Não necessária (rejeitado na Etapa 1)"
@@ -8317,6 +8926,9 @@ def process_manual_messages(
                 "compact_evidence": compact_evidence,
                 "search_meta": search_meta,
                 "channel_history_summary": channel_hist_summary,
+                "amazon_eu_rescued": manual_eu_rescued,
+                "amazon_eu_offer": manual_eu_offer if manual_eu_rescued else None,
+                "amazon_eu_checked": manual_eu_checked,
             }
             fetch_review_evidence(http, cand, provider_state, state, cfg)
             if is_priority_candidate(cand, cfg):
@@ -8373,6 +8985,9 @@ def process_manual_messages(
             final_url=final_url or deal_url,
             asin=asin,
             approved=final_approved,
+            prechecked_amazon_eu=manual_eu_offer,
+            amazon_eu_already_checked=manual_eu_checked,
+            amazon_eu_rescued=(manual_eu_rescued and final_approved),
         )
 
         reply_html = format_manual_verdict_html(
@@ -8907,7 +9522,7 @@ def main() -> None:
                             if cooldown_key and s1_promo_eur > 0:
                                 record_channel_price(state, cooldown_key, s1_promo_eur, ch_name)
 
-                            if apply_median_gate(
+                            stage1_ok = apply_median_gate(
                                 verdict,
                                 cfg,
                                 strong_signal=strong_signal,
@@ -8915,7 +9530,34 @@ def main() -> None:
                                 is_amazon_deal=is_amz_deal,
                                 evidence_has_amazon_history=bool(search_meta.get("has_amazon_history")),
                                 watchlist_match=wl_match,
-                            ):
+                            )
+                            eu_rescued = False
+                            eu_offer_res: dict | None = None
+                            eu_checked_s1 = False
+                            if not stage1_ok and is_amz_deal and asin:
+                                eu_rescued, eu_offer_res, eu_checked_s1 = try_rescue_with_amazon_eu(
+                                    http=http,
+                                    verdict=verdict,
+                                    asin=asin,
+                                    final_url=final_url,
+                                    cfg=cfg,
+                                    provider_state=provider_state,
+                                    state=state,
+                                    search_meta=search_meta,
+                                    strong_signal=strong_signal,
+                                    is_amazon_deal=is_amz_deal,
+                                    evidence_has_amazon_history=bool(search_meta.get("has_amazon_history")),
+                                )
+                                if eu_rescued and eu_offer_res:
+                                    stage1_ok = True
+                                    final_url = eu_offer_res["url"]
+                                    compact_evidence = (
+                                        f"{compact_evidence}\n- {eu_offer_res['store']} (TinyFetch verificado) | "
+                                        f"{eu_offer_res['local_price_eur']:.2f} EUR "
+                                        f"(~{eu_offer_res['est_total_eur']:.2f} EUR PT c/ IVA 23% e portes)"
+                                    )[:2200]
+
+                            if stage1_ok:
                                 cand = {
                                     "channel_name": ch_name,
                                     "stage1_model": used_model,
@@ -8937,21 +9579,26 @@ def main() -> None:
                                     "compact_evidence": compact_evidence,
                                     "search_meta": search_meta,
                                     "channel_history_summary": channel_hist_summary,
+                                    "amazon_eu_rescued": eu_rescued,
+                                    "amazon_eu_offer": eu_offer_res if eu_rescued else None,
+                                    "amazon_eu_checked": eu_checked_s1,
                                     "retries": 0,
                                     "ts": time.time(),
                                 }
                                 if has_verifiers:
                                     pending_candidates.append(cand)
                                     rec_tag = " [recuperado de contradição]" if verdict.get("recovered_from_contradiction") else ""
+                                    eu_tag = f" [resgatado {eu_offer_res['store']}]" if (eu_rescued and eu_offer_res) else ""
                                     wl_tag = " [watchlist]" if wl_match else ""
                                     log.info(
-                                        "[%s] Candidato aprovado no crivo Python (%s EUR vs mediana %s EUR, -%s%%, %s)%s%s -> fila 2.ª auditoria.",
+                                        "[%s] Candidato aprovado no crivo Python (%s EUR vs mediana %s EUR, -%s%%, %s)%s%s%s -> fila 2.ª auditoria.",
                                         ch_name,
                                         verdict.get("preco_promo_eur"),
                                         verdict.get("preco_mercado_habitual_eur"),
                                         verdict.get("desconto_real_pct"),
                                         used_model,
                                         rec_tag,
+                                        eu_tag,
                                         wl_tag,
                                     )
                                 else:
@@ -8965,6 +9612,23 @@ def main() -> None:
                                         )
                                     else:
                                         if not verdict.get("watchlist_only"):
+                                            if not cand.get("amazon_eu_checked") and not cand.get("amazon_eu_rescued") and asin:
+                                                eu_alt = check_amazon_eu_cheaper(
+                                                    http=http,
+                                                    asin=asin,
+                                                    current_promo_eur=to_float(verdict.get("preco_promo_eur"), 0.0),
+                                                    final_url=final_url,
+                                                    product_label=str(verdict.get("produto") or ""),
+                                                    condicoes=str(verdict.get("condicoes") or ""),
+                                                    provider_state=provider_state,
+                                                    state=state,
+                                                    cfg=cfg,
+                                                    search_meta=search_meta,
+                                                    market_eur=to_float(verdict.get("preco_mercado_habitual_eur"), 0.0),
+                                                )
+                                                cand["amazon_eu_checked"] = True
+                                                if eu_alt:
+                                                    cand["amazon_eu_alt"] = eu_alt
                                             send_deal_alert(
                                                 http, cand, verdict, f"Etapa 1 ({used_model})", used_model, run_url, image_cache
                                             )
