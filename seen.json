@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287167",
     "bilbiamtengarsada/287168",
     "descontosAinanas/181772",
     "descontosAinanas/181773",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/288274",
     "bilbiamtengarsada/288275",
     "bilbiamtengarsada/288276",
-    "bilbiamtengarsada/288277"
+    "bilbiamtengarsada/288277",
+    "bilbiamtengarsada/288278"
   ],
   "alerted_items": {
     "asin:B0DC72VG9Q": {
@@ -5040,27 +5040,13 @@
     },
     "asin:B0H3NRWT5F": {
       "ts": 1797279350
+    },
+    "asin:B09PYXMX5C": {
+      "ts": 1797279647,
+      "price": 142.3
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "janod",
-        "puzzle",
-        "familia",
-        "ursos",
-        "54",
-        "pecas",
-        "criancas",
-        "partir"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 12.55,
-      "ts": 1797198124.219303,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287833"
-    },
     {
       "tokens": [
         "calvin",
@@ -15115,6 +15101,28 @@
       "ts": 1797278486.1314166,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288272"
+    },
+    {
+      "tokens": [
+        "philips",
+        "6000",
+        "centro",
+        "engomar",
+        "optimaltemp",
+        "pressao",
+        "bar",
+        "deposito"
+      ],
+      "codes": [
+        "6000"
+      ],
+      "strong_codes": [
+        "6000"
+      ],
+      "price": 142.3,
+      "ts": 1797279647.867656,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288278"
     }
   ],
   "pending_verify": {},
@@ -19265,7 +19273,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 724
+      "2026-12-14": 725
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -28400,24 +28408,18 @@
         "p": 3.23,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B09PYXMX5C": [
+      {
+        "ts": 1797279647,
+        "p": 142.3,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797276131,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288243",
-      "produto": "Orlando Salsa Brava, 290 g x 2 unidades",
-      "promo": 2.32,
-      "market": 3.38,
-      "disc": 31,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o desconto atingir 31% face ao preço de referência de 3,38 EUR por 2 unidades, existe apenas 1 fonte de retalho independente válida na evidência, imp…",
-      "url": "https://www.amazon.es/dp/B009K9MDUW"
-    },
     {
       "ts": 1797276371,
       "channel": "Descontos AINANAS",
@@ -28599,6 +28601,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A evidência fornecida não contém retalhistas independentes ou histórico de preços verificáveis, impedindo uma auditoria rigorosa de mercado.",
       "url": "https://www.amazon.es/dp/B0FCK8HBH5"
+    },
+    {
+      "ts": 1797279647,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288278",
+      "produto": "Philips 6000 Centro de engomar OptimalTEMP PSG6064/80 (1 unidade)",
+      "promo": 142.3,
+      "market": 234.99,
+      "disc": 39,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Existe apenas uma fonte de retalho independente verificada na evidência (Worten a 234.99 €), impedindo a validação rigorosa com duas fontes distintas. A confia…",
+      "url": "https://www.amazon.es/dp/B09PYXMX5C"
     }
   ],
   "stage1_usage": {
@@ -28987,7 +29002,8 @@
       1797278042.939451,
       1797278055.457524,
       1797278470.8561249,
-      1797278486.131395
+      1797278486.131395,
+      1797279647.8676372
     ],
     "gemini-3.1-flash-lite": [
       1797239486.447885,
@@ -29015,7 +29031,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797278034,
+      "ts": 1797279640,
       "reason": "erro 432"
     }
   }
