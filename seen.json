@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287126",
-    "bilbiamtengarsada/287127",
-    "bilbiamtengarsada/287128",
-    "descontosAinanas/181747",
     "bilbiamtengarsada/287129",
     "bilbiamtengarsada/287130",
     "descontosAinanas/181748",
@@ -2005,7 +2001,11 @@
     "descontosAinanas/182438",
     "descontosAinanas/182439",
     "descontosAinanas/182440",
-    "descontosAinanas/182441"
+    "descontosAinanas/182441",
+    "bilbiamtengarsada/288220",
+    "bilbiamtengarsada/288221",
+    "descontosAinanas/182442",
+    "descontosAinanas/182443"
   ],
   "alerted_items": {
     "asin:B08Z3GT9Y9": {
@@ -4860,6 +4860,13 @@
     "asin:B08CRTKLX4": {
       "ts": 1797272755,
       "price": 83.09
+    },
+    "asin:B0CZ7H72M6": {
+      "ts": 1797273048
+    },
+    "asin:B09WMTP7VP": {
+      "ts": 1797273057,
+      "price": 10.12
     }
   },
   "evaluated_fingerprints": [
@@ -14699,6 +14706,23 @@
       "ts": 1797272800.7057798,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182441"
+    },
+    {
+      "tokens": [
+        "komfortec",
+        "conjunto",
+        "pecas",
+        "texteis",
+        "banho",
+        "microfibra",
+        "antracite"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.12,
+      "ts": 1797273057.9268644,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288221"
     }
   ],
   "pending_verify": {},
@@ -18699,7 +18723,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 656
+      "2026-12-14": 657
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27514,24 +27538,18 @@
         "p": 83.09,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09WMTP7VP": [
+      {
+        "ts": 1797273057,
+        "p": 10.12,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797271271,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288211",
-      "produto": "Colgate Max White Purple Sérum branqueador dentário, 40 ml",
-      "promo": 12.14,
-      "market": 12.99,
-      "disc": 7,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 12,14 € na Amazon.es é inferior ao praticado no retalho nacional (Continente a 12,99 €), representando um mínimo histórico para este sér…",
-      "url": "https://www.amazon.es/dp/B0FNX8JX14"
-    },
     {
       "ts": 1797271309,
       "channel": "Dezcontos.pt",
@@ -27713,6 +27731,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real face ao menor preço de retalho independente (Tek4Life, 12,90€) é de ~22%, abaixo do limiar de 25% para ser considerado imperdível. O preço prom…",
       "url": "https://www.amazon.es/dp/B004U7JYS8"
+    },
+    {
+      "ts": 1797273057,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288221",
+      "produto": "Komfortec | Conjunto de 3 peças de têxteis em microfibra, antracite",
+      "promo": 10.12,
+      "market": 14.37,
+      "disc": 30,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A falta de fontes externas comparáveis e de histórico verificado impede confirmar o preço mínimo real, apesar do desconto anunciado face ao preço base.",
+      "url": "https://www.amazon.es/dp/B09WMTP7VP"
     }
   ],
   "stage1_usage": {
@@ -28053,7 +28084,8 @@
       1797272475.0285702,
       1797272743.4232311,
       1797272755.5494742,
-      1797272800.7057595
+      1797272800.7057595,
+      1797273057.9268463
     ],
     "gemini-3.1-flash-lite": [
       1797239486.447885,
