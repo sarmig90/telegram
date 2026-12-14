@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181726",
-    "descontosAinanas/181727",
     "chollometro/90591",
     "bilbiamtengarsada/287085",
     "bilbiamtengarsada/287086",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/288078",
     "bilbiamtengarsada/288079",
     "bilbiamtengarsada/288080",
-    "descontosAinanas/182378"
+    "descontosAinanas/182378",
+    "bilbiamtengarsada/288081",
+    "bilbiamtengarsada/288082"
   ],
   "alerted_items": {
     "asin:B0GY89KMYB": {
@@ -4563,6 +4563,14 @@
     "asin:B07XD9FHDN": {
       "ts": 1797252741,
       "price": 21.34
+    },
+    "asin:B01IT3OCA8": {
+      "ts": 1797252953,
+      "price": 11.2
+    },
+    "asin:B0C4TJXPNJ": {
+      "ts": 1797252963,
+      "price": 150.38
     }
   },
   "evaluated_fingerprints": [
@@ -12974,6 +12982,46 @@
       "ts": 1797252741.0120618,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182378"
+    },
+    {
+      "tokens": [
+        "dona",
+        "jimena",
+        "rosquilhas",
+        "artesanais",
+        "anis",
+        "amendoa",
+        "250"
+      ],
+      "codes": [
+        "250"
+      ],
+      "strong_codes": [],
+      "price": 11.2,
+      "ts": 1797252953.9864588,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288081"
+    },
+    {
+      "tokens": [
+        "sony",
+        "wf-1000xm5",
+        "auriculares",
+        "fios",
+        "cancelamento",
+        "ruido",
+        "prateados"
+      ],
+      "codes": [
+        "wf-1000xm5"
+      ],
+      "strong_codes": [
+        "wf-1000xm5"
+      ],
+      "price": 150.38,
+      "ts": 1797252963.662568,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288082"
     }
   ],
   "pending_verify": {},
@@ -16845,7 +16893,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 408
+      "2026-12-14": 411
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16861,7 +16909,7 @@
     },
     "tinyfetch": {
       "2026-12-13": 194,
-      "2026-12-14": 154
+      "2026-12-14": 157
     },
     "vinted": {
       "2026-12-13": 6
@@ -24654,37 +24702,25 @@
         "p": 21.34,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B01IT3OCA8": [
+      {
+        "ts": 1797252953,
+        "p": 11.2,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0C4TJXPNJ": [
+      {
+        "ts": 1797252963,
+        "p": 150.38,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797249732,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288062",
-      "produto": "SALCAR Árvore de Natal artificial verde de 210 cm",
-      "promo": 81.32,
-      "market": 132.14,
-      "disc": 38,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado, faltam fontes independentes suficientes na evidência para confirmar o preço de mercado fora da própria Amazon.",
-      "url": "https://www.amazon.es/dp/B07V9R7YXR"
-    },
-    {
-      "ts": 1797249746,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288063",
-      "produto": "Motswedi Garrafa térmica infantil de 500 ml",
-      "promo": 6.9,
-      "market": 9.49,
-      "disc": 27,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o preço promocional parecer atrativo, a falta de histórico verificável ou de concorrentes independentes suficientes impede a atribuição de confiança…",
-      "url": "https://www.amazon.es/dp/B0GF1K4T8B"
-    },
     {
       "ts": 1797249797,
       "channel": "Descontos AINANAS",
@@ -24853,6 +24889,32 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de fontes independentes suficientes (apenas 1 retalhista válido na evidência) para validar o desconto sem histórico de preço Amazon, confor…",
       "url": "https://www.amazon.es/dp/B0HGGDFLRT"
+    },
+    {
+      "ts": 1797252953,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288081",
+      "produto": "Doña Jimena Rosquilhas artesanais de anis com amêndoa, Pack 3x 250 g",
+      "promo": 11.2,
+      "market": 14.85,
+      "disc": 25,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O pack de 3 unidades custa 11.20 EUR (3.73 EUR cada), face aos 14.85 EUR de referência no mercado online, traduzindo-se num desconto real de 25%. [Bloqueado Py…",
+      "url": "https://www.amazon.es/dp/B01IT3OCA8"
+    },
+    {
+      "ts": 1797252981,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288082",
+      "produto": "Sony WF-1000XM5 Auriculares sem fios com cancelamento de ruído, Prateados",
+      "promo": 150.38,
+      "market": 172.87,
+      "disc": 13,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 150,38€ representa um desconto real de 23% face à média de mercado de 195,75€, aproximando-se do mínimo histórico registado em Portugal.…",
+      "url": "https://www.amazon.es/dp/B0C4TJXPNJ"
     }
   ],
   "stage1_usage": {
@@ -25054,7 +25116,9 @@
       1797252666.2021022,
       1797252678.0861993,
       1797252705.2024858,
-      1797252741.012045
+      1797252741.012045,
+      1797252953.9864373,
+      1797252963.6625478
     ],
     "gemini-3.1-flash-lite": [
       1797239486.447885,
