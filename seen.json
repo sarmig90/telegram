@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181630",
-    "descontosAinanas/181631",
     "descontosAinanas/181632",
     "chollometro/90573",
     "bilbiamtengarsada/286921",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/182308",
     "descontosAinanas/182309",
     "descontosAinanas/182310",
-    "descontosAinanas/182311"
+    "descontosAinanas/182311",
+    "descontosAinanas/182312",
+    "descontosAinanas/182313"
   ],
   "alerted_items": {
     "asin:B0CSPNWRR9": {
@@ -2677,10 +2677,6 @@
     "asin:B0HBNCPYPV": {
       "ts": 1797161178,
       "price": 16.25
-    },
-    "asin:B0CGZ3DY44": {
-      "ts": 1797144654,
-      "price": 67.59
     },
     "asin:B0BNQ4WWDT": {
       "ts": 1797145271,
@@ -4044,29 +4040,13 @@
     "asin:B0748MM3ZM": {
       "ts": 1797230745,
       "price": 114.68
+    },
+    "asin:B06XGG6PLW": {
+      "ts": 1797231341,
+      "price": 11.39
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "cadeira",
-        "escritorio",
-        "ergonomica",
-        "apoio",
-        "lombar",
-        "ajustavel",
-        "bracos",
-        "rebativeis",
-        "encosto",
-        "reclinavel"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 67.59,
-      "ts": 1797144654.5163379,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182094"
-    },
     {
       "tokens": [
         "mochila",
@@ -10788,6 +10768,28 @@
       "ts": 1797230745.5595362,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182311"
+    },
+    {
+      "tokens": [
+        "figura",
+        "colecionavel",
+        "funko",
+        "pop",
+        "movies",
+        "lord",
+        "of",
+        "rings",
+        "gandalf",
+        "5cm"
+      ],
+      "codes": [
+        "5cm"
+      ],
+      "strong_codes": [],
+      "price": 11.39,
+      "ts": 1797231341.3829417,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182313"
     }
   ],
   "pending_verify": {},
@@ -14108,7 +14110,7 @@
       "2026-12-11": 690,
       "2026-12-12": 482,
       "2026-12-13": 554,
-      "2026-12-14": 76
+      "2026-12-14": 77
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20461,24 +20463,18 @@
         "p": 15.14,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B06XGG6PLW": [
+      {
+        "ts": 1797231341,
+        "p": 11.39,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797209497,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287883",
-      "produto": "Catisfactions Snacks crocantes para gatos sabor a frango, Pack 4 x 180g (720g total)",
-      "promo": 10.66,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por erro de normalização: as fontes de mercado referem unidades de 60g ou 180g, não o pack de 720g (4x180g) anunciado, impossibilitando a validação d…",
-      "url": "https://www.amazon.es/dp/B07C1RLDZR"
-    },
     {
       "ts": 1797209497,
       "channel": "Dezcontos.pt",
@@ -20660,6 +20656,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar de o desconto anunciado ser de 25%, a oferta carece de pelo menos duas fontes independentes de mercado na evidência para validar o preço habitual de for…",
       "url": "https://www.amazon.es/dp/B0HG1TTJRP"
+    },
+    {
+      "ts": 1797231341,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182313",
+      "produto": "Funko Pop! Movies The Lord of the Rings Gandalf #443 (1 unidade)",
+      "promo": 11.39,
+      "market": 16.99,
+      "disc": 33,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O produto apresenta um bom desconto face ao preço praticado em lojas especializadas em Portugal (16,99€ a 17,99€), mas a evidência web não contém duas fontes d…",
+      "url": "https://www.amazon.es/dp/B06XGG6PLW"
     }
   ],
   "stage1_usage": {
@@ -21006,7 +21015,8 @@
       1797213342.8674028,
       1797230259.8031363,
       1797230274.4548903,
-      1797230745.559518
+      1797230745.559518,
+      1797231341.3829222
     ],
     "gemini-3.1-flash-lite": []
   },
