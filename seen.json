@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182023",
     "chollometro/90648",
     "descontosAinanas/182024",
     "descontosAinanas/182025",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/288696",
     "descontosAinanas/182712",
     "descontosAinanas/182713",
-    "descontosAinanas/182714"
+    "descontosAinanas/182714",
+    "descontosAinanas/182715"
   ],
   "alerted_items": {
     "asin:B09BN1RJ95": {
@@ -4050,6 +4050,10 @@
     "asin:B0BN15GCB7": {
       "ts": 1797371759,
       "price": 53.15
+    },
+    "asin:B0DWXG97P3": {
+      "ts": 1797372117,
+      "price": 17.17
     }
   },
   "evaluated_fingerprints": [
@@ -11208,6 +11212,24 @@
       "ts": 1797371759.683197,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182714"
+    },
+    {
+      "tokens": [
+        "consola",
+        "interativa",
+        "stitch",
+        "lexibook",
+        "ecra",
+        "cores",
+        "categorias",
+        "jogos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 17.17,
+      "ts": 1797372117.3310847,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182715"
     }
   ],
   "pending_verify": {},
@@ -14328,7 +14350,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 535
+      "2026-12-15": 537
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14342,7 +14364,7 @@
       "2026-12-12": 34,
       "2026-12-13": 66,
       "2026-12-14": 92,
-      "2026-12-15": 56
+      "2026-12-15": 57
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -25130,24 +25152,18 @@
         "p": 6.39,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DWXG97P3": [
+      {
+        "ts": 1797372117,
+        "p": 17.17,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797368529,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288677",
-      "produto": "FAGOR EasyCut, mini picadora elétrica 500ml",
-      "promo": 16.26,
-      "market": 16.99,
-      "disc": 4,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço promocional de 16,26€ é praticamente idêntico ao praticado por retalhistas em Portugal (16,99€), não representando um desconto significativo ou um míni…",
-      "url": "https://www.amazon.es/dp/B0DZP63QN7"
-    },
     {
       "ts": 1797368546,
       "channel": "Dezcontos.pt",
@@ -25329,6 +25345,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "",
       "url": "https://www.amazon.es/dp/B0BN15GCB7"
+    },
+    {
+      "ts": 1797372117,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182715",
+      "produto": "Lexibook Consola interativa Stitch (1 unidade)",
+      "promo": 17.17,
+      "market": 25.4,
+      "disc": 32,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um preço promocional de 17,17€ face ao valor de referência de 25,40€, mas a falta de dados de preços em pelo menos duas lojas independentes…",
+      "url": "https://www.amazon.es/dp/B0DWXG97P3"
     }
   ],
   "stage1_usage": {
@@ -25601,7 +25630,8 @@
       1797370308.5481389,
       1797370322.1795115,
       1797370342.079932,
-      1797371759.683146
+      1797371759.683146,
+      1797372117.3310416
     ],
     "gemini-3.1-flash-lite": [
       1797328942.8230715,
@@ -25645,7 +25675,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797371740,
+      "ts": 1797372101,
       "reason": "erro 432"
     }
   },
@@ -25664,8 +25694,8 @@
     },
     "descontosainanas": {
       "2026-12-15": {
-        "seen": 195,
-        "evaluated": 93,
+        "seen": 196,
+        "evaluated": 94,
         "published": 18
       }
     },
