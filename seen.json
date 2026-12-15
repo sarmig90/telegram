@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287333",
-    "portugalgeek/305215",
-    "portugalgeek/305216",
     "portugalgeek/305217",
     "portugalgeek/305218",
     "portugalgeek/305219",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/288426",
     "bilbiamtengarsada/288427",
     "bilbiamtengarsada/288428",
-    "descontosAinanas/182580"
+    "descontosAinanas/182580",
+    "descontosAinanas/182581",
+    "descontosAinanas/182582",
+    "descontosAinanas/182583"
   ],
   "alerted_items": {
     "asin:B0FR4T3L3D": {
@@ -2769,10 +2769,6 @@
     "asin:B0B89SNLMG": {
       "ts": 1797255999,
       "price": 19.74
-    },
-    "asin:B09GYQVJ3F": {
-      "ts": 1797245735,
-      "price": 424.15
     },
     "asin:B0D7VVMFQG": {
       "ts": 1797246095,
@@ -4595,26 +4591,13 @@
     "asin:B0H871HJDH": {
       "ts": 1797332153,
       "price": 10.16
+    },
+    "asin:B0GGCDV1Q1": {
+      "ts": 1797332468,
+      "price": 402.41
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "marshall",
-        "woburn",
-        "iii",
-        "coluna",
-        "bluetooth",
-        "portatil",
-        "preta"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 424.15,
-      "ts": 1797245735.3221464,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288007"
-    },
     {
       "tokens": [
         "agptek",
@@ -13435,6 +13418,27 @@
       "ts": 1797332153.3633695,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288428"
+    },
+    {
+      "tokens": [
+        "smartphone",
+        "google",
+        "pixel",
+        "10a",
+        "128gb",
+        "anos",
+        "atualizacoes",
+        "30"
+      ],
+      "codes": [
+        "10a",
+        "128gb"
+      ],
+      "strong_codes": [],
+      "price": 402.41,
+      "ts": 1797332468.8337603,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182583"
     }
   ],
   "pending_verify": {},
@@ -17295,7 +17299,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 191
+      "2026-12-15": 192
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27529,24 +27533,18 @@
         "p": 10.16,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GGCDV1Q1": [
+      {
+        "ts": 1797332468,
+        "p": 402.41,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797328354,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288404",
-      "produto": "Cecotec Cecofry&Crunch 8500 1 unidade",
-      "promo": 75.52,
-      "market": 86.48,
-      "disc": 13,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 75.52€ bate o mínimo habitual de mercado encontrado (aprox. 86.48€), representando um desconto real de 13% face à mediana dos retalhista…",
-      "url": "https://www.amazon.es/dp/B0HHN8SJPF"
-    },
     {
       "ts": 1797328555,
       "channel": "Dezcontos.pt",
@@ -27728,6 +27726,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto anunciado face ao preço anterior da Amazon, a falta de histórico verificável ou retalhistas independentes na evidência impede uma validação…",
       "url": "https://www.amazon.es/dp/B0HCZC1GGJ"
+    },
+    {
+      "ts": 1797332468,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182583",
+      "produto": "Smartphone Google Pixel 10a de 128GB",
+      "promo": 402.41,
+      "market": 559.0,
+      "disc": 28,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O smartphone Google Pixel 10a de 128GB apresenta-se por 402,41 €, refletindo um desconto real de 28% face ao preço de mercado habitual de 559,00 €. [Bloqueado…",
+      "url": "https://www.amazon.es/dp/B0GGCDV1Q1"
     }
   ],
   "stage1_usage": {
@@ -27815,7 +27826,8 @@
       1797331842.1089656,
       1797331867.8464017,
       1797332139.7109265,
-      1797332153.3633199
+      1797332153.3633199,
+      1797332468.8337145
     ],
     "gemini-3.1-flash-lite": [
       1797328942.8230715,
@@ -27847,8 +27859,8 @@
     },
     "descontosainanas": {
       "2026-12-15": {
-        "seen": 61,
-        "evaluated": 33,
+        "seen": 64,
+        "evaluated": 34,
         "published": 13
       }
     },
