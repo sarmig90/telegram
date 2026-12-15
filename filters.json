@@ -1,5 +1,4 @@
 {
-  "model": "gemini-3.5-flash-lite",
   "stage1_models": [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
@@ -7,28 +6,44 @@
     "gemma-4-26b-a4b-it"
   ],
   "priority_verifiers": [
-    "gemini-4-hydrogen"
+    "gemini-4-hydrogen",
+    "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
   ],
   "verifier_models": [
+    "gemini-3.8-flash",
     "gemini-3.6-flash",
-    "gemini-3.8-flash"
+    "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
   ],
   "fallback_verifiers": [
     "groq:openai/gpt-oss-120b",
     "groq:qwen/qwen3.8-27b",
+    "nvidia:z-ai/glm-5.3-flash",
+    "openrouter:meta/muse-ember-1.1:free",
+    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
     "groq:openai/gpt-oss-20b",
+    "openrouter:openrouter/free",
     "gemma-4-31b-it"
   ],
   "verifier_thinking_level": "LOW",
-  "hydrogen_min_discount_pct": 40,
   "verifier_daily_cap": 16,
-  "fallback_daily_cap": 100,
+  "nvidia_daily_cap": 200,
   "groq_daily_cap": 150,
-  "review_search_enabled": true,
-  "review_search_min_price_eur": 0,
-  "review_search_providers": [
-    "tinysearch",
-    "ddgs"
+  "openrouter_daily_cap": 45,
+  "fallback_daily_cap": 100,
+  "rate_limit_cooldown_min_minutes": 20,
+  "rate_limit_cooldown_max_minutes": 30,
+  "min_real_discount_pct": 30,
+  "hist_low_min_discount_pct": 20,
+  "hydrogen_min_discount_pct": 45,
+  "watchlist_min_discount_pct": 15,
+  "max_price_eur": 1500,
+  "min_market_sources": 2,
+  "strong_signal_min_market_sources": 1,
+  "strong_signal_keywords": [
+    "erro",
+    "error",
+    "bug",
+    "mínimo"
   ],
   "reject_low_quality_value": true,
   "search_providers": [
@@ -38,39 +53,64 @@
     "ddgs"
   ],
   "manual_search_providers": [
-    "tavily",
     "tinysearch",
+    "tavily",
     "exa",
     "ddgs"
   ],
+  "review_search_enabled": true,
+  "review_search_min_price_eur": 0,
+  "review_search_providers": [
+    "tinysearch",
+    "ddgs"
+  ],
   "search_min_independent_domains": 2,
+  "manual_search_min_independent_domains": 3,
   "tinysearch_location": "PT",
   "tinysearch_language": "pt",
   "tinysearch_daily_cap": 0,
-  "exa_search_type": "auto",
+  "tinyfetch_enabled": true,
+  "tinyfetch_daily_cap": 900,
   "tavily_daily_cap": 32,
+  "exa_search_type": "lite",
   "exa_daily_cap": 45,
   "serpapi_daily_cap": 8,
   "serpapi_gl": "pt",
   "serpapi_hl": "pt",
   "serpapi_google_domain": "google.pt",
-  "min_real_discount_pct": 25,
-  "hist_low_min_discount_pct": 20,
-  "watchlist_min_discount_pct": 15,
-  "strong_signal_keywords": [
-    "erro",
-    "error",
-    "bug",
-    "mínimo"
+  "amazon_eu_compare_enabled": true,
+  "amazon_eu_rescue_enabled": true,
+  "amazon_eu_min_price_eur": 40,
+  "amazon_eu_shipping_eur": 9.5,
+  "amazon_eu_min_savings_eur": 5,
+  "amazon_eu_min_savings_pct": 5,
+  "amazon_eu_require_fulfilled_by_amazon": true,
+  "vinted_enabled": true,
+  "vinted_daily_cap": 10,
+  "vinted_country": "pt",
+  "vinted_max_products": 8,
+  "vinted_estimated_shipping_eur": 3,
+  "vinted_actor_id": "epicscrapers/vinted-search-scraper",
+  "vinted_conditions": [
+    "new_with_tags",
+    "new_without_tags",
+    "very_good"
   ],
-  "strong_signal_min_market_sources": 1,
-  "max_price_eur": 1500,
+  "manual_suggest_alternatives": true,
+  "max_manual_per_run": 5,
+  "daily_status_enabled": true,
+  "daily_status_time": "23:55",
+  "daily_status_timezone": "Europe/Lisbon",
   "item_cooldown_hours": 24,
   "evaluated_cooldown_hours": 24,
   "price_drop_bypass_pct": 10,
   "channel_history_days": 90,
+  "pending_verify_max_hours": 2,
+  "max_verify_batch": 8,
+  "max_verify_retries": 3,
   "request_delay_seconds": 5,
   "gemma_delay_seconds": 15,
+  "stage1_max_seconds": 300,
   "channels": [
     {
       "name": "Dezcontos.pt",
@@ -79,117 +119,144 @@
         "dezcontos.pt"
       ],
       "include_keywords": [
-        "📉",
-        "🔥",
-        "🏃",
-        "😱",
-        "🎟",
-        "🚨",
         "€",
-        "euros",
-        " eur",
-        "erro",
+        "eur",
+        "%",
         "mínimo",
-        "preço"
+        "erro",
+        "bug"
       ],
       "exclude_keywords": [
         "sorteio",
         "passatempo",
-        "esgotado",
+        "giveaway",
         "recondicionado",
+        "reacondicionado",
         "segunda mão",
-        "segunda mano"
+        "usado",
+        "aliexpress",
+        "temu",
+        "shein",
+        "esgotado",
+        "esgotada",
+        "terminado",
+        "terminada"
+      ],
+      "exclude_url_patterns": [
+        "aliexpress.",
+        "temu.",
+        "shein."
       ]
     },
     {
       "name": "PortugalGeek",
       "slug": "portugalgeek",
       "ignore_link_domains": [
-        "?q=",
         "portugalgeek.pt"
       ],
       "include_keywords": [
-        "flash sale",
-        "aplicar desconto",
+        "€",
+        "eur",
+        "%",
         "mínimo",
         "erro",
         "bug",
-        "🔥",
-        "📉"
+        "flash"
       ],
       "exclude_keywords": [
-        "sorteio"
+        "sorteio",
+        "passatempo",
+        "giveaway",
+        "recondicionado",
+        "reacondicionado",
+        "segunda mão",
+        "usado",
+        "aliexpress",
+        "temu",
+        "shein",
+        "esgotado",
+        "esgotada"
+      ],
+      "exclude_url_patterns": [
+        "aliexpress.",
+        "temu.",
+        "shein."
       ]
     },
     {
       "name": "Descontos AINANAS",
       "slug": "descontosAinanas",
       "ignore_link_domains": [
-        "?q=",
-        "ainanas.",
-        "boacena.pt"
+        "ainanas.com",
+        "descontosainanas.pt"
       ],
       "include_keywords": [
+        "€",
+        "eur",
+        "%",
+        "amazon",
         "worten",
         "fnac",
-        "radiopopular",
-        "radio popular",
+        "pcdiga",
         "mediamarkt",
-        "pccomponentes",
+        "radio popular",
         "el corte ingles",
-        "leroy merlin",
         "decathlon",
-        "amazon",
-        "€",
-        "euros",
-        " eur",
-        "%",
         "mínimo",
-        "erro",
-        "cupão",
-        "código",
-        "preço",
-        "🔥",
-        "📉",
-        "🚨"
+        "erro"
       ],
       "exclude_keywords": [
-        "esgotado",
         "sorteio",
         "passatempo",
+        "giveaway",
         "recondicionado",
+        "reacondicionado",
         "segunda mão",
-        "segunda mano",
+        "usado",
         "aliexpress",
-        "ali express"
+        "temu",
+        "shein",
+        "esgotado",
+        "esgotada"
       ],
       "exclude_url_patterns": [
         "aliexpress.",
-        "sh.ort.pt/ali/"
+        "temu.",
+        "shein."
       ]
     },
     {
       "name": "Chollometro",
       "slug": "chollometro",
       "ignore_link_domains": [
-        "?q=",
         "chollometro.com",
         "s.chollo.to"
       ],
       "include_keywords": [
-        "#amazon",
-        "amazon.es"
+        "amazon"
       ],
       "exclude_keywords": [
         "agotado",
-        "caducado",
+        "agotada",
         "expirado",
+        "expirada",
+        "caducado",
         "sorteo",
-        "concurso",
+        "giveaway",
         "reacondicionado",
         "segunda mano",
         "warehouse",
-        "renovado"
+        "usado",
+        "aliexpress",
+        "temu",
+        "shein",
+        "miravia"
+      ],
+      "exclude_url_patterns": [
+        "aliexpress.",
+        "temu.",
+        "shein.",
+        "miravia."
       ]
     }
   ]
