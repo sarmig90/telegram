@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287537",
     "bilbiamtengarsada/287538",
     "bilbiamtengarsada/287539",
     "bilbiamtengarsada/287540",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/288689",
     "bilbiamtengarsada/288690",
     "bilbiamtengarsada/288691",
-    "descontosAinanas/182707"
+    "descontosAinanas/182707",
+    "bilbiamtengarsada/288692"
   ],
   "alerted_items": {
     "asin:B0F4RMDQXS": {
@@ -4038,6 +4038,10 @@
     "asin:B084ZMN4TF": {
       "ts": 1797369708,
       "price": 34.15
+    },
+    "asin:B0H28ZM1HF": {
+      "ts": 1797369951,
+      "price": 17.27
     }
   },
   "evaluated_fingerprints": [
@@ -11122,6 +11126,23 @@
       "ts": 1797369708.5368545,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182707"
+    },
+    {
+      "tokens": [
+        "guyisile",
+        "jarra",
+        "filtrante",
+        "filtros",
+        "tampa",
+        "articulada",
+        "livre"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 17.27,
+      "ts": 1797369951.158216,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288692"
     }
   ],
   "pending_verify": {},
@@ -14262,7 +14283,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 527
+      "2026-12-15": 528
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14290,34 +14311,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0879XXZLZ": [
-      {
-        "ts": 1797014818,
-        "p": 7.23,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0787JNJ5J": [
-      {
-        "ts": 1797015049,
-        "p": 34.21,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0FGDQ8R8J": [
-      {
-        "ts": 1797015066,
-        "p": 61.31,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B09J5G336P": [
-      {
-        "ts": 1797015352,
-        "p": 10.87,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0864RHF7B": [
       {
         "ts": 1797015666,
@@ -25092,24 +25085,18 @@
         "p": 34.15,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0H28ZM1HF": [
+      {
+        "ts": 1797369951,
+        "p": 17.27,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797366962,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288665",
-      "produto": "Playmobil Animals & Friends - Zoo: Tigre e Visitante (Ref. 72089) 1 un.",
-      "promo": 11.16,
-      "market": 9.99,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 11,16 € na Amazon é superior ao preço de mercado habitual de 9,99 € praticado no site oficial da Playmobil e noutros retalhistas, pelo q…",
-      "url": "https://www.amazon.es/dp/B0H4LZ9BRQ"
-    },
     {
       "ts": 1797366976,
       "channel": "Dezcontos.pt",
@@ -25291,6 +25278,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um desconto de 34%, mas não existem retalhistas independentes suficientes na evidência para validar o preço de mercado de forma fiável.",
       "url": "https://www.amazon.es/dp/B084ZMN4TF"
+    },
+    {
+      "ts": 1797369951,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288692",
+      "produto": "Guyisile Jarra filtrante de 3,6 L com 3 filtros",
+      "promo": 17.27,
+      "market": 22.35,
+      "disc": 23,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A falta de fontes externas independentes para o modelo exato impede a validação rigorosa do preço de mercado, apesar de o desconto anunciado ser de 23% face ao…",
+      "url": "https://www.amazon.es/dp/B0H28ZM1HF"
     }
   ],
   "stage1_usage": {
@@ -25557,7 +25557,8 @@
       1797369650.4582577,
       1797369671.2275798,
       1797369690.3814383,
-      1797369708.5368078
+      1797369708.5368078,
+      1797369951.1581779
     ],
     "gemini-3.1-flash-lite": [
       1797328942.8230715,
@@ -25613,8 +25614,8 @@
         "published": 1
       },
       "2026-12-15": {
-        "seen": 362,
-        "evaluated": 215,
+        "seen": 363,
+        "evaluated": 216,
         "published": 104
       }
     },
