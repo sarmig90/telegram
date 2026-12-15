@@ -37,6 +37,8 @@ MAX_WATCHLIST_ITEMS = 50
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
+NVIDIA_API_KEY = os.environ.get("NVIDIA_API_KEY", "").strip()
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "").strip()
 TINYSEARCH_API_KEY = os.environ.get("TINYSEARCH_API_KEY", "").strip()
 TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "").strip()
 EXA_API_KEY = os.environ.get("EXA_API_KEY", "").strip()
@@ -775,17 +777,29 @@ def classify_gemini_429(exc: Exception, cfg: dict | None = None) -> tuple[str, f
     return "transient", float(delay or 0.0), detail
 
 
-def classify_groq_429(
+def classify_openai_compat_429(
     resp_text: str,
     retry_after_hdr: str = "",
     cfg: dict | None = None,
 ) -> tuple[str, float, str]:
-    """Classifica erro 429 Groq -> (kind: 'rpd'|'tpd'|'cooldown'|'transient', wait_s, detail)."""
+    """Classifica erro 429 de APIs OpenAI-compat (Groq/NVIDIA/OpenRouter) -> (kind, wait_s, detail)."""
     low = str(resp_text or "").lower()
     detail = _compact_api_error_detail(resp_text)
-    if "tokens per day" in low or re.search(r"\btpd\b", low):
+    if "tokens per day" in low or "tokens-per-day" in low or re.search(r"\btpd\b", low):
         return "tpd", 0.0, detail
-    if any(tok in low for tok in ("requests per day", "per day", "daily")) or re.search(r"\brpd\b", low):
+    if (
+        any(
+            tok in low
+            for tok in (
+                "requests per day",
+                "free-models-per-day",
+                "per-day",
+                "per day",
+                "daily",
+            )
+        )
+        or re.search(r"\brpd\b", low)
+    ):
         return "rpd", 0.0, detail
     retry_s: float | None = None
     try:
@@ -800,6 +814,14 @@ def classify_groq_429(
     return "transient", float(retry_s or 0.0), detail
 
 
+def classify_groq_429(
+    resp_text: str,
+    retry_after_hdr: str = "",
+    cfg: dict | None = None,
+) -> tuple[str, float, str]:
+    return classify_openai_compat_429(resp_text, retry_after_hdr, cfg)
+
+
 def is_daily_quota_error(exc: Exception) -> bool:
     kind, _wait_s, _detail = classify_gemini_429(exc)
     return kind in ("rpd", "tpd")
@@ -811,9 +833,17 @@ def get_model_exhaustion_info(
     now_ts: float | None = None,
     ref_dt: datetime | None = None,
 ) -> dict | None:
-    if not isinstance(exhausted, dict) or model_name not in exhausted:
+    if not isinstance(exhausted, dict):
         return None
-    raw = exhausted.get(model_name)
+    lookup_key = model_name
+    if lookup_key not in exhausted:
+        prov = get_external_llm_provider(model_name)
+        shared_key = f"{prov}:*" if prov else ""
+        if shared_key and shared_key in exhausted:
+            lookup_key = shared_key
+        else:
+            return None
+    raw = exhausted.get(lookup_key)
     if isinstance(raw, dict):
         ts = to_float(raw.get("ts"), 0.0)
         kind = str(raw.get("kind") or "daily").strip().lower()
@@ -1480,17 +1510,123 @@ def is_gemma_model(model_name: str) -> bool:
     return model_name.strip().lower().startswith("gemma")
 
 
+EXTERNAL_LLM_PROVIDERS: dict[str, dict] = {
+    "groq": {
+        "label": "Groq",
+        "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+        "env_name": "GROQ_API_KEY",
+        "timeout": 45,
+        "default_cap": 150,
+        "cap_cfg_key": "groq_daily_cap",
+        "shared_cap": False,
+    },
+    "nvidia": {
+        "label": "NVIDIA NIM",
+        "endpoint": "https://integrate.api.nvidia.com/v1/chat/completions",
+        "env_name": "NVIDIA_API_KEY",
+        "timeout": 35,
+        "default_cap": 200,
+        "cap_cfg_key": "nvidia_daily_cap",
+        "shared_cap": False,
+    },
+    "openrouter": {
+        "label": "OpenRouter",
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "env_name": "OPENROUTER_API_KEY",
+        "timeout": 40,
+        "default_cap": 45,
+        "cap_cfg_key": "openrouter_daily_cap",
+        "shared_cap": True,
+    },
+}
+
+
+def get_external_llm_provider(model_name: str) -> str | None:
+    low = str(model_name or "").strip().lower()
+    for prov in EXTERNAL_LLM_PROVIDERS:
+        if low.startswith(f"{prov}:"):
+            return prov
+    return None
+
+
+def is_external_llm_model(model_name: str) -> bool:
+    return get_external_llm_provider(model_name) is not None
+
+
+def strip_external_llm_prefix(model_name: str) -> str:
+    s = str(model_name or "").strip()
+    prov = get_external_llm_provider(s)
+    if prov:
+        return s[len(prov) + 1 :].strip()
+    return s
+
+
+def get_external_llm_api_key(provider: str | None) -> str:
+    if provider == "groq":
+        return GROQ_API_KEY
+    if provider == "nvidia":
+        return NVIDIA_API_KEY
+    if provider == "openrouter":
+        return OPENROUTER_API_KEY
+    return ""
+
+
+def has_external_llm_key(model_name: str) -> bool:
+    prov = get_external_llm_provider(model_name)
+    if not prov:
+        return True
+    return bool(get_external_llm_api_key(prov))
+
+
 def is_groq_model(model_name: str) -> bool:
-    return model_name.strip().lower().startswith("groq:")
+    return get_external_llm_provider(model_name) == "groq"
+
+
+def is_nvidia_model(model_name: str) -> bool:
+    return get_external_llm_provider(model_name) == "nvidia"
+
+
+def is_openrouter_model(model_name: str) -> bool:
+    return get_external_llm_provider(model_name) == "openrouter"
 
 
 def strip_groq_prefix(model_name: str) -> str:
-    s = model_name.strip()
-    return s[5:].strip() if s.lower().startswith("groq:") else s
+    return strip_external_llm_prefix(model_name)
 
 
 def get_model_day_start_ts(model_name: str, ref_dt: datetime | None = None) -> float:
-    return get_utc_day_start_ts(ref_dt) if is_groq_model(model_name) else get_gemini_day_start_ts(ref_dt)
+    return get_utc_day_start_ts(ref_dt) if is_external_llm_model(model_name) else get_gemini_day_start_ts(ref_dt)
+
+
+def get_verifier_model_cap(model_name: str, fallback_set: set[str], cfg: dict | None) -> int:
+    cfg_d = cfg if isinstance(cfg, dict) else {}
+    prov = get_external_llm_provider(model_name)
+    if prov:
+        meta = EXTERNAL_LLM_PROVIDERS[prov]
+        return int(cfg_d.get(meta["cap_cfg_key"], meta["default_cap"]))
+    if model_name in fallback_set:
+        return int(cfg_d.get("fallback_daily_cap", 300))
+    return int(cfg_d.get("verifier_daily_cap", 16))
+
+
+def get_provider_daily_usage_count(
+    usage: dict | None,
+    provider: str,
+    ref_dt: datetime | None = None,
+) -> int:
+    if not isinstance(usage, dict) or provider not in EXTERNAL_LLM_PROVIDERS:
+        return 0
+    day_start = get_utc_day_start_ts(ref_dt)
+    ref_end = ref_dt.timestamp() if ref_dt is not None else None
+    total = 0
+    for m_name, ts_list in usage.items():
+        if get_external_llm_provider(m_name) != provider or not isinstance(ts_list, list):
+            continue
+        for t in ts_list:
+            tv = to_float(t, 0.0)
+            if tv >= day_start and (ref_end is None or tv <= ref_end):
+                total += 1
+    return total
 
 
 def sanitize_search_query(query: str) -> str:
@@ -5682,7 +5818,7 @@ def _is_groq_daily_quota(resp_text: str, retry_after_hdr: str) -> bool:
     return kind in ("rpd", "tpd")
 
 
-def _call_groq_verifier_text(
+def _call_openai_compat_verifier_text(
     http: httpx.Client,
     prompt: str,
     verifier_model: str,
@@ -5690,14 +5826,25 @@ def _call_groq_verifier_text(
     state: dict | None = None,
     cfg: dict | None = None,
 ) -> tuple[str, str, str]:
-    if not GROQ_API_KEY:
-        return "", f"GROQ_API_KEY em falta ({verifier_model})", "bad_model"
+    prov = get_external_llm_provider(verifier_model)
+    if not prov or prov not in EXTERNAL_LLM_PROVIDERS:
+        return "", f"Fornecedor externo desconhecido ({verifier_model})", "bad_model"
 
-    raw_model = strip_groq_prefix(verifier_model)
+    meta = EXTERNAL_LLM_PROVIDERS[prov]
+    prov_label = meta["label"]
+    api_key = get_external_llm_api_key(prov)
+    if not api_key:
+        return "", f"{meta['env_name']} em falta ({verifier_model})", "bad_model"
+
+    raw_model = strip_external_llm_prefix(verifier_model)
     headers = {
-        "Authorization": f"Bearer {GROQ_API_KEY}",
+        "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
     }
+    if prov == "openrouter":
+        headers["HTTP-Referer"] = "https://github.com/monitor-ofertas"
+        headers["X-Title"] = "Monitor Ofertas"
+
     base_payload: dict = {
         "model": raw_model,
         "messages": [
@@ -5714,43 +5861,60 @@ def _call_groq_verifier_text(
     }
     payload = dict(base_payload)
     payload["response_format"] = {"type": "json_object"}
-    if "gpt-oss" in raw_model.lower() and thinking_level.lower() in ("low", "medium", "high"):
+    if prov == "groq" and "gpt-oss" in raw_model.lower() and thinking_level.lower() in ("low", "medium", "high"):
         payload["reasoning_effort"] = thinking_level.lower()
+
+    timeout_s = float(meta["timeout"])
+    endpoint = meta["endpoint"]
 
     try:
         log.info(
-            "A executar 2.ª auditoria em lote via Groq com %s...",
+            "A executar pedido via %s com %s...",
+            prov_label,
             raw_model,
         )
         resp = http.post(
-            "https://api.groq.com/openai/v1/chat/completions",
+            endpoint,
             headers=headers,
             json=payload,
-            timeout=45,
+            timeout=timeout_s,
         )
         if resp.status_code == 400:
             log.warning(
-                "Groq devolveu 400 em %s (%s) — a repetir sem response_format/reasoning_effort.",
+                "%s devolveu 400 em %s (%s) — a repetir sem response_format/reasoning_effort.",
+                prov_label,
                 raw_model,
                 resp.text[:160],
             )
             resp = http.post(
-                "https://api.groq.com/openai/v1/chat/completions",
+                endpoint,
                 headers=headers,
                 json=base_payload,
-                timeout=45,
+                timeout=timeout_s,
             )
 
         if resp.status_code in (401, 403):
             log.warning(
-                "Groq rejeitou autenticação (%d) em %s — verifica GROQ_API_KEY nos secrets.",
+                "%s rejeitou autenticação (%d) em %s — verifica %s nos secrets.",
+                prov_label,
                 resp.status_code,
                 raw_model,
+                meta["env_name"],
             )
-            return "", f"Erro autenticação Groq {resp.status_code} ({verifier_model})", "bad_model"
+            return "", f"Erro autenticação {prov_label} {resp.status_code} ({verifier_model})", "bad_model"
+        if resp.status_code == 402:
+            detail = _compact_api_error_detail(resp.text)
+            log.warning(
+                "%s devolveu 402 (sem saldo/créditos) em %s — a saltar no pool. Detalhe API: %s",
+                prov_label,
+                raw_model,
+                detail,
+            )
+            return "", f"Sem saldo {prov_label} 402 ({verifier_model})", "bad_model"
         if resp.status_code in (400, 404):
             log.warning(
-                "Modelo Groq %s rejeitado (%d: %s) — a saltar no pool.",
+                "Modelo %s %s rejeitado (%d: %s) — a saltar no pool.",
+                prov_label,
                 raw_model,
                 resp.status_code,
                 resp.text[:160],
@@ -5758,20 +5922,24 @@ def _call_groq_verifier_text(
             return "", f"Erro {resp.status_code} ({verifier_model})", "bad_model"
         if resp.status_code == 429:
             retry_after = str(resp.headers.get("retry-after", "")).strip()
-            q_kind, q_wait_s, q_detail = classify_groq_429(resp.text, retry_after, cfg)
+            q_kind, q_wait_s, q_detail = classify_openai_compat_429(resp.text, retry_after, cfg)
             if q_kind in ("rpd", "tpd"):
                 log.warning(
-                    "Quota diária (%s) esgotada na Groq em %s — failover imediato. Detalhe API: %s",
+                    "Quota diária (%s) esgotada em %s (%s) — failover imediato. Detalhe API: %s",
                     q_kind.upper(),
+                    prov_label,
                     raw_model,
                     q_detail,
                 )
                 if state is not None:
                     record_model_quota_block(state, verifier_model, q_kind, detail=q_detail)
+                    if prov == "openrouter" and "free-models-per-day" in resp.text.lower():
+                        record_model_quota_block(state, "openrouter:*", "rpd", detail=q_detail)
                 return "", f"Quota diária {q_kind.upper()} esgotada ({verifier_model})", "quota_blocked"
             if q_kind == "cooldown":
                 log.warning(
-                    "Limite 429 prolongado na Groq em %s — pausa temporária de %d min (retry-after=%s). Detalhe API: %s",
+                    "Limite 429 prolongado em %s (%s) — pausa temporária de %d min (retry-after=%s). Detalhe API: %s",
+                    prov_label,
                     raw_model,
                     max(1, int(round(q_wait_s / 60))),
                     retry_after or "-",
@@ -5781,14 +5949,16 @@ def _call_groq_verifier_text(
                     record_model_quota_block(state, verifier_model, "cooldown", wait_s=q_wait_s, detail=q_detail)
                 return "", f"Pausa temporária 429 ({verifier_model})", "quota_blocked"
             log.warning(
-                "Groq com limite temporário 429 em %s — failover imediato. Detalhe API: %s",
+                "%s com limite temporário 429 em %s — failover imediato. Detalhe API: %s",
+                prov_label,
                 raw_model,
                 q_detail,
             )
             return "", f"Indisponível 429 ({verifier_model})", "transient"
         if resp.status_code in (500, 502, 503, 504):
             log.warning(
-                "Groq indisponível (%d) em %s — failover imediato (sem descontar quota local).",
+                "%s indisponível (%d) em %s — failover imediato (sem descontar quota local).",
+                prov_label,
                 resp.status_code,
                 raw_model,
             )
@@ -5801,10 +5971,25 @@ def _call_groq_verifier_text(
         if choices and isinstance(choices[0], dict):
             msg = choices[0].get("message") or {}
             content = str(msg.get("content") or "").strip()
+            if not content and msg.get("reasoning_content"):
+                content = str(msg.get("reasoning_content") or "").strip()
         return content, "", "ok"
     except Exception as exc:
-        log.warning("Timeout/erro na Groq em %s (%s) — failover imediato.", raw_model, exc)
-        return "", f"Timeout/erro ({verifier_model})", "transient"
+        log.warning("Timeout/erro em %s (%s: %s) — failover imediato.", prov_label, raw_model, exc)
+        return "", f"Timeout/erro ({verifier_model})", "server_unavailable"
+
+
+def _call_groq_verifier_text(
+    http: httpx.Client,
+    prompt: str,
+    verifier_model: str,
+    thinking_level: str,
+    state: dict | None = None,
+    cfg: dict | None = None,
+) -> tuple[str, str, str]:
+    return _call_openai_compat_verifier_text(
+        http, prompt, verifier_model, thinking_level, state=state, cfg=cfg
+    )
 
 
 def verify_deals_batch_single(
@@ -5904,12 +6089,12 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
   ]
 }}"""
 
-    if is_groq_model(verifier_model):
-        raw_text, groq_status, groq_err = _call_groq_verifier_text(
+    if is_external_llm_model(verifier_model):
+        raw_text, ext_status, ext_err = _call_openai_compat_verifier_text(
             http, prompt, verifier_model, raw_thinking, state=state, cfg=cfg
         )
-        if groq_err != "ok":
-            return {}, groq_status, groq_err
+        if ext_err != "ok":
+            return {}, ext_status, ext_err
         parsed = parse_json_response(raw_text)
         if not parsed:
             return {}, f"JSON inválido ({verifier_model})", "invalid_output"
@@ -6045,9 +6230,6 @@ def verify_deals_with_pool(
     cfg: dict,
     disabled_verifiers: set[str],
 ) -> tuple[dict[str, dict], str, bool]:
-    standard_cap = int(cfg.get("verifier_daily_cap", 16))
-    fallback_cap = int(cfg.get("fallback_daily_cap", 300))
-    groq_cap = int(cfg.get("groq_daily_cap", 150))
     usage = state.setdefault("verifier_usage", {})
     exhausted = state.setdefault("exhausted_models", {})
     had_transient = False
@@ -6057,7 +6239,7 @@ def verify_deals_with_pool(
     for model_name in candidate_models:
         if model_name in disabled_verifiers:
             continue
-        if is_groq_model(model_name) and not GROQ_API_KEY:
+        if is_external_llm_model(model_name) and not has_external_llm_key(model_name):
             continue
 
         norm_verifier = model_name.strip().lower()
@@ -6098,13 +6280,20 @@ def verify_deals_with_pool(
 
         ts_list = [t for t in usage.get(model_name, []) if to_float(t, 0.0) >= model_day_start]
         usage[model_name] = ts_list
-        if is_groq_model(model_name):
-            cap = groq_cap
-        elif model_name in fallback_set:
-            cap = fallback_cap
-        else:
-            cap = standard_cap
-        if len(ts_list) >= cap:
+        cap = get_verifier_model_cap(model_name, fallback_set, cfg)
+        ext_prov = get_external_llm_provider(model_name)
+        if ext_prov and EXTERNAL_LLM_PROVIDERS[ext_prov].get("shared_cap"):
+            prov_used = get_provider_daily_usage_count(usage, ext_prov)
+            if cap > 0 and prov_used >= cap:
+                log.info(
+                    "Pool: %s (%s) no teto diário partilhado (%d/%d) — a avançar.",
+                    model_name,
+                    EXTERNAL_LLM_PROVIDERS[ext_prov]["label"],
+                    prov_used,
+                    cap,
+                )
+                continue
+        if cap > 0 and len(ts_list) >= cap:
             log.info("Pool: %s no teto diário (%d/%d) — a avançar.", model_name, len(ts_list), cap)
             continue
 
@@ -6618,21 +6807,22 @@ def format_status_telegram_html(
     priority_v, standard_v, fallback_v = get_verifier_pools(cfg)
     all_v = list(dict.fromkeys(priority_v + standard_v + fallback_v))
     fallback_set = set(fallback_v)
-    standard_cap = int(cfg.get("verifier_daily_cap", 16))
-    fallback_cap = int(cfg.get("fallback_daily_cap", 300))
-    groq_cap = int(cfg.get("groq_daily_cap", 150))
     v_usage = state.get("verifier_usage") or {}
+    or_total = get_provider_daily_usage_count(v_usage, "openrouter", ref_dt=ref_dt)
 
     lines.extend(["", "<b>Modelos de auditoria (hoje):</b>"])
     for m in all_v:
         m_start = get_model_day_start_ts(m, ref_dt=ref_dt)
         used = len([t for t in v_usage.get(m, []) if _in_window(t, m_start)])
-        cap = groq_cap if is_groq_model(m) else (fallback_cap if m in fallback_set else standard_cap)
+        cap = get_verifier_model_cap(m, fallback_set, cfg)
+        ext_prov = get_external_llm_provider(m)
         block_info = get_model_exhaustion_info(exhausted, m, ref_dt=ref_dt)
-        if is_groq_model(m) and not GROQ_API_KEY:
+        if ext_prov and not has_external_llm_key(m):
             tag = " ⚠️ sem chave"
         elif block_info is not None:
             tag = format_model_block_tag(block_info)
+        elif ext_prov == "openrouter" and cap > 0 and or_total >= cap:
+            tag = " ⛔ teto"
         elif cap > 0 and used >= cap:
             tag = " ⛔ teto"
         else:
@@ -7145,13 +7335,19 @@ def _call_fast_json_llm(
     image_bytes: bytes | None = None,
     prefer_vision: bool = False,
 ) -> tuple[dict | None, str]:
-    groq_cap = int(cfg.get("groq_daily_cap", 150))
     usage = state.setdefault("verifier_usage", {})
     exhausted = state.setdefault("exhausted_models", {})
+    fallback_set = set(fallback_verifiers)
+    priority_v, standard_v, _fb_v = get_verifier_pools(cfg)
+    ext_candidates = list(dict.fromkeys(list(fallback_verifiers) + list(standard_v) + list(priority_v)))
+    # Prefer fast/generous providers for small auxiliary JSON tasks: Groq -> NVIDIA NIM -> OpenRouter
+    prov_order = {"groq": 0, "nvidia": 1, "openrouter": 2}
+    ext_candidates = [m for m in ext_candidates if is_external_llm_model(m)]
+    ext_candidates.sort(key=lambda m: prov_order.get(get_external_llm_provider(m) or "", 9))
 
     def _try_groq() -> tuple[dict | None, str]:
-        for model_name in fallback_verifiers:
-            if not is_groq_model(model_name) or not GROQ_API_KEY:
+        for model_name in ext_candidates:
+            if not has_external_llm_key(model_name):
                 continue
             if model_name in disabled_verifiers:
                 continue
@@ -7160,10 +7356,15 @@ def _call_fast_json_llm(
                 continue
             ts_list = [t for t in usage.get(model_name, []) if to_float(t, 0.0) >= m_day_start]
             usage[model_name] = ts_list
-            if len(ts_list) >= groq_cap:
+            cap = get_verifier_model_cap(model_name, fallback_set, cfg)
+            ext_prov = get_external_llm_provider(model_name)
+            if ext_prov and EXTERNAL_LLM_PROVIDERS[ext_prov].get("shared_cap"):
+                if cap > 0 and get_provider_daily_usage_count(usage, ext_prov) >= cap:
+                    continue
+            if cap > 0 and len(ts_list) >= cap:
                 continue
             ts_list.append(time.time())
-            raw_text, _status, err_kind = _call_groq_verifier_text(
+            raw_text, _status, err_kind = _call_openai_compat_verifier_text(
                 http, prompt, model_name, "LOW", state=state, cfg=cfg
             )
             if err_kind == "ok":
@@ -9649,8 +9850,13 @@ def main() -> None:
         if provider_state["serpapi"]["disabled"]:
             log.info("SERPAPI_API_KEY não configurada — reforço Google Shopping desativado.")
         all_verifiers = priority_verifiers + standard_verifiers + fallback_verifiers
-        if any(is_groq_model(m) for m in all_verifiers) and not GROQ_API_KEY:
-            log.info("GROQ_API_KEY não configurada — modelos 'groq:*' ignorados na 2.ª auditoria.")
+        for ext_p, ext_meta in EXTERNAL_LLM_PROVIDERS.items():
+            if any(get_external_llm_provider(m) == ext_p for m in all_verifiers) and not get_external_llm_api_key(ext_p):
+                log.info(
+                    "%s não configurada — modelos '%s:*' ignorados na 2.ª auditoria.",
+                    ext_meta["env_name"],
+                    ext_p,
+                )
 
         if pending_candidates:
             log.info("Recuperados %d candidato(s) adiado(s) para 2.ª auditoria.", len(pending_candidates))
