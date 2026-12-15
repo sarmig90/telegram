@@ -7,7 +7,7 @@
   ],
   "priority_verifiers": [
     "gemini-4-hydrogen",
-    "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
+    "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
   ],
   "verifier_models": [
     "gemini-3.8-flash",
@@ -17,6 +17,7 @@
   "fallback_verifiers": [
     "groq:openai/gpt-oss-120b",
     "groq:qwen/qwen3.8-27b",
+    "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
     "nvidia:z-ai/glm-5.3-flash",
     "openrouter:meta/muse-ember-1.1:free",
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -106,7 +107,7 @@
   "price_drop_bypass_pct": 10,
   "channel_history_days": 90,
   "pending_verify_max_hours": 2,
-  "max_verify_batch": 8,
+  "max_verify_batch": 4,
   "max_verify_retries": 3,
   "request_delay_seconds": 5,
   "gemma_delay_seconds": 15,
@@ -188,7 +189,8 @@
       "slug": "descontosAinanas",
       "ignore_link_domains": [
         "ainanas.com",
-        "descontosainanas.pt"
+        "descontosainanas.pt",
+        "boacena.pt"
       ],
       "include_keywords": [
         "€",
@@ -259,5 +261,7 @@
         "miravia."
       ]
     }
-  ]
+  ],
+  "nvidia_enable_thinking": false,
+  "gemini_timeout_seconds": 45
 }
