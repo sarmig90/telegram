@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287550",
-    "bilbiamtengarsada/287551",
-    "descontosAinanas/182046",
     "chollometro/90653",
     "bilbiamtengarsada/287552",
     "bilbiamtengarsada/287553",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/182733",
     "bilbiamtengarsada/288702",
     "bilbiamtengarsada/288703",
-    "bilbiamtengarsada/288704"
+    "bilbiamtengarsada/288704",
+    "bilbiamtengarsada/288705",
+    "bilbiamtengarsada/288706",
+    "bilbiamtengarsada/288707"
   ],
   "alerted_items": {
     "asin:B0F4KYFFXY": {
@@ -2561,10 +2561,6 @@
     "asin:B0F4K9JW6Q": {
       "ts": 1797317741,
       "price": 14.29
-    },
-    "asin:B0FT43DBHK": {
-      "ts": 1797289863,
-      "price": 38.33
     },
     "asin:B0FQJWM82G": {
       "ts": 1797290143,
@@ -3966,25 +3962,13 @@
     "asin:B0DV5QM3NQ": {
       "ts": 1797375959,
       "price": 10.57
+    },
+    "asin:B0FX5T9LLJ": {
+      "ts": 1797376552,
+      "price": 12.47
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "sapatilhas",
-        "adidas",
-        "grand",
-        "court",
-        "base",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 38.33,
-      "ts": 1797289863.8031325,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182517"
-    },
     {
       "tokens": [
         "cecotec",
@@ -10891,6 +10875,22 @@
       "ts": 1797375948.9949088,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288702"
+    },
+    {
+      "tokens": [
+        "thomas",
+        "friends",
+        "conjunto",
+        "locomotivas",
+        "diesel",
+        "james"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.47,
+      "ts": 1797376552.1686425,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288706"
     }
   ],
   "pending_verify": {},
@@ -10957,7 +10957,8 @@
       1797373573.62341,
       1797373863.2278266,
       1797374158.1567388,
-      1797375962.578784
+      1797375962.578784,
+      1797376554.5504181
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -13810,7 +13811,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 556
+      "2026-12-15": 558
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13824,12 +13825,12 @@
       "2026-12-12": 34,
       "2026-12-13": 66,
       "2026-12-14": 92,
-      "2026-12-15": 61
+      "2026-12-15": 63
     },
     "tinyfetch": {
       "2026-12-13": 194,
       "2026-12-14": 501,
-      "2026-12-15": 356
+      "2026-12-15": 359
     },
     "vinted": {
       "2026-12-13": 6,
@@ -24622,24 +24623,18 @@
         "p": 10.57,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FX5T9LLJ": [
+      {
+        "ts": 1797376552,
+        "p": 12.47,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797369951,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288692",
-      "produto": "Guyisile Jarra filtrante de 3,6 L com 3 filtros",
-      "promo": 17.27,
-      "market": 22.35,
-      "disc": 23,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A falta de fontes externas independentes para o modelo exato impede a validação rigorosa do preço de mercado, apesar de o desconto anunciado ser de 23% face ao…",
-      "url": "https://www.amazon.es/dp/B0H28ZM1HF"
-    },
     {
       "ts": 1797370308,
       "channel": "Dezcontos.pt",
@@ -24821,6 +24816,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de fontes independentes: a evidência de pesquisa não contém retalhistas reais com preços para o mesmo produto, apenas blogs de ideias de pr…",
       "url": "https://www.amazon.es/dp/B0D5RJ636Z"
+    },
+    {
+      "ts": 1797376555,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288706",
+      "produto": "Thomas & Friends | Conjunto de 3 locomotivas de metal (Thomas, Diesel e James)",
+      "promo": 12.47,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes válidas para o mesmo modelo/quantidade. A evidência apresenta preços de packs distintos (unidade ou edições especia…",
+      "url": "https://www.amazon.es/dp/B0FX5T9LLJ"
     }
   ],
   "stage1_usage": {
@@ -25106,7 +25114,8 @@
       1797374155.7292745,
       1797375047.3032243,
       1797375948.9948578,
-      1797375959.6685886
+      1797375959.6685886,
+      1797376552.1686008
     ],
     "gemini-3.1-flash-lite": [
       1797328942.8230715,
@@ -25150,7 +25159,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797375939,
+      "ts": 1797376543,
       "reason": "erro 432"
     }
   },
@@ -25162,8 +25171,8 @@
         "published": 1
       },
       "2026-12-15": {
-        "seen": 375,
-        "evaluated": 222,
+        "seen": 378,
+        "evaluated": 223,
         "published": 106
       }
     },
