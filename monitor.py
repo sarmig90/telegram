@@ -708,22 +708,198 @@ def get_gemini_day_start_ts(ref_dt: datetime | None = None) -> float:
     return midnight_pt.timestamp()
 
 
+def _compact_api_error_detail(raw_text: str, max_len: int = 240) -> str:
+    s = str(raw_text or "").strip()
+    if not s:
+        return "sem detalhe"
+    extracted = ""
+    try:
+        parsed = json.loads(s)
+        if isinstance(parsed, dict):
+            err = parsed.get("error")
+            if isinstance(err, dict) and err.get("message"):
+                extracted = str(err.get("message"))
+            elif isinstance(err, str) and err:
+                extracted = err
+            elif parsed.get("message"):
+                extracted = str(parsed.get("message"))
+    except Exception:
+        pass
+    if not extracted:
+        m_msg = re.search(r"['\"]message['\"]\s*:\s*['\"]([^'\"]{10,400})['\"]", s)
+        if m_msg:
+            extracted = m_msg.group(1)
+    cleaned = re.sub(r"\s+", " ", (extracted or s)).strip()
+    return truncate_utf16(cleaned, max_len)
+
+
 def parse_retry_delay_seconds(exc_str: str) -> float | None:
     m = re.search(r"retryDelay['\"]?\s*[:=]\s*['\"]?(\d+(?:\.\d+)?)s", exc_str)
     if m:
         return float(m.group(1))
+    m_in = re.search(
+        r"try\s+again\s+in\s+(?:(\d+)h)?(?:(\d+)m)?(?:(\d+(?:\.\d+)?)s)?",
+        exc_str,
+        re.IGNORECASE,
+    )
+    if m_in and any(m_in.groups()):
+        hours = float(m_in.group(1) or 0)
+        mins = float(m_in.group(2) or 0)
+        secs = float(m_in.group(3) or 0)
+        total = hours * 3600 + mins * 60 + secs
+        if total > 0:
+            return total
     return None
 
 
-def is_daily_quota_error(exc: Exception) -> bool:
+def _compute_temp_cooldown_seconds(retry_s: float | None, cfg: dict | None = None) -> float:
+    cfg_d = cfg if isinstance(cfg, dict) else {}
+    min_s = max(300.0, to_float(cfg_d.get("rate_limit_cooldown_min_minutes", 20), 20.0) * 60.0)
+    max_s = max(min_s, to_float(cfg_d.get("rate_limit_cooldown_max_minutes", 30), 30.0) * 60.0)
+    base = float(retry_s) if retry_s and retry_s > 0 else min_s
+    return min(max(base, min_s), max_s)
+
+
+def classify_gemini_429(exc: Exception, cfg: dict | None = None) -> tuple[str, float, str]:
+    """Classifica erro 429 Gemini -> (kind: 'rpd'|'tpd'|'cooldown'|'transient', wait_s, detail)."""
     s = str(exc)
     low = s.lower()
-    if "generaterequestsperday" in low or "requests per day" in low or "per_day" in low:
-        return True
+    detail = _compact_api_error_detail(s)
+    if any(tok in low for tok in ("tokensperday", "tokens per day", "inputtokenspermodelperday", "tpd")):
+        return "tpd", 0.0, detail
+    if any(tok in low for tok in ("generaterequestsperday", "requests per day", "per_day", "rpd", "daily")):
+        return "rpd", 0.0, detail
     delay = parse_retry_delay_seconds(s)
     if delay is not None and delay > 120:
-        return True
-    return False
+        return "cooldown", _compute_temp_cooldown_seconds(delay, cfg), detail
+    return "transient", float(delay or 0.0), detail
+
+
+def classify_groq_429(
+    resp_text: str,
+    retry_after_hdr: str = "",
+    cfg: dict | None = None,
+) -> tuple[str, float, str]:
+    """Classifica erro 429 Groq -> (kind: 'rpd'|'tpd'|'cooldown'|'transient', wait_s, detail)."""
+    low = str(resp_text or "").lower()
+    detail = _compact_api_error_detail(resp_text)
+    if "tokens per day" in low or re.search(r"\btpd\b", low):
+        return "tpd", 0.0, detail
+    if any(tok in low for tok in ("requests per day", "per day", "daily")) or re.search(r"\brpd\b", low):
+        return "rpd", 0.0, detail
+    retry_s: float | None = None
+    try:
+        if retry_after_hdr and float(retry_after_hdr) > 0:
+            retry_s = float(retry_after_hdr)
+    except ValueError:
+        pass
+    if retry_s is None:
+        retry_s = parse_retry_delay_seconds(resp_text)
+    if retry_s is not None and retry_s > 120:
+        return "cooldown", _compute_temp_cooldown_seconds(retry_s, cfg), detail
+    return "transient", float(retry_s or 0.0), detail
+
+
+def is_daily_quota_error(exc: Exception) -> bool:
+    kind, _wait_s, _detail = classify_gemini_429(exc)
+    return kind in ("rpd", "tpd")
+
+
+def get_model_exhaustion_info(
+    exhausted: dict | None,
+    model_name: str,
+    now_ts: float | None = None,
+    ref_dt: datetime | None = None,
+) -> dict | None:
+    if not isinstance(exhausted, dict) or model_name not in exhausted:
+        return None
+    raw = exhausted.get(model_name)
+    if isinstance(raw, dict):
+        ts = to_float(raw.get("ts"), 0.0)
+        kind = str(raw.get("kind") or "daily").strip().lower()
+        until = to_float(raw.get("until"), 0.0)
+        detail = str(raw.get("detail") or "").strip()
+    else:
+        ts = to_float(raw, 0.0)
+        kind = "daily"
+        until = 0.0
+        detail = ""
+
+    m_start = get_model_day_start_ts(model_name, ref_dt=ref_dt)
+    eval_ts = ref_dt.timestamp() if ref_dt is not None else (now_ts if now_ts is not None else time.time())
+    if ts <= 0 or ts < m_start:
+        return None
+    if ref_dt is not None and ts > eval_ts:
+        return None
+    if kind == "cooldown":
+        if until <= eval_ts:
+            return None
+        rem_min = max(1, int((until - eval_ts + 59) // 60))
+        return {"ts": ts, "kind": "cooldown", "until": until, "detail": detail, "remaining_min": rem_min}
+    return {"ts": ts, "kind": kind if kind in ("rpd", "tpd") else "daily", "until": 0.0, "detail": detail, "remaining_min": 0}
+
+
+def is_model_blocked(
+    exhausted: dict | None,
+    model_name: str,
+    now_ts: float | None = None,
+) -> bool:
+    return get_model_exhaustion_info(exhausted, model_name, now_ts=now_ts) is not None
+
+
+def record_model_quota_block(
+    state: dict | None,
+    model_name: str,
+    kind: str,
+    wait_s: float = 0.0,
+    detail: str = "",
+    now_ts: float | None = None,
+) -> dict:
+    now = float(now_ts if now_ts is not None else time.time())
+    norm_k = str(kind or "daily").strip().lower()
+    if norm_k == "cooldown":
+        entry = {
+            "ts": int(now),
+            "kind": "cooldown",
+            "until": int(now + max(60.0, float(wait_s or 1200.0))),
+            "detail": truncate_utf16(str(detail or "").strip(), 140),
+        }
+    else:
+        entry = {
+            "ts": int(now),
+            "kind": norm_k if norm_k in ("rpd", "tpd") else "daily",
+            "detail": truncate_utf16(str(detail or "").strip(), 140),
+        }
+    if isinstance(state, dict):
+        ex = state.setdefault("exhausted_models", {})
+        if isinstance(ex, dict):
+            ex[model_name] = entry
+    return entry
+
+
+def format_model_block_tag(info: dict | None) -> str:
+    if not isinstance(info, dict):
+        return ""
+    kind = str(info.get("kind") or "daily").strip().lower()
+    if kind == "rpd":
+        return " ⛔ esgotado (RPD)"
+    if kind == "tpd":
+        return " ⛔ esgotado (TPD)"
+    if kind == "cooldown":
+        rem = int(info.get("remaining_min") or 0)
+        return f" ⏳ pausa temporária ({rem}m)" if rem > 0 else " ⏳ pausa temporária"
+    return " ⛔ esgotado"
+
+
+def prune_exhausted_models(raw_exhausted: dict | None, now_ts: float | None = None) -> dict:
+    if not isinstance(raw_exhausted, dict):
+        return {}
+    now = float(now_ts if now_ts is not None else time.time())
+    kept = {}
+    for m, val in raw_exhausted.items():
+        if get_model_exhaustion_info({m: val}, m, now_ts=now) is not None:
+            kept[m] = val
+    return kept
 
 
 def get_utc_day_start_ts(ref_dt: datetime | None = None) -> float:
@@ -5303,26 +5479,39 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                 )
                 return {}, "bad_model"
             if exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
-                if is_daily_quota_error(exc):
+                q_kind, q_wait_s, q_detail = classify_gemini_429(exc, cfg)
+                if q_kind in ("rpd", "tpd"):
                     log.warning(
-                        "Quota diária (RPD) esgotada em %s — failover imediato e pausa até às 08:00.",
+                        "Quota diária (%s) esgotada em %s — failover imediato e pausa até às 08:00. Detalhe API: %s",
+                        q_kind.upper(),
                         model_name,
+                        q_detail,
                     )
-                    return {}, "daily_exhausted"
+                    return {"quota_kind": q_kind, "wait_s": 0.0, "detail": q_detail}, "quota_blocked"
+                if q_kind == "cooldown":
+                    log.warning(
+                        "Limite 429 prolongado em %s — pausa temporária de %d min (sem bloqueio diário). Detalhe API: %s",
+                        model_name,
+                        max(1, int(round(q_wait_s / 60))),
+                        q_detail,
+                    )
+                    return {"quota_kind": "cooldown", "wait_s": q_wait_s, "detail": q_detail}, "quota_blocked"
                 if attempt == 0:
                     retry_s = parse_retry_delay_seconds(str(exc))
                     wait_s = min(max(int(retry_s) + 2 if retry_s else 15, 5), 25)
                     if time.monotonic() + wait_s < stage1_deadline:
                         log.warning(
-                            "Limite temporário RPM/TPM (429) em %s. Nova tentativa em %ds...",
+                            "Limite temporário RPM/TPM (429) em %s. Nova tentativa em %ds... Detalhe API: %s",
                             model_name,
                             wait_s,
+                            q_detail,
                         )
                         time.sleep(wait_s)
                         continue
                 log.warning(
-                    "Limite temporário persistente (429) em %s — failover no pool.",
+                    "Limite temporário persistente (429) em %s — failover no pool. Detalhe API: %s",
                     model_name,
+                    q_detail,
                 )
                 return {}, "rate_limited"
             if exc.code in (500, 502, 503, 504):
@@ -5391,7 +5580,7 @@ def evaluate_deal_with_pool(
     for model_name in stage1_models:
         if model_name in disabled_stage1:
             continue
-        if to_float(exhausted.get(model_name), 0.0) >= day_start_ts:
+        if is_model_blocked(exhausted, model_name):
             continue
         if time.monotonic() >= stage1_deadline:
             raise TimeBudgetReached("Limite de tempo da Etapa 1 atingido")
@@ -5420,8 +5609,17 @@ def evaluate_deal_with_pool(
                 s1_usage[model_name] = ts_list
             return verdict, model_name
 
-        if err_kind == "daily_exhausted":
-            exhausted[model_name] = time.time()
+        if err_kind in ("daily_exhausted", "quota_blocked"):
+            if isinstance(verdict, dict) and verdict.get("quota_kind"):
+                record_model_quota_block(
+                    state,
+                    model_name,
+                    str(verdict.get("quota_kind")),
+                    wait_s=to_float(verdict.get("wait_s"), 0.0),
+                    detail=str(verdict.get("detail") or ""),
+                )
+            else:
+                record_model_quota_block(state, model_name, "rpd")
             disabled_stage1.add(model_name)
         elif err_kind == "bad_model":
             disabled_stage1.add(model_name)
@@ -5480,18 +5678,8 @@ def build_verifier_config(thinking_level: str) -> types.GenerateContentConfig:
 
 
 def _is_groq_daily_quota(resp_text: str, retry_after_hdr: str) -> bool:
-    low = resp_text.lower()
-    if any(
-        tok in low
-        for tok in ("requests per day", "tokens per day", "per day", "rpd", "tpd", "daily")
-    ):
-        return True
-    try:
-        if retry_after_hdr and float(retry_after_hdr) > 120:
-            return True
-    except ValueError:
-        pass
-    return False
+    kind, _wait_s, _detail = classify_groq_429(resp_text, retry_after_hdr)
+    return kind in ("rpd", "tpd")
 
 
 def _call_groq_verifier_text(
@@ -5499,6 +5687,8 @@ def _call_groq_verifier_text(
     prompt: str,
     verifier_model: str,
     thinking_level: str,
+    state: dict | None = None,
+    cfg: dict | None = None,
 ) -> tuple[str, str, str]:
     if not GROQ_API_KEY:
         return "", f"GROQ_API_KEY em falta ({verifier_model})", "bad_model"
@@ -5568,13 +5758,33 @@ def _call_groq_verifier_text(
             return "", f"Erro {resp.status_code} ({verifier_model})", "bad_model"
         if resp.status_code == 429:
             retry_after = str(resp.headers.get("retry-after", "")).strip()
-            if _is_groq_daily_quota(resp.text, retry_after):
+            q_kind, q_wait_s, q_detail = classify_groq_429(resp.text, retry_after, cfg)
+            if q_kind in ("rpd", "tpd"):
                 log.warning(
-                    "Quota diária (RPD/TPD) esgotada na Groq em %s — failover imediato.",
+                    "Quota diária (%s) esgotada na Groq em %s — failover imediato. Detalhe API: %s",
+                    q_kind.upper(),
                     raw_model,
+                    q_detail,
                 )
-                return "", f"Quota diária esgotada ({verifier_model})", "daily_exhausted"
-            log.warning("Groq com limite temporário 429 em %s — failover imediato.", raw_model)
+                if state is not None:
+                    record_model_quota_block(state, verifier_model, q_kind, detail=q_detail)
+                return "", f"Quota diária {q_kind.upper()} esgotada ({verifier_model})", "quota_blocked"
+            if q_kind == "cooldown":
+                log.warning(
+                    "Limite 429 prolongado na Groq em %s — pausa temporária de %d min (retry-after=%s). Detalhe API: %s",
+                    raw_model,
+                    max(1, int(round(q_wait_s / 60))),
+                    retry_after or "-",
+                    q_detail,
+                )
+                if state is not None:
+                    record_model_quota_block(state, verifier_model, "cooldown", wait_s=q_wait_s, detail=q_detail)
+                return "", f"Pausa temporária 429 ({verifier_model})", "quota_blocked"
+            log.warning(
+                "Groq com limite temporário 429 em %s — failover imediato. Detalhe API: %s",
+                raw_model,
+                q_detail,
+            )
             return "", f"Indisponível 429 ({verifier_model})", "transient"
         if resp.status_code in (500, 502, 503, 504):
             log.warning(
@@ -5603,6 +5813,7 @@ def verify_deals_batch_single(
     batch: list[dict],
     verifier_model: str,
     cfg: dict,
+    state: dict | None = None,
 ) -> tuple[dict[str, dict], str, str]:
     min_disc = cfg.get("min_real_discount_pct", 30)
     hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
@@ -5695,7 +5906,7 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
 
     if is_groq_model(verifier_model):
         raw_text, groq_status, groq_err = _call_groq_verifier_text(
-            http, prompt, verifier_model, raw_thinking
+            http, prompt, verifier_model, raw_thinking, state=state, cfg=cfg
         )
         if groq_err != "ok":
             return {}, groq_status, groq_err
@@ -5783,13 +5994,32 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
             )
             return {}, f"Erro {exc.code} ({verifier_model})", "bad_model"
         if exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
-            if is_daily_quota_error(exc):
+            q_kind, q_wait_s, q_detail = classify_gemini_429(exc, cfg)
+            if q_kind in ("rpd", "tpd"):
                 log.warning(
-                    "Quota diária (RPD) esgotada em %s — failover imediato e pausa até às 08:00.",
+                    "Quota diária (%s) esgotada em %s — failover imediato e pausa até às 08:00. Detalhe API: %s",
+                    q_kind.upper(),
                     verifier_model,
+                    q_detail,
                 )
-                return {}, f"Quota diária esgotada ({verifier_model})", "daily_exhausted"
-            log.warning("Modelo %s com limite 429 — failover imediato.", verifier_model)
+                if state is not None:
+                    record_model_quota_block(state, verifier_model, q_kind, detail=q_detail)
+                return {}, f"Quota diária {q_kind.upper()} esgotada ({verifier_model})", "quota_blocked"
+            if q_kind == "cooldown":
+                log.warning(
+                    "Limite 429 prolongado em %s — pausa temporária de %d min (sem bloqueio diário). Detalhe API: %s",
+                    verifier_model,
+                    max(1, int(round(q_wait_s / 60))),
+                    q_detail,
+                )
+                if state is not None:
+                    record_model_quota_block(state, verifier_model, "cooldown", wait_s=q_wait_s, detail=q_detail)
+                return {}, f"Pausa temporária 429 ({verifier_model})", "quota_blocked"
+            log.warning(
+                "Modelo %s com limite 429 — failover imediato. Detalhe API: %s",
+                verifier_model,
+                q_detail,
+            )
             return {}, f"Indisponível 429 ({verifier_model})", "transient"
         if exc.code in (500, 502, 503, 504):
             log.warning(
@@ -5852,8 +6082,18 @@ def verify_deals_with_pool(
             skipped_self_audit = True
 
         model_day_start = get_model_day_start_ts(model_name)
-        if to_float(exhausted.get(model_name), 0.0) >= model_day_start:
-            log.info("Pool: %s esgotado hoje (RPD) — a avançar.", model_name)
+        block_info = get_model_exhaustion_info(exhausted, model_name)
+        if block_info is not None:
+            b_kind = block_info.get("kind", "daily")
+            if b_kind == "cooldown":
+                log.info(
+                    "Pool: %s em pausa temporária (%d min restantes) — a avançar.",
+                    model_name,
+                    block_info.get("remaining_min", 1),
+                )
+            else:
+                b_lbl = b_kind.upper() if b_kind in ("rpd", "tpd") else "diária"
+                log.info("Pool: %s esgotado hoje (%s) — a avançar.", model_name, b_lbl)
             continue
 
         ts_list = [t for t in usage.get(model_name, []) if to_float(t, 0.0) >= model_day_start]
@@ -5870,7 +6110,7 @@ def verify_deals_with_pool(
 
         ts_list.append(time.time())
         results_by_id, status, err_kind = verify_deals_batch_single(
-            client, http, eligible_batch, model_name, cfg
+            client, http, eligible_batch, model_name, cfg, state=state
         )
         if err_kind == "ok":
             return results_by_id, f"{status} ({len(ts_list)}/{cap} hoje)", False
@@ -5879,9 +6119,10 @@ def verify_deals_with_pool(
         if err_kind == "bad_model":
             ts_list.pop()
             disabled_verifiers.add(model_name)
-        elif err_kind == "daily_exhausted":
+        elif err_kind in ("daily_exhausted", "quota_blocked"):
             ts_list.pop()
-            exhausted[model_name] = time.time()
+            if err_kind == "daily_exhausted" and not is_model_blocked(exhausted, model_name):
+                record_model_quota_block(state, model_name, "rpd")
             disabled_verifiers.add(model_name)
             had_transient = True
         elif err_kind == "server_unavailable":
@@ -6371,7 +6612,7 @@ def format_status_telegram_html(
     for m in get_stage1_models(cfg):
         m_start = get_model_day_start_ts(m, ref_dt=ref_dt)
         used_s1 = len([t for t in s1_usage.get(m, []) if _in_window(t, m_start)])
-        s1_tag = " ⛔ esgotado" if _in_window(exhausted.get(m), m_start) else ""
+        s1_tag = format_model_block_tag(get_model_exhaustion_info(exhausted, m, ref_dt=ref_dt))
         lines.append(f"• <code>{esc(m)}</code>: {used_s1} hoje{s1_tag}")
 
     priority_v, standard_v, fallback_v = get_verifier_pools(cfg)
@@ -6387,10 +6628,11 @@ def format_status_telegram_html(
         m_start = get_model_day_start_ts(m, ref_dt=ref_dt)
         used = len([t for t in v_usage.get(m, []) if _in_window(t, m_start)])
         cap = groq_cap if is_groq_model(m) else (fallback_cap if m in fallback_set else standard_cap)
+        block_info = get_model_exhaustion_info(exhausted, m, ref_dt=ref_dt)
         if is_groq_model(m) and not GROQ_API_KEY:
             tag = " ⚠️ sem chave"
-        elif _in_window(exhausted.get(m), m_start):
-            tag = " ⛔ esgotado"
+        elif block_info is not None:
+            tag = format_model_block_tag(block_info)
         elif cap > 0 and used >= cap:
             tag = " ⛔ teto"
         else:
@@ -6914,36 +7156,37 @@ def _call_fast_json_llm(
             if model_name in disabled_verifiers:
                 continue
             m_day_start = get_model_day_start_ts(model_name)
-            if to_float(exhausted.get(model_name), 0.0) >= m_day_start:
+            if is_model_blocked(exhausted, model_name):
                 continue
             ts_list = [t for t in usage.get(model_name, []) if to_float(t, 0.0) >= m_day_start]
             usage[model_name] = ts_list
             if len(ts_list) >= groq_cap:
                 continue
             ts_list.append(time.time())
-            raw_text, _status, err_kind = _call_groq_verifier_text(http, prompt, model_name, "LOW")
+            raw_text, _status, err_kind = _call_groq_verifier_text(
+                http, prompt, model_name, "LOW", state=state, cfg=cfg
+            )
             if err_kind == "ok":
                 parsed = parse_json_response(raw_text)
                 if parsed:
                     return parsed, model_name
                 continue
-            if err_kind in ("bad_model", "daily_exhausted", "server_unavailable"):
+            if err_kind in ("bad_model", "daily_exhausted", "quota_blocked", "server_unavailable"):
                 ts_list.pop()
-            if err_kind == "daily_exhausted":
-                exhausted[model_name] = time.time()
-            if err_kind in ("bad_model", "daily_exhausted", "server_unavailable", "transient"):
+            if err_kind == "daily_exhausted" and not is_model_blocked(exhausted, model_name):
+                record_model_quota_block(state, model_name, "rpd")
+            if err_kind in ("bad_model", "daily_exhausted", "quota_blocked", "server_unavailable", "transient"):
                 disabled_verifiers.add(model_name)
         return None, ""
 
     def _try_gemini() -> tuple[dict | None, str]:
-        day_start_ts = get_gemini_day_start_ts()
         contents: list = [prompt]
         if image_bytes:
             contents.append(types.Part.from_bytes(data=image_bytes, mime_type="image/jpeg"))
         for model_name in stage1_models:
             if model_name in disabled_stage1:
                 continue
-            if to_float(exhausted.get(model_name), 0.0) >= day_start_ts:
+            if is_model_blocked(exhausted, model_name):
                 continue
             try:
                 response = client.models.generate_content(
@@ -6958,8 +7201,15 @@ def _call_fast_json_llm(
                 if exc.code in (400, 404):
                     disabled_stage1.add(model_name)
                 elif exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
-                    if is_daily_quota_error(exc):
-                        exhausted[model_name] = time.time()
+                    q_kind, q_wait_s, q_detail = classify_gemini_429(exc, cfg)
+                    log.warning(
+                        "Limite 429 (%s) em %s (alternativas). Detalhe API: %s",
+                        q_kind,
+                        model_name,
+                        q_detail,
+                    )
+                    if q_kind in ("rpd", "tpd", "cooldown"):
+                        record_model_quota_block(state, model_name, q_kind, wait_s=q_wait_s, detail=q_detail)
                     disabled_stage1.add(model_name)
                 elif exc.code in (500, 502, 503, 504):
                     disabled_stage1.add(model_name)
@@ -8796,12 +9046,21 @@ def process_manual_messages(
         available_stage1 = [
             m
             for m in stage1_models
-            if m not in disabled_stage1 and to_float(exhausted_models.get(m), 0.0) < day_start_ts
+            if m not in disabled_stage1 and not is_model_blocked(exhausted_models, m)
         ]
         if not available_stage1:
+            any_cooldown = any(
+                (get_model_exhaustion_info(exhausted_models, m) or {}).get("kind") == "cooldown"
+                for m in stage1_models
+            )
+            pause_html = (
+                "⏳ <b>Modelos Gemini em pausa temporária (limite 429).</b>\nTenta encaminhar novamente dentro de alguns minutos."
+                if any_cooldown
+                else "⏳ <b>Quota diária dos modelos Gemini esgotada.</b>\nTenta encaminhar novamente após as 08:00."
+            )
             send_telegram(
                 http,
-                html_text="⏳ <b>Quota diária dos modelos Gemini esgotada.</b>\nTenta encaminhar novamente após as 08:00.",
+                html_text=pause_html,
                 deal_url=final_url or deal_url,
                 chat_id=chat_id,
                 reply_to_message_id=msg_id,
@@ -9309,11 +9568,7 @@ def main() -> None:
             for m, ts_list in verifier_usage.items()
             if isinstance(ts_list, list)
         }
-        exhausted_models = {
-            m: ts
-            for m, ts in exhausted_models.items()
-            if to_float(ts, 0.0) >= get_model_day_start_ts(m)
-        }
+        exhausted_models = prune_exhausted_models(exhausted_models, now_ts=now)
         state["alerted_items"] = alerted_items
         state["alerted_fingerprints"] = alerted_fingerprints
         state["evaluated_items"] = evaluated_items
@@ -9362,7 +9617,7 @@ def main() -> None:
         state["exhausted_models"] = exhausted_models
 
         pending_candidates: list[dict] = list(pending_verify.values())
-        available_stage1 = [m for m in stage1_models if m not in exhausted_models]
+        available_stage1 = [m for m in stage1_models if not is_model_blocked(exhausted_models, m)]
         has_manual_polling = bool(get_allowed_admin_ids(cfg))
         if not available_stage1 and not pending_candidates and not has_manual_polling:
             log.warning(
@@ -9561,7 +9816,7 @@ def main() -> None:
                                     m
                                     for m in stage1_models
                                     if m not in disabled_stage1
-                                    and to_float(exhausted_models.get(m), 0.0) < day_start_ts
+                                    and not is_model_blocked(exhausted_models, m)
                                 ),
                                 None,
                             )
