@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287418",
     "bilbiamtengarsada/287419",
     "bilbiamtengarsada/287420",
     "bilbiamtengarsada/287421",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/182637",
     "descontosAinanas/182638",
     "descontosAinanas/182639",
-    "descontosAinanas/182640"
+    "descontosAinanas/182640",
+    "descontosAinanas/182641"
   ],
   "alerted_items": {
     "asin:B0DGV5LPKS": {
@@ -4268,6 +4268,10 @@
     "asin:B0FR9RDLWM": {
       "ts": 1797348077,
       "price": 9.16
+    },
+    "asin:B000Q6KKSA": {
+      "ts": 1797348128,
+      "price": 17.87
     }
   },
   "evaluated_fingerprints": [
@@ -11934,6 +11938,24 @@
       "ts": 1797348077.4105258,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182640"
+    },
+    {
+      "tokens": [
+        "rapido",
+        "frasco",
+        "grande",
+        "200ml",
+        "esta",
+        "bruto"
+      ],
+      "codes": [
+        "200ml"
+      ],
+      "strong_codes": [],
+      "price": 17.87,
+      "ts": 1797348128.5292876,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182641"
     }
   ],
   "pending_verify": {},
@@ -15346,7 +15368,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 354
+      "2026-12-15": 355
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -18336,6 +18358,11 @@
         "ts": 1797102695,
         "p": 17.87,
         "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1797348128,
+        "p": 17.87,
+        "ch": "Descontos AINANAS"
       }
     ],
     "asin:B0GDWTCXVX": [
@@ -26109,19 +26136,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1797346262,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288539",
-      "produto": "Placa vitrocerâmica Aspes AV3602, 3 zonas, 5700 W",
-      "promo": 111.72,
-      "market": 118.19,
-      "disc": 5,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço promocional de 111,72 € está alinhado com o valor praticado por outros retalhistas (média de mercado ~122 €), não representando um desconto significati…",
-      "url": "https://www.amazon.es/dp/B0F3DQZ6S1"
-    },
-    {
       "ts": 1797346276,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182629",
@@ -26302,6 +26316,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A evidência fornecida não contém preços de retalhistas independentes suficientes para validar o valor de mercado habitual, pelo que a confiança nos dados de de…",
       "url": "https://www.amazon.es/dp/B0FR9RDLWM"
+    },
+    {
+      "ts": 1797348128,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182641",
+      "produto": "Calvin Klein CK Be Eau de Toilette 200ml",
+      "promo": 17.87,
+      "market": 29.9,
+      "disc": 40,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A evidência fornecida não contém preços de retalhistas independentes para validar a oferta, impedindo uma confirmação rigorosa do desconto.",
+      "url": "https://www.amazon.es/dp/B000Q6KKSA"
     }
   ],
   "stage1_usage": {
@@ -26474,7 +26501,8 @@
       1797346939.0123515,
       1797347462.5699446,
       1797347763.4326403,
-      1797348077.41048
+      1797348077.41048,
+      1797348128.5292385
     ],
     "gemini-3.1-flash-lite": [
       1797328942.8230715,
@@ -26521,8 +26549,8 @@
     },
     "descontosainanas": {
       "2026-12-15": {
-        "seen": 121,
-        "evaluated": 57,
+        "seen": 122,
+        "evaluated": 58,
         "published": 14
       }
     },
