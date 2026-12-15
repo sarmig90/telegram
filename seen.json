@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/181848",
-    "descontosAinanas/181849",
-    "bilbiamtengarsada/287329",
-    "portugalgeek/305202",
     "portugalgeek/305203",
     "portugalgeek/305204",
     "descontosAinanas/181850",
@@ -2005,7 +2001,11 @@
     "bilbiamtengarsada/288416",
     "bilbiamtengarsada/288417",
     "descontosAinanas/182570",
-    "descontosAinanas/182571"
+    "descontosAinanas/182571",
+    "descontosAinanas/182572",
+    "descontosAinanas/182573",
+    "descontosAinanas/182574",
+    "chollometro/90744"
   ],
   "alerted_items": {
     "asin:B0CDC6C4TQ": {
@@ -4697,6 +4697,18 @@
     "asin:B0F3DH7CSW": {
       "ts": 1797330095,
       "price": 9.15
+    },
+    "url:amazon.es/amazonprime": {
+      "ts": 1797330338,
+      "price": 45.73
+    },
+    "asin:B0H9LG4MRJ": {
+      "ts": 1797330351,
+      "price": 13.23
+    },
+    "asin:B0D2NQ9WL9": {
+      "ts": 1797330365,
+      "price": 15.05
     }
   },
   "evaluated_fingerprints": [
@@ -13916,6 +13928,42 @@
       "ts": 1797330095.0913374,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288417"
+    },
+    {
+      "tokens": [
+        "mascara",
+        "respiratoria",
+        "depar",
+        "conjunto",
+        "16",
+        "pecas",
+        "oculos",
+        "filtros",
+        "substituiveis",
+        "filtracao"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 13.23,
+      "ts": 1797330351.8923984,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182574"
+    },
+    {
+      "tokens": [
+        "gel",
+        "ducha",
+        "magno",
+        "classic",
+        "pack",
+        "frascos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 15.05,
+      "ts": 1797330365.5341306,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90744"
     }
   ],
   "pending_verify": {},
@@ -17994,7 +18042,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 173
+      "2026-12-15": 176
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -28153,37 +28201,25 @@
         "p": 9.15,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0H9LG4MRJ": [
+      {
+        "ts": 1797330351,
+        "p": 13.23,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0D2NQ9WL9": [
+      {
+        "ts": 1797330365,
+        "p": 15.05,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797327840,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182555",
-      "produto": "ASUS Dual GeForce RTX 3060 OC 12GB GDDR6 (1 unidade)",
-      "promo": 467.59,
-      "market": 390.0,
-      "disc": -20,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 467,59 € é superior ao mínimo encontrado no mercado (390,00 €), pelo que a oferta não apresenta um desconto real válido.",
-      "url": "https://boacena.pt/category/tech/componentes"
-    },
-    {
-      "ts": 1797327865,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182556",
-      "produto": "Processador AMD Ryzen 7 5700X 3.4GHz Box Sem Cooler",
-      "promo": 213.47,
-      "market": 216.43,
-      "disc": 1,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O processador apresenta um preço promocional muito competitivo de 213,47€ face ao valor praticado habitualmente no mercado, traduzindo-se num excelente descont…",
-      "url": "https://boacena.pt/category/tech/componentes"
-    },
     {
       "ts": 1797327875,
       "channel": "Descontos AINANAS",
@@ -28352,6 +28388,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 301,60 € apresenta um desconto de apenas 5% face ao retalhista mais barato encontrado no mercado (316,09 €), ficando longe de cumprir os…",
       "url": "https://www.amazon.es/dp/B0GHRJ8ZSM"
+    },
+    {
+      "ts": 1797330351,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182574",
+      "produto": "DEPAR, conjunto de 16 peças com máscara respiratória, óculos e filtros substituíveis",
+      "promo": 13.23,
+      "market": 17.29,
+      "disc": 23,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 23% face ao preço anterior na Amazon, mas a ausência de preços em retalhistas independentes na evidência impede uma validação…",
+      "url": "https://www.amazon.es/dp/B0H9LG4MRJ"
+    },
+    {
+      "ts": 1797330365,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90744",
+      "produto": "Magno Gel de Ducha Classic, pack de 6x600ml",
+      "promo": 15.05,
+      "market": 18.61,
+      "disc": 19,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Ainda que iguale o mínimo histórico registado de 15.05€, o desconto real face à média de mercado de 18.61€ fica-se pelos 19%, falhando o limiar de 30% necessár…",
+      "url": "https://www.amazon.es/dp/B0D2NQ9WL9"
     }
   ],
   "stage1_usage": {
@@ -28430,7 +28492,9 @@
       1797329488.988031,
       1797330057.6456103,
       1797330084.4586189,
-      1797330095.0912995
+      1797330095.0912995,
+      1797330351.8923533,
+      1797330365.534087
     ],
     "gemini-3.1-flash-lite": [
       1797328942.8230715,
@@ -28460,15 +28524,15 @@
     },
     "descontosainanas": {
       "2026-12-15": {
-        "seen": 52,
-        "evaluated": 30,
+        "seen": 55,
+        "evaluated": 31,
         "published": 13
       }
     },
     "chollometro": {
       "2026-12-15": {
-        "seen": 10,
-        "evaluated": 3,
+        "seen": 11,
+        "evaluated": 4,
         "published": 3
       }
     }
