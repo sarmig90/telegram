@@ -112,8 +112,9 @@ jobs:
               merged[k] = d
 
           d_ex = dict(rem.get("exhausted_models", {}))
-          for item_k, ts in loc.get("exhausted_models", {}).items():
-              d_ex[item_k] = max(_entry_ts(d_ex.get(item_k, 0)), _entry_ts(ts))
+          for item_k, val in loc.get("exhausted_models", {}).items():
+              if item_k not in d_ex or _entry_ts(val) >= _entry_ts(d_ex[item_k]):
+                  d_ex[item_k] = val
           merged["exhausted_models"] = d_ex
 
           for fp_field in ("evaluated_fingerprints", "alerted_fingerprints"):
