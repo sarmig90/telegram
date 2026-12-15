@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90638",
-    "bilbiamtengarsada/287488",
-    "bilbiamtengarsada/287489",
-    "bilbiamtengarsada/287490",
     "bilbiamtengarsada/287491",
     "descontosAinanas/181977",
     "descontosAinanas/181978",
@@ -2005,7 +2001,11 @@
     "descontosAinanas/182675",
     "chollometro/90769",
     "bilbiamtengarsada/288624",
-    "bilbiamtengarsada/288625"
+    "bilbiamtengarsada/288625",
+    "bilbiamtengarsada/288626",
+    "descontosAinanas/182676",
+    "descontosAinanas/182677",
+    "descontosAinanas/182678"
   ],
   "alerted_items": {
     "asin:B0FBX93L32": {
@@ -4196,6 +4196,14 @@
     "asin:B0GDWTCXVX": {
       "ts": 1797359064,
       "price": 2.0
+    },
+    "asin:B0DXQ27X44": {
+      "ts": 1797359144,
+      "price": 608.9
+    },
+    "asin:B0CQLYTBJV": {
+      "ts": 1797359160,
+      "price": 17.78
     }
   },
   "evaluated_fingerprints": [
@@ -11607,6 +11615,46 @@
       "ts": 1797359064.9440215,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288624"
+    },
+    {
+      "tokens": [
+        "televisor",
+        "tcl",
+        "qd-mini",
+        "led",
+        "4k",
+        "65",
+        "polegadas",
+        "google",
+        "tv",
+        "dolby",
+        "vision",
+        "iq"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 608.9,
+      "ts": 1797359144.2484698,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182676"
+    },
+    {
+      "tokens": [
+        "fita",
+        "led",
+        "tv",
+        "govee",
+        "rgbic",
+        "4m",
+        "televisores",
+        "40"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 17.78,
+      "ts": 1797359160.673935,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182677"
     }
   ],
   "pending_verify": {},
@@ -11720,7 +11768,8 @@
       1797358660.5276928,
       1797358700.1296813,
       1797358971.5935948,
-      1797359068.4224105
+      1797359068.4224105,
+      1797359166.2039337
     ]
   },
   "exhausted_models": {
@@ -15044,7 +15093,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 440
+      "2026-12-15": 443
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25821,37 +25870,25 @@
         "p": 24.0,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0DXQ27X44": [
+      {
+        "ts": 1797359144,
+        "p": 608.9,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0CQLYTBJV": [
+      {
+        "ts": 1797359160,
+        "p": 17.78,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797354985,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288582",
-      "produto": "Ninonly Luzes de Natal solares para exterior, pack de 2 estrelas com 40 LEDs",
-      "promo": 13.21,
-      "market": 15.68,
-      "disc": 16,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 13,21 € representa um desconto de 47% face ao valor de referência de 25,09 €, situando-se abaixo de produtos equivalentes no mercado nac…",
-      "url": "https://www.amazon.es/dp/B0HB3GQ637"
-    },
-    {
-      "ts": 1797355254,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288583",
-      "produto": "KutaKuta | Letreiro luminoso LED de Natal com renas de madeira em 3D",
-      "promo": 13.2,
-      "market": 17.26,
-      "disc": 24,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Não existem retalhistas independentes suficientes na evidência para validar o preço de mercado, pelo que a confiança é baixa e a oferta não cumpre os critérios…",
-      "url": "https://www.amazon.es/dp/B0HNJX9Y1Y"
-    },
     {
       "ts": 1797356058,
       "channel": "Dezcontos.pt",
@@ -26020,6 +26057,32 @@
       "stage": "2.ª auditoria",
       "reason": "Preço de 2,83 € é para o Mirror 2x2x2, mas os 9,38 € e 10,19 € da evidência são do Mirror 3x3x3, versão superior. Sem preço de mercado válido para o mesmo mode…",
       "url": "https://www.amazon.es/dp/B0CT628P8P"
+    },
+    {
+      "ts": 1797359144,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182676",
+      "produto": "Televisor TCL 65P8L 65\" QD-Mini LED 4K",
+      "promo": 608.9,
+      "market": 863.03,
+      "disc": 29,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o desconto anunciado parecer significativo, existe apenas uma fonte independente clara na evidência (Powerplanetonline a 589,49 €), o que impede a va…",
+      "url": "https://www.amazon.es/dp/B0DXQ27X44"
+    },
+    {
+      "ts": 1797359189,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182677",
+      "produto": "Govee Fita LED para TV RGBIC 2,4m (40-50 polegadas)",
+      "promo": 17.78,
+      "market": 24.99,
+      "disc": 29,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Promo 17,78€ confere com o post, mas face à mediana registada de 24,99€ o desconto é 29% (poupança 7,21€), abaixo de 30%. Sem ≥2 retalhistas independentes váli…",
+      "url": "https://www.amazon.es/dp/B0CQLYTBJV"
     }
   ],
   "stage1_usage": {
@@ -26233,7 +26296,9 @@
       1797358920.1646338,
       1797358955.3718188,
       1797358968.8120532,
-      1797359064.9439747
+      1797359064.9439747,
+      1797359144.2484236,
+      1797359160.6738863
     ],
     "gemini-3.1-flash-lite": [
       1797328942.8230715,
@@ -26286,15 +26351,15 @@
         "published": 1
       },
       "2026-12-15": {
-        "seen": 296,
+        "seen": 297,
         "evaluated": 177,
         "published": 94
       }
     },
     "descontosainanas": {
       "2026-12-15": {
-        "seen": 156,
-        "evaluated": 73,
+        "seen": 159,
+        "evaluated": 75,
         "published": 17
       }
     },
