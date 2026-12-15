@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287520",
-    "bilbiamtengarsada/287521",
     "bilbiamtengarsada/287522",
     "bilbiamtengarsada/287523",
     "bilbiamtengarsada/287524",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/288677",
     "descontosAinanas/182703",
     "bilbiamtengarsada/288678",
-    "chollometro/90775"
+    "chollometro/90775",
+    "bilbiamtengarsada/288679",
+    "bilbiamtengarsada/288680"
   ],
   "alerted_items": {
     "asin:B0FK1HKMFZ": {
@@ -4010,6 +4010,10 @@
     "asin:B0DZP63QN7": {
       "ts": 1797368529,
       "price": 16.26
+    },
+    "asin:B06XWV242Q": {
+      "ts": 1797368744,
+      "price": 19.3
     }
   },
   "evaluated_fingerprints": [
@@ -10943,6 +10947,25 @@
       "ts": 1797368529.2938428,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288677"
+    },
+    {
+      "tokens": [
+        "beurer",
+        "bc",
+        "28",
+        "tensiometro",
+        "pulso",
+        "automatico",
+        "detecao",
+        "arritmias",
+        "indicador"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 19.3,
+      "ts": 1797368744.3113904,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288679"
     }
   ],
   "pending_verify": {},
@@ -14078,7 +14101,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 516
+      "2026-12-15": 518
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14092,7 +14115,7 @@
       "2026-12-12": 34,
       "2026-12-13": 66,
       "2026-12-14": 92,
-      "2026-12-15": 50
+      "2026-12-15": 51
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -24880,24 +24903,18 @@
         "p": 16.26,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B06XWV242Q": [
+      {
+        "ts": 1797368744,
+        "p": 19.3,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797362535,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288645",
-      "produto": "Paulmann Atria Shine Painel LED de teto com sensor IP44 11,2W 4000K 190mm",
-      "promo": 28.27,
-      "market": 32.99,
-      "disc": 14,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "A evidência só mostra versões Ø29cm/Ø42cm, com mínimo europeu de 32,99€ para a Ø29cm, não o modelo 190mm 11,2W; logo os 49,08€ não validam 42% de desconto nem…",
-      "url": "https://www.amazon.es/dp/B0DPL153K4"
-    },
     {
       "ts": 1797363962,
       "channel": "Dezcontos.pt",
@@ -25079,6 +25096,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado: os 196,34€ da Euronics são de um Ufesa equivalente, não do DyMona V18 Pro, e não há >=2 retalhistas independentes do mesmo modelo nem histórico Amaz…",
       "url": "https://www.amazon.es/dp/B0HRFCDWXT"
+    },
+    {
+      "ts": 1797368744,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288679",
+      "produto": "Beurer BC 28 Tensiómetro de pulso automático 1 un.",
+      "promo": 19.3,
+      "market": 21.99,
+      "disc": 12,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 19,30 € na Amazon.es apresenta um desconto de apenas 12% face ao preço de mercado habitual de 21,99 € praticado em retalhistas nacionais…",
+      "url": "https://www.amazon.es/dp/B06XWV242Q"
     }
   ],
   "stage1_usage": {
@@ -25338,7 +25368,8 @@
       1797367568.426948,
       1797367852.4730532,
       1797368146.0230505,
-      1797368165.4411674
+      1797368165.4411674,
+      1797368744.3113465
     ],
     "gemini-3.1-flash-lite": [
       1797328942.8230715,
@@ -25381,7 +25412,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797367551,
+      "ts": 1797368738,
       "reason": "erro 432"
     }
   },
@@ -25393,8 +25424,8 @@
         "published": 1
       },
       "2026-12-15": {
-        "seen": 349,
-        "evaluated": 209,
+        "seen": 351,
+        "evaluated": 210,
         "published": 103
       }
     },
