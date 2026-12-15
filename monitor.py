@@ -184,6 +184,21 @@ UNIT_PRICE_TEASER_RE = re.compile(
     r"(?:fica|sai|sale|a|por)\s+(?:por\s+|a\s+)?(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b))",
     re.IGNORECASE,
 )
+CLICKBAIT_TEASER_RE = re.compile(
+    r"(?:"
+    r"\b(?:ele|ela|eles|elas|tu|voc[êe]|vais|vai|v[aã]o|te\s+va\s+a|le\s+va\s+a|les\s+va\s+a)\s+"
+    r"(?:vai\s+|vais\s+|v[aã]o\s+)?(?:adorar|amar|encantar|flipar|alucinar|gostar|surpreender|querer)\b|"
+    r"\b(?:n[ãa]o|no)\s+(?:vais|vai|podes|pode|puedes|puede|deixes|dejes|percas|pierdas)\s+"
+    r"(?:acreditar|perder|deixar|escapar|passar|creer|querer\s+perder)\b|"
+    r"\b(?:presente|prenda|regalo)\s+(?:(?:perfeit[oa]|ideal|top|brutal|incr[íi]vel)(?:\s+(?:de\s+natal|para\s+(?:ela|ele|o\s+natal|oferecer|dar)))?|de\s+natal|para\s+(?:ela|ele|o\s+natal|oferecer|dar))\b|"
+    r"\b(?:ideal|perfeit[oa])\s+para\s+(?:oferecer|dar|o\s+natal|ela|ele|presentear)\b|"
+    r"\b(?:corre|corram|voa|vuela|v[aã]o\s+voar|antes\s+que\s+esgote|antes\s+que\s+acabe|enquanto\s+h[áa]\s+stock|"
+    r"[úu]ltimas?\s+(?:unidades?|horas?)|s[óo]\s+hoje|solo\s+hoy)\b|"
+    r"\b(?:pre[çc]o\s+(?:louco|absurdo|de\s+loucos|incr[íi]vel|imbat[íi]vel)|"
+    r"oportunidade\s+[úu]nica|que\s+(?:achado|pre[çc]o|ganga|loucura)|olha\s+(?:isto|este\s+pre[çc]o)|mira\s+esto)\b"
+    r")",
+    re.IGNORECASE,
+)
 REJECTION_JUSTIFICATION_RE = re.compile(
     r"\b(?:"
     r"rejeitad[oa]|descartad[oa]|"
@@ -1524,7 +1539,7 @@ EXTERNAL_LLM_PROVIDERS: dict[str, dict] = {
         "label": "NVIDIA NIM",
         "endpoint": "https://integrate.api.nvidia.com/v1/chat/completions",
         "env_name": "NVIDIA_API_KEY",
-        "timeout": 35,
+        "timeout": 40,
         "default_cap": 200,
         "cap_cfg_key": "nvidia_daily_cap",
         "shared_cap": False,
@@ -1650,6 +1665,23 @@ def is_unit_price_teaser_line(line: str) -> bool:
     return len(rem_words) < 2
 
 
+def is_clickbait_teaser_line(line: str) -> bool:
+    stripped = unicodedata.normalize("NFKC", line).strip()
+    if not stripped or "🔹" in stripped or "🔸" in stripped:
+        return False
+    if any(ch.isdigit() for ch in stripped):
+        return False
+    if not CLICKBAIT_TEASER_RE.search(stripped):
+        return False
+    remainder = CLICKBAIT_TEASER_RE.sub(" ", stripped)
+    cb_noise = FP_STOPWORDS | {
+        "isto", "isso", "este", "esta", "aqui", "ja", "mesmo", "muito", "super", "mega",
+        "o", "a", "os", "as", "natal", "navidad", "hoje", "hoy", "ela", "ele", "oferecer",
+    }
+    rem_words = [w for w in _clean_query_line(remainder) if normalize_text(w) not in cb_noise]
+    return len(rem_words) < 2
+
+
 def is_non_product_line(line: str) -> bool:
     stripped = unicodedata.normalize("NFKC", line).strip()
     if not stripped:
@@ -1661,6 +1693,8 @@ def is_non_product_line(line: str) -> bool:
         if after_marker and not INFO_NOTICE_LINE_RE.search(after_marker):
             return False
     if INFO_NOTICE_LINE_RE.search(stripped):
+        return True
+    if is_clickbait_teaser_line(stripped):
         return True
     return is_unit_price_teaser_line(stripped)
 
@@ -2252,8 +2286,19 @@ def pick_manual_deal_url(urls: list[str]) -> str:
     if not non_tg:
         return ""
     ignore_home = ("dezcontos.pt", "portugalgeek.pt", "ainanas.", "boacena.pt", "chollometro.com", "s.chollo.to")
-    preferred = next((u for u in non_tg if not any(dom in u.lower() for dom in ignore_home)), None)
-    return preferred or non_tg[0]
+    preferred = next(
+        (
+            u
+            for u in non_tg
+            if not any(dom in u.lower() for dom in ignore_home)
+            and not is_non_product_url_key(urlparse(u).path)
+        ),
+        None,
+    )
+    if preferred:
+        return preferred
+    non_cat = next((u for u in non_tg if not is_non_product_url_key(urlparse(u).path)), None)
+    return non_cat or non_tg[0]
 
 
 def _extract_store_links_from_bot_msg(msg: dict) -> list[dict]:
@@ -2500,6 +2545,8 @@ def fetch_posts(http: httpx.Client, channel_cfg: dict) -> list[dict]:
             return True
         if is_image_url(href):
             return True
+        if is_non_product_url_key(urlparse(href).path):
+            return True
         return any(dom in low for dom in ignore_domains)
 
     resp = http.get(channel_url, timeout=20)
@@ -2525,7 +2572,13 @@ def fetch_posts(http: httpx.Client, channel_cfg: dict) -> list[dict]:
             if _valid_http_url(a["href"])
         ]
         fallback_url = next(
-            (u for u in links if not is_image_url(u) and "t.me/" not in u.lower()),
+            (
+                u
+                for u in links
+                if not is_image_url(u)
+                and "t.me/" not in u.lower()
+                and not is_non_product_url_key(urlparse(u).path)
+            ),
             "",
         )
         deal_url = next(
@@ -4482,10 +4535,12 @@ def _enrich_search_results(
         has_text_price = bool(PRICE_RE.search(f"{title} {body}"))
         page_price = None
         if fetch_attempts < 3 and not has_text_price and is_price_page_fetchable(href):
-            fetch_attempts += 1
-            page_price = extract_page_price(http, href)
-            if page_price:
-                jsonld_hits += 1
+            is_cat_html, pdp_s_html = _url_product_page_signals(href)
+            if not is_cat_html and pdp_s_html > 0:
+                fetch_attempts += 1
+                page_price = extract_page_price(http, href)
+                if page_price:
+                    jsonld_hits += 1
 
         if page_price or has_text_price:
             priced_count += 1
@@ -4511,7 +4566,9 @@ def _enrich_search_results(
                 if not is_tinyfetch_price_fetchable(href, allow_amazon=False):
                     continue
                 is_cat, pdp_s = _url_product_page_signals(href)
-                tf_candidates.append((1 if is_cat else 0, -pdp_s, href))
+                if is_cat or pdp_s <= 0:
+                    continue
+                tf_candidates.append((0, -pdp_s, href))
             if tf_candidates:
                 tf_candidates.sort()
                 tf_urls = [u for _c, _p, u in tf_candidates[:3]]
@@ -5863,8 +5920,10 @@ def _call_openai_compat_verifier_text(
     payload["response_format"] = {"type": "json_object"}
     if prov == "groq" and "gpt-oss" in raw_model.lower() and thinking_level.lower() in ("low", "medium", "high"):
         payload["reasoning_effort"] = thinking_level.lower()
+    elif prov == "nvidia" and not bool((cfg or {}).get("nvidia_enable_thinking", False)):
+        payload["chat_template_kwargs"] = {"enable_thinking": False}
 
-    timeout_s = float(meta["timeout"])
+    timeout_s = float((cfg or {}).get(f"{prov}_timeout_seconds", meta["timeout"]) or meta["timeout"])
     endpoint = meta["endpoint"]
 
     try:
@@ -7442,6 +7501,7 @@ URL_LISTING_SEGMENTS = frozenset(
         "collection", "collections", "colecao", "coleccion", "colecciones",
         "search", "searchresult", "pesquisa", "buscar", "busqueda", "find",
         "s", "b", "w", "tag", "tags", "brand", "brands", "marca", "marcas",
+        "fabricante", "fabricantes", "manufacturer", "manufacturers", "marque", "marques",
         "departamento", "department", "departments", "browse", "catalog", "catalogo",
         "outlet", "saldos", "sale", "sales", "promocoes", "promociones", "ofertas",
         "novidades", "novedades", "new-arrivals", "best-sellers", "top-vendas",
@@ -9828,9 +9888,10 @@ def main() -> None:
             save_state(state)
             return
 
+        gemini_timeout_ms = max(15, int(to_float(cfg.get("gemini_timeout_seconds", 45), 45.0))) * 1000
         client = genai.Client(
             api_key=GEMINI_API_KEY,
-            http_options=types.HttpOptions(timeout=90_000),
+            http_options=types.HttpOptions(timeout=gemini_timeout_ms),
         )
         provider_state = {
             "tinysearch": {"disabled": not bool(TINYSEARCH_API_KEY)},
