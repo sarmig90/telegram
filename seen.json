@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182045",
-    "bilbiamtengarsada/287548",
     "bilbiamtengarsada/287549",
     "bilbiamtengarsada/287550",
     "bilbiamtengarsada/287551",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/182732",
     "chollometro/90778",
     "bilbiamtengarsada/288701",
-    "descontosAinanas/182733"
+    "descontosAinanas/182733",
+    "bilbiamtengarsada/288702",
+    "bilbiamtengarsada/288703"
   ],
   "alerted_items": {
     "asin:B0F4KYFFXY": {
@@ -3958,6 +3958,14 @@
     "asin:B0916VLT4D": {
       "ts": 1797375047,
       "price": 56.87
+    },
+    "asin:B0D5RJ636Z": {
+      "ts": 1797375948,
+      "price": 8.32
+    },
+    "asin:B0DV5QM3NQ": {
+      "ts": 1797375959,
+      "price": 10.57
     }
   },
   "evaluated_fingerprints": [
@@ -10868,6 +10876,21 @@
       "ts": 1797375047.3032627,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182730"
+    },
+    {
+      "tokens": [
+        "prendinha",
+        "tempo",
+        "natal",
+        "super",
+        "descida"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 8.32,
+      "ts": 1797375948.9949088,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288702"
     }
   ],
   "pending_verify": {},
@@ -10933,7 +10956,8 @@
       1797373284.7716098,
       1797373573.62341,
       1797373863.2278266,
-      1797374158.1567388
+      1797374158.1567388,
+      1797375962.578784
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -13786,7 +13810,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 553
+      "2026-12-15": 556
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13800,12 +13824,12 @@
       "2026-12-12": 34,
       "2026-12-13": 66,
       "2026-12-14": 92,
-      "2026-12-15": 60
+      "2026-12-15": 61
     },
     "tinyfetch": {
       "2026-12-13": 194,
       "2026-12-14": 501,
-      "2026-12-15": 353
+      "2026-12-15": 356
     },
     "vinted": {
       "2026-12-13": 6,
@@ -17723,6 +17747,11 @@
         "ts": 1797171594,
         "p": 8.99,
         "ch": "Descontos AINANAS"
+      },
+      {
+        "ts": 1797375948,
+        "p": 8.32,
+        "ch": "Dezcontos.pt"
       }
     ],
     "asin:B08CSD198N": [
@@ -24593,37 +24622,18 @@
         "p": 56.87,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DV5QM3NQ": [
+      {
+        "ts": 1797375959,
+        "p": 10.57,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797369694,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288690",
-      "produto": "Taurus Clima Boost 2000 Convector elétrico",
-      "promo": 46.76,
-      "market": 59.99,
-      "disc": 22,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O convector Taurus Clima Boost 2000 é comercializado pela marca a 59,99 EUR, resultando num desconto real de 22% face aos 46,76 EUR pedidos na Amazon.",
-      "url": "https://www.amazon.es/dp/B0HLKY4JZ3"
-    },
-    {
-      "ts": 1797369708,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182707",
-      "produto": "Frigideira dupla BRA Premiere 20cm",
-      "promo": 34.15,
-      "market": 51.53,
-      "disc": 34,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto de 34%, mas não existem retalhistas independentes suficientes na evidência para validar o preço de mercado de forma fiável.",
-      "url": "https://www.amazon.es/dp/B084ZMN4TF"
-    },
     {
       "ts": 1797369951,
       "channel": "Dezcontos.pt",
@@ -24792,6 +24802,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 56.87€ fica significativamente abaixo da mediana de mercado de 82.97€ encontrada em retalhistas independentes, traduzindo-se num descont…",
       "url": "https://www.amazon.es/dp/B0916VLT4D"
+    },
+    {
+      "ts": 1797375959,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288703",
+      "produto": "BOSS 3P RS Uni CC | Pack de 3 pares de meias de cano médio para homem",
+      "promo": 10.57,
+      "market": 20.28,
+      "disc": 48,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o preço promocional ser de 10,57 € face ao valor de referência de 20,28 €, não existem retalhistas independentes ou histórico verificado suficientes…",
+      "url": "https://www.amazon.es/dp/B0DV5QM3NQ"
+    },
+    {
+      "ts": 1797375964,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288702",
+      "produto": "Adidas Vibes Chill Zone Eau de Parfum Feminino, 100 ml",
+      "promo": 8.32,
+      "market": 20.32,
+      "disc": 59,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes: a evidência de pesquisa não contém retalhistas reais com preços para o mesmo produto, apenas blogs de ideias de pr…",
+      "url": "https://www.amazon.es/dp/B0D5RJ636Z"
     }
   ],
   "stage1_usage": {
@@ -25075,7 +25111,9 @@
       1797373571.9095433,
       1797373861.0578687,
       1797374155.7292745,
-      1797375047.3032243
+      1797375047.3032243,
+      1797375948.9948578,
+      1797375959.6685886
     ],
     "gemini-3.1-flash-lite": [
       1797328942.8230715,
@@ -25119,7 +25157,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797373554,
+      "ts": 1797375939,
       "reason": "erro 432"
     }
   },
@@ -25131,8 +25169,8 @@
         "published": 1
       },
       "2026-12-15": {
-        "seen": 372,
-        "evaluated": 220,
+        "seen": 374,
+        "evaluated": 222,
         "published": 106
       }
     },
