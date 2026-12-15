@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287384",
-    "bilbiamtengarsada/287385",
     "bilbiamtengarsada/287386",
     "bilbiamtengarsada/287387",
     "bilbiamtengarsada/287388",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/288497",
     "descontosAinanas/182608",
     "bilbiamtengarsada/288498",
-    "bilbiamtengarsada/288499"
+    "bilbiamtengarsada/288499",
+    "bilbiamtengarsada/288500",
+    "chollometro/90753"
   ],
   "alerted_items": {
     "asin:B09QQT2NWG": {
@@ -2727,6 +2727,10 @@
     "asin:B0GVCX77RZ": {
       "ts": 1797337585,
       "price": 43.69
+    },
+    "asin:B0D6NLHV8N": {
+      "ts": 1797338875,
+      "price": 23.44
     }
   },
   "evaluated_items": {
@@ -2741,10 +2745,6 @@
     "asin:B0H6XGHLZV": {
       "ts": 1797276362,
       "price": 630.15
-    },
-    "asin:B0FQP2W4Z4": {
-      "ts": 1797252075,
-      "price": 770.53
     },
     "asin:B0GYPZMN7H": {
       "ts": 1797252349,
@@ -4492,28 +4492,13 @@
     "asin:B0DJDH1NF9": {
       "ts": 1797338141,
       "price": 58.55
+    },
+    "asin:B0D6NLHV8N": {
+      "ts": 1797338746,
+      "price": 23.44
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "super",
-        "compra",
-        "tv",
-        "lg",
-        "oled",
-        "evo",
-        "c5",
-        "48",
-        "polegadas"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 770.53,
-      "ts": 1797252075.506602,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182376"
-    },
     {
       "tokens": [
         "lg",
@@ -12982,6 +12967,29 @@
       "ts": 1797338141.6485302,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288497"
+    },
+    {
+      "tokens": [
+        "jbl",
+        "quantum",
+        "100m2",
+        "auscultadores",
+        "gaming",
+        "circumaurais",
+        "microfone",
+        "amovivel",
+        "ligacao"
+      ],
+      "codes": [
+        "100m2"
+      ],
+      "strong_codes": [
+        "100m2"
+      ],
+      "price": 23.44,
+      "ts": 1797338746.0690336,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288500"
     }
   ],
   "pending_verify": {},
@@ -13059,7 +13067,8 @@
       1797336213.1419468
     ],
     "openrouter:meta/muse-ember-1.1:free": [
-      1797336378.6167912
+      1797336378.6167912,
+      1797338836.6194713
     ]
   },
   "exhausted_models": {
@@ -16692,6 +16701,26 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288493",
       "produto": "Yanuoda Ecrã de projeção portátil para exterior com suporte, 120 polegadas (16:9)"
+    },
+    {
+      "tokens": [
+        "jbl",
+        "quantum",
+        "100m2",
+        "auscultadores",
+        "gaming"
+      ],
+      "codes": [
+        "100m2"
+      ],
+      "strong_codes": [
+        "100m2"
+      ],
+      "price": 23.44,
+      "ts": 1797338875.4698386,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288500",
+      "produto": "JBL Quantum 100M2 Auscultadores Gaming (1 unidade)"
     }
   ],
   "tg_update_offset": 162590760,
@@ -16709,7 +16738,7 @@
       "2026-12-12": 45,
       "2026-12-13": 45,
       "2026-12-14": 45,
-      "2026-12-15": 34
+      "2026-12-15": 35
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -16717,7 +16746,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 273
+      "2026-12-15": 275
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27298,6 +27327,13 @@
         "p": 58.55,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0D6NLHV8N": [
+      {
+        "ts": 1797338746,
+        "p": 23.44,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -27635,7 +27671,8 @@
       1797337272.958328,
       1797337542.8329883,
       1797337556.7264519,
-      1797338141.6484864
+      1797338141.6484864,
+      1797338746.068992
     ],
     "gemini-3.1-flash-lite": [
       1797328942.8230715,
@@ -27648,7 +27685,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797338131,
+      "ts": 1797338739,
       "reason": "erro 432"
     }
   },
@@ -27660,9 +27697,9 @@
         "published": 1
       },
       "2026-12-15": {
-        "seen": 170,
-        "evaluated": 113,
-        "published": 68
+        "seen": 171,
+        "evaluated": 114,
+        "published": 69
       }
     },
     "descontosainanas": {
@@ -27674,7 +27711,7 @@
     },
     "chollometro": {
       "2026-12-15": {
-        "seen": 18,
+        "seen": 19,
         "evaluated": 6,
         "published": 3
       }
