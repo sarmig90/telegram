@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90640",
-    "chollometro/90641",
     "descontosAinanas/181989",
     "chollometro/90642",
     "descontosAinanas/181990",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/288642",
     "descontosAinanas/182696",
     "descontosAinanas/182697",
-    "descontosAinanas/182698"
+    "descontosAinanas/182698",
+    "bilbiamtengarsada/288643",
+    "descontosAinanas/182699"
   ],
   "alerted_items": {
     "asin:B0H8XTNKS6": {
@@ -4180,6 +4180,10 @@
     "asin:B09J4T22BX": {
       "ts": 1797361902,
       "price": 31.46
+    },
+    "asin:B0FMXSTSMR": {
+      "ts": 1797362182,
+      "price": 41.99
     }
   },
   "evaluated_fingerprints": [
@@ -11652,6 +11656,26 @@
       "ts": 1797361902.9665864,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182698"
+    },
+    {
+      "tokens": [
+        "avisador",
+        "radares",
+        "tom",
+        "by",
+        "tomtom",
+        "alertas",
+        "sonoros",
+        "visuais",
+        "tempo",
+        "real"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 41.99,
+      "ts": 1797362182.1056333,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182699"
     }
   ],
   "pending_verify": {},
@@ -14981,7 +15005,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 477
+      "2026-12-15": 479
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14995,12 +15019,12 @@
       "2026-12-12": 34,
       "2026-12-13": 66,
       "2026-12-14": 92,
-      "2026-12-15": 43
+      "2026-12-15": 45
     },
     "tinyfetch": {
       "2026-12-13": 194,
       "2026-12-14": 501,
-      "2026-12-15": 302
+      "2026-12-15": 304
     },
     "vinted": {
       "2026-12-13": 6,
@@ -15009,34 +15033,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GNSMJP7K": [
-      {
-        "ts": 1797010846,
-        "p": 63.01,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0GYPTMX4F": [
-      {
-        "ts": 1797010886,
-        "p": 1.63,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0CG15Q2Z6": [
-      {
-        "ts": 1797011165,
-        "p": 14.52,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0F22XM22C": [
-      {
-        "ts": 1797011184,
-        "p": 14.57,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0DHSHL111": [
       {
         "ts": 1797011479,
@@ -25801,24 +25797,18 @@
         "p": 31.46,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FMXSTSMR": [
+      {
+        "ts": 1797362182,
+        "p": 41.99,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797359596,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182679",
-      "produto": "Loctite Super Cola-3 Pincel 5g",
-      "promo": 6.39,
-      "market": 6.97,
-      "disc": 8,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 6,39€ apresenta um desconto real de apenas 8% face à mediana de mercado em Portugal (6,97€), ficando longe do patamar de 30% exigido par…",
-      "url": "https://www.amazon.es/dp/B009681CVS"
-    },
     {
       "ts": 1797359630,
       "channel": "Descontos AINANAS",
@@ -26000,6 +25990,19 @@
       "stage": "2.ª auditoria",
       "reason": "Desconto de 22% face a 14,99 EUR baseia-se em equivalentes Miri/Aris e preço Amazon.es via KuantoKusta, não no mesmo modelo Kay, sem histórico comprovado nem 2…",
       "url": "https://www.amazon.es/dp/B0BTT8KFXL"
+    },
+    {
+      "ts": 1797362182,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182699",
+      "produto": "TomTom, Assistente de Alerta de Estrada Tom by TomTom 1TA0.002.00, 1 unidade",
+      "promo": 41.99,
+      "market": 60.89,
+      "disc": 31,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 41,99€ apresenta um desconto aparente de 31% face aos 60,89€ indicados, mas a ausência de histórico de preços verificado e de retalhista…",
+      "url": "https://www.amazon.es/dp/B0FMXSTSMR"
     }
   ],
   "stage1_usage": {
@@ -26237,7 +26240,8 @@
       1797361851.2334192,
       1797361869.5037394,
       1797361889.686871,
-      1797361902.9665475
+      1797361902.9665475,
+      1797362182.105582
     ],
     "gemini-3.1-flash-lite": [
       1797328942.8230715,
@@ -26278,7 +26282,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797361874,
+      "ts": 1797362163,
       "reason": "erro 432"
     }
   },
@@ -26290,15 +26294,15 @@
         "published": 1
       },
       "2026-12-15": {
-        "seen": 313,
+        "seen": 314,
         "evaluated": 187,
         "published": 97
       }
     },
     "descontosainanas": {
       "2026-12-15": {
-        "seen": 179,
-        "evaluated": 86,
+        "seen": 180,
+        "evaluated": 87,
         "published": 17
       }
     },
