@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182009",
-    "descontosAinanas/182010",
     "descontosAinanas/182011",
     "descontosAinanas/182012",
     "descontosAinanas/182013",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/288659",
     "bilbiamtengarsada/288660",
     "bilbiamtengarsada/288661",
-    "bilbiamtengarsada/288662"
+    "bilbiamtengarsada/288662",
+    "bilbiamtengarsada/288663",
+    "chollometro/90773"
   ],
   "alerted_items": {
     "asin:B0HGLMNTPL": {
@@ -2637,10 +2637,6 @@
     "asin:B0F4K9JW6Q": {
       "ts": 1797317741,
       "price": 14.29
-    },
-    "asin:B09PYXMX5C": {
-      "ts": 1797279647,
-      "price": 142.3
     },
     "asin:B0HGLMNTPL": {
       "ts": 1797279961,
@@ -4077,31 +4073,13 @@
     "asin:B08RLDG7R7": {
       "ts": 1797365772,
       "price": 19.11
+    },
+    "asin:B0GYDFNBJL": {
+      "ts": 1797366382,
+      "price": 13.0
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "philips",
-        "6000",
-        "centro",
-        "engomar",
-        "optimaltemp",
-        "pressao",
-        "bar",
-        "deposito"
-      ],
-      "codes": [
-        "6000"
-      ],
-      "strong_codes": [
-        "6000"
-      ],
-      "price": 142.3,
-      "ts": 1797279647.867656,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288278"
-    },
     {
       "tokens": [
         "philips",
@@ -11221,6 +11199,22 @@
       "ts": 1797365772.5076861,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288660"
+    },
+    {
+      "tokens": [
+        "vaschy",
+        "bolsa",
+        "termica",
+        "infantil",
+        "compartimentos",
+        "azul"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 13.0,
+      "ts": 1797366382.1991286,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288663"
     }
   ],
   "pending_verify": {},
@@ -14503,7 +14497,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 500
+      "2026-12-15": 502
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14517,12 +14511,12 @@
       "2026-12-12": 34,
       "2026-12-13": 66,
       "2026-12-14": 92,
-      "2026-12-15": 45
+      "2026-12-15": 48
     },
     "tinyfetch": {
       "2026-12-13": 194,
       "2026-12-14": 501,
-      "2026-12-15": 315
+      "2026-12-15": 318
     },
     "vinted": {
       "2026-12-13": 6,
@@ -25300,24 +25294,18 @@
         "p": 19.11,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GYDFNBJL": [
+      {
+        "ts": 1797366382,
+        "p": 13.0,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797360392,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288634",
-      "produto": "Yizemay Pista flexível de corridas para carros de brincar com 6 carros e looping",
-      "promo": 18.76,
-      "market": 19.99,
-      "disc": 6,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Mediana de 52,49 EUR inválida por misturar equivalentes de marcas diferentes (19,99 EUR e 85,00 EUR premium). Face ao equivalente mais próximo de 19,99 EUR, o…",
-      "url": "https://www.amazon.es/dp/B0HDGXTZRF"
-    },
     {
       "ts": 1797360702,
       "channel": "Descontos AINANAS",
@@ -25499,6 +25487,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 19,11€ na Amazon é superior aos preços praticados noutros retalhistas para carteiras Quiksilver equivalentes, não constituindo um bom ne…",
       "url": "https://www.amazon.es/dp/B08RLDG7R7"
+    },
+    {
+      "ts": 1797366382,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288663",
+      "produto": "VASCHY Bolsa térmica infantil de 7,4 L com 2 compartimentos (Dinos Azul)",
+      "promo": 13.0,
+      "market": 19.42,
+      "disc": 33,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O produto apresenta um preço promocional de 13,00 € face ao valor de referência habitual de 19,42 €, traduzindo-se num desconto real de 33% que cumpre o limiar…",
+      "url": "https://www.amazon.es/dp/B0GYDFNBJL"
     }
   ],
   "stage1_usage": {
@@ -25749,7 +25750,8 @@
       1797365443.6171956,
       1797365456.6409917,
       1797365747.278661,
-      1797365772.5076365
+      1797365772.5076365,
+      1797366382.19908
     ],
     "gemini-3.1-flash-lite": [
       1797328942.8230715,
@@ -25790,7 +25792,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797365131,
+      "ts": 1797366347,
       "reason": "erro 432"
     }
   },
@@ -25802,8 +25804,8 @@
         "published": 1
       },
       "2026-12-15": {
-        "seen": 333,
-        "evaluated": 198,
+        "seen": 334,
+        "evaluated": 199,
         "published": 102
       }
     },
@@ -25816,7 +25818,7 @@
     },
     "chollometro": {
       "2026-12-15": {
-        "seen": 38,
+        "seen": 39,
         "evaluated": 11,
         "published": 6
       }
