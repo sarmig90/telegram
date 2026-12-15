@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287440",
-    "chollometro/90632",
     "bilbiamtengarsada/287441",
     "bilbiamtengarsada/287442",
     "bilbiamtengarsada/287443",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/182661",
     "descontosAinanas/182662",
     "chollometro/90762",
-    "bilbiamtengarsada/288559"
+    "bilbiamtengarsada/288559",
+    "descontosAinanas/182663",
+    "chollometro/90763"
   ],
   "alerted_items": {
     "asin:B08ZBBB93V": {
@@ -2655,6 +2655,10 @@
     "asin:B00403M7OU": {
       "ts": 1797349661,
       "price": 11.69
+    },
+    "url:chollometro.com/ofertas/g-tech-bombilla-led-e14-b45-luz-blanca-calida-3000k-bajo-consumo-30w-2117939": {
+      "ts": 1797350840,
+      "price": 0.42
     }
   },
   "evaluated_items": {
@@ -4237,6 +4241,13 @@
     "asin:B00403M7OU": {
       "ts": 1797349638,
       "price": 11.69
+    },
+    "url:s.ort.pt/list/w/C5hmr8l2wRsqZppi4emx4g": {
+      "ts": 1797350791
+    },
+    "url:chollometro.com/ofertas/g-tech-bombilla-led-e14-b45-luz-blanca-calida-3000k-bajo-consumo-30w-2117939": {
+      "ts": 1797350807,
+      "price": 0.42
     }
   },
   "evaluated_fingerprints": [
@@ -11772,6 +11783,49 @@
       "ts": 1797349638.6329668,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182661"
+    },
+    {
+      "tokens": [
+        "nova",
+        "lista",
+        "terca-feira",
+        "15",
+        "dezembro"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": null,
+      "ts": 1797350791.898057,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182663"
+    },
+    {
+      "tokens": [
+        "g-tech",
+        "bombilla",
+        "led",
+        "e14",
+        "b45",
+        "luz",
+        "blanca",
+        "calida",
+        "3000k",
+        "bajo",
+        "consumo",
+        "0w"
+      ],
+      "codes": [
+        "e14",
+        "b45",
+        "3000k"
+      ],
+      "strong_codes": [
+        "3000k"
+      ],
+      "price": 0.42,
+      "ts": 1797350807.866028,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90763"
     }
   ],
   "pending_verify": {},
@@ -11870,7 +11924,8 @@
       1797347216.950396,
       1797347551.479262,
       1797348459.9003255,
-      1797349642.6181097
+      1797349642.6181097,
+      1797350810.8654697
     ]
   },
   "exhausted_models": {
@@ -15140,6 +15195,30 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182661",
       "produto": "Bosch Conjunto de 32 peças para aparafusar (31 pontas + 1 suporte magnético)"
+    },
+    {
+      "tokens": [
+        "g-tech",
+        "bombilla",
+        "led",
+        "e14",
+        "b45",
+        "0w",
+        "3000k"
+      ],
+      "codes": [
+        "e14",
+        "b45",
+        "3000k"
+      ],
+      "strong_codes": [
+        "3000k"
+      ],
+      "price": 0.42,
+      "ts": 1797350840.7772648,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90763",
+      "produto": "G-TECH Bombilla LED E14 B45 3,0W 3000K (1 unidade)"
     }
   ],
   "tg_update_offset": 162590762,
@@ -15166,7 +15245,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 369
+      "2026-12-15": 372
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15180,12 +15259,12 @@
       "2026-12-12": 34,
       "2026-12-13": 66,
       "2026-12-14": 92,
-      "2026-12-15": 20
+      "2026-12-15": 22
     },
     "tinyfetch": {
       "2026-12-13": 194,
       "2026-12-14": 501,
-      "2026-12-15": 240
+      "2026-12-15": 243
     },
     "vinted": {
       "2026-12-13": 6,
@@ -25933,24 +26012,18 @@
         "p": 11.69,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "url:chollometro.com/ofertas/g-tech-bombilla-led-e14-b45-luz-blanca-calida-3000k-bajo-consumo-30w-2117939": [
+      {
+        "ts": 1797350807,
+        "p": 0.42,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797347178,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288544",
-      "produto": "Kipling City Pack Mini, 1 unidade",
-      "promo": 51.84,
-      "market": 51.84,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Não foram encontrados retalhistas independentes para comparação de preços, tornando impossível validar se o valor de 51,84 € representa um desconto real ou um…",
-      "url": "https://www.amazon.es/dp/B0H74YKYBY"
-    },
     {
       "ts": 1797347250,
       "channel": "Dezcontos.pt",
@@ -26132,6 +26205,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do preço promocional de 39,40€ ser competitivo, a evidência web apresenta apenas uma fonte independente de mercado (€47,35), resultando num desconto rea…",
       "url": "https://www.amazon.es/dp/B0C8YWGST8"
+    },
+    {
+      "ts": 1797350791,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182663",
+      "produto": "N/A - Conteúdo genérico de lista de afiliados",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O conteúdo analisado não contém produtos específicos, apenas um link de redirecionamento para uma lista externa. Sem identificação de SKU ou marca, a auditoria…",
+      "url": "https://s.ort.pt/list/w/C5hmr8l2wRsqZppi4emx4g"
     }
   ],
   "stage1_usage": {
@@ -26335,13 +26421,15 @@
       1797348430.3610756,
       1797348453.1704466,
       1797348961.3798168,
-      1797349638.6329217
+      1797349638.6329217,
+      1797350791.8980224,
+      1797350807.8659816
     ],
     "gemma-4-31b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797349553,
+      "ts": 1797350747,
       "reason": "erro 432"
     }
   },
@@ -26360,16 +26448,16 @@
     },
     "descontosainanas": {
       "2026-12-15": {
-        "seen": 143,
-        "evaluated": 65,
+        "seen": 144,
+        "evaluated": 66,
         "published": 16
       }
     },
     "chollometro": {
       "2026-12-15": {
-        "seen": 28,
-        "evaluated": 7,
-        "published": 4
+        "seen": 29,
+        "evaluated": 8,
+        "published": 5
       }
     }
   },
