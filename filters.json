@@ -6,26 +6,26 @@
     "gemma-4-26b-a4b-it"
   ],
   "priority_verifiers": [
-    "gemini-4-hydrogen",
-    "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
+    "gemini-4-hydrogen"
   ],
   "verifier_models": [
     "gemini-3.8-flash",
     "gemini-3.6-flash",
-    "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
+    "openrouter:meta/muse-ember-1.1:free"
   ],
   "fallback_verifiers": [
-    "groq:openai/gpt-oss-120b",
     "groq:qwen/qwen3.8-27b",
-    "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
     "nvidia:z-ai/glm-5.3-flash",
-    "openrouter:meta/muse-ember-1.1:free",
-    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+    "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "gemma-4-31b-it",
+    "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+    "groq:openai/gpt-oss-120b",
     "groq:openai/gpt-oss-20b",
-    "openrouter:openrouter/free",
-    "gemma-4-31b-it"
+    "openrouter:openrouter/free"
   ],
   "verifier_thinking_level": "LOW",
+  "nvidia_enable_thinking": false,
+  "gemini_timeout_seconds": 45,
   "verifier_daily_cap": 16,
   "nvidia_daily_cap": 200,
   "groq_daily_cap": 150,
@@ -261,7 +261,5 @@
         "miravia."
       ]
     }
-  ],
-  "nvidia_enable_thinking": false,
-  "gemini_timeout_seconds": 45
+  ]
 }
