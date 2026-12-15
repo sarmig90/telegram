@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287527",
-    "bilbiamtengarsada/287528",
-    "bilbiamtengarsada/287529",
-    "bilbiamtengarsada/287530",
     "bilbiamtengarsada/287531",
     "bilbiamtengarsada/287532",
     "bilbiamtengarsada/287533",
@@ -2005,7 +2001,11 @@
     "bilbiamtengarsada/288682",
     "bilbiamtengarsada/288683",
     "bilbiamtengarsada/288684",
-    "descontosAinanas/182704"
+    "descontosAinanas/182704",
+    "bilbiamtengarsada/288685",
+    "bilbiamtengarsada/288686",
+    "descontosAinanas/182705",
+    "descontosAinanas/182706"
   ],
   "alerted_items": {
     "asin:B0F4RMDQXS": {
@@ -4010,6 +4010,14 @@
     "asin:B0B5XPR45B": {
       "ts": 1797369062,
       "price": 101.6
+    },
+    "asin:B0G2KZB3YL": {
+      "ts": 1797369363,
+      "price": 230.4
+    },
+    "asin:B0CJCCH919": {
+      "ts": 1797369387,
+      "price": 25.43
     }
   },
   "evaluated_fingerprints": [
@@ -10965,6 +10973,47 @@
       "ts": 1797369062.7367032,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288681"
+    },
+    {
+      "tokens": [
+        "makita",
+        "hp003gz",
+        "berbequim",
+        "percutor",
+        "fios"
+      ],
+      "codes": [
+        "hp003gz"
+      ],
+      "strong_codes": [
+        "hp003gz"
+      ],
+      "price": 230.4,
+      "ts": 1797369363.5806582,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288685"
+    },
+    {
+      "tokens": [
+        "irrigador",
+        "dentario",
+        "portatil",
+        "vimmk",
+        "modos",
+        "ponteiras",
+        "deposito",
+        "300",
+        "ml",
+        "protecao"
+      ],
+      "codes": [
+        "300"
+      ],
+      "strong_codes": [],
+      "price": 25.43,
+      "ts": 1797369387.1260185,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182705"
     }
   ],
   "pending_verify": {},
@@ -11022,7 +11071,8 @@
     "groq:qwen/qwen3.8-27b": [
       1797342118.9853215,
       1797342206.6425338,
-      1797359762.3546095
+      1797359762.3546095,
+      1797369388.9825077
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -14080,7 +14130,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 519
+      "2026-12-15": 522
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14094,12 +14144,12 @@
       "2026-12-12": 34,
       "2026-12-13": 66,
       "2026-12-14": 92,
-      "2026-12-15": 51
+      "2026-12-15": 53
     },
     "tinyfetch": {
       "2026-12-13": 194,
       "2026-12-14": 501,
-      "2026-12-15": 327
+      "2026-12-15": 329
     },
     "vinted": {
       "2026-12-13": 6,
@@ -14108,13 +14158,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0CQXWHT7V": [
-      {
-        "ts": 1797014761,
-        "p": 27.48,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0HPH2FNRH": [
       {
         "ts": 1797014784,
@@ -24889,37 +24932,25 @@
         "p": 101.6,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0G2KZB3YL": [
+      {
+        "ts": 1797369363,
+        "p": 230.4,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0CJCCH919": [
+      {
+        "ts": 1797369387,
+        "p": 25.43,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797365152,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288656",
-      "produto": "NEEWER Conjunto de filtros ND variáveis para DJI Osmo Pocket 3 (ND2-ND32 e ND64-ND512), 1…",
-      "promo": 19.74,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço de 33,49 € usado como referência é do kit FL-B03 ND4/ND8/CPL, modelo diferente do ND variável ND2-ND32/ND64-ND512 anunciado. Sem retalhistas independen…",
-      "url": "https://www.amazon.es/dp/B0DC43QX8J"
-    },
-    {
-      "ts": 1797365747,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288659",
-      "produto": "PlayStation | Carregador para PS5 (1 unidade)",
-      "promo": 39.58,
-      "market": 29.99,
-      "disc": -32,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A suposta promoção de 39,58 € é superior ao preço praticado no mercado nacional (MediaMarkt/Darty a 28,99 €), tornando o negócio desfavorável.",
-      "url": "https://www.amazon.es/dp/B08KJDZ4Q9"
-    },
     {
       "ts": 1797365772,
       "channel": "Dezcontos.pt",
@@ -25088,6 +25119,32 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço promocional de 101,60€ é apenas marginalmente inferior ao praticado por outros retalhistas em Portugal (102,88€), não constituindo um desconto signific…",
       "url": "https://www.amazon.es/dp/B0B5XPR45B"
+    },
+    {
+      "ts": 1797369387,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182705",
+      "produto": "Irrigador dentário portátil Vimmk com 5 modos, 8 ponteiras, depósito de 300 ml",
+      "promo": 25.43,
+      "market": 28.88,
+      "disc": 12,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O desconto real face ao preço habitual anunciado (28,88€) é de apenas 12%, ficando abaixo dos limiares exigidos para classificar a oferta como imperdível.",
+      "url": "https://www.amazon.es/dp/B0CJCCH919"
+    },
+    {
+      "ts": 1797369390,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288685",
+      "produto": "Makita HP003GZ Berbequim percutor sem fios XGT (corpo sem baterias)",
+      "promo": 230.4,
+      "market": 294.52,
+      "disc": 22,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real de 22% é confirmado face à mediana de mercado (294.52 EUR) e ao mínimo histórico, mas não atinge o limiar de 30% exigido para classificação 'im…",
+      "url": "https://www.amazon.es/dp/B0G2KZB3YL"
     }
   ],
   "stage1_usage": {
@@ -25348,7 +25405,9 @@
       1797367852.4730532,
       1797368146.0230505,
       1797368165.4411674,
-      1797368744.3113465
+      1797368744.3113465,
+      1797369363.5806143,
+      1797369387.1259723
     ],
     "gemini-3.1-flash-lite": [
       1797328942.8230715,
@@ -25392,7 +25451,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797368738,
+      "ts": 1797369366,
       "reason": "erro 432"
     }
   },
@@ -25404,15 +25463,15 @@
         "published": 1
       },
       "2026-12-15": {
-        "seen": 355,
-        "evaluated": 211,
+        "seen": 357,
+        "evaluated": 212,
         "published": 103
       }
     },
     "descontosainanas": {
       "2026-12-15": {
-        "seen": 185,
-        "evaluated": 88,
+        "seen": 187,
+        "evaluated": 89,
         "published": 18
       }
     },
