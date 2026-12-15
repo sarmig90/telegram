@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287319",
     "descontosAinanas/181836",
     "descontosAinanas/181837",
     "descontosAinanas/181838",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/288403",
     "descontosAinanas/182561",
     "descontosAinanas/182562",
-    "descontosAinanas/182563"
+    "descontosAinanas/182563",
+    "bilbiamtengarsada/288404"
   ],
   "alerted_items": {
     "asin:B0CFW274ZS": {
@@ -2793,10 +2793,6 @@
     "asin:B0B89SNLMG": {
       "ts": 1797255999,
       "price": 19.74
-    },
-    "asin:B0HGGSZRVP": {
-      "ts": 1797241847,
-      "price": 167.18
     },
     "asin:B0GS6P97MC": {
       "ts": 1797242134,
@@ -4689,29 +4685,13 @@
     "asin:B073RNPPRN": {
       "ts": 1797328158,
       "price": 6.04
+    },
+    "asin:B0HHN8SJPF": {
+      "ts": 1797328348,
+      "price": 75.52
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "ghd",
-        "gold",
-        "conjunto",
-        "edicao",
-        "limitada",
-        "alisador",
-        "cabelo",
-        "profissional",
-        "bege",
-        "caxemira"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 167.18,
-      "ts": 1797241847.0337164,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/287970"
-    },
     {
       "tokens": [
         "seagate",
@@ -13940,6 +13920,28 @@
       "ts": 1797328217.7436068,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182563"
+    },
+    {
+      "tokens": [
+        "cecotec",
+        "cecofry",
+        "crunch",
+        "8500",
+        "fritadeira",
+        "ar",
+        "quente",
+        "capacidade"
+      ],
+      "codes": [
+        "8500"
+      ],
+      "strong_codes": [
+        "8500"
+      ],
+      "price": 75.52,
+      "ts": 1797328348.6890116,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288404"
     }
   ],
   "pending_verify": {},
@@ -17936,7 +17938,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 145
+      "2026-12-15": 146
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17955,7 +17957,7 @@
     "tinyfetch": {
       "2026-12-13": 194,
       "2026-12-14": 501,
-      "2026-12-15": 83
+      "2026-12-15": 86
     },
     "vinted": {
       "2026-12-13": 6,
@@ -27978,24 +27980,18 @@
         "p": 6.04,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0HHN8SJPF": [
+      {
+        "ts": 1797328348,
+        "p": 75.52,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797324713,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288376",
-      "produto": "U Brands Quadro de calendário semanal magnético com cortiça 46 x 19 cm (1 un.)",
-      "promo": 4.92,
-      "market": 4.92,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "As referências de mercado apresentadas pertencem a marcas e modelos totalmente distintos (Ludilabel e Oxford), não existindo na evidência fontes independentes…",
-      "url": "https://www.amazon.es/dp/B00PRYQAXU"
-    },
     {
       "ts": 1797325054,
       "channel": "Dezcontos.pt",
@@ -28177,6 +28173,19 @@
       "stage": "2.ª auditoria",
       "reason": "Trata-se de uma marca genérica de importação sem fontes independentes robustas para o mesmo modelo exato, apresentando baixo valor de compra. [Bloqueado Python…",
       "url": "https://www.amazon.es/dp/B0FMR7CRXD"
+    },
+    {
+      "ts": 1797328354,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288404",
+      "produto": "Cecotec Cecofry&Crunch 8500 1 unidade",
+      "promo": 75.52,
+      "market": 86.48,
+      "disc": 13,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 75.52€ bate o mínimo habitual de mercado encontrado (aprox. 86.48€), representando um desconto real de 13% face à mediana dos retalhista…",
+      "url": "https://www.amazon.es/dp/B0HHN8SJPF"
     }
   ],
   "stage1_usage": {
@@ -28241,7 +28250,8 @@
       1797328158.6426768,
       1797328175.247469,
       1797328184.4956117,
-      1797328217.7435696
+      1797328217.7435696,
+      1797328348.6889722
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": []
@@ -28260,8 +28270,8 @@
         "published": 1
       },
       "2026-12-15": {
-        "seen": 74,
-        "evaluated": 56,
+        "seen": 75,
+        "evaluated": 57,
         "published": 38
       }
     },
