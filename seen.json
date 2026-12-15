@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287381",
-    "bilbiamtengarsada/287382",
     "bilbiamtengarsada/287383",
     "descontosAinanas/181885",
     "bilbiamtengarsada/287384",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/288494",
     "chollometro/90752",
     "bilbiamtengarsada/288495",
-    "bilbiamtengarsada/288496"
+    "bilbiamtengarsada/288496",
+    "bilbiamtengarsada/288497",
+    "descontosAinanas/182608"
   ],
   "alerted_items": {
     "asin:B09QQT2NWG": {
@@ -2741,10 +2741,6 @@
     "asin:B0H6XGHLZV": {
       "ts": 1797276362,
       "price": 630.15
-    },
-    "asin:B07JLFJKPQ": {
-      "ts": 1797251463,
-      "price": 33.17
     },
     "asin:B0FQP2W4Z4": {
       "ts": 1797252075,
@@ -4492,32 +4488,13 @@
     "asin:B0G64ZTDQD": {
       "ts": 1797337556,
       "price": 23.16
+    },
+    "asin:B0DJDH1NF9": {
+      "ts": 1797338141,
+      "price": 58.55
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "playmobil",
-        "family",
-        "fun",
-        "70088",
-        "conjunto",
-        "caravana",
-        "verao",
-        "criancas",
-        "partir"
-      ],
-      "codes": [
-        "70088"
-      ],
-      "strong_codes": [
-        "70088"
-      ],
-      "price": 33.17,
-      "ts": 1797251463.6226323,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288072"
-    },
     {
       "tokens": [
         "super",
@@ -12987,6 +12964,24 @@
       "ts": 1797337556.7264934,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288494"
+    },
+    {
+      "tokens": [
+        "invicta",
+        "relogio",
+        "analogico",
+        "quartzo",
+        "pulso",
+        "mulher",
+        "bracelete",
+        "bicolor"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 58.55,
+      "ts": 1797338141.6485302,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288497"
     }
   ],
   "pending_verify": {},
@@ -16714,7 +16709,7 @@
       "2026-12-12": 45,
       "2026-12-13": 45,
       "2026-12-14": 45,
-      "2026-12-15": 33
+      "2026-12-15": 34
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -16722,7 +16717,7 @@
       "2026-12-12": 482,
       "2026-12-13": 554,
       "2026-12-14": 828,
-      "2026-12-15": 272
+      "2026-12-15": 273
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27296,24 +27291,18 @@
         "p": 23.16,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DJDH1NF9": [
+      {
+        "ts": 1797338141,
+        "p": 58.55,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797335148,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288462",
-      "produto": "Bellissima Alisador de cabelo compacto B-Mini, 1 unidade",
-      "promo": 17.55,
-      "market": 24.99,
-      "disc": 30,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 17,55 € na Amazon representa um desconto real de 30% face ao valor habitual praticado no mercado (24,99 € na PcComponentes), mas fica li…",
-      "url": "https://www.amazon.es/dp/B0C6B63V4H"
-    },
     {
       "ts": 1797335176,
       "channel": "Dezcontos.pt",
@@ -27495,6 +27484,19 @@
       "stage": "2.ª auditoria",
       "reason": "Apesar do desconto real de 30% e de o produto custar 23,16 € face aos 32,99 € oficiais, o modelo possui bateria interna selada não substituível/recarregável, t…",
       "url": "https://www.amazon.es/dp/B0G64ZTDQD"
+    },
+    {
+      "ts": 1797338141,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288497",
+      "produto": "Invicta Relógio Analógico de Mulher (Modelo B0DJDH1NF9)",
+      "promo": 58.55,
+      "market": 80.31,
+      "disc": 27,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o preço promocional de 58,55€ parecer apelativo face ao valor habitual indicado de 80,31€, a falta de retalhistas independentes ou histórico verifica…",
+      "url": "https://www.amazon.es/dp/B0DJDH1NF9"
     }
   ],
   "stage1_usage": {
@@ -27632,7 +27634,8 @@
       1797337250.9639788,
       1797337272.958328,
       1797337542.8329883,
-      1797337556.7264519
+      1797337556.7264519,
+      1797338141.6484864
     ],
     "gemini-3.1-flash-lite": [
       1797328942.8230715,
@@ -27645,7 +27648,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797337548,
+      "ts": 1797338131,
       "reason": "erro 432"
     }
   },
@@ -27657,14 +27660,14 @@
         "published": 1
       },
       "2026-12-15": {
-        "seen": 167,
-        "evaluated": 112,
+        "seen": 168,
+        "evaluated": 113,
         "published": 68
       }
     },
     "descontosainanas": {
       "2026-12-15": {
-        "seen": 88,
+        "seen": 89,
         "evaluated": 42,
         "published": 14
       }
