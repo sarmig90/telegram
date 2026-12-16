@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287913",
     "descontosAinanas/182325",
     "descontosAinanas/182326",
     "bilbiamtengarsada/287914",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/289016",
     "descontosAinanas/182926",
     "chollometro/90821",
-    "bilbiamtengarsada/289017"
+    "bilbiamtengarsada/289017",
+    "bilbiamtengarsada/289018"
   ],
   "alerted_items": {
     "asin:B0FLJJX17J": {
@@ -4469,6 +4469,10 @@
     },
     "asin:B09J4RH7WF": {
       "ts": 1797461730
+    },
+    "asin:B0BYDVX24B": {
+      "ts": 1797462073,
+      "price": 6.76
     }
   },
   "evaluated_fingerprints": [
@@ -12971,6 +12975,31 @@
       "ts": 1797461143.6566885,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289016"
+    },
+    {
+      "tokens": [
+        "adiciona",
+        "lactovit",
+        "lactourea",
+        "prolactic10",
+        "gel",
+        "banho",
+        "reparador",
+        "ureia",
+        "550",
+        "ml"
+      ],
+      "codes": [
+        "prolactic10",
+        "550"
+      ],
+      "strong_codes": [
+        "prolactic10"
+      ],
+      "price": 6.76,
+      "ts": 1797462073.9774587,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289018"
     }
   ],
   "pending_verify": {},
@@ -16300,7 +16329,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 686
+      "2026-12-16": 687
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27196,24 +27225,18 @@
         "p": 12.71,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0BYDVX24B": [
+      {
+        "ts": 1797462073,
+        "p": 6.76,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797456949,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305408",
-      "produto": "Amazon Basics Conjunto de toalhas de mão, 100% algodão, 40,6 x 66 cm, Pack de 6, Cinzento…",
-      "promo": 14.83,
-      "market": 19.3,
-      "disc": 23,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O pack de 6 toalhas fica por 14,83€ com subscrição ativa, mas a evidência externa não apresenta preços de retalhistas independentes comparáveis para validar o…",
-      "url": "https://portugalgeek.com/3IywO2"
-    },
     {
       "ts": 1797456959,
       "channel": "PortugalGeek",
@@ -27395,6 +27418,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 8.47 € fica ligeiramente abaixo do retalho oficial (11.90 €), traduzindo-se num desconto real de 29%, que fica muito perto mas não ating…",
       "url": "https://www.amazon.es/dp/B005KPXI68"
+    },
+    {
+      "ts": 1797462073,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289018",
+      "produto": "Pack 4x Lactovit Lactourea ProLactic10 Gel de banho reparador 550 ml",
+      "promo": 6.76,
+      "market": 3.1,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O pack de 4 unidades fica por 6,76 € (1,69 € cada), representando um desconto superior a 50% face aos preços praticados em superfícies comerciais em Portugal.…",
+      "url": "https://www.amazon.es/dp/B0BYDVX24B"
     }
   ],
   "stage1_usage": {
@@ -27742,7 +27778,8 @@
       1797460281.0738506,
       1797460535.2580793,
       1797460845.2767127,
-      1797461143.6566477
+      1797461143.6566477,
+      1797462073.97739
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27834,8 +27871,8 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 291,
-        "evaluated": 161,
+        "seen": 292,
+        "evaluated": 162,
         "published": 54
       }
     },
