@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182101",
-    "descontosAinanas/182102",
     "chollometro/90664",
     "descontosAinanas/182103",
     "descontosAinanas/182104",
@@ -2005,17 +2003,11 @@
     "portugalgeek/305310",
     "portugalgeek/305311",
     "portugalgeek/305312",
-    "chollometro/90789"
+    "chollometro/90789",
+    "descontosAinanas/182786",
+    "descontosAinanas/182787"
   ],
   "alerted_items": {
-    "asin:B0BG528QXH": {
-      "ts": 1797330121,
-      "price": 48.38
-    },
-    "asin:B0F3DH7CSW": {
-      "ts": 1797330121,
-      "price": 9.15
-    },
     "asin:B0DSGDRT8S": {
       "ts": 1797330681,
       "price": 136.92
@@ -3961,6 +3953,10 @@
     "url:portugalgeek.com/r48LWA": {
       "ts": 1797416597,
       "price": 483.07
+    },
+    "asin:B0031YLTSY": {
+      "ts": 1797416748,
+      "price": 10.05
     }
   },
   "evaluated_fingerprints": [
@@ -10808,6 +10804,27 @@
       "ts": 1797416597.4818394,
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/305312"
+    },
+    {
+      "tokens": [
+        "pack",
+        "pilhas",
+        "recarregaveis",
+        "aaa",
+        "duracell",
+        "nimh",
+        "900mah",
+        "2v",
+        "pre-carregadas"
+      ],
+      "codes": [
+        "900mah"
+      ],
+      "strong_codes": [],
+      "price": 10.05,
+      "ts": 1797416748.1348324,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182786"
     }
   ],
   "pending_verify": {},
@@ -10878,41 +10895,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "gant",
-        "camisa",
-        "slim",
-        "stretch",
-        "oxford",
-        "mulher"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 48.38,
-      "ts": 1797330121.4375346,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288416",
-      "produto": "GANT Camisa Slim Stretch Oxford para mulher (1 unidade)"
-    },
-    {
-      "tokens": [
-        "adidas",
-        "linear",
-        "baseball",
-        "cap",
-        "bone",
-        "basebol",
-        "unissexo"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 9.15,
-      "ts": 1797330121.9088027,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288417",
-      "produto": "adidas Linear Baseball Cap | Boné de basebol unissexo (1 unidade)"
-    },
     {
       "tokens": [
         "gant",
@@ -13442,7 +13424,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 164
+      "2026-12-16": 165
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13473,41 +13455,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0CLWCJPB3": [
-      {
-        "ts": 1797064262,
-        "p": 44.72,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0B357WZZY": [
-      {
-        "ts": 1797064271,
-        "p": 5.22,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0FBGW67TW": [
-      {
-        "ts": 1797064283,
-        "p": 13.79,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0D4TJLYKY": [
-      {
-        "ts": 1797064532,
-        "p": 54.76,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0FTZ8LKYH": [
-      {
-        "ts": 1797064545,
-        "p": 17.49,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FM4J3F52": [
       {
         "ts": 1797064846,
@@ -24327,24 +24274,18 @@
         "p": 483.07,
         "ch": "PortugalGeek"
       }
+    ],
+    "asin:B0031YLTSY": [
+      {
+        "ts": 1797416748,
+        "p": 10.05,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797415452,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182783",
-      "produto": "Torradeira Tefal Uno 2 ranhuras",
-      "promo": 16.49,
-      "market": 22.61,
-      "disc": 27,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto de 27% face ao preço anterior, mas a evidência web não dispõe de pelo menos dois preços em retalhistas independentes para o mesm…",
-      "url": "https://www.amazon.es/dp/B07BFD172V"
-    },
     {
       "ts": 1797415591,
       "channel": "Dezcontos.pt",
@@ -24526,6 +24467,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de retalhistas independentes válidos para a marca BEIMO na evidência (a referência mais próxima é um agregador de promoções com preço infer…",
       "url": "https://portugalgeek.com/5Y56Ia"
+    },
+    {
+      "ts": 1797416748,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182786",
+      "produto": "Duracell Pack de 4 Pilhas Recarregáveis AAA NiMH 900mAh",
+      "promo": 10.05,
+      "market": 10.99,
+      "disc": 9,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O pack de 4 pilhas fica a 10,05€ com o Subscreva e Poupe, abaixo da mediana de mercado de 14,18€ nas lojas nacionais. [Bloqueado Python: mediana real 10.99 EUR…",
+      "url": "https://www.amazon.es/dp/B0031YLTSY"
     }
   ],
   "stage1_usage": {
@@ -24617,7 +24571,8 @@
       1797416540.8352504,
       1797416574.641541,
       1797416585.647867,
-      1797416597.4817998
+      1797416597.4817998,
+      1797416748.134786
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": []
@@ -24653,8 +24608,8 @@
         "published": 20
       },
       "2026-12-16": {
-        "seen": 50,
-        "evaluated": 31,
+        "seen": 52,
+        "evaluated": 32,
         "published": 15
       }
     },
