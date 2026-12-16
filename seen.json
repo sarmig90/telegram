@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182290",
-    "descontosAinanas/182291",
     "descontosAinanas/182292",
     "descontosAinanas/182293",
     "bilbiamtengarsada/287859",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/182895",
     "bilbiamtengarsada/288977",
     "bilbiamtengarsada/288978",
-    "chollometro/90814"
+    "chollometro/90814",
+    "bilbiamtengarsada/288979",
+    "bilbiamtengarsada/288980"
   ],
   "alerted_items": {
     "asin:B0CV7HD1GX": {
@@ -4390,6 +4390,10 @@
     "asin:B09BNPTXNK": {
       "ts": 1797449162,
       "price": 35.39
+    },
+    "asin:B0CW9P8DYW": {
+      "ts": 1797449460,
+      "price": 3.3
     }
   },
   "evaluated_fingerprints": [
@@ -12687,6 +12691,24 @@
       "ts": 1797449162.654329,
       "channel": "Chollometro",
       "post_id": "chollometro/90814"
+    },
+    {
+      "tokens": [
+        "ballerina",
+        "pack",
+        "panos",
+        "cozinha",
+        "microfibra",
+        "32",
+        "36",
+        "cm"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 3.3,
+      "ts": 1797449460.447085,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288980"
     }
   ],
   "pending_verify": {},
@@ -15827,7 +15849,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 602
+      "2026-12-16": 603
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15859,20 +15881,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0BPCZ6C2C": [
-      {
-        "ts": 1797114045,
-        "p": 60.59,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B09RLQD521": [
-      {
-        "ts": 1797114055,
-        "p": 14.73,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0FM85Z2DJ": [
       {
         "ts": 1797114339,
@@ -26727,24 +26735,18 @@
         "p": 35.39,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0CW9P8DYW": [
+      {
+        "ts": 1797449460,
+        "p": 3.3,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797446828,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288963",
-      "produto": "Dreamzie Lençol de baixo ajustável em microfibra, 90 x 190 cm, verde",
-      "promo": 7.5,
-      "market": 13.21,
-      "disc": 43,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de histórico de preço verificado (CamelCamelCamel/Keepa) e por a única fonte independente (IKEA) referir uma dimensão ligeiramente diferent…",
-      "url": "https://www.amazon.es/dp/B0CFYH7YVV"
-    },
     {
       "ts": 1797447130,
       "channel": "Dezcontos.pt",
@@ -26926,6 +26928,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de fontes independentes válidas: a evidência apresenta apenas equivalentes de outras marcas (Lunzo, Nutribullet) e não o modelo Huslog MixU…",
       "url": "https://www.amazon.es/dp/B0F6KJ54NM"
+    },
+    {
+      "ts": 1797449460,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288980",
+      "produto": "Ballerina | Pack de 5 panos de cozinha em microfibra XL, 32 x 36 cm",
+      "promo": 3.3,
+      "market": 6.09,
+      "disc": 46,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do desconto indicado face ao preço de referência, a ausência de concorrentes diretos na evidência impede uma validação rigorosa de mercado, resultando e…",
+      "url": "https://www.amazon.es/dp/B0CW9P8DYW"
     }
   ],
   "stage1_usage": {
@@ -27218,7 +27233,8 @@
       1797448871.9635875,
       1797448904.0503273,
       1797449146.357568,
-      1797449162.6542854
+      1797449162.6542854,
+      1797449460.4470243
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27310,8 +27326,8 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 252,
-        "evaluated": 138,
+        "seen": 254,
+        "evaluated": 139,
         "published": 46
       }
     },
