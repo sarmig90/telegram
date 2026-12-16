@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287905",
-    "bilbiamtengarsada/287906",
-    "bilbiamtengarsada/287907",
     "bilbiamtengarsada/287908",
     "descontosAinanas/182324",
     "bilbiamtengarsada/287909",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/182924",
     "descontosAinanas/182925",
     "bilbiamtengarsada/289010",
-    "bilbiamtengarsada/289011"
+    "bilbiamtengarsada/289011",
+    "bilbiamtengarsada/289012",
+    "bilbiamtengarsada/289013",
+    "chollometro/90820"
   ],
   "alerted_items": {
     "asin:B0DHSDLW37": {
@@ -4462,6 +4462,10 @@
     "asin:B005KOTNWM": {
       "ts": 1797460281,
       "price": 9.11
+    },
+    "asin:B005KPXI68": {
+      "ts": 1797460535,
+      "price": 8.47
     }
   },
   "evaluated_fingerprints": [
@@ -12943,6 +12947,25 @@
       "ts": 1797460281.0738974,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289011"
+    },
+    {
+      "tokens": [
+        "carioca",
+        "magic",
+        "markers",
+        "conjunto",
+        "20",
+        "marcadores",
+        "magicos",
+        "ponta",
+        "grossa"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 8.47,
+      "ts": 1797460535.2581308,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289012"
     }
   ],
   "pending_verify": {},
@@ -16248,7 +16271,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 681
+      "2026-12-16": 682
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16280,13 +16303,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DT8SBVXP": [
-      {
-        "ts": 1797121543,
-        "p": 100.64,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0HBNCPYPV": [
       {
         "ts": 1797121560,
@@ -27151,24 +27167,18 @@
         "p": 9.11,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B005KPXI68": [
+      {
+        "ts": 1797460535,
+        "p": 8.47,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797456719,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182909",
-      "produto": "Kouric Camisola de Natal com luzes para adulto unissexo (1 unidade)",
-      "promo": 28.95,
-      "market": 40.64,
-      "disc": 29,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado de 29%, a falta de dados suficientes de preços em retalhistas independentes na evidência impede a validação rigorosa do mercado.",
-      "url": "https://www.amazon.es/dp/B0H8Y8YXSY"
-    },
     {
       "ts": 1797456949,
       "channel": "PortugalGeek",
@@ -27350,6 +27360,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar de o desconto aparente rondar os 30%, a confiança é baixa por falta de preços de mercado equivalentes na evidência para validar o pack exato de 100 unid…",
       "url": "https://www.amazon.es/dp/B005KOTNWM"
+    },
+    {
+      "ts": 1797460535,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289012",
+      "produto": "CARIOCA Magic Markers | Conjunto de 20 marcadores mágicos",
+      "promo": 8.47,
+      "market": 11.9,
+      "disc": 29,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 8.47 € fica ligeiramente abaixo do retalho oficial (11.90 €), traduzindo-se num desconto real de 29%, que fica muito perto mas não ating…",
+      "url": "https://www.amazon.es/dp/B005KPXI68"
     }
   ],
   "stage1_usage": {
@@ -27694,7 +27717,8 @@
       1797459996.2163098,
       1797460005.8506074,
       1797460016.342899,
-      1797460281.0738506
+      1797460281.0738506,
+      1797460535.2580793
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27786,8 +27810,8 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 285,
-        "evaluated": 158,
+        "seen": 287,
+        "evaluated": 159,
         "published": 52
       }
     },
@@ -27810,7 +27834,7 @@
         "published": 6
       },
       "2026-12-16": {
-        "seen": 41,
+        "seen": 42,
         "evaluated": 6,
         "published": 2
       }
