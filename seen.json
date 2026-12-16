@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182059",
-    "descontosAinanas/182060",
-    "bilbiamtengarsada/287577",
     "bilbiamtengarsada/287578",
     "bilbiamtengarsada/287579",
     "bilbiamtengarsada/287580",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/182744",
     "chollometro/90782",
     "descontosAinanas/182745",
-    "descontosAinanas/182746"
+    "descontosAinanas/182746",
+    "bilbiamtengarsada/288730",
+    "bilbiamtengarsada/288731",
+    "bilbiamtengarsada/288732"
   ],
   "alerted_items": {
     "asin:B0F5B96XNL": {
@@ -2495,6 +2495,10 @@
     "asin:B0FT359QMF": {
       "ts": 1797407493,
       "price": 36.6
+    },
+    "asin:B01MYTIZ6W": {
+      "ts": 1797409383,
+      "price": 20.12
     }
   },
   "evaluated_items": {
@@ -3846,6 +3850,14 @@
     "asin:B0FY9ZKSZY": {
       "ts": 1797408947,
       "price": 9.02
+    },
+    "asin:B0HPJF7JVG": {
+      "ts": 1797409243,
+      "price": 11.17
+    },
+    "asin:B01MYTIZ6W": {
+      "ts": 1797409259,
+      "price": 20.12
     }
   },
   "evaluated_fingerprints": [
@@ -10500,11 +10512,54 @@
       "ts": 1797408947.231472,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182745"
+    },
+    {
+      "tokens": [
+        "haoutdory",
+        "ferro",
+        "soldar",
+        "fios",
+        "recarregavel",
+        "usb",
+        "aquecimento",
+        "rapido",
+        "temperatura",
+        "ajustavel"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 11.17,
+      "ts": 1797409243.5883353,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288730"
+    },
+    {
+      "tokens": [
+        "fiskars",
+        "powergear",
+        "hsx92",
+        "tesoura",
+        "sebes",
+        "duas",
+        "maos"
+      ],
+      "codes": [
+        "hsx92"
+      ],
+      "strong_codes": [
+        "hsx92"
+      ],
+      "price": 20.12,
+      "ts": 1797409259.1629775,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288731"
     }
   ],
   "pending_verify": {},
   "verifier_usage": {
-    "gemini-3.6-flash": [],
+    "gemini-3.6-flash": [
+      1797409351.366385
+    ],
     "gemini-4-hydrogen": [],
     "gemini-3.5-flash-lite": [],
     "gemini-3-flash-preview": [],
@@ -13033,6 +13088,29 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182743",
       "produto": "Sapatilhas adidas Runfalcon 6 para mulher, 1 unidade"
+    },
+    {
+      "tokens": [
+        "fiskars",
+        "tesoura",
+        "sebes",
+        "powergear",
+        "hsx92",
+        "1023631"
+      ],
+      "codes": [
+        "hsx92",
+        "1023631"
+      ],
+      "strong_codes": [
+        "hsx92",
+        "1023631"
+      ],
+      "price": 20.12,
+      "ts": 1797409383.616958,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288731",
+      "produto": "Fiskars Tesoura para sebes PowerGear X HSX92 (1023631), 1 unidade"
     }
   ],
   "tg_update_offset": 162590763,
@@ -13054,7 +13132,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 18
+      "2026-12-16": 22
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13083,13 +13161,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B087WSRZBD": [
-      {
-        "ts": 1797018661,
-        "p": 85.9,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0G3X75YWJ": [
       {
         "ts": 1797018675,
@@ -23874,24 +23945,25 @@
         "p": 9.02,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0HPJF7JVG": [
+      {
+        "ts": 1797409243,
+        "p": 11.17,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B01MYTIZ6W": [
+      {
+        "ts": 1797409259,
+        "p": 20.12,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797375063,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182730",
-      "produto": "Sapatilhas Skechers Uno Rugged Fall Air para mulher",
-      "promo": 56.87,
-      "market": 76.98,
-      "disc": 26,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 56.87€ fica significativamente abaixo da mediana de mercado de 82.97€ encontrada em retalhistas independentes, traduzindo-se num descont…",
-      "url": "https://www.amazon.es/dp/B0916VLT4D"
-    },
     {
       "ts": 1797375959,
       "channel": "Dezcontos.pt",
@@ -24073,12 +24145,27 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Não existem pelo menos duas fontes independentes na evidência com o preço de mercado para este modelo exato (TePe EasyFit 20 un.), pelo que a confiança é baixa.",
       "url": "https://www.amazon.es/dp/B0FY9ZKSZY"
+    },
+    {
+      "ts": 1797409382,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288730",
+      "produto": "Haoutdory Ferro de soldar sem fios recarregável por USB 330-450 °C, 1 unidade",
+      "promo": 11.17,
+      "market": 23.9,
+      "disc": 53,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "A comparação inicial usou um valor discrepante do Fruugo (119 €); face a um equivalente de marca reconhecida (23,90 €), o desconto real é de 53% para um produt…",
+      "url": "https://www.amazon.es/dp/B0HPJF7JVG"
     }
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
       1797408343.5228426,
-      1797408947.2313962
+      1797408947.2313962,
+      1797409243.5882764,
+      1797409259.1629283
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": []
@@ -24102,8 +24189,9 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 3,
-        "evaluated": 2
+        "seen": 6,
+        "evaluated": 4,
+        "published": 1
       }
     },
     "descontosainanas": {
