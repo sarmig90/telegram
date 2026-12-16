@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287823",
     "bilbiamtengarsada/287824",
     "bilbiamtengarsada/287825",
     "bilbiamtengarsada/287826",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/288929",
     "chollometro/90807",
     "bilbiamtengarsada/288930",
-    "bilbiamtengarsada/288931"
+    "bilbiamtengarsada/288931",
+    "bilbiamtengarsada/288932"
   ],
   "alerted_items": {
     "asin:B01N10IAFG": {
@@ -2606,10 +2606,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B09KTGP5C2": {
-      "ts": 1797353451,
-      "price": 14.79
-    },
     "asin:B0FPCWCP8Z": {
       "ts": 1797353765,
       "price": 497.34
@@ -4443,29 +4439,13 @@
     "asin:B0HGF69BY1": {
       "ts": 1797439710,
       "price": 12.22
+    },
+    "asin:B0DHCPQSFS": {
+      "ts": 1797440158,
+      "price": 15.65
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "chollito",
-        "grand",
-        "theft",
-        "auto",
-        "trilogy",
-        "definitive",
-        "edition",
-        "ps4"
-      ],
-      "codes": [
-        "ps4"
-      ],
-      "strong_codes": [],
-      "price": 14.79,
-      "ts": 1797353451.0375655,
-      "channel": "Chollometro",
-      "post_id": "chollometro/90765"
-    },
     {
       "tokens": [
         "suunto",
@@ -12956,6 +12936,29 @@
       "ts": 1797439710.9210024,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288929"
+    },
+    {
+      "tokens": [
+        "caffe",
+        "corsini",
+        "1950",
+        "cafe",
+        "espresso",
+        "grao",
+        "mistura",
+        "arabica",
+        "robusta"
+      ],
+      "codes": [
+        "1950"
+      ],
+      "strong_codes": [
+        "1950"
+      ],
+      "price": 15.65,
+      "ts": 1797440158.7904053,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288932"
     }
   ],
   "pending_verify": {},
@@ -16146,7 +16149,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 506
+      "2026-12-16": 508
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16168,7 +16171,7 @@
       "2026-12-13": 194,
       "2026-12-14": 501,
       "2026-12-15": 371,
-      "2026-12-16": 260
+      "2026-12-16": 261
     },
     "vinted": {
       "2026-12-13": 6,
@@ -27032,24 +27035,18 @@
         "p": 12.22,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DHCPQSFS": [
+      {
+        "ts": 1797440158,
+        "p": 15.65,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797436122,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305389",
-      "produto": "Tefal Jamie Oliver Conjunto de 3 facas (Chef 15 cm, universal 12 cm e descascador 9 cm)",
-      "promo": 28.54,
-      "market": 33.99,
-      "disc": 16,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O conjunto de 3 facas Tefal Jamie Oliver desce para 28,54€ na Amazon.es, batendo o preço de mercado habitual de 33,99€ com envio gratuito. [Bloqueado Python: m…",
-      "url": "https://portugalgeek.com/EXXmiG"
-    },
     {
       "ts": 1797436182,
       "channel": "PortugalGeek",
@@ -27231,6 +27228,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço de 69,20 € é inferior ao menor preço de retalho independente verificado (Caseking, 75,50 €), confirmando um desconto real de 8% e um mínimo histórico p…",
       "url": "https://www.amazon.es/dp/B0CCNXHBHG"
+    },
+    {
+      "ts": 1797440158,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288932",
+      "produto": "Caffè Corsini 1950 Café Espresso em grão, 1 kg",
+      "promo": 15.65,
+      "market": 16.5,
+      "disc": 5,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 15,65 EUR representa um desconto real de apenas 5% face ao preço de mercado encontrado de 16,50 EUR, ficando abaixo do limiar de 30% nec…",
+      "url": "https://www.amazon.es/dp/B0DHCPQSFS"
     }
   ],
   "stage1_usage": {
@@ -27473,7 +27483,8 @@
       1797439350.9935625,
       1797439558.6417646,
       1797439638.0125709,
-      1797439670.8428051
+      1797439670.8428051,
+      1797440158.7903643
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27555,8 +27566,8 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 205,
-        "evaluated": 112,
+        "seen": 206,
+        "evaluated": 113,
         "published": 39
       }
     },
