@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287833",
-    "bilbiamtengarsada/287834",
     "bilbiamtengarsada/287835",
     "bilbiamtengarsada/287836",
     "descontosAinanas/182263",
@@ -2005,7 +2003,9 @@
     "chollometro/90810",
     "bilbiamtengarsada/288949",
     "bilbiamtengarsada/288950",
-    "descontosAinanas/182863"
+    "descontosAinanas/182863",
+    "descontosAinanas/182864",
+    "descontosAinanas/182865"
   ],
   "alerted_items": {
     "asin:B08LKMYX2T": {
@@ -4400,6 +4400,10 @@
     "asin:B07DFBWSJX": {
       "ts": 1797443488,
       "price": 39.3
+    },
+    "asin:B0HFZD5Q3F": {
+      "ts": 1797443777,
+      "price": 86.89
     }
   },
   "evaluated_fingerprints": [
@@ -12689,6 +12693,31 @@
       "ts": 1797443488.8610692,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182863"
+    },
+    {
+      "tokens": [
+        "aspirador",
+        "antiacaros",
+        "zynet",
+        "fios",
+        "luz",
+        "uv",
+        "vibracao",
+        "ultrassonica",
+        "succao",
+        "18kpa",
+        "filtro"
+      ],
+      "codes": [
+        "18kpa"
+      ],
+      "strong_codes": [
+        "18kpa"
+      ],
+      "price": 86.89,
+      "ts": 1797443777.3810654,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182864"
     }
   ],
   "pending_verify": {},
@@ -15825,7 +15854,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 535
+      "2026-12-16": 536
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15841,13 +15870,13 @@
       "2026-12-13": 66,
       "2026-12-14": 92,
       "2026-12-15": 70,
-      "2026-12-16": 47
+      "2026-12-16": 48
     },
     "tinyfetch": {
       "2026-12-13": 194,
       "2026-12-14": 501,
       "2026-12-15": 371,
-      "2026-12-16": 279
+      "2026-12-16": 284
     },
     "vinted": {
       "2026-12-13": 6,
@@ -26721,24 +26750,18 @@
         "p": 39.3,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0HFZD5Q3F": [
+      {
+        "ts": 1797443777,
+        "p": 86.89,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797439350,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288923",
-      "produto": "Mobicool ME24 Geleira termoelétrica portátil de 23 L, 12/230 V",
-      "promo": 46.9,
-      "market": 81.33,
-      "disc": 42,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A falta de fontes externas suficientes na evidência obriga a uma confiança baixa, mas o desconto anunciado de 42% face ao preço de referência cumpre os critéri…",
-      "url": "https://www.amazon.es/dp/B0GM82VRFL"
-    },
     {
       "ts": 1797439670,
       "channel": "Dezcontos.pt",
@@ -26920,6 +26943,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A evidência web não apresenta retalhistas independentes suficientes com o preço comparável para este modelo exato da Joyelf, impedindo uma validação rigorosa.",
       "url": "https://www.amazon.es/dp/B07DFBWSJX"
+    },
+    {
+      "ts": 1797443781,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182864",
+      "produto": "Zynet Aspirador Anti-ácaros MC300 sem fios",
+      "promo": 86.89,
+      "market": 78.65,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 86,89€ é superior à mediana dos preços encontrados no mercado (78,65€), não constituindo qualquer desconto real.",
+      "url": "https://www.amazon.es/dp/B0HFZD5Q3F"
     }
   ],
   "stage1_usage": {
@@ -27178,7 +27214,8 @@
       1797443198.376488,
       1797443212.4274256,
       1797443459.3948596,
-      1797443488.8610222
+      1797443488.8610222,
+      1797443777.381024
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27246,7 +27283,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797443174,
+      "ts": 1797443764,
       "reason": "erro 432"
     }
   },
@@ -27275,8 +27312,8 @@
         "published": 20
       },
       "2026-12-16": {
-        "seen": 127,
-        "evaluated": 79,
+        "seen": 129,
+        "evaluated": 80,
         "published": 28
       }
     },
