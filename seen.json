@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287574",
     "bilbiamtengarsada/287575",
     "bilbiamtengarsada/287576",
     "descontosAinanas/182059",
@@ -2005,7 +2004,8 @@
     "chollometro/90780",
     "chollometro/90781",
     "descontosAinanas/182743",
-    "descontosAinanas/182744"
+    "descontosAinanas/182744",
+    "chollometro/90782"
   ],
   "alerted_items": {
     "asin:B0F5B96XNL": {
@@ -2501,14 +2501,6 @@
     "asin:B0H6XGHLZV": {
       "ts": 1797348430,
       "price": 630.14
-    },
-    "asin:B01ITW999I": {
-      "ts": 1797321670,
-      "price": 23.52
-    },
-    "asin:B07W66F3V7": {
-      "ts": 1797321663,
-      "price": 53.87
     },
     "asin:B0F5B96XNL": {
       "ts": 1797322845,
@@ -3846,29 +3838,13 @@
     "asin:B0FT359QMF": {
       "ts": 1797407479,
       "price": 36.6
+    },
+    "asin:B09LDV4WJH": {
+      "ts": 1797408343,
+      "price": 12.74
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "cafe",
-        "grao",
-        "bonka",
-        "arabica",
-        "torra",
-        "natural",
-        "aroma",
-        "frutado",
-        "acidez",
-        "agradavel"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 23.52,
-      "ts": 1797321670.8719232,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182539"
-    },
     {
       "tokens": [
         "unid",
@@ -10482,6 +10458,24 @@
       "ts": 1797407479.3723292,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182743"
+    },
+    {
+      "tokens": [
+        "extremoduro",
+        "canciones",
+        "1989-2013",
+        "cd"
+      ],
+      "codes": [
+        "1989-2013"
+      ],
+      "strong_codes": [
+        "1989-2013"
+      ],
+      "price": 12.74,
+      "ts": 1797408343.5228865,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90782"
     }
   ],
   "pending_verify": {},
@@ -13036,7 +13030,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 16
+      "2026-12-16": 17
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23849,24 +23843,18 @@
         "p": 36.6,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09LDV4WJH": [
+      {
+        "ts": 1797408343,
+        "p": 12.74,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797373265,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182722",
-      "produto": "Power Bank Anker Zolo 25.000mAh 165W USB-C com Cabo Retrátil",
-      "promo": 76.23,
-      "market": 89.99,
-      "disc": 15,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 76,23€ compara com uma mediana de mercado de 89,99€, traduzindo-se num desconto real de cerca de 15%, o que não atinge o limiar de 30% n…",
-      "url": "https://www.amazon.es/dp/B0DCBB2YTR"
-    },
     {
       "ts": 1797373547,
       "channel": "Descontos AINANAS",
@@ -24048,10 +24036,25 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 28,96 € representa um desconto real de apenas 4% face ao valor praticado no mercado (30,11 €), ficando abaixo da margem exigida para ser…",
       "url": "https://www.amazon.es/dp/B0D7ZKG9Y4"
+    },
+    {
+      "ts": 1797408343,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90782",
+      "produto": "Extremoduro - Canciones 1989-2013 (Pack 3 CD)",
+      "promo": 12.74,
+      "market": 16.5,
+      "disc": 23,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O pack de 3 CD da Extremoduro está disponível por 12,74 EUR na Amazon.es, ficando abaixo da loja oficial (18,00 EUR) e do retalhista ThePriceMonkey (14,99 EUR)…",
+      "url": "https://www.amazon.es/dp/B09LDV4WJH"
     }
   ],
   "stage1_usage": {
-    "gemini-3.5-flash-lite": [],
+    "gemini-3.5-flash-lite": [
+      1797408343.5228426
+    ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": []
   },
@@ -24097,7 +24100,8 @@
         "published": 6
       },
       "2026-12-16": {
-        "seen": 3
+        "seen": 4,
+        "evaluated": 1
       }
     }
   },
