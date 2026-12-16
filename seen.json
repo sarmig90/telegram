@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287914",
     "bilbiamtengarsada/287915",
     "bilbiamtengarsada/287916",
     "bilbiamtengarsada/287917",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/289017",
     "bilbiamtengarsada/289018",
     "bilbiamtengarsada/289019",
-    "bilbiamtengarsada/289020"
+    "bilbiamtengarsada/289020",
+    "descontosAinanas/182927"
   ],
   "alerted_items": {
     "asin:B0FLJJX17J": {
@@ -4469,6 +4469,10 @@
     "asin:B0GHY47BF5": {
       "ts": 1797462690,
       "price": 25.93
+    },
+    "asin:B0GTRFKFV5": {
+      "ts": 1797462955,
+      "price": 31.57
     }
   },
   "evaluated_fingerprints": [
@@ -12998,6 +13002,27 @@
       "ts": 1797462690.9467342,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289020"
+    },
+    {
+      "tokens": [
+        "calendario",
+        "advento",
+        "maquilhagem",
+        "w7",
+        "beauty",
+        "blast",
+        "24",
+        "cosmeticos",
+        "incluindo",
+        "produtos",
+        "mini"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 31.57,
+      "ts": 1797462955.130878,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182927"
     }
   ],
   "pending_verify": {},
@@ -16327,7 +16352,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 688
+      "2026-12-16": 690
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16349,7 +16374,7 @@
       "2026-12-13": 194,
       "2026-12-14": 501,
       "2026-12-15": 371,
-      "2026-12-16": 375
+      "2026-12-16": 376
     },
     "vinted": {
       "2026-12-13": 6,
@@ -16359,13 +16384,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0H4LYTRHW": [
-      {
-        "ts": 1797122476,
-        "p": 13.32,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0CN2N7VWG": [
       {
         "ts": 1797124562,
@@ -27230,24 +27248,18 @@
         "p": 25.93,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GTRFKFV5": [
+      {
+        "ts": 1797462955,
+        "p": 31.57,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797456972,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182911",
-      "produto": "Aspirador antiácaros Zynet sem fios com luz UV",
-      "promo": 71.25,
-      "market": 142.3,
-      "disc": 50,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto aparente de 50%, mas a ausência de preços de mercado concorrentes verificados em pelo menos duas lojas independentes impede a va…",
-      "url": "https://www.amazon.es/dp/B0HFZD5Q3F"
-    },
     {
       "ts": 1797457291,
       "channel": "PortugalGeek",
@@ -27429,6 +27441,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 25,93 € na Amazon.es é superior ao valor praticado pela Worten (24,98 €), não constituindo um desconto real face ao mercado nacional. [B…",
       "url": "https://www.amazon.es/dp/B0GHY47BF5"
+    },
+    {
+      "ts": 1797462955,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182927",
+      "produto": "W7 Beauty Blast Advent Calendar 2026 (1 unidade com 24 cosméticos)",
+      "promo": 31.57,
+      "market": 40.1,
+      "disc": 21,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O desconto anunciado é de 21%, mas a ausência de preços em retalhistas independentes na evidência e de histórico verificado impede uma validação rigorosa de me…",
+      "url": "https://www.amazon.es/dp/B0GTRFKFV5"
     }
   ],
   "stage1_usage": {
@@ -27778,7 +27803,8 @@
       1797460845.2767127,
       1797461143.6566477,
       1797462073.97739,
-      1797462690.9466815
+      1797462690.9466815,
+      1797462955.1308362
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27853,7 +27879,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797462662,
+      "ts": 1797462944,
       "reason": "erro 432"
     }
   },
@@ -27882,8 +27908,8 @@
         "published": 20
       },
       "2026-12-16": {
-        "seen": 189,
-        "evaluated": 116,
+        "seen": 190,
+        "evaluated": 117,
         "published": 40
       }
     },
