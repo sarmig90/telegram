@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90687",
     "descontosAinanas/182232",
     "descontosAinanas/182233",
     "descontosAinanas/182234",
@@ -2005,7 +2004,8 @@
     "portugalgeek/305399",
     "portugalgeek/305400",
     "portugalgeek/305401",
-    "chollometro/90805"
+    "chollometro/90805",
+    "bilbiamtengarsada/288916"
   ],
   "alerted_items": {
     "asin:B01N10IAFG": {
@@ -4381,6 +4381,10 @@
     "url:portugalgeek.com/fPGxOn": {
       "ts": 1797436975,
       "price": 100.64
+    },
+    "asin:B0HNJH9ZWM": {
+      "ts": 1797437747,
+      "price": 26.42
     }
   },
   "evaluated_fingerprints": [
@@ -12688,6 +12692,26 @@
       "ts": 1797436975.084925,
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/305401"
+    },
+    {
+      "tokens": [
+        "anyingkai",
+        "manta",
+        "eletrica",
+        "vestivel",
+        "tipo",
+        "poncho",
+        "fecho",
+        "niveis",
+        "aquecimento",
+        "alimentacao"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 26.42,
+      "ts": 1797437747.7593431,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288916"
     }
   ],
   "pending_verify": {},
@@ -15812,7 +15836,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 478
+      "2026-12-16": 479
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26698,24 +26722,18 @@
         "p": 100.64,
         "ch": "PortugalGeek"
       }
+    ],
+    "asin:B0HNJH9ZWM": [
+      {
+        "ts": 1797437747,
+        "p": 26.42,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797435515,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182853",
-      "produto": "Relógio GPS multidesporto Garmin fēnix 8 Pro com LTE 47mm",
-      "promo": 732.57,
-      "market": 799.99,
-      "disc": 8,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço abaixo do praticado na Worten (799,99€) e muito abaixo do Techolabs, confirmando um bom preço para um modelo topo de gama recente, embora o desconto perc…",
-      "url": "https://www.amazon.es/dp/B0FPMF9LXB"
-    },
     {
       "ts": 1797435684,
       "channel": "PortugalGeek",
@@ -26897,6 +26915,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço promocional de 9,14€ apresenta um desconto marginal de cerca de 9% face ao preço de mercado de produtos equivalentes (9,99€), não atingindo o limiar de…",
       "url": "https://portugalgeek.com/HGrxzf"
+    },
+    {
+      "ts": 1797437747,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288916",
+      "produto": "Anyingkai Manta elétrica vestível tipo poncho com fecho e alimentação USB (1 unidade)",
+      "promo": 26.42,
+      "market": 35.57,
+      "disc": 26,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 26% face ao preço habitual visível, mas a ausência de histórico de preços verificado na evidência impede uma validação rigoro…",
+      "url": "https://www.amazon.es/dp/B0HNJH9ZWM"
     }
   ],
   "stage1_usage": {
@@ -27132,7 +27163,8 @@
       1797436468.2585695,
       1797436503.231416,
       1797436545.131987,
-      1797436562.8560874
+      1797436562.8560874,
+      1797437747.7592924
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27208,8 +27240,8 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 189,
-        "evaluated": 101,
+        "seen": 190,
+        "evaluated": 102,
         "published": 36
       }
     },
