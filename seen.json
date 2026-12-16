@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90691",
-    "bilbiamtengarsada/287828",
     "bilbiamtengarsada/287829",
     "descontosAinanas/182260",
     "descontosAinanas/182261",
@@ -2005,13 +2003,11 @@
     "bilbiamtengarsada/288943",
     "bilbiamtengarsada/288944",
     "descontosAinanas/182860",
-    "descontosAinanas/182861"
+    "descontosAinanas/182861",
+    "bilbiamtengarsada/288945",
+    "descontosAinanas/182862"
   ],
   "alerted_items": {
-    "asin:B0GVYF7HF8": {
-      "ts": 1797356209,
-      "price": 67.92
-    },
     "asin:B0CD2YHDTG": {
       "ts": 1797356514,
       "price": 19.56
@@ -2599,16 +2595,16 @@
     "asin:B0DKYK2VKB": {
       "ts": 1797442338,
       "price": 30.59
+    },
+    "asin:B0D5MKMGBG": {
+      "ts": 1797442908,
+      "price": 28.95
     }
   },
   "evaluated_items": {
     "asin:B009681CVS": {
       "ts": 1797359596,
       "price": 6.39
-    },
-    "asin:B0GVYF7HF8": {
-      "ts": 1797356161,
-      "price": 67.92
     },
     "asin:B0CD2YHDTG": {
       "ts": 1797356461,
@@ -4400,36 +4396,13 @@
     "asin:B0DKYK2VKB": {
       "ts": 1797442324,
       "price": 30.59
+    },
+    "asin:B0D5MKMGBG": {
+      "ts": 1797442903,
+      "price": 28.95
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "tataway",
-        "disney",
-        "princesses",
-        "i-size",
-        "r129",
-        "cadeira",
-        "auto",
-        "criancas",
-        "76",
-        "aos",
-        "150",
-        "cm"
-      ],
-      "codes": [
-        "r129",
-        "150"
-      ],
-      "strong_codes": [
-        "r129"
-      ],
-      "price": 67.92,
-      "ts": 1797356161.662626,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288598"
-    },
     {
       "tokens": [
         "peluche",
@@ -12706,6 +12679,21 @@
       "ts": 1797442324.7578685,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182861"
+    },
+    {
+      "tokens": [
+        "sapatilhas",
+        "andebol",
+        "hummel",
+        "sp",
+        "unissexo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 28.95,
+      "ts": 1797442903.9813843,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182862"
     }
   ],
   "pending_verify": {},
@@ -12816,7 +12804,8 @@
       1797440748.8365967,
       1797441074.4364588,
       1797441708.8359275,
-      1797442328.7661304
+      1797442328.7661304,
+      1797442906.4360218
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -12862,30 +12851,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "tataway",
-        "disney",
-        "princesses",
-        "i-size",
-        "r129",
-        "76-150",
-        "cm"
-      ],
-      "codes": [
-        "r129",
-        "76-150"
-      ],
-      "strong_codes": [
-        "r129",
-        "76-150"
-      ],
-      "price": 67.92,
-      "ts": 1797356209.7888238,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288598",
-      "produto": "Tataway Disney Princesses I-Size R129 (76-150 cm), 1 unidade"
-    },
     {
       "tokens": [
         "zuru",
@@ -15844,6 +15809,22 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182861",
       "produto": "Mala a tiracolo Mandarina Duck Hunter para mulher"
+    },
+    {
+      "tokens": [
+        "hummel",
+        "sapatilhas",
+        "perfekt",
+        "sp",
+        "unissexo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 28.95,
+      "ts": 1797442908.8624177,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182862",
+      "produto": "Hummel Sapatilhas Perfekt SP unissexo (1 unidade)"
     }
   ],
   "tg_update_offset": 162590766,
@@ -15874,7 +15855,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 525
+      "2026-12-16": 527
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26770,6 +26751,13 @@
         "p": 30.59,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0D5MKMGBG": [
+      {
+        "ts": 1797442903,
+        "p": 28.95,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -27220,7 +27208,8 @@
       1797441329.0400038,
       1797442294.4340193,
       1797442313.4428132,
-      1797442324.7578232
+      1797442324.7578232,
+      1797442903.9813366
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27305,7 +27294,7 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 218,
+        "seen": 219,
         "evaluated": 118,
         "published": 41
       }
@@ -27317,9 +27306,9 @@
         "published": 20
       },
       "2026-12-16": {
-        "seen": 125,
-        "evaluated": 77,
-        "published": 27
+        "seen": 126,
+        "evaluated": 78,
+        "published": 28
       }
     },
     "chollometro": {
