@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182325",
-    "descontosAinanas/182326",
     "bilbiamtengarsada/287914",
     "bilbiamtengarsada/287915",
     "bilbiamtengarsada/287916",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/182926",
     "chollometro/90821",
     "bilbiamtengarsada/289017",
-    "bilbiamtengarsada/289018"
+    "bilbiamtengarsada/289018",
+    "bilbiamtengarsada/289019",
+    "bilbiamtengarsada/289020"
   ],
   "alerted_items": {
     "asin:B0FLJJX17J": {
@@ -2641,14 +2641,6 @@
     "asin:B015I0NRLU": {
       "ts": 1797415671,
       "price": 16.25
-    },
-    "asin:B0D5RJ636Z": {
-      "ts": 1797375948,
-      "price": 8.32
-    },
-    "asin:B0DV5QM3NQ": {
-      "ts": 1797375959,
-      "price": 10.57
     },
     "asin:B0FX5T9LLJ": {
       "ts": 1797376552,
@@ -4473,24 +4465,13 @@
     "asin:B0BYDVX24B": {
       "ts": 1797462073,
       "price": 6.76
+    },
+    "asin:B0GHY47BF5": {
+      "ts": 1797462690,
+      "price": 25.93
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "prendinha",
-        "tempo",
-        "natal",
-        "super",
-        "descida"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 8.32,
-      "ts": 1797375948.9949088,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288702"
-    },
     {
       "tokens": [
         "thomas",
@@ -13000,6 +12981,23 @@
       "ts": 1797462073.9774587,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289018"
+    },
+    {
+      "tokens": [
+        "gillette",
+        "fusion",
+        "one",
+        "aparador",
+        "barba",
+        "corpo",
+        "acessorios"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 25.93,
+      "ts": 1797462690.9467342,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289020"
     }
   ],
   "pending_verify": {},
@@ -16329,7 +16327,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 687
+      "2026-12-16": 688
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16345,13 +16343,13 @@
       "2026-12-13": 66,
       "2026-12-14": 92,
       "2026-12-15": 70,
-      "2026-12-16": 86
+      "2026-12-16": 88
     },
     "tinyfetch": {
       "2026-12-13": 194,
       "2026-12-14": 501,
       "2026-12-15": 371,
-      "2026-12-16": 373
+      "2026-12-16": 375
     },
     "vinted": {
       "2026-12-13": 6,
@@ -27225,24 +27223,18 @@
         "p": 6.76,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GHY47BF5": [
+      {
+        "ts": 1797462690,
+        "p": 25.93,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797456959,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305409",
-      "produto": "Zuru Robo Alive Dino Flyers Robotic Flying Pterosaur (71173)",
-      "promo": 19.3,
-      "market": 21.24,
-      "disc": 9,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 19,30 € representa um desconto real de apenas 9% face ao preço de mercado encontrado de 21,24 €, não atingindo os critérios de imperdibi…",
-      "url": "https://portugalgeek.com/5iVWJl"
-    },
     {
       "ts": 1797456972,
       "channel": "Descontos AINANAS",
@@ -27424,6 +27416,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O pack de 4 unidades fica por 6,76 € (1,69 € cada), representando um desconto superior a 50% face aos preços praticados em superfícies comerciais em Portugal.…",
       "url": "https://www.amazon.es/dp/B0BYDVX24B"
+    },
+    {
+      "ts": 1797462690,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289020",
+      "produto": "Gillette Fusion One Aparador de barba e corpo com 5 acessórios (1 unidade)",
+      "promo": 25.93,
+      "market": 30.09,
+      "disc": 14,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 25,93 € na Amazon.es é superior ao valor praticado pela Worten (24,98 €), não constituindo um desconto real face ao mercado nacional. [B…",
+      "url": "https://www.amazon.es/dp/B0GHY47BF5"
     }
   ],
   "stage1_usage": {
@@ -27772,7 +27777,8 @@
       1797460535.2580793,
       1797460845.2767127,
       1797461143.6566477,
-      1797462073.97739
+      1797462073.97739,
+      1797462690.9466815
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27847,7 +27853,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797459963,
+      "ts": 1797462662,
       "reason": "erro 432"
     }
   },
@@ -27864,8 +27870,8 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 292,
-        "evaluated": 162,
+        "seen": 294,
+        "evaluated": 163,
         "published": 54
       }
     },
