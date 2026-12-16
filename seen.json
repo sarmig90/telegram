@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182275",
     "descontosAinanas/182276",
     "bilbiamtengarsada/287841",
     "bilbiamtengarsada/287842",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/182874",
     "bilbiamtengarsada/288957",
     "bilbiamtengarsada/288958",
-    "chollometro/90812"
+    "chollometro/90812",
+    "bilbiamtengarsada/288959"
   ],
   "alerted_items": {
     "asin:B00GUABRME": {
@@ -2593,14 +2593,6 @@
     "asin:B0CB6WH1DR": {
       "ts": 1797360702,
       "price": 14.82
-    },
-    "asin:B0DXQ27X44": {
-      "ts": 1797359144,
-      "price": 608.9
-    },
-    "asin:B0CQLYTBJV": {
-      "ts": 1797359160,
-      "price": 17.78
     },
     "asin:B0F19FKZ7F": {
       "ts": 1797359484,
@@ -4380,49 +4372,13 @@
     "asin:B0FK11PL22": {
       "ts": 1797445544,
       "price": 28.93
+    },
+    "asin:B0BKT9Y94V": {
+      "ts": 1797445873,
+      "price": 11.17
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "televisor",
-        "tcl",
-        "qd-mini",
-        "led",
-        "4k",
-        "65",
-        "polegadas",
-        "google",
-        "tv",
-        "dolby",
-        "vision",
-        "iq"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 608.9,
-      "ts": 1797359144.2484698,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182676"
-    },
-    {
-      "tokens": [
-        "fita",
-        "led",
-        "tv",
-        "govee",
-        "rgbic",
-        "4m",
-        "televisores",
-        "40"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 17.78,
-      "ts": 1797359160.673935,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182677"
-    },
     {
       "tokens": [
         "armor",
@@ -12649,6 +12605,26 @@
       "ts": 1797445544.5848517,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288958"
+    },
+    {
+      "tokens": [
+        "creano",
+        "organic",
+        "herbal",
+        "tea",
+        "caixa",
+        "cha",
+        "ervas",
+        "biologico",
+        "27",
+        "saquetas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 11.17,
+      "ts": 1797445873.7382588,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288959"
     }
   ],
   "pending_verify": {},
@@ -12764,7 +12740,8 @@
       1797443214.7086816,
       1797444151.3495545,
       1797445306.8429694,
-      1797445548.9747398
+      1797445548.9747398,
+      1797445877.9078307
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -15721,7 +15698,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 550
+      "2026-12-16": 552
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15753,13 +15730,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0F9FFKWSR": [
-      {
-        "ts": 1797104753,
-        "p": 68.65,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B07M8DBTG8": [
       {
         "ts": 1797104763,
@@ -26624,24 +26594,18 @@
         "p": 28.93,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0BKT9Y94V": [
+      {
+        "ts": 1797445873,
+        "p": 11.17,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797442331,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288944",
-      "produto": "FIT KING Botas de pressoterapia 4 em 1 (FT-005A)",
-      "promo": 50.81,
-      "market": 209.95,
-      "disc": 76,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por incoerência factual grave: a justificação da Etapa 1 cita um preço de referência de 107,75 € que não existe nas fontes (que indicam 209,95 €), e…",
-      "url": "https://www.amazon.es/dp/B0GSW79RRS"
-    },
     {
       "ts": 1797443185,
       "channel": "Dezcontos.pt",
@@ -26823,6 +26787,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado porque a única fonte de retalhista independente válida (Amazon.it) indica um preço de 30.01 €, resultando num desconto real de apenas 4% face ao preç…",
       "url": "https://www.amazon.es/dp/B0FK11PL22"
+    },
+    {
+      "ts": 1797445878,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288959",
+      "produto": "Creano Organic Herbal Tea, Caixa de chá de ervas biológico, 27 saquetas em 9 variedades",
+      "promo": 11.17,
+      "market": 15.5,
+      "disc": 28,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real de 28% está validado face à mediana de mercado (15.50 EUR) com fontes independentes fiáveis, mas não cumpre o limiar de 30% para ser considerad…",
+      "url": "https://www.amazon.es/dp/B0BKT9Y94V"
     }
   ],
   "stage1_usage": {
@@ -27092,7 +27069,8 @@
       1797445268.6085308,
       1797445285.065252,
       1797445303.401161,
-      1797445544.5847979
+      1797445544.5847979,
+      1797445873.7382019
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27177,8 +27155,8 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 232,
-        "evaluated": 125,
+        "seen": 233,
+        "evaluated": 126,
         "published": 43
       }
     },
