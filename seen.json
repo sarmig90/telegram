@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182238",
-    "descontosAinanas/182239",
     "descontosAinanas/182240",
     "descontosAinanas/182241",
     "descontosAinanas/182242",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/288919",
     "chollometro/90806",
     "bilbiamtengarsada/288920",
-    "bilbiamtengarsada/288921"
+    "bilbiamtengarsada/288921",
+    "bilbiamtengarsada/288922",
+    "bilbiamtengarsada/288923"
   ],
   "alerted_items": {
     "asin:B01N10IAFG": {
@@ -4412,6 +4412,14 @@
     "asin:B0009OAI40": {
       "ts": 1797438692,
       "price": 9.14
+    },
+    "asin:B0GWM6CVFR": {
+      "ts": 1797439307,
+      "price": 32.52
+    },
+    "asin:B0GM82VRFL": {
+      "ts": 1797439350,
+      "price": 46.9
     }
   },
   "evaluated_fingerprints": [
@@ -12796,6 +12804,48 @@
       "ts": 1797438692.715293,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288921"
+    },
+    {
+      "tokens": [
+        "overmont",
+        "kit",
+        "acessorios",
+        "chapa",
+        "conjunto",
+        "31",
+        "pecas",
+        "prensa",
+        "campanula"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 32.52,
+      "ts": 1797439307.1794825,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288922"
+    },
+    {
+      "tokens": [
+        "mobicool",
+        "me24",
+        "geleira",
+        "termoeletrica",
+        "portatil",
+        "23",
+        "12/230"
+      ],
+      "codes": [
+        "me24",
+        "12/230"
+      ],
+      "strong_codes": [
+        "me24",
+        "12/230"
+      ],
+      "price": 46.9,
+      "ts": 1797439350.9936166,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288923"
     }
   ],
   "pending_verify": {},
@@ -12897,7 +12947,8 @@
       1797436847.1012523,
       1797436981.1625702,
       1797438100.352836,
-      1797438699.1610615
+      1797438699.1610615,
+      1797439281.5602357
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -15935,7 +15986,7 @@
       "produto": "Elizabeth Arden Green Tea Eau de Parfum, 100 ml"
     }
   ],
-  "tg_update_offset": 162590764,
+  "tg_update_offset": 162590765,
   "serpapi_usage": [
     1797415302.1514378,
     1797417665.106921,
@@ -15963,7 +16014,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 486
+      "2026-12-16": 495
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15979,13 +16030,13 @@
       "2026-12-13": 66,
       "2026-12-14": 92,
       "2026-12-15": 70,
-      "2026-12-16": 38
+      "2026-12-16": 39
     },
     "tinyfetch": {
       "2026-12-13": 194,
       "2026-12-14": 501,
       "2026-12-15": 371,
-      "2026-12-16": 248
+      "2026-12-16": 254
     },
     "vinted": {
       "2026-12-13": 6,
@@ -26849,37 +26900,25 @@
         "p": 9.14,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GWM6CVFR": [
+      {
+        "ts": 1797439307,
+        "p": 32.52,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0GM82VRFL": [
+      {
+        "ts": 1797439350,
+        "p": 46.9,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797435788,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305377",
-      "produto": "Lacoste Sunglasses para homem (Modelo não especificado)",
-      "promo": 96.58,
-      "market": 144.74,
-      "disc": 33,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de correspondência de modelo: os preços de mercado referem-se a modelos específicos (6025s, 6045s) enquanto a oferta não identifica o model…",
-      "url": "https://portugalgeek.com/x1UgI7"
-    },
-    {
-      "ts": 1797435981,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305383",
-      "produto": "Sillbird BOTW Glowing Master Sword com Dragão (677 peças)",
-      "promo": 30.29,
-      "market": 60.94,
-      "disc": 50,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto apresenta um preço promocional de 30,29€ face ao valor habitual indicado de 60,94€, mas a ausência de histórico de preços externo em retalhistas inde…",
-      "url": "https://portugalgeek.com/lV7woB"
-    },
     {
       "ts": 1797435993,
       "channel": "PortugalGeek",
@@ -27048,6 +27087,32 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço promocional de 49,82 € representa um desconto de apenas 9% face ao preço de venda recomendado de 54,90 € no site oficial da marca, não atingindo o limi…",
       "url": "https://www.amazon.es/dp/B0GKPQRQ4W"
+    },
+    {
+      "ts": 1797439307,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288922",
+      "produto": "Overmont Kit de Acessórios para Chapa - Conjunto de 31 peças",
+      "promo": 32.52,
+      "market": 43.7,
+      "disc": 26,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o desconto anunciado face ao preço anterior ser de 26%, a ausência de histórico de preços fiável ou de concorrentes independentes na evidência impede…",
+      "url": "https://www.amazon.es/dp/B0GWM6CVFR"
+    },
+    {
+      "ts": 1797439350,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288923",
+      "produto": "Mobicool ME24 Geleira termoelétrica portátil de 23 L, 12/230 V",
+      "promo": 46.9,
+      "market": 81.33,
+      "disc": 42,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A falta de fontes externas suficientes na evidência obriga a uma confiança baixa, mas o desconto anunciado de 42% face ao preço de referência cumpre os critéri…",
+      "url": "https://www.amazon.es/dp/B0GM82VRFL"
     }
   ],
   "stage1_usage": {
@@ -27284,7 +27349,10 @@
       1797436503.231416,
       1797436545.131987,
       1797436562.8560874,
-      1797437747.7592924
+      1797437747.7592924,
+      1797439281.5595577,
+      1797439307.1794302,
+      1797439350.9935625
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27347,7 +27415,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797438335,
+      "ts": 1797439274,
       "reason": "erro 432"
     }
   },
@@ -27364,8 +27432,8 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 195,
-        "evaluated": 106,
+        "seen": 197,
+        "evaluated": 108,
         "published": 38
       }
     },
