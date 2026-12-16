@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182234",
-    "descontosAinanas/182235",
     "descontosAinanas/182236",
     "descontosAinanas/182237",
     "descontosAinanas/182238",
@@ -2005,7 +2003,9 @@
     "chollometro/90805",
     "bilbiamtengarsada/288916",
     "bilbiamtengarsada/288917",
-    "bilbiamtengarsada/288918"
+    "bilbiamtengarsada/288918",
+    "bilbiamtengarsada/288919",
+    "chollometro/90806"
   ],
   "alerted_items": {
     "asin:B01N10IAFG": {
@@ -4397,6 +4397,14 @@
     "asin:B0GT5546NP": {
       "ts": 1797438090,
       "price": 10.41
+    },
+    "asin:B0GKPQRQ4W": {
+      "ts": 1797438357,
+      "price": 49.82
+    },
+    "asin:B0CQ81GD8L": {
+      "ts": 1797438363,
+      "price": 13.3
     }
   },
   "evaluated_fingerprints": [
@@ -12758,6 +12766,26 @@
       "ts": 1797438090.9989235,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288918"
+    },
+    {
+      "tokens": [
+        "invicta",
+        "act",
+        "fold",
+        "slim",
+        "mochila",
+        "preta",
+        "portatil",
+        "20",
+        "bolsos",
+        "laterais"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 49.82,
+      "ts": 1797438357.275739,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288919"
     }
   ],
   "pending_verify": {},
@@ -15903,7 +15931,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 483
+      "2026-12-16": 484
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15919,13 +15947,13 @@
       "2026-12-13": 66,
       "2026-12-14": 92,
       "2026-12-15": 70,
-      "2026-12-16": 36
+      "2026-12-16": 38
     },
     "tinyfetch": {
       "2026-12-13": 194,
       "2026-12-14": 501,
       "2026-12-15": 371,
-      "2026-12-16": 243
+      "2026-12-16": 248
     },
     "vinted": {
       "2026-12-13": 6,
@@ -15935,20 +15963,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FG7CYMQX": [
-      {
-        "ts": 1797101455,
-        "p": 20.32,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0D2KN58K8": [
-      {
-        "ts": 1797101467,
-        "p": 52.85,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B00O1B12FQ": [
       {
         "ts": 1797101742,
@@ -26803,24 +26817,18 @@
         "p": 10.41,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GKPQRQ4W": [
+      {
+        "ts": 1797438357,
+        "p": 49.82,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797435779,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305382",
-      "produto": "IBILI Recipiente quadrado para fritadeira de ar 20x20 cm (1 unidade)",
-      "promo": 7.11,
-      "market": 7.88,
-      "disc": 10,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço de 7,11€ é competitivo face à média de mercado de 7,88€, representando uma poupança real face aos retalhistas nacionais consultados. [Bloqueado Python:…",
-      "url": "https://portugalgeek.com/oh2Yjd"
-    },
     {
       "ts": 1797435788,
       "channel": "PortugalGeek",
@@ -27002,6 +27010,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto de 35% é real face ao preço de mercado de 28,27€, mas a oferta não cumpre os critérios de 'imperdível' (mínimo histórico comprovado ou desconto supe…",
       "url": "https://www.amazon.es/dp/B0CZPJ47VB"
+    },
+    {
+      "ts": 1797438360,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288919",
+      "produto": "Invicta Act Fold Slim, mochila 20L",
+      "promo": 49.82,
+      "market": 54.9,
+      "disc": 9,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 49,82 € representa um desconto de apenas 9% face ao preço de venda recomendado de 54,90 € no site oficial da marca, não atingindo o limi…",
+      "url": "https://www.amazon.es/dp/B0GKPQRQ4W"
     }
   ],
   "stage1_usage": {
@@ -27291,7 +27312,8 @@
       1797436922.7432954,
       1797436975.084869,
       1797438062.8665724,
-      1797438090.9988728
+      1797438090.9988728,
+      1797438357.2756875
     ],
     "gemma-4-31b-it": [
       1797436738.096831
@@ -27299,7 +27321,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797438043,
+      "ts": 1797438335,
       "reason": "erro 432"
     }
   },
@@ -27316,8 +27338,8 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 192,
-        "evaluated": 104,
+        "seen": 193,
+        "evaluated": 105,
         "published": 37
       }
     },
@@ -27340,7 +27362,7 @@
         "published": 6
       },
       "2026-12-16": {
-        "seen": 27,
+        "seen": 28,
         "evaluated": 2,
         "published": 1
       }
