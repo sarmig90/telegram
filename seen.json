@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287865",
-    "descontosAinanas/182301",
     "bilbiamtengarsada/287866",
     "bilbiamtengarsada/287867",
     "bilbiamtengarsada/287868",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/288992",
     "bilbiamtengarsada/288993",
     "bilbiamtengarsada/288994",
-    "bilbiamtengarsada/288995"
+    "bilbiamtengarsada/288995",
+    "bilbiamtengarsada/288996",
+    "bilbiamtengarsada/288997"
   ],
   "alerted_items": {
     "asin:B0FXB4GCK4": {
@@ -2598,14 +2598,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B08KJDZ4Q9": {
-      "ts": 1797365747,
-      "price": 39.58
-    },
-    "asin:B08RLDG7R7": {
-      "ts": 1797365772,
-      "price": 19.11
-    },
     "asin:B0GYDFNBJL": {
       "ts": 1797366382,
       "price": 13.0
@@ -4403,37 +4395,13 @@
     "asin:B0GYYSQPPQ": {
       "ts": 1797452170,
       "price": 489.53
+    },
+    "asin:B086BZZHRZ": {
+      "ts": 1797452452,
+      "price": 548.01
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "playstation",
-        "carregador",
-        "ps5"
-      ],
-      "codes": [
-        "ps5"
-      ],
-      "strong_codes": [],
-      "price": 39.58,
-      "ts": 1797365747.2787144,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288659"
-    },
-    {
-      "tokens": [
-        "quiksilver",
-        "carteira",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 19.11,
-      "ts": 1797365772.5076861,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288660"
-    },
     {
       "tokens": [
         "vaschy",
@@ -12769,6 +12737,25 @@
       "ts": 1797452170.6831496,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288995"
+    },
+    {
+      "tokens": [
+        "dji",
+        "osmo",
+        "pocket",
+        "4p",
+        "camara",
+        "vlogging",
+        "4k",
+        "branco",
+        "perola"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 548.01,
+      "ts": 1797452452.6407745,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288997"
     }
   ],
   "pending_verify": {},
@@ -15898,7 +15885,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 621
+      "2026-12-16": 622
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15920,7 +15907,7 @@
       "2026-12-13": 194,
       "2026-12-14": 501,
       "2026-12-15": 371,
-      "2026-12-16": 343
+      "2026-12-16": 349
     },
     "vinted": {
       "2026-12-13": 6,
@@ -15930,13 +15917,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GXB7LH6H": [
-      {
-        "ts": 1797115563,
-        "p": 13.44,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0BNL895SJ": [
       {
         "ts": 1797115573,
@@ -26791,24 +26771,18 @@
         "p": 489.53,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B086BZZHRZ": [
+      {
+        "ts": 1797452452,
+        "p": 548.01,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797447360,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288968",
-      "produto": "CHENRI Comfort 2 em 1 | Depiladora elétrica feminina recarregável por USB",
-      "promo": 11.32,
-      "market": 22.47,
-      "disc": 50,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um preço promocional de 11,32 € face ao valor riscado de 22,47 €, mas não existem preços de mercado externos suficientes na evidência para v…",
-      "url": "https://www.amazon.es/dp/B0DRD6C7Q1"
-    },
     {
       "ts": 1797447731,
       "channel": "Descontos AINANAS",
@@ -26990,6 +26964,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um preço atrativo face ao valor riscado, mas a ausência de histórico de preços verificado e de fontes externas independentes impede a confir…",
       "url": "https://www.amazon.es/dp/B0GYYSQPPQ"
+    },
+    {
+      "ts": 1797452455,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288997",
+      "produto": "DJI Osmo Pocket 4P Câmara de Vlogging 4K Branco-Pérola (1 un.)",
+      "promo": 548.01,
+      "market": 609.0,
+      "disc": 10,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 548,01 EUR fica abaixo da referência de mercado de 609,00 EUR encontrada nos retalhistas independentes, traduzindo-se num desconto real…",
+      "url": "https://www.amazon.es/dp/B086BZZHRZ"
     }
   ],
   "stage1_usage": {
@@ -27293,7 +27280,8 @@
       1797450696.2726202,
       1797450945.0603926,
       1797451862.1637855,
-      1797452170.6831036
+      1797452170.6831036,
+      1797452452.6407194
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27385,8 +27373,8 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 269,
-        "evaluated": 149,
+        "seen": 271,
+        "evaluated": 150,
         "published": 51
       }
     },
