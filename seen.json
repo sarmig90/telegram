@@ -6,11 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182086",
-    "descontosAinanas/182087",
-    "bilbiamtengarsada/287601",
-    "bilbiamtengarsada/287602",
-    "bilbiamtengarsada/287603",
     "chollometro/90660",
     "bilbiamtengarsada/287604",
     "bilbiamtengarsada/287605",
@@ -2005,7 +2000,12 @@
     "bilbiamtengarsada/288761",
     "portugalgeek/305269",
     "descontosAinanas/182766",
-    "descontosAinanas/182767"
+    "descontosAinanas/182767",
+    "bilbiamtengarsada/288762",
+    "bilbiamtengarsada/288763",
+    "bilbiamtengarsada/288764",
+    "descontosAinanas/182768",
+    "chollometro/90786"
   ],
   "alerted_items": {
     "asin:B000B589JI": {
@@ -3725,6 +3725,13 @@
     "asin:B0FPXDC8V2": {
       "ts": 1797412894,
       "price": 61.02
+    },
+    "asin:B0BYZP8NK2": {
+      "ts": 1797413137,
+      "price": 10.07
+    },
+    "url:amazon.es/-/pt/promotion/psp/A2W0JS5XJPG3ND": {
+      "ts": 1797413148
     }
   },
   "evaluated_fingerprints": [
@@ -10010,6 +10017,29 @@
       "ts": 1797412894.6165962,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182767"
+    },
+    {
+      "tokens": [
+        "sonoff",
+        "snzb-02d",
+        "termometro",
+        "higrometro",
+        "digital",
+        "zigbee",
+        "ecra",
+        "lcd",
+        "interior"
+      ],
+      "codes": [
+        "snzb-02d"
+      ],
+      "strong_codes": [
+        "snzb-02d"
+      ],
+      "price": 10.07,
+      "ts": 1797413137.8254607,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288762"
     }
   ],
   "pending_verify": {},
@@ -10037,7 +10067,8 @@
     "groq:openai/gpt-oss-120b": [],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
-      1797410509.9175684
+      1797410509.9175684,
+      1797413251.6037261
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -12326,7 +12357,7 @@
       "2026-12-13": 45,
       "2026-12-14": 45,
       "2026-12-15": 45,
-      "2026-12-16": 5
+      "2026-12-16": 6
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -12335,7 +12366,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 63
+      "2026-12-16": 66
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12364,41 +12395,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/9SdTw2": [
-      {
-        "ts": 1797021078,
-        "p": 21.35,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "asin:B0DG96DDHR": [
-      {
-        "ts": 1797021345,
-        "p": 1259.51,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B00HLWLKM2": [
-      {
-        "ts": 1797021656,
-        "p": 6.74,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0835GP422": [
-      {
-        "ts": 1797021666,
-        "p": 13.58,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0HCV7BKHN": [
-      {
-        "ts": 1797021680,
-        "p": 35.82,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B004OQZZ9C": [
       {
         "ts": 1797021692,
@@ -23193,37 +23189,18 @@
         "p": 61.02,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0BYZP8NK2": [
+      {
+        "ts": 1797413137,
+        "p": 10.07,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797379306,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288727",
-      "produto": "Tommy Hilfiger UM0UM03379 Pack 3 T-shirts para homem Tamanho S",
-      "promo": 26.92,
-      "market": 34.95,
-      "disc": 23,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Sem retalhista independente válido na evidência para o mesmo UM0UM03379, o preço Zalando equivalente de 34,95€ não valida o desconto alegado de 23%. A Etapa 1…",
-      "url": "https://www.amazon.es/dp/B0FFZQN477"
-    },
-    {
-      "ts": 1797379843,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182734",
-      "produto": "BULLIANT Calças de fato de treino para homem",
-      "promo": 22.35,
-      "market": 60.98,
-      "disc": 63,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A marca Bulliant é de fabrico genérico/desconhecido no retalho físico nacional e a evidência web não apresenta preços concorrentes suficientes para confirmar o…",
-      "url": "https://www.amazon.es/dp/B0FR1XLQ2T"
-    },
     {
       "ts": 1797380145,
       "channel": "Dezcontos.pt",
@@ -23392,6 +23369,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 29,26 € fica acima do mínimo encontrado no mercado (17,99 €) e representa um desconto real reduzido face à alternativa mais económica.",
       "url": "https://www.amazon.es/dp/B0CVB8Y6T4"
+    },
+    {
+      "ts": 1797413148,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182768",
+      "produto": "Campanha LEGO - Leva 3 Paga 2 (Diversos sets)",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A publicação refere-se a uma campanha geral de 'Leva 3, Paga 2' aplicable a uma página inteira de produtos LEGO e não a um artigo unitário auditável, impossibi…",
+      "url": "https://www.amazon.es/-/pt/promotion/psp/A2W0JS5XJPG3ND?&linkCode=sl2&tag=a1n4n45tv-21&linkId=7f11064a7e50f61b0ed80bdd0a9dec78&ref_=as_li_ss_tl"
+    },
+    {
+      "ts": 1797413252,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288762",
+      "produto": "Sonoff SNZB-02D Termómetro e higrómetro digital Zigbee com ecrã LCD (1 unidade)",
+      "promo": 10.07,
+      "market": 13.49,
+      "disc": 25,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real de 25% está abaixo do limiar de 30% exigido para aprovação automática, apesar de ser o mínimo histórico. O preço de 10.07 € é competitivo face…",
+      "url": "https://www.amazon.es/dp/B0BYZP8NK2"
     }
   ],
   "stage1_usage": {
@@ -23420,14 +23423,16 @@
       1797412856.166781,
       1797412869.6581178,
       1797412882.9090455,
-      1797412894.6165428
+      1797412894.6165428,
+      1797413137.825412,
+      1797413148.9878612
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797412251,
+      "ts": 1797413141,
       "reason": "erro 432"
     }
   },
@@ -23444,8 +23449,8 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 35,
-        "evaluated": 15,
+        "seen": 38,
+        "evaluated": 16,
         "published": 8
       }
     },
@@ -23456,8 +23461,8 @@
         "published": 20
       },
       "2026-12-16": {
-        "seen": 33,
-        "evaluated": 16,
+        "seen": 34,
+        "evaluated": 17,
         "published": 9
       }
     },
@@ -23468,7 +23473,7 @@
         "published": 6
       },
       "2026-12-16": {
-        "seen": 7,
+        "seen": 8,
         "evaluated": 2,
         "published": 1
       }
