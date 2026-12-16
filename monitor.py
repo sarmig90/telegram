@@ -303,17 +303,49 @@ DEAL_AGGREGATOR_STORE_WORDS = (
     "descontos bilbicos",
     "chollometro",
     "chollo",
+    "chollos",
+    "michollo",
     "descontosainanas",
     "ainanas",
     "boacena",
     "promofans",
     "poupadinhos",
+    "cupoestafixe",
+    "cupoes ta fixe",
+    "cupoes fixe",
+    "cupoesdesconto",
+    "cupoes desconto",
+    "codigos desconto",
+    "cuponation",
+    "picodi",
+    "tiendeo",
+    "kimbino",
+    "pechinchas",
+    "cacadescontos",
+    "descontinhos",
+    "ofertitas",
+    "nolodejesescapar",
+    "contaspoupanca",
+    "poupa e ganha",
+    "200 porcento",
     "deco proteste",
     "proteste",
     "compradiccion",
     "xataka",
     "pplware",
     "4gnews",
+)
+DEAL_AGGREGATOR_HOST_RE = re.compile(
+    r"(?:cupo(?:es|n|nes)|chollo(?:s|metro)?|michollo|pechincha|cacadescontos|"
+    r"descontinhos|descontos|dezcontos|boacena|poupadinhos|promofans|"
+    r"ofertitas|nolodejesescapar|tiendeo|kimbino|cashback|cuponation|"
+    r"picodi|contaspoupanca|poupaeganha|200porcento|codigosdesconto)",
+    re.IGNORECASE,
+)
+DEAL_AGGREGATOR_STORE_RE = re.compile(
+    r"\b(?:cupoes|cupones|cupon|chollos?|michollo|pechinchas?|descontos|dezcontos|"
+    r"cashback|tiendeo|kimbino|cuponation|picodi|ofertitas)\b",
+    re.IGNORECASE,
 )
 AMAZON_HISTORY_DOMAINS = (
     "camelcamelcamel.com",
@@ -359,6 +391,12 @@ SHOPPING_EXCLUDED_STORES = (
     "descontosainanas",
     "ainanas",
     "boacena",
+    "cupoestafixe",
+    "cupoes",
+    "cupon",
+    "pechinchas",
+    "tiendeo",
+    "kimbino",
     "deco proteste",
     "proteste",
 )
@@ -384,6 +422,22 @@ NON_RETAILER_DOMAINS = (
     "boacena.pt",
     "promofans.",
     "poupadinhos.",
+    "cupoestafixe.com",
+    "cupoesdesconto.pt",
+    "codigosdesconto.pt",
+    "cuponation.",
+    "picodi.",
+    "tiendeo.",
+    "kimbino.",
+    "pechinchas.pt",
+    "cacadescontos.",
+    "descontinhos.",
+    "michollo.",
+    "ofertitas.",
+    "nolodejesescapar.",
+    "contaspoupanca.",
+    "poupaeganha.",
+    "200porcento.",
     "descontos.sapo.pt",
     "deco.proteste.pt",
     "proteste.pt",
@@ -469,6 +523,9 @@ TINYSEARCH_AGGREGATOR_DOMAINS = (
     "portugalgeek.pt",
     "descontosainanas.pt",
     "boacena.pt",
+    "cupoestafixe.com",
+    "promofans.pt",
+    "poupadinhos.com",
 )
 TINYSEARCH_EXCLUDE_DOMAINS = TINYSEARCH_AGGREGATOR_DOMAINS + (
     "aliexpress.com",
@@ -2856,6 +2913,7 @@ def is_price_page_fetchable(url: str) -> bool:
     path = parsed.path.lower()
     if (
         not host
+        or is_non_retailer_host(host)
         or any(dom in host for dom in SKIP_PRICE_DOMAINS)
         or host.endswith(SKIP_PRICE_TLDS)
         or path.endswith(SKIP_PRICE_EXTS)
@@ -2925,6 +2983,7 @@ def is_tinyfetch_price_fetchable(url: str, allow_amazon: bool = False) -> bool:
     path = parsed.path.lower()
     if (
         not host
+        or is_non_retailer_host(host)
         or any(dom in host for dom in TINYFETCH_SKIP_DOMAINS)
         or host.endswith(SKIP_PRICE_TLDS)
         or path.endswith(SKIP_PRICE_EXTS)
@@ -3952,13 +4011,31 @@ def is_amazon_history_domain(url: str) -> bool:
     return any(dom in host for dom in AMAZON_HISTORY_DOMAINS)
 
 
+def is_deal_aggregator_host(host: str) -> bool:
+    h = str(host or "").strip().lower()
+    if not h:
+        return False
+    if any(dom in h for dom in TINYSEARCH_AGGREGATOR_DOMAINS):
+        return True
+    return bool(DEAL_AGGREGATOR_HOST_RE.search(h))
+
+
+def is_non_retailer_host(host: str) -> bool:
+    h = str(host or "").strip().lower()
+    if not h:
+        return True
+    if any(dom in h for dom in NON_RETAILER_DOMAINS):
+        return True
+    return is_deal_aggregator_host(h)
+
+
 def is_independent_retailer_domain(url: str) -> bool:
     if not _valid_http_url(url):
         return False
     if is_amazon_domain(url) or is_amazon_history_domain(url):
         return False
     host = urlparse(url).netloc.lower()
-    if not host or any(dom in host for dom in NON_RETAILER_DOMAINS):
+    if is_non_retailer_host(host):
         return False
     return True
 
@@ -4307,7 +4384,7 @@ def extract_store_links(
             parsed = urlparse(url)
             host = parsed.netloc.lower()
             dom = host.removeprefix("www.")
-            if not dom or any(bad in host for bad in NON_RETAILER_DOMAINS):
+            if not dom or is_non_retailer_host(host):
                 continue
 
             shop_store = str(r.get("shopping_store") or "").strip()
@@ -4524,7 +4601,7 @@ def _enrich_search_results(
         href_raw = str(r.get("href") or "").strip()
         if _valid_http_url(href_raw) and not is_amazon_history_domain(href_raw):
             h_low = urlparse(href_raw).netloc.lower()
-            if h_low and any(dom in h_low for dom in NON_RETAILER_DOMAINS):
+            if h_low and is_non_retailer_host(h_low):
                 continue
         filtered_results.append(r)
 
@@ -5111,7 +5188,7 @@ def fetch_review_evidence(
         for r in res:
             href = str(r.get("href") or "")
             host = urlparse(href).netloc.lower() if _valid_http_url(href) else ""
-            if host and any(bad in host for bad in ("dezcontos.pt", "chollometro.com", "chollo.to", "portugalgeek.", "descontosainanas.", "boacena.pt")):
+            if host and is_deal_aggregator_host(host):
                 continue
             filtered.append(r)
 
@@ -5263,6 +5340,8 @@ def is_invalid_market_store_name(store: str) -> bool:
         return True
     if any(w in norm for w in DEAL_AGGREGATOR_STORE_WORDS):
         return True
+    if DEAL_AGGREGATOR_STORE_RE.search(norm):
+        return True
     return False
 
 
@@ -5271,6 +5350,7 @@ def _strip_non_retailer_phrases(text_norm: str) -> str:
     for phrase in DEAL_AGGREGATOR_STORE_WORDS + INVALID_STORE_WORDS:
         if phrase:
             cleaned = re.sub(rf"\b{re.escape(phrase)}\b", " ", cleaned)
+    cleaned = DEAL_AGGREGATOR_STORE_RE.sub(" ", cleaned)
     return cleaned
 
 
@@ -5278,7 +5358,7 @@ def passes_amazon_reference_gate(audited: dict, cand: dict) -> bool:
     fontes_raw_pre = str(audited.get("fontes", "")).strip()
     if fontes_raw_pre:
         f_pre_norm = normalize_text(fontes_raw_pre)
-        if any(w in f_pre_norm for w in DEAL_AGGREGATOR_STORE_WORDS):
+        if any(w in f_pre_norm for w in DEAL_AGGREGATOR_STORE_WORDS) or DEAL_AGGREGATOR_STORE_RE.search(f_pre_norm):
             f_stripped = re.sub(r"\b\d+(?:[.,]\d+)?x?\b", " ", _strip_non_retailer_phrases(PRICE_RE.sub(" ", f_pre_norm)))
             leftover = [
                 tok
@@ -5456,54 +5536,68 @@ def apply_median_gate(
             verdict["imperdivel"] = False
             verdict["watchlist_only"] = True
             return True
-        if originally_imperdivel:
-            verdict["imperdivel"] = False
-            verdict["confianca"] = "baixa"
-            just = str(verdict.get("justificacao", "")).strip()
-            if is_amazon_deal and len(by_store) == 0 and (rejected_plain_amazon or rejected_unverified_history):
-                reason = (
-                    "[Bloqueado Python: Amazon é a única fonte sem histórico de preço verificado "
-                    "(CamelCamelCamel/Keepa/Savemoney)]"
-                )
-            else:
-                reason = f"[Bloqueado Python: apenas {len(by_store)} fonte(s) externa(s), mínimo {min_sources}]"
+        verdict["imperdivel"] = False
+        verdict["confianca"] = "baixa"
+        just = str(verdict.get("justificacao", "")).strip()
+        if is_amazon_deal and len(by_store) == 0 and (rejected_plain_amazon or rejected_unverified_history):
+            reason = (
+                "[Bloqueado Python: Amazon é a única fonte sem histórico de preço verificado "
+                "(CamelCamelCamel/Keepa/Savemoney)]"
+            )
+        else:
+            reason = f"[Bloqueado Python: apenas {len(by_store)} fonte(s) externa(s) válida(s), mínimo {min_sources}]"
+        if "[bloqueado python:" not in just.lower():
             verdict["justificacao"] = f"{just} {reason}".strip()
         return False
 
     median_market = round(statistics.median(by_store.values()), 2)
+    verdict["preco_mercado_habitual_eur"] = median_market
+    verdict["mediana_fontes"] = [f"{k}: {v:.2f} EUR" for k, v in by_store.items()]
+    promo = to_float(verdict.get("preco_promo_eur"))
+    max_price = to_float(cfg.get("max_price_eur", 1500))
+    if promo > 0 and median_market > promo:
+        verdict["poupanca_eur"] = round(median_market - promo, 2)
+        verdict["desconto_real_pct"] = round(((median_market - promo) / median_market) * 100)
+    else:
+        verdict["poupanca_eur"] = 0.0
+        verdict["desconto_real_pct"] = 0
+
+    def _median_block_reason() -> str:
+        if promo > max_price:
+            return f"[Bloqueado Python: preço {promo:.2f} EUR acima do máximo {max_price:.0f} EUR]"
+        disc = round(((median_market - promo) / median_market) * 100) if median_market > 0 else 0
+        disc_txt = f"-{disc}%" if disc >= 0 else f"+{abs(disc)}%"
+        return f"[Bloqueado Python: mediana real {median_market:.2f} EUR -> {disc_txt}]"
+
     if not originally_imperdivel:
         probe = dict(verdict)
         probe["imperdivel"] = True
         probe["preco_mercado_habitual_eur"] = median_market
         if not should_notify(probe, cfg):
+            verdict["imperdivel"] = False
+            just = str(verdict.get("justificacao", "")).strip()
+            if "[bloqueado python:" not in just.lower():
+                verdict["justificacao"] = f"{just} {_median_block_reason()}".strip()
             return False
         verdict["imperdivel"] = True
         verdict["recovered_from_contradiction"] = True
-        verdict["preco_mercado_habitual_eur"] = median_market
         verdict["poupanca_eur"] = probe["poupanca_eur"]
         verdict["desconto_real_pct"] = probe["desconto_real_pct"]
-        verdict["mediana_fontes"] = [f"{k}: {v:.2f} EUR" for k, v in by_store.items()]
         just = str(verdict.get("justificacao", "")).strip()
         verdict["justificacao"] = (
             f"{just} [Recuperado Python: confiança alta com desconto real -{probe['desconto_real_pct']}% apesar de imperdivel=false -> enviado para 2.ª auditoria]"
         ).strip()
         return True
 
-    verdict["preco_mercado_habitual_eur"] = median_market
-    verdict["mediana_fontes"] = [f"{k}: {v:.2f} EUR" for k, v in by_store.items()]
-
     if not should_notify(verdict, cfg):
         if watchlist_match and should_notify_watchlist(verdict, watchlist_match, cfg):
             verdict["imperdivel"] = False
             verdict["watchlist_only"] = True
             return True
-        promo = to_float(verdict.get("preco_promo_eur"))
-        disc = round(((median_market - promo) / median_market) * 100) if median_market > 0 else 0
         verdict["imperdivel"] = False
         just = str(verdict.get("justificacao", "")).strip()
-        verdict["justificacao"] = (
-            f"{just} [Bloqueado Python: mediana real {median_market:.2f} EUR -> -{disc}%]"
-        ).strip()
+        if "[bloqueado python:" not in just.lower():
+            verdict["justificacao"] = f"{just} {_median_block_reason()}".strip()
         return False
 
     return True
@@ -5613,7 +5707,7 @@ Protocolo obrigatório de auditoria:
    - Ofertas com Subscreva e Poupe / Compra recurrente (cancelável após envio) e compras múltiplas são válidas, desde que o desconto real cumpra os critérios e a exigência fique explícita em `condicoes`.
 2. Validação da marca e dos preços externos (`precos_mercado_encontrados`):
 {brand_rule}
-   - É PROIBIDO usar o PVPR/PVP/preço riscado do post, blogs/agregadores de promoções (Portugal Geek, Dezcontos, Chollometro, Ainanas, Boacena) ou sites de reviews (DECO Proteste) como referência de mercado.
+   - É PROIBIDO usar o PVPR/PVP/preço riscado do post, blogs/agregadores de promoções (Portugal Geek, Dezcontos, Chollometro, Ainanas, Boacena, Cupões Tá Fixe / sites de cupões) ou sites de reviews (DECO Proteste) como referência de mercado.
    - Se a imagem ou o texto do post mostrar uma "Média 90 dias" ou preço médio recente inferior às lojas externas, NUNCA a ignores para inflacionar o desconto (usa-a como teto máximo do preço habitual real, mas nunca como fonte única para aprovar sem evidência externa).
    - REGRA AMAZON OBRIGATÓRIA: em ofertas da Amazon, é PROIBIDO usar o preço atual/base/habitual da própria Amazon (ex.: "Amazon.es") como referência em `precos_mercado_encontrados`. Se existirem >= {min_sources} retalhistas independentes válidos na evidência para o mesmo produto, aprova normalmente com base nesses retalhistas (NÃO exijas histórico Amazon nem reduzas `confianca` para `"baixa"` nesse caso). SÓ exijas histórico de preço verificado na evidência (CamelCamelCamel, Keepa, Savemoney ou Hagglezon) quando NÃO existirem retalhistas independentes suficientes — se faltarem ambos, define obrigatoriamente `confianca`: "baixa" e `imperdivel`: false.
    - Normalização obrigatória de quantidade: cada `preco_eur` em `precos_mercado_encontrados` TEM de corresponder exatamente à MESMA quantidade/volume total usada em `preco_promo_eur` (ex.: se a oferta obriga a comprar 2 unidades e a loja externa vende 1 unidade a 18 EUR, regista 36.0 EUR e indica "2x 18 EUR" em `fontes`).
@@ -6110,7 +6204,7 @@ Candidatos a auditar (JSON):
 
 Regras obrigatórias para CADA candidato (critério estritamente percentual, sem mínimo em euros):
 1. Confirma se `preco_promo_eur` bate certo com `texto_post` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). EXCEÇÃO AMAZON EU: se existir `amazon_eu_resgatada` no JSON do candidato, valida `preco_promo_eur` contra `est_total_eur` dessa oferta verificada noutra loja Amazon europeia (já com acerto IVA 23% e portes) em vez do preço de `texto_post`, mantendo essa condição explícita em `condicoes`. Nos restantes casos, assume envio gratuito em Amazon Prime e retalhistas PT; SÓ soma portes se o texto indicar explicitamente um custo de envio.
-2. Confirma se os preços em `precos_mercado_encontrados` provêm de RETALHISTAS/COMPARADORES REAIS presentes em `evidencia_pesquisa` para o MESMO modelo/marca (REJEITA imediatamente se a referência vier de blogs/agregadores de promoções como Portugal Geek, Dezcontos, Chollometro, Ainanas, Boacena ou sites de reviews como DECO Proteste) e se estão normalizados para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se `preco_promo_eur` é para 2 unidades, o preço de mercado tem de ser para 2 unidades; se a Etapa 1 misturou unidade com pack ou multiplicou mal, corrige ambos os valores para a mesma base total antes de decidir; rejeita se a comparação for com versão superior ou marca diferente).
+2. Confirma se os preços em `precos_mercado_encontrados` provêm de RETALHISTAS/COMPARADORES REAIS presentes em `evidencia_pesquisa` para o MESMO modelo/marca (REJEITA imediatamente se a referência vier de blogs/agregadores de promoções como Portugal Geek, Dezcontos, Chollometro, Ainanas, Boacena, Cupões Tá Fixe ou sites de cupões ou sites de reviews como DECO Proteste) e se estão normalizados para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se `preco_promo_eur` é para 2 unidades, o preço de mercado tem de ser para 2 unidades; se a Etapa 1 misturou unidade com pack ou multiplicou mal, corrige ambos os valores para a mesma base total antes de decidir; rejeita se a comparação for com versão superior ou marca diferente).
 3. REGRA AMAZON E MARCAS: se `oferta_amazon` for true, é PROIBIDO aprovar usando apenas o preço atual/base da própria Amazon.es como referência. Contudo, se existirem >= {min_mkt_sources} retalhistas independentes válidos na `evidencia_pesquisa` para o mesmo produto/modelo, o histórico de preço Amazon é DISPENSÁVEL — NÃO reduzas `confianca` para `"baixa"` pela ausência de CamelCamelCamel/Keepa. SÓ exijas histórico de preço verificado na evidência (`historico_amazon_na_evidencia: true`) quando não existirem retalhistas independentes suficientes; se faltarem ambos, rejeita com `confianca: "baixa"`. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= {min_mkt_sources} fontes independentes fiáveis; se `sinal_forte` for true, exige máximo ceticismo contra PVPR inflacionado, cupões falsos ou preços normais de mercado. Nota: `historico_canais_90d` serve apenas como contexto de recorrência promocional nos canais (NUNCA o uses como preço habitual de mercado nem em substituição de retalhistas independentes ou histórico Amazon).
 4. Relação qualidade/preço (objetiva, sem preferências pessoais — não rejeites por ser nicho ou produto infantil): avalia a marca e o modelo ao `preco_promo_eur` final com base em `evidencia_reviews` e conhecimento técnico verificado, segundo 4 critérios:
    a) Reputação real da marca na categoria (marca técnica/especialista vs. marca de moda a licenciar relógios/eletrónica ou marca genérica fraca).
@@ -7697,7 +7791,7 @@ def _evaluate_alternative_candidates(
         parsed = urlparse(url)
         host = parsed.netloc.lower()
         dom = host.removeprefix("www.")
-        if not dom or any(bad in host for bad in NON_RETAILER_DOMAINS):
+        if not dom or is_non_retailer_host(host):
             continue
         if is_amazon_history_domain(url):
             continue
