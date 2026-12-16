@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287575",
-    "bilbiamtengarsada/287576",
     "descontosAinanas/182059",
     "descontosAinanas/182060",
     "bilbiamtengarsada/287577",
@@ -2005,7 +2003,9 @@
     "chollometro/90781",
     "descontosAinanas/182743",
     "descontosAinanas/182744",
-    "chollometro/90782"
+    "chollometro/90782",
+    "descontosAinanas/182745",
+    "descontosAinanas/182746"
   ],
   "alerted_items": {
     "asin:B0F5B96XNL": {
@@ -3842,6 +3842,10 @@
     "asin:B09LDV4WJH": {
       "ts": 1797408343,
       "price": 12.74
+    },
+    "asin:B0FY9ZKSZY": {
+      "ts": 1797408947,
+      "price": 9.02
     }
   },
   "evaluated_fingerprints": [
@@ -10476,6 +10480,26 @@
       "ts": 1797408343.5228865,
       "channel": "Chollometro",
       "post_id": "chollometro/90782"
+    },
+    {
+      "tokens": [
+        "escovilhao",
+        "interdental",
+        "tepe",
+        "easyfit",
+        "pack",
+        "20",
+        "formato",
+        "conico",
+        "ponta",
+        "suave"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.02,
+      "ts": 1797408947.231472,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182745"
     }
   ],
   "pending_verify": {},
@@ -13030,7 +13054,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 17
+      "2026-12-16": 18
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23843,24 +23867,18 @@
         "p": 12.74,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0FY9ZKSZY": [
+      {
+        "ts": 1797408947,
+        "p": 9.02,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797373547,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182725",
-      "produto": "Mini picadora elétrica Jata sem fios USB-C",
-      "promo": 13.2,
-      "market": 19.99,
-      "disc": 34,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apresenta apenas uma fonte de retalho independente válida na evidência (Radio Popular a 19,99€), impedindo a validação cruzada robusta com duas fontes exigida…",
-      "url": "https://www.amazon.es/dp/B0H1CC7S6Q"
-    },
     {
       "ts": 1797375063,
       "channel": "Descontos AINANAS",
@@ -24042,11 +24060,25 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O pack de 3 CD da Extremoduro está disponível por 12,74 EUR na Amazon.es, ficando abaixo da loja oficial (18,00 EUR) e do retalhista ThePriceMonkey (14,99 EUR)…",
       "url": "https://www.amazon.es/dp/B09LDV4WJH"
+    },
+    {
+      "ts": 1797408947,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182745",
+      "produto": "TePe Escovilhão interdental EasyFit, pack de 20",
+      "promo": 9.02,
+      "market": 15.24,
+      "disc": 41,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Não existem pelo menos duas fontes independentes na evidência com o preço de mercado para este modelo exato (TePe EasyFit 20 un.), pelo que a confiança é baixa.",
+      "url": "https://www.amazon.es/dp/B0FY9ZKSZY"
     }
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
-      1797408343.5228426
+      1797408343.5228426,
+      1797408947.2313962
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": []
@@ -24081,8 +24113,8 @@
         "published": 20
       },
       "2026-12-16": {
-        "seen": 11,
-        "evaluated": 7,
+        "seen": 13,
+        "evaluated": 8,
         "published": 5
       }
     },
