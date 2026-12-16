@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287665",
-    "bilbiamtengarsada/287666",
-    "bilbiamtengarsada/287667",
-    "bilbiamtengarsada/287668",
     "bilbiamtengarsada/287669",
     "bilbiamtengarsada/287670",
     "bilbiamtengarsada/287671",
@@ -2005,7 +2001,11 @@
     "descontosAinanas/182791",
     "bilbiamtengarsada/288784",
     "bilbiamtengarsada/288785",
-    "bilbiamtengarsada/288786"
+    "bilbiamtengarsada/288786",
+    "bilbiamtengarsada/288787",
+    "bilbiamtengarsada/288788",
+    "descontosAinanas/182792",
+    "chollometro/90792"
   ],
   "alerted_items": {
     "asin:B0F143C7BR": {
@@ -2545,10 +2545,6 @@
     "asin:B0H6XGHLZV": {
       "ts": 1797348430,
       "price": 630.14
-    },
-    "asin:B0GGCDV1Q1": {
-      "ts": 1797332468,
-      "price": 402.41
     },
     "asin:B0BXLJ9TSY": {
       "ts": 1797332746,
@@ -4105,30 +4101,16 @@
     },
     "asin:B0GGSRJ24F": {
       "ts": 1797418863
+    },
+    "asin:B0FPXJ7MGT": {
+      "ts": 1797419130
+    },
+    "asin:B09YYF99TM": {
+      "ts": 1797419138,
+      "price": 34.61
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "smartphone",
-        "google",
-        "pixel",
-        "10a",
-        "128gb",
-        "anos",
-        "atualizacoes",
-        "30"
-      ],
-      "codes": [
-        "10a",
-        "128gb"
-      ],
-      "strong_codes": [],
-      "price": 402.41,
-      "ts": 1797332468.8337603,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182583"
-    },
     {
       "tokens": [
         "ultimos",
@@ -11524,6 +11506,28 @@
       "ts": 1797418621.382085,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182791"
+    },
+    {
+      "tokens": [
+        "auriculares",
+        "jvc",
+        "true",
+        "wireless",
+        "cancelamento",
+        "ativo",
+        "ruido",
+        "bluetooth",
+        "5.2",
+        "modo"
+      ],
+      "codes": [
+        "5.2"
+      ],
+      "strong_codes": [],
+      "price": 34.61,
+      "ts": 1797419138.264806,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182792"
     }
   ],
   "pending_verify": {},
@@ -14338,7 +14342,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 222
+      "2026-12-16": 223
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25188,24 +25192,18 @@
         "p": 15.24,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09YYF99TM": [
+      {
+        "ts": 1797419138,
+        "p": 34.61,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797417558,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305325",
-      "produto": "Bandai Wednesday - Real FX \"A Coisa\" Mão Animada Interativa (Ref: WS01018)",
-      "promo": 8.15,
-      "market": 10.68,
-      "disc": 24,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto tem um preço de mercado habitual de 11,36 € nas lojas encontradas, sendo a promoção de 8,15 € inferior à mediana do mercado. [Bloqueado Python: media…",
-      "url": "https://portugalgeek.com/cZsipT"
-    },
     {
       "ts": 1797417727,
       "channel": "Dezcontos.pt",
@@ -25387,6 +25385,19 @@
       "stage": "2.ª auditoria",
       "reason": "A faca Tefal Ice Force de 20cm a 15,24 € fica 27% abaixo do preço médio de mercado (20,83 €); apesar de ser mínimo histórico, o desconto não atinge os 30% nece…",
       "url": "https://www.amazon.es/dp/B07BCPNGDJ"
+    },
+    {
+      "ts": 1797419138,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182792",
+      "produto": "Auriculares JVC True Wireless (ASIN B09YYF99TM)",
+      "promo": 34.61,
+      "market": 39.24,
+      "disc": 12,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O desconto de 12% face ao preço habitual é insuficiente para classificar a oferta como imperdível, não atingindo os limiares exigidos.",
+      "url": "https://www.amazon.es/dp/B09YYF99TM"
     }
   ],
   "stage1_usage": {
@@ -25508,7 +25519,8 @@
       1797418581.4499385,
       1797418594.441771,
       1797418606.551751,
-      1797418621.382042
+      1797418621.382042,
+      1797419138.2647629
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -25541,7 +25553,7 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 60,
+        "seen": 62,
         "evaluated": 29,
         "published": 12
       }
@@ -25553,8 +25565,8 @@
         "published": 20
       },
       "2026-12-16": {
-        "seen": 56,
-        "evaluated": 34,
+        "seen": 57,
+        "evaluated": 35,
         "published": 15
       }
     },
@@ -25565,7 +25577,7 @@
         "published": 6
       },
       "2026-12-16": {
-        "seen": 13,
+        "seen": 14,
         "evaluated": 2,
         "published": 1
       }
