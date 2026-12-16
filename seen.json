@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287881",
     "bilbiamtengarsada/287882",
     "bilbiamtengarsada/287883",
     "bilbiamtengarsada/287884",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/182898",
     "descontosAinanas/182899",
     "descontosAinanas/182900",
-    "chollometro/90816"
+    "chollometro/90816",
+    "descontosAinanas/182901"
   ],
   "alerted_items": {
     "asin:B0G48NSKDK": {
@@ -2597,10 +2597,6 @@
     "asin:B015I0NRLU": {
       "ts": 1797415671,
       "price": 16.25
-    },
-    "asin:B06XWV242Q": {
-      "ts": 1797368744,
-      "price": 19.3
     },
     "asin:B0B5XPR45B": {
       "ts": 1797369062,
@@ -4379,28 +4375,13 @@
     "url:amazon.es/amazonprime": {
       "ts": 1797454857,
       "price": 710.55
+    },
+    "asin:B0FLWW5SW8": {
+      "ts": 1797455445,
+      "price": 9.14
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "beurer",
-        "bc",
-        "28",
-        "tensiometro",
-        "pulso",
-        "automatico",
-        "detecao",
-        "arritmias",
-        "indicador"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 19.3,
-      "ts": 1797368744.3113904,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288679"
-    },
     {
       "tokens": [
         "oral-b",
@@ -12625,6 +12606,27 @@
       "ts": 1797454254.861926,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182898"
+    },
+    {
+      "tokens": [
+        "conjunto",
+        "manicura",
+        "infantil",
+        "wow",
+        "generation",
+        "unhas",
+        "perfumadas",
+        "150",
+        "autocolantes"
+      ],
+      "codes": [
+        "150"
+      ],
+      "strong_codes": [],
+      "price": 9.14,
+      "ts": 1797455445.1052916,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182901"
     }
   ],
   "pending_verify": {},
@@ -15733,7 +15735,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 629
+      "2026-12-16": 630
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26619,24 +26621,18 @@
         "p": 129.85,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FLWW5SW8": [
+      {
+        "ts": 1797455445,
+        "p": 9.14,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797448871,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182894",
-      "produto": "Retevis Walkie-talkie para crianças RT388, Pack de 2 unidades",
-      "promo": 14.22,
-      "market": 26.42,
-      "disc": 46,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um preço de 14,22€ face ao habitual de 26,42€, mas a evidência web não dispõe de pelo menos duas fontes independentes comparáveis para este…",
-      "url": "https://www.amazon.es/dp/B011KGBPB0"
-    },
     {
       "ts": 1797449162,
       "channel": "Chollometro",
@@ -26818,6 +26814,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional de 129,85€ é idêntico ao preço encontrado no KuantoKusta.pt e superior ao mínimo no Idealo.es (94,76€), pelo que não existe desconto real f…",
       "url": "https://www.amazon.es/dp/B08GQSQXCL"
+    },
+    {
+      "ts": 1797455445,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182901",
+      "produto": "WOW Generation Conjunto de Manicura Infantil / Unhas Perfumadas (Ref. WOW00017)",
+      "promo": 9.14,
+      "market": 8.95,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 9,14€ na Amazon.es é superior ao valor praticado por outros retalhistas no mercado nacional, onde se encontra a partir de 7,49€. [Bloque…",
+      "url": "https://www.amazon.es/dp/B0FLWW5SW8"
     }
   ],
   "stage1_usage": {
@@ -27127,7 +27136,8 @@
       1797452760.4300637,
       1797453060.578871,
       1797453073.4940212,
-      1797454254.8618832
+      1797454254.8618832,
+      1797455445.1052473
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27231,8 +27241,8 @@
         "published": 20
       },
       "2026-12-16": {
-        "seen": 164,
-        "evaluated": 100,
+        "seen": 165,
+        "evaluated": 101,
         "published": 32
       }
     },
