@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182288",
-    "descontosAinanas/182289",
-    "bilbiamtengarsada/287858",
     "descontosAinanas/182290",
     "descontosAinanas/182291",
     "descontosAinanas/182292",
@@ -2005,13 +2002,12 @@
     "bilbiamtengarsada/288975",
     "bilbiamtengarsada/288976",
     "descontosAinanas/182894",
-    "descontosAinanas/182895"
+    "descontosAinanas/182895",
+    "bilbiamtengarsada/288977",
+    "bilbiamtengarsada/288978",
+    "chollometro/90814"
   ],
   "alerted_items": {
-    "asin:B07J9K7DFL": {
-      "ts": 1797362545,
-      "price": 13.21
-    },
     "asin:B0CV7HD1GX": {
       "ts": 1797364012,
       "price": 45.58
@@ -4386,6 +4382,14 @@
     "asin:B0G52KGR8S": {
       "ts": 1797448904,
       "price": 162.63
+    },
+    "asin:B0F6KJ54NM": {
+      "ts": 1797449146,
+      "price": 19.0
+    },
+    "asin:B09BNPTXNK": {
+      "ts": 1797449162,
+      "price": 35.39
     }
   },
   "evaluated_fingerprints": [
@@ -12648,6 +12652,41 @@
       "ts": 1797448904.0503662,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182895"
+    },
+    {
+      "tokens": [
+        "huslog",
+        "mixup",
+        "liquidificadora",
+        "portatil",
+        "fios",
+        "180"
+      ],
+      "codes": [
+        "180"
+      ],
+      "strong_codes": [],
+      "price": 19.0,
+      "ts": 1797449146.3576272,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288977"
+    },
+    {
+      "tokens": [
+        "arkham",
+        "horror",
+        "lcg",
+        "confines",
+        "tierra",
+        "expansion",
+        "investigadores"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 35.39,
+      "ts": 1797449162.654329,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90814"
     }
   ],
   "pending_verify": {},
@@ -12772,7 +12811,8 @@
       1797447717.3895175,
       1797448624.3036644,
       1797448626.3236418,
-      1797448908.8192666
+      1797448908.8192666,
+      1797449163.63751
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -12818,23 +12858,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "columbia",
-        "braga",
-        "pescoco",
-        "trail",
-        "shaker",
-        "unissexo"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 13.21,
-      "ts": 1797362545.8738391,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182701",
-      "produto": "Columbia Braga de pescoço Trail Shaker unissexo (1 unidade)"
-    },
     {
       "tokens": [
         "audibax",
@@ -15804,7 +15827,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 598
+      "2026-12-16": 602
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26690,37 +26713,25 @@
         "p": 162.63,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0F6KJ54NM": [
+      {
+        "ts": 1797449146,
+        "p": 19.0,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B09BNPTXNK": [
+      {
+        "ts": 1797449162,
+        "p": 35.39,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797446405,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182876",
-      "produto": "Tapete musical para bebé Hahaland 2 em 1 (unidade)",
-      "promo": 22.86,
-      "market": 30.45,
-      "disc": 25,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de fontes independentes para a marca específica 'Hahaland' (marca genérica/dropshipping). As fontes de mercado referem-se a marcas diferent…",
-      "url": "https://www.amazon.es/dp/B0H8NNFLM3"
-    },
-    {
-      "ts": 1797446790,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182879",
-      "produto": "Logitech MX Master 4 Rato ergonómico sem fios 1 un.",
-      "promo": 101.64,
-      "market": 128.0,
-      "disc": 21,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O rato Logitech MX Master 4 está a 101,64€ na Amazon.es, abaixo do preço praticado noutros retalhistas de referência como a Powerplanetonline (127,01€) e a PcC…",
-      "url": "https://www.amazon.es/dp/B0FHHSZ8WM"
-    },
     {
       "ts": 1797446828,
       "channel": "Dezcontos.pt",
@@ -26889,6 +26900,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um preço de 14,22€ face ao habitual de 26,42€, mas a evidência web não dispõe de pelo menos duas fontes independentes comparáveis para este…",
       "url": "https://www.amazon.es/dp/B011KGBPB0"
+    },
+    {
+      "ts": 1797449162,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90814",
+      "produto": "Fantasy Flight Games, Arkham Horror LCG: Los confines de la Tierra (Expansión de investig…",
+      "promo": 35.39,
+      "market": 40.69,
+      "disc": 13,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 35.39€ compara com uma mediana de mercado de 40.95€, resultando num desconto real de 14% (poupança de 5.56€), insuficiente para o patama…",
+      "url": "https://www.amazon.es/dp/B09BNPTXNK"
+    },
+    {
+      "ts": 1797449164,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288977",
+      "produto": "Huslog MixUp Liquidificadora portátil sem fios 0,4 L 180 W (1 unidade)",
+      "promo": 19.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes válidas: a evidência apresenta apenas equivalentes de outras marcas (Lunzo, Nutribullet) e não o modelo Huslog MixU…",
+      "url": "https://www.amazon.es/dp/B0F6KJ54NM"
     }
   ],
   "stage1_usage": {
@@ -27179,7 +27216,9 @@
       1797448622.041808,
       1797448845.4500551,
       1797448871.9635875,
-      1797448904.0503273
+      1797448904.0503273,
+      1797449146.357568,
+      1797449162.6542854
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27271,8 +27310,8 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 250,
-        "evaluated": 137,
+        "seen": 252,
+        "evaluated": 138,
         "published": 46
       }
     },
@@ -27295,8 +27334,8 @@
         "published": 6
       },
       "2026-12-16": {
-        "seen": 35,
-        "evaluated": 4,
+        "seen": 36,
+        "evaluated": 5,
         "published": 2
       }
     },
