@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287725",
-    "descontosAinanas/182163",
-    "descontosAinanas/182164",
     "descontosAinanas/182165",
     "chollometro/90672",
     "bilbiamtengarsada/287726",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/288829",
     "bilbiamtengarsada/288830",
     "bilbiamtengarsada/288831",
-    "bilbiamtengarsada/288832"
+    "bilbiamtengarsada/288832",
+    "bilbiamtengarsada/288833",
+    "bilbiamtengarsada/288834",
+    "chollometro/90797"
   ],
   "alerted_items": {
     "asin:B0D6NLHV8N": {
@@ -4099,6 +4099,13 @@
     },
     "asin:B0F9HK4Y4X": {
       "ts": 1797424838
+    },
+    "asin:B07XQK1NQN": {
+      "ts": 1797425142
+    },
+    "asin:B0GWDKRZC8": {
+      "ts": 1797425153,
+      "price": 61.73
     }
   },
   "evaluated_fingerprints": [
@@ -11495,6 +11502,25 @@
       "ts": 1797424540.9200096,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288831"
+    },
+    {
+      "tokens": [
+        "corsair",
+        "2800x",
+        "rs-r",
+        "caixa",
+        "pc",
+        "micro-atx",
+        "preta"
+      ],
+      "codes": [
+        "2800x"
+      ],
+      "strong_codes": [],
+      "price": 61.73,
+      "ts": 1797425153.7162375,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288834"
     }
   ],
   "pending_verify": {},
@@ -11564,7 +11590,8 @@
       1797423189.811213,
       1797423377.8616052,
       1797424083.8193524,
-      1797424544.3241222
+      1797424544.3241222,
+      1797425157.6251292
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -14321,7 +14348,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 309
+      "2026-12-16": 311
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25182,24 +25209,18 @@
         "p": 12.08,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GWDKRZC8": [
+      {
+        "ts": 1797425153,
+        "p": 61.73,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797421550,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288808",
-      "produto": "Reebok Zig Dynamica 6 Sapatilhas casuais para homem (1 unidade)",
-      "promo": 40.66,
-      "market": 40.0,
-      "disc": 32,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 40,66€ está alinhado com o valor base oficial da marca (40,00€), mas representa um desconto real de 32% face a retalhistas concorrentes…",
-      "url": "https://www.amazon.es/dp/B0FBG13K29"
-    },
     {
       "ts": 1797421625,
       "channel": "PortugalGeek",
@@ -25381,6 +25402,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 1168,00 € fica acima da média registada no KuantoKusta (1153,90 €), não atingindo o desconto mínimo de 30% necessário para ser considera…",
       "url": "https://www.amazon.es/dp/B0HGGBHF72"
+    },
+    {
+      "ts": 1797425159,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288834",
+      "produto": "Corsair 2800X RS-R ARGB Preta - Caixa para PC Micro-ATX (CC-9011347-WW)",
+      "promo": 61.73,
+      "market": 79.9,
+      "disc": 23,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real de 23% face à mediana de mercado (79,90 €) é confirmado por retalhistas independentes, mas não atinge o limiar de 30% exigido para ser consider…",
+      "url": "https://www.amazon.es/dp/B0GWDKRZC8"
     }
   ],
   "stage1_usage": {
@@ -25552,7 +25586,8 @@
       1797423989.8538237,
       1797424264.1332934,
       1797424285.6574748,
-      1797424540.9199615
+      1797424540.9199615,
+      1797425153.7161884
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -25591,8 +25626,8 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 106,
-        "evaluated": 57,
+        "seen": 108,
+        "evaluated": 58,
         "published": 22
       }
     },
@@ -25615,7 +25650,7 @@
         "published": 6
       },
       "2026-12-16": {
-        "seen": 18,
+        "seen": 19,
         "evaluated": 2,
         "published": 1
       }
