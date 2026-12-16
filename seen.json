@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287736",
-    "descontosAinanas/182168",
     "descontosAinanas/182169",
     "descontosAinanas/182170",
     "bilbiamtengarsada/287737",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/182818",
     "bilbiamtengarsada/288843",
     "bilbiamtengarsada/288844",
-    "bilbiamtengarsada/288845"
+    "bilbiamtengarsada/288845",
+    "bilbiamtengarsada/288846",
+    "bilbiamtengarsada/288847"
   ],
   "alerted_items": {
     "asin:B0CX9HDD8F": {
@@ -2519,16 +2519,16 @@
     "asin:B0HPG1225Z": {
       "ts": 1797427553,
       "price": 7.65
+    },
+    "asin:B092DLZCSM": {
+      "ts": 1797427871,
+      "price": 24.87
     }
   },
   "evaluated_items": {
     "asin:B0H6XGHLZV": {
       "ts": 1797348430,
       "price": 630.14
-    },
-    "asin:B0GJTK3PN8": {
-      "ts": 1797341148,
-      "price": 2.01
     },
     "asin:B0CX9HDD8F": {
       "ts": 1797341751,
@@ -4094,28 +4094,13 @@
     "asin:B0HPG1225Z": {
       "ts": 1797427543,
       "price": 7.65
+    },
+    "asin:B092DLZCSM": {
+      "ts": 1797427864,
+      "price": 24.87
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "hellmann's",
-        "maionese",
-        "estilo",
-        "frances",
-        "frasco",
-        "340",
-        "ml"
-      ],
-      "codes": [
-        "340"
-      ],
-      "strong_codes": [],
-      "price": 2.01,
-      "ts": 1797341148.6254945,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288512"
-    },
     {
       "tokens": [
         "reebok",
@@ -11523,6 +11508,33 @@
       "ts": 1797427543.8226805,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288845"
+    },
+    {
+      "tokens": [
+        "nivea",
+        "cellular",
+        "luminous630",
+        "conjunto",
+        "antimanchas",
+        "creme",
+        "dia",
+        "fp50",
+        "40",
+        "ml",
+        "serum"
+      ],
+      "codes": [
+        "luminous630",
+        "fp50"
+      ],
+      "strong_codes": [
+        "luminous630",
+        "fp50"
+      ],
+      "price": 24.87,
+      "ts": 1797427864.748922,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288847"
     }
   ],
   "pending_verify": {},
@@ -11596,7 +11608,8 @@
       1797425157.6251292,
       1797425455.3540041,
       1797425791.330403,
-      1797427551.820035
+      1797427551.820035,
+      1797427869.4086778
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -14245,6 +14258,35 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/288845",
       "produto": "Beter Sporty Collection Conjunto com escova desembaraçadora, elásticos e fita para o cabelo (1 unidade)"
+    },
+    {
+      "tokens": [
+        "nivea",
+        "cellular",
+        "luminous630",
+        "conjunto",
+        "antimanchas",
+        "serum",
+        "30",
+        "ml",
+        "creme",
+        "dia",
+        "fp50",
+        "40"
+      ],
+      "codes": [
+        "luminous630",
+        "fp50"
+      ],
+      "strong_codes": [
+        "luminous630",
+        "fp50"
+      ],
+      "price": 24.87,
+      "ts": 1797427871.5977771,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/288847",
+      "produto": "NIVEA Cellular Luminous630 Conjunto antimanchas (Sérum 30 ml + Creme de dia FP50 40 ml)"
     }
   ],
   "tg_update_offset": 162590764,
@@ -14270,7 +14312,7 @@
       "2026-12-13": 554,
       "2026-12-14": 828,
       "2026-12-15": 577,
-      "2026-12-16": 324
+      "2026-12-16": 326
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14302,13 +14344,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FSCNFMZR": [
-      {
-        "ts": 1797077510,
-        "p": 25.51,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FDH1BBCK": [
       {
         "ts": 1797077523,
@@ -25138,6 +25173,13 @@
         "p": 7.65,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B092DLZCSM": [
+      {
+        "ts": 1797427864,
+        "p": 24.87,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -25519,7 +25561,8 @@
       1797426418.4190485,
       1797426656.456223,
       1797426945.568938,
-      1797427543.822639
+      1797427543.822639,
+      1797427864.7488754
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -25558,9 +25601,9 @@
         "published": 113
       },
       "2026-12-16": {
-        "seen": 119,
-        "evaluated": 67,
-        "published": 25
+        "seen": 121,
+        "evaluated": 68,
+        "published": 26
       }
     },
     "descontosainanas": {
