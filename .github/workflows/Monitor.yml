@@ -1,4 +1,4 @@
-name: Monitor Dezcontos
+name: Monitor Ofertas
 
 on:
   schedule:
@@ -8,26 +8,25 @@ on:
       test_notify:
         description: "Enviar apenas mensagem de teste para o Telegram"
         required: false
-        type: boolean
         default: false
+        type: boolean
 
 permissions:
   contents: write
 
 concurrency:
-  group: monitor-dezcontos
+  group: monitor-ofertas
   cancel-in-progress: false
 
 jobs:
   check-deals:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 1
 
       - name: Configurar Python
         id: setup-python
@@ -40,22 +39,30 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .venv
-          key: venv-${{ runner.os }}-${{ runner.arch }}-py${{ steps.setup-python.outputs.python-version }}-v1
+          key: venv-${{ runner.os }}-${{ runner.arch }}-py${{ steps.setup-python.outputs.python-version || '3.12.16' }}-v1
 
       - name: Instalar dependências
         if: steps.cache-venv.outputs.cache-hit != 'true'
         run: |
           python -m venv .venv
           .venv/bin/pip install --upgrade pip
-          if [ -f requirements.txt ]; then
-            .venv/bin/pip install -r requirements.txt
+          .venv/bin/pip install httpx beautifulsoup4 google-genai ddgs
+
+      - name: Carregar branch logs
+        run: |
+          rm -rf /tmp/logs_branch /tmp/logs_delta
+          mkdir -p /tmp/logs_delta
+          if git fetch --depth 1 origin logs:refs/remotes/origin/logs 2>/dev/null; then
+            git worktree add --detach /tmp/logs_branch origin/logs
           else
-            .venv/bin/pip install httpx beautifulsoup4 ddgs google-genai
+            mkdir -p /tmp/logs_branch
           fi
 
       - name: Executar monitor
         env:
           PYTHONUTF8: "1"
+          DAILY_LOG_DIR: /tmp/logs_branch
+          DAILY_LOG_DELTA_DIR: /tmp/logs_delta
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
@@ -68,7 +75,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_ADMIN_USER_ID: ${{ secrets.TELEGRAM_ADMIN_USER_ID }}
-          TEST_NOTIFY: ${{ inputs.test_notify || 'false' }}
+          TEST_NOTIFY: ${{ github.event.inputs.test_notify || 'false' }}
         run: .venv/bin/python monitor.py
 
       - name: Guardar seen.json
@@ -256,3 +263,69 @@ jobs:
             fi
             git push
           fi
+
+      - name: Guardar branch logs
+        if: always()
+        run: |
+          set -e
+          if ! compgen -G "/tmp/logs_delta/*.log" > /dev/null; then
+            git worktree remove --force /tmp/logs_branch 2>/dev/null || rm -rf /tmp/logs_branch
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          RETENTION_DAYS=7
+          if [ -f filters.json ]; then
+            RETENTION_DAYS=$(.venv/bin/python -c 'import json; print(max(1, int(json.load(open("filters.json", encoding="utf-8")).get("daily_log_retention_days", 7) or 7)))' 2>/dev/null || echo 7)
+          fi
+
+          for attempt in 1 2 3; do
+            git worktree remove --force /tmp/logs_branch 2>/dev/null || true
+            rm -rf /tmp/logs_branch
+
+            if git fetch --depth 1 origin logs:refs/remotes/origin/logs 2>/dev/null; then
+              git worktree add -B logs /tmp/logs_branch origin/logs
+            else
+              git worktree add --orphan -b logs /tmp/logs_branch
+            fi
+
+            for f in /tmp/logs_delta/*.log; do
+              base=$(basename "$f")
+              if [ -s "/tmp/logs_branch/$base" ]; then
+                printf '\n' >> "/tmp/logs_branch/$base"
+              fi
+              cat "$f" >> "/tmp/logs_branch/$base"
+            done
+
+            .venv/bin/python - "/tmp/logs_branch" "$RETENTION_DAYS" <<'PY'
+          import re, sys
+          from pathlib import Path
+
+          log_dir = Path(sys.argv[1])
+          keep_n = max(1, int(sys.argv[2]))
+          files = sorted(
+              p for p in log_dir.iterdir()
+              if p.is_file() and re.match(r"^\d{4}-\d{2}-\d{2}\.log$", p.name)
+          )
+          for old_p in files[:-keep_n]:
+              old_p.unlink(missing_ok=True)
+          PY
+
+            (
+              cd /tmp/logs_branch
+              git add -A
+              if ! git diff --cached --quiet; then
+                git commit -m "chore(logs): atualizar log diário"
+              fi
+            )
+
+            if git -C /tmp/logs_branch push origin HEAD:logs; then
+              break
+            fi
+            echo "Push para branch logs falhou na tentativa $attempt — a repetir..."
+            sleep 2
+          done
+
+          git worktree remove --force /tmp/logs_branch 2>/dev/null || rm -rf /tmp/logs_branch
