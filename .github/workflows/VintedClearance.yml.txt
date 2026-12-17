@@ -1,0 +1,73 @@
+name: Vinted Clearance Engine
+
+on:
+  schedule:
+    # 18:30 UTC (18:30 no inverno em Portugal / 19:30 no verão — janela de pico 18h-21h)
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Simular sem enviar mensagens no Telegram"
+        required: false
+        default: false
+        type: boolean
+      commands_only:
+        description: "Apenas processar comandos/botões pendentes (sem chamar Apify)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vinted-clearance
+  cancel-in-progress: false
+
+jobs:
+  run-clearance:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests Pillow
+
+      - name: Run Vinted Clearance Script
+        env:
+          VINTED_BOT_TOKEN: ${{ secrets.VINTED_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ADMIN_USER_ID: ${{ secrets.TELEGRAM_ADMIN_USER_ID }}
+          TELEGRAM_ARCHIVE_CHAT_ID: ${{ secrets.TELEGRAM_ARCHIVE_CHAT_ID }}
+          VINTED_PROFILE_URL: ${{ secrets.VINTED_PROFILE_URL }}
+          APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}
+          APIFY_ACTOR_ID: ${{ vars.APIFY_ACTOR_ID }}
+          MAX_RELIST_PER_DAY: ${{ vars.MAX_RELIST_PER_DAY }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          COMMANDS_ONLY: ${{ github.event.inputs.commands_only || 'false' }}
+        run: python vinted_clearance.py
+
+      - name: Commit and push wardrobe state
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f wardrobe_state.json ] && [ -n "$(git status --porcelain wardrobe_state.json)" ]; then
+            git add wardrobe_state.json
+            git commit -m "chore(vinted): update wardrobe_state.json [skip ci]"
+            git pull --rebase --autostash origin "${{ github.ref_name }}"
+            git push origin "${{ github.ref_name }}"
+          else
+            echo "Sem alterações em wardrobe_state.json."
+          fi
