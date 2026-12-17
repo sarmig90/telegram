@@ -21,15 +21,15 @@ logging.basicConfig(
 log = logging.getLogger("vinted_clearance")
 
 # --- Configuração via Variáveis de Ambiente ---
-BOT_TOKEN = os.environ["VINTED_BOT_TOKEN"]
-CHAT_ID = int(os.environ["TELEGRAM_CHAT_ID"])
-ADMIN_USER_ID = int(os.getenv("TELEGRAM_ADMIN_USER_ID") or str(CHAT_ID))
-ARCHIVE_CHAT_ID = int(os.getenv("TELEGRAM_ARCHIVE_CHAT_ID") or str(CHAT_ID))
-VINTED_PROFILE_URL = os.environ["VINTED_PROFILE_URL"]
-APIFY_TOKEN = os.environ["APIFY_API_TOKEN"]
+BOT_TOKEN = os.environ["VINTED_BOT_TOKEN"].strip()
+CHAT_ID = int(os.environ["TELEGRAM_CHAT_ID"].strip())
+ADMIN_USER_ID = int((os.getenv("TELEGRAM_ADMIN_USER_ID") or str(CHAT_ID)).strip())
+ARCHIVE_CHAT_ID = int((os.getenv("TELEGRAM_ARCHIVE_CHAT_ID") or str(CHAT_ID)).strip())
+VINTED_PROFILE_URL = os.environ["VINTED_PROFILE_URL"].strip()
+APIFY_TOKEN = os.environ["APIFY_API_TOKEN"].strip()
 APIFY_ACTOR_ID = (
     os.getenv("APIFY_ACTOR_ID") or "epicscrapers~vinted-search-scraper"
-).replace("/", "~")
+).strip().replace("/", "~")
 
 STATE_FILE = Path(os.getenv("STATE_FILE") or "wardrobe_state.json")
 MAX_RELIST_PER_DAY = int(os.getenv("MAX_RELIST_PER_DAY") or "3")
@@ -48,6 +48,9 @@ HTTP_HEADERS = {
         "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     )
 }
+
+# Estado global em memória para evitar repetir 50 falhas se o canal de arquivo estiver inacessível
+ARCHIVE_AVAILABLE = True
 
 
 # =============================================================================
@@ -121,16 +124,67 @@ def tg_post(
         resp = requests.post(url, data=payload or {}, files=files, timeout=60)
     else:
         resp = requests.post(url, json=payload or {}, timeout=30)
-    resp.raise_for_status()
-    data = resp.json()
-    if not data.get("ok"):
-        raise RuntimeError(f"Erro Telegram ({method}): {data}")
+
+    try:
+        data = resp.json()
+    except ValueError:
+        data = {"ok": False, "description": resp.text[:300]}
+
+    if not resp.ok or not data.get("ok"):
+        desc = data.get("description") or resp.text[:300]
+        code = data.get("error_code") or resp.status_code
+        raise RuntimeError(f"Telegram {method} falhou (HTTP {code}): {desc}")
+
     return data["result"]
 
 
-def verify_bot_token() -> None:
+def verify_telegram_access() -> None:
+    global ARCHIVE_AVAILABLE
+
     me = tg_post("getMe")
-    log.info("Bot Telegram autenticado: @%s (id=%s)", me.get("username"), me.get("id"))
+    bot_user = me.get("username")
+    log.info("Bot Telegram autenticado: @%s (id=%s)", bot_user, me.get("id"))
+
+    # Validar acesso ao chat principal antes de gastar créditos na Apify
+    try:
+        chat = tg_post("getChat", {"chat_id": CHAT_ID})
+        log.info(
+            "Chat principal acessível: tipo=%s | titulo/nome=%s",
+            chat.get("type"),
+            chat.get("title") or chat.get("first_name") or "OK",
+        )
+    except Exception as exc:
+        log.error(
+            "Chat principal (TELEGRAM_CHAT_ID) inacessível para @%s: %s",
+            bot_user,
+            exc,
+        )
+        log.error(
+            "DICA: Abre @%s no Telegram e envia /start (ou confirma se o bot é membro/admin do grupo/canal). "
+            "No VintedClearance.yml, usa TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_USER_ID }} para chat privado.",
+            bot_user,
+        )
+        if not DRY_RUN:
+            sys.exit(1)
+
+    # Validar acesso ao canal de arquivo de fotos
+    if ARCHIVE_CHAT_ID != CHAT_ID:
+        try:
+            arch = tg_post("getChat", {"chat_id": ARCHIVE_CHAT_ID})
+            log.info(
+                "Canal de arquivo acessível: tipo=%s | titulo=%s",
+                arch.get("type"),
+                arch.get("title") or arch.get("first_name") or "OK",
+            )
+        except Exception as exc:
+            ARCHIVE_AVAILABLE = False
+            log.warning(
+                "Canal de arquivo (TELEGRAM_ARCHIVE_CHAT_ID) inacessível (%s). "
+                "O backup de fotos será ignorado nesta execução — adiciona @%s como admin do canal "
+                "e confirma o prefixo -100 no ID.",
+                exc,
+                bot_user,
+            )
 
 
 def send_message(
@@ -184,35 +238,58 @@ def answer_callback_silent(callback_query_id: str, text: str) -> None:
         pass
 
 
+def normalize_to_jpeg(raw_bytes: bytes) -> bytes:
+    """Converte WebP/PNG/outros formatos da CDN da Vinted para JPEG padrão aceite pelo Telegram."""
+    with Image.open(io.BytesIO(raw_bytes)) as img:
+        rgb = img.convert("RGB")
+        # Telegram rejeita fotos muito grandes ou com dimensões somadas > 10000 px
+        rgb.thumbnail((2048, 2048))
+        out = io.BytesIO()
+        rgb.save(out, format="JPEG", quality=90, optimize=True)
+        return out.getvalue()
+
+
 def archive_photos_to_telegram(
     image_urls: list[str], internal_id: str, title: str
 ) -> list[str]:
-    """Descarrega fotos da Vinted e guarda-as num canal privado, devolvendo os file_ids."""
-    if DRY_RUN or not image_urls:
+    """Descarrega fotos da Vinted, converte para JPEG e guarda no canal de arquivo."""
+    global ARCHIVE_AVAILABLE
+    if DRY_RUN or not image_urls or not ARCHIVE_AVAILABLE:
         return []
+
     file_ids: list[str] = []
     subset = image_urls[:10]
     for idx, url in enumerate(subset, start=1):
         try:
             r = requests.get(url, headers=HTTP_HEADERS, timeout=25)
             r.raise_for_status()
+            jpeg_bytes = normalize_to_jpeg(r.content)
             payload = {
                 "chat_id": str(ARCHIVE_CHAT_ID),
                 "caption": f"#{internal_id} ({idx}/{len(subset)}) {title[:80]}",
                 "disable_notification": "true",
             }
             files = {
-                "photo": (f"orig_{internal_id}_{idx:02d}.jpg", r.content, "image/jpeg")
+                "photo": (f"orig_{internal_id}_{idx:02d}.jpg", jpeg_bytes, "image/jpeg")
             }
             res = tg_post("sendPhoto", payload=payload, files=files)
             photos = res.get("photo", [])
             if photos:
-                # O último elemento tem a resolução máxima
                 file_ids.append(photos[-1]["file_id"])
         except Exception as exc:
+            msg = str(exc)
             log.warning(
-                "Falha ao arquivar foto %d do artigo #%s: %s", idx, internal_id, exc
+                "Falha ao arquivar foto %d do artigo #%s: %s", idx, internal_id, msg
             )
+            if any(
+                k in msg.lower()
+                for k in ("chat not found", "forbidden", "not enough rights", "kicked")
+            ):
+                ARCHIVE_AVAILABLE = False
+                log.warning(
+                    "Arquivo de fotos desativado para o resto desta execução devido a erro de acesso ao chat."
+                )
+                break
     return file_ids
 
 
@@ -275,7 +352,6 @@ def process_images_in_memory(
             )
 
             out = io.BytesIO()
-            # Gravar novo JPEG sem bloco EXIF altera o hash binário e percetual
             cropped.save(out, format="JPEG", quality=92, optimize=True)
             processed.append(out.getvalue())
     return processed
@@ -574,13 +650,11 @@ def extract_image_urls(raw_item: dict[str, Any]) -> list[str]:
             u = single.get("full_size_url") or single.get("url")
             if u:
                 urls.append(u)
-    # Remove duplicados preservando ordem
     return list(dict.fromkeys(urls))
 
 
 def fetch_wardrobe_from_apify() -> list[dict[str, Any]]:
     endpoint = f"https://api.apify.com/v2/acts/{APIFY_ACTOR_ID}/run-sync-get-dataset-items"
-    # Payload compatível com a maioria dos scrapers de Vinted na Apify
     actor_input = {
         "urls": [VINTED_PROFILE_URL],
         "startUrls": [{"url": VINTED_PROFILE_URL}],
@@ -655,7 +729,6 @@ def reconcile_state(
     items = state["items"]
     active_items = {k: v for k, v in items.items() if v["status"] == "ACTIVE"}
 
-    # Circuit breaker contra falhas ou bloqueio temporário do scraper
     if len(active_items) >= 3 and len(scraped) < len(active_items) * (
         1.0 - CIRCUIT_BREAKER_DROP_RATIO
     ):
@@ -676,7 +749,6 @@ def reconcile_state(
     matched_relists: list[str] = []
     marked_sold: list[str] = []
 
-    # 1. Atualizar artigos existentes ou detetar desaparecidos
     for internal_id, item in list(active_items.items()):
         vid = item.get("vinted_id")
         if vid in scraped_by_vid:
@@ -704,7 +776,6 @@ def reconcile_state(
             )
             marked_sold.append(internal_id)
 
-    # 2. Processar IDs novos: emparelhar com AWAITING_RELIST ou criar novo registo
     awaiting = {
         k: v for k, v in items.items() if v["status"] == "AWAITING_RELIST"
     }
@@ -809,7 +880,6 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
         last_act = parse_iso(item.get("last_action_at"))
         days_since_action = (now - last_act).days if last_act else 999
 
-        # Regra 1: Saída para Lote (sem liquidez individual)
         if (price <= min_p and cycles >= 2) or (price < 8.0 and days_active >= 14):
             bundle_flags.append(
                 {
@@ -820,7 +890,6 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
             )
             continue
 
-        # Regra 2: Redução de preço (4-6 dias com >= 3 favoritos)
         if (
             4 <= days_active <= 6
             and favs >= 3
@@ -839,7 +908,6 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
                 )
             continue
 
-        # Regra 3: Candidatos a republicação
         if (5 <= days_active <= 7 and favs < 3) or days_active >= 10:
             suggested = max(min_p, round(price * 0.95, 0)) if price > min_p else price
             relist_candidates.append(
@@ -852,7 +920,6 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
                 }
             )
 
-    # Prioridade: maior valor primeiro, depois mais tempo parado
     relist_candidates.sort(
         key=lambda x: (-float(x["item"]["current_price"]), x["item"]["listed_at"])
     )
@@ -937,7 +1004,6 @@ def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
         summary += f"\n• Vendidos detetados: <b>{len(report['marked_sold'])}</b>"
     send_message(summary)
 
-    # 1. Pacotes de Redução de Preço
     for d in drops:
         iid = d["internal_id"]
         item = d["item"]
@@ -963,7 +1029,6 @@ def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
         }
         send_message(text, reply_markup=kb)
 
-    # 2. Pacotes de Republicação (Álbum tratado + Bloco copiar num toque)
     for idx, r in enumerate(relists, start=1):
         iid = r["internal_id"]
         item = r["item"]
@@ -1017,7 +1082,6 @@ def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
         }
         send_message(text, reply_markup=kb)
 
-    # 3. Alertas de Saída para Lote
     for b in bundles:
         iid = b["internal_id"]
         item = b["item"]
@@ -1042,7 +1106,7 @@ def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
 # 9. ORQUESTRAÇÃO PRINCIPAL
 # =============================================================================
 def main() -> None:
-    verify_bot_token()
+    verify_telegram_access()
     state = load_state()
 
     # Passo 1: Ler sempre primeiro os cliques e comandos acumulados no Telegram
