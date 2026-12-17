@@ -721,3 +721,38 @@
 21:16:16 | INFO | [Descontos AINANAS] Sem novas publicações.
 21:16:16 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:16:16 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-17 21:20:42 WET (#50160381301) =====
+21:20:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:20:42 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:20:42 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:20:42 | INFO | [PortugalGeek] Sem novas publicações.
+21:20:42 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:20:42 | INFO | [Descontos AINANAS] Ignorado (filtro local): descontosAinanas/183090
+21:20:43 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0C89RB991): descontosAinanas/183091
+21:20:43 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183092 (ASIN=B096VTNT6W, modelo=gemini-3.5-flash-lite)...
+21:20:53 | INFO | Pesquisa web [tinysearch] 'Exaustor de parede Comfee 400m3/h 60cm com iluminação LED 3 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [620 hoje, 4627 mês]
+21:21:00 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (66.06 EUR vs mediana 93.5 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:21:00 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183093 (ASIN=B0828L4H1P, modelo=gemini-3.5-flash-lite)...
+21:21:03 | INFO | Pesquisa web [tinysearch] 'Carregador inteligente NOCO Genius1 1A para baterias de 6V e preço Portugal Espanha' -> 3 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [621 hoje, 4628 mês]
+21:21:03 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:21:03 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:21:09 | INFO | Pesquisa web [ddgs] 'Carregador inteligente NOCO Genius1 1A para baterias de 6V e preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [93 hoje, 554 mês]
+21:21:20 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): NOCO Genius1 Carregador Inteligente 1A (6V e 12V) — O preço promocional de 39,63€ representa um desconto real de cerca de 13% face à mediana de mercado de 45,72€, ficando abaixo do limiar de 30% exigido para ser considerado imperdível.
+21:21:21 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GSVFJ91R): descontosAinanas/183094
+21:21:22 | INFO | [Descontos AINANAS] Cooldown avaliação levantado por baixa de preço (asin:B0CB6XGHS3: 16.84 -> 0.89 EUR): descontosAinanas/183095
+21:21:22 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183095 (ASIN=B0CB6XGHS3, modelo=gemini-3.5-flash-lite)...
+21:21:29 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [307/900 hoje, 1749 mês]
+21:21:29 | INFO | Pesquisa web [tinysearch] 'Amaciador Wella Professionals Invigo Nutri-Enrich 1L nutre e suaviza o preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [622 hoje, 4629 mês]
+21:21:40 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Wella Professionals Invigo Nutri-Enrich Amaciador 1L — Apesar do preço atrativo de 13,29€ para a embalagem de 1L com Subscreva e Poupe, a evidência de pesquisa não apresenta pelo menos dois retalhistas independentes para o mesmo formato exato de 1L para validação cruzada rigorosa.
+21:21:40 | INFO | [Descontos AINANAS] Ignorado (filtro local): descontosAinanas/183096
+21:21:41 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:21:41 | INFO | [Chollometro] Sem novas publicações.
+21:21:42 | INFO | Pesquisa reviews [tinysearch] 'Exaustor de parede Comfee 400m³/h, 60cm review pros cons problemas' -> 10 resultado(s) [623 hoje, 4630 mês]
+21:21:42 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:21:42 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:21:42 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:21:42 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+21:22:18 | WARNING | Timeout/erro em OpenRouter (z-ai/glm-5.3:free: Limite absoluto de 35s excedido durante leitura (36.6s)) — failover imediato.
+21:22:18 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+21:22:22 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Exaustor de parede Comfee 400m³/h, 60cm (1 unidade) — Rejeitado: a única referência de retalhista real (Euronics 78,02€) corresponde ao modelo CONFORTEC CF73P60X, não ao Comfee anunciado; a referência Kuantokusta (108,97€) é um Midea diferente. Sem fontes independentes para o MESMO modelo Comfee, o desconto real não é verificável. A Etapa 1 cometeu erro de matching ao comparar modelos distintos.
