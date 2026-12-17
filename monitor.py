@@ -241,6 +241,25 @@ UNIT_PRICE_TEASER_RE = re.compile(
     r"(?:fica|sai|sale|a|por)\s+(?:por\s+|a\s+)?(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b))",
     re.IGNORECASE,
 )
+AVAILABILITY_NOTICE_RE = re.compile(
+    r"(?:"
+    r"\b(?:dispon[ií]ve(?:l|is)|disponibles?|em\s+stock|en\s+stock)\s+(?:em|en)\s+"
+    r"(?:v[áa]ri[oa]s?|diferentes|m[úu]ltipl[oa]s?|tod[oa]s\s+[oa]s|outros|otros|alguns|algunas)\b|"
+    r"^\s*(?:[^\w\s]*\s*)?(?:v[áa]ri[oa]s?|diferentes|m[úu]ltipl[oa]s?)\s+"
+    r"(?:cores|colores|tamanhos|tallas|modelos|sabores|formatos|op[çc][õo]es|opciones)\b"
+    r")",
+    re.IGNORECASE,
+)
+AVAILABILITY_NOISE_WORDS = frozenset(
+    {
+        "disponivel", "disponiveis", "disponible", "disponibles", "stock",
+        "varios", "varias", "diferentes", "multiplos", "multiplas", "todos", "todas",
+        "outros", "outras", "otros", "otras", "alguns", "algumas", "algunos", "algunas",
+        "cor", "cores", "color", "colores", "tamanho", "tamanhos", "talla", "tallas",
+        "modelo", "modelos", "sabor", "sabores", "formato", "formatos", "opcao", "opcoes",
+        "opcion", "opciones", "e", "y", "em", "en", "os", "as", "o", "a",
+    }
+)
 CLICKBAIT_TEASER_RE = re.compile(
     r"(?:"
     r"\b(?:ele|ela|eles|elas|tu|voc[êe]|vais|vai|v[aã]o|te\s+va\s+a|le\s+va\s+a|les\s+va\s+a)\s+"
@@ -252,8 +271,37 @@ CLICKBAIT_TEASER_RE = re.compile(
     r"\b(?:corre|corram|voa|vuela|v[aã]o\s+voar|antes\s+que\s+esgote|antes\s+que\s+acabe|enquanto\s+h[áa]\s+stock|"
     r"[úu]ltimas?\s+(?:unidades?|horas?)|s[óo]\s+hoje|solo\s+hoy)\b|"
     r"\b(?:pre[çc]o\s+(?:louco|absurdo|de\s+loucos|incr[íi]vel|imbat[íi]vel)|"
-    r"oportunidade\s+[úu]nica|que\s+(?:achado|pre[çc]o|ganga|loucura)|olha\s+(?:isto|este\s+pre[çc]o)|mira\s+esto)\b"
+    r"oportunidade\s+[úu]nica|que\s+(?:achado|pre[çc]o|ganga|loucura)|olha\s+(?:isto|este\s+pre[çc]o)|mira\s+esto)\b|"
+    r"\b(?:d[áa]\s+(?:muito|imenso|tanto|bastante)?\s*jeito|muito\s+[úu]til|vale\s+(?:muito\s+|mesmo\s+)?a\s+pena)\b|"
+    r"\b(?:nem\s+precisava(?:\s+muito)?|n[ãa]o\s+(?:deu|d[áa])\s+para\s+resistir|imposs[íi]vel\s+resistir)\b|"
+    r"\b(?:est[áa]\s+(?:com\s+(?:um\s+)?)?(?:bruto|brutal|excelente|[oó]pt?imo|super|mega)?\s*(?:desconto|pre[çc]o)|est[áa]\s+(?:mesmo\s+|muito\s+)?barat[oa])\b|"
+    r"\b(?:[ée]\s+o\s+(?:frasco|pack|formato|tamanho|modelo)\s+(?:grande|gigante|familiar|xl|xxl))\b|"
+    r"^\s*(?:[^\w\s]*\s*)?(?:bruto|r[áa]pido|uau|wow|aten[çc][ãa]o)[!:\s—–-]+"
     r")",
+    re.IGNORECASE,
+)
+NON_PROMO_MONEY_RE = re.compile(
+    r"(?:"
+    r"(?:\b(?:poupa(?:s|r|n[çc]a)?|poupe|ahorra(?:s|r)?|economiz[ae]|"
+    r"desconto(?:\s+direto)?(?:\s+de)?|descuento(?:\s+directo)?(?:\s+de)?|"
+    r"cup[ãa]o(?:\s+de)?|cup[óo]n(?:\s+de)?|vale(?:\s+de)?|cashback(?:\s+de)?|"
+    r"menos|baixou|baja(?:da)?(?:\s+de)?|redu[çc][ãa]o(?:\s+de)?|"
+    r"portes(?:\s+de)?|env[ií]o(?:\s+de|\s+gr[áa]tis\s+(?:a\s+partir\s+de|acima\s+de|desde))?|"
+    r"a\s+partir\s+de|acima\s+de)\s*[:\-]?\s*|(?<![\w€])[-+]\s*)"
+    r"(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b)"
+    r")|"
+    r"(?:"
+    r"(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b)\s*"
+    r"(?:de\s+)?(?:desconto|descuento|poupan[çc]a|ahorro|cup[ãa]o|cup[óo]n|vale|cashback|portes|env[ií]o|menos)\b"
+    r")",
+    re.IGNORECASE,
+)
+INLINE_UNIT_MONEY_RE = re.compile(
+    r"(?:\d[\d.,]*\s*€|€\s*\d[\d.,]*|\d[\d.,]*\s*eur\b)\s*"
+    r"(?:/|\b(?:por|cada)\b)\s*(?:\d+(?:[.,]\d+)?\s*)?"
+    r"(?:ml|cl|dl|l|g|kg|mg|un\.?|ud\.?|uds\.?|unidade|unidad|pacote|paquete|"
+    r"c[áa]psula|dose|dosis|lavagem|lavado|rolo|rollo|fralda|pa[ñn]al|toalhita|toallita|"
+    r"par|pe[çc]a|pieza|garrafa|botella|lata|frasco|saqueta|sobre)s?\b",
     re.IGNORECASE,
 )
 REJECTION_JUSTIFICATION_RE = re.compile(
@@ -1792,20 +1840,42 @@ def is_unit_price_teaser_line(line: str) -> bool:
     return len(rem_words) < 2
 
 
-def is_clickbait_teaser_line(line: str) -> bool:
+def is_availability_notice_line(line: str) -> bool:
     stripped = unicodedata.normalize("NFKC", line).strip()
     if not stripped or "🔹" in stripped or "🔸" in stripped:
         return False
-    if any(ch.isdigit() for ch in stripped):
+    if not AVAILABILITY_NOTICE_RE.search(stripped):
+        return False
+    remainder = AVAILABILITY_NOTICE_RE.sub(" ", stripped)
+    rem_words = [
+        w
+        for w in _clean_query_line(remainder)
+        if normalize_text(w) not in (AVAILABILITY_NOISE_WORDS | FP_STOPWORDS)
+    ]
+    return len(rem_words) < 2
+
+
+def is_clickbait_teaser_line(line: str) -> bool:
+    stripped = unicodedata.normalize("NFKC", line).strip()
+    if not stripped or "🔹" in stripped or "🔸" in stripped:
         return False
     if not CLICKBAIT_TEASER_RE.search(stripped):
         return False
     remainder = CLICKBAIT_TEASER_RE.sub(" ", stripped)
     cb_noise = FP_STOPWORDS | {
         "isto", "isso", "este", "esta", "aqui", "ja", "mesmo", "muito", "super", "mega",
-        "o", "a", "os", "as", "natal", "navidad", "hoje", "hoy", "ela", "ele", "oferecer",
+        "bruto", "rapido", "o", "a", "os", "as", "e", "y", "mas", "pero", "se", "so", "por",
+        "natal", "navidad", "hoje", "hoy", "ela", "ele", "oferecer", "esta", "sao", "com",
     }
-    rem_words = [w for w in _clean_query_line(remainder) if normalize_text(w) not in cb_noise]
+    rem_words = []
+    for w in _clean_query_line(remainder):
+        nw = normalize_text(w)
+        if not nw or nw in cb_noise or UNIT_OR_YEAR_RE.match(nw):
+            continue
+        rem_words.append(w)
+    # Keep line if a strong non-unit alphanumeric model code remains (e.g. "WH-1000XM5")
+    if any(any(ch.isdigit() for ch in w) for w in rem_words):
+        return False
     return len(rem_words) < 2
 
 
@@ -1817,9 +1887,19 @@ def is_non_product_line(line: str) -> bool:
         return True
     if "🔹" in stripped or "🔸" in stripped:
         after_marker = re.split(r"[🔹🔸]", stripped, maxsplit=1)[1].strip()
-        if after_marker and not INFO_NOTICE_LINE_RE.search(after_marker):
-            return False
+        if not after_marker:
+            return True
+        if (
+            INFO_NOTICE_LINE_RE.search(after_marker)
+            or is_availability_notice_line(after_marker)
+            or is_clickbait_teaser_line(after_marker)
+            or is_unit_price_teaser_line(after_marker)
+        ):
+            return True
+        return False
     if INFO_NOTICE_LINE_RE.search(stripped):
+        return True
+    if is_availability_notice_line(stripped):
         return True
     if is_clickbait_teaser_line(stripped):
         return True
@@ -1953,16 +2033,22 @@ def extract_promo_price_eur(text: str) -> float | None:
         ln for ln in text.splitlines() if ln.strip() and not is_unit_price_teaser_line(ln)
     ]
     source_text = "\n".join(non_teaser_lines) if non_teaser_lines else text
+    cleaned_text = INLINE_UNIT_MONEY_RE.sub(" ", source_text)
+    cleaned_text = NON_PROMO_MONEY_RE.sub(" ", cleaned_text)
+
     prices: list[float] = []
-    for m in PRICE_RE.findall(source_text):
+    for m in PRICE_RE.findall(cleaned_text):
         num = to_float(m, -1.0)
         if 0.5 <= num < 50000:
             prices.append(round(num, 2))
-    if not prices and source_text != text:
-        for m in PRICE_RE.findall(text):
-            num = to_float(m, -1.0)
-            if 0.5 <= num < 50000:
-                prices.append(round(num, 2))
+    if not prices:
+        for fallback_txt in (source_text, text):
+            for m in PRICE_RE.findall(fallback_txt):
+                num = to_float(m, -1.0)
+                if 0.5 <= num < 50000:
+                    prices.append(round(num, 2))
+            if prices:
+                break
     return min(prices) if prices else None
 
 
@@ -2910,9 +2996,25 @@ def has_strong_signal(text: str, cfg: dict) -> bool:
     return False
 
 
+SHORTENER_TRACKING_PARAMS = frozenset(
+    {"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid", "ref"}
+)
+
+
 def is_non_product_url_key(key: str) -> bool:
-    low = f"{key.lower().rstrip('/')}/"
-    return any(seg in low for seg in NON_PRODUCT_URL_SEGMENTS)
+    s = str(key or "").strip()
+    low = f"{s.lower().rstrip('/')}/"
+    if any(seg in low for seg in NON_PRODUCT_URL_SEGMENTS):
+        return True
+    if s.lower().startswith("url:") and "?" not in s:
+        rest = s[4:]
+        host, _, path = rest.partition("/")
+        host_low = host.lower()
+        if any(dom in host_low for dom in SHORTENER_DOMAINS):
+            leaf = path.strip("/").split("/")[-1] if path.strip("/") else ""
+            if not leaf or (len(leaf) <= 4 and not any(ch.isdigit() for ch in leaf)):
+                return True
+    return False
 
 
 def extract_asin(url: str) -> str | None:
@@ -3027,6 +3129,17 @@ def make_cooldown_key(final_url: str, asin: str | None) -> str | None:
         return None
     if is_non_product_url_key(path):
         return None
+    if _is_shortener_url(final_url):
+        qs_pairs = [
+            f"{k}={v[0]}"
+            for k, v in sorted(parse_qs(parsed.query).items())
+            if k.lower() not in SHORTENER_TRACKING_PARAMS and v and str(v[0]).strip()
+        ]
+        if qs_pairs:
+            return f"url:{host}{path}?{'&'.join(qs_pairs)}"
+        leaf = path.strip("/").split("/")[-1]
+        if len(leaf) <= 4 and not any(ch.isdigit() for ch in leaf):
+            return None
     return f"url:{host}{path}"
 
 
@@ -6252,6 +6365,8 @@ def _call_openai_compat_verifier_text(
     raw_low = raw_model.lower()
     if prov == "groq" and "gpt-oss" in raw_low and thinking_level.lower() in ("low", "medium", "high"):
         payload["reasoning_effort"] = thinking_level.lower()
+    elif prov == "openrouter" and thinking_level.lower() in ("low", "medium", "high"):
+        payload["reasoning"] = {"effort": thinking_level.lower()}
     elif prov == "nvidia":
         if any(tok in raw_low for tok in ("kimi-k3", "inkling-2")):
             effort = thinking_level.lower() if thinking_level.lower() in ("low", "medium", "high") else "low"
