@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182480",
     "descontosAinanas/182481",
     "descontosAinanas/182483",
     "descontosAinanas/182484",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/289300",
     "chollometro/90847",
     "chollometro/90848",
-    "bilbiamtengarsada/289301"
+    "bilbiamtengarsada/289301",
+    "bilbiamtengarsada/289302"
   ],
   "alerted_items": {
     "url:portugalgeek.com/rBUG7L": {
@@ -4442,6 +4442,10 @@
     "asin:B0BY5FCFSL": {
       "ts": 1797537999,
       "price": 8.12
+    },
+    "asin:B08XY17VK7": {
+      "ts": 1797538549,
+      "price": 17.61
     }
   },
   "evaluated_fingerprints": [
@@ -12634,6 +12638,25 @@
       "ts": 1797537999.3009021,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289300"
+    },
+    {
+      "tokens": [
+        "tefal",
+        "primary",
+        "frigideira",
+        "aco",
+        "inoxidavel",
+        "revestimento",
+        "antiaderente",
+        "20",
+        "cm"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 17.61,
+      "ts": 1797538549.9993207,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289302"
     }
   ],
   "pending_verify": {},
@@ -16002,7 +16025,7 @@
       "2026-12-14": 828,
       "2026-12-15": 577,
       "2026-12-16": 690,
-      "2026-12-17": 590
+      "2026-12-17": 591
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26911,24 +26934,18 @@
         "p": 8.12,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B08XY17VK7": [
+      {
+        "ts": 1797538549,
+        "p": 17.61,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797536383,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183068",
-      "produto": "Google Pixel 11 256GB e Pixel Buds 2a (Pack de 2 produtos)",
-      "promo": 812.21,
-      "market": 831.0,
-      "disc": 2,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 812,21€ alinha-se com os valores praticados por retalhistas independentes para o smartphone isolado, não atingindo os critérios de desco…",
-      "url": "https://www.amazon.es/dp/B0HBNL7XNS"
-    },
     {
       "ts": 1797536420,
       "channel": "Descontos AINANAS",
@@ -27110,6 +27127,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto anunciado de 50%, não existem fontes externas ou histórico de preços verificáveis na evidência para confirmar o valor de mercado habitual.",
       "url": "https://www.amazon.es/dp/B0H33RBCZN"
+    },
+    {
+      "ts": 1797538549,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289302",
+      "produto": "Tefal Primary Frigideira em aço inoxidável com revestimento antiaderente 20 cm (1 unidade)",
+      "promo": 17.61,
+      "market": 21.5,
+      "disc": 18,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 17,61 € apresenta um desconto real de 18% face ao preço praticado no mercado nacional para o mesmo modelo de 20 cm, ficando abaixo do li…",
+      "url": "https://www.amazon.es/dp/B08XY17VK7"
     }
   ],
   "stage1_usage": {
@@ -27455,7 +27485,8 @@
       1797537774.8710427,
       1797537942.9447012,
       1797537956.6816988,
-      1797537999.3008635
+      1797537999.3008635,
+      1797538549.999273
     ],
     "gemini-3.1-flash-lite": [
       1797499927.0496676,
@@ -27496,8 +27527,8 @@
         "published": 54
       },
       "2026-12-17": {
-        "seen": 279,
-        "evaluated": 154,
+        "seen": 280,
+        "evaluated": 155,
         "published": 69
       }
     },
