@@ -6567,6 +6567,7 @@ def verify_deals_with_pool(
             had_transient = True
             disabled_verifiers.add(model_name)
         elif err_kind == "transient":
+            ts_list.pop()
             had_transient = True
             disabled_verifiers.add(model_name)
         else:
@@ -7629,7 +7630,7 @@ def _call_fast_json_llm(
                 if parsed:
                     return parsed, model_name
                 continue
-            if err_kind in ("bad_model", "daily_exhausted", "quota_blocked", "server_unavailable"):
+            if err_kind in ("bad_model", "daily_exhausted", "quota_blocked", "server_unavailable", "transient"):
                 ts_list.pop()
             if err_kind == "daily_exhausted" and not is_model_blocked(exhausted, model_name):
                 record_model_quota_block(state, model_name, "rpd")
