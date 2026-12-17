@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287917",
     "bilbiamtengarsada/287918",
     "descontosAinanas/182327",
     "descontosAinanas/182328",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/289020",
     "descontosAinanas/182927",
     "descontosAinanas/182928",
-    "descontosAinanas/182929"
+    "descontosAinanas/182929",
+    "descontosAinanas/182930"
   ],
   "alerted_items": {
     "asin:B0CKSS3Q7M": {
@@ -3973,8 +3973,8 @@
       "price": 124.0
     },
     "asin:B0FT4G2JFM": {
-      "ts": 1797443459,
-      "price": 9.91
+      "ts": 1797467471,
+      "price": 9.39
     },
     "asin:B07DFBWSJX": {
       "ts": 1797443488,
@@ -12630,6 +12630,28 @@
       "ts": 1797466910.6274002,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182929"
+    },
+    {
+      "tokens": [
+        "pack",
+        "pastas",
+        "dentifricas",
+        "colgate",
+        "max",
+        "white",
+        "cristais",
+        "refrescantes",
+        "75ml",
+        "fluor"
+      ],
+      "codes": [
+        "75ml"
+      ],
+      "strong_codes": [],
+      "price": 9.39,
+      "ts": 1797467471.2477896,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182930"
     }
   ],
   "pending_verify": {},
@@ -12675,7 +12697,9 @@
     "gemini-3-flash": [],
     "groq:openai/gpt-oss-120b": [],
     "groq:llama-3.3-70b-versatile": [],
-    "groq:qwen/qwen3.8-27b": [],
+    "groq:qwen/qwen3.8-27b": [
+      1797467474.1311762
+    ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
     "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": [],
@@ -15648,7 +15672,7 @@
       "2026-12-14": 828,
       "2026-12-15": 577,
       "2026-12-16": 690,
-      "2026-12-17": 2
+      "2026-12-17": 4
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25847,6 +25871,11 @@
         "ts": 1797443459,
         "p": 9.91,
         "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1797467471,
+        "p": 9.39,
+        "ch": "Descontos AINANAS"
       }
     ],
     "asin:B07DFBWSJX": [
@@ -26550,19 +26579,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1797457576,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305416",
-      "produto": "WOLFANG GA420 Câmara desportiva 4K",
-      "promo": 86.04,
-      "market": 117.06,
-      "disc": 26,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 86,04€ compara com um preço de referência na ordem dos 117,06€, resultando num desconto real inferior a 30% e sem o número exigido de re…",
-      "url": "https://portugalgeek.com/MZx9GZ"
-    },
-    {
       "ts": 1797457586,
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/305417",
@@ -26743,6 +26759,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 24.20€ para 48 saquetas apresenta um desconto real de 30% face ao preço de mercado de referência de 34.80€. [Bloqueado Python: mediana r…",
       "url": "https://www.amazon.es/dp/B08YJBYNPP"
+    },
+    {
+      "ts": 1797467475,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182930",
+      "produto": "Colgate Max White Cristais Refrescantes, Pack de 6 x 75ml",
+      "promo": 9.39,
+      "market": 12.96,
+      "disc": 28,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 9,39€ representa um desconto real de 28% face ao preço de mercado validado no Continente (12,96€), não atingindo o limiar de 30% para se…",
+      "url": "https://www.amazon.es/dp/B0FT4G2JFM"
     }
   ],
   "stage1_usage": {
@@ -27095,7 +27124,8 @@
       1797462690.9466815,
       1797462955.1308362,
       1797465671.4654546,
-      1797466910.6273558
+      1797466910.6273558,
+      1797467471.2477424
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27199,8 +27229,8 @@
         "published": 40
       },
       "2026-12-17": {
-        "seen": 2,
-        "evaluated": 2
+        "seen": 3,
+        "evaluated": 3
       }
     },
     "chollometro": {
