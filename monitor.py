@@ -7588,14 +7588,16 @@ def _call_fast_json_llm(
     usage = state.setdefault("verifier_usage", {})
     exhausted = state.setdefault("exhausted_models", {})
     fallback_set = set(fallback_verifiers)
-    priority_v, standard_v, _fb_v = get_verifier_pools(cfg)
-    ext_candidates = list(dict.fromkeys(list(fallback_verifiers) + list(standard_v) + list(priority_v)))
-    # Prefer fast/generous providers for small auxiliary JSON tasks: Groq -> NVIDIA NIM -> OpenRouter
-    prov_order = {"groq": 0, "nvidia": 1, "openrouter": 2}
-    ext_candidates = [m for m in ext_candidates if is_external_llm_model(m)]
-    ext_candidates.sort(key=lambda m: prov_order.get(get_external_llm_provider(m) or "", 9))
+    priority_v, standard_v, fb_cfg = get_verifier_pools(cfg)
+    # Follow exact configured quality hierarchy: priority -> standard -> fallback
+    ordered_pool = list(
+        dict.fromkeys(
+            list(priority_v) + list(standard_v) + list(fallback_verifiers) + list(fb_cfg)
+        )
+    )
+    ext_candidates = [m for m in ordered_pool if is_external_llm_model(m)]
 
-    def _try_groq() -> tuple[dict | None, str]:
+    def _try_external() -> tuple[dict | None, str]:
         for model_name in ext_candidates:
             if not has_external_llm_key(model_name):
                 continue
@@ -7672,9 +7674,9 @@ def _call_fast_json_llm(
         parsed, m = _try_gemini()
         if parsed:
             return parsed, m
-        return _try_groq()
+        return _try_external()
 
-    parsed, m = _try_groq()
+    parsed, m = _try_external()
     if parsed:
         return parsed, m
     return _try_gemini()
