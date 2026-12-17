@@ -1293,7 +1293,7 @@ def format_provider_usage_badge(provider: str, today_cnt: int, month_cnt: int, c
     return today_part
 
 
-def format_search_sources_label(search_meta: dict | None) -> str:
+def format_search_sources_label(search_meta: dict | None, compact: bool = False) -> str:
     if not isinstance(search_meta, dict):
         return "-"
     sources = search_meta.get("sources") or []
@@ -1303,8 +1303,21 @@ def format_search_sources_label(search_meta: dict | None) -> str:
     parts: list[str] = []
     for src_name in sources:
         badge = str(badges.get(src_name, "")).strip()
+        if compact and badge:
+            badge = badge.split(",", 1)[0].strip()
+            badge = re.sub(r"\s+hoje\b", "", badge, flags=re.IGNORECASE).strip()
         parts.append(f"{src_name} ({badge})" if badge else str(src_name))
     return ", ".join(parts) or "-"
+
+
+def format_compact_audit_status(audit_status: str) -> str:
+    s = str(audit_status or "-").strip()
+    if not s or s == "-":
+        return "-"
+    s = re.sub(r"^Validado\s+em\s+lote\s+por\s+", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"^Validado\s+por\s+", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"\s+hoje\)", ")", s, flags=re.IGNORECASE)
+    return s.strip() or "-"
 
 
 def prune_channel_price_history(
@@ -2048,6 +2061,80 @@ def truncate_utf16(text: str, max_units: int, suffix: str = "…") -> str:
     return "".join(out).rstrip() + suffix
 
 
+_TRAILING_CONNECTOR_RE = re.compile(
+    r"(?:\s+(?:a|o|os|as|e|ou|de|da|do|das|dos|em|na|no|nas|nos|com|por|para|que|um|uma|ao|à|às|aos))+$",
+    re.IGNORECASE,
+)
+
+
+def truncate_smart_utf16(text: str, max_units: int, suffix: str = "…") -> str:
+    """Corta respeitando fim de frase ou fronteira de palavra sem partir palavras a meio."""
+    s = str(text or "").strip()
+    if max_units <= 0 or not s:
+        return ""
+    if utf16_len(s) <= max_units:
+        return s
+
+    # Take raw prefix fitting strictly within max_units
+    prefix_chars: list[str] = []
+    used = 0
+    for ch in s:
+        ch_units = 2 if ord(ch) > 0xFFFF else 1
+        if used + ch_units > max_units:
+            break
+        prefix_chars.append(ch)
+        used += ch_units
+    prefix = "".join(prefix_chars)
+
+    # 1. Prefer a complete sentence boundary (., !, ?) when it preserves >= 55% of the budget
+    min_sentence_units = max(40, int(max_units * 0.55))
+    best_sent = ""
+    for m in re.finditer(r"[.!?](?=\s|$)", prefix):
+        end_idx = m.end()
+        if m.group(0) == ".":
+            prev_ch = prefix[m.start() - 1] if m.start() > 0 else ""
+            next_ch = s[end_idx] if end_idx < len(s) else ""
+            # Avoid cutting inside decimals (12.71) or short abbreviations (un., ex.)
+            if prev_ch.isdigit() and next_ch.isdigit():
+                continue
+            prev_word = re.search(r"([A-Za-zÀ-ÿ]+)\.$", prefix[:end_idx])
+            if prev_word and prev_word.group(1).lower() in ("un", "ex", "min", "max", "approx", "aprox", "p", "n", "vs"):
+                continue
+        cand = prefix[:end_idx].rstrip()
+        if utf16_len(cand) >= min_sentence_units:
+            best_sent = cand
+    if best_sent:
+        return best_sent
+
+    # 2. Fall back to last word boundary within (max_units - suffix_len)
+    suffix_units = utf16_len(suffix)
+    limit = max(0, max_units - suffix_units)
+    word_chars: list[str] = []
+    used_w = 0
+    for ch in s:
+        ch_units = 2 if ord(ch) > 0xFFFF else 1
+        if used_w + ch_units > limit:
+            break
+        word_chars.append(ch)
+        used_w += ch_units
+    raw_cut = "".join(word_chars)
+
+    # If the very next char in s is already whitespace, we didn't split a word
+    next_idx = len(raw_cut)
+    if next_idx < len(s) and not s[next_idx].isspace():
+        last_sp = max(raw_cut.rfind(" "), raw_cut.rfind("\n"))
+        if last_sp >= max(10, int(len(raw_cut) * 0.45)):
+            raw_cut = raw_cut[:last_sp]
+
+    cleaned = raw_cut.rstrip(" ,;:-–—(/")
+    trimmed = _TRAILING_CONNECTOR_RE.sub("", cleaned).rstrip(" ,;:-–—(/")
+    if trimmed and utf16_len(trimmed) >= max(20, int(limit * 0.45)):
+        cleaned = trimmed
+    if not cleaned:
+        return truncate_utf16(s, max_units, suffix=suffix)
+    return cleaned + suffix
+
+
 def get_run_url() -> str:
     gh_server = os.environ.get("GITHUB_SERVER_URL", "").rstrip("/")
     gh_repo = os.environ.get("GITHUB_REPOSITORY", "").strip("/")
@@ -2410,7 +2497,10 @@ def parse_own_approved_channel_alert(msg: dict, raw_text: str) -> dict | None:
 
     has_promo = any(re.match(r"^Promo\s*:", ln, re.IGNORECASE) for ln in non_empty)
     has_origem = any(re.match(r"^Origem\s*:", ln, re.IGNORECASE) for ln in non_empty)
-    has_audit_footer = any(("Etapa 1:" in ln or "Auditoria:" in ln or "Publicação original:" in ln) for ln in non_empty)
+    has_audit_footer = any(
+        ("Etapa 1:" in ln or "Auditoria:" in ln or "E1:" in ln or "Aud:" in ln or "Publicação original:" in ln)
+        for ln in non_empty
+    )
     if not (from_own_channel or (has_promo and has_origem and has_audit_footer)):
         return None
 
@@ -2458,8 +2548,8 @@ def parse_own_approved_channel_alert(msg: dict, raw_text: str) -> dict | None:
         elif re.match(r"^(?:Lojas\s+pesquisadas|Hist[óo]rico\s+canais|Mais\s+barato\s+na\s+Amazon\s+EU|Publica[çc][ãa]o\s+original)\s*:", ln, re.IGNORECASE):
             continue
         elif re.match(r"^Pesquisa\s*:", ln, re.IGNORECASE):
-            m_s1 = re.search(r"Etapa\s*1\s*:\s*([^|]+)", ln, re.IGNORECASE)
-            m_au = re.search(r"Auditoria\s*:\s*(.+)$", ln, re.IGNORECASE)
+            m_s1 = re.search(r"(?:Etapa\s*1|E1)\s*:\s*([^|]+)", ln, re.IGNORECASE)
+            m_au = re.search(r"(?:Auditoria|Aud)\s*:\s*(.+)$", ln, re.IGNORECASE)
             if m_s1:
                 orig_stage1 = m_s1.group(1).strip()
             if m_au:
@@ -6517,30 +6607,30 @@ def format_deal_telegram_html(
     amazon_eu_alt: dict | None = None,
 ) -> str:
     esc = html.escape
-    max_units = 990 if has_photo else 3900
+    max_units = 1015 if has_photo else 3900
 
-    produto = truncate_utf16(
+    produto = truncate_smart_utf16(
         str(verdict.get("produto") or "Oferta").strip(),
         140 if has_photo else 240,
     )
     promo = to_float(verdict.get("preco_promo_eur"), 0.0)
     mkt = to_float(verdict.get("preco_mercado_habitual_eur"), 0.0)
     conf = str(verdict.get("confianca", "alta")).strip().lower() or "alta"
-    cond = truncate_utf16(
+    cond = truncate_smart_utf16(
         str(verdict.get("condicoes") or "Nenhuma").strip(),
         120 if has_photo else 240,
     )
-    fontes = truncate_utf16(
+    fontes = truncate_smart_utf16(
         str(verdict.get("fontes") or "").strip(),
-        200 if has_photo else 320,
+        220 if has_photo else 320,
     )
-    qualidade = truncate_utf16(
+    qualidade = truncate_smart_utf16(
         format_quality_value_text(verdict),
-        150 if has_photo else 240,
+        180 if has_photo else 240,
     )
-    just = truncate_utf16(
+    just = truncate_smart_utf16(
         str(verdict.get("justificacao") or "").strip(),
-        300 if has_photo else 600,
+        450 if has_photo else 600,
     )
     hist_tag = " | Mínimo histórico" if verdict.get("minimo_historico_real") else ""
 
@@ -6563,18 +6653,23 @@ def format_deal_telegram_html(
             f"(<b>-{esc(disc_s)}%</b> / poupas {esc(poup_s)} €){esc(hist_tag)}"
         )
 
-    sources_used = format_search_sources_label(search_meta)
+    sources_used = format_search_sources_label(search_meta, compact=has_photo)
     store_links = get_store_links(search_meta, max_links=5)
-    ch_hist = truncate_utf16(str(channel_history_summary or "").strip(), 110 if has_photo else 180)
+    ch_hist = truncate_smart_utf16(str(channel_history_summary or "").strip(), 110 if has_photo else 180)
     s1_label = (stage1_model or "-").strip()
-    audit_label = truncate_utf16((audit_status or "-").strip(), 110)
-    footer_plain = f"Pesquisa: {sources_used} | Etapa 1: {s1_label} | Auditoria: {audit_label}"
+    if has_photo:
+        audit_label = truncate_utf16(format_compact_audit_status(audit_status), 75)
+        footer_plain = f"Pesquisa: {sources_used} | E1: {s1_label} | Aud: {audit_label}"
+    else:
+        audit_label = truncate_utf16((audit_status or "-").strip(), 110)
+        footer_plain = f"Pesquisa: {sources_used} | Etapa 1: {s1_label} | Auditoria: {audit_label}"
     footer_html = f"<i>{esc(footer_plain)}</i>"
 
     eu_alt_plain, eu_alt_html = format_amazon_eu_alt_parts(amazon_eu_alt)
     norm_tg_url = normalize_http_url(tg_url)
-    has_tg_link = _valid_http_url(norm_tg_url)
-    tg_link_text = norm_tg_url.removeprefix("https://").removeprefix("http://") if has_tg_link else ""
+    # In photo captions, omit the redundant "Publicação original:" text line since the "Ver post" button already links to tg_url
+    show_tg_link_line = (not has_photo) and _valid_http_url(norm_tg_url)
+    tg_link_text = norm_tg_url.removeprefix("https://").removeprefix("http://") if show_tg_link_line else ""
 
     def _build_plain(p: str, c: str, f: str, links: list[dict], eu_p: str, h: str, q: str, j: str) -> str:
         pl = [
@@ -6594,31 +6689,33 @@ def format_deal_telegram_html(
             pl.append(f"Qualidade/preço: {q}")
         if j:
             pl.extend(["", j])
-        if has_tg_link:
+        if show_tg_link_line:
             pl.extend(["", f"Publicação original: {tg_link_text}"])
         pl.extend(["", footer_plain])
         return "\n".join(pl)
 
-    # Fit strictly inside Telegram UTF-16 visible length limit without cutting HTML tags
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) > max_units and just:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) - max_units
-        just = truncate_utf16(just, max(60, utf16_len(just) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) > max_units and qualidade:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) - max_units
-        qualidade = truncate_utf16(qualidade, max(40, utf16_len(qualidade) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) > max_units and fontes:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) - max_units
-        fontes = truncate_utf16(fontes, max(40, utf16_len(fontes) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) > max_units and cond:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) - max_units
-        cond = truncate_utf16(cond, max(20, utf16_len(cond) - overflow))
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) > max_units and ch_hist:
+    # Fit strictly inside Telegram UTF-16 visible length limit without cutting HTML tags or splitting words
+    def _overflow() -> int:
+        return utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) - max_units
+
+    if _overflow() > 0 and just:
+        just = truncate_smart_utf16(just, max(120, utf16_len(just) - _overflow()))
+    if _overflow() > 0 and qualidade:
+        qualidade = truncate_smart_utf16(qualidade, max(60, utf16_len(qualidade) - _overflow()))
+    if _overflow() > 0 and fontes:
+        fontes = truncate_smart_utf16(fontes, max(60, utf16_len(fontes) - _overflow()))
+    if _overflow() > 0 and cond:
+        cond = truncate_smart_utf16(cond, max(25, utf16_len(cond) - _overflow()))
+    if _overflow() > 0 and ch_hist:
         ch_hist = ""
-    while store_links and utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) > max_units:
+    while store_links and _overflow() > 0:
         store_links.pop()
-    if utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) > max_units and just:
-        overflow = utf16_len(_build_plain(produto, cond, fontes, store_links, eu_alt_plain, ch_hist, qualidade, just)) - max_units
-        just = truncate_utf16(just, max(0, utf16_len(just) - overflow))
+    if _overflow() > 0 and just:
+        just = truncate_smart_utf16(just, max(0, utf16_len(just) - _overflow()))
+    if _overflow() > 0 and qualidade:
+        qualidade = truncate_smart_utf16(qualidade, max(0, utf16_len(qualidade) - _overflow()))
+    if _overflow() > 0 and fontes:
+        fontes = truncate_smart_utf16(fontes, max(0, utf16_len(fontes) - _overflow()))
 
     lines = [
         f"✅ <b>COMPENSA</b> — <b>{esc(produto)}</b>",
@@ -6641,7 +6738,7 @@ def format_deal_telegram_html(
         lines.append(f"<b>Qualidade/preço:</b> {esc(qualidade)}")
     if just:
         lines.extend(["", esc(just)])
-    if has_tg_link:
+    if show_tg_link_line:
         lines.extend(
             ["", f'<b>Publicação original:</b> <a href="{esc(norm_tg_url, quote=True)}">{esc(tg_link_text)}</a>']
         )
