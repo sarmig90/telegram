@@ -12,7 +12,6 @@
     "gemini-3.8-flash",
     "gemini-3.6-flash",
     "openrouter:z-ai/glm-5.3:free",
-    "nvidia:thinkingmachines/inkling-2-small",
     "nvidia:qwen/qwen4-35b-a3b"
   ],
   "fallback_verifiers": [
@@ -23,9 +22,9 @@
     "openrouter:openrouter/free"
   ],
   "verifier_thinking_level": "LOW",
-  "nvidia_enable_thinking": true,
-  "nvidia_timeout_seconds": 55,
-  "openrouter_timeout_seconds": 55,
+  "nvidia_enable_thinking": false,
+  "nvidia_timeout_seconds": 35,
+  "openrouter_timeout_seconds": 35,
   "gemini_timeout_seconds": 45,
   "verifier_daily_cap": 16,
   "nvidia_daily_cap": 200,
@@ -82,16 +81,16 @@
   "serpapi_google_domain": "google.pt",
   "amazon_eu_compare_enabled": true,
   "amazon_eu_rescue_enabled": true,
-  "amazon_eu_min_price_eur": 40.0,
+  "amazon_eu_min_price_eur": 40,
   "amazon_eu_shipping_eur": 9.5,
-  "amazon_eu_min_savings_eur": 5.0,
-  "amazon_eu_min_savings_pct": 5.0,
+  "amazon_eu_min_savings_eur": 5,
+  "amazon_eu_min_savings_pct": 5,
   "amazon_eu_require_fulfilled_by_amazon": true,
   "vinted_enabled": true,
   "vinted_daily_cap": 10,
   "vinted_country": "pt",
   "vinted_max_products": 8,
-  "vinted_estimated_shipping_eur": 3.0,
+  "vinted_estimated_shipping_eur": 3,
   "vinted_actor_id": "epicscrapers/vinted-search-scraper",
   "vinted_conditions": [
     "new_with_tags",
@@ -113,6 +112,7 @@
   "request_delay_seconds": 5,
   "gemma_delay_seconds": 15,
   "stage1_max_seconds": 300,
+  "total_max_seconds": 480,
   "channels": [
     {
       "name": "Dezcontos.pt",
