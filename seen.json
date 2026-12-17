@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287918",
     "descontosAinanas/182327",
     "descontosAinanas/182328",
     "bilbiamtengarsada/287919",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/182927",
     "descontosAinanas/182928",
     "descontosAinanas/182929",
-    "descontosAinanas/182930"
+    "descontosAinanas/182930",
+    "descontosAinanas/182931"
   ],
   "alerted_items": {
     "asin:B0CKSS3Q7M": {
@@ -4377,6 +4377,10 @@
     "asin:B08YJBYNPP": {
       "ts": 1797466910,
       "price": 24.2
+    },
+    "asin:B0H1M48GRQ": {
+      "ts": 1797468048,
+      "price": 15.24
     }
   },
   "evaluated_fingerprints": [
@@ -12652,6 +12656,27 @@
       "ts": 1797467471.2477896,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182930"
+    },
+    {
+      "tokens": [
+        "cordao",
+        "luzes",
+        "natal",
+        "led",
+        "multicolor",
+        "25m",
+        "200",
+        "modos"
+      ],
+      "codes": [
+        "25m",
+        "200"
+      ],
+      "strong_codes": [],
+      "price": 15.24,
+      "ts": 1797468048.2325752,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182931"
     }
   ],
   "pending_verify": {},
@@ -15672,7 +15697,7 @@
       "2026-12-14": 828,
       "2026-12-15": 577,
       "2026-12-16": 690,
-      "2026-12-17": 4
+      "2026-12-17": 5
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26573,24 +26598,18 @@
         "p": 24.2,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0H1M48GRQ": [
+      {
+        "ts": 1797468048,
+        "p": 15.24,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797457586,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305417",
-      "produto": "Staedtler, Fineliner Triplus 334, caixa com 10 cores (0,3 mm)",
-      "promo": 6.0,
-      "market": 8.4,
-      "disc": 29,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 6,00€ apresenta um desconto real de cerca de 28,5% face à mediana de mercado de 8,40€, ficando ligeiramente abaixo do limiar de 30% exig…",
-      "url": "https://portugalgeek.com/q862vT"
-    },
     {
       "ts": 1797457861,
       "channel": "Descontos AINANAS",
@@ -26772,6 +26791,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional de 9,39€ representa um desconto real de 28% face ao preço de mercado validado no Continente (12,96€), não atingindo o limiar de 30% para se…",
       "url": "https://www.amazon.es/dp/B0FT4G2JFM"
+    },
+    {
+      "ts": 1797468048,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182931",
+      "produto": "Cordão de luzes de Natal LED multicolor 25m com 200 LED",
+      "promo": 15.24,
+      "market": 25.99,
+      "disc": 41,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um preço de 15,24€ face aos 25,99€ encontrados no mercado, mas a confiança é baixa por existir apenas uma fonte externa independente válida…",
+      "url": "https://www.amazon.es/dp/B0H1M48GRQ"
     }
   ],
   "stage1_usage": {
@@ -27125,7 +27157,8 @@
       1797462955.1308362,
       1797465671.4654546,
       1797466910.6273558,
-      1797467471.2477424
+      1797467471.2477424,
+      1797468048.2325315
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27229,8 +27262,8 @@
         "published": 40
       },
       "2026-12-17": {
-        "seen": 3,
-        "evaluated": 3
+        "seen": 4,
+        "evaluated": 4
       }
     },
     "chollometro": {
