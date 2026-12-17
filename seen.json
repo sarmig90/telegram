@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288340",
     "bilbiamtengarsada/288341",
     "bilbiamtengarsada/288342",
     "bilbiamtengarsada/288343",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/183123",
     "portugalgeek/305594",
     "portugalgeek/305595",
-    "portugalgeek/305596"
+    "portugalgeek/305596",
+    "portugalgeek/305597"
   ],
   "alerted_items": {
     "asin:B0DPFHK9TY": {
@@ -4407,6 +4407,10 @@
     "url:portugalgeek.com/luJRnU": {
       "ts": 1797549554,
       "price": 163.66
+    },
+    "url:portugalgeek.com/WUsu6I": {
+      "ts": 1797549657,
+      "price": 12.19
     }
   },
   "evaluated_fingerprints": [
@@ -12665,6 +12669,24 @@
       "ts": 1797549554.0552185,
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/305596"
+    },
+    {
+      "tokens": [
+        "educa",
+        "era",
+        "vez",
+        "vida",
+        "jogo",
+        "tabuleiro",
+        "educativo",
+        "familiar"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.19,
+      "ts": 1797549657.210235,
+      "channel": "PortugalGeek",
+      "post_id": "portugalgeek/305597"
     }
   ],
   "pending_verify": {},
@@ -15930,7 +15952,7 @@
       "2026-12-14": 828,
       "2026-12-15": 577,
       "2026-12-16": 690,
-      "2026-12-17": 668
+      "2026-12-17": 669
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15965,27 +15987,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GVFNSKT3": [
-      {
-        "ts": 1797240575,
-        "p": 45.79,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0F2MX4FJQ": [
-      {
-        "ts": 1797240596,
-        "p": 29.98,
-        "ch": "Chollometro"
-      }
-    ],
-    "asin:B0783BPYKN": [
-      {
-        "ts": 1797240730,
-        "p": 69.11,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0GDDYF7X7": [
       {
         "ts": 1797240741,
@@ -26850,24 +26851,18 @@
         "p": 163.66,
         "ch": "PortugalGeek"
       }
+    ],
+    "url:portugalgeek.com/WUsu6I": [
+      {
+        "ts": 1797549657,
+        "p": 12.19,
+        "ch": "PortugalGeek"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797545167,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183115",
-      "produto": "Mochila HP para portátil até 15,6\"",
-      "promo": 15.17,
-      "market": 20.32,
-      "disc": 25,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Ainda que o preço seja inferior ao habitual indicado, a ausência de pelo menos duas fontes independentes na evidência impede a confirmação rigorosa do desconto…",
-      "url": "https://www.amazon.es/dp/B0D9YWCXL8"
-    },
     {
       "ts": 1797545191,
       "channel": "Descontos AINANAS",
@@ -27049,6 +27044,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço promocional de 163,66€ é inferior à média de mercado (aprox. 187€), representando um desconto real de cerca de 13% face aos retalhistas nacionais, vali…",
       "url": "https://portugalgeek.com/luJRnU"
+    },
+    {
+      "ts": 1797549657,
+      "channel": "PortugalGeek",
+      "post_id": "portugalgeek/305597",
+      "produto": "Educa, Jogo de Tabuleiro Era uma vez... A Vida (ref. 18510)",
+      "promo": 12.19,
+      "market": 14.57,
+      "disc": 16,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 12,19€ representa um desconto de 42% face à mediana dos preços de mercado encontrados (20,89€), sendo uma oferta competitiva apesar da e…",
+      "url": "https://portugalgeek.com/WUsu6I"
     }
   ],
   "stage1_usage": {
@@ -27458,7 +27466,8 @@
       1797549463.7485402,
       1797549529.2152164,
       1797549542.6387653,
-      1797549554.0551777
+      1797549554.0551777,
+      1797549657.2101896
     ],
     "gemma-4-31b-it": []
   },
@@ -27532,8 +27541,8 @@
         "published": 54
       },
       "2026-12-17": {
-        "seen": 165,
-        "evaluated": 149,
+        "seen": 166,
+        "evaluated": 150,
         "published": 54
       }
     }
