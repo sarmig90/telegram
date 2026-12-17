@@ -47,7 +47,7 @@ jobs:
       - name: Run Vinted Clearance Script
         env:
           VINTED_BOT_TOKEN: ${{ secrets.VINTED_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_USER_ID }}
           TELEGRAM_ADMIN_USER_ID: ${{ secrets.TELEGRAM_ADMIN_USER_ID }}
           TELEGRAM_ARCHIVE_CHAT_ID: ${{ secrets.TELEGRAM_ARCHIVE_CHAT_ID }}
           VINTED_PROFILE_URL: ${{ secrets.VINTED_PROFILE_URL }}
