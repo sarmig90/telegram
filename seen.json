@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/305268",
-    "descontosAinanas/182431",
     "descontosAinanas/182432",
     "descontosAinanas/182433",
     "chollometro/90722",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/289229",
     "bilbiamtengarsada/289230",
     "bilbiamtengarsada/289231",
-    "bilbiamtengarsada/289232"
+    "bilbiamtengarsada/289232",
+    "bilbiamtengarsada/289233",
+    "portugalgeek/305529"
   ],
   "alerted_items": {
     "asin:B0DT91MPXF": {
@@ -4265,6 +4265,14 @@
     "asin:B0GD97GVG4": {
       "ts": 1797527804,
       "price": 9.14
+    },
+    "asin:B0CJFTJ8LR": {
+      "ts": 1797528689,
+      "price": 27.44
+    },
+    "url:portugalgeek.com/y1m9oh": {
+      "ts": 1797528715,
+      "price": 20.32
     }
   },
   "evaluated_fingerprints": [
@@ -11956,6 +11964,40 @@
       "ts": 1797527804.1466014,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289230"
+    },
+    {
+      "tokens": [
+        "zoyidoux",
+        "saca-rolhas",
+        "eletrico",
+        "conjunto",
+        "recarregavel",
+        "prateado"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 27.44,
+      "ts": 1797528689.1308246,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289233"
+    },
+    {
+      "tokens": [
+        "aquecedor",
+        "chavenas",
+        "inclui",
+        "incorporado",
+        "copo",
+        "quente",
+        "maos",
+        "bwaliffury"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 20.32,
+      "ts": 1797528715.3806393,
+      "channel": "PortugalGeek",
+      "post_id": "portugalgeek/305529"
     }
   ],
   "pending_verify": {},
@@ -15162,7 +15204,7 @@
       "2026-12-14": 828,
       "2026-12-15": 577,
       "2026-12-16": 690,
-      "2026-12-17": 455
+      "2026-12-17": 458
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15187,7 +15229,7 @@
       "2026-12-14": 501,
       "2026-12-15": 371,
       "2026-12-16": 376,
-      "2026-12-17": 237
+      "2026-12-17": 238
     },
     "vinted": {
       "2026-12-13": 6,
@@ -26091,37 +26133,25 @@
         "p": 9.14,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0CJFTJ8LR": [
+      {
+        "ts": 1797528689,
+        "p": 27.44,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "url:portugalgeek.com/y1m9oh": [
+      {
+        "ts": 1797528715,
+        "p": 20.32,
+        "ch": "PortugalGeek"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797526747,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305510",
-      "produto": "Travel Set Dino Y Dina (Set de carimbos e atividades)",
-      "promo": 15.92,
-      "market": 27.17,
-      "disc": 41,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado de 41%, a falta de dados de mercado externos ou histórico verificado impede a validação rigorosa do preço habitual.",
-      "url": "https://portugalgeek.com/d3jT3g"
-    },
-    {
-      "ts": 1797526770,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305511",
-      "produto": "Tapete de Natal Antiderrapante (60 x 180 cm)",
-      "promo": 9.14,
-      "market": 21.34,
-      "disc": 57,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Não existem fontes externas suficientes na evidência para validar o preço de mercado real deste modelo genérico, impedindo uma confirmação rigorosa do mínimo h…",
-      "url": "https://portugalgeek.com/VJeScf"
-    },
     {
       "ts": 1797526973,
       "channel": "Dezcontos.pt",
@@ -26290,6 +26320,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 150.44 € apresenta um desconto de apenas 8% face à mediana dos retalhistas independentes (cerca de 164 €), não atingindo os critérios de…",
       "url": "https://www.amazon.es/dp/B0D96QSSWW"
+    },
+    {
+      "ts": 1797528689,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289233",
+      "produto": "ZOYIDOUX Saca-rolhas elétrico 4 em 1 conjunto recarregável prateado",
+      "promo": 27.44,
+      "market": 36.49,
+      "disc": 25,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 27,44 € apresenta um desconto de 36% face ao modelo equivalente de referência a 42,99 €, mas fica muito próximo dos 29,99 € praticados n…",
+      "url": "https://www.amazon.es/dp/B0CJFTJ8LR"
+    },
+    {
+      "ts": 1797528715,
+      "channel": "PortugalGeek",
+      "post_id": "portugalgeek/305529",
+      "produto": "Bwaliffury aquecedor de canecas e chávenas com aquecedor incorporado (1 unidade)",
+      "promo": 20.32,
+      "market": 20.32,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Não existem fontes externas suficientes na evidência para validar o preço de mercado deste modelo específico de marca genérica, impedindo a confirmação de um d…",
+      "url": "https://portugalgeek.com/y1m9oh"
     }
   ],
   "stage1_usage": {
@@ -26550,7 +26606,9 @@
       1797527485.9594755,
       1797527556.991955,
       1797527761.7889287,
-      1797527804.1465323
+      1797527804.1465323,
+      1797528689.1307764,
+      1797528715.3805947
     ],
     "gemini-3.1-flash-lite": [
       1797499927.0496676,
@@ -26591,8 +26649,8 @@
         "published": 54
       },
       "2026-12-17": {
-        "seen": 211,
-        "evaluated": 118,
+        "seen": 212,
+        "evaluated": 119,
         "published": 59
       }
     },
@@ -26637,8 +26695,8 @@
         "published": 54
       },
       "2026-12-17": {
-        "seen": 111,
-        "evaluated": 100,
+        "seen": 112,
+        "evaluated": 101,
         "published": 37
       }
     }
