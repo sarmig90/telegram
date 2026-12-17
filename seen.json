@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287920",
     "bilbiamtengarsada/287921",
     "bilbiamtengarsada/287922",
     "bilbiamtengarsada/287923",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/182931",
     "descontosAinanas/182932",
     "descontosAinanas/182933",
-    "descontosAinanas/182934"
+    "descontosAinanas/182934",
+    "descontosAinanas/182935"
   ],
   "alerted_items": {
     "asin:B0FT359QMF": {
@@ -4373,6 +4373,10 @@
     "asin:B07TXZD22Q": {
       "ts": 1797489351,
       "price": 13.2
+    },
+    "asin:B0DQY124KR": {
+      "ts": 1797490538,
+      "price": 12.34
     }
   },
   "evaluated_fingerprints": [
@@ -12642,6 +12646,22 @@
       "ts": 1797489351.0502787,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182934"
+    },
+    {
+      "tokens": [
+        "cortador",
+        "batatas",
+        "legumes",
+        "ibergrif",
+        "laminas",
+        "recipiente"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.34,
+      "ts": 1797490538.3399444,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182935"
     }
   ],
   "pending_verify": {},
@@ -15639,7 +15659,7 @@
       "2026-12-14": 828,
       "2026-12-15": 577,
       "2026-12-16": 690,
-      "2026-12-17": 8
+      "2026-12-17": 9
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26540,24 +26560,18 @@
         "p": 13.2,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DQY124KR": [
+      {
+        "ts": 1797490538,
+        "p": 12.34,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797459362,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/182920",
-      "produto": "Dodot Toalhitas Pure Aqua, Box 900 un (15x60 un)",
-      "promo": 28.58,
-      "market": 34.08,
-      "disc": 16,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O pack de 900 unidades fica a 28,58€ com o Subscreva e Poupe, batendo o preço de referência nas grandes superfícies em Portugal (cerca de 30,46€ a 37,69€). [Bl…",
-      "url": "https://www.amazon.es/dp/B0GCMVN3ZN"
-    },
     {
       "ts": 1797459949,
       "channel": "Dezcontos.pt",
@@ -26739,6 +26753,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um desconto de 24% face ao preço anterior na Amazon, mas a evidência web não dispõe de pelo menos dois retalhistas independentes para valida…",
       "url": "https://www.amazon.es/dp/B07TXZD22Q"
+    },
+    {
+      "ts": 1797490538,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182935",
+      "produto": "Ibergrif Cortador de batatas e legumes 3 em 1, recipiente de 700ml",
+      "promo": 12.34,
+      "market": 15.24,
+      "disc": 19,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 19%, mas a evidência web não dispõe de pelo menos duas fontes independentes comparáveis para validar o preço de mercado.",
+      "url": "https://www.amazon.es/dp/B0DQY124KR"
     }
   ],
   "stage1_usage": {
@@ -27095,7 +27122,8 @@
       1797467471.2477424,
       1797468048.2325315,
       1797472252.133197,
-      1797489351.0502336
+      1797489351.0502336,
+      1797490538.3399
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27199,8 +27227,8 @@
         "published": 40
       },
       "2026-12-17": {
-        "seen": 7,
-        "evaluated": 6,
+        "seen": 8,
+        "evaluated": 7,
         "published": 1
       }
     },
