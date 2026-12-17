@@ -6153,6 +6153,51 @@ def _is_groq_daily_quota(resp_text: str, retry_after_hdr: str) -> bool:
     return kind in ("rpd", "tpd")
 
 
+def _post_json_with_wall_timeout(
+    http: httpx.Client,
+    endpoint: str,
+    headers: dict,
+    payload: dict,
+    total_timeout_s: float,
+) -> tuple[int, dict[str, str], str]:
+    """Faz POST JSON com limite absoluto de tempo (wall-clock), bloqueando keep-alive infinitos."""
+    req_start = time.monotonic()
+    eff_total = max(5.0, float(total_timeout_s))
+    req_deadline = req_start + eff_total
+    try:
+        req_timeout = httpx.Timeout(
+            connect=min(10.0, eff_total),
+            read=eff_total,
+            write=min(10.0, eff_total),
+            pool=min(10.0, eff_total),
+        )
+    except Exception:
+        req_timeout = eff_total
+
+    max_bytes = 2 * 1024 * 1024
+    with http.stream("POST", endpoint, headers=headers, json=payload, timeout=req_timeout) as resp:
+        status_code = int(resp.status_code)
+        resp_headers = {str(k).lower(): str(v) for k, v in (resp.headers or {}).items()}
+        chunks: list[bytes] = []
+        total_len = 0
+        for chunk in resp.iter_bytes():
+            if time.monotonic() > req_deadline:
+                elapsed = time.monotonic() - req_start
+                raise TimeoutError(
+                    f"Limite absoluto de {eff_total:.0f}s excedido durante leitura ({elapsed:.1f}s)"
+                )
+            if chunk:
+                chunks.append(chunk)
+                total_len += len(chunk)
+                if total_len > max_bytes:
+                    break
+        if time.monotonic() > req_deadline:
+            elapsed = time.monotonic() - req_start
+            raise TimeoutError(f"Limite absoluto de {eff_total:.0f}s excedido ({elapsed:.1f}s)")
+        body_text = b"".join(chunks).decode("utf-8", errors="replace")
+        return status_code, resp_headers, body_text
+
+
 def _call_openai_compat_verifier_text(
     http: httpx.Client,
     prompt: str,
@@ -6160,6 +6205,7 @@ def _call_openai_compat_verifier_text(
     thinking_level: str,
     state: dict | None = None,
     cfg: dict | None = None,
+    deadline: float | None = None,
 ) -> tuple[str, str, str]:
     prov = get_external_llm_provider(verifier_model)
     if not prov or prov not in EXTERNAL_LLM_PROVIDERS:
@@ -6170,6 +6216,13 @@ def _call_openai_compat_verifier_text(
     api_key = get_external_llm_api_key(prov)
     if not api_key:
         return "", f"{meta['env_name']} em falta ({verifier_model})", "bad_model"
+
+    timeout_s = float((cfg or {}).get(f"{prov}_timeout_seconds", meta["timeout"]) or meta["timeout"])
+    if deadline is not None:
+        rem = deadline - time.monotonic()
+        if rem < 8.0:
+            return "", f"Limite de tempo da execução atingido ({verifier_model})", "time_budget"
+        timeout_s = min(timeout_s, max(8.0, rem - 2.0))
 
     raw_model = strip_external_llm_prefix(verifier_model)
     headers = {
@@ -6206,7 +6259,6 @@ def _call_openai_compat_verifier_text(
         elif not bool((cfg or {}).get("nvidia_enable_thinking", False)):
             payload["chat_template_kwargs"] = {"enable_thinking": False}
 
-    timeout_s = float((cfg or {}).get(f"{prov}_timeout_seconds", meta["timeout"]) or meta["timeout"])
     endpoint = meta["endpoint"]
 
     try:
@@ -6215,37 +6267,45 @@ def _call_openai_compat_verifier_text(
             prov_label,
             raw_model,
         )
-        resp = http.post(
+        status_code, resp_headers, resp_text = _post_json_with_wall_timeout(
+            http,
             endpoint,
             headers=headers,
-            json=payload,
-            timeout=timeout_s,
+            payload=payload,
+            total_timeout_s=timeout_s,
         )
-        if resp.status_code == 400:
+        if status_code == 400:
+            retry_to = timeout_s
+            if deadline is not None:
+                rem_retry = deadline - time.monotonic()
+                if rem_retry < 8.0:
+                    return "", f"Limite de tempo da execução atingido ({verifier_model})", "time_budget"
+                retry_to = min(timeout_s, max(8.0, rem_retry - 2.0))
             log.warning(
                 "%s devolveu 400 em %s (%s) — a repetir sem response_format/reasoning_effort.",
                 prov_label,
                 raw_model,
-                resp.text[:160],
+                resp_text[:160],
             )
-            resp = http.post(
+            status_code, resp_headers, resp_text = _post_json_with_wall_timeout(
+                http,
                 endpoint,
                 headers=headers,
-                json=base_payload,
-                timeout=timeout_s,
+                payload=base_payload,
+                total_timeout_s=retry_to,
             )
 
-        if resp.status_code in (401, 403):
+        if status_code in (401, 403):
             log.warning(
                 "%s rejeitou autenticação (%d) em %s — verifica %s nos secrets.",
                 prov_label,
-                resp.status_code,
+                status_code,
                 raw_model,
                 meta["env_name"],
             )
-            return "", f"Erro autenticação {prov_label} {resp.status_code} ({verifier_model})", "bad_model"
-        if resp.status_code == 402:
-            detail = _compact_api_error_detail(resp.text)
+            return "", f"Erro autenticação {prov_label} {status_code} ({verifier_model})", "bad_model"
+        if status_code == 402:
+            detail = _compact_api_error_detail(resp_text)
             log.warning(
                 "%s devolveu 402 (sem saldo/créditos) em %s — a saltar no pool. Detalhe API: %s",
                 prov_label,
@@ -6253,18 +6313,18 @@ def _call_openai_compat_verifier_text(
                 detail,
             )
             return "", f"Sem saldo {prov_label} 402 ({verifier_model})", "bad_model"
-        if resp.status_code in (400, 404):
+        if status_code in (400, 404):
             log.warning(
                 "Modelo %s %s rejeitado (%d: %s) — a saltar no pool.",
                 prov_label,
                 raw_model,
-                resp.status_code,
-                resp.text[:160],
+                status_code,
+                resp_text[:160],
             )
-            return "", f"Erro {resp.status_code} ({verifier_model})", "bad_model"
-        if resp.status_code == 429:
-            retry_after = str(resp.headers.get("retry-after", "")).strip()
-            q_kind, q_wait_s, q_detail = classify_openai_compat_429(resp.text, retry_after, cfg)
+            return "", f"Erro {status_code} ({verifier_model})", "bad_model"
+        if status_code == 429:
+            retry_after = str(resp_headers.get("retry-after", "")).strip()
+            q_kind, q_wait_s, q_detail = classify_openai_compat_429(resp_text, retry_after, cfg)
             if q_kind in ("rpd", "tpd"):
                 log.warning(
                     "Quota diária (%s) esgotada em %s (%s) — failover imediato. Detalhe API: %s",
@@ -6275,7 +6335,7 @@ def _call_openai_compat_verifier_text(
                 )
                 if state is not None:
                     record_model_quota_block(state, verifier_model, q_kind, detail=q_detail)
-                    if prov == "openrouter" and "free-models-per-day" in resp.text.lower():
+                    if prov == "openrouter" and "free-models-per-day" in resp_text.lower():
                         record_model_quota_block(state, "openrouter:*", "rpd", detail=q_detail)
                 return "", f"Quota diária {q_kind.upper()} esgotada ({verifier_model})", "quota_blocked"
             if q_kind == "cooldown":
@@ -6297,17 +6357,39 @@ def _call_openai_compat_verifier_text(
                 q_detail,
             )
             return "", f"Indisponível 429 ({verifier_model})", "transient"
-        if resp.status_code in (500, 502, 503, 504):
+        if status_code in (500, 502, 503, 504):
             log.warning(
                 "%s indisponível (%d) em %s — failover imediato (sem descontar quota local).",
                 prov_label,
-                resp.status_code,
+                status_code,
                 raw_model,
             )
-            return "", f"Indisponível {resp.status_code} ({verifier_model})", "server_unavailable"
+            return "", f"Indisponível {status_code} ({verifier_model})", "server_unavailable"
+        if status_code >= 400:
+            log.warning(
+                "%s devolveu erro HTTP %d em %s (%s) — failover imediato.",
+                prov_label,
+                status_code,
+                raw_model,
+                resp_text[:160],
+            )
+            return "", f"Erro HTTP {status_code} ({verifier_model})", "server_unavailable"
 
-        resp.raise_for_status()
-        data = resp.json()
+        if not resp_text.strip():
+            log.warning("%s devolveu corpo vazio em %s — failover imediato.", prov_label, raw_model)
+            return "", f"Resposta vazia ({verifier_model})", "invalid_output"
+
+        try:
+            data = json.loads(resp_text)
+        except json.JSONDecodeError:
+            log.warning(
+                "%s devolveu resposta não-JSON em %s (%s) — failover imediato.",
+                prov_label,
+                raw_model,
+                resp_text[:160],
+            )
+            return "", f"Resposta inválida ({verifier_model})", "invalid_output"
+
         choices = data.get("choices") or []
         content = ""
         if choices and isinstance(choices[0], dict):
@@ -6315,6 +6397,9 @@ def _call_openai_compat_verifier_text(
             content = str(msg.get("content") or "").strip()
             if not content and msg.get("reasoning_content"):
                 content = str(msg.get("reasoning_content") or "").strip()
+        if not content:
+            log.warning("%s devolveu conteúdo vazio em %s — failover imediato.", prov_label, raw_model)
+            return "", f"Conteúdo vazio ({verifier_model})", "invalid_output"
         return content, "", "ok"
     except Exception as exc:
         log.warning("Timeout/erro em %s (%s: %s) — failover imediato.", prov_label, raw_model, exc)
@@ -6341,6 +6426,7 @@ def verify_deals_batch_single(
     verifier_model: str,
     cfg: dict,
     state: dict | None = None,
+    deadline: float | None = None,
 ) -> tuple[dict[str, dict], str, str]:
     min_disc = cfg.get("min_real_discount_pct", 30)
     hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
@@ -6433,7 +6519,7 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
 
     if is_external_llm_model(verifier_model):
         raw_text, ext_status, ext_err = _call_openai_compat_verifier_text(
-            http, prompt, verifier_model, raw_thinking, state=state, cfg=cfg
+            http, prompt, verifier_model, raw_thinking, state=state, cfg=cfg, deadline=deadline
         )
         if ext_err != "ok":
             return {}, ext_status, ext_err
@@ -6571,6 +6657,7 @@ def verify_deals_with_pool(
     state: dict,
     cfg: dict,
     disabled_verifiers: set[str],
+    deadline: float | None = None,
 ) -> tuple[dict[str, dict], str, bool]:
     usage = state.setdefault("verifier_usage", {})
     exhausted = state.setdefault("exhausted_models", {})
@@ -6579,6 +6666,9 @@ def verify_deals_with_pool(
     last_status = "Sem modelos disponíveis no pool"
 
     for model_name in candidate_models:
+        if deadline is not None and time.monotonic() >= (deadline - 8.0):
+            log.warning("Pool: limite global de tempo da 2.ª auditoria atingido — a guardar progresso.")
+            return {}, "Limite de tempo da 2.ª auditoria atingido", True
         if model_name in disabled_verifiers:
             continue
         if is_external_llm_model(model_name) and not has_external_llm_key(model_name):
@@ -6641,12 +6731,15 @@ def verify_deals_with_pool(
 
         ts_list.append(time.time())
         results_by_id, status, err_kind = verify_deals_batch_single(
-            client, http, eligible_batch, model_name, cfg, state=state
+            client, http, eligible_batch, model_name, cfg, state=state, deadline=deadline
         )
         if err_kind == "ok":
             return results_by_id, f"{status} ({len(ts_list)}/{cap} hoje)", False
 
         last_status = status
+        if err_kind == "time_budget":
+            ts_list.pop()
+            return {}, "Limite de tempo da 2.ª auditoria atingido", True
         if err_kind == "bad_model":
             ts_list.pop()
             disabled_verifiers.add(model_name)
@@ -6664,7 +6757,12 @@ def verify_deals_with_pool(
             ts_list.pop()
             had_transient = True
             disabled_verifiers.add(model_name)
+        elif err_kind == "invalid_output":
+            ts_list.pop()
+            had_transient = True
+            disabled_verifiers.add(model_name)
         else:
+            ts_list.pop()
             had_transient = True
 
     if skipped_self_audit and last_status == "Sem modelos disponíveis no pool":
@@ -7651,6 +7749,7 @@ def process_verify_group(
     run_url: str,
     image_cache: dict[str, bytes],
     provider_state: dict | None = None,
+    verify_deadline: float | None = None,
 ) -> None:
     max_verify_batch = int(cfg.get("max_verify_batch", 8))
     max_verify_retries = int(cfg.get("max_verify_retries", 3))
@@ -7658,12 +7757,32 @@ def process_verify_group(
     p_state = provider_state if isinstance(provider_state, dict) else {}
 
     for start in range(0, len(group), max_verify_batch):
+        if verify_deadline is not None and time.monotonic() >= (verify_deadline - 10.0):
+            remaining_cands = group[start:]
+            for rc in remaining_cands:
+                pending_verify[rc["post"]["id"]] = rc
+            log.warning(
+                "Limite global de tempo da 2.ª auditoria atingido — %d candidato(s) guardados na fila para a próxima execução.",
+                len(remaining_cands),
+            )
+            break
         batch = group[start : start + max_verify_batch]
         for cand in batch:
+            if verify_deadline is not None and time.monotonic() >= (verify_deadline - 12.0):
+                break
             fetch_review_evidence(http, cand, p_state, state, cfg)
         results_by_id, audit_status, is_transient = verify_deals_with_pool(
-            client, http, batch, candidate_models, fallback_set, state, cfg, disabled_verifiers
+            client,
+            http,
+            batch,
+            candidate_models,
+            fallback_set,
+            state,
+            cfg,
+            disabled_verifiers,
+            deadline=verify_deadline,
         )
+        hit_time_budget = audit_status.startswith("Limite de tempo")
 
         for cand in batch:
             pid = cand["post"]["id"]
@@ -7746,6 +7865,13 @@ def process_verify_group(
                         audited.get("produto", cand["stage1_verdict"].get("produto", "?")),
                         audited.get("justificacao", ""),
                     )
+            elif hit_time_budget:
+                pending_verify[pid] = cand
+                log.warning(
+                    "[%s] Adiado por limite de tempo da execução (sem gastar tentativa): %s",
+                    ch_name,
+                    cand["stage1_verdict"].get("produto", "?"),
+                )
             elif is_transient and cand.get("retries", 0) < max_verify_retries:
                 cand["retries"] = cand.get("retries", 0) + 1
                 pending_verify[pid] = cand
@@ -7765,6 +7891,17 @@ def process_verify_group(
                     cand["stage1_verdict"].get("produto", "?"),
                     audit_status,
                 )
+
+        if hit_time_budget:
+            remaining_after = group[start + max_verify_batch :]
+            for rc in remaining_after:
+                pending_verify[rc["post"]["id"]] = rc
+            if remaining_after:
+                log.warning(
+                    "Restantes %d candidato(s) mantidos na fila para a próxima execução.",
+                    len(remaining_after),
+                )
+            break
 
 
 def find_cheaper_same_product_offers(
@@ -7882,12 +8019,14 @@ def _call_fast_json_llm(
                 parsed = parse_json_response(raw_text)
                 if parsed:
                     return parsed, model_name
+                ts_list.pop()
+                disabled_verifiers.add(model_name)
                 continue
-            if err_kind in ("bad_model", "daily_exhausted", "quota_blocked", "server_unavailable", "transient"):
+            if err_kind in ("bad_model", "daily_exhausted", "quota_blocked", "server_unavailable", "transient", "invalid_output", "time_budget"):
                 ts_list.pop()
             if err_kind == "daily_exhausted" and not is_model_blocked(exhausted, model_name):
                 record_model_quota_block(state, model_name, "rpd")
-            if err_kind in ("bad_model", "daily_exhausted", "quota_blocked", "server_unavailable", "transient"):
+            if err_kind in ("bad_model", "daily_exhausted", "quota_blocked", "server_unavailable", "transient", "invalid_output"):
                 disabled_verifiers.add(model_name)
         return None, ""
 
@@ -10261,7 +10400,9 @@ def _run_main(
         delay_s = to_float(cfg.get("request_delay_seconds", 5), 5.0)
         gemma_delay_s = to_float(cfg.get("gemma_delay_seconds", 15), 15.0)
         stage1_max_s = to_float(cfg.get("stage1_max_seconds", 300), 300.0)
+        total_max_s = to_float(cfg.get("total_max_seconds", 480), 480.0)
         stage1_deadline = run_start + stage1_max_s
+        total_deadline = run_start + max(stage1_max_s + 60.0, total_max_s)
         search_providers = get_search_providers(cfg)
         exa_search_type = str(cfg.get("exa_search_type", "auto")).strip().lower()
 
@@ -10850,6 +10991,7 @@ def _run_main(
                         client, http, priority_group, prio_chain, fallback_set,
                         state, cfg, disabled_verifiers, default_stage1_model, run_url, image_cache,
                         provider_state=provider_state,
+                        verify_deadline=total_deadline,
                     )
                 if standard_group:
                     std_chain = list(dict.fromkeys((standard_verifiers + fallback_verifiers) or priority_verifiers))
@@ -10857,6 +10999,7 @@ def _run_main(
                         client, http, standard_group, std_chain, fallback_set,
                         state, cfg, disabled_verifiers, default_stage1_model, run_url, image_cache,
                         provider_state=provider_state,
+                        verify_deadline=total_deadline,
                     )
 
             maybe_send_daily_status(http, state, cfg, allow_catchup_only=False)
