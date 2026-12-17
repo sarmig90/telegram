@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288324",
     "bilbiamtengarsada/288325",
     "bilbiamtengarsada/288326",
     "bilbiamtengarsada/288327",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/183118",
     "chollometro/90854",
     "descontosAinanas/183119",
-    "descontosAinanas/183120"
+    "descontosAinanas/183120",
+    "chollometro/90855"
   ],
   "alerted_items": {
     "asin:B0GN45CCV6": {
@@ -2617,10 +2617,6 @@
     "asin:B0DGG9MQR3": {
       "ts": 1797500464,
       "price": 13.51
-    },
-    "asin:B005KOTNWM": {
-      "ts": 1797460281,
-      "price": 9.11
     },
     "asin:B005KPXI68": {
       "ts": 1797460535,
@@ -4370,29 +4366,13 @@
     "asin:B0F2GKDF8S": {
       "ts": 1797546085,
       "price": 4.99
+    },
+    "url:chollometro.com/ofertas/medidor-de-ph-digital-yinmik-para-agua-0-14-ph-atc-pantalla-lcd-horizontal-color-blanco-2121281": {
+      "ts": 1797546958,
+      "price": 2.99
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "carioca",
-        "pack",
-        "100",
-        "lapis",
-        "cera",
-        "lavaveis",
-        "criancas",
-        "balde"
-      ],
-      "codes": [
-        "100"
-      ],
-      "strong_codes": [],
-      "price": 9.11,
-      "ts": 1797460281.0738974,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289011"
-    },
     {
       "tokens": [
         "carioca",
@@ -12470,6 +12450,20 @@
       "ts": 1797546085.0657132,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183118"
+    },
+    {
+      "tokens": [
+        "medidor",
+        "ph",
+        "digital",
+        "yinmik"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 2.99,
+      "ts": 1797546958.8143141,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90855"
     }
   ],
   "pending_verify": {},
@@ -12587,7 +12581,8 @@
       1797539515.651205,
       1797540681.137317,
       1797541347.5366845,
-      1797541658.8792377
+      1797541658.8792377,
+      1797546959.8230145
     ],
     "nvidia:moonshotai/kimi-k3.1-pro": [],
     "nvidia:qwen/qwen4-35b-a3b": [
@@ -12645,6 +12640,11 @@
       "ts": 1797507760,
       "kind": "tpd",
       "detail": "Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per day…"
+    },
+    "gemini-3.5-flash-lite": {
+      "ts": 1797546957,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
   },
   "alerted_fingerprints": [
@@ -15686,7 +15686,7 @@
       "2026-12-14": 828,
       "2026-12-15": 577,
       "2026-12-16": 690,
-      "2026-12-17": 643
+      "2026-12-17": 646
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15704,14 +15704,14 @@
       "2026-12-14": 92,
       "2026-12-15": 70,
       "2026-12-16": 88,
-      "2026-12-17": 96
+      "2026-12-17": 99
     },
     "tinyfetch": {
       "2026-12-13": 194,
       "2026-12-14": 501,
       "2026-12-15": 371,
       "2026-12-16": 376,
-      "2026-12-17": 316
+      "2026-12-17": 317
     },
     "vinted": {
       "2026-12-13": 6,
@@ -26585,24 +26585,18 @@
         "p": 4.99,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "url:chollometro.com/ofertas/medidor-de-ph-digital-yinmik-para-agua-0-14-ph-atc-pantalla-lcd-horizontal-color-blanco-2121281": [
+      {
+        "ts": 1797546958,
+        "p": 2.99,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797542480,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183093",
-      "produto": "NOCO Genius1 Carregador Inteligente 1A (6V e 12V)",
-      "promo": 39.63,
-      "market": 45.72,
-      "disc": 13,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 39,63€ representa um desconto real de cerca de 13% face à mediana de mercado de 45,72€, ficando abaixo do limiar de 30% exigido para ser…",
-      "url": "https://www.amazon.es/dp/B0828L4H1P"
-    },
     {
       "ts": 1797542500,
       "channel": "Descontos AINANAS",
@@ -26784,6 +26778,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do preço promocional atrativo de 4,99€ face ao habitual, a falta de dados de preços em pelo menos dois retalhistas independentes impede uma validação ri…",
       "url": "https://www.amazon.es/dp/B0F2GKDF8S"
+    },
+    {
+      "ts": 1797546966,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90855",
+      "produto": "YINMIK medidor de pH digital básico (0-14 pH, ATC), 1 unidade",
+      "promo": 2.99,
+      "market": 10.15,
+      "disc": 71,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Oferta Amazon sem histórico de preço verificado e com apenas 1 retalhista independente, cujos preços referem modelos superiores (multiparamétricos) e não o mod…",
+      "url": "https://www.chollometro.com/ofertas/medidor-de-ph-digital-yinmik-para-agua-0-14-ph-atc-pantalla-lcd-horizontal-color-blanco-2121281?utm_source=telegram&utm_medium=social&utm_content=chollometro"
     }
   ],
   "stage1_usage": {
@@ -27178,13 +27185,14 @@
       1797522714.1639435,
       1797526860.4707518,
       1797544940.8927991,
-      1797544954.0319803
+      1797544954.0319803,
+      1797546958.8142724
     ],
     "gemma-4-31b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797546049,
+      "ts": 1797546939,
       "reason": "erro 432"
     }
   },
@@ -27240,8 +27248,8 @@
         "published": 2
       },
       "2026-12-17": {
-        "seen": 33,
-        "evaluated": 3,
+        "seen": 34,
+        "evaluated": 4,
         "published": 1
       }
     },
