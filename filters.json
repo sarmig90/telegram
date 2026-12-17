@@ -12,6 +12,7 @@
     "gemini-3.8-flash",
     "gemini-3.6-flash",
     "openrouter:z-ai/glm-5.3:free",
+    "nvidia:thinkingmachines/inkling-2-small",
     "nvidia:qwen/qwen4-35b-a3b"
   ],
   "fallback_verifiers": [
@@ -22,7 +23,9 @@
     "openrouter:openrouter/free"
   ],
   "verifier_thinking_level": "LOW",
-  "nvidia_enable_thinking": false,
+  "nvidia_enable_thinking": true,
+  "nvidia_timeout_seconds": 55,
+  "openrouter_timeout_seconds": 55,
   "gemini_timeout_seconds": 45,
   "verifier_daily_cap": 16,
   "nvidia_daily_cap": 200,
