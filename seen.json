@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288063",
-    "descontosAinanas/182367",
     "descontosAinanas/182368",
     "chollometro/90707",
     "bilbiamtengarsada/288064",
@@ -2005,13 +2003,11 @@
     "bilbiamtengarsada/289102",
     "bilbiamtengarsada/289103",
     "descontosAinanas/182996",
-    "descontosAinanas/182997"
+    "descontosAinanas/182997",
+    "bilbiamtengarsada/289104",
+    "bilbiamtengarsada/289105"
   ],
   "alerted_items": {
-    "asin:B0CPXN94K6": {
-      "ts": 1797419505,
-      "price": 50.41
-    },
     "asin:B0FXXTBYG6": {
       "ts": 1797419849,
       "price": 35.58
@@ -2639,6 +2635,10 @@
     "asin:B09Y2LL45F": {
       "ts": 1797505294,
       "price": 209.19
+    },
+    "asin:B0BT1Y6X2G": {
+      "ts": 1797506200,
+      "price": 17.72
     }
   },
   "evaluated_items": {
@@ -2653,14 +2653,6 @@
     "url:sh.ort.pt/bgd": {
       "ts": 1797496489,
       "price": 55.8
-    },
-    "asin:B0CPXN94K6": {
-      "ts": 1797419450,
-      "price": 50.41
-    },
-    "asin:B00DYX7TI6": {
-      "ts": 1797419451,
-      "price": 19.61
     },
     "asin:B0FXXTBYG6": {
       "ts": 1797419762,
@@ -4485,33 +4477,17 @@
     "asin:B09PDFWFJJ": {
       "ts": 1797505902,
       "price": 111.81
+    },
+    "asin:B0BT1Y6X2G": {
+      "ts": 1797506169,
+      "price": 17.72
+    },
+    "asin:B0FKV9146V": {
+      "ts": 1797506179,
+      "price": 43.2
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "lexibook",
-        "disney",
-        "stitch",
-        "starcam",
-        "print",
-        "dj150d",
-        "camara",
-        "instantanea",
-        "impressao",
-        "termica"
-      ],
-      "codes": [
-        "dj150d"
-      ],
-      "strong_codes": [
-        "dj150d"
-      ],
-      "price": 50.41,
-      "ts": 1797419450.2386787,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288790"
-    },
     {
       "tokens": [
         "adidas",
@@ -12938,6 +12914,43 @@
       "ts": 1797505902.6199327,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182997"
+    },
+    {
+      "tokens": [
+        "tamanho",
+        "camel",
+        "active",
+        "corduroy",
+        "broken",
+        "camisa",
+        "bombazina",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 17.72,
+      "ts": 1797506169.3296833,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289104"
+    },
+    {
+      "tokens": [
+        "jbl",
+        "quantum",
+        "250",
+        "auscultadores",
+        "gaming",
+        "supra-aurais",
+        "cabo"
+      ],
+      "codes": [
+        "250"
+      ],
+      "strong_codes": [],
+      "price": 43.2,
+      "ts": 1797506179.620661,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289105"
     }
   ],
   "pending_verify": {},
@@ -12994,7 +13007,8 @@
       1797504701.5942106,
       1797504987.2719042,
       1797505289.6519341,
-      1797505962.1360037
+      1797505962.1360037,
+      1797506196.340294
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [
@@ -13016,30 +13030,14 @@
       "ts": 1797503209,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.6-flash": {
+      "ts": 1797506196,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "lexibook",
-        "disney",
-        "stitch",
-        "starcam",
-        "print",
-        "dj150d"
-      ],
-      "codes": [
-        "dj150d"
-      ],
-      "strong_codes": [
-        "dj150d"
-      ],
-      "price": 50.41,
-      "ts": 1797419505.2232523,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/288790",
-      "produto": "Lexibook Disney Stitch StarCAM Print DJ150D (1 unidade)"
-    },
     {
       "tokens": [
         "adidas",
@@ -16100,6 +16098,25 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289100",
       "produto": "Sony WH-1000XM5 Auscultadores sem fios prateados, 1 unidade"
+    },
+    {
+      "tokens": [
+        "camel",
+        "active",
+        "corduroy",
+        "broken",
+        "camisa",
+        "bombazina",
+        "homem",
+        "tamanho"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 17.72,
+      "ts": 1797506200.1047554,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289104",
+      "produto": "camel active Corduroy Broken Camisa de bombazina homem, Tamanho S"
     }
   ],
   "tg_update_offset": 162590767,
@@ -16117,7 +16134,7 @@
       "2026-12-14": 45,
       "2026-12-15": 45,
       "2026-12-16": 45,
-      "2026-12-17": 31
+      "2026-12-17": 32
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -16127,7 +16144,7 @@
       "2026-12-14": 828,
       "2026-12-15": 577,
       "2026-12-16": 690,
-      "2026-12-17": 238
+      "2026-12-17": 241
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16152,7 +16169,7 @@
       "2026-12-14": 501,
       "2026-12-15": 371,
       "2026-12-16": 376,
-      "2026-12-17": 111
+      "2026-12-17": 114
     },
     "vinted": {
       "2026-12-13": 6,
@@ -16162,27 +16179,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GJCGYZHQ": [
-      {
-        "ts": 1797169258,
-        "p": 16.54,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B00VBRMDA6": [
-      {
-        "ts": 1797169551,
-        "p": 34.49,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0FD9RQ2JP": [
-      {
-        "ts": 1797169871,
-        "p": 14.48,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B07TY24376": [
       {
         "ts": 1797170752,
@@ -27067,24 +27063,25 @@
         "p": 111.81,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0BT1Y6X2G": [
+      {
+        "ts": 1797506169,
+        "p": 17.72,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0FKV9146V": [
+      {
+        "ts": 1797506179,
+        "p": 43.2,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797501704,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305476",
-      "produto": "Levoit Purificador de Ar Vital 100S Smart HEPA (1 unidade)",
-      "promo": 121.98,
-      "market": 169.99,
-      "disc": 28,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O purificador Levoit Vital 100S está disponível por 121,98€, apresentando um desconto real de 28% face ao preço praticado por outros retalhistas em Portugal (1…",
-      "url": "https://portugalgeek.com/XNmkSi"
-    },
     {
       "ts": 1797501729,
       "channel": "Descontos AINANAS",
@@ -27266,6 +27263,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real de 21% face ao preço mais baixo do mercado (Worten) não cumpre o limiar de 30% para ser considerado imperdível, e não há prova de mínimo histór…",
       "url": "https://www.amazon.es/dp/B09RKVM874"
+    },
+    {
+      "ts": 1797506192,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289105",
+      "produto": "JBL Quantum 250 Auscultadores gaming com fio",
+      "promo": 43.2,
+      "market": 55.0,
+      "disc": 21,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 43,20€ fica abaixo da concorrência de mercado (média de 50€), mas o desconto real de 21% não atinge os 30% necessários para ser consider…",
+      "url": "https://www.amazon.es/dp/B0FKV9146V"
     }
   ],
   "stage1_usage": {
@@ -27401,7 +27411,9 @@
       1797505285.0765622,
       1797505869.9234092,
       1797505885.3325741,
-      1797505902.6198912
+      1797505902.6198912,
+      1797506169.329642,
+      1797506179.620615
     ],
     "gemini-3.1-flash-lite": [
       1797499927.0496676,
@@ -27412,7 +27424,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797505867,
+      "ts": 1797506172,
       "reason": "erro 432"
     }
   },
@@ -27434,9 +27446,9 @@
         "published": 54
       },
       "2026-12-17": {
-        "seen": 83,
-        "evaluated": 50,
-        "published": 26
+        "seen": 85,
+        "evaluated": 52,
+        "published": 27
       }
     },
     "descontosainanas": {
