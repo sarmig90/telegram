@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182379",
-    "bilbiamtengarsada/288123",
-    "bilbiamtengarsada/288124",
     "bilbiamtengarsada/288125",
     "descontosAinanas/182380",
     "chollometro/90712",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/289149",
     "bilbiamtengarsada/289150",
     "bilbiamtengarsada/289151",
-    "bilbiamtengarsada/289152"
+    "bilbiamtengarsada/289152",
+    "bilbiamtengarsada/289153",
+    "descontosAinanas/183011",
+    "descontosAinanas/183012"
   ],
   "alerted_items": {
     "asin:B0CJB5L6JL": {
@@ -4341,6 +4341,13 @@
     },
     "asin:B0H8DK34GX": {
       "ts": 1797515734
+    },
+    "asin:B0FVXB86X3": {
+      "ts": 1797516061
+    },
+    "asin:B0FCY5SB6K": {
+      "ts": 1797516125,
+      "price": 10.16
     }
   },
   "evaluated_fingerprints": [
@@ -12281,6 +12288,26 @@
       "ts": 1797515455.0834382,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289149"
+    },
+    {
+      "tokens": [
+        "luzes",
+        "natal",
+        "vstken",
+        "200",
+        "leds",
+        "modos",
+        "iluminacao",
+        "alimentacao"
+      ],
+      "codes": [
+        "200"
+      ],
+      "strong_codes": [],
+      "price": 10.16,
+      "ts": 1797516125.6132205,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183011"
     }
   ],
   "pending_verify": {},
@@ -12367,7 +12394,10 @@
       1797515459.4570444
     ],
     "openrouter:meta/muse-ember-1.1:free": [],
-    "nvidia:z-ai/glm-5.3-flash": []
+    "nvidia:z-ai/glm-5.3-flash": [],
+    "openrouter:z-ai/glm-5.3:free": [
+      1797516127.9113286
+    ]
   },
   "exhausted_models": {
     "gemini-4-hydrogen": {
@@ -15341,7 +15371,7 @@
       "2026-12-14": 828,
       "2026-12-15": 577,
       "2026-12-16": 690,
-      "2026-12-17": 308
+      "2026-12-17": 310
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15366,7 +15396,7 @@
       "2026-12-14": 501,
       "2026-12-15": 371,
       "2026-12-16": 376,
-      "2026-12-17": 164
+      "2026-12-17": 165
     },
     "vinted": {
       "2026-12-13": 6,
@@ -26265,24 +26295,18 @@
         "p": 4.93,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FCY5SB6K": [
+      {
+        "ts": 1797516125,
+        "p": 10.16,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797507447,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305488",
-      "produto": "Eurographics Puzzle Dolomitas Alpes Italianos 1000 Peças",
-      "promo": 14.05,
-      "market": 16.95,
-      "disc": 17,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 14,05€ compara com 16,95€ na Casa Do Puzzle, resultando num desconto real de 17%, insuficiente para olimiar de imperdível. [Bloqueado Py…",
-      "url": "https://portugalgeek.com/BWwuq2"
-    },
     {
       "ts": 1797507457,
       "channel": "PortugalGeek",
@@ -26464,6 +26488,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 8,94 EUR na Amazon.es apresenta um desconto de cerca de 15% face à mediana de mercado de 10,47 EUR, ficando abaixo do limiar de 30% nece…",
       "url": "https://www.amazon.es/dp/B0FK1217ZY"
+    },
+    {
+      "ts": 1797516249,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183011",
+      "produto": "VSTKEN Luzes de Natal 200 LEDs, 20 m, a pilhas (3x AA), IP44, 8 modos — 1 unidade",
+      "promo": 10.16,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O preço de 10,16€ bate certo com o post, mas o desconto de 50% assenta apenas no preço 'antes' da própria Amazon (20,32€), referência proibida em exclusivo. Os…",
+      "url": "https://www.amazon.es/dp/B0FCY5SB6K"
     }
   ],
   "stage1_usage": {
@@ -26648,7 +26685,8 @@
     "gemini-3.1-flash-lite": [
       1797499927.0496676,
       1797501981.1017694,
-      1797502292.4147134
+      1797502292.4147134,
+      1797516125.6131747
     ],
     "gemma-4-31b-it": []
   },
@@ -26676,7 +26714,7 @@
         "published": 54
       },
       "2026-12-17": {
-        "seen": 131,
+        "seen": 132,
         "evaluated": 74,
         "published": 38
       }
@@ -26693,8 +26731,8 @@
         "published": 40
       },
       "2026-12-17": {
-        "seen": 82,
-        "evaluated": 46,
+        "seen": 84,
+        "evaluated": 47,
         "published": 17
       }
     },
