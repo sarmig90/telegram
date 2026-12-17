@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288311",
-    "bilbiamtengarsada/288312",
-    "descontosAinanas/182510",
     "bilbiamtengarsada/288313",
     "bilbiamtengarsada/288314",
     "chollometro/90733",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/183097",
     "descontosAinanas/183098",
     "descontosAinanas/183099",
-    "chollometro/90852"
+    "chollometro/90852",
+    "descontosAinanas/183100",
+    "descontosAinanas/183101",
+    "descontosAinanas/183102"
   ],
   "alerted_items": {
     "url:portugalgeek.com/35bTDy": {
@@ -4457,6 +4457,14 @@
     "asin:B0DNTKZYZ4": {
       "ts": 1797542744,
       "price": 12.31
+    },
+    "asin:B0BDZ3XKSV": {
+      "ts": 1797543075,
+      "price": 20.32
+    },
+    "asin:B07N2P2N5V": {
+      "ts": 1797543076,
+      "price": 73.19
     }
   },
   "evaluated_fingerprints": [
@@ -12770,6 +12778,25 @@
       "ts": 1797542744.5771368,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183097"
+    },
+    {
+      "tokens": [
+        "recipientes",
+        "hermeticos",
+        "emsa",
+        "clip",
+        "close",
+        "pack",
+        "8l",
+        "mantem",
+        "os"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 20.32,
+      "ts": 1797543075.7965453,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183100"
     }
   ],
   "pending_verify": {},
@@ -16121,7 +16148,7 @@
       "2026-12-14": 828,
       "2026-12-15": 577,
       "2026-12-16": 690,
-      "2026-12-17": 624
+      "2026-12-17": 625
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27030,24 +27057,18 @@
         "p": 12.31,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0BDZ3XKSV": [
+      {
+        "ts": 1797543075,
+        "p": 20.32,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797539661,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289310",
-      "produto": "BERING Classic 40 mm relógio de quartzo para homem (ASIN B093GYMQFN), 1 unidade — modelo…",
-      "promo": 79.13,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitada: existe apenas 1 retalhista independente e os 161,00 € da Relogios.pt referem-se a modelos Classic (14240-303/14040-307) não confirmados como o ASIN…",
-      "url": "https://www.amazon.es/dp/B093GYMQFN"
-    },
     {
       "ts": 1797540996,
       "channel": "Dezcontos.pt",
@@ -27229,6 +27250,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O pack de 4x 750ml (3 litros) fica a 12,31€ na Amazon, representando um desconto superior a 50% face aos preços praticados em superfícies comerciais em Portuga…",
       "url": "https://www.amazon.es/dp/B0DNTKZYZ4"
+    },
+    {
+      "ts": 1797543075,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183100",
+      "produto": "Emsa Clip & Close, pack de 6 recipientes herméticos de 0,8L",
+      "promo": 20.32,
+      "market": 21.99,
+      "disc": 8,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 20,32€ representa apenas cerca de 8% de desconto face ao único preço de mercado verificado de 21,99€, ficando abaixo do limiar de 30% ne…",
+      "url": "https://www.amazon.es/dp/B0BDZ3XKSV"
     }
   ],
   "stage1_usage": {
@@ -27596,7 +27630,8 @@
       1797542460.1930625,
       1797542480.695692,
       1797542500.4868703,
-      1797542744.5770895
+      1797542744.5770895,
+      1797543075.7964904
     ],
     "gemini-3.1-flash-lite": [
       1797499927.0496676,
@@ -27654,8 +27689,8 @@
         "published": 40
       },
       "2026-12-17": {
-        "seen": 156,
-        "evaluated": 84,
+        "seen": 159,
+        "evaluated": 85,
         "published": 24
       }
     },
