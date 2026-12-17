@@ -1601,7 +1601,7 @@ EXTERNAL_LLM_PROVIDERS: dict[str, dict] = {
         "endpoint": "https://api.groq.com/openai/v1/chat/completions",
         "env_name": "GROQ_API_KEY",
         "timeout": 45,
-        "default_cap": 150,
+        "default_cap": 95,
         "cap_cfg_key": "groq_daily_cap",
         "shared_cap": False,
     },
@@ -6102,10 +6102,15 @@ def _call_openai_compat_verifier_text(
     }
     payload = dict(base_payload)
     payload["response_format"] = {"type": "json_object"}
-    if prov == "groq" and "gpt-oss" in raw_model.lower() and thinking_level.lower() in ("low", "medium", "high"):
+    raw_low = raw_model.lower()
+    if prov == "groq" and "gpt-oss" in raw_low and thinking_level.lower() in ("low", "medium", "high"):
         payload["reasoning_effort"] = thinking_level.lower()
-    elif prov == "nvidia" and not bool((cfg or {}).get("nvidia_enable_thinking", False)):
-        payload["chat_template_kwargs"] = {"enable_thinking": False}
+    elif prov == "nvidia":
+        if any(tok in raw_low for tok in ("kimi-k3", "inkling-2")):
+            effort = thinking_level.lower() if thinking_level.lower() in ("low", "medium", "high") else "low"
+            payload["reasoning_effort"] = effort
+        elif not bool((cfg or {}).get("nvidia_enable_thinking", False)):
+            payload["chat_template_kwargs"] = {"enable_thinking": False}
 
     timeout_s = float((cfg or {}).get(f"{prov}_timeout_seconds", meta["timeout"]) or meta["timeout"])
     endpoint = meta["endpoint"]
