@@ -11,14 +11,15 @@
   "verifier_models": [
     "gemini-3.8-flash",
     "gemini-3.6-flash",
-    "openrouter:meta/muse-ember-1.1:free"
+    "openrouter:meta/muse-ember-1.1:free",
+    "openrouter:z-ai/glm-5.3:free",
+    "nvidia:moonshotai/kimi-k3.1-pro"
   ],
   "fallback_verifiers": [
+    "nvidia:qwen/qwen4-35b-a3b",
     "groq:qwen/qwen3.8-27b",
     "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
-    "nvidia:z-ai/glm-5.3-flash",
     "gemma-4-31b-it",
-    "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
     "openrouter:openrouter/free"
   ],
   "verifier_thinking_level": "LOW",
@@ -26,7 +27,7 @@
   "gemini_timeout_seconds": 45,
   "verifier_daily_cap": 16,
   "nvidia_daily_cap": 200,
-  "groq_daily_cap": 150,
+  "groq_daily_cap": 95,
   "openrouter_daily_cap": 45,
   "fallback_daily_cap": 100,
   "rate_limit_cooldown_min_minutes": 20,
