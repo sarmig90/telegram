@@ -24,6 +24,60 @@ logging.basicConfig(
 )
 log = logging.getLogger("dezcontos")
 
+
+class DailyRunLogHandler(logging.Handler):
+    """Guarda num ficheiro diário (YYYY-MM-DD.log, fuso local) apenas os logs da aplicação."""
+
+    def __init__(
+        self,
+        log_dir: Path,
+        delta_dir: Path | None = None,
+        tz=None,
+    ) -> None:
+        super().__init__(level=logging.INFO)
+        self.log_dir = Path(log_dir)
+        self.delta_dir = Path(delta_dir) if delta_dir else None
+        self.tz = tz or timezone.utc
+        self._header_written_days: set[str] = set()
+        self.setFormatter(logging.Formatter("%(message)s"))
+
+    def set_timezone(self, tz) -> None:
+        if tz is not None:
+            self.tz = tz
+
+    def _append_text(self, path: Path, text: str) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as fh:
+            fh.write(text)
+
+    def emit(self, record: logging.LogRecord) -> None:
+        try:
+            msg = self.format(record)
+            dt = datetime.fromtimestamp(record.created, tz=self.tz)
+            day_str = dt.strftime("%Y-%m-%d")
+            time_str = dt.strftime("%H:%M:%S")
+            line = f"{time_str} | {record.levelname} | {msg}\n"
+
+            header = ""
+            if day_str not in self._header_written_days:
+                self._header_written_days.add(day_str)
+                run_id = os.environ.get("GITHUB_RUN_ID", "").strip()
+                run_tag = f" (#{run_id})" if run_id else ""
+                tz_abbr = dt.tzname() or ""
+                tz_part = f" {tz_abbr}" if tz_abbr else ""
+                header = f"===== RUN {day_str} {time_str}{tz_part}{run_tag} =====\n"
+
+            target_main = self.log_dir / f"{day_str}.log"
+            prefix_main = "\n" if (header and target_main.exists() and target_main.stat().st_size > 0) else ""
+            self._append_text(target_main, f"{prefix_main}{header}{line}")
+
+            if self.delta_dir and self.delta_dir.resolve() != self.log_dir.resolve():
+                target_delta = self.delta_dir / f"{day_str}.log"
+                prefix_delta = "\n" if (header and target_delta.exists() and target_delta.stat().st_size > 0) else ""
+                self._append_text(target_delta, f"{prefix_delta}{header}{line}")
+        except Exception:
+            self.handleError(record)
+
 SEEN_PATH = Path("seen.json")
 FILTERS_PATH = Path("filters.json")
 MAX_SEEN_IDS = 2000
@@ -48,6 +102,9 @@ TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"].strip()
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
 TELEGRAM_ADMIN_USER_ID = os.environ.get("TELEGRAM_ADMIN_USER_ID", "").strip()
 TEST_NOTIFY = os.environ.get("TEST_NOTIFY", "false").lower() == "true"
+DAILY_LOG_DIR = os.environ.get("DAILY_LOG_DIR", "").strip()
+DAILY_LOG_DELTA_DIR = os.environ.get("DAILY_LOG_DELTA_DIR", "").strip()
+MAX_TG_DOCUMENT_BYTES = 45 * 1024 * 1024
 
 ASIN_RE = re.compile(
     r"/(?:dp|gp/product|gp/aw/d|d|amz)/([A-Z0-9]{10})(?:[/?#]|$)",
@@ -2270,6 +2327,43 @@ def send_telegram(
     resp = http.post(f"{api_base}/sendMessage", json=payload, timeout=20)
     if resp.status_code != 200:
         raise RuntimeError(f"Telegram API erro {resp.status_code}: {resp.text[:300]}")
+
+
+def send_telegram_document(
+    http: httpx.Client,
+    filename: str,
+    file_bytes: bytes,
+    caption_html: str = "",
+    chat_id: str | int | None = None,
+    reply_to_message_id: int | None = None,
+) -> None:
+    api_base = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
+    target_chat_id = str(chat_id) if chat_id is not None else TELEGRAM_CHAT_ID
+    data: dict = {
+        "chat_id": target_chat_id,
+    }
+    if caption_html:
+        data["caption"] = truncate_utf16(caption_html, 1000)
+        data["parse_mode"] = "HTML"
+    if reply_to_message_id:
+        data["reply_parameters"] = json.dumps(
+            {"message_id": int(reply_to_message_id), "allow_sending_without_reply": True},
+            ensure_ascii=False,
+        )
+
+    payload_bytes = file_bytes
+    if len(payload_bytes) > MAX_TG_DOCUMENT_BYTES:
+        notice = b"[... inicio truncado por exceder o limite de 45 MB do Telegram ...]\n"
+        payload_bytes = notice + payload_bytes[-(MAX_TG_DOCUMENT_BYTES - len(notice)) :]
+
+    resp = http.post(
+        f"{api_base}/sendDocument",
+        data=data,
+        files={"document": (filename, payload_bytes, "text/plain; charset=utf-8")},
+        timeout=30,
+    )
+    if resp.status_code != 200:
+        raise RuntimeError(f"Telegram sendDocument erro {resp.status_code}: {resp.text[:300]}")
 
 
 def get_allowed_admin_ids(cfg: dict) -> set[str]:
@@ -7236,6 +7330,161 @@ def format_resumo_telegram_html(state: dict) -> str:
     return "\n".join(lines)
 
 
+def _parse_log_command_args(
+    args_text: str,
+    cfg: dict,
+    now_utc: datetime | None = None,
+) -> tuple[str, str, bool]:
+    """Interpreta argumentos de /log -> (YYYY-MM-DD, DD/MM/YYYY, only_errors)."""
+    tz = _get_daily_status_tz(cfg if isinstance(cfg, dict) else {})
+    now_u = now_utc.astimezone(timezone.utc) if now_utc is not None else datetime.now(timezone.utc)
+    now_local = now_u.astimezone(tz)
+    target_dt = now_local
+    only_errors = False
+
+    tokens = [t.strip() for t in str(args_text or "").split() if t.strip()]
+    for tok in tokens:
+        low = normalize_text(tok)
+        if low in ("erros", "erro", "warnings", "warn", "avisos"):
+            only_errors = True
+        elif low in ("ontem", "yesterday"):
+            target_dt = now_local - timedelta(days=1)
+        elif low in ("hoje", "today"):
+            target_dt = now_local
+        elif re.match(r"^\d{4}-\d{2}-\d{2}$", tok):
+            try:
+                target_dt = datetime.strptime(tok, "%Y-%m-%d").replace(tzinfo=tz)
+            except ValueError:
+                pass
+        elif re.match(r"^\d{1,2}/\d{1,2}/\d{4}$", tok):
+            try:
+                target_dt = datetime.strptime(tok, "%d/%m/%Y").replace(tzinfo=tz)
+            except ValueError:
+                pass
+
+    return target_dt.strftime("%Y-%m-%d"), target_dt.strftime("%d/%m/%Y"), only_errors
+
+
+def _filter_daily_log_errors(raw_text: str) -> tuple[str, int]:
+    out_blocks: list[str] = []
+    cur_header = ""
+    cur_matches: list[str] = []
+    total_hits = 0
+
+    for line in raw_text.splitlines():
+        if line.startswith("===== RUN "):
+            if cur_matches:
+                if cur_header:
+                    out_blocks.append(cur_header)
+                out_blocks.extend(cur_matches)
+                out_blocks.append("")
+            cur_header = line
+            cur_matches = []
+        elif " | WARNING | " in line or " | ERROR | " in line:
+            cur_matches.append(line)
+            total_hits += 1
+
+    if cur_matches:
+        if cur_header:
+            out_blocks.append(cur_header)
+        out_blocks.extend(cur_matches)
+
+    filtered_text = "\n".join(out_blocks).strip()
+    if filtered_text:
+        filtered_text += "\n"
+    return filtered_text, total_hits
+
+
+def _handle_log_command(
+    args_text: str,
+    chat_id: int | str,
+    msg_id: int | None,
+    http: httpx.Client,
+    cfg: dict,
+) -> None:
+    esc = html.escape
+    log_dir_str = os.environ.get("DAILY_LOG_DIR", "").strip() or DAILY_LOG_DIR
+    if not log_dir_str:
+        send_telegram(
+            http,
+            html_text=(
+                "⚠️ <b>Logs diários não configurados nesta execução.</b>\n"
+                "Verifica se <code>DAILY_LOG_DIR</code> está definido no workflow <code>Monitor.yml</code>."
+            ),
+            chat_id=chat_id,
+            reply_to_message_id=msg_id,
+        )
+        return
+
+    log_dir = Path(log_dir_str)
+    day_iso, day_display, only_errors = _parse_log_command_args(args_text, cfg)
+    log_path = log_dir / f"{day_iso}.log"
+
+    if not log_path.exists() or log_path.stat().st_size == 0:
+        avail = sorted(
+            (p.stem for p in log_dir.iterdir() if p.is_file() and re.match(r"^\d{4}-\d{2}-\d{2}\.log$", p.name)),
+            reverse=True,
+        ) if log_dir.exists() else []
+        avail_txt = f"\nDatas disponíveis: <code>{esc(', '.join(avail[:7]))}</code>" if avail else ""
+        send_telegram(
+            http,
+            html_text=f"ℹ️ Ainda não existem registos no log de <b>{esc(day_display)}</b> (desde as 00:00).{avail_txt}",
+            chat_id=chat_id,
+            reply_to_message_id=msg_id,
+        )
+        return
+
+    raw_text = log_path.read_text(encoding="utf-8", errors="replace")
+    all_lines = raw_text.splitlines()
+    runs_cnt = sum(1 for ln in all_lines if ln.startswith("===== RUN "))
+    warn_err_cnt = sum(1 for ln in all_lines if (" | WARNING | " in ln or " | ERROR | " in ln))
+
+    if only_errors:
+        filtered_text, hits = _filter_daily_log_errors(raw_text)
+        if hits == 0 or not filtered_text:
+            send_telegram(
+                http,
+                html_text=f"✅ Sem avisos nem erros no log de <b>{esc(day_display)}</b> ({runs_cnt} execuções desde as 00:00).",
+                chat_id=chat_id,
+                reply_to_message_id=msg_id,
+            )
+            return
+        send_bytes = filtered_text.encode("utf-8")
+        size_kb = max(1, (len(send_bytes) + 1023) // 1024)
+        filename = f"{day_iso}-erros.log"
+        caption = (
+            f"⚠️ <b>Log de avisos/erros — {esc(day_display)}</b> (desde as 00:00)\n"
+            f"Ocorrências: {hits} | Execuções totais: {runs_cnt} | {size_kb} KB"
+        )
+    else:
+        send_bytes = raw_text.encode("utf-8")
+        size_kb = max(1, (len(send_bytes) + 1023) // 1024)
+        filename = f"{day_iso}.log"
+        caption = (
+            f"📄 <b>Log diário — {esc(day_display)}</b> (desde as 00:00)\n"
+            f"Execuções: {runs_cnt} | Linhas: {len(all_lines)} | Avisos/erros: {warn_err_cnt} | {size_kb} KB"
+        )
+
+    try:
+        send_telegram_document(
+            http,
+            filename=filename,
+            file_bytes=send_bytes,
+            caption_html=caption,
+            chat_id=chat_id,
+            reply_to_message_id=msg_id,
+        )
+        log.info("[Manual] Log diário enviado no privado: %s (%d KB)", filename, size_kb)
+    except Exception as exc:
+        log.warning("Falha ao enviar documento de log %s: %s", filename, exc)
+        send_telegram(
+            http,
+            html_text=f"⚠️ <b>Falha ao enviar o ficheiro de log:</b> <code>{esc(str(exc)[:200])}</code>",
+            chat_id=chat_id,
+            reply_to_message_id=msg_id,
+        )
+
+
 def handle_private_command(
     cmd: str,
     args_text: str,
@@ -7255,6 +7504,7 @@ def handle_private_command(
             f"<b>O teu ID:</b> <code>{esc(sender_id)}</code>\n\n"
             "<b>Comandos disponíveis:</b>\n"
             "• <code>/status</code> — consumos de pesquisa, modelos e fila\n"
+            "• <code>/log [ontem|erros|YYYY-MM-DD]</code> — ficheiro de log diário desde as 00:00\n"
             "• <code>/resumo</code> — últimas 5 ofertas rejeitadas e motivos\n"
             "• <code>/watch termo [preço_máx]</code> — vigiar produto no privado\n"
             "• <code>/watchlist</code> | <code>/unwatch n|termo</code> — gerir watchlist\n"
@@ -7263,6 +7513,9 @@ def handle_private_command(
         )
     elif base_cmd == "/status":
         reply_txt = format_status_telegram_html(state, cfg)
+    elif base_cmd in ("/log", "/logs"):
+        _handle_log_command(args_text, chat_id, msg_id, http, cfg)
+        return True
     elif base_cmd == "/resumo":
         reply_txt = format_resumo_telegram_html(state)
     elif base_cmd == "/ignorar":
@@ -9905,6 +10158,35 @@ def process_manual_messages(
 def main() -> None:
     run_start = time.monotonic()
     run_url = get_run_url()
+    daily_log_handler: DailyRunLogHandler | None = None
+    log_dir_env = os.environ.get("DAILY_LOG_DIR", "").strip() or DAILY_LOG_DIR
+    delta_dir_env = os.environ.get("DAILY_LOG_DELTA_DIR", "").strip() or DAILY_LOG_DELTA_DIR
+    if log_dir_env:
+        try:
+            default_tz = ZoneInfo("Europe/Lisbon")
+        except ZoneInfoNotFoundError:
+            default_tz = timezone.utc
+        daily_log_handler = DailyRunLogHandler(
+            Path(log_dir_env),
+            Path(delta_dir_env) if delta_dir_env else None,
+            tz=default_tz,
+        )
+        log.addHandler(daily_log_handler)
+
+    try:
+        _run_main(run_start, run_url, daily_log_handler)
+    finally:
+        if daily_log_handler is not None:
+            daily_log_handler.flush()
+            log.removeHandler(daily_log_handler)
+            daily_log_handler.close()
+
+
+def _run_main(
+    run_start: float,
+    run_url: str,
+    daily_log_handler: DailyRunLogHandler | None = None,
+) -> None:
     with httpx.Client(follow_redirects=True, headers=HEADERS) as http:
         if TEST_NOTIFY:
             test_html = (
@@ -9922,6 +10204,8 @@ def main() -> None:
             return
 
         cfg = load_json(FILTERS_PATH, {})
+        if daily_log_handler is not None:
+            daily_log_handler.set_timezone(_get_daily_status_tz(cfg))
         channels = get_channels(cfg)
         state = load_json(
             SEEN_PATH,
