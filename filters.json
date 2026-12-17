@@ -11,14 +11,13 @@
   "verifier_models": [
     "gemini-3.8-flash",
     "gemini-3.6-flash",
-    "openrouter:meta/muse-ember-1.1:free",
     "openrouter:z-ai/glm-5.3:free",
-    "nvidia:moonshotai/kimi-k3.1-pro"
+    "nvidia:qwen/qwen4-35b-a3b"
   ],
   "fallback_verifiers": [
-    "nvidia:qwen/qwen4-35b-a3b",
     "groq:qwen/qwen3.8-27b",
     "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "nvidia:moonshotai/kimi-k3.1-pro",
     "gemma-4-31b-it",
     "openrouter:openrouter/free"
   ],
@@ -80,16 +79,16 @@
   "serpapi_google_domain": "google.pt",
   "amazon_eu_compare_enabled": true,
   "amazon_eu_rescue_enabled": true,
-  "amazon_eu_min_price_eur": 40,
+  "amazon_eu_min_price_eur": 40.0,
   "amazon_eu_shipping_eur": 9.5,
-  "amazon_eu_min_savings_eur": 5,
-  "amazon_eu_min_savings_pct": 5,
+  "amazon_eu_min_savings_eur": 5.0,
+  "amazon_eu_min_savings_pct": 5.0,
   "amazon_eu_require_fulfilled_by_amazon": true,
   "vinted_enabled": true,
   "vinted_daily_cap": 10,
   "vinted_country": "pt",
   "vinted_max_products": 8,
-  "vinted_estimated_shipping_eur": 3,
+  "vinted_estimated_shipping_eur": 3.0,
   "vinted_actor_id": "epicscrapers/vinted-search-scraper",
   "vinted_conditions": [
     "new_with_tags",
