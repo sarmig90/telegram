@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/287921",
-    "bilbiamtengarsada/287922",
-    "bilbiamtengarsada/287923",
     "bilbiamtengarsada/287924",
     "bilbiamtengarsada/287925",
     "bilbiamtengarsada/287926",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/182932",
     "descontosAinanas/182933",
     "descontosAinanas/182934",
-    "descontosAinanas/182935"
+    "descontosAinanas/182935",
+    "descontosAinanas/182936",
+    "descontosAinanas/182937",
+    "chollometro/90822"
   ],
   "alerted_items": {
     "asin:B0FT359QMF": {
@@ -4377,6 +4377,10 @@
     "asin:B0DQY124KR": {
       "ts": 1797490538,
       "price": 12.34
+    },
+    "asin:B0FFTFWV1P": {
+      "ts": 1797491139,
+      "price": 56.93
     }
   },
   "evaluated_fingerprints": [
@@ -12662,6 +12666,28 @@
       "ts": 1797490538.3399444,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/182935"
+    },
+    {
+      "tokens": [
+        "set",
+        "elemis",
+        "cleanse",
+        "hydrate",
+        "mulher",
+        "produtos",
+        "superfood",
+        "midnight",
+        "facial",
+        "50ml"
+      ],
+      "codes": [
+        "50ml"
+      ],
+      "strong_codes": [],
+      "price": 56.93,
+      "ts": 1797491139.8347747,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182937"
     }
   ],
   "pending_verify": {},
@@ -15649,7 +15675,8 @@
       "2026-12-13": 45,
       "2026-12-14": 45,
       "2026-12-15": 45,
-      "2026-12-16": 45
+      "2026-12-16": 45,
+      "2026-12-17": 1
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -15659,7 +15686,7 @@
       "2026-12-14": 828,
       "2026-12-15": 577,
       "2026-12-16": 690,
-      "2026-12-17": 9
+      "2026-12-17": 10
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26560,24 +26587,18 @@
         "p": 12.34,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FFTFWV1P": [
+      {
+        "ts": 1797491139,
+        "p": 56.93,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797459949,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289007",
-      "produto": "Amazon Essentials | Pack de 6 t-shirts interiores de corte justo para homem, manga curta",
-      "promo": 18.91,
-      "market": 22.99,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O pack de 6 unidades fica a 18,91€ (cerca de 3,15€ por t-shirt), superando amplamente o custo unitário de alternativas básicas de mercado em Portugal. [Bloquea…",
-      "url": "https://www.amazon.es/dp/B071GDV2B2"
-    },
     {
       "ts": 1797459978,
       "channel": "Dezcontos.pt",
@@ -26759,6 +26780,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um desconto de 19%, mas a evidência web não dispõe de pelo menos duas fontes independentes comparáveis para validar o preço de mercado.",
       "url": "https://www.amazon.es/dp/B0DQY124KR"
+    },
+    {
+      "ts": 1797491139,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/182937",
+      "produto": "ELEMIS Pro-Collagen Cleanse & Hydrate Set 3 peças (Superfood Midnight Facial 50ml + Pro-C…",
+      "promo": 56.93,
+      "market": 66.6,
+      "disc": 15,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O conjunto Elemis Cleanse & Hydrate é comercializado habitualmente a 66,60€ na Amazon, situando-se a promoção atual em 56,93€ (15% de desconto real face ao pre…",
+      "url": "https://www.amazon.es/dp/B0FFTFWV1P"
     }
   ],
   "stage1_usage": {
@@ -27116,7 +27150,8 @@
       1797468048.2325315,
       1797472252.133197,
       1797489351.0502336,
-      1797490538.3399
+      1797490538.3399,
+      1797491139.834734
     ],
     "gemini-3.1-flash-lite": [
       1797418299.6507022,
@@ -27189,7 +27224,12 @@
       1797436738.096831
     ]
   },
-  "search_provider_errors": {},
+  "search_provider_errors": {
+    "tavily": {
+      "ts": 1797491133,
+      "reason": "erro 432"
+    }
+  },
   "channel_activity": {
     "bilbiamtengarsada": {
       "2026-12-14": {
@@ -27220,8 +27260,8 @@
         "published": 40
       },
       "2026-12-17": {
-        "seen": 8,
-        "evaluated": 7,
+        "seen": 10,
+        "evaluated": 8,
         "published": 1
       }
     },
@@ -27235,6 +27275,9 @@
         "seen": 43,
         "evaluated": 6,
         "published": 2
+      },
+      "2026-12-17": {
+        "seen": 1
       }
     },
     "portugalgeek": {
