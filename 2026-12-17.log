@@ -1310,3 +1310,35 @@
 23:40:35 | INFO | [Descontos AINANAS] Sem novas publicações.
 23:40:35 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 23:40:35 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-17 23:45:37 WET (#50186053295) =====
+23:45:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:45:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289324 (ASIN=B0FLHSBVQG, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:45:41 | INFO | Pesquisa web [tinysearch] 'Grande potência e bateria preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [680 hoje, 4687 mês]
+23:45:41 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+23:45:41 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+23:45:48 | INFO | TinyFetch: 1/3 URL(s) lidos -> 1 preço(s) extraído(s) [322/900 hoje, 1764 mês]
+23:45:48 | INFO | Pesquisa web [ddgs] 'Grande potência e bateria preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [103 hoje, 564 mês]
+23:45:50 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Aodebiao V16Max Aspirador vertical sem fios — O produto é uma marca genérica sem presença em retalhistas independentes, tornando impossível validar o preço de mercado habitual ou confirmar se o desconto é real face a um histórico verificado.
+23:45:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289325 (ASIN=B074VC5SF2, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:45:57 | INFO | Pesquisa web [tinysearch] 'Armani Exchange Relógio Cronógrafo Movimento de quartzo caixa de 45 preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [681 hoje, 4688 mês]
+23:46:05 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (106.74 EUR vs mediana 209.0 EUR, -49%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:46:05 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289326 (ASIN=B0F2FWZBS6, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:46:08 | INFO | Pesquisa web [tinysearch] 'Tamanho M Urban Classics TB7584 Shiny Casaco acolchoado brilhante para preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [682 hoje, 4689 mês]
+23:46:16 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (36.01 EUR vs mediana 70.99 EUR, -49%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:46:17 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:46:17 | INFO | [PortugalGeek] Sem novas publicações.
+23:46:17 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:46:17 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:46:17 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:46:17 | INFO | [Chollometro] Sem novas publicações.
+23:46:18 | INFO | Pesquisa reviews [tinysearch] 'Armani Exchange Relógio Cronógrafo (modelo AX1765 ou equivalente review pros cons problemas' -> 10 resultado(s) [683 hoje, 4690 mês]
+23:46:19 | INFO | Pesquisa reviews [tinysearch] 'Urban Classics TB7584 Shiny Puffer Jacket review pros cons problemas' -> 10 resultado(s) [684 hoje, 4691 mês]
+23:46:19 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:46:19 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:46:19 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:46:19 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+23:46:20 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+23:46:20 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+23:46:26 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Armani Exchange Relógio Cronógrafo (AS1903 ou similar, 45mm silicone) — 1 unidade — A mediana de 209€ da Etapa 1 foi inflacionada por duas referências incorretas: SamParfums lista o AX1335 (modelo distinto) e Relogios.pt lista um Emporio Armani AR11820 (marca e modelo diferentes). Nenhum preço de mercado válido para o modelo exato foi encontrado na evidência. Com o único preço plausível (159€), o desconto real é ~33%, mas a marca de moda com quartzo básico a 45mm não oferece valor de compra mesmo com desconto — rejeitado. [Bloqueado Python: relação qualidade/preço baixa — Armani Exchange é marca de moda com movimento de quartzo genérico; 45mm é desproporcionado; valor residual baixo.]
+23:46:27 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (23/200 hoje)): Urban Classics TB7584 Shiny Puffer Jacket, Tamanho M — 1 unidade (-50% / 35.98 EUR)
