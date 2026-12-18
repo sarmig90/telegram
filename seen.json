@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182544",
     "bilbiamtengarsada/288364",
     "bilbiamtengarsada/288365",
     "bilbiamtengarsada/288366",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/289355",
     "bilbiamtengarsada/289356",
     "bilbiamtengarsada/289357",
-    "descontosAinanas/183135"
+    "descontosAinanas/183135",
+    "descontosAinanas/183136"
   ],
   "alerted_items": {
     "asin:B0DPFHK9TY": {
@@ -4596,6 +4596,10 @@
     "asin:B0FWTG5DW2": {
       "ts": 1797557464,
       "price": 42.29
+    },
+    "asin:B0CY5G2611": {
+      "ts": 1797557892,
+      "price": 89.88
     }
   },
   "evaluated_fingerprints": [
@@ -13429,6 +13433,21 @@
       "ts": 1797557464.6387236,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183135"
+    },
+    {
+      "tokens": [
+        "relogio",
+        "bering",
+        "mulher",
+        "cristais",
+        "swarovski"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 89.88,
+      "ts": 1797557892.835342,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183136"
     }
   ],
   "pending_verify": {},
@@ -13482,7 +13501,8 @@
       1797555700.176946,
       1797555961.5441544,
       1797556855.2860606,
-      1797557466.8900757
+      1797557466.8900757,
+      1797557894.6324039
     ],
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": []
@@ -16879,7 +16899,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 45
+      "2026-12-18": 47
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27792,24 +27812,18 @@
         "p": 42.29,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0CY5G2611": [
+      {
+        "ts": 1797557892,
+        "p": 89.88,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797550038,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305601",
-      "produto": "Panasonic TB-32S40C, 32\" HD LED Smart TV TiVo, 1 unidade",
-      "promo": 192.13,
-      "market": 217.21,
-      "disc": 12,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "A mediana válida recalculada é ~217€, dando apenas ~12% de desconto; além disso a idealo.es lista 189€, abaixo do preço promocional. A alegação de mínimo histó…",
-      "url": "https://portugalgeek.com/Kjd45F"
-    },
     {
       "ts": 1797550038,
       "channel": "PortugalGeek",
@@ -27991,6 +28005,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "A oferta carece de especificações técnicas (ASIN, marca ou modelo exato), impedindo a comparação rigorosa com retalhistas independentes conforme o protocolo de…",
       "url": "https://www.dezcontos.pt/promocoes/top-vendas#resultados"
+    },
+    {
+      "ts": 1797557923,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183136",
+      "produto": "Relógio Bering para mulher com cristais Swarovski (modelo não identificado com precisão),…",
+      "promo": 89.88,
+      "market": 194.0,
+      "disc": 54,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto de 54% face à mediana de 194 € é estatisticamente válido, mas a Etapa 1 não confirmou que os modelos de referência (11429-758 e 10725-307) correspon…",
+      "url": "https://www.amazon.es/dp/B0CY5G2611"
     }
   ],
   "stage1_usage": {
@@ -28435,7 +28462,8 @@
       1797556259.7518466,
       1797556852.2694912,
       1797557155.561998,
-      1797557464.638677
+      1797557464.638677,
+      1797557892.8352976
     ],
     "gemma-4-31b-it": []
   },
@@ -28490,8 +28518,8 @@
         "published": 26
       },
       "2026-12-18": {
-        "seen": 12,
-        "evaluated": 7,
+        "seen": 13,
+        "evaluated": 8,
         "published": 3
       }
     },
