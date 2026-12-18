@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288544",
-    "bilbiamtengarsada/288545",
     "bilbiamtengarsada/288546",
     "bilbiamtengarsada/288547",
     "bilbiamtengarsada/288548",
@@ -2005,13 +2003,11 @@
     "descontosAinanas/183211",
     "descontosAinanas/183212",
     "descontosAinanas/183213",
-    "descontosAinanas/183214"
+    "descontosAinanas/183214",
+    "bilbiamtengarsada/289465",
+    "chollometro/90873"
   ],
   "alerted_items": {
-    "asin:B0HGXT3MHT": {
-      "ts": 1797510213,
-      "price": 7.47
-    },
     "asin:B0GXLL6PLY": {
       "ts": 1797510727,
       "price": 224.65
@@ -2665,10 +2661,6 @@
     "asin:B0DWT5XL24": {
       "ts": 1797517864,
       "price": 37.46
-    },
-    "asin:B0HGXT3MHT": {
-      "ts": 1797510158,
-      "price": 7.47
     },
     "asin:B0HB91YSXZ": {
       "ts": 1797510666,
@@ -4713,27 +4705,13 @@
     "asin:B008MXO0EE": {
       "ts": 1797596497,
       "price": 90.15
+    },
+    "asin:B0CQ8NSB4G": {
+      "ts": 1797596752,
+      "price": 7.32
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "tslbw",
-        "disfarce",
-        "natal",
-        "cao",
-        "casaco",
-        "inverno",
-        "capuz",
-        "felpudo"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 7.47,
-      "ts": 1797510158.4987226,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289128"
-    },
     {
       "tokens": [
         "kqwvz",
@@ -13856,6 +13834,29 @@
       "ts": 1797596497.928631,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183209"
+    },
+    {
+      "tokens": [
+        "jeanne",
+        "arthes",
+        "boum",
+        "agua",
+        "perfume",
+        "feminina",
+        "aroma",
+        "frutado",
+        "baunilha",
+        "100",
+        "ml"
+      ],
+      "codes": [
+        "100"
+      ],
+      "strong_codes": [],
+      "price": 7.32,
+      "ts": 1797596752.9484258,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289465"
     }
   ],
   "pending_verify": {},
@@ -13909,7 +13910,8 @@
     "openrouter:z-ai/glm-5.3:free": [
       1797553563.170254,
       1797556262.1657329,
-      1797585702.6390412
+      1797585702.6390412,
+      1797596755.70702
     ],
     "nvidia:moonshotai/kimi-k3.1-pro": [],
     "nvidia:qwen/qwen4-35b-a3b": [
@@ -13978,25 +13980,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "tslbw",
-        "disfarce",
-        "natal",
-        "cao",
-        "casaco",
-        "inverno",
-        "capuz",
-        "felpudo"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 7.47,
-      "ts": 1797510213.6584015,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289128",
-      "produto": "TSLBW Disfarce de natal para cão com casaco de inverno e capuz felpudo (1 unidade)"
-    },
     {
       "tokens": [
         "meta",
@@ -17280,7 +17263,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 360
+      "2026-12-18": 362
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17308,7 +17291,7 @@
       "2026-12-15": 371,
       "2026-12-16": 376,
       "2026-12-17": 322,
-      "2026-12-18": 154
+      "2026-12-18": 156
     },
     "vinted": {
       "2026-12-13": 6,
@@ -28203,24 +28186,18 @@
         "p": 90.15,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0CQ8NSB4G": [
+      {
+        "ts": 1797596752,
+        "p": 7.32,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797594351,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289451",
-      "produto": "Xmenha Auriculares Bluetooth sem fios de ouvido aberto",
-      "promo": 15.17,
-      "market": 52.72,
-      "disc": 71,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A ausência de histórico de preços verificado na evidência impede a validação rigorosa do desconto real face ao mercado.",
-      "url": "https://www.amazon.es/dp/B0CW2T47S2"
-    },
     {
       "ts": 1797594664,
       "channel": "PortugalGeek",
@@ -28402,6 +28379,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A evidência fornecida não contém pelo menos dois preços em retalhistas independentes para este modelo específico, impedindo uma validação rigorosa de mercado.",
       "url": "https://www.amazon.es/dp/B008MXO0EE"
+    },
+    {
+      "ts": 1797596763,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289465",
+      "produto": "Jeanne Arthes Boum Rainbow Água de Perfume Feminina, 100 ml",
+      "promo": 7.32,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "A referência de mercado de 12,50 € (Notino) corresponde a 'Boum for her', não ao modelo 'Boum Rainbow' anunciado, e a entrada Kuantokusta refere um conjunto di…",
+      "url": "https://www.amazon.es/dp/B0CQ8NSB4G"
     }
   ],
   "stage1_usage": {
@@ -28571,7 +28561,8 @@
       1797596451.130411,
       1797596474.212388,
       1797596486.2509952,
-      1797596497.9285922
+      1797596497.9285922,
+      1797596752.9483778
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -28629,8 +28620,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 135,
-        "evaluated": 103,
+        "seen": 136,
+        "evaluated": 104,
         "published": 36
       }
     },
@@ -28673,7 +28664,7 @@
         "published": 1
       },
       "2026-12-18": {
-        "seen": 16,
+        "seen": 17,
         "evaluated": 2,
         "published": 2
       }
