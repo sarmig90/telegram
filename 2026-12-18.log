@@ -2987,3 +2987,54 @@
 12:05:46 | INFO | [Descontos AINANAS] Sem novas publicações.
 12:05:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:05:48 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90872
+
+===== RUN 2026-12-18 12:10:45 WET (#50292416658) =====
+12:10:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:10:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289459 (ASIN=B0GGPD67DQ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:10:51 | INFO | Pesquisa web [tinysearch] 'LEGO Architecture Ponte da Torre 21067 Set de construção arquitetónico preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [341 hoje, 5035 mês]
+12:11:00 | INFO | Amazon EU [B0GGPD67DQ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 233.79 € [152/900 hoje, 1916 mês]
+12:11:00 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): LEGO Architecture Ponte da Torre 21067 — O preço promocional de 233,79 EUR na Amazon.es representa um excelente desconto face ao valor praticado na Fnac (298,54 EUR), aproximando-se do mínimo de mercado e justificando a compra. [Bloqueado Python: mediana real 262.19 EUR -> -11%]
+12:11:01 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289460 (ASIN=B0HRL2KFT3, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:11:03 | INFO | Pesquisa web [tinysearch] 'Todocama Manta de flanela extrassuave para cama e sofá azul-escuro preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [342 hoje, 5036 mês]
+12:11:10 | WARNING | API Gemini indisponível (503 em 1.8s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+12:11:21 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.24 EUR vs mediana 20.49 EUR, -26%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:11:21 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289461 (ASIN=B0CN18ZLJY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:11:26 | INFO | Pesquisa web [tinysearch] 'NICI GLUBSCHIS Lince Lenzo Peluche de lince bege 15 cm preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [343 hoje, 5037 mês]
+12:11:34 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): NICI GLUBSCHIS Lince Lenzo | Peluche de lince bege, 15 cm — O peluche custa 7,11 € na Amazon, apresentando um desconto real de cerca de 16% face aos preços praticados por retalhistas independentes no mercado (médias a rondar 8,49 €), ficando abaixo do limiar de 30% necessário para ser considerado imperdível.
+12:11:34 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289462 (ASIN=B0FXN1VQ3P, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:11:37 | INFO | Pesquisa web [tinysearch] 'Mandarina Duck Hunter Crossover Mala a tiracolo para mulher preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [344 hoje, 5038 mês]
+12:11:49 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (39.14 EUR vs mediana 97.48 EUR, -60%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:11:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289463 (ASIN=B07VRPNR6G, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:11:55 | INFO | Pesquisa web [tinysearch] 'Educa Sistema Solar Puzzle de 500 peças com cola incluída preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [345 hoje, 5039 mês]
+12:12:03 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.59 EUR vs mediana 12.47 EUR, -47%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:12:04 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:12:04 | INFO | [PortugalGeek] Sem novas publicações.
+12:12:05 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:12:05 | INFO | [Descontos AINANAS] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/305651): descontosAinanas/183199
+12:12:06 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183200 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+12:12:18 | INFO | TinyFetch: 2/3 URL(s) lidos -> 2 preço(s) extraído(s) [154/900 hoje, 1918 mês]
+12:12:18 | INFO | Pesquisa web [tinysearch] 'Pack de 6 bonecas bebé Fiotha Reborn realistas e flexíveis preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [346 hoje, 5040 mês]
+12:12:30 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Fiotha Pack de 6 bonecas bebé Reborn — A oferta apresenta um desconto de 16%, mas não existem pelo menos duas fontes independentes na evidência para validar o preço de mercado.
+12:12:40 | WARNING | Falha ao resolver URL https://sh.ort.pt/bgd/?p=1896503-CZ: The read operation timed out
+12:12:40 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183201 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+12:12:47 | INFO | Pesquisa web [tinysearch] 'TOP Microscópio digital MUSTOOL com ecrã LCD a cores de preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [347 hoje, 5041 mês]
+12:12:54 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (58.6 EUR vs mediana 92.47 EUR, -37%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:12:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:12:55 | INFO | [Chollometro] Sem novas publicações.
+12:12:56 | INFO | Pesquisa reviews [tinysearch] 'Todocama, Manta de flanela extrassuave 220 x 240 review pros cons problemas' -> 10 resultado(s) [348 hoje, 5042 mês]
+12:12:57 | INFO | Pesquisa reviews [tinysearch] 'Mandarina Duck Hunter Crossover Mala a tiracolo para review pros cons problemas' -> 10 resultado(s) [349 hoje, 5043 mês]
+12:12:59 | INFO | Pesquisa reviews [tinysearch] 'Educa Puzzle Sistema Solar review pros cons problemas' -> 10 resultado(s) [350 hoje, 5044 mês]
+12:12:59 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:12:59 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+12:12:59 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+12:12:59 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+12:12:59 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+12:12:59 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+12:13:09 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Todocama, Manta de flanela extrassuave 220 x 240 cm, azul-escuro — A referência Carrefour (21,99 EUR) corresponde a uma manta de flanela de 135 cm, não ao mesmo tamanho 220x240 cm, pelo que não é comparável. A única referência válida é a Todocama Shop App a 18,99 EUR, resultando num desconto real de apenas 20%, abaixo do limiar de 30% e sem comprovação de mínimo histórico. Rejeitado por comparação de produto não equivalente.
+12:13:10 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (40/200 hoje)): Mandarina Duck Hunter Crossover Mala a tiracolo para mulher (-60% / 58.34 EUR)
+12:13:10 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (40/200 hoje)): Educa Puzzle Sistema Solar 500 peças (Ref. 18449) (-47% / 5.88 EUR)
+12:13:11 | INFO | Pesquisa reviews [tinysearch] 'Mustool G1200 Microscópio digital LCD 7 polegadas 12MP review pros cons problemas' -> 10 resultado(s) [351 hoje, 5045 mês]
+12:13:11 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+12:13:11 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+12:13:11 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+12:13:16 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (41/200 hoje)): Mustool G1200 Microscópio digital LCD 7 polegadas 12MP (1 unidade) (-37% / 33.88 EUR)
