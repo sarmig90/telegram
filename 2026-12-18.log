@@ -2753,3 +2753,63 @@
 11:27:32 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 44.6s) na Etapa 1 — failover imediato no pool.
 11:28:17 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.5s) na Etapa 1 — failover imediato no pool.
 11:28:17 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-18 11:30:52 WET (#50286198241) =====
+11:30:52 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:30:53 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289447 (ASIN=B0FX3C3Z3X, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:30:53 | INFO | Pesquisa web [tinysearch] 'The North Face Aconcagua Hooded Casaco com capuz para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [307 hoje, 5001 mês]
+11:30:56 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (138.76 EUR vs mediana 209.95 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:30:56 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:30:57 | INFO | [PortugalGeek] A avaliar portugalgeek/305679 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+11:31:01 | INFO | Pesquisa web [tinysearch] 'UA Hustle Lite Backpack preço Portugal Espanha' -> 5 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [308 hoje, 5002 mês]
+11:31:01 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+11:31:01 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+11:31:05 | WARNING | Erro na pesquisa ddgs (UA Hustle Lite Backpack preço Portugal Espanha): No results found.
+11:31:12 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | baixa): Under Armour, Mochila UA Hustle Lite Backpack, 1 unidade — A evidência de pesquisa web não contém preços de retalhistas independentes suficientes para validar o valor de mercado, resultando num nível de confiança baixo.
+11:31:12 | INFO | [PortugalGeek] A avaliar portugalgeek/305680 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+11:31:14 | INFO | Pesquisa web [tinysearch] 'The Blood Of Dawnwalker preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [309 hoje, 5003 mês]
+11:31:22 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (40.65 EUR vs mediana 54.49 EUR, -25%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:31:22 | INFO | [PortugalGeek] A avaliar portugalgeek/305681 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+11:31:26 | INFO | Pesquisa web [tinysearch] 'Mamorukun ReCurse NS preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [310 hoje, 5004 mês]
+11:31:34 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): Clear River Games, Jogo Mamorukun ReCurse! (Nintendo Switch) — O preço promocional de 25,40€ compara com 39,63€ na Disco Azul, representando um desconto de 36%, mas existe apenas uma fonte independente de mercado validada.
+11:31:34 | INFO | [PortugalGeek] A avaliar portugalgeek/305682 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+11:31:37 | INFO | Pesquisa web [tinysearch] 'Listerine Kids Enxaguar bucal crianças 6 sabor frutos vermelhos 500 preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [311 hoje, 5005 mês]
+11:31:46 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (12.84 EUR vs mediana 20.68 EUR, -38%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:31:46 | INFO | [PortugalGeek] A avaliar portugalgeek/305683 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+11:31:48 | INFO | Pesquisa web [tinysearch] 'COBI 26610 Boeing 747 Air Force One preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [312 hoje, 5006 mês]
+11:31:55 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): COBI Boeing 747 Air Force One Set 26610 (1087 peças) — O preço promocional de 67,83€ fica acima do preço oficial praticado no site da própria COBI (59,99€), não configurando um desconto real relevante face ao mercado. [Bloqueado Python: mediana real 73.00 EUR -> -7%]
+11:31:55 | INFO | [PortugalGeek] A avaliar portugalgeek/305684 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+11:31:58 | INFO | Pesquisa web [tinysearch] 'Fire TV Stick 4K Plus Ring Intercom vídeo da aproveite preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [313 hoje, 5007 mês]
+11:32:11 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [134/900 hoje, 1898 mês]
+11:32:11 | INFO | Pesquisa web [ddgs] 'Fire TV Stick 4K Plus Ring Intercom vídeo da aproveite preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [38 hoje, 602 mês]
+11:32:14 | INFO | Pesquisa web [ddgs] 'Fire TV Stick 4K Plus preço' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [39 hoje, 603 mês]
+11:32:22 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | baixa): Amazon Fire TV Stick 4K Plus + Ring Intercom Vídeo — Apesar do desconto aparente face ao PVP indicado, a evidência web não dispõe de preços em pelo menos dois retalhistas independentes para este bundle específico, impedindo uma validação rigorosa.
+11:32:22 | INFO | [PortugalGeek] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/289442): portugalgeek/305685
+11:32:22 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:32:23 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0C5371TQL): descontosAinanas/183191
+11:32:23 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183192 (ASIN=B0HBWTNSFT, modelo=gemini-3.5-flash-lite)...
+11:32:28 | INFO | Pesquisa web [tinysearch] 'Arquivador A4 Harry Potter com 4 argolas de 35mm 4 preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [314 hoje, 5008 mês]
+11:32:32 | INFO | Pesquisa web [ddgs] 'Arquivador A4 Harry Potter com 4 argolas de 35mm 4 preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [40 hoje, 604 mês]
+11:32:36 | INFO | Pesquisa web [ddgs] 'Arquivador A4 Harry Potter com preço' -> 6 resultados (2 com preço | acumulado: 3/2 lojas indep. relevantes) [41 hoje, 605 mês]
+11:32:43 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (6.58 EUR vs mediana 9.53 EUR, -31%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:32:44 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FM4WGX6Q): descontosAinanas/183193
+11:32:44 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DJLJKWSH): descontosAinanas/183194
+11:32:44 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:32:44 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90870
+11:32:45 | INFO | Pesquisa reviews [tinysearch] 'The North Face Aconcagua Hooded Casaco com capuz review pros cons problemas' -> 10 resultado(s) [315 hoje, 5009 mês]
+11:32:46 | INFO | Pesquisa reviews [tinysearch] 'Bandai Namco Entertainment, The Blood of Dawnwalker para review pros cons problemas' -> 10 resultado(s) [316 hoje, 5010 mês]
+11:32:47 | INFO | Pesquisa reviews [tinysearch] 'Grupo Erik Arquivador A4 Harry Potter com 4 review pros cons problemas' -> 8 resultado(s) [317 hoje, 5011 mês]
+11:32:47 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:32:47 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+11:32:47 | INFO | A executar 2.ª auditoria em lote (3 item(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:33:31 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+11:33:31 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+11:33:32 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+11:33:32 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+11:33:43 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): The North Face Aconcagua Hooded Casaco com capuz para homem, 1 unidade — O preço promocional de 138,76€ é superior ao preço atual da Sport Zone (134,95€), que é um retalhista físico independente em Portugal. A alegação de mínimo histórico e desconto de 34% face à mediana de 209,95€ é enganosa, pois ignora que o produto já está disponível por menos na Sport Zone. O desconto real face ao preço mais baixo de mercado é negativo (-2,8%).
+11:33:44 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (35/200 hoje)): The Blood of Dawnwalker para PS5, 1 unidade (-25% / 13.84 EUR)
+11:33:44 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Grupo Erik Arquivador A4 Harry Potter com 4 argolas e 4 separadores, 1 unidade — O PVPR de 13,16€ não é confirmado por nenhum retalhista independente; o único comparador direto (Loja da Criança, dossier Harry Potter A4) vende a 7,90€, resultando num desconto real de apenas 17%. O Webtinteiro refere uma pasta Oxford genérica sem licenciamento Harry Potter, não sendo comparável. Desconto insuficiente para aprovação. [Bloqueado Python: relação qualidade/preço baixa — Grupo Erik é licenciado de merchandising, não fabricante de papelaria técnica; produto genérico com preço inflacionado no 'antes'.]
+11:33:45 | INFO | Pesquisa reviews [tinysearch] 'Listerine Kids Smart Rinse Enxaguar Bucal Frutos Vermelhos review pros cons problemas' -> 10 resultado(s) [318 hoje, 5012 mês]
+11:33:45 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+11:33:45 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+11:33:50 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (36/200 hoje)): Listerine Kids Smart Rinse Enxaguar Bucal Frutos Vermelhos 500 ml (Pack 4 un.) (-46% / 11.12 EUR)
