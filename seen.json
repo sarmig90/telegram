@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182656",
-    "bilbiamtengarsada/288555",
     "bilbiamtengarsada/288556",
     "bilbiamtengarsada/288557",
     "bilbiamtengarsada/288558",
@@ -2005,13 +2003,11 @@
     "bilbiamtengarsada/289488",
     "bilbiamtengarsada/289489",
     "bilbiamtengarsada/289490",
-    "bilbiamtengarsada/289491"
+    "bilbiamtengarsada/289491",
+    "bilbiamtengarsada/289492",
+    "descontosAinanas/183219"
   ],
   "alerted_items": {
-    "asin:B08MRV7KF7": {
-      "ts": 1797515464,
-      "price": 4.93
-    },
     "asin:B00NLLPEI8": {
       "ts": 1797517394,
       "price": 8.12
@@ -2665,13 +2661,6 @@
     "asin:B0DWT5XL24": {
       "ts": 1797517864,
       "price": 37.46
-    },
-    "asin:B08MRV7KF7": {
-      "ts": 1797515455,
-      "price": 4.93
-    },
-    "asin:B0H8DK34GX": {
-      "ts": 1797515734
     },
     "asin:B0FVXB86X3": {
       "ts": 1797516061
@@ -4784,32 +4773,13 @@
     "asin:B071ZJ4XSJ": {
       "ts": 1797601559,
       "price": 62.12
+    },
+    "asin:B0HKRYHNSG": {
+      "ts": 1797602169,
+      "price": 12.19
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "revlon",
-        "colorstay",
-        "satin",
-        "ink",
-        "012",
-        "seal",
-        "deal",
-        "batom",
-        "liquido",
-        "acabamento",
-        "acetinado"
-      ],
-      "codes": [
-        "012"
-      ],
-      "strong_codes": [],
-      "price": 4.93,
-      "ts": 1797515455.0834382,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289149"
-    },
     {
       "tokens": [
         "luzes",
@@ -14200,6 +14170,24 @@
       "ts": 1797601559.1780496,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289491"
+    },
+    {
+      "tokens": [
+        "dazztime",
+        "gorro",
+        "pai",
+        "natal",
+        "candeeiro",
+        "suspenso",
+        "iluminado",
+        "exterior"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.19,
+      "ts": 1797602169.6586084,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289492"
     }
   ],
   "pending_verify": {},
@@ -14333,29 +14321,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "revlon",
-        "colorstay",
-        "satin",
-        "ink",
-        "012",
-        "seal",
-        "deal",
-        "batom",
-        "liquido",
-        "ml"
-      ],
-      "codes": [
-        "012"
-      ],
-      "strong_codes": [],
-      "price": 4.93,
-      "ts": 1797515464.1499922,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289149",
-      "produto": "Revlon ColorStay Satin Ink 012 Seal the Deal Batom líquido, 5 ml"
-    },
     {
       "tokens": [
         "flexfit",
@@ -17645,7 +17610,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 406
+      "2026-12-18": 407
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -28573,24 +28538,18 @@
         "p": 62.12,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0HKRYHNSG": [
+      {
+        "ts": 1797602169,
+        "p": 12.19,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797597992,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289472",
-      "produto": "Post-it 3M Índices adesivos portáteis em várias cores vivas, 137 x 64 mm",
-      "promo": 3.9,
-      "market": 10.78,
-      "disc": 64,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um preço promocional de 3,90€ face a um valor anterior de 10,78€, mas a ausência de retalhistas independentes na evidência impede a validaçã…",
-      "url": "https://www.amazon.es/dp/B00XLQNP98"
-    },
     {
       "ts": 1797598024,
       "channel": "Dezcontos.pt",
@@ -28772,6 +28731,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 50,77 € apresenta um desconto de cerca de 29% face ao preço médio de mercado de 71,13 €, aproximando-se do critério de imperdibilidade m…",
       "url": "https://www.amazon.es/dp/B0FR9B3J29"
+    },
+    {
+      "ts": 1797602169,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289492",
+      "produto": "DAZZTIME Gorro de Pai Natal / Candeeiro suspenso iluminado para exterior",
+      "promo": 12.19,
+      "market": 16.25,
+      "disc": 25,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A falta de fontes externas independentes ou histórico de preços verificável impede a validação rigorosa do desconto, resultando num nível de confiança baixo.",
+      "url": "https://www.amazon.es/dp/B0HKRYHNSG"
     }
   ],
   "stage1_usage": {
@@ -28967,7 +28939,8 @@
       1797600967.5748858,
       1797600981.0288444,
       1797601261.6469834,
-      1797601559.1780055
+      1797601559.1780055,
+      1797602169.6585615
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -29027,8 +29000,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 162,
-        "evaluated": 127,
+        "seen": 163,
+        "evaluated": 128,
         "published": 44
       }
     },
@@ -29049,7 +29022,7 @@
         "published": 26
       },
       "2026-12-18": {
-        "seen": 95,
+        "seen": 96,
         "evaluated": 43,
         "published": 15
       }
