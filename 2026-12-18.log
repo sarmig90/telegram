@@ -4195,3 +4195,34 @@
 17:06:37 | INFO | [Descontos AINANAS] Sem novas publicações.
 17:06:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 17:06:38 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-18 17:11:10 WET (#50346307114) =====
+17:11:10 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:11:11 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289522 (ASIN=B0FL7KDCRN, modelo=gemini-3.5-flash-lite)...
+17:11:14 | INFO | Pesquisa web [tinysearch] 'The Super Mario Bros Movie Super Mario Peluche de grande preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [473 hoje, 5167 mês]
+17:11:19 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.43 EUR vs mediana 36.58 EUR, -44%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:11:20 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289523 (ASIN=B0C86P5BC2, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:11:43 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+17:11:43 | INFO | Pesquisa web [tinysearch] 'Samsung Galaxy Z Flip5 512 GB Smartphone Android dobrável desbloqueado preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [474 hoje, 5168 mês]
+17:11:43 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+17:11:43 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+17:11:47 | WARNING | Erro na pesquisa ddgs (Samsung Galaxy Z Flip5 512 GB Smartphone Android dobrável desbloqueado preço Portugal Espanha): No results found.
+17:11:47 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+17:11:58 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (572.12 EUR vs mediana 858.0 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:12:00 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:12:00 | INFO | [PortugalGeek] Sem novas publicações.
+17:12:00 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:12:01 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0GLYLVMW1): descontosAinanas/183256
+17:12:02 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:12:02 | INFO | [Chollometro] Sem novas publicações.
+17:12:03 | INFO | Pesquisa reviews [tinysearch] 'Samsung Galaxy Z Flip5 512 GB Azul com review pros cons problemas' -> 10 resultado(s) [475 hoje, 5169 mês]
+17:12:03 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:12:03 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:12:03 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:12:03 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+17:12:08 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Samsung Galaxy Z Flip5 512 GB Azul, 1 unidade — A única referência de mercado é um único retalhista independente e vende recondicionado esgotado, não novo, pelo que não valida o desconto de 33% sobre produto novo; faltam >= 2 retalhistas independentes válidos e histórico Amazon verificado na evidência. Sem comparação fiável na mesma base (novo vs. novo), o desconto não pode ser confirmado.
+17:12:09 | INFO | Pesquisa reviews [tinysearch] 'Jakks Pacific The Super Mario Bros. Movie Peluche review pros cons problemas' -> 10 resultado(s) [476 hoje, 5170 mês]
+17:12:09 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:12:09 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:12:09 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+17:12:19 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por openrouter:z-ai/glm-5.3:free (24/45 hoje)): Jakks Pacific The Super Mario Bros. Movie Peluche Super Mario 35 cm (1 unidade) (-44% / 16.15 EUR)
