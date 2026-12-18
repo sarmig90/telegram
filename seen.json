@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182603",
-    "descontosAinanas/182604",
     "bilbiamtengarsada/288488",
     "bilbiamtengarsada/288489",
     "descontosAinanas/182605",
@@ -2005,7 +2003,9 @@
     "chollometro/90867",
     "bilbiamtengarsada/289426",
     "descontosAinanas/183175",
-    "descontosAinanas/183176"
+    "descontosAinanas/183176",
+    "bilbiamtengarsada/289427",
+    "bilbiamtengarsada/289428"
   ],
   "alerted_items": {
     "asin:B0DH5BPPQ6": {
@@ -4654,6 +4654,14 @@
     "asin:B07P7QKB7R": {
       "ts": 1797589877,
       "price": 26.15
+    },
+    "asin:B0B77BRRN2": {
+      "ts": 1797590175,
+      "price": 18.79
+    },
+    "asin:B0FN8KRG95": {
+      "ts": 1797590192,
+      "price": 19.1
     }
   },
   "evaluated_fingerprints": [
@@ -13526,6 +13534,42 @@
       "ts": 1797589877.1018286,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183176"
+    },
+    {
+      "tokens": [
+        "quokka",
+        "conjunto",
+        "puzzles",
+        "animais",
+        "selva",
+        "tropical",
+        "60",
+        "pecas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 18.79,
+      "ts": 1797590175.3923721,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289427"
+    },
+    {
+      "tokens": [
+        "asmodee",
+        "duplik",
+        "big",
+        "box",
+        "jogo",
+        "tabuleiro",
+        "desenho",
+        "descricao"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 19.1,
+      "ts": 1797590192.3353052,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289428"
     }
   ],
   "pending_verify": {},
@@ -16916,7 +16960,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 268
+      "2026-12-18": 270
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16936,7 +16980,7 @@
       "2026-12-15": 70,
       "2026-12-16": 88,
       "2026-12-17": 103,
-      "2026-12-18": 25
+      "2026-12-18": 28
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -16944,7 +16988,7 @@
       "2026-12-15": 371,
       "2026-12-16": 376,
       "2026-12-17": 322,
-      "2026-12-18": 103
+      "2026-12-18": 106
     },
     "vinted": {
       "2026-12-13": 6,
@@ -16955,13 +16999,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0H35LPVDG": [
-      {
-        "ts": 1797254738,
-        "p": 467.6,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B08MTWC7RD": [
       {
         "ts": 1797007910,
@@ -27851,37 +27888,25 @@
         "p": 26.15,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0B77BRRN2": [
+      {
+        "ts": 1797590175,
+        "p": 18.79,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0FN8KRG95": [
+      {
+        "ts": 1797590192,
+        "p": 19.1,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797587810,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289409",
-      "produto": "RayNeo GT MAX Óculos de vídeo AR (1 unidade)",
-      "promo": 422.52,
-      "market": 450.0,
-      "disc": 6,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 422,52€ encontra-se abaixo do valor base praticado no site oficial da marca, embora o desconto percentual real seja ligeiramente modesto…",
-      "url": "https://www.amazon.es/dp/B0HMHZLCN2"
-    },
-    {
-      "ts": 1797587834,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183167",
-      "produto": "Wella Professionals Oil Reflections Champô 1L",
-      "promo": 21.87,
-      "market": 23.88,
-      "disc": 8,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional com Subscreva e Poupe fica a 21,87€, representando um desconto real de apenas 8% face à mediana de mercado (23,88€), ficando acima do preço…",
-      "url": "https://www.amazon.es/dp/B0CHJH4Y5G"
-    },
     {
       "ts": 1797588072,
       "channel": "Dezcontos.pt",
@@ -28050,6 +28075,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O desconto real de 14% fica abaixo do limiar exigido de 30% e não existem fontes independentes suficientes na evidência para validar o preço de mercado.",
       "url": "https://www.amazon.es/dp/B07P7QKB7R"
+    },
+    {
+      "ts": 1797590175,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289427",
+      "produto": "QUOKKA Conjunto de 4 puzzles de 60 peças",
+      "promo": 18.79,
+      "market": 25.4,
+      "disc": 26,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O conjunto apresenta um desconto de 26% face ao preço de referência, mas a ausência de preços suficientes em retalhistas independentes impede uma validação de…",
+      "url": "https://www.amazon.es/dp/B0B77BRRN2"
+    },
+    {
+      "ts": 1797590192,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289428",
+      "produto": "Asmodee Duplik Big Box Jogo de Tabuleiro",
+      "promo": 19.1,
+      "market": 19.42,
+      "disc": 2,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 19,10€ apresenta apenas uma poupança residual de 2% face ao retalhista independente encontrado (19,42€), ficando longe do limiar exigido…",
+      "url": "https://www.amazon.es/dp/B0FN8KRG95"
     }
   ],
   "stage1_usage": {
@@ -28160,7 +28211,9 @@
       1797589065.6244643,
       1797589249.0395455,
       1797589547.6416228,
-      1797589877.1017873
+      1797589877.1017873,
+      1797590175.3923209,
+      1797590192.3352468
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -28190,7 +28243,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797589862,
+      "ts": 1797590143,
       "reason": "erro 432"
     }
   },
@@ -28217,8 +28270,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 97,
-        "evaluated": 68,
+        "seen": 99,
+        "evaluated": 70,
         "published": 28
       }
     },
