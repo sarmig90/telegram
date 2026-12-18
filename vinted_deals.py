@@ -32,7 +32,12 @@ log = logging.getLogger("vinted_deals")
 BOT_TOKEN = os.environ["VINTED_BOT_TOKEN"].strip()
 CHAT_ID = int(os.environ["TELEGRAM_CHAT_ID"].strip())
 
-# Pool de tokens Apify (suporta APIFY_API_TOKEN + opcionais APIFY_API_TOKEN_2, APIFY_API_TOKEN_3)
+# Chaves opcionais de Unblockers gratuitos (Camada 2 — antes da Apify)
+ZENROWS_API_KEY = (os.getenv("ZENROWS_API_KEY") or "").strip()
+SCRAPINGANT_API_KEY = (os.getenv("SCRAPINGANT_API_KEY") or "").strip()
+SCRAPEDO_API_KEY = (os.getenv("SCRAPEDO_API_KEY") or "").strip()
+
+# Pool de tokens Apify (Camada 3 — último recurso)
 APIFY_TOKENS: list[str] = [
     t.strip()
     for t in (
@@ -47,11 +52,9 @@ APIFY_ACTOR_ID = (
     os.getenv("APIFY_ACTOR_ID") or "epicscrapers~vinted-search-scraper"
 ).strip().replace("/", "~")
 
-# Modo de recolha: auto (Direto $0 -> Fallback Apify), direct_only, apify_only
+# Modo de recolha: auto (Direto $0 -> ZenRows/ScrapingAnt/Scrape.do -> Apify), direct_only, free_proxies_only, apify_only
 SCRAPER_MODE = (os.getenv("SCRAPER_MODE") or "auto").strip().lower()
-# Reserva de segurança na conta Apify principal para garantir que o Gestor de Vendas nunca pára
 APIFY_RESERVE_USD = float(os.getenv("APIFY_RESERVE_USD") or "0.85")
-# Limite diário de chamadas Apify para o Radar Compras (0 = automático: 4/dia por token configurado)
 _max_apify_day_env = (os.getenv("MAX_APIFY_DEALS_CALLS_PER_DAY") or "").strip()
 MAX_APIFY_DEALS_CALLS_PER_DAY = (
     int(_max_apify_day_env) if _max_apify_day_env else max(4, 4 * max(1, len(APIFY_TOKENS)))
@@ -190,9 +193,9 @@ _GEMINI_MODELS_CACHE: list[str] | None = None
 _EXHAUSTED_GEMINI_MODELS: set[str] = set()
 _GROQ_MODELS_CACHE: list[str] | None = None
 
-# Estado da camada direta ($0) e pool de tokens Apify nesta execução
 _DIRECT_SESSION: Any = None
 _DIRECT_BLOCKED = False
+_EXHAUSTED_FREE_SCRAPERS: set[str] = set()
 _APIFY_TOKEN_HEALTH: dict[str, bool] = {}
 QUOTA: QuotaTracker | None = None
 
@@ -386,7 +389,7 @@ def send_deal_alert(
 
 
 # =============================================================================
-# 3. RECOLHA EM 2 CAMADAS: DIRETO GRATUITO ($0) → FALLBACK POOL APIFY
+# 3. RECOLHA EM 3 CAMADAS: DIRETO ($0) → ZENROWS/SCRAPINGANT/SCRAPE.DO → APIFY
 # =============================================================================
 def parse_price(raw_price: Any) -> float:
     if isinstance(raw_price, (int, float)):
@@ -445,13 +448,15 @@ def extract_photo_urls(raw_item: dict[str, Any], max_photos: int = 2) -> list[st
 
 def normalize_raw_vinted_items(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     normalized: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
     for r in raw_items:
         if not isinstance(r, dict):
             continue
         vid = str(r.get("id") or r.get("itemId") or r.get("item_id") or "").strip()
         title = str(r.get("title") or "").strip()
-        if not vid or not title:
+        if not vid or not title or vid in seen_ids:
             continue
+        seen_ids.add(vid)
         raw_cond = pick_text_field(r, "condition", "item_condition", "status")
         if raw_cond.upper() in ("ACTIVE", "SOLD", "DRAFT"):
             raw_cond = ""
@@ -481,8 +486,169 @@ def normalize_raw_vinted_items(raw_items: list[dict[str, Any]]) -> list[dict[str
     return normalized
 
 
+def _find_item_lists_recursive(node: Any, collected: list[dict[str, Any]]) -> None:
+    """Procura recursivamente listas de objetos de artigos Vinted em payloads __NEXT_DATA__ / RSC."""
+    if isinstance(node, dict):
+        if "id" in node and "title" in node and ("price" in node or "total_item_price" in node):
+            if isinstance(node.get("title"), str) and str(node.get("id")).isdigit():
+                collected.append(node)
+                return
+        for val in node.values():
+            if isinstance(val, (dict, list)):
+                _find_item_lists_recursive(val, collected)
+    elif isinstance(node, list):
+        for elem in node:
+            if isinstance(elem, (dict, list)):
+                _find_item_lists_recursive(elem, collected)
+
+
+def _parse_vinted_card_title_attr(title_attr: str) -> dict[str, Any]:
+    """
+    Interpreta o atributo title dos cartões HTML da Vinted (PT/ES/FR/EN), ex.:
+    'Camisa Oxford Azul, marca: Polo Ralph Lauren, estado: Muito bom, tamanho: L, 18,00 €, ...'
+    """
+    clean = html.unescape(title_attr).strip()
+    parts = [p.strip() for p in clean.split(",") if p.strip()]
+    base_title = parts[0] if parts else clean
+    brand, size, cond = "", "", ""
+    price = 0.0
+
+    m_brand = re.search(r"(?:marca|brand|marque)\s*:\s*([^,]+)", clean, re.IGNORECASE)
+    if m_brand:
+        brand = m_brand.group(1).strip()
+    m_size = re.search(r"(?:tamanho|talla|taille|size|taglia)\s*:\s*([^,]+)", clean, re.IGNORECASE)
+    if m_size:
+        size = m_size.group(1).strip()
+    m_cond = re.search(r"(?:estado|condition|état|condizioni)\s*:\s*([^,]+)", clean, re.IGNORECASE)
+    if m_cond:
+        cond = m_cond.group(1).strip()
+
+    # Primeiro preço em EUR (o preço listado aparece antes do preço com proteção)
+    m_price = re.search(r"(\d+(?:[.,]\d{1,2})?)\s*€|€\s*(\d+(?:[.,]\d{1,2})?)", clean)
+    if m_price:
+        raw_p = m_price.group(1) or m_price.group(2)
+        price = float(raw_p.replace(",", "."))
+
+    return {"title": base_title, "brand": brand, "size": size, "condition": cond, "price": price}
+
+
+def parse_vinted_catalog_html(html_text: str, max_items: int = 15) -> list[dict[str, Any]]:
+    """
+    Extrai anúncios de uma página HTML do catálogo da Vinted (Direto, ZenRows, ScrapingAnt ou Scrape.do).
+    Tenta por ordem:
+    1. <script id="__NEXT_DATA__">
+    2. Next.js App Router flight data (self.__next_f.push) com objetos de artigos embutidos
+    3. Cartões HTML (<a href=".../items/<id>" title="..."> + <img> próxima)
+    """
+    if not html_text or len(html_text) < 500:
+        return []
+
+    collected: list[dict[str, Any]] = []
+
+    # 1. __NEXT_DATA__
+    m_next = re.search(
+        r'<script[^>]+id=["\']__NEXT_DATA__["\'][^>]*>([\s\S]*?)</script>',
+        html_text,
+        re.IGNORECASE,
+    )
+    if m_next:
+        try:
+            blob = json.loads(m_next.group(1).strip())
+            _find_item_lists_recursive(blob, collected)
+        except Exception:
+            pass
+    if collected:
+        return normalize_raw_vinted_items(collected)[:max_items]
+
+    # 2. Next.js RSC flight chunks (JSON escapado dentro de __next_f.push([1,"..."]))
+    if "__next_f.push" in html_text:
+        for m_push in re.finditer(r'self\.__next_f\.push\(\[\s*\d+\s*,\s*("(?:\\.|[^"\\])*")\s*\]\)', html_text):
+            try:
+                decoded_chunk = json.loads(m_push.group(1))
+            except Exception:
+                continue
+            if '"brand_title"' not in decoded_chunk and '"total_item_price"' not in decoded_chunk:
+                continue
+            # Extrai arrays JSON '"items":[{...}]' dentro do chunk
+            for m_arr in re.finditer(r'"items"\s*:\s*\[', decoded_chunk):
+                start = m_arr.end() - 1
+                depth, in_str, esc = 0, False, False
+                end = -1
+                for idx in range(start, len(decoded_chunk)):
+                    ch = decoded_chunk[idx]
+                    if esc:
+                        esc = False
+                        continue
+                    if ch == "\\" and in_str:
+                        esc = True
+                        continue
+                    if ch == '"':
+                        in_str = not in_str
+                        continue
+                    if in_str:
+                        continue
+                    if ch == "[":
+                        depth += 1
+                    elif ch == "]":
+                        depth -= 1
+                        if depth == 0:
+                            end = idx + 1
+                            break
+                if end > start:
+                    try:
+                        arr = json.loads(decoded_chunk[start:end])
+                        if isinstance(arr, list):
+                            _find_item_lists_recursive(arr, collected)
+                    except Exception:
+                        pass
+        if collected:
+            return normalize_raw_vinted_items(collected)[:max_items]
+
+    # 3. Fallback DOM: cartões <a ... href=".../items/<id>..." title="..."> + <img> da Vinted na vizinhança
+    dom_items: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    link_re = re.compile(
+        r'<a\b[^>]*href=["\']((?:https://[^"\']+)?/items/(\d+)[^"\']*)["\'][^>]*>',
+        re.IGNORECASE,
+    )
+    for m in link_re.finditer(html_text):
+        href, vid = m.group(1), m.group(2)
+        if vid in seen_ids:
+            continue
+        tag = m.group(0)
+        m_title = re.search(r'title=["\']([^"\']{8,})["\']', tag, re.IGNORECASE)
+        if not m_title:
+            continue
+        parsed = _parse_vinted_card_title_attr(m_title.group(1))
+        if parsed["price"] <= 0:
+            continue
+        # Procura imagem do produto numa janela de 1800 caracteres antes/depois do link
+        win_start = max(0, m.start() - 1800)
+        win_end = min(len(html_text), m.end() + 800)
+        window = html_text[win_start:win_end]
+        img_urls = re.findall(r'https://images\d*\.vinted\.net/[^"\'\s<>]+', window)
+        cover = html.unescape(img_urls[-1]) if img_urls else ""
+
+        seen_ids.add(vid)
+        dom_items.append(
+            {
+                "id": vid,
+                "title": parsed["title"],
+                "brand_title": parsed["brand"],
+                "size_title": parsed["size"],
+                "condition": parsed["condition"],
+                "price": parsed["price"],
+                "url": href,
+                "photos": [cover] if cover else [],
+            }
+        )
+        if len(dom_items) >= max_items:
+            break
+
+    return normalize_raw_vinted_items(dom_items)[:max_items]
+
+
 def _init_direct_session(force_refresh: bool = False) -> Any:
-    """Inicia sessão HTTP com impersonation Chrome (curl_cffi) e aquece cookies em vinted.pt."""
     global _DIRECT_SESSION
     if _DIRECT_SESSION is not None and not force_refresh:
         return _DIRECT_SESSION
@@ -499,84 +665,178 @@ def _init_direct_session(force_refresh: bool = False) -> Any:
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         }
     )
-    resp = sess.get("https://www.vinted.pt/", timeout=20)
-    if resp.status_code in (403, 429):
-        raise RuntimeError(f"vinted.pt bloqueou aquecimento de sessão (HTTP {resp.status_code})")
     _DIRECT_SESSION = sess
     return sess
 
 
 def fetch_watch_items_direct(watch: dict[str, Any]) -> list[dict[str, Any]] | None:
     """
-    Camada 1 (Custo $0,00): Consulta diretamente https://www.vinted.pt/api/v2/catalog/items.
-    Devolve lista normalizada se passar, ou None se bloqueado (ativando fallback Apify).
+    Camada 1 (Custo $0,00):
+    1) Abre diretamente o URL de catálogo (watch['url']) via curl_cffi e tenta extrair os artigos do HTML SSR.
+    2) Se o HTML não trouxer os artigos mas responder 200 com cookies, tenta /api/v2/catalog/items na mesma sessão.
     """
     global _DIRECT_BLOCKED
     if _DIRECT_BLOCKED:
         return None
 
-    parsed_url = urlparse(watch["url"])
-    base_origin = f"{parsed_url.scheme or 'https'}://{parsed_url.netloc or 'www.vinted.pt'}"
-    query_pairs = list(parse_qsl(parsed_url.query, keep_blank_values=False))
     max_items = int(watch.get("max_items") or 15)
-    params = query_pairs + [("per_page", str(max_items)), ("page", "1")]
-    api_url = f"{base_origin}/api/v2/catalog/items"
+    url = watch["url"]
 
-    for attempt in range(2):
-        try:
-            sess = _init_direct_session(force_refresh=(attempt == 1))
-            resp = sess.get(
-                api_url,
-                params=params,
-                headers={
-                    "Accept": "application/json, text/plain, */*",
-                    "Referer": watch["url"],
-                    "X-Requested-With": "XMLHttpRequest",
-                },
-                timeout=20,
-            )
-            if resp.status_code == 401 and attempt == 0:
-                log.info("  [Direto $0] HTTP 401 — a renovar cookie de sessão...")
-                continue
-            if resp.status_code in (401, 403, 429):
-                _DIRECT_BLOCKED = True
-                if QUOTA:
-                    QUOTA.record_direct(0, ok=False)
-                log.info(
-                    "  [Direto $0] Bloqueado pela proteção Vinted (HTTP %d); a ativar fallback Apify.",
-                    resp.status_code,
-                )
-                return None
-            resp.raise_for_status()
-            payload = resp.json()
-            raw_items = payload.get("items") if isinstance(payload, dict) else None
-            if not isinstance(raw_items, list):
-                _DIRECT_BLOCKED = True
-                if QUOTA:
-                    QUOTA.record_direct(0, ok=False)
-                return None
-            items = normalize_raw_vinted_items(raw_items)
-            if QUOTA:
-                QUOTA.record_direct(len(items), ok=True)
-            log.info("  [Direto $0] %d anúncios recolhidos gratuitamente.", len(items))
-            return items
-        except Exception as exc:
-            if attempt == 0 and "401" in str(exc):
-                continue
+    try:
+        sess = _init_direct_session()
+        page_resp = sess.get(url, timeout=22)
+        final_url = str(getattr(page_resp, "url", url))
+
+        if page_resp.status_code in (401, 403, 404, 429):
             _DIRECT_BLOCKED = True
             if QUOTA:
                 QUOTA.record_direct(0, ok=False)
-            log.info("  [Direto $0] Indisponível (%s); a ativar fallback Apify.", str(exc)[:120])
+            log.info(
+                "  [Direto $0] Catálogo bloqueado/indisponível (HTTP %d | url=%s); a avançar para fallback.",
+                page_resp.status_code,
+                final_url[:70],
+            )
             return None
+
+        if page_resp.ok:
+            html_items = parse_vinted_catalog_html(page_resp.text, max_items=max_items)
+            if html_items:
+                if QUOTA:
+                    QUOTA.record_direct(len(html_items), ok=True)
+                log.info("  [Direto $0 · HTML] %d anúncios recolhidos gratuitamente.", len(html_items))
+                return html_items
+
+            # HTML respondeu 200 (cookies aquecidos) mas sem itens inline: tenta API JSON no mesmo domínio
+            parsed_final = urlparse(final_url)
+            origin = f"{parsed_final.scheme or 'https'}://{parsed_final.netloc or 'www.vinted.pt'}"
+            query_pairs = list(parse_qsl(urlparse(url).query, keep_blank_values=False))
+            api_resp = sess.get(
+                f"{origin}/api/v2/catalog/items",
+                params=query_pairs + [("per_page", str(max_items)), ("page", "1")],
+                headers={
+                    "Accept": "application/json, text/plain, */*",
+                    "Referer": final_url,
+                },
+                timeout=20,
+            )
+            if api_resp.ok:
+                payload = api_resp.json()
+                raw_items = payload.get("items") if isinstance(payload, dict) else None
+                if isinstance(raw_items, list) and raw_items:
+                    items = normalize_raw_vinted_items(raw_items)[:max_items]
+                    if QUOTA:
+                        QUOTA.record_direct(len(items), ok=True)
+                    log.info("  [Direto $0 · API] %d anúncios recolhidos gratuitamente.", len(items))
+                    return items
+
+            log.info(
+                "  [Direto $0] HTML 200 sem artigos extraíveis + API HTTP %d (%s); a avançar para fallback.",
+                api_resp.status_code,
+                origin,
+            )
+        _DIRECT_BLOCKED = True
+        if QUOTA:
+            QUOTA.record_direct(0, ok=False)
+        return None
+    except Exception as exc:
+        _DIRECT_BLOCKED = True
+        if QUOTA:
+            QUOTA.record_direct(0, ok=False)
+        log.info("  [Direto $0] Falhou (%s); a avançar para fallback.", str(exc)[:120])
+        return None
+
+
+def _call_zenrows(url: str) -> str:
+    resp = requests.get(
+        "https://api.zenrows.com/v1/",
+        params={
+            "apikey": ZENROWS_API_KEY,
+            "url": url,
+            "js_render": "true",
+            "premium_proxy": "true",
+            "proxy_country": "pt",
+        },
+        timeout=90,
+    )
+    if resp.status_code in (401, 402, 403, 429):
+        _EXHAUSTED_FREE_SCRAPERS.add("zenrows")
+    resp.raise_for_status()
+    return resp.text
+
+
+def _call_scrapingant(url: str) -> str:
+    resp = requests.get(
+        "https://api.scrapingant.com/v2/general",
+        params={
+            "x-api-key": SCRAPINGANT_API_KEY,
+            "url": url,
+            "browser": "true",
+            "proxy_type": "residential",
+            "proxy_country": "PT",
+        },
+        timeout=90,
+    )
+    if resp.status_code in (401, 402, 403, 429):
+        _EXHAUSTED_FREE_SCRAPERS.add("scrapingant")
+    resp.raise_for_status()
+    return resp.text
+
+
+def _call_scrapedo(url: str) -> str:
+    resp = requests.get(
+        "https://api.scrape.do/",
+        params={
+            "token": SCRAPEDO_API_KEY,
+            "url": url,
+            "super": "true",
+            "render": "true",
+            "geoCode": "pt",
+        },
+        timeout=90,
+    )
+    if resp.status_code in (401, 402, 403, 429):
+        _EXHAUSTED_FREE_SCRAPERS.add("scrapedo")
+    resp.raise_for_status()
+    return resp.text
+
+
+def fetch_watch_items_free_proxies(watch: dict[str, Any]) -> list[dict[str, Any]] | None:
+    """
+    Camada 2 (Unblockers com plano gratuito mensal):
+    Tenta ZenRows -> ScrapingAnt -> Scrape.do (apenas os que tiverem chave configurada).
+    """
+    providers = []
+    if ZENROWS_API_KEY and "zenrows" not in _EXHAUSTED_FREE_SCRAPERS:
+        providers.append(("zenrows", _call_zenrows))
+    if SCRAPINGANT_API_KEY and "scrapingant" not in _EXHAUSTED_FREE_SCRAPERS:
+        providers.append(("scrapingant", _call_scrapingant))
+    if SCRAPEDO_API_KEY and "scrapedo" not in _EXHAUSTED_FREE_SCRAPERS:
+        providers.append(("scrapedo", _call_scrapedo))
+
+    if not providers:
+        return None
+
+    max_items = int(watch.get("max_items") or 15)
+    for pname, fn in providers:
+        try:
+            html_text = fn(watch["url"])
+            items = parse_vinted_catalog_html(html_text, max_items=max_items)
+            if items:
+                if QUOTA:
+                    QUOTA.record_scraper(pname, len(items), ok=True)
+                log.info("  [%s] %d anúncios recolhidos.", pname, len(items))
+                return items
+            if QUOTA:
+                QUOTA.record_scraper(pname, 0, ok=False)
+            log.warning("  [%s] Devolveu HTML (%d bytes) mas 0 artigos extraídos.", pname, len(html_text))
+        except Exception as exc:
+            if QUOTA:
+                QUOTA.record_scraper(pname, 0, ok=False)
+            log.warning("  [%s] Falhou: %s", pname, str(exc)[:140])
     return None
 
 
 def _get_available_apify_token() -> str | None:
-    """
-    Seleciona o próximo token Apify saudável:
-    - Na conta principal (índice 0), respeita APIFY_RESERVE_USD para proteger o Gestor de Vendas.
-    - Se a conta 1 atingir a reserva ou der 402/403, roda automaticamente para APIFY_API_TOKEN_2/3.
-    """
     for idx, tok in enumerate(APIFY_TOKENS):
         if tok in _APIFY_TOKEN_HEALTH:
             if _APIFY_TOKEN_HEALTH[tok]:
@@ -606,7 +866,6 @@ def _get_available_apify_token() -> str | None:
 
 
 def fetch_watch_items_apify(watch: dict[str, Any]) -> list[dict[str, Any]]:
-    """Camada 2 (Fallback pago): Consulta Apify usando o pool de tokens e respeitando reserva."""
     url = watch["url"]
     max_items = int(watch.get("max_items") or 15)
     endpoint = f"https://api.apify.com/v2/acts/{APIFY_ACTOR_ID}/run-sync-get-dataset-items"
@@ -681,11 +940,9 @@ def size_matches_watch(item_size: str, allowed_sizes: list[str]) -> bool:
 
 
 def _contains_term(text: str, term: str) -> bool:
-    """Matching por fronteira de palavra para evitar falsos positivos (ex.: 'sweat' NÃO bloqueia 'sweater')."""
     t = term.strip().lower()
     if not t:
         return False
-    # Usa lookarounds alfanuméricos para suportar acentos e pontuação (ex.: 'u.s. polo', 't-shirt', '100% acrílico')
     pattern = r"(?<![0-9A-Za-zÀ-ÿ])" + re.escape(t) + r"(?![0-9A-Za-zÀ-ÿ])"
     return re.search(pattern, text) is not None
 
@@ -1129,9 +1386,17 @@ def main() -> None:
     seen = load_seen()
     total_w = len(watches)
     start_cursor = get_watch_cursor(seen, total_w)
-
-    # Começa pelo cursor rotativo (quando cai para Apify limitado, roda por todas as marcas de forma justa)
     ordered_indices = [(start_cursor + offset) % total_w for offset in range(total_w)]
+
+    active_free_proxies = [
+        name
+        for name, key in (
+            ("ZenRows", ZENROWS_API_KEY),
+            ("ScrapingAnt", SCRAPINGANT_API_KEY),
+            ("Scrape.do", SCRAPEDO_API_KEY),
+        )
+        if key
+    ]
 
     ai_audits_used = 0
     apify_calls_this_run = 0
@@ -1140,8 +1405,9 @@ def main() -> None:
     approved_pool: list[dict[str, Any]] = []
 
     log.info(
-        "Modo de recolha: %s | Tokens Apify: %d | Teto Apify/dia: %d (hoje: %d) | Cursor inicial: %d/%d",
+        "Modo: %s | Proxies gratuitos: %s | Tokens Apify: %d (teto/dia: %d, hoje: %d) | Cursor: %d/%d",
         SCRAPER_MODE,
+        ", ".join(active_free_proxies) if active_free_proxies else "nenhum",
         len(APIFY_TOKENS),
         MAX_APIFY_DEALS_CALLS_PER_DAY,
         QUOTA.get_today_apify_calls("vinted_deals"),
@@ -1160,11 +1426,15 @@ def main() -> None:
 
         items: list[dict[str, Any]] | None = None
 
-        # Camada 1: Direto gratuito ($0)
+        # Camada 1: Direto gratuito ($0) via HTML SSR -> API JSON
         if SCRAPER_MODE in ("auto", "direct_only"):
             items = fetch_watch_items_direct(watch)
 
-        # Camada 2: Fallback Apify (controlado por orçamento diário e reserva de segurança)
+        # Camada 2: Unblockers gratuitos com proxy residencial PT (ZenRows -> ScrapingAnt -> Scrape.do)
+        if items is None and SCRAPER_MODE in ("auto", "free_proxies_only"):
+            items = fetch_watch_items_free_proxies(watch)
+
+        # Camada 3: Fallback Apify (controlado por orçamento diário e reserva para Vendas)
         if items is None and SCRAPER_MODE in ("auto", "apify_only"):
             today_apify = QUOTA.get_today_apify_calls("vinted_deals")
             if apify_calls_this_run >= MAX_APIFY_CALLS_PER_RUN:
@@ -1259,7 +1529,6 @@ def main() -> None:
                     }
                 )
 
-    # Avança o cursor consoante o número de pesquisas realmente concluídas
     if watches_processed > 0:
         set_watch_cursor(seen, start_cursor + watches_processed, total_w)
 

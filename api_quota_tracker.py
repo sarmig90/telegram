@@ -30,6 +30,7 @@ def _empty_day() -> dict[str, Any]:
         "apify_cu_start": None,
         "scripts": {},
         "providers": {},
+        "scrapers": {},
     }
 
 
@@ -39,6 +40,9 @@ def _empty_script() -> dict[str, Any]:
         "direct_ok": 0,
         "direct_fail": 0,
         "direct_items": 0,
+        "proxy_ok": 0,
+        "proxy_fail": 0,
+        "proxy_items": 0,
         "apify_calls": 0,
         "apify_items": 0,
         "ai_calls": 0,
@@ -130,13 +134,12 @@ class QuotaTracker:
         self.today = _today_key()
         self.data = self._load()
         day = self._day()
+        day.setdefault("scrapers", {})
         s_rec = day["scripts"].setdefault(self.script_name, _empty_script())
-        s_rec.setdefault("direct_ok", 0)
-        s_rec.setdefault("direct_fail", 0)
-        s_rec.setdefault("direct_items", 0)
+        for k in ("direct_ok", "direct_fail", "direct_items", "proxy_ok", "proxy_fail", "proxy_items"):
+            s_rec.setdefault(k, 0)
         s_rec["runs"] += 1
 
-        # Regista linha de base da Apify no início do dia para calcular gasto diário real em USD
         if not self.dry_run and self.apify_token and day.get("apify_usd_start") is None:
             snap = fetch_apify_limits(self.apify_token)
             if snap is not None:
@@ -165,14 +168,29 @@ class QuotaTracker:
     def record_direct(self, items_returned: int = 0, ok: bool = True) -> None:
         day = self._day()
         s_rec = day["scripts"].setdefault(self.script_name, _empty_script())
-        s_rec.setdefault("direct_ok", 0)
-        s_rec.setdefault("direct_fail", 0)
-        s_rec.setdefault("direct_items", 0)
+        for k in ("direct_ok", "direct_fail", "direct_items"):
+            s_rec.setdefault(k, 0)
         if ok:
             s_rec["direct_ok"] += 1
             s_rec["direct_items"] += max(0, int(items_returned))
         else:
             s_rec["direct_fail"] += 1
+
+    def record_scraper(self, provider: str, items_returned: int = 0, ok: bool = True) -> None:
+        day = self._day()
+        scrapers = day.setdefault("scrapers", {})
+        rec = scrapers.setdefault(provider.lower().strip(), {"ok": 0, "fail": 0, "items": 0})
+        s_rec = day["scripts"].setdefault(self.script_name, _empty_script())
+        for k in ("proxy_ok", "proxy_fail", "proxy_items"):
+            s_rec.setdefault(k, 0)
+        if ok:
+            rec["ok"] += 1
+            rec["items"] += max(0, int(items_returned))
+            s_rec["proxy_ok"] += 1
+            s_rec["proxy_items"] += max(0, int(items_returned))
+        else:
+            rec["fail"] += 1
+            s_rec["proxy_fail"] += 1
 
     def record_apify(self, items_returned: int = 0) -> None:
         day = self._day()
@@ -252,6 +270,7 @@ class QuotaTracker:
         day = self._day()
         scripts = day.get("scripts") or {}
         providers = day.get("providers") or {}
+        scrapers = day.get("scrapers") or {}
 
         total_direct_ok = sum(int(s.get("direct_ok", 0)) for s in scripts.values())
         total_direct_fail = sum(int(s.get("direct_fail", 0)) for s in scripts.values())
@@ -264,13 +283,20 @@ class QuotaTracker:
             "",
         ]
 
-        # 1. Recolha Vinted (Direto gratuito + Apify)
+        # 1. Recolha Vinted (Direto + Unblockers gratuitos + Apify)
         lines.append("<b>🕷️ Recolha Vinted</b>")
         if total_direct_ok > 0 or total_direct_fail > 0:
             lines.append(
                 f"• <b>Direto gratuito ($0):</b> {total_direct_ok} ok / {total_direct_fail} bloqueado(s) "
                 f"({total_direct_items} anúncios)"
             )
+        for s_key, s_label in (("zenrows", "ZenRows"), ("scrapingant", "ScrapingAnt"), ("scrapedo", "Scrape.do")):
+            s_stat = scrapers.get(s_key)
+            if s_stat and (s_stat.get("ok", 0) > 0 or s_stat.get("fail", 0) > 0):
+                lines.append(
+                    f"• <b>{s_label} (free):</b> {s_stat['ok']} ok / {s_stat['fail']} falhas ({s_stat['items']} anúncios)"
+                )
+
         lines.append(
             f"• <b>Apify hoje:</b> {total_apify_calls} chamada(s) ({total_apify_items} anúncios lidos)"
         )
@@ -388,11 +414,18 @@ class QuotaTracker:
             }
             for sname, srec in sorted(scripts.items()):
                 lbl = labels.get(sname, sname)
-                dir_str = f"{srec['direct_ok']} direto | " if srec.get("direct_ok") else ""
-                lines.append(
-                    f"• <b>{html.escape(lbl)}:</b> {srec.get('runs', 0)} corridas | "
-                    f"{dir_str}{srec.get('apify_calls', 0)} Apify | {srec.get('ai_calls', 0)} IA"
+                extras = []
+                if srec.get("direct_ok"):
+                    extras.append(f"{srec['direct_ok']} direto")
+                if srec.get("proxy_ok"):
+                    extras.append(f"{srec['proxy_ok']} free-proxy")
+                extras.append(f"{srec.get('apify_calls', 0)} Apify")
+                extras.append(
+                    f"{srec.get('ai_calls', 0)} IA"
                     + (f" ({srec['ai_429']}×429)" if srec.get("ai_429") else "")
+                )
+                lines.append(
+                    f"• <b>{html.escape(lbl)}:</b> {srec.get('runs', 0)} corridas | " + " | ".join(extras)
                 )
 
         return "\n".join(lines)
