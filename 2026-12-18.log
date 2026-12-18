@@ -2653,3 +2653,46 @@
 11:10:46 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0CJJTS3FV): descontosAinanas/183184
 11:10:46 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:10:46 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-18 11:15:42 WET (#50283801170) =====
+11:15:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:15:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289441 (ASIN=B082VTQ3T3, modelo=gemini-3.5-flash-lite)...
+11:15:48 | INFO | Pesquisa web [tinysearch] 'Listerine Kids Colutório infantil sabor a frutos vermelhos para crianças preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [291 hoje, 4985 mês]
+11:15:50 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.85 EUR vs mediana 10.34 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:15:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289442 (ASIN=B0GV4PB3JS, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:15:54 | INFO | Pesquisa web [tinysearch] 'Twix White Pack de 30 barras de chocolate branco com preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [292 hoje, 4986 mês]
+11:16:01 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Twix White, Pack de 30 barras de chocolate branco, 46 g cada — O preço promocional de 22.98 € fica ligeiramente abaixo da referência mais próxima de 23.26 €, mas existem fornecedores grossistas a praticar valores substancialmente inferiores (18.60 €), pelo que o desconto real é insignificante e a oferta não é imperdível. [Bloqueado Python: mediana real 20.93 EUR -> +10%]
+11:16:02 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289443 (ASIN=B0DMWJ8ZNR, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:16:04 | INFO | Pesquisa web [tinysearch] 'Mattel Disney Pixar Cars Pista de resgate para brincar preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [293 hoje, 4987 mês]
+11:16:12 | WARNING | API Gemini indisponível (503 em 2.2s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+11:16:21 | WARNING | JSON inválido devolvido pelo modelo.
+11:16:21 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | ?): ? — 
+11:16:22 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:16:22 | INFO | [PortugalGeek] Sem novas publicações.
+11:16:23 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:16:24 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183185 (ASIN=B0D9K9LVPW, modelo=gemini-3.5-flash-lite)...
+11:16:33 | INFO | Pesquisa web [tinysearch] 'Jogo de mesa familiar Hasbro Gaming Cara Splash com roleta preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [294 hoje, 4988 mês]
+11:16:41 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Hasbro Gaming Jogo de mesa Cara Splash (Pie Face) — O preço promocional de 14,22€ na Amazon.es compara favoravelmente com os 24,90€ praticados no mercado nacional, traduzindo-se num desconto real superior a 40%. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+11:16:41 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DCCDV1XF): descontosAinanas/183186
+11:16:42 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183187 (ASIN=B08QZFYFZQ, modelo=gemini-3.5-flash-lite)...
+11:16:44 | INFO | Pesquisa web [tinysearch] 'Cinto Tommy Hilfiger TH Flag para homem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [295 hoje, 4989 mês]
+11:16:44 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+11:16:44 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+11:17:00 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [129/900 hoje, 1893 mês]
+11:17:00 | INFO | Pesquisa web [ddgs] 'Cinto Tommy Hilfiger TH Flag para homem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [35 hoje, 599 mês]
+11:17:08 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (22.72 EUR vs mediana 59.92 EUR, -62%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:17:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:17:09 | INFO | [Chollometro] Sem novas publicações.
+11:17:11 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger Cinto TH Flag para homem review pros cons problemas' -> 10 resultado(s) [296 hoje, 4990 mês]
+11:17:11 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:17:11 | INFO | A executar 2.ª auditoria em lote (1 item(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:17:11 | WARNING | Quota diária (RPD) esgotada em gemini-3.8-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+11:17:11 | INFO | A executar 2.ª auditoria em lote (1 item(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:17:55 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+11:17:55 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+11:17:56 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+11:17:56 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+11:18:01 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (31/200 hoje)): Tommy Hilfiger Cinto TH Flag para homem, 1 unidade (-62% / 37.18 EUR)
+11:18:02 | INFO | Pesquisa reviews [tinysearch] 'Listerine Kids Colutório infantil frutos vermelhos review pros cons problemas' -> 10 resultado(s) [297 hoje, 4991 mês]
+11:18:02 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+11:18:08 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Listerine Kids Colutório infantil frutos vermelhos 500 ml (Pack de 2 unidades) — A Etapa 1 usou como mediana de mercado o preço unitário da Loja da Farmácia (10,34 €) em vez de normalizar para 2 unidades (20,68 €). Com a base correta, o desconto real é apenas 67% face à mediana de 20,68 € — mas Primor vende 2 unidades a 10,10 €, o que torna o desconto face ao retalho mais competitivo (32%). No entanto, a evidência Primor mostra um preço especial de 2,95 € (provável promoção temporária), o que gera incerteza sobre o preço real de mercado habitual. A comparação não é suficientemente limpa para aprovar com confiança alta.
