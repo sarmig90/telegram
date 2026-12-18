@@ -3,18 +3,19 @@ name: Vinted Deals Radar
 on:
   schedule:
     # 4 corridas/dia (UTC): almoço (12h), fim de tarde (16h), pico pós-trabalho (19h) e noite + resumo quotas (22h)
-    # Tenta sempre recolha direta gratuita ($0) primeiro; só usa fallback Apify (rotativo e com teto diário) se bloqueado
+    # Cascata: Direto $0 -> Unblockers gratuitos (ZenRows/ScrapingAnt/Scrape.do) -> Apify (rotativo com teto diário)
     - cron: "0 12,16,19,22 * * *"
   workflow_dispatch:
     inputs:
       scraper_mode:
-        description: "Modo de recolha (auto = Direto $0 -> Apify; direct_only = só gratuito)"
+        description: "Modo de recolha (auto = Direto -> Proxies Free -> Apify)"
         required: false
         default: "auto"
         type: choice
         options:
           - auto
           - direct_only
+          - free_proxies_only
           - apify_only
       dry_run:
         description: "Simular sem enviar mensagens no Telegram nem gravar vistos"
@@ -63,6 +64,9 @@ jobs:
         env:
           VINTED_BOT_TOKEN: ${{ secrets.VINTED_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_USER_ID }}
+          ZENROWS_API_KEY: ${{ secrets.ZENROWS_API_KEY }}
+          SCRAPINGANT_API_KEY: ${{ secrets.SCRAPINGANT_API_KEY }}
+          SCRAPEDO_API_KEY: ${{ secrets.SCRAPEDO_API_KEY }}
           APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}
           APIFY_API_TOKEN_2: ${{ secrets.APIFY_API_TOKEN_2 }}
           APIFY_API_TOKEN_3: ${{ secrets.APIFY_API_TOKEN_3 }}
