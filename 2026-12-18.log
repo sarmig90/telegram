@@ -2349,3 +2349,36 @@
 10:10:44 | INFO | [Descontos AINANAS] Sem novas publicações.
 10:10:44 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 10:10:44 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-18 10:14:34 WET (#50273956131) =====
+10:14:34 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:14:35 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289421 (ASIN=B0CY2WL3X3, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:14:37 | INFO | Pesquisa web [tinysearch] 'Marc Jacobs The Snapshot Mala a tiracolo para mulher preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [254 hoje, 4948 mês]
+10:14:39 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (233.96 EUR vs mediana 395.0 EUR, -41%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+10:14:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289422 (ASIN=B0DJTSGVYT, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:14:43 | INFO | Pesquisa web [tinysearch] 'New Balance FuelCell Rebel V5 Sapatilhas de corrida em estrada preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [255 hoje, 4949 mês]
+10:14:51 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (81.33 EUR vs mediana 105.97 EUR, -23%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:14:51 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:14:51 | INFO | [PortugalGeek] Sem novas publicações.
+10:14:51 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:14:52 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183170 (ASIN=B09BN2RLQT, modelo=gemini-3.5-flash-lite)...
+10:14:54 | INFO | Pesquisa web [tinysearch] 'Relógio Tommy Hilfiger para mulher preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [256 hoje, 4950 mês]
+10:15:01 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Relógio Tommy Hilfiger para mulher (modelo exato não especificado com precisão na evidência) — Apesar do desconto anunciado face ao preço de referência, a ausência de preços de mercado coincidentes para o modelo exato na evidência externa impede uma validação rigorosa.
+10:15:02 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183171 (ASIN=B094YWFDZC, modelo=gemini-3.5-flash-lite)...
+10:15:05 | INFO | Pesquisa web [tinysearch] 'Pack de 1.350 guardanapos Renova Premium de 2 folhas suaves preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [257 hoje, 4951 mês]
+10:15:12 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Pack de 1.350 guardanapos Renova Premium 2 folhas (18x75 un.) — A oferta apresenta um desconto aparente de 40% face ao preço base indicado, mas a ausência de preços concorrentes independentes verificados na evidência impede uma validação rigorosa.
+10:15:15 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:15:15 | INFO | [Chollometro] Sem novas publicações.
+10:15:16 | INFO | Pesquisa reviews [tinysearch] 'Marc Jacobs The Snapshot Mala a tiracolo para review pros cons problemas' -> 10 resultado(s) [258 hoje, 4952 mês]
+10:15:17 | INFO | Pesquisa reviews [tinysearch] 'New Balance FuelCell Rebel V5 Sapatilhas de corrida review pros cons problemas' -> 10 resultado(s) [259 hoje, 4953 mês]
+10:15:17 | INFO | A executar 2.ª auditoria em lote (2 item(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:15:19 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+10:15:19 | INFO | A executar 2.ª auditoria em lote (2 item(ns)) com gemini-3.8-flash (thinking=LOW)...
+10:16:03 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+10:16:03 | INFO | A executar 2.ª auditoria em lote (2 item(ns)) com gemini-3.6-flash (thinking=LOW)...
+10:16:47 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+10:16:47 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+10:16:47 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+10:16:47 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+10:16:55 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Marc Jacobs The Snapshot Mala a tiracolo para mulher, 1 unidade — Embora o desconto nominal de 41% face à mediana de 395 € seja real, a evidência mostra que a mesma mala já foi vendida a 180 € na Zalando (cor forest) e a 275 € no El Corte Inglés, o que torna o preço de 234 € pouco atrativo para uma mala de moda. O texto do post afirma 'preço mínimo histórico', o que é falso dado o registo de 180 €. Valor de compra baixo: é uma peça de moda cujo preço real de mercado já foi significativamente inferior. [Bloqueado Python: relação qualidade/preço baixa — Marca de moda premium, mas a mesma mala já foi vendida a 180 € na Zalando; 234 € não é preço excecional.]
+10:16:55 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): New Balance FuelCell Rebel V5 Sapatilhas de corrida em estrada para homem, 1 unidade — O preço de 81,33 € representa um desconto de 19% face ao retalhista mais barato (Sprinter 99,95 €) e 27% face ao preço New Balance PT (112 €). Face ao PVP de 160 € o desconto atinge 49%. Com 2 retalhistas independentes confirmados e reviews favoráveis, o desconto real face ao mercado PT é de 19%, abaixo do limiar de 30%, mas o mínimo histórico está comprovado e o desconto face ao PVP é de 49%. A relação qualidade/preço é excelente para uma sapatilha de corrida técnica de marca especialista.
