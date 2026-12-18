@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288348",
-    "descontosAinanas/182542",
     "bilbiamtengarsada/288349",
     "bilbiamtengarsada/288350",
     "bilbiamtengarsada/288351",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/183130",
     "descontosAinanas/183131",
     "bilbiamtengarsada/289341",
-    "bilbiamtengarsada/289342"
+    "bilbiamtengarsada/289342",
+    "bilbiamtengarsada/289343",
+    "bilbiamtengarsada/289344"
   ],
   "alerted_items": {
     "asin:B0DPFHK9TY": {
@@ -4541,6 +4541,10 @@
     },
     "asin:B0FPXGFLTL": {
       "ts": 1797554013
+    },
+    "asin:B0GSX7V5HK": {
+      "ts": 1797554146,
+      "price": 25.4
     }
   },
   "evaluated_fingerprints": [
@@ -13191,6 +13195,25 @@
       "ts": 1797553873.6318424,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289341"
+    },
+    {
+      "tokens": [
+        "no7",
+        "lift",
+        "luminate",
+        "conjunto",
+        "cuidados",
+        "antienvelhecimento",
+        "produtos"
+      ],
+      "codes": [
+        "no7"
+      ],
+      "strong_codes": [],
+      "price": 25.4,
+      "ts": 1797554146.9678142,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289344"
     }
   ],
   "pending_verify": {},
@@ -16541,7 +16564,7 @@
       "2026-12-15": 45,
       "2026-12-16": 45,
       "2026-12-17": 45,
-      "2026-12-18": 4
+      "2026-12-18": 6
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -16552,7 +16575,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 23
+      "2026-12-18": 25
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16570,7 +16593,8 @@
       "2026-12-14": 92,
       "2026-12-15": 70,
       "2026-12-16": 88,
-      "2026-12-17": 103
+      "2026-12-17": 103,
+      "2026-12-18": 1
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -27462,24 +27486,18 @@
         "p": 20.32,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GSX7V5HK": [
+      {
+        "ts": 1797554146,
+        "p": 25.4,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797549479,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305588",
-      "produto": "Adidas Men's Hoops Classic (1 par)",
-      "promo": 36.35,
-      "market": 48.75,
-      "disc": 25,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço promo confirmado no texto do post (36,35€). Desconto real de 25% face à mediana de mercado (48,75€), abaixo do limiar de 30%. O PVP de 66,08€ é inflacion…",
-      "url": "https://portugalgeek.com/jQbzwu"
-    },
     {
       "ts": 1797549480,
       "channel": "Descontos AINANAS",
@@ -27661,6 +27679,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço de 75,52€ é inferior ao valor praticado no site oficial (89,90€) e ao preço mais baixo verificado em retalhistas independentes (83,07€), constituindo u…",
       "url": "https://www.amazon.es/dp/B0HHN8SJPF"
+    },
+    {
+      "ts": 1797554146,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289344",
+      "produto": "No7 Lift & Luminate Conjunto 5 produtos (Sérum 30ml, Noite 25ml, Dia 25ml, Olhos 15ml, Re…",
+      "promo": 25.4,
+      "market": 50.77,
+      "disc": 50,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O conjunto apresenta um desconto real de 50% face ao preço habitual de mercado. Sendo um pack de cuidados completo, o valor unitário por produto torna-se extre…",
+      "url": "https://www.amazon.es/dp/B0GSX7V5HK"
     }
   ],
   "stage1_usage": {
@@ -28093,14 +28124,19 @@
       1797552978.5867107,
       1797553543.8010862,
       1797553561.4389558,
-      1797553873.6317966
+      1797553873.6317966,
+      1797554146.9677744
     ],
     "gemma-4-31b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797552975,
+      "ts": 1797554129,
       "reason": "erro 432"
+    },
+    "google_shopping": {
+      "ts": 1797554139,
+      "reason": "Google hasn't returned any results for t"
     }
   },
   "channel_activity": {
@@ -28126,8 +28162,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 13,
-        "evaluated": 7,
+        "seen": 15,
+        "evaluated": 8,
         "published": 6
       }
     },
