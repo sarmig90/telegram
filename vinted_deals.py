@@ -14,6 +14,8 @@ from typing import Any
 import requests
 from PIL import Image
 
+from api_quota_tracker import QuotaTracker
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -46,9 +48,11 @@ MAX_AI_AUDITS_PER_RUN = int(os.getenv("MAX_AI_AUDITS_PER_RUN") or "12")
 MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN") or "1")
 AI_PACE_SECONDS = float(os.getenv("AI_PACE_SECONDS") or "2.5")
 RE_ALERT_PRICE_DROP_RATIO = 0.15  # Volta a avaliar se o mesmo ID baixar >= 15%
+QUOTA_SUMMARY_UTC_HOUR = int(os.getenv("QUOTA_SUMMARY_UTC_HOUR") or "22")
 
 DRY_RUN = (os.getenv("DRY_RUN") or "false").lower() == "true"
 IGNORE_SEEN = (os.getenv("IGNORE_SEEN") or "false").lower() == "true"
+SEND_QUOTA_SUMMARY = (os.getenv("SEND_QUOTA_SUMMARY") or "false").lower() == "true"
 
 TG_API = f"https://api.telegram.org/bot{BOT_TOKEN}"
 HTTP_HEADERS = {
@@ -103,6 +107,15 @@ WOMENS_SIZE_PATTERNS = (
 _GEMINI_MODELS_CACHE: list[str] | None = None
 _EXHAUSTED_GEMINI_MODELS: set[str] = set()
 _GROQ_MODELS_CACHE: list[str] | None = None
+QUOTA: QuotaTracker | None = None
+
+
+def _parse_int_header(headers: Any, key: str) -> int | None:
+    try:
+        val = headers.get(key)
+        return int(val) if val is not None and str(val).strip() != "" else None
+    except (ValueError, TypeError):
+        return None
 
 
 # =============================================================================
@@ -177,6 +190,22 @@ def tg_post(
         code = data.get("error_code") or resp.status_code
         raise RuntimeError(f"Telegram {method} falhou (HTTP {code}): {desc}")
     return data["result"]
+
+
+def send_text_message(text: str, disable_notification: bool = False) -> None:
+    if DRY_RUN:
+        log.info("[DRY_RUN] sendMessage -> %s", text.replace("\n", " | ")[:300])
+        return
+    tg_post(
+        "sendMessage",
+        payload={
+            "chat_id": CHAT_ID,
+            "text": text[:4096],
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True,
+            "disable_notification": disable_notification,
+        },
+    )
 
 
 def send_deal_alert(
@@ -322,7 +351,12 @@ def fetch_watch_items_apify(watch: dict[str, Any]) -> list[dict[str, Any]]:
     resp.raise_for_status()
     raw_items = resp.json()
     if not isinstance(raw_items, list):
+        if QUOTA:
+            QUOTA.record_apify(0)
         return []
+
+    if QUOTA:
+        QUOTA.record_apify(len(raw_items))
 
     normalized: list[dict[str, Any]] = []
     for r in raw_items:
@@ -439,7 +473,7 @@ def passes_deterministic_filters(
 
 
 # =============================================================================
-# 5. AUDITORIA IA MULTIMODAL (RUBRICA EXIGENTE + ROTAÇÃO DE QUOTAS)
+# 5. AUDITORIA IA MULTIMODAL (RUBRICA EXIGENTE + ROTAÇÃO E TELEMETRIA DE QUOTAS)
 # =============================================================================
 def download_cover_jpeg(url: str) -> bytes | None:
     if not url:
@@ -542,13 +576,21 @@ def call_gemini(prompt: str, photo_bytes: bytes | None) -> tuple[str, bool]:
             )
             if resp.status_code == 429:
                 _EXHAUSTED_GEMINI_MODELS.add(model)
+                if QUOTA:
+                    QUOTA.record_ai("gemini", model, ok=False, is_429=True)
                 log.warning("Gemini (%s) em 429 — retirado da rotação nesta execução.", model)
                 continue
             resp.raise_for_status()
-            text = "".join(p.get("text", "") for p in resp.json()["candidates"][0]["content"]["parts"])
+            body = resp.json()
+            tokens = int((body.get("usageMetadata") or {}).get("totalTokenCount") or 0)
+            if QUOTA:
+                QUOTA.record_ai("gemini", model, ok=True, tokens=tokens)
+            text = "".join(p.get("text", "") for p in body["candidates"][0]["content"]["parts"])
             return text, bool(photo_bytes)
         except Exception as exc:
             last_exc = exc
+            if QUOTA:
+                QUOTA.record_ai("gemini", model, ok=False, is_429=("429" in str(exc)))
             log.warning("Gemini (%s) falhou: %s", model, exc)
     raise RuntimeError(f"Gemini falhou: {last_exc}")
 
@@ -622,16 +664,31 @@ def call_groq(prompt_vision: str, prompt_text_only: str, photo_bytes: bytes | No
         json=body,
         timeout=45,
     )
-    r.raise_for_status()
-    return r.json()["choices"][0]["message"]["content"], use_vision
+    rpd_rem = _parse_int_header(r.headers, "x-ratelimit-remaining-requests")
+    rpd_lim = _parse_int_header(r.headers, "x-ratelimit-limit-requests")
+    if r.status_code == 429:
+        if QUOTA:
+            QUOTA.record_ai("groq", model, ok=False, is_429=True, rpd_remaining=rpd_rem, rpd_limit=rpd_lim)
+        r.raise_for_status()
+    if not r.ok:
+        if QUOTA:
+            QUOTA.record_ai("groq", model, ok=False, rpd_remaining=rpd_rem, rpd_limit=rpd_lim)
+        r.raise_for_status()
+
+    data = r.json()
+    tokens = int((data.get("usage") or {}).get("total_tokens") or 0)
+    if QUOTA:
+        QUOTA.record_ai("groq", model, ok=True, tokens=tokens, rpd_remaining=rpd_rem, rpd_limit=rpd_lim)
+    return data["choices"][0]["message"]["content"], use_vision
 
 
 def call_openrouter(prompt_text_only: str) -> tuple[str, bool]:
+    model = "openrouter/free"
     r = requests.post(
         "https://openrouter.ai/api/v1/chat/completions",
         headers={"Authorization": f"Bearer {OPENROUTER_API_KEY}", "Content-Type": "application/json"},
         json={
-            "model": "openrouter/free",
+            "model": model,
             "temperature": 0.2,
             "messages": [
                 {"role": "system", "content": "Responde apenas em JSON válido."},
@@ -640,8 +697,20 @@ def call_openrouter(prompt_text_only: str) -> tuple[str, bool]:
         },
         timeout=45,
     )
-    r.raise_for_status()
-    return r.json()["choices"][0]["message"]["content"], False
+    if r.status_code == 429:
+        if QUOTA:
+            QUOTA.record_ai("openrouter", model, ok=False, is_429=True)
+        r.raise_for_status()
+    if not r.ok:
+        if QUOTA:
+            QUOTA.record_ai("openrouter", model, ok=False)
+        r.raise_for_status()
+
+    data = r.json()
+    tokens = int((data.get("usage") or {}).get("total_tokens") or 0)
+    if QUOTA:
+        QUOTA.record_ai("openrouter", model, ok=True, tokens=tokens)
+    return data["choices"][0]["message"]["content"], False
 
 
 def build_audit_prompts(watch: dict[str, Any], item: dict[str, Any]) -> tuple[str, str]:
@@ -755,7 +824,7 @@ def _format_audit(parsed: dict[str, Any], source: str, used_vision: bool) -> dic
 
 
 # =============================================================================
-# 6. RANKING GLOBAL E ORQUESTRAÇÃO (AVALIA TODAS AS PESQUISAS → ENVIA SÓ O TOP 1)
+# 6. RANKING GLOBAL, RESUMO DIÁRIO DE QUOTAS E ORQUESTRAÇÃO
 # =============================================================================
 def should_evaluate_item(
     vid: str, price: float, seen: dict[str, dict[str, Any]]
@@ -770,14 +839,6 @@ def should_evaluate_item(
 
 
 def rank_approved_deals(approved_pool: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """
-    Ordena todos os achados aprovados da execução para escolher o melhor absoluto:
-    1. Maior nota IA (10 > 9 > 8)
-    2. Menor risco (baixo > medio)
-    3. Validado com visão (True > False)
-    4. Maior desconto real à porta vs. referência de mercado
-    5. Menor custo real à porta (desempate)
-    """
     return sorted(
         approved_pool,
         key=lambda d: (
@@ -792,6 +853,13 @@ def rank_approved_deals(approved_pool: list[dict[str, Any]]) -> list[dict[str, A
 
 
 def main() -> None:
+    global QUOTA
+    QUOTA = QuotaTracker(
+        script_name="vinted_deals",
+        apify_token=APIFY_TOKEN,
+        dry_run=DRY_RUN,
+    )
+
     watches = load_watches()
     seen = load_seen()
 
@@ -830,7 +898,6 @@ def main() -> None:
 
             candidates.append(item)
 
-        # Ordena os candidatos novos desta pesquisa pelo maior desconto real primeiro
         ref = float(watch.get("market_ref_price") or 0)
         candidates.sort(
             key=lambda x: (
@@ -907,8 +974,21 @@ def main() -> None:
             MAX_ALERTS_PER_RUN,
         )
 
+    # Envia o resumo diário consolidado de quotas no último ciclo do dia (>= 22h UTC) ou sob pedido manual
+    if QUOTA.should_send_daily_summary(
+        force=SEND_QUOTA_SUMMARY, min_utc_hour=QUOTA_SUMMARY_UTC_HOUR
+    ):
+        summary_html = QUOTA.build_daily_summary_html(
+            apify_token=APIFY_TOKEN,
+            openrouter_key=OPENROUTER_API_KEY,
+        )
+        send_text_message(summary_html, disable_notification=True)
+        QUOTA.mark_summary_sent()
+        log.info("Resumo diário de quotas API enviado.")
+
     if not DRY_RUN:
         save_seen(seen)
+        QUOTA.save()
 
     log.info(
         "Ciclo concluído: %d artigos lidos | %d auditados por IA | %d aprovados | %d enviado(s) (dry_run=%s).",

@@ -18,6 +18,8 @@ from urllib.parse import quote_plus
 import requests
 from PIL import Image, ImageEnhance
 
+from api_quota_tracker import QuotaTracker
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -43,7 +45,6 @@ AI_GEMINI_MODEL = (os.getenv("AI_GEMINI_MODEL") or "").strip()
 AI_GROQ_MODEL = (os.getenv("AI_GROQ_MODEL") or "").strip()
 
 STATE_FILE = Path(os.getenv("STATE_FILE") or "wardrobe_state.json")
-# Se MAX_RELIST_PER_DAY estiver vazio, aplica cadência dinâmica (Seg-Qui: 2, Sáb: 3, Sex/Dom: 4, Salários: +1)
 MAX_RELIST_ENV = (os.getenv("MAX_RELIST_PER_DAY") or "").strip()
 MAX_BUNDLES_PER_DAY = int(os.getenv("MAX_BUNDLES_PER_DAY") or "2")
 MAX_VISION_AUDITS_PER_RUN = int(os.getenv("MAX_VISION_AUDITS_PER_RUN") or "5")
@@ -56,14 +57,10 @@ ABSOLUTE_MIN_FLOOR = float(os.getenv("ABSOLUTE_MIN_FLOOR") or "2.0")
 CIRCUIT_BREAKER_DROP_RATIO = 0.50
 RELIST_MATCH_THRESHOLD = 0.72
 
-# Escalões psicológicos / filtros de preço da Vinted
 VINTED_PRICE_BRACKETS = (5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 75.0, 100.0)
-
-# Critérios de corte para artigos "zombie" (stock morto)
 ZOMBIE_MIN_DAYS = 30
 ZOMBIE_MIN_CYCLES = 3
 
-# Por defeito NÃO troca a ordem das fotos (só troca se a Visão IA confirmar que a Foto 2 é a frente)
 SWAP_COVER_ENABLED = (os.getenv("SWAP_COVER_ENABLED") or "false").lower() == "true"
 
 DRY_RUN = (os.getenv("DRY_RUN") or "false").lower() == "true"
@@ -83,8 +80,8 @@ HTTP_HEADERS = {
 
 ARCHIVE_AVAILABLE = True
 DETAIL_FETCH_BLOCKED = False
+QUOTA: QuotaTracker | None = None
 
-# Parâmetros determinísticos por estratégia decidida pela IA
 STRATEGY_CONFIG: dict[str, dict[str, Any]] = {
     "aggressive": {
         "offer_pct": 0.12,
@@ -126,6 +123,14 @@ STRATEGY_CONFIG: dict[str, dict[str, Any]] = {
         "relist_discount_pct": 0.05,
     },
 }
+
+
+def _parse_int_header(headers: Any, key: str) -> int | None:
+    try:
+        val = headers.get(key)
+        return int(val) if val is not None and str(val).strip() != "" else None
+    except (ValueError, TypeError):
+        return None
 
 
 # =============================================================================
@@ -189,17 +194,12 @@ def record_log(
 
 
 def round_vinted_price(value: float) -> float:
-    """Arredonda para preços naturais da Vinted (meios euros abaixo de 10 €, inteiros acima)."""
     if value < 10.0:
         return round(value * 2.0) / 2.0
     return float(round(value))
 
 
 def snap_to_price_bracket(suggested: float, min_price: float) -> float:
-    """
-    Alinha preços 1 € a 2 € acima de um escalão de filtro da Vinted (10 €, 15 €, 20 €, etc.)
-    diretamente com esse teto, desde que não viole o chão mínimo.
-    """
     rounded = round_vinted_price(max(min_price, suggested))
     for bracket in VINTED_PRICE_BRACKETS:
         if bracket < min_price:
@@ -211,7 +211,6 @@ def snap_to_price_bracket(suggested: float, min_price: float) -> float:
 
 
 def get_season_context(dt: datetime | None = None) -> str:
-    """Contexto sazonal para Portugal (ajusta urgência da IA em peças de estação)."""
     dt = dt or now_utc()
     m = dt.month
     months_pt = {
@@ -235,21 +234,14 @@ def get_season_context(dt: datetime | None = None) -> str:
 
 
 def get_dynamic_relist_limit(dt: datetime | None = None) -> tuple[int, str]:
-    """
-    Cadência adaptativa de republicações:
-    - Seg–Qui: 2/dia (conserva stock para os picos)
-    - Sáb: 3/dia
-    - Sex e Dom: 4/dia (picos de tráfego)
-    - Dias de salários (25–31 e 1–5): +1 (máx. 5/dia)
-    """
     if MAX_RELIST_ENV:
         return int(MAX_RELIST_ENV), "fixo via variável"
 
     dt = dt or now_utc()
-    wd = dt.weekday()  # 0=Seg .. 6=Dom
-    if wd in (4, 6):  # Sex ou Dom
+    wd = dt.weekday()
+    if wd in (4, 6):
         base, label = 4, "pico (Sex/Dom)"
-    elif wd == 5:  # Sáb
+    elif wd == 5:
         base, label = 3, "fim de semana"
     else:
         base, label = 2, "dia útil"
@@ -510,7 +502,7 @@ def send_processed_album(images_bytes: list[bytes], chat_id: int = CHAT_ID) -> N
 
 
 # =============================================================================
-# 3. CLIENTE IA MULTIMODAL (GEMINI → GROQ → OPENROUTER)
+# 3. CLIENTE IA MULTIMODAL (GEMINI → GROQ → OPENROUTER) + TELEMETRIA DE QUOTAS
 # =============================================================================
 _GEMINI_MODELS_CACHE: list[str] | None = None
 _EXHAUSTED_GEMINI_MODELS: set[str] = set()
@@ -541,10 +533,6 @@ def extract_json_payload(raw_text: str) -> Any:
 
 
 def discover_gemini_models() -> list[str]:
-    """
-    Prioriza modelos Flash-Lite estáveis (quotas gratuitas RPM/RPD mais altas e suporte a visão)
-    e exclui aliases '-latest', 'exp', 'thinking' e 'omni' que atingem rapidamente HTTP 429.
-    """
     global _GEMINI_MODELS_CACHE
     if AI_GEMINI_MODEL:
         return [AI_GEMINI_MODEL]
@@ -621,14 +609,21 @@ def call_gemini(prompt: str, images_bytes: list[bytes] | None = None) -> str:
             resp = requests.post(url, params={"key": GEMINI_API_KEY}, json=payload, timeout=req_timeout)
             if resp.status_code == 429:
                 _EXHAUSTED_GEMINI_MODELS.add(model)
+                if QUOTA:
+                    QUOTA.record_ai("gemini", model, ok=False, is_429=True)
                 log.warning("Gemini (%s) em 429 — retirado da rotação nesta execução.", model)
                 continue
             resp.raise_for_status()
             data = resp.json()
+            tokens = int((data.get("usageMetadata") or {}).get("totalTokenCount") or 0)
+            if QUOTA:
+                QUOTA.record_ai("gemini", model, ok=True, tokens=tokens)
             parts = data["candidates"][0]["content"]["parts"]
             return "".join(p.get("text", "") for p in parts)
         except Exception as exc:
             last_exc = exc
+            if QUOTA:
+                QUOTA.record_ai("gemini", model, ok=False, is_429=("429" in str(exc)))
             log.warning("Gemini (%s) falhou: %s", model, exc)
     raise RuntimeError(f"Todos os modelos Gemini falharam: {last_exc}")
 
@@ -716,12 +711,27 @@ def call_groq(prompt: str, images_bytes: list[bytes] | None = None) -> str:
         json=body,
         timeout=60,
     )
-    resp.raise_for_status()
-    return resp.json()["choices"][0]["message"]["content"]
+    rpd_rem = _parse_int_header(resp.headers, "x-ratelimit-remaining-requests")
+    rpd_lim = _parse_int_header(resp.headers, "x-ratelimit-limit-requests")
+    if resp.status_code == 429:
+        if QUOTA:
+            QUOTA.record_ai("groq", model, ok=False, is_429=True, rpd_remaining=rpd_rem, rpd_limit=rpd_lim)
+        resp.raise_for_status()
+    if not resp.ok:
+        if QUOTA:
+            QUOTA.record_ai("groq", model, ok=False, rpd_remaining=rpd_rem, rpd_limit=rpd_lim)
+        resp.raise_for_status()
+
+    data = resp.json()
+    tokens = int((data.get("usage") or {}).get("total_tokens") or 0)
+    if QUOTA:
+        QUOTA.record_ai("groq", model, ok=True, tokens=tokens, rpd_remaining=rpd_rem, rpd_limit=rpd_lim)
+    return data["choices"][0]["message"]["content"]
 
 
 def call_openrouter(prompt: str, images_bytes: list[bytes] | None = None) -> str:
-    log.info("A consultar OpenRouter (openrouter/free%s)...", " + visão" if images_bytes else "")
+    model = "openrouter/free"
+    log.info("A consultar OpenRouter (%s%s)...", model, " + visão" if images_bytes else "")
     if images_bytes:
         user_content: Any = [{"type": "text", "text": prompt}]
         for img_b in images_bytes[:2]:
@@ -740,7 +750,7 @@ def call_openrouter(prompt: str, images_bytes: list[bytes] | None = None) -> str
             "Content-Type": "application/json",
         },
         json={
-            "model": "openrouter/free",
+            "model": model,
             "temperature": 0.25,
             "messages": [
                 {
@@ -752,8 +762,20 @@ def call_openrouter(prompt: str, images_bytes: list[bytes] | None = None) -> str
         },
         timeout=60,
     )
-    resp.raise_for_status()
-    return resp.json()["choices"][0]["message"]["content"]
+    if resp.status_code == 429:
+        if QUOTA:
+            QUOTA.record_ai("openrouter", model, ok=False, is_429=True)
+        resp.raise_for_status()
+    if not resp.ok:
+        if QUOTA:
+            QUOTA.record_ai("openrouter", model, ok=False)
+        resp.raise_for_status()
+
+    data = resp.json()
+    tokens = int((data.get("usage") or {}).get("total_tokens") or 0)
+    if QUOTA:
+        QUOTA.record_ai("openrouter", model, ok=True, tokens=tokens)
+    return data["choices"][0]["message"]["content"]
 
 
 def invoke_ai_json(
@@ -780,11 +802,6 @@ def invoke_ai_json(
 # 4. AUDITORIA VISUAL + LEITURA DE ETIQUETAS (VISÃO IA)
 # =============================================================================
 def audit_item_vision(item: dict[str, Any]) -> bool:
-    """
-    Analisa as primeiras 1-2 fotos do artigo (uma única vez) para:
-    - Ler marca/tamanho/cor visíveis na peça ou etiqueta (enriquece SEO)
-    - Detetar problemas objetivos na foto de capa (ex.: fundo distrativo, costas como capa)
-    """
     if item.get("vision_audit") is not None:
         return False
     file_ids = item.get("photo_file_ids") or []
@@ -862,7 +879,6 @@ def audit_item_vision(item: dict[str, Any]) -> bool:
 
 
 def run_vision_audits(state: dict[str, Any]) -> int:
-    """Executa auditoria visual em até MAX_VISION_AUDITS_PER_RUN artigos sem auditoria."""
     if DRY_RUN:
         return 0
     pending = [
@@ -1032,7 +1048,6 @@ def ai_price_items(state: dict[str, Any], target_ids: list[str]) -> list[str]:
 
 
 def build_comp_search_query(item: dict[str, Any]) -> str:
-    """Constrói pesquisa limpa para comparar preços reais na Vinted (marca + palavras chave)."""
     parts = []
     brand = (item.get("brand") or "").strip()
     title = (item.get("title") or "").strip()
@@ -1044,7 +1059,6 @@ def build_comp_search_query(item: dict[str, Any]) -> str:
 
 
 def fetch_market_comps_apify(search_query: str) -> list[float]:
-    """Pesquisa até 30 anúncios comparáveis na Vinted PT via Apify."""
     if not search_query:
         return []
     search_url = f"https://www.vinted.pt/catalog?search_text={quote_plus(search_query)}&order=relevance"
@@ -1064,7 +1078,11 @@ def fetch_market_comps_apify(search_query: str) -> list[float]:
     resp.raise_for_status()
     raw = resp.json()
     if not isinstance(raw, list):
+        if QUOTA:
+            QUOTA.record_apify(0)
         return []
+    if QUOTA:
+        QUOTA.record_apify(len(raw))
     prices: list[float] = []
     for r in raw:
         p = parse_price(r.get("price") or r.get("price_numeric") or r.get("total_item_price"))
@@ -1074,11 +1092,6 @@ def fetch_market_comps_apify(search_query: str) -> list[float]:
 
 
 def benchmark_stagnant_items(state: dict[str, Any]) -> list[dict[str, Any]]:
-    """
-    Benchmark cirúrgico de mercado (máx. 1/dia):
-    Dispara APENAS em artigos >= 15 € parados há >= 10 dias com <= 1 favorito e sem benchmark nos últimos 14 dias.
-    Se o preço atual estiver > 15% acima da mediana real, recalibra automaticamente o chão mínimo.
-    """
     if DRY_RUN or MAX_BENCHMARKS_PER_DAY <= 0:
         return []
 
@@ -1545,7 +1558,6 @@ def process_telegram_updates(state: dict[str, Any]) -> None:
             target_ref = parts[1] if len(parts) > 1 else ""
             msg_id = msg.get("message_id")
 
-            # --- Callback multi-artigo (Lote sugerido pela IA) ---
             if action == "bundle_done" and target_ref:
                 ids = [i for i in target_ref.split(",") if i in items]
                 for iid in ids:
@@ -1570,7 +1582,6 @@ def process_telegram_updates(state: dict[str, Any]) -> None:
                     )
                 continue
 
-            # --- Callbacks de artigo único ---
             internal_id = target_ref
             item = items.get(internal_id)
             if not item:
@@ -1741,6 +1752,15 @@ def process_telegram_updates(state: dict[str, Any]) -> None:
             elif cmd == "/negociar":
                 update_pinned_negotiation_sheet(state, force_send=True)
 
+            elif cmd == "/quotas":
+                if QUOTA:
+                    send_message(
+                        QUOTA.build_daily_summary_html(
+                            apify_token=APIFY_TOKEN,
+                            openrouter_key=OPENROUTER_API_KEY,
+                        )
+                    )
+
             elif cmd == "/status":
                 active = [i for i in items.values() if i["status"] == "ACTIVE"]
                 awaiting = [i for i in items.values() if i["status"] == "AWAITING_RELIST"]
@@ -1850,6 +1870,9 @@ def fetch_wardrobe_from_apify() -> list[dict[str, Any]]:
     raw_items = resp.json()
     if not isinstance(raw_items, list):
         raise RuntimeError(f"Resposta inesperada da Apify: {type(raw_items)}")
+
+    if QUOTA:
+        QUOTA.record_apify(len(raw_items))
 
     if raw_items and isinstance(raw_items[0], dict):
         log.info("Campos devolvidos pela Apify (1.º artigo): %s", sorted(raw_items[0].keys()))
@@ -2090,7 +2113,6 @@ def apply_backdate_if_requested(state: dict[str, Any]) -> None:
 # 11. MOTOR DE REGRAS (OFERTAS → LOTES IA → BAIXAS → REPUBLICAÇÕES → ZOMBIES)
 # =============================================================================
 def detect_zombies(state: dict[str, Any], now: datetime) -> list[dict[str, Any]]:
-    """Identifica stock morto (>=30 dias desde criação, >=3 ciclos, no chão mínimo, <=1 fav)."""
     zombies: list[dict[str, Any]] = []
     for iid, item in state["items"].items():
         if item["status"] != "ACTIVE":
@@ -2120,11 +2142,9 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
     relist_limit, cadence_label = get_dynamic_relist_limit(now)
     peak_today = is_peak_day(now)
 
-    # 0. Corta "zombies" do ciclo normal para não gastarem teto diário de republicações
     zombies = detect_zombies(state, now)
     zombie_ids = {z["internal_id"] for z in zombies}
 
-    # 1. Prioridade máxima: Ofertas privadas a novos favoritos nas últimas 24h
     private_offers: list[dict[str, Any]] = []
     offer_item_ids: set[str] = set()
 
@@ -2156,7 +2176,6 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
 
     private_offers.sort(key=lambda x: (-x["fav_delta"], -float(x["item"]["current_price"])))
 
-    # 2. Lotes sugeridos pela IA (exclui peças com favoritos quentes hoje)
     raw_bundles = ai_plan_bundles(state)
     ai_bundles = [
         b for b in raw_bundles if not any(i in offer_item_ids for i in b["item_ids"])
@@ -2165,7 +2184,6 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
     for b in ai_bundles:
         bundled_item_ids.update(b["item_ids"])
 
-    # 3. Baixas de preço público e Republicações (com encaixe em escalões de filtro)
     price_drops: list[dict[str, Any]] = []
     relist_candidates: list[dict[str, Any]] = []
     next_action_in_days: int | None = None
@@ -2193,7 +2211,6 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
         last_act = parse_iso(item.get("last_action_at"))
         days_since_action = (now - last_act).days if last_act else 999
 
-        # Redução de preço público (notifica interessados acumulados + encaixe em escalão)
         if (
             cfg["drop_min_days"] <= days_active <= cfg["drop_max_days"]
             and favs >= cfg["drop_min_favs"]
@@ -2213,7 +2230,6 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
                 )
             continue
 
-        # Republicação (baixa tração ou fim da janela de frescura)
         low_tr = (
             cfg["relist_low_fav_min_days"] <= days_active <= cfg["relist_low_fav_max_days"]
             and favs <= cfg["relist_low_fav_max"]
@@ -2271,11 +2287,6 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
 # 12. FOLHA FIXA DE CONTRA-OFERTAS (MENSAGEM AFIXADA NO TELEGRAM)
 # =============================================================================
 def compute_negotiation_bounds(item: dict[str, Any], now: datetime) -> tuple[float, float]:
-    """
-    Calcula automaticamente:
-    - accept_min: aceitar oferta imediata se >= este valor
-    - counter_price: valor exato a contra-propor se a oferta for mais baixa
-    """
     curr = float(item["current_price"])
     min_p = float(item.get("min_price") or curr)
     if curr <= min_p:
@@ -2357,7 +2368,6 @@ def update_pinned_negotiation_sheet(state: dict[str, Any], force_send: bool = Fa
 # 13. RELATÓRIO SEMANAL (DOMINGOS) + LEITURA DIÁRIA + ENTREGA DAS AÇÕES
 # =============================================================================
 def build_weekly_report_section(state: dict[str, Any], now: datetime) -> str:
-    """Resumo semanal de conversão (incluído automaticamente todos os domingos)."""
     cutoff = now - timedelta(days=7)
     sold_week: list[dict[str, Any]] = []
     for it in state["items"].values():
@@ -2781,19 +2791,25 @@ def deliver_daily_plan(
 # 14. ORQUESTRAÇÃO PRINCIPAL
 # =============================================================================
 def main() -> None:
+    global QUOTA
+    QUOTA = QuotaTracker(
+        script_name="vinted_clearance",
+        apify_token=APIFY_TOKEN,
+        dry_run=DRY_RUN,
+    )
+
     verify_telegram_access()
     state = load_state()
 
-    # Passo 1: Ler cliques e comandos acumulados no Telegram
     process_telegram_updates(state)
 
     if COMMANDS_ONLY:
         if not DRY_RUN:
             save_state(state)
+            QUOTA.save()
         log.info("Modo COMMANDS_ONLY concluído.")
         return
 
-    # Passo 2: Recolha passiva do armário público
     try:
         scraped = fetch_wardrobe_from_apify()
     except Exception as exc:
@@ -2803,9 +2819,9 @@ def main() -> None:
         )
         if not DRY_RUN:
             save_state(state)
+            QUOTA.save()
         sys.exit(1)
 
-    # Passo 3: Reconciliação + Delta 24h + Circuit Breaker
     report = reconcile_state(state, scraped)
     if report["aborted"]:
         log.warning(report["reason"])
@@ -2814,16 +2830,15 @@ def main() -> None:
         )
         if not DRY_RUN:
             save_state(state)
+            QUOTA.save()
         return
 
     apply_backdate_if_requested(state)
 
-    # Passo 4: Auditoria visual progressiva (lê etiquetas/cores antes de precificar novos artigos)
     audited_n = run_vision_audits(state)
     if audited_n:
         log.info("Concluídas %d auditoria(s) visual(is) nesta execução.", audited_n)
 
-    # Passo 5: Precificação automática por IA (com contexto sazonal)
     if REPRICE_ALL:
         to_price = [
             k
@@ -2841,18 +2856,16 @@ def main() -> None:
         priced_ids = ai_price_items(state, to_price)
         notify_ai_pricing_summary(state, priced_ids)
 
-    # Passo 6: Benchmark cirúrgico de mercado (máx. 1 artigo estagnado >= 15 €/dia)
     benchmarks = benchmark_stagnant_items(state)
 
-    # Passo 7: Plano diário + Leitura Diária + Pacotes de Ação
     plan = build_daily_plan(state)
     deliver_daily_plan(state, plan, report, benchmarks)
 
-    # Passo 8: Atualizar folha fixa de contra-ofertas afixada no chat
     update_pinned_negotiation_sheet(state)
 
     if not DRY_RUN:
         save_state(state)
+        QUOTA.save()
     log.info("Ciclo concluído com sucesso (dry_run=%s).", DRY_RUN)
 
 
