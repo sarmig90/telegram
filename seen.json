@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182637",
     "descontosAinanas/182638",
     "descontosAinanas/182639",
     "descontosAinanas/182640",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/289472",
     "bilbiamtengarsada/289473",
     "descontosAinanas/183217",
-    "chollometro/90874"
+    "chollometro/90874",
+    "portugalgeek/305690"
   ],
   "alerted_items": {
     "asin:B0F3JY6WQ2": {
@@ -4734,6 +4734,9 @@
     "asin:B0GXHRRX5S": {
       "ts": 1797598016,
       "price": 101.38
+    },
+    "url:prozis.com/26sBF": {
+      "ts": 1797598270
     }
   },
   "evaluated_fingerprints": [
@@ -13975,6 +13978,23 @@
       "ts": 1797598016.530475,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289473"
+    },
+    {
+      "tokens": [
+        "proteinas",
+        "selecionadas",
+        "tens",
+        "metade",
+        "prozis",
+        "acesso",
+        "exclusivo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": null,
+      "ts": 1797598270.4461324,
+      "channel": "PortugalGeek",
+      "post_id": "portugalgeek/305690"
     }
   ],
   "pending_verify": {},
@@ -17424,7 +17444,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 379
+      "2026-12-18": 380
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17444,7 +17464,7 @@
       "2026-12-15": 70,
       "2026-12-16": 88,
       "2026-12-17": 103,
-      "2026-12-18": 52
+      "2026-12-18": 53
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -17452,7 +17472,7 @@
       "2026-12-15": 371,
       "2026-12-16": 376,
       "2026-12-17": 322,
-      "2026-12-18": 161
+      "2026-12-18": 164
     },
     "vinted": {
       "2026-12-13": 6,
@@ -17463,27 +17483,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B08ZBBB93V": [
-      {
-        "ts": 1797266768,
-        "p": 24.75,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0H6MM76DY": [
-      {
-        "ts": 1797266785,
-        "p": 125.18,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0HD88HVWZ": [
-      {
-        "ts": 1797266797,
-        "p": 1208.92,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0H256WTBR": [
       {
         "ts": 1797267056,
@@ -28374,19 +28373,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1797595860,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289459",
-      "produto": "LEGO Architecture Ponte da Torre 21067",
-      "promo": 233.79,
-      "market": 262.19,
-      "disc": 11,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 233,79 EUR na Amazon.es representa um excelente desconto face ao valor praticado na Fnac (298,54 EUR), aproximando-se do mínimo de merca…",
-      "url": "https://www.amazon.es/dp/B0GGPD67DQ"
-    },
-    {
       "ts": 1797595894,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289461",
@@ -28567,6 +28553,19 @@
       "stage": "2.ª auditoria",
       "reason": "Os preços de mercado citados (MaisCasa 145 € e Biano 162,54 €) não correspondem a nenhum produto MAXYOYO presente na evidência_pesquisa, que apenas mostra pufe…",
       "url": "https://www.amazon.es/dp/B0GXHRRX5S"
+    },
+    {
+      "ts": 1797598270,
+      "channel": "PortugalGeek",
+      "post_id": "portugalgeek/305690",
+      "produto": "Prozis, Proteínas Selecionadas (vários formatos e referências)",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A publicação refere-se a uma categoria genérica de 'proteínas selecionadas' sem especificar um produto, marca exata ou volume unitário concreto passível de val…",
+      "url": "https://prozis.com/26sBF"
     }
   ],
   "stage1_usage": {
@@ -28746,7 +28745,8 @@
       1797597706.6744099,
       1797597966.6320288,
       1797597992.4530294,
-      1797598016.530434
+      1797598016.530434,
+      1797598270.4460971
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -28777,7 +28777,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797597981,
+      "ts": 1797598242,
       "reason": "erro 432"
     }
   },
@@ -28865,8 +28865,8 @@
         "published": 55
       },
       "2026-12-18": {
-        "seen": 86,
-        "evaluated": 70,
+        "seen": 87,
+        "evaluated": 71,
         "published": 29
       }
     }
