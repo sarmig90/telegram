@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182667",
     "bilbiamtengarsada/288600",
     "bilbiamtengarsada/288601",
     "bilbiamtengarsada/288602",
@@ -2005,13 +2004,10 @@
     "chollometro/90881",
     "descontosAinanas/183253",
     "descontosAinanas/183254",
-    "descontosAinanas/183255"
+    "descontosAinanas/183255",
+    "bilbiamtengarsada/289511"
   ],
   "alerted_items": {
-    "asin:B0G48GDGC1": {
-      "ts": 1797525048,
-      "price": 44.9
-    },
     "url:portugalgeek.com/DYqSwA": {
       "ts": 1797525238,
       "price": 28.47
@@ -4677,6 +4673,10 @@
     },
     "url:s.ort.pt/list/w/AbbVA1vjFnhcjRVaVdkjPw": {
       "ts": 1797609965
+    },
+    "asin:B008RMABDY": {
+      "ts": 1797611472,
+      "price": 14.12
     }
   },
   "evaluated_fingerprints": [
@@ -13797,6 +13797,25 @@
       "ts": 1797609965.3088574,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183255"
+    },
+    {
+      "tokens": [
+        "piazza",
+        "coqueteleira",
+        "pecas",
+        "aco",
+        "inoxidavel",
+        "500",
+        "ml"
+      ],
+      "codes": [
+        "500"
+      ],
+      "strong_codes": [],
+      "price": 14.12,
+      "ts": 1797611472.4808285,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289511"
     }
   ],
   "pending_verify": {},
@@ -13935,27 +13954,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "hugo",
-        "boss",
-        "krink",
-        "man",
-        "eau",
-        "parfum",
-        "volume",
-        "incerto",
-        "etapa",
-        "75"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 44.9,
-      "ts": 1797525048.319661,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289198",
-      "produto": "Hugo Boss Krink x HUGO Man Eau de Parfum — volume incerto (Etapa 1: 75 ml; post: 125 ml)"
-    },
     {
       "tokens": [
         "uvex",
@@ -17081,7 +17079,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 457
+      "2026-12-18": 458
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -28019,24 +28017,18 @@
         "p": 1.99,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B008RMABDY": [
+      {
+        "ts": 1797611472,
+        "p": 14.12,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797604334,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289506",
-      "produto": "Kikkoman Molho de Soja com Menos Sal 975 ml",
-      "promo": 8.85,
-      "market": 7.82,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 8.85 € na Amazon é superior ao praticado habitualmente por outros retalhistas, nomeadamente no Auchan (8.70 €) e Kim Market (6.95 €), nã…",
-      "url": "https://www.amazon.es/dp/B0CD7XSDV7"
-    },
     {
       "ts": 1797604359,
       "channel": "Descontos AINANAS",
@@ -28218,6 +28210,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A publicação refere-se a uma compilação de dezenas de ofertas genéricas sem especificar um produto único, impossibilitando a validação de preços ou cálculo de…",
       "url": "https://s.ort.pt/list/w/AbbVA1vjFnhcjRVaVdkjPw"
+    },
+    {
+      "ts": 1797611472,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289511",
+      "produto": "PIAZZA Coqueteleira de 3 peças em aço inoxidável, 500 ml",
+      "promo": 14.12,
+      "market": 13.94,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 14,12 € é ligeiramente superior ao valor encontrado noutros retalhistas online para o mesmo tipo de produto (13,94 €), não representando…",
+      "url": "https://www.amazon.es/dp/B008RMABDY"
     }
   ],
   "stage1_usage": {
@@ -28446,7 +28451,8 @@
       1797607577.4351985,
       1797607629.1670134,
       1797608811.107407,
-      1797609965.3088124
+      1797609965.3088124,
+      1797611472.48078
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -28506,8 +28512,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 181,
-        "evaluated": 144,
+        "seen": 182,
+        "evaluated": 145,
         "published": 50
       }
     },
