@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288356",
-    "bilbiamtengarsada/288357",
     "bilbiamtengarsada/288358",
     "bilbiamtengarsada/288359",
     "bilbiamtengarsada/288360",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/289349",
     "descontosAinanas/183133",
     "bilbiamtengarsada/289350",
-    "descontosAinanas/183134"
+    "descontosAinanas/183134",
+    "bilbiamtengarsada/289351",
+    "bilbiamtengarsada/289352"
   ],
   "alerted_items": {
     "asin:B0DPFHK9TY": {
@@ -4553,6 +4553,14 @@
     "asin:B0C7C5XWW2": {
       "ts": 1797555079,
       "price": 3.98
+    },
+    "asin:B0B5ZLMM5L": {
+      "ts": 1797555687,
+      "price": 11.78
+    },
+    "asin:B0DN6QXCHM": {
+      "ts": 1797555697,
+      "price": 9.64
     }
   },
   "evaluated_fingerprints": [
@@ -13253,6 +13261,50 @@
       "ts": 1797555079.435642,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183133"
+    },
+    {
+      "tokens": [
+        "tamanho",
+        "37-43",
+        "hocerlu",
+        "pack",
+        "pares",
+        "meias",
+        "polares",
+        "termicas",
+        "mulher"
+      ],
+      "codes": [
+        "37-43"
+      ],
+      "strong_codes": [
+        "37-43"
+      ],
+      "price": 11.78,
+      "ts": 1797555687.2593846,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289351"
+    },
+    {
+      "tokens": [
+        "marvel",
+        "spidey",
+        "os",
+        "seus",
+        "amigos",
+        "incriveis",
+        "submarino",
+        "golfinho",
+        "ciclonico",
+        "miles",
+        "morales"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.64,
+      "ts": 1797555697.0662901,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289352"
     }
   ],
   "pending_verify": {},
@@ -13301,7 +13353,8 @@
       1797552982.311914,
       1797553876.5277112,
       1797554777.179387,
-      1797554780.9326878
+      1797554780.9326878,
+      1797555700.176946
     ],
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": []
@@ -16608,7 +16661,7 @@
       "2026-12-15": 45,
       "2026-12-16": 45,
       "2026-12-17": 45,
-      "2026-12-18": 10
+      "2026-12-18": 11
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -16619,7 +16672,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 32
+      "2026-12-18": 36
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16647,7 +16700,7 @@
       "2026-12-15": 371,
       "2026-12-16": 376,
       "2026-12-17": 322,
-      "2026-12-18": 9
+      "2026-12-18": 11
     },
     "vinted": {
       "2026-12-13": 6,
@@ -27532,37 +27585,25 @@
         "p": 3.98,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0B5ZLMM5L": [
+      {
+        "ts": 1797555687,
+        "p": 11.78,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0DN6QXCHM": [
+      {
+        "ts": 1797555697,
+        "p": 9.64,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797549945,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305598",
-      "produto": "Vancavoo Parka de inverno para mulher",
-      "promo": 39.38,
-      "market": 79.0,
-      "disc": 50,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "A marca Vancavoo não possui presença em retalhistas de referência em Portugal, sendo o preço comparado com parkas de gama de entrada da Decathlon. A falta de h…",
-      "url": "https://portugalgeek.com/D9JbH5"
-    },
-    {
-      "ts": 1797549955,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305599",
-      "produto": "KontrolFreek FPS Freek Galaxy Black para Xbox (Pack 2 unidades)",
-      "promo": 8.83,
-      "market": 10.95,
-      "disc": 19,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço de 8,83€ representa um desconto superior a 40% face à mediana de mercado, posicionando-se abaixo de qualquer retalhista independente verificado. [Bloqu…",
-      "url": "https://portugalgeek.com/Rhlhex"
-    },
     {
       "ts": 1797550038,
       "channel": "PortugalGeek",
@@ -27731,6 +27772,32 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "Trata-se de um produto genérico sem marca de referência, com preços de mercado extremamente díspares (de 2,95€ a 24,99€), o que invalida a comparação de valor…",
       "url": "https://www.amazon.es/dp/B0C7C5XWW2"
+    },
+    {
+      "ts": 1797555687,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289351",
+      "produto": "Hocerlu, Pack de 5 pares de meias polares térmicas",
+      "promo": 11.78,
+      "market": 14.99,
+      "disc": 21,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "A marca Hocerlu é um fabricante genérico sem presença em retalhistas independentes em Portugal, pelo que a comparação é feita com outros modelos da mesma marca…",
+      "url": "https://www.amazon.es/dp/B0B5ZLMM5L"
+    },
+    {
+      "ts": 1797555703,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289352",
+      "produto": "Hasbro Marvel Spidey e os Seus Amigos Incríveis - Submarino Golfinho Ciclónico de Miles M…",
+      "promo": 9.64,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado: a evidência de pesquisa não contém nenhum retalhista ou comparador real que venda este modelo específico ao preço de referência de 14,22€; os result…",
+      "url": "https://www.amazon.es/dp/B0DN6QXCHM"
     }
   ],
   "stage1_usage": {
@@ -28168,13 +28235,15 @@
       1797554444.8997333,
       1797554775.7064419,
       1797555064.5184321,
-      1797555079.4356
+      1797555079.4356,
+      1797555687.2593436,
+      1797555697.0662436
     ],
     "gemma-4-31b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797555056,
+      "ts": 1797555684,
       "reason": "erro 432"
     }
   },
@@ -28201,8 +28270,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 21,
-        "evaluated": 10,
+        "seen": 23,
+        "evaluated": 12,
         "published": 6
       }
     },
