@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182671",
-    "descontosAinanas/182672",
-    "descontosAinanas/182673",
     "descontosAinanas/182674",
     "bilbiamtengarsada/288617",
     "bilbiamtengarsada/288618",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/289526",
     "bilbiamtengarsada/289527",
     "descontosAinanas/183259",
-    "descontosAinanas/183260"
+    "descontosAinanas/183260",
+    "bilbiamtengarsada/289528",
+    "descontosAinanas/183261",
+    "descontosAinanas/183262"
   ],
   "alerted_items": {
     "url:portugalgeek.com/PVNfVq": {
@@ -4492,6 +4492,14 @@
     "asin:B0DQLB35SY": {
       "ts": 1797614742,
       "price": 32.41
+    },
+    "asin:B0DTQC3T2C": {
+      "ts": 1797615085,
+      "price": 27.85
+    },
+    "asin:B08285HCYV": {
+      "ts": 1797615089,
+      "price": 17.93
     }
   },
   "evaluated_fingerprints": [
@@ -13103,6 +13111,24 @@
       "ts": 1797614742.0379827,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183260"
+    },
+    {
+      "tokens": [
+        "liebeskind",
+        "lena",
+        "xs",
+        "monogram",
+        "sft",
+        "nap",
+        "porta-cartoes",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 27.85,
+      "ts": 1797615085.6476028,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289528"
     }
   ],
   "pending_verify": {},
@@ -16020,7 +16046,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 485
+      "2026-12-18": 487
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16040,7 +16066,7 @@
       "2026-12-15": 70,
       "2026-12-16": 88,
       "2026-12-17": 103,
-      "2026-12-18": 70
+      "2026-12-18": 72
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -16048,7 +16074,7 @@
       "2026-12-15": 371,
       "2026-12-16": 376,
       "2026-12-17": 322,
-      "2026-12-18": 232
+      "2026-12-18": 233
     },
     "vinted": {
       "2026-12-13": 6,
@@ -16059,13 +16085,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0HGG39HG7": [
-      {
-        "ts": 1797274879,
-        "p": 7.81,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0DC71V3ZD": [
       {
         "ts": 1797274893,
@@ -26960,24 +26979,18 @@
         "p": 32.41,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DTQC3T2C": [
+      {
+        "ts": 1797615085,
+        "p": 27.85,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797609965,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183255",
-      "produto": "Lista genérica de 58 ofertas variadas do canal Descontos AINANAS",
-      "promo": 0.0,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A publicação refere-se a uma compilação de dezenas de ofertas genéricas sem especificar um produto único, impossibilitando a validação de preços ou cálculo de…",
-      "url": "https://s.ort.pt/list/w/AbbVA1vjFnhcjRVaVdkjPw"
-    },
     {
       "ts": 1797611472,
       "channel": "Dezcontos.pt",
@@ -27159,6 +27172,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apresenta apenas uma fonte de mercado externa verificada com o preço de 39,99€, resultando num desconto real inferior a 30% e sem histórico suficiente para val…",
       "url": "https://www.amazon.es/dp/B0DQLB35SY"
+    },
+    {
+      "ts": 1797615085,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289528",
+      "produto": "LIEBESKIND BERLIN Lena XS Monogram Sft Nap Porta-cartões para mulher (1 unidade)",
+      "promo": 27.85,
+      "market": 27.85,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Não existem dados externos suficientes na evidência para verificar o preço de mercado habitual ou confirmar se se trata de um mínimo histórico real.",
+      "url": "https://www.amazon.es/dp/B0DTQC3T2C"
     }
   ],
   "stage1_usage": {
@@ -27402,7 +27428,8 @@
       1797614156.573081,
       1797614463.969826,
       1797614474.3168855,
-      1797614742.0379317
+      1797614742.0379317,
+      1797615085.6475596
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -27437,7 +27464,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797613903,
+      "ts": 1797615065,
       "reason": "erro 432"
     }
   },
@@ -27464,8 +27491,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 198,
-        "evaluated": 160,
+        "seen": 199,
+        "evaluated": 161,
         "published": 53
       }
     },
@@ -27486,7 +27513,7 @@
         "published": 26
       },
       "2026-12-18": {
-        "seen": 137,
+        "seen": 139,
         "evaluated": 58,
         "published": 15
       }
