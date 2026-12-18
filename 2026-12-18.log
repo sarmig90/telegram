@@ -5615,3 +5615,33 @@
 21:20:51 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B09SGTWKWV): descontosAinanas/183313
 21:20:52 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:20:52 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-18 21:25:52 WET (#50391597252) =====
+21:25:52 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:25:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289587 (ASIN=B013BTPZ6K, modelo=gemini-3.1-flash-lite)...
+21:25:56 | INFO | Pesquisa web [tinysearch] 'Hauck Duett 2 Carrinho de passeio para irmãos com alcofa preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [664 hoje, 5358 mês]
+21:25:58 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (181.73 EUR vs mediana 452.3 EUR, -60%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:25:59 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:25:59 | INFO | [PortugalGeek] Sem novas publicações.
+21:25:59 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:26:00 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183314 (ASIN=B0DKF8Y6DN, modelo=gemini-3.1-flash-lite)...
+21:26:22 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [306/900 hoje, 2070 mês]
+21:26:22 | INFO | Pesquisa web [tinysearch] 'Mais uma vez no TOP das mais vendidas Por alguma preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [665 hoje, 5359 mês]
+21:26:22 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:26:22 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:26:29 | INFO | TinyFetch: 3/3 URL(s) lidos -> 1 preço(s) extraído(s) [309/900 hoje, 2073 mês]
+21:26:29 | INFO | Pesquisa web [ddgs] 'Mais uma vez no TOP das mais vendidas Por alguma preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [116 hoje, 680 mês]
+21:26:32 | WARNING | Erro na pesquisa ddgs (Mais uma vez no TOP preço): No results found.
+21:26:41 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Dove Gel de Banho Hidratante 720ml (Pack de 4 unidades) — Não existem dados de retalhistas independentes na evidência para validar o preço de mercado habitual. A confiança é baixa por falta de comparativos externos, apesar do desconto nominal ser elevado.
+21:26:42 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:26:43 | INFO | [Chollometro] Ignorado (já avaliado asin:B00L9YXNUU): chollometro/90893
+21:26:44 | INFO | Pesquisa reviews [tinysearch] 'Hauck Duett 2 Carrinho de passeio duplo review pros cons problemas' -> 10 resultado(s) [666 hoje, 5360 mês]
+21:26:44 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:26:44 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:26:44 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:26:44 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+21:26:44 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+21:26:44 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+21:26:52 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (2 lojas indep., -48%): Hauck Duett 2 Carrinho de passeio duplo (1 unidade)
+21:26:57 | INFO | Amazon EU [B013BTPZ6K]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 181.73 € [312/900 hoje, 2076 mês]
+21:26:58 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (62/200 hoje)): Hauck Duett 2 Carrinho de passeio duplo (1 unidade) (-48% / 167.82 EUR)
