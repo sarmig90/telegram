@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288494",
-    "chollometro/90752",
     "bilbiamtengarsada/288495",
     "bilbiamtengarsada/288496",
     "bilbiamtengarsada/288497",
@@ -2005,7 +2003,9 @@
     "chollometro/90868",
     "bilbiamtengarsada/289432",
     "bilbiamtengarsada/289433",
-    "descontosAinanas/183179"
+    "descontosAinanas/183179",
+    "bilbiamtengarsada/289434",
+    "descontosAinanas/183180"
   ],
   "alerted_items": {
     "asin:B0DQWQJ1MY": {
@@ -2635,6 +2635,10 @@
     "asin:B08Y1T6YDH": {
       "ts": 1797591095,
       "price": 138.08
+    },
+    "asin:B002CB56SG": {
+      "ts": 1797591436,
+      "price": 3.3
     }
   },
   "evaluated_items": {
@@ -2649,10 +2653,6 @@
     "asin:B076JQPY1Z": {
       "ts": 1797511550,
       "price": 6.56
-    },
-    "asin:B0DYV9NTG5": {
-      "ts": 1797504655,
-      "price": 75.6
     },
     "asin:B0DQWQJ1MY": {
       "ts": 1797504956,
@@ -4638,26 +4638,13 @@
     "asin:B0DFWYSYDF": {
       "ts": 1797591074,
       "price": 80.95
+    },
+    "asin:B002CB56SG": {
+      "ts": 1797591350,
+      "price": 3.3
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "corsair",
-        "void",
-        "v2",
-        "auriculares",
-        "gaming",
-        "fios",
-        "brancos"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 75.6,
-      "ts": 1797504655.118643,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289096"
-    },
     {
       "tokens": [
         "braun",
@@ -13512,6 +13499,31 @@
       "ts": 1797591073.3570845,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289433"
+    },
+    {
+      "tokens": [
+        "got2b",
+        "glued",
+        "blasting",
+        "freeze",
+        "laca",
+        "fixacao",
+        "extrema",
+        "72",
+        "300",
+        "ml"
+      ],
+      "codes": [
+        "got2b",
+        "300"
+      ],
+      "strong_codes": [
+        "got2b"
+      ],
+      "price": 3.3,
+      "ts": 1797591350.2943635,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289434"
     }
   ],
   "pending_verify": {},
@@ -13524,7 +13536,8 @@
       1797585143.0144486,
       1797586956.4967048,
       1797587250.424215,
-      1797589340.50143
+      1797589340.50143,
+      1797591399.6490955
     ],
     "gemini-4-hydrogen": [
       1797586101.7089684,
@@ -13598,7 +13611,13 @@
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": []
   },
-  "exhausted_models": {},
+  "exhausted_models": {
+    "gemini-4-hydrogen": {
+      "ts": 1797591355,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    }
+  },
   "alerted_fingerprints": [
     {
       "tokens": [
@@ -16791,6 +16810,31 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289433",
       "produto": "Huepar LS03CG Nível laser verde autonivelante 3D (1 un.)"
+    },
+    {
+      "tokens": [
+        "got2b",
+        "glued",
+        "blasting",
+        "freeze",
+        "laca",
+        "fixacao",
+        "extrema",
+        "300",
+        "ml"
+      ],
+      "codes": [
+        "got2b",
+        "300"
+      ],
+      "strong_codes": [
+        "got2b"
+      ],
+      "price": 3.3,
+      "ts": 1797591436.1056614,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289434",
+      "produto": "Got2b Glued Blasting Freeze Laca de fixação extrema 300 ml"
     }
   ],
   "tg_update_offset": 162590776,
@@ -16825,7 +16869,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 278
+      "2026-12-18": 280
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16853,7 +16897,7 @@
       "2026-12-15": 371,
       "2026-12-16": 376,
       "2026-12-17": 322,
-      "2026-12-18": 116
+      "2026-12-18": 119
     },
     "vinted": {
       "2026-12-13": 6,
@@ -16864,20 +16908,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B01CORQR3A": [
-      {
-        "ts": 1797255665,
-        "p": 14.8,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B07TYZZXSX": [
-      {
-        "ts": 1797255681,
-        "p": 12.19,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0H1WPYRJ4": [
       {
         "ts": 1797255968,
@@ -27757,6 +27787,13 @@
         "p": 138.08,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B002CB56SG": [
+      {
+        "ts": 1797591350,
+        "p": 3.3,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -28073,7 +28110,8 @@
       1797590774.997256,
       1797590786.5351834,
       1797591048.017451,
-      1797591073.3570385
+      1797591073.3570385,
+      1797591350.294323
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -28130,9 +28168,9 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 104,
-        "evaluated": 75,
-        "published": 29
+        "seen": 105,
+        "evaluated": 76,
+        "published": 30
       }
     },
     "descontosainanas": {
@@ -28152,7 +28190,7 @@
         "published": 26
       },
       "2026-12-18": {
-        "seen": 56,
+        "seen": 57,
         "evaluated": 26,
         "published": 10
       }
