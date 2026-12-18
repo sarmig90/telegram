@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182654",
     "descontosAinanas/182655",
     "descontosAinanas/182656",
     "bilbiamtengarsada/288555",
@@ -2005,7 +2004,8 @@
     "chollometro/90876",
     "bilbiamtengarsada/289487",
     "bilbiamtengarsada/289488",
-    "bilbiamtengarsada/289489"
+    "bilbiamtengarsada/289489",
+    "bilbiamtengarsada/289490"
   ],
   "alerted_items": {
     "asin:B08MRV7KF7": {
@@ -4776,6 +4776,10 @@
     "asin:B0GBYZ7LTJ": {
       "ts": 1797600981,
       "price": 10.16
+    },
+    "asin:B0FR9B3J29": {
+      "ts": 1797601261,
+      "price": 50.77
     }
   },
   "evaluated_fingerprints": [
@@ -14175,6 +14179,24 @@
       "ts": 1797600981.0288923,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289489"
+    },
+    {
+      "tokens": [
+        "paw",
+        "patrol",
+        "rocky",
+        "dinossauro",
+        "carro",
+        "brincar",
+        "criancas",
+        "partir"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 50.77,
+      "ts": 1797601261.6470308,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289490"
     }
   ],
   "pending_verify": {},
@@ -17597,7 +17619,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 403
+      "2026-12-18": 404
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17617,7 +17639,7 @@
       "2026-12-15": 70,
       "2026-12-16": 88,
       "2026-12-17": 103,
-      "2026-12-18": 61
+      "2026-12-18": 62
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -17636,20 +17658,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0F2B39TCG": [
-      {
-        "ts": 1797268264,
-        "p": 7.3,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B07KY927NT": [
-      {
-        "ts": 1797268276,
-        "p": 32.72,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "url:prozis.com/26gMZ": [
       {
         "ts": 1797268558,
@@ -28539,24 +28547,18 @@
         "p": 10.16,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FR9B3J29": [
+      {
+        "ts": 1797601261,
+        "p": 50.77,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797597966,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289470",
-      "produto": "LEGO Star Wars Templo Jedi de Tenoo 75358 (1 unidade)",
-      "promo": 21.23,
-      "market": 29.9,
-      "disc": 29,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 21,23 € na Amazon.es é o mais baixo face aos retalhistas nacionais encontrados, representando uma poupança de 18% comparativamente ao pr…",
-      "url": "https://www.amazon.es/dp/B0BDHM27VW"
-    },
     {
       "ts": 1797597992,
       "channel": "Dezcontos.pt",
@@ -28738,6 +28740,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar de o preço promocional ser de 19,99 € face ao preço riscado de 39,99 €, a falta de comparadores ou retalhistas independentes válidos na evidência impede…",
       "url": "https://www.amazon.es/dp/B0FPVL2G3N"
+    },
+    {
+      "ts": 1797601261,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289490",
+      "produto": "Paw Patrol Rocky com Dinossauro (Veículo Dino Rescue / Dino Movie)",
+      "promo": 50.77,
+      "market": 71.13,
+      "disc": 29,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 50,77 € apresenta um desconto de cerca de 29% face ao preço médio de mercado de 71,13 €, aproximando-se do critério de imperdibilidade m…",
+      "url": "https://www.amazon.es/dp/B0FR9B3J29"
     }
   ],
   "stage1_usage": {
@@ -28931,7 +28946,8 @@
       1797600354.1230779,
       1797600452.3446164,
       1797600967.5748858,
-      1797600981.0288444
+      1797600981.0288444,
+      1797601261.6469834
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -28964,7 +28980,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797600054,
+      "ts": 1797601252,
       "reason": "erro 432"
     }
   },
@@ -28991,8 +29007,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 160,
-        "evaluated": 125,
+        "seen": 161,
+        "evaluated": 126,
         "published": 43
       }
     },
