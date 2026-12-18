@@ -3207,3 +3207,36 @@
 12:41:50 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
 12:41:57 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (2 lojas indep., -42%): Álvarez Gómez Bronce Água de Perfume para Homem, 150 ml
 12:41:58 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por openrouter:z-ai/glm-5.3:free (7/45 hoje)): Álvarez Gómez Bronce Água de Perfume para Homem, 150 ml (-42% / 4.45 EUR)
+
+===== RUN 2026-12-18 12:45:55 WET (#50298050583) =====
+12:45:55 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:45:55 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289470 (ASIN=B0BDHM27VW, modelo=gemini-3.5-flash-lite)...
+12:46:00 | INFO | Pesquisa web [tinysearch] 'Star Wars Templo Jedi de Tenoo Conjunto de jogo com preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [375 hoje, 5069 mês]
+12:46:06 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): LEGO Star Wars Templo Jedi de Tenoo 75358 (1 unidade) — O preço promocional de 21,23 € na Amazon.es é o mais baixo face aos retalhistas nacionais encontrados, representando uma poupança de 18% comparativamente ao preço mais económico no mercado (25,79 €). [Bloqueado Python: mediana real 29.90 EUR -> -29%]
+12:46:06 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0BDHM27VW): bilbiamtengarsada/289471
+12:46:07 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289472 (ASIN=B00XLQNP98, modelo=gemini-3.5-flash-lite)...
+12:46:21 | INFO | Pesquisa web [tinysearch] 'Post-it 3M Índices adesivos portáteis em várias cores vivas 137 preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [376 hoje, 5070 mês]
+12:46:21 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+12:46:21 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+12:46:24 | WARNING | Erro na pesquisa ddgs (Post-it 3M Índices adesivos portáteis em várias cores vivas 137 preço Portugal Espanha): No results found.
+12:46:32 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Post-it 3M Índices adesivos portáteis em várias cores vivas, 137 x 64 mm — A oferta apresenta um preço promocional de 3,90€ face a um valor anterior de 10,78€, mas a ausência de retalhistas independentes na evidência impede a validação rigorosa de mercado.
+12:46:32 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289473 (ASIN=B0GXHRRX5S, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:46:35 | INFO | Pesquisa web [tinysearch] 'MAXYOYO Pufe em forma de abóbora Assento com enchimento para preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [377 hoje, 5071 mês]
+12:46:37 | INFO | Pesquisa web [tinysearch] 'MAXYOYO Pufe em forma de abóbora Assento com preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [378 hoje, 5072 mês]
+12:46:42 | INFO | Pesquisa web [ddgs] 'MAXYOYO Pufe em forma de abóbora Assento com enchimento para preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [50 hoje, 614 mês]
+12:46:45 | INFO | Pesquisa web [ddgs] 'MAXYOYO Pufe em forma de abóbora Assento com preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [51 hoje, 615 mês]
+12:46:48 | INFO | Pesquisa web [ddgs] 'MAXYOYO Pufe em forma de preço' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [52 hoje, 616 mês]
+12:46:48 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+12:46:56 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (101.38 EUR vs mediana 153.77 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:46:57 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:46:57 | INFO | [PortugalGeek] Sem novas publicações.
+12:46:57 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:46:57 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FPGS6543): descontosAinanas/183217
+12:46:58 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:46:58 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90874
+12:46:59 | INFO | Pesquisa reviews [tinysearch] 'MAXYOYO Pufe em forma de abóbora 105 cm review pros cons problemas' -> 10 resultado(s) [379 hoje, 5073 mês]
+12:46:59 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:46:59 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+12:46:59 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+12:46:59 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+12:47:04 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): MAXYOYO Pufe abóbora 105 cm cinzento-escuro, 1 unidade — Os preços de mercado citados (MaisCasa 145 € e Biano 162,54 €) não correspondem a nenhum produto MAXYOYO presente na evidência_pesquisa, que apenas mostra pufes diferentes de outras marcas; a comparação é inválida. Sem retalhistas independentes válidos para o mesmo modelo nem histórico Amazon verificado, o desconto de 34% não é confirmável.
