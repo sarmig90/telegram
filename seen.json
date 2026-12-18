@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288606",
     "bilbiamtengarsada/288607",
     "bilbiamtengarsada/288608",
     "descontosAinanas/182668",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/289515",
     "chollometro/90882",
     "bilbiamtengarsada/289516",
-    "bilbiamtengarsada/289517"
+    "bilbiamtengarsada/289517",
+    "bilbiamtengarsada/289518"
   ],
   "alerted_items": {
     "asin:B0CB6V8ZPT": {
@@ -4608,6 +4608,10 @@
     },
     "asin:B0G27DL7DH": {
       "ts": 1797612657
+    },
+    "asin:B0BT27132F": {
+      "ts": 1797612952,
+      "price": 4.07
     }
   },
   "evaluated_fingerprints": [
@@ -13532,6 +13536,30 @@
       "ts": 1797612656.5893826,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289516"
+    },
+    {
+      "tokens": [
+        "polisport",
+        "r1000",
+        "bidao",
+        "ciclismo",
+        "bpa",
+        "transparente",
+        "1000",
+        "ml"
+      ],
+      "codes": [
+        "r1000",
+        "1000"
+      ],
+      "strong_codes": [
+        "r1000",
+        "1000"
+      ],
+      "price": 4.07,
+      "ts": 1797612952.1668386,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289518"
     }
   ],
   "pending_verify": {},
@@ -16620,7 +16648,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 466
+      "2026-12-18": 467
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16659,13 +16687,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B09WMTP7VP": [
-      {
-        "ts": 1797273057,
-        "p": 10.12,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B01AC8520M": [
       {
         "ts": 1797273336,
@@ -27565,24 +27586,18 @@
         "p": 17.79,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0BT27132F": [
+      {
+        "ts": 1797612952,
+        "p": 4.07,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797605217,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183237",
-      "produto": "Pack de 3 latas de mexilhões em escabeche Cuca (10/14 peças)",
-      "promo": 16.65,
-      "market": 23.45,
-      "disc": 29,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Não existem retalhistas independentes suficientes na evidência para validar o preço de mercado deste produto específico da marca Cuca.",
-      "url": "https://www.amazon.es/dp/B09TBGQK8K"
-    },
     {
       "ts": 1797605262,
       "channel": "Descontos AINANAS",
@@ -27764,6 +27779,19 @@
       "stage": "2.ª auditoria",
       "reason": "A evidência mostra que a Boardriders, retalhista oficial independente, vende o mesmo modelo atualmente a 17,50 €, abaixo do preço 'promocional' de 17,79 € da A…",
       "url": "https://www.amazon.es/dp/B0C8YWNY86"
+    },
+    {
+      "ts": 1797612952,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289518",
+      "produto": "Polisport R1000 | Bidão de ciclismo sem BPA, transparente, 1000 ml",
+      "promo": 4.07,
+      "market": 4.99,
+      "disc": 18,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O bidão Polisport R1000 de 1000ml encontra-se a 4,07 € na Amazon.es face aos 4,99 € praticados na Bikeinn, representando um desconto real de 18% (abaixo do lim…",
+      "url": "https://www.amazon.es/dp/B0BT27132F"
     }
   ],
   "stage1_usage": {
@@ -27998,7 +28026,8 @@
       1797612098.6310167,
       1797612107.4818203,
       1797612354.4734433,
-      1797612656.5893395
+      1797612656.5893395,
+      1797612952.1667955
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -28058,8 +28087,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 188,
-        "evaluated": 150,
+        "seen": 189,
+        "evaluated": 151,
         "published": 51
       }
     },
