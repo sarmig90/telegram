@@ -4431,3 +4431,27 @@
 18:01:39 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0DQWVRZFK): descontosAinanas/183267
 18:01:44 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:01:44 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-18 18:05:37 WET (#50356515357) =====
+18:05:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:05:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289535 (ASIN=B096KQMYB5, modelo=gemini-3.5-flash-lite)...
+18:05:42 | INFO | Pesquisa web [tinysearch] 'Skechers Uno Shimmer Away Sapatilhas casuais para mulher preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [498 hoje, 5192 mês]
+18:05:51 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (40.36 EUR vs mediana 64.95 EUR, -38%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:05:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289536 (ASIN=B0HFG711HZ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:06:13 | INFO | TinyFetch: 2/3 URL(s) lidos -> 2 preço(s) extraído(s) [239/900 hoje, 2003 mês]
+18:06:13 | INFO | Pesquisa web [tinysearch] 'WSeltrium Grinalda luminosa de 5 m com 50 luzes LED preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [499 hoje, 5193 mês]
+18:06:20 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (4.06 EUR vs mediana 12.7 EUR, -68%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:06:22 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:06:22 | INFO | [PortugalGeek] Sem novas publicações.
+18:06:22 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:06:22 | INFO | [Descontos AINANAS] Sem novas publicações.
+18:06:25 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:06:25 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90884
+18:06:26 | INFO | Pesquisa reviews [tinysearch] 'Skechers Uno Shimmer Away sapatilhas casuais para mulher review pros cons problemas' -> 10 resultado(s) [500 hoje, 5194 mês]
+18:06:27 | INFO | Pesquisa reviews [tinysearch] 'WSeltrium, grinalda luminosa de fita LED de 5 review pros cons problemas' -> 10 resultado(s) [501 hoje, 5195 mês]
+18:06:27 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:06:27 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:06:27 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:06:27 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+18:06:43 | INFO | [Dezcontos.pt] Ignorado antes do Telegram (duplicado de produto 'Skechers Uno - Shimmer Away Trainers Mulher (1 par)' (PortugalGeek)): Skechers Uno Shimmer Away, sapatilhas de mulher (1 par)
+18:06:43 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): WSeltrium, grinalda luminosa LED de 5 m com 50 luzes (1 unidade) — Os preços de mercado apresentados são de produtos equivalentes de outras marcas, não do mesmo modelo WSeltrium, e a evidência de reviews não contém qualquer análise deste produto. Falta o mínimo de 2 retalhistas independentes válidos para o mesmo produto e não há histórico Amazon verificado, pelo que o desconto de 68% alegado não é comprovável.
