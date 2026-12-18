@@ -1,3 +1,4 @@
+import base64
 import html
 import io
 import json
@@ -5,12 +6,14 @@ import logging
 import os
 import random
 import re
+import statistics
 import sys
 import time
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote_plus
 
 import requests
 from PIL import Image, ImageEnhance
@@ -40,14 +43,26 @@ AI_GEMINI_MODEL = (os.getenv("AI_GEMINI_MODEL") or "").strip()
 AI_GROQ_MODEL = (os.getenv("AI_GROQ_MODEL") or "").strip()
 
 STATE_FILE = Path(os.getenv("STATE_FILE") or "wardrobe_state.json")
-MAX_RELIST_PER_DAY = int(os.getenv("MAX_RELIST_PER_DAY") or "3")
+# Se MAX_RELIST_PER_DAY estiver vazio, aplica cadência dinâmica (Seg-Qui: 2, Sáb: 3, Sex/Dom: 4, Salários: +1)
+MAX_RELIST_ENV = (os.getenv("MAX_RELIST_PER_DAY") or "").strip()
 MAX_BUNDLES_PER_DAY = int(os.getenv("MAX_BUNDLES_PER_DAY") or "2")
+MAX_VISION_AUDITS_PER_RUN = int(os.getenv("MAX_VISION_AUDITS_PER_RUN") or "5")
+MAX_BENCHMARKS_PER_DAY = int(os.getenv("MAX_BENCHMARKS_PER_DAY") or "1")
+
 MAX_AI_DISCOUNT_PCT = float(os.getenv("MAX_AI_DISCOUNT_PCT") or "0.50")
+MAX_BENCHMARK_DISCOUNT_PCT = 0.60
 ABSOLUTE_MIN_FLOOR = float(os.getenv("ABSOLUTE_MIN_FLOOR") or "2.0")
 CIRCUIT_BREAKER_DROP_RATIO = 0.50
 RELIST_MATCH_THRESHOLD = 0.72
 
-# Por defeito NÃO troca a ordem das fotos (evita pôr as costas da peça como capa)
+# Escalões psicológicos / filtros de preço da Vinted
+VINTED_PRICE_BRACKETS = (5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 75.0, 100.0)
+
+# Critérios de corte para artigos "zombie" (stock morto)
+ZOMBIE_MIN_DAYS = 30
+ZOMBIE_MIN_CYCLES = 3
+
+# Por defeito NÃO troca a ordem das fotos (só troca se a Visão IA confirmar que a Foto 2 é a frente)
 SWAP_COVER_ENABLED = (os.getenv("SWAP_COVER_ENABLED") or "false").lower() == "true"
 
 DRY_RUN = (os.getenv("DRY_RUN") or "false").lower() == "true"
@@ -69,7 +84,6 @@ ARCHIVE_AVAILABLE = True
 DETAIL_FETCH_BLOCKED = False
 
 # Parâmetros determinísticos por estratégia decidida pela IA
-# Otimizado para liquidez rápida preservando margem (oferta privada antes de corte público)
 STRATEGY_CONFIG: dict[str, dict[str, Any]] = {
     "aggressive": {
         "offer_pct": 0.12,
@@ -114,7 +128,7 @@ STRATEGY_CONFIG: dict[str, dict[str, Any]] = {
 
 
 # =============================================================================
-# 1. PERSISTÊNCIA EM JSON
+# 1. PERSISTÊNCIA EM JSON E UTILITÁRIOS DE PREÇO / CALENDÁRIO
 # =============================================================================
 def now_utc() -> datetime:
     return datetime.now(timezone.utc)
@@ -133,18 +147,21 @@ def parse_iso(value: str | None) -> datetime | None:
 
 def load_state() -> dict[str, Any]:
     if STATE_FILE.exists():
-        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        data.setdefault("pinned_sheet_message_id", None)
+        return data
     return {
         "last_update_id": 0,
         "next_internal_id": 1,
         "last_sync_at": None,
+        "pinned_sheet_message_id": None,
         "items": {},
         "action_log": [],
     }
 
 
 def save_state(state: dict[str, Any]) -> None:
-    state["action_log"] = state.get("action_log", [])[-300:]
+    state["action_log"] = state.get("action_log", [])[-500:]
     tmp = STATE_FILE.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
     tmp.replace(STATE_FILE)
@@ -177,8 +194,79 @@ def round_vinted_price(value: float) -> float:
     return float(round(value))
 
 
+def snap_to_price_bracket(suggested: float, min_price: float) -> float:
+    """
+    Alinha preços 1 € a 2 € acima de um escalão de filtro da Vinted (10 €, 15 €, 20 €, etc.)
+    diretamente com esse teto, desde que não viole o chão mínimo.
+    """
+    rounded = round_vinted_price(max(min_price, suggested))
+    for bracket in VINTED_PRICE_BRACKETS:
+        if bracket < min_price:
+            continue
+        delta = rounded - bracket
+        if 0.0 < delta <= 2.0:
+            return bracket
+    return rounded
+
+
+def get_season_context(dt: datetime | None = None) -> str:
+    """Contexto sazonal para Portugal (ajusta urgência da IA em peças de estação)."""
+    dt = dt or now_utc()
+    m = dt.month
+    months_pt = {
+        1: "Janeiro", 2: "Fevereiro", 3: "Março", 4: "Abril",
+        5: "Maio", 6: "Junho", 7: "Julho", 8: "Agosto",
+        9: "Setembro", 10: "Outubro", 11: "Novembro", 12: "Dezembro",
+    }
+    if m in (12, 1):
+        season = "Inverno (pico de procura para casacos/malhas; peças de verão com procura baixa)"
+    elif m == 2:
+        season = "Fim de Inverno (urgente escoar casacos/malhas antes da primavera; usar aggressive em roupa pesada)"
+    elif m in (3, 4, 5):
+        season = "Primavera (alta procura para meia-estação/calçado; roupa de inverno deve ser liquidada)"
+    elif m in (6, 7):
+        season = "Verão (pico de procura para roupa leve/calções/vestidos)"
+    elif m == 8:
+        season = "Fim de Verão (escoar roupa leve rapidamente; começa procura para regresso às aulas/outono)"
+    else:
+        season = "Outono (alta procura para casacos, blazers, botas e camadas)"
+    return f"{months_pt[m]} {dt.year} — {season}"
+
+
+def get_dynamic_relist_limit(dt: datetime | None = None) -> tuple[int, str]:
+    """
+    Cadência adaptativa de republicações:
+    - Seg–Qui: 2/dia (conserva stock para os picos)
+    - Sáb: 3/dia
+    - Sex e Dom: 4/dia (picos de tráfego)
+    - Dias de salários (25–31 e 1–5): +1 (máx. 5/dia)
+    """
+    if MAX_RELIST_ENV:
+        return int(MAX_RELIST_ENV), "fixo via variável"
+
+    dt = dt or now_utc()
+    wd = dt.weekday()  # 0=Seg .. 6=Dom
+    if wd in (4, 6):  # Sex ou Dom
+        base, label = 4, "pico (Sex/Dom)"
+    elif wd == 5:  # Sáb
+        base, label = 3, "fim de semana"
+    else:
+        base, label = 2, "dia útil"
+
+    is_payday = dt.day >= 25 or dt.day <= 5
+    if is_payday:
+        base = min(5, base + 1)
+        label += " + salários"
+    return base, label
+
+
+def is_peak_day(dt: datetime | None = None) -> bool:
+    dt = dt or now_utc()
+    return dt.weekday() in (4, 5, 6) or dt.day >= 25 or dt.day <= 5
+
+
 # =============================================================================
-# 2. CLIENTE TELEGRAM (MENSAGENS, ÁLBUNS, FILE_ID E GETUPDATES)
+# 2. CLIENTE TELEGRAM (MENSAGENS, ÁLBUNS, FILE_ID, PIN E GETUPDATES)
 # =============================================================================
 def tg_post(
     method: str,
@@ -245,6 +333,7 @@ def send_message(
     chat_id: int = CHAT_ID,
     reply_markup: dict[str, Any] | None = None,
     disable_preview: bool = True,
+    disable_notification: bool = False,
 ) -> dict[str, Any]:
     if DRY_RUN:
         log.info("[DRY_RUN] sendMessage -> %s", text[:220].replace("\n", " "))
@@ -254,6 +343,7 @@ def send_message(
         "text": text[:4096],
         "parse_mode": "HTML",
         "disable_web_page_preview": disable_preview,
+        "disable_notification": disable_notification,
     }
     if reply_markup:
         payload["reply_markup"] = reply_markup
@@ -273,9 +363,9 @@ def send_long_message(lines: list[str], header: str = "") -> None:
         send_message(chunk)
 
 
-def edit_message_text(chat_id: int, message_id: int, text: str) -> None:
+def edit_message_text(chat_id: int, message_id: int, text: str) -> bool:
     if DRY_RUN:
-        return
+        return True
     try:
         tg_post(
             "editMessageText",
@@ -287,8 +377,28 @@ def edit_message_text(chat_id: int, message_id: int, text: str) -> None:
                 "disable_web_page_preview": True,
             },
         )
+        return True
     except Exception as exc:
-        log.debug("Falha não crítica em editMessageText: %s", exc)
+        if "message is not modified" in str(exc).lower():
+            return True
+        log.debug("Falha em editMessageText (%s): %s", message_id, exc)
+        return False
+
+
+def pin_message_silent(chat_id: int, message_id: int) -> None:
+    if DRY_RUN:
+        return
+    try:
+        tg_post(
+            "pinChatMessage",
+            {
+                "chat_id": chat_id,
+                "message_id": message_id,
+                "disable_notification": True,
+            },
+        )
+    except Exception as exc:
+        log.debug("Não foi possível afixar mensagem %s: %s", message_id, exc)
 
 
 def answer_callback_silent(callback_query_id: str, text: str) -> None:
@@ -303,12 +413,12 @@ def answer_callback_silent(callback_query_id: str, text: str) -> None:
         pass
 
 
-def normalize_to_jpeg(raw_bytes: bytes) -> bytes:
+def normalize_to_jpeg(raw_bytes: bytes, max_dim: int = 2048, quality: int = 90) -> bytes:
     with Image.open(io.BytesIO(raw_bytes)) as img:
         rgb = img.convert("RGB")
-        rgb.thumbnail((2048, 2048))
+        rgb.thumbnail((max_dim, max_dim))
         out = io.BytesIO()
-        rgb.save(out, format="JPEG", quality=90, optimize=True)
+        rgb.save(out, format="JPEG", quality=quality, optimize=True)
         return out.getvalue()
 
 
@@ -345,7 +455,7 @@ def archive_photos_to_telegram(
                 if "429" in msg and attempt == 0:
                     m = re.search(r"retry after (\d+)", msg, re.IGNORECASE)
                     wait_s = min(int(m.group(1)) + 2, 45) if m else 30
-                    log.info("Rate limit Telegram (429); a aguardar %ds antes de repetir...", wait_s)
+                    log.info("Rate limit Telegram (429); a aguardar %ds...", wait_s)
                     time.sleep(wait_s)
                     continue
                 log.warning(
@@ -399,8 +509,11 @@ def send_processed_album(images_bytes: list[bytes], chat_id: int = CHAT_ID) -> N
 
 
 # =============================================================================
-# 3. CLIENTE IA (GEMINI → GROQ → OPENROUTER) — PREÇOS, LOTES E TEXTOS SEO
+# 3. CLIENTE IA MULTIMODAL (GEMINI → GROQ → OPENROUTER)
 # =============================================================================
+_GEMINI_MODELS_CACHE: list[str] | None = None
+
+
 def extract_json_payload(raw_text: str) -> Any:
     cleaned = raw_text.strip()
     fence = re.search(r"```(?:json)?\s*([\s\S]*?)```", cleaned)
@@ -424,22 +537,30 @@ def extract_json_payload(raw_text: str) -> Any:
         raise ValueError(f"JSON inválido devolvido pela IA: {raw_text[:250]}")
 
 
-def discover_gemini_model() -> str:
+def discover_gemini_models() -> list[str]:
+    global _GEMINI_MODELS_CACHE
     if AI_GEMINI_MODEL:
-        return AI_GEMINI_MODEL
+        return [AI_GEMINI_MODEL]
+    if _GEMINI_MODELS_CACHE is not None:
+        return _GEMINI_MODELS_CACHE
+
     url = "https://generativelanguage.googleapis.com/v1beta/models"
     resp = requests.get(url, params={"key": GEMINI_API_KEY}, timeout=20)
     resp.raise_for_status()
     models = resp.json().get("models", [])
     preferred: list[str] = []
     fallback: list[str] = []
+
     for m in models:
         name = m.get("name", "").replace("models/", "")
         methods = m.get("supportedGenerationMethods", [])
         if "generateContent" not in methods:
             continue
         low = name.lower()
-        if any(bad in low for bad in ("tts", "image", "audio", "embedding", "vision", "veo", "aqa")):
+        if any(
+            bad in low
+            for bad in ("tts", "image", "audio", "embedding", "veo", "aqa", "omni", "robotics", "computer")
+        ):
             continue
         if "gemini" in low and "flash" in low:
             preferred.append(name)
@@ -451,33 +572,53 @@ def discover_gemini_model() -> str:
         is_lite = 0 if "lite" in name else 1
         return (is_stable, is_lite, name)
 
-    pool = preferred or fallback
-    if not pool:
-        return "gemini-2.5-flash"
-    pool.sort(key=score_model, reverse=True)
-    return pool[0]
+    preferred.sort(key=score_model, reverse=True)
+    fallback.sort(key=score_model, reverse=True)
+    ordered = (preferred + fallback)[:3] or ["gemini-2.5-flash"]
+    _GEMINI_MODELS_CACHE = ordered
+    return ordered
 
 
-def call_gemini(prompt: str) -> str:
-    model = discover_gemini_model()
-    log.info("A consultar Gemini (%s)...", model)
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.25,
-            "responseMimeType": "application/json",
-        },
-    }
-    resp = requests.post(url, params={"key": GEMINI_API_KEY}, json=payload, timeout=90)
-    resp.raise_for_status()
-    data = resp.json()
-    parts = data["candidates"][0]["content"]["parts"]
-    return "".join(p.get("text", "") for p in parts)
+def call_gemini(prompt: str, images_bytes: list[bytes] | None = None) -> str:
+    models = discover_gemini_models()
+    last_exc: Exception | None = None
+    parts_payload: list[dict[str, Any]] = [{"text": prompt}]
+    if images_bytes:
+        for img_b in images_bytes[:2]:
+            small = normalize_to_jpeg(img_b, max_dim=768, quality=80)
+            parts_payload.append(
+                {
+                    "inline_data": {
+                        "mime_type": "image/jpeg",
+                        "data": base64.b64encode(small).decode("ascii"),
+                    }
+                }
+            )
+
+    for model in models:
+        try:
+            log.info("A consultar Gemini (%s%s)...", model, " + visão" if images_bytes else "")
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+            payload = {
+                "contents": [{"parts": parts_payload}],
+                "generationConfig": {
+                    "temperature": 0.25,
+                    "responseMimeType": "application/json",
+                },
+            }
+            resp = requests.post(url, params={"key": GEMINI_API_KEY}, json=payload, timeout=90)
+            resp.raise_for_status()
+            data = resp.json()
+            parts = data["candidates"][0]["content"]["parts"]
+            return "".join(p.get("text", "") for p in parts)
+        except Exception as exc:
+            last_exc = exc
+            log.warning("Gemini (%s) falhou: %s", model, exc)
+    raise RuntimeError(f"Todos os modelos Gemini falharam: {last_exc}")
 
 
-def discover_groq_model() -> str:
-    if AI_GROQ_MODEL:
+def discover_groq_model(vision: bool = False) -> str | None:
+    if not vision and AI_GROQ_MODEL:
         return AI_GROQ_MODEL
     resp = requests.get(
         "https://api.groq.com/openai/v1/models",
@@ -486,6 +627,18 @@ def discover_groq_model() -> str:
     )
     resp.raise_for_status()
     ids = [m["id"] for m in resp.json().get("data", []) if m.get("active", True)]
+    if vision:
+        v_matches = [
+            i
+            for i in ids
+            if any(k in i.lower() for k in ("llama-4", "scout", "maverick", "vision", "vl"))
+            and not any(b in i.lower() for b in ("whisper", "guard", "tts", "audio"))
+        ]
+        if v_matches:
+            v_matches.sort(reverse=True)
+            return v_matches[0]
+        return None
+
     for pref in ("qwen", "llama-3.3-70b", "llama-3.1-70b", "llama"):
         matches = [
             i
@@ -499,35 +652,63 @@ def discover_groq_model() -> str:
     return "llama-3.3-70b-versatile"
 
 
-def call_groq(prompt: str) -> str:
-    model = discover_groq_model()
-    log.info("A consultar Groq (%s)...", model)
+def call_groq(prompt: str, images_bytes: list[bytes] | None = None) -> str:
+    model = discover_groq_model(vision=bool(images_bytes))
+    if not model:
+        raise RuntimeError("Sem modelo de visão ativo na Groq.")
+    log.info("A consultar Groq (%s%s)...", model, " + visão" if images_bytes else "")
+
+    if images_bytes:
+        user_content: Any = [{"type": "text", "text": prompt}]
+        for img_b in images_bytes[:2]:
+            small = normalize_to_jpeg(img_b, max_dim=768, quality=80)
+            b64 = base64.b64encode(small).decode("ascii")
+            user_content.append(
+                {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}
+            )
+    else:
+        user_content = prompt
+
+    body: dict[str, Any] = {
+        "model": model,
+        "temperature": 0.25,
+        "messages": [
+            {
+                "role": "system",
+                "content": "És um especialista em revenda na Vinted (Portugal/Espanha/França). Respondes apenas em JSON válido.",
+            },
+            {"role": "user", "content": user_content},
+        ],
+    }
+    if not images_bytes:
+        body["response_format"] = {"type": "json_object"}
+
     resp = requests.post(
         "https://api.groq.com/openai/v1/chat/completions",
         headers={
             "Authorization": f"Bearer {GROQ_API_KEY}",
             "Content-Type": "application/json",
         },
-        json={
-            "model": model,
-            "temperature": 0.25,
-            "response_format": {"type": "json_object"},
-            "messages": [
-                {
-                    "role": "system",
-                    "content": "És um especialista em revenda na Vinted (Portugal/Espanha/França). Respondes apenas em JSON válido.",
-                },
-                {"role": "user", "content": prompt},
-            ],
-        },
+        json=body,
         timeout=90,
     )
     resp.raise_for_status()
     return resp.json()["choices"][0]["message"]["content"]
 
 
-def call_openrouter(prompt: str) -> str:
-    log.info("A consultar OpenRouter (openrouter/free)...")
+def call_openrouter(prompt: str, images_bytes: list[bytes] | None = None) -> str:
+    log.info("A consultar OpenRouter (openrouter/free%s)...", " + visão" if images_bytes else "")
+    if images_bytes:
+        user_content: Any = [{"type": "text", "text": prompt}]
+        for img_b in images_bytes[:2]:
+            small = normalize_to_jpeg(img_b, max_dim=768, quality=80)
+            b64 = base64.b64encode(small).decode("ascii")
+            user_content.append(
+                {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}
+            )
+    else:
+        user_content = prompt
+
     resp = requests.post(
         "https://openrouter.ai/api/v1/chat/completions",
         headers={
@@ -542,7 +723,7 @@ def call_openrouter(prompt: str) -> str:
                     "role": "system",
                     "content": "És um especialista em revenda na Vinted. Respondes apenas em JSON válido sem texto adicional.",
                 },
-                {"role": "user", "content": prompt},
+                {"role": "user", "content": user_content},
             ],
         },
         timeout=90,
@@ -551,7 +732,9 @@ def call_openrouter(prompt: str) -> str:
     return resp.json()["choices"][0]["message"]["content"]
 
 
-def invoke_ai_json(prompt: str) -> tuple[Any | None, str]:
+def invoke_ai_json(
+    prompt: str, images_bytes: list[bytes] | None = None
+) -> tuple[Any | None, str]:
     providers = []
     if GEMINI_API_KEY:
         providers.append(("gemini", call_gemini))
@@ -562,17 +745,133 @@ def invoke_ai_json(prompt: str) -> tuple[Any | None, str]:
 
     for pname, fn in providers:
         try:
-            raw = fn(prompt)
+            raw = fn(prompt, images_bytes=images_bytes)
             return extract_json_payload(raw), pname
         except Exception as exc:
             log.warning("Fornecedor IA '%s' falhou: %s", pname, exc)
     return None, "fallback"
 
 
+# =============================================================================
+# 4. AUDITORIA VISUAL + LEITURA DE ETIQUETAS (VISÃO IA)
+# =============================================================================
+def audit_item_vision(item: dict[str, Any]) -> bool:
+    """
+    Analisa as primeiras 1-2 fotos do artigo (uma única vez) para:
+    - Ler marca/tamanho/cor visíveis na peça ou etiqueta (enriquece SEO)
+    - Detetar problemas objetivos na foto de capa (ex.: fundo distrativo, costas como capa)
+    """
+    if item.get("vision_audit") is not None:
+        return False
+    file_ids = item.get("photo_file_ids") or []
+    if not file_ids:
+        return False
+
+    imgs: list[bytes] = []
+    for fid in file_ids[:2]:
+        b = download_photo_from_telegram(fid)
+        if b:
+            imgs.append(b)
+    if not imgs:
+        return False
+
+    prompt = (
+        "Analisa estas fotos (Foto 1 = capa atual; Foto 2 = segunda foto, se existir) de um artigo à venda na Vinted.\n"
+        f"Título atual: {item.get('title')!r}\n"
+        f"Dados já conhecidos: marca={item.get('brand')!r}, tamanho={item.get('size')!r}, cor={item.get('color')!r}\n\n"
+        "Devolve APENAS JSON válido:\n"
+        "{\n"
+        '  "detected_brand": "marca lida na etiqueta/logótipo ou string vazia se não for clara",\n'
+        '  "detected_size": "tamanho lido na etiqueta ou string vazia",\n'
+        '  "detected_color": "cor principal em português (ex.: Rosa velho, Azul marinho) ou vazio",\n'
+        '  "detected_category": "tipo de peça específico em português (ex.: Blazer estruturado, Sapatilhas) ou vazio",\n'
+        '  "cover_quality": "good ou improve",\n'
+        '  "cover_tip": "se improve, 1 conselho concreto e curto (máx. 14 palavras, ex.: retirar tomada do fundo / usar luz natural); se good, vazio",\n'
+        '  "better_cover_photo": 1 ou 2 (2 apenas se a Foto 1 mostrar as costas/etiqueta e a Foto 2 mostrar claramente a frente da peça)\n'
+        "}\n"
+        "Não inventes marca nem tamanho se não estiverem legíveis."
+    )
+
+    parsed, pname = invoke_ai_json(prompt, images_bytes=imgs)
+    if not isinstance(parsed, dict):
+        return False
+
+    brand = str(parsed.get("detected_brand") or "").strip()
+    size = str(parsed.get("detected_size") or "").strip()
+    color = str(parsed.get("detected_color") or "").strip()
+    category = str(parsed.get("detected_category") or "").strip()
+    quality = str(parsed.get("cover_quality") or "good").lower().strip()
+    tip = str(parsed.get("cover_tip") or "").strip()[:140]
+    try:
+        better_idx = int(parsed.get("better_cover_photo") or 1)
+    except (ValueError, TypeError):
+        better_idx = 1
+    if better_idx not in (1, 2) or len(imgs) < 2:
+        better_idx = 1
+
+    if brand and not item.get("brand"):
+        item["brand"] = brand
+    if size and not item.get("size"):
+        item["size"] = size
+    if color and not item.get("color"):
+        item["color"] = color
+    if category and not item.get("category"):
+        item["category"] = category
+
+    item["vision_audit"] = {
+        "source": pname,
+        "quality": quality if quality in ("good", "improve") else "good",
+        "tip": tip,
+        "better_cover_photo": better_idx,
+        "audited_at": iso_now(),
+    }
+    log.info(
+        "Auditoria visual (%s) #%s: marca=%r | cor=%r | capa=%s | melhor_foto=%d",
+        pname,
+        item.get("internal_id"),
+        item.get("brand"),
+        item.get("color"),
+        quality,
+        better_idx,
+    )
+    return True
+
+
+def run_vision_audits(state: dict[str, Any]) -> int:
+    """Executa auditoria visual em até MAX_VISION_AUDITS_PER_RUN artigos sem auditoria."""
+    if DRY_RUN:
+        return 0
+    pending = [
+        it
+        for it in state["items"].values()
+        if it["status"] == "ACTIVE"
+        and it.get("vision_audit") is None
+        and it.get("photo_file_ids")
+    ]
+    pending.sort(
+        key=lambda x: (
+            0 if not x.get("brand") else 1,
+            int(x.get("favourites", 0)),
+            -float(x.get("current_price", 0)),
+        )
+    )
+    done = 0
+    for it in pending[:MAX_VISION_AUDITS_PER_RUN]:
+        if audit_item_vision(it):
+            done += 1
+    return done
+
+
+# =============================================================================
+# 5. PRECIFICAÇÃO IA, LOTES IA E BENCHMARK CIRÚRGICO DE MERCADO
+# =============================================================================
 def apply_price_guardrails(
-    initial_price: float, current_price: float, raw_min: float
+    initial_price: float,
+    current_price: float,
+    raw_min: float,
+    max_discount_pct: float = MAX_AI_DISCOUNT_PCT,
 ) -> float:
-    floor_by_pct = initial_price * (1.0 - MAX_AI_DISCOUNT_PCT)
+    floor_by_pct = initial_price * (1.0 - max_discount_pct)
     hard_floor = max(ABSOLUTE_MIN_FLOOR, floor_by_pct)
     if current_price <= ABSOLUTE_MIN_FLOOR:
         return round_vinted_price(current_price)
@@ -603,6 +902,7 @@ def ai_price_items(state: dict[str, Any], target_ids: list[str]) -> list[str]:
         return []
 
     items_map = state["items"]
+    season_ctx = get_season_context()
     payload_items = []
     for iid in target_ids:
         it = items_map[iid]
@@ -613,6 +913,8 @@ def ai_price_items(state: dict[str, Any], target_ids: list[str]) -> list[str]:
                 "brand": it.get("brand") or "",
                 "size": it.get("size") or "",
                 "condition": it.get("condition") or "",
+                "color": it.get("color") or "",
+                "category": it.get("category") or "",
                 "description": (it.get("description") or "")[:300],
                 "current_price_eur": float(it["current_price"]),
                 "initial_price_eur": float(it.get("initial_price") or it["current_price"]),
@@ -627,14 +929,15 @@ def ai_price_items(state: dict[str, Any], target_ids: list[str]) -> list[str]:
         batch = payload_items[start : start + 25]
         batch_prompt = (
             "Analisa estes artigos de um armário na Vinted (mercados PT/ES/FR/IT/BE/NL) cujo objetivo é "
-            "maximizar o escoamento de stock parado o mais rápido possível ao melhor preço possível.\n\n"
+            "despachar stock o mais rápido possível ao melhor preço possível.\n"
+            f"Contexto sazonal atual: {season_ctx}.\n\n"
             "Para CADA artigo, define:\n"
             "1. `min_price`: preço mínimo aceitável em EUR (número). Regras de mercado:\n"
-            "   - Fast-fashion/básicos/baixo valor (<=12€): margem mais agressiva (-30% a -45%, chão >=2€).\n"
-            "   - Marcas intermédias, calçado ou casacos (13€ a 35€): equilibrado (-20% a -35%).\n"
-            "   - Artigos novos com etiqueta, eletrónica ou marcas de gama alta (>35€) ou muitos favoritos: conservador (-15% a -25%).\n"
+            "   - Fast-fashion/básicos/baixo valor (<=12€) ou fim de estação: mais agressivo (-30% a -45%, chão >=2€).\n"
+            "   - Marcas intermédias, calçado ou casacos na estação certa (13€ a 35€): equilibrado (-20% a -35%).\n"
+            "   - Artigos novos com etiqueta, eletrónica, marcas gama alta (>35€) ou muitos favoritos: conservador (-15% a -25%).\n"
             f"   - Nunca baixar mais de {int(MAX_AI_DISCOUNT_PCT * 100)}% do preço inicial nem abaixo de {ABSOLUTE_MIN_FLOOR:.0f}€.\n"
-            "2. `strategy`: exatamente um de `aggressive`, `balanced`, `hold`.\n"
+            "2. `strategy`: exatamente um de `aggressive`, `balanced`, `hold` (considera a sazonalidade).\n"
             "3. `reason`: explicação objetiva em português de Portugal com máximo de 12 palavras.\n\n"
             "Devolve EXCLUSIVAMENTE um objeto JSON no formato:\n"
             '{"decisions": [{"id": "1", "min_price": 12, "strategy": "balanced", "reason": "..."}]}\n\n'
@@ -700,6 +1003,160 @@ def ai_price_items(state: dict[str, Any], target_ids: list[str]) -> list[str]:
         priced_ids.append(iid)
 
     return priced_ids
+
+
+def build_comp_search_query(item: dict[str, Any]) -> str:
+    """Constrói pesquisa limpa para comparar preços reais na Vinted (marca + palavras chave)."""
+    parts = []
+    brand = (item.get("brand") or "").strip()
+    title = (item.get("title") or "").strip()
+    if brand and brand.lower() not in title.lower():
+        parts.append(brand)
+    words = [w for w in re.findall(r"[A-Za-zÀ-ÿ0-9]+", title) if len(w) >= 3]
+    parts.extend(words[:4])
+    return " ".join(parts[:5]).strip()
+
+
+def fetch_market_comps_apify(search_query: str) -> list[float]:
+    """Pesquisa até 30 anúncios comparáveis na Vinted PT via Apify."""
+    if not search_query:
+        return []
+    search_url = f"https://www.vinted.pt/catalog?search_text={quote_plus(search_query)}&order=relevance"
+    endpoint = f"https://api.apify.com/v2/acts/{APIFY_ACTOR_ID}/run-sync-get-dataset-items"
+    actor_input = {
+        "urls": [search_url],
+        "startUrls": [{"url": search_url}],
+        "searchUrls": [search_url],
+        "maxItems": 30,
+    }
+    resp = requests.post(
+        endpoint,
+        params={"token": APIFY_TOKEN, "clean": "true"},
+        json=actor_input,
+        timeout=120,
+    )
+    resp.raise_for_status()
+    raw = resp.json()
+    if not isinstance(raw, list):
+        return []
+    prices: list[float] = []
+    for r in raw:
+        p = parse_price(r.get("price") or r.get("price_numeric") or r.get("total_item_price"))
+        if p > 0:
+            prices.append(p)
+    return prices
+
+
+def benchmark_stagnant_items(state: dict[str, Any]) -> list[dict[str, Any]]:
+    """
+    Benchmark cirúrgico de mercado (máx. 1/dia):
+    Dispara APENAS em artigos >= 15 € parados há >= 10 dias com <= 1 favorito e sem benchmark nos últimos 14 dias.
+    Se o preço atual estiver > 15% acima da mediana real, recalibra automaticamente o chão mínimo.
+    """
+    if DRY_RUN or MAX_BENCHMARKS_PER_DAY <= 0:
+        return []
+
+    now = now_utc()
+    eligible: list[dict[str, Any]] = []
+    for it in state["items"].values():
+        if it["status"] != "ACTIVE" or it.get("min_price") is None:
+            continue
+        if it.get("min_price_source") == "manual":
+            continue
+        price = float(it["current_price"])
+        if price < 15.0 or int(it.get("favourites", 0)) > 1:
+            continue
+        listed_dt = parse_iso(it.get("listed_at")) or now
+        if (now - listed_dt).days < 10:
+            continue
+        last_bm = parse_iso((it.get("market_benchmark") or {}).get("checked_at"))
+        if last_bm and (now - last_bm).days < 14:
+            continue
+        eligible.append(it)
+
+    if not eligible:
+        return []
+
+    eligible.sort(key=lambda x: (-float(x["current_price"]), x["listed_at"]))
+    results: list[dict[str, Any]] = []
+
+    for it in eligible[:MAX_BENCHMARKS_PER_DAY]:
+        query = build_comp_search_query(it)
+        curr = float(it["current_price"])
+        init_p = float(it.get("initial_price") or curr)
+        try:
+            raw_prices = fetch_market_comps_apify(query)
+        except Exception as exc:
+            log.warning("Benchmark Apify falhou para #%s (%r): %s", it["internal_id"], query, exc)
+            continue
+
+        filtered = sorted(p for p in raw_prices if curr * 0.20 <= p <= curr * 3.0)
+        if len(filtered) < 5:
+            log.info("Benchmark #%s (%r): poucos comparáveis (%d).", it["internal_id"], query, len(filtered))
+            it["market_benchmark"] = {
+                "query": query,
+                "count": len(filtered),
+                "median": None,
+                "p25": None,
+                "checked_at": iso_now(),
+            }
+            continue
+
+        median_p = round_vinted_price(statistics.median(filtered))
+        p25_p = round_vinted_price(filtered[max(0, len(filtered) // 4)])
+
+        it["market_benchmark"] = {
+            "query": query,
+            "count": len(filtered),
+            "median": median_p,
+            "p25": p25_p,
+            "checked_at": iso_now(),
+        }
+
+        old_min = float(it["min_price"])
+        adjusted = False
+        if curr > median_p * 1.15 and p25_p < old_min:
+            new_min = apply_price_guardrails(
+                init_p, curr, p25_p, max_discount_pct=MAX_BENCHMARK_DISCOUNT_PCT
+            )
+            if new_min < old_min:
+                it["min_price"] = new_min
+                it["min_price_source"] = "market_benchmark"
+                it["strategy"] = "aggressive"
+                it["ai_reason"] = f"Acima do mercado (mediana real {median_p:.0f} € em {len(filtered)} anúncios)."
+                record_log(
+                    state,
+                    it["internal_id"],
+                    "BENCHMARK_ADJUST",
+                    old_min,
+                    new_min,
+                    f"query={query} | median={median_p} | p25={p25_p}",
+                )
+                adjusted = True
+
+        log.info(
+            "Benchmark #%s (%r): n=%d | mediana=%.2f € | P25=%.2f € | ajustado=%s",
+            it["internal_id"],
+            query,
+            len(filtered),
+            median_p,
+            p25_p,
+            adjusted,
+        )
+        results.append(
+            {
+                "internal_id": it["internal_id"],
+                "title": it["title"],
+                "current_price": curr,
+                "median": median_p,
+                "p25": p25_p,
+                "count": len(filtered),
+                "adjusted": adjusted,
+                "new_min": float(it["min_price"]),
+            }
+        )
+
+    return results
 
 
 def ai_plan_bundles(state: dict[str, Any], force_all_active: bool = False) -> list[dict[str, Any]]:
@@ -808,7 +1265,7 @@ def ai_plan_bundles(state: dict[str, Any], force_all_active: bool = False) -> li
 
         hard_min = max(3.0, sum_min * 0.75)
         hard_max = max(hard_min, sum_current * 0.90)
-        final_price = round_vinted_price(max(hard_min, min(hard_max, ai_price)))
+        final_price = snap_to_price_bracket(max(hard_min, min(hard_max, ai_price)), hard_min)
 
         title = str(raw_b.get("title") or "").strip()
         if not title:
@@ -890,7 +1347,7 @@ def ai_draft_relist_copy(item: dict[str, Any], title_only: bool = False) -> dict
 
 
 # =============================================================================
-# 4. ENRIQUECIMENTO DE DETALHES DO ARTIGO (HTML PÚBLICO: JSON-LD / META TAGS)
+# 6. ENRIQUECIMENTO DE DETALHES DO ARTIGO (HTML PÚBLICO: JSON-LD / META TAGS)
 # =============================================================================
 def parse_item_html_metadata(html_text: str) -> dict[str, str]:
     extracted: dict[str, str] = {}
@@ -978,13 +1435,13 @@ def enrich_item_from_public_page(item: dict[str, Any]) -> bool:
 
 
 # =============================================================================
-# 5. PROCESSAMENTO DE IMAGENS EM MEMÓRIA (ANTI-DUPLICADO)
+# 7. PROCESSAMENTO DE IMAGENS EM MEMÓRIA (ANTI-DUPLICADO)
 # =============================================================================
 def process_images_in_memory(
     raw_images: list[bytes], swap_cover: bool = False
 ) -> list[bytes]:
     ordered = list(raw_images)
-    if swap_cover and len(ordered) >= 3:
+    if swap_cover and len(ordered) >= 2:
         ordered[0], ordered[1] = ordered[1], ordered[0]
 
     processed: list[bytes] = []
@@ -1013,7 +1470,7 @@ def process_images_in_memory(
 
 
 # =============================================================================
-# 6. LEITURA DE COMANDOS E BOTÕES ACUMULADOS (GETUPDATES)
+# 8. LEITURA DE COMANDOS E BOTÕES ACUMULADOS (GETUPDATES)
 # =============================================================================
 def is_authorized(user_id: int | None, chat_id: int | None) -> bool:
     return user_id == ADMIN_USER_ID or chat_id == CHAT_ID
@@ -1154,8 +1611,28 @@ def process_telegram_updates(state: dict[str, Any]) -> None:
                         "O novo ID será emparelhado na próxima sincronização.",
                     )
 
+            elif action == "archive_zombie":
+                item["status"] = "ARCHIVED"
+                item["last_action_at"] = iso_now()
+                item["updated_at"] = iso_now()
+                record_log(
+                    state,
+                    internal_id,
+                    "ZOMBIE_EXIT",
+                    item["current_price"],
+                    notes="Removido/liquidado por falta de tração",
+                )
+                answer_callback_silent(cq["id"], "Artigo arquivado.")
+                if msg_id:
+                    edit_message_text(
+                        msg_chat_id,
+                        msg_id,
+                        f"🗑️ <b>Artigo arquivado (saída de stock morto):</b> #{internal_id} {title_safe}",
+                    )
+
             elif action == "sold":
                 item["status"] = "SOLD"
+                item["sold_at"] = iso_now()
                 item["last_action_at"] = iso_now()
                 item["updated_at"] = iso_now()
                 record_log(
@@ -1235,6 +1712,9 @@ def process_telegram_updates(state: dict[str, Any]) -> None:
                     for idx, b in enumerate(proposals, start=1):
                         send_bundle_proposal(b, idx, len(proposals))
 
+            elif cmd == "/negociar":
+                update_pinned_negotiation_sheet(state, force_send=True)
+
             elif cmd == "/status":
                 active = [i for i in items.values() if i["status"] == "ACTIVE"]
                 awaiting = [i for i in items.values() if i["status"] == "AWAITING_RELIST"]
@@ -1252,7 +1732,7 @@ def process_telegram_updates(state: dict[str, Any]) -> None:
 
 
 # =============================================================================
-# 7. RECOLHA PASSIVA VIA APIFY (COM EXTRAÇÃO COMPLETA DE ATRIBUTOS)
+# 9. RECOLHA PASSIVA VIA APIFY
 # =============================================================================
 def parse_price(raw_price: Any) -> float:
     if isinstance(raw_price, (int, float)):
@@ -1392,7 +1872,7 @@ def fetch_wardrobe_from_apify() -> list[dict[str, Any]]:
 
 
 # =============================================================================
-# 8. RECONCILIADOR DE ESTADO, DELTA 24H E CIRCUIT BREAKER
+# 10. RECONCILIADOR DE ESTADO, DELTA 24H E CIRCUIT BREAKER
 # =============================================================================
 def text_similarity(a: str, b: str) -> float:
     if not a or not b:
@@ -1461,6 +1941,7 @@ def reconcile_state(
                 )
         else:
             item["status"] = "SOLD"
+            item["sold_at"] = iso_now()
             item["fav_delta_24h"] = 0
             item["updated_at"] = iso_now()
             record_log(
@@ -1540,6 +2021,8 @@ def reconcile_state(
                 "min_price_source": None,
                 "strategy": "balanced",
                 "ai_reason": "",
+                "vision_audit": None,
+                "market_benchmark": None,
                 "prev_favourites": s["favourites"],
                 "favourites": s["favourites"],
                 "fav_delta_24h": 0,
@@ -1578,18 +2061,49 @@ def apply_backdate_if_requested(state: dict[str, Any]) -> None:
 
 
 # =============================================================================
-# 9. MOTOR DE REGRAS (OFERTAS PRIVADAS → LOTES IA → BAIXAS → REPUBLICAÇÕES)
+# 11. MOTOR DE REGRAS (OFERTAS → LOTES IA → BAIXAS → REPUBLICAÇÕES → ZOMBIES)
 # =============================================================================
+def detect_zombies(state: dict[str, Any], now: datetime) -> list[dict[str, Any]]:
+    """Identifica stock morto (>=30 dias desde criação, >=3 ciclos, no chão mínimo, <=1 fav)."""
+    zombies: list[dict[str, Any]] = []
+    for iid, item in state["items"].items():
+        if item["status"] != "ACTIVE":
+            continue
+        min_price = item.get("min_price")
+        if min_price is None:
+            continue
+        created_dt = parse_iso(item.get("created_at")) or now
+        total_days = (now - created_dt).days
+        cycles = int(item.get("cycle_count", 0))
+        price = float(item["current_price"])
+        min_p = float(min_price)
+        favs = int(item.get("favourites", 0))
+        if total_days >= ZOMBIE_MIN_DAYS and cycles >= ZOMBIE_MIN_CYCLES and price <= min_p and favs <= 1:
+            zombies.append(
+                {
+                    "internal_id": iid,
+                    "reason": f"{total_days}d totais | {cycles} ciclos | {favs} fav | no mínimo ({price:.2f} €)",
+                    "item": item,
+                }
+            )
+    return zombies
+
+
 def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
     now = now_utc()
+    relist_limit, cadence_label = get_dynamic_relist_limit(now)
+    peak_today = is_peak_day(now)
 
-    # 1. Prioridade máxima (melhor preço + fecho rápido):
-    #    Artigos que ganharam novos favoritos nas últimas 24h → enviar oferta privada sem baixar o preço público
+    # 0. Corta "zombies" do ciclo normal para não gastarem teto diário de republicações
+    zombies = detect_zombies(state, now)
+    zombie_ids = {z["internal_id"] for z in zombies}
+
+    # 1. Prioridade máxima: Ofertas privadas a novos favoritos nas últimas 24h
     private_offers: list[dict[str, Any]] = []
     offer_item_ids: set[str] = set()
 
     for internal_id, item in state["items"].items():
-        if item["status"] != "ACTIVE":
+        if item["status"] != "ACTIVE" or internal_id in zombie_ids:
             continue
         min_price = item.get("min_price")
         if min_price is None:
@@ -1616,7 +2130,7 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
 
     private_offers.sort(key=lambda x: (-x["fav_delta"], -float(x["item"]["current_price"])))
 
-    # 2. Lotes sugeridos pela IA (exclui peças que receberam favoritos quentes hoje)
+    # 2. Lotes sugeridos pela IA (exclui peças com favoritos quentes hoje)
     raw_bundles = ai_plan_bundles(state)
     ai_bundles = [
         b for b in raw_bundles if not any(i in offer_item_ids for i in b["item_ids"])
@@ -1625,7 +2139,7 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
     for b in ai_bundles:
         bundled_item_ids.update(b["item_ids"])
 
-    # 3. Baixas de preço público e Republicações (sem sobreposição com ofertas nem lotes)
+    # 3. Baixas de preço público e Republicações (com encaixe em escalões de filtro)
     price_drops: list[dict[str, Any]] = []
     relist_candidates: list[dict[str, Any]] = []
     next_action_in_days: int | None = None
@@ -1633,7 +2147,7 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
     for internal_id, item in state["items"].items():
         if item["status"] != "ACTIVE":
             continue
-        if internal_id in offer_item_ids or internal_id in bundled_item_ids:
+        if internal_id in offer_item_ids or internal_id in bundled_item_ids or internal_id in zombie_ids:
             continue
 
         min_price = item.get("min_price")
@@ -1653,15 +2167,15 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
         last_act = parse_iso(item.get("last_action_at"))
         days_since_action = (now - last_act).days if last_act else 999
 
-        # Redução de preço público (notifica todos os interessados acumulados)
+        # Redução de preço público (notifica interessados acumulados + encaixe em escalão)
         if (
             cfg["drop_min_days"] <= days_active <= cfg["drop_max_days"]
             and favs >= cfg["drop_min_favs"]
             and price > min_p
             and days_since_action >= cfg["drop_cooldown"]
         ):
-            target = price * (1.0 - cfg["drop_pct"])
-            suggested = round_vinted_price(max(min_p, min(price - 1.0, target)))
+            target = min(price - 1.0, price * (1.0 - cfg["drop_pct"]))
+            suggested = snap_to_price_bracket(target, min_p)
             if suggested < price:
                 price_drops.append(
                     {
@@ -1681,45 +2195,200 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
         stale = days_active >= cfg["relist_stale_days"]
         if low_tr or stale:
             if price > min_p:
-                suggested = round_vinted_price(
-                    max(min_p, price * (1.0 - cfg["relist_discount_pct"]))
-                )
+                raw_target = price * (1.0 - cfg["relist_discount_pct"])
+                suggested = snap_to_price_bracket(raw_target, min_p)
             else:
                 suggested = price
+
+            vision = item.get("vision_audit") or {}
+            swap_cover = (vision.get("better_cover_photo") == 2) or (SWAP_COVER_ENABLED and favs < 2)
+
             relist_candidates.append(
                 {
                     "internal_id": internal_id,
                     "suggested_price": suggested,
-                    "swap_cover": SWAP_COVER_ENABLED and favs < 2,
+                    "swap_cover": swap_cover,
                     "reason": f"{days_active}d | {favs} fav | ciclo {cycles} | {strategy}",
                     "item": item,
                 }
             )
             continue
 
-        # Estimativa de quando este artigo entrará na próxima janela de ação
         next_trigger = min(cfg["drop_min_days"], cfg["relist_low_fav_min_days"])
         wait_d = max(1, next_trigger - days_active)
         if next_action_in_days is None or wait_d < next_action_in_days:
             next_action_in_days = wait_d
 
-    relist_candidates.sort(
-        key=lambda x: (-float(x["item"]["current_price"]), x["item"]["listed_at"])
-    )
+    if peak_today:
+        relist_candidates.sort(
+            key=lambda x: (-float(x["item"]["current_price"]), x["item"]["listed_at"])
+        )
+    else:
+        relist_candidates.sort(
+            key=lambda x: (x["item"]["listed_at"], -float(x["item"]["current_price"]))
+        )
 
     return {
         "private_offers": private_offers,
         "ai_bundles": ai_bundles,
         "price_drops": price_drops,
-        "relists": relist_candidates[:MAX_RELIST_PER_DAY],
+        "relists": relist_candidates[:relist_limit],
         "relists_backlog": len(relist_candidates),
+        "relist_limit": relist_limit,
+        "cadence_label": cadence_label,
+        "zombies": zombies,
         "next_action_in_days": next_action_in_days,
     }
 
 
 # =============================================================================
-# 10. LEITURA DIÁRIA GARANTIDA + ENTREGA DAS AÇÕES NO TELEGRAM
+# 12. FOLHA FIXA DE CONTRA-OFERTAS (MENSAGEM AFIXADA NO TELEGRAM)
 # =============================================================================
+def compute_negotiation_bounds(item: dict[str, Any], now: datetime) -> tuple[float, float]:
+    """
+    Calcula automaticamente:
+    - accept_min: aceitar oferta imediata se >= este valor
+    - counter_price: valor exato a contra-propor se a oferta for mais baixa
+    """
+    curr = float(item["current_price"])
+    min_p = float(item.get("min_price") or curr)
+    if curr <= min_p:
+        return round_vinted_price(min_p), round_vinted_price(curr)
+
+    listed_dt = parse_iso(item.get("listed_at")) or now
+    days_active = (now - listed_dt).days
+    spread = curr - min_p
+
+    if days_active <= 3:
+        accept_min = round_vinted_price(min_p + spread * 0.45)
+        counter_price = round_vinted_price(min_p + spread * 0.70)
+    elif days_active <= 7:
+        accept_min = round_vinted_price(min_p + spread * 0.20)
+        counter_price = round_vinted_price(min_p + spread * 0.50)
+    else:
+        accept_min = round_vinted_price(min_p)
+        counter_price = round_vinted_price(min_p + spread * 0.35)
+
+    accept_min = max(min_p, min(curr, accept_min))
+    counter_price = max(accept_min, min(curr, counter_price))
+    return accept_min, counter_price
+
+
+def build_negotiation_sheet_text(state: dict[str, Any], now: datetime | None = None) -> str:
+    now = now or now_utc()
+    active = [
+        it for it in state["items"].values()
+        if it["status"] == "ACTIVE" and it.get("min_price") is not None
+    ]
+    active.sort(key=lambda x: (-float(x["current_price"]), int(x["internal_id"])))
+
+    lines = [
+        f"<b>🤝 FOLHA DE NEGOCIAÇÃO — atualizada {now.strftime('%d/%m %H:%M')}</b>",
+        "<i>Recebeste oferta na Vinted? Aceita se ≥ Aceitar; caso contrário contra-propõe o 2.º valor.</i>",
+        "",
+    ]
+    if not active:
+        lines.append("Sem artigos ativos com preço mínimo definido.")
+        return "\n".join(lines)
+
+    for it in active:
+        curr = float(it["current_price"])
+        acc, cnt = compute_negotiation_bounds(it, now)
+        short_title = html.escape(it["title"][:28])
+        line = (
+            f"<b>#{it['internal_id']}</b> {short_title} ({curr:.0f} €) → "
+            f"Aceitar <b>≥{acc:g} €</b> | Contra <b>{cnt:g} €</b>"
+        )
+        if sum(len(l) + 1 for l in lines) + len(line) > 3950:
+            lines.append("<i>… restante armário omitido por limite de tamanho.</i>")
+            break
+        lines.append(line)
+
+    return "\n".join(lines)
+
+
+def update_pinned_negotiation_sheet(state: dict[str, Any], force_send: bool = False) -> None:
+    text = build_negotiation_sheet_text(state)
+    if DRY_RUN:
+        log.info("[DRY_RUN] Folha de negociação gerada (%d chars).", len(text))
+        return
+
+    msg_id = state.get("pinned_sheet_message_id")
+    if msg_id and not force_send:
+        if edit_message_text(CHAT_ID, int(msg_id), text):
+            log.info("Folha fixa de negociação atualizada (message_id=%s).", msg_id)
+            return
+
+    res = send_message(text, disable_notification=True)
+    new_id = res.get("message_id")
+    if new_id:
+        state["pinned_sheet_message_id"] = new_id
+        pin_message_silent(CHAT_ID, int(new_id))
+        log.info("Nova folha de negociação enviada e afixada (message_id=%s).", new_id)
+
+
+# =============================================================================
+# 13. RELATÓRIO SEMANAL (DOMINGOS) + LEITURA DIÁRIA + ENTREGA DAS AÇÕES
+# =============================================================================
+def build_weekly_report_section(state: dict[str, Any], now: datetime) -> str:
+    """Resumo semanal de conversão (incluído automaticamente todos os domingos)."""
+    cutoff = now - timedelta(days=7)
+    sold_week: list[dict[str, Any]] = []
+    for it in state["items"].values():
+        if it["status"] != "SOLD":
+            continue
+        sold_dt = parse_iso(it.get("sold_at") or it.get("updated_at"))
+        if sold_dt and sold_dt >= cutoff:
+            sold_week.append(it)
+
+    if not sold_week:
+        return (
+            "\n<b>📈 BALANÇO SEMANAL (últimos 7 dias)</b>\n"
+            "• Vendas fechadas: <b>0</b> (foco em ofertas privadas e republicação de domingo)"
+        )
+
+    total_rev = sum(float(i["current_price"]) for i in sold_week)
+    total_init = sum(float(i.get("initial_price") or i["current_price"]) for i in sold_week)
+    retention_pct = (total_rev / total_init * 100.0) if total_init > 0 else 100.0
+
+    days_list = []
+    for i in sold_week:
+        c_dt = parse_iso(i.get("created_at"))
+        s_dt = parse_iso(i.get("sold_at") or i.get("updated_at"))
+        if c_dt and s_dt:
+            days_list.append(max(0, (s_dt - c_dt).days))
+    avg_days = sum(days_list) / len(days_list) if days_list else 0.0
+
+    triggers: dict[str, int] = {}
+    logs = state.get("action_log") or []
+    for it in sold_week:
+        iid = it["internal_id"]
+        prev_actions = [
+            lg["action_type"]
+            for lg in logs
+            if lg.get("internal_id") == iid
+            and lg.get("action_type") in ("PRIVATE_OFFER", "PRICE_DROP", "RELIST", "BUNDLED")
+        ]
+        trig = prev_actions[-1] if prev_actions else "VENDA_DIRETA"
+        triggers[trig] = triggers.get(trig, 0) + 1
+
+    trig_labels = {
+        "PRIVATE_OFFER": "Oferta privada",
+        "PRICE_DROP": "Baixa preço",
+        "RELIST": "Republicação",
+        "BUNDLED": "Lote",
+        "VENDA_DIRETA": "Direta",
+    }
+    trig_str = ", ".join(f"{trig_labels.get(k, k)}: {v}" for k, v in triggers.items())
+
+    return (
+        "\n<b>📈 BALANÇO SEMANAL (últimos 7 dias)</b>\n"
+        f"• <b>Vendas:</b> {len(sold_week)} artigo(s) | <b>{total_rev:.2f} €</b>\n"
+        f"• <b>Retenção de preço:</b> {retention_pct:.0f}% do valor inicial | <b>Média até vender:</b> {avg_days:.1f} dias\n"
+        f"• <b>Gatilhos de fecho:</b> {html.escape(trig_str)}"
+    )
+
+
 def notify_ai_pricing_summary(
     state: dict[str, Any],
     priced_ids: list[str],
@@ -1761,9 +2430,11 @@ def format_specs_block(item: dict[str, Any]) -> str:
 
 
 def send_daily_briefing(
-    state: dict[str, Any], plan: dict[str, Any], report: dict[str, Any]
+    state: dict[str, Any],
+    plan: dict[str, Any],
+    report: dict[str, Any],
+    benchmarks: list[dict[str, Any]],
 ) -> None:
-    """Envia SEMPRE a leitura diária do armário + resumo ordenado das ações a executar."""
     now = now_utc()
     active = [i for i in state["items"].values() if i["status"] == "ACTIVE"]
     total_val = sum(float(i["current_price"]) for i in active)
@@ -1779,13 +2450,14 @@ def send_daily_briefing(
     drops = plan["price_drops"]
     bundles = plan["ai_bundles"]
     relists = plan["relists"]
-    total_actions = len(offers) + len(drops) + len(bundles) + len(relists)
+    zombies = plan["zombies"]
+    total_actions = len(offers) + len(drops) + len(bundles) + len(relists) + len(zombies)
 
     mov_parts = [f"+{report.get('new_favs_total', 0)} favs (em {report.get('new_favs_items', 0)} artigos)"]
     if report["marked_sold"]:
         mov_parts.append(f"💰 {len(report['marked_sold'])} vendido(s)")
     if report["matched_relists"]:
-        mov_parts.append(f"🔄 {len(report['matched_relists'])} republicado(s) emparelhado(s)")
+        mov_parts.append(f"🔄 {len(report['matched_relists'])} emparelhado(s)")
     if report["new_ids"]:
         mov_parts.append(f"🆕 {len(report['new_ids'])} novo(s)")
 
@@ -1793,10 +2465,17 @@ def send_daily_briefing(
         f"<b>📊 LEITURA DIÁRIA VINTED — {now.strftime('%d/%m')}</b>",
         f"• <b>Armário:</b> {len(active)} ativos | {total_val:.2f} € listados (chão IA: {total_min:.2f} €)",
         f"• <b>Últimas 24h:</b> {' · '.join(mov_parts)}",
-        f"• <b>Sem tração (0 fav ≥ 5d):</b> {stagnant} artigo(s)",
-        "",
+        f"• <b>Sem tração (0 fav ≥ 5d):</b> {stagnant} artigo(s) | <b>Cadência hoje:</b> {plan['relist_limit']} relists ({html.escape(plan['cadence_label'])})",
     ]
 
+    for bm in benchmarks:
+        status_txt = f"chão ajustado → {bm['new_min']:.2f} €" if bm["adjusted"] else "preço dentro do mercado"
+        lines.append(
+            f"• <b>Benchmark mercado #{bm['internal_id']}:</b> mediana {bm['median']:.2f} € "
+            f"(P25: {bm['p25']:.2f} € em {bm['count']} anúncios) → {status_txt}"
+        )
+
+    lines.append("")
     if total_actions == 0:
         eta = plan.get("next_action_in_days")
         eta_note = f" Próxima janela prevista em ~{eta} dia(s)." if eta else ""
@@ -1804,13 +2483,18 @@ def send_daily_briefing(
     else:
         lines.append(f"<b>Ações a tomar hoje ({total_actions} — por ordem de prioridade):</b>")
         if offers:
-            lines.append(f"1. 💬 <b>Oferta privada (novos favoritos):</b> {len(offers)} — fecha rápido sem baixar o preço público")
+            lines.append(f"1. 💬 <b>Oferta privada (novos favoritos):</b> {len(offers)}")
         if drops:
-            lines.append(f"2. 📉 <b>Baixar preço público:</b> {len(drops)} — notifica interessados acumulados")
+            lines.append(f"2. 📉 <b>Baixar preço público:</b> {len(drops)}")
         if bundles:
-            lines.append(f"3. 📦 <b>Criar lote (IA):</b> {len(bundles)} — agrupa peças paradas")
+            lines.append(f"3. 📦 <b>Criar lote (IA):</b> {len(bundles)}")
         if relists:
-            lines.append(f"4. 🔄 <b>Republicar:</b> {len(relists)} (de {plan['relists_backlog']} elegíveis) — repõe frescura no algoritmo")
+            lines.append(f"4. 🔄 <b>Republicar:</b> {len(relists)} (de {plan['relists_backlog']} elegíveis)")
+        if zombies:
+            lines.append(f"5. 🗑️ <b>Corte de stock morto (zombies):</b> {len(zombies)}")
+
+    if now.weekday() == 6:
+        lines.append(build_weekly_report_section(state, now))
 
     send_message("\n".join(lines))
 
@@ -1831,7 +2515,8 @@ def send_bundle_proposal(bundle: dict[str, Any], index: int = 1, total: int = 1)
         for it in bundle_items:
             fids = it.get("photo_file_ids") or []
             if fids:
-                img_bytes = download_photo_from_telegram(fids[0])
+                best_idx = 1 if ((it.get("vision_audit") or {}).get("better_cover_photo") == 2 and len(fids) >= 2) else 0
+                img_bytes = download_photo_from_telegram(fids[best_idx])
                 if img_bytes:
                     raw_covers.append(img_bytes)
                     photo_map[it["internal_id"]] = len(raw_covers)
@@ -1887,12 +2572,13 @@ def send_bundle_proposal(bundle: dict[str, Any], index: int = 1, total: int = 1)
 
 
 def deliver_daily_plan(
-    state: dict[str, Any], plan: dict[str, Any], report: dict[str, Any]
+    state: dict[str, Any],
+    plan: dict[str, Any],
+    report: dict[str, Any],
+    benchmarks: list[dict[str, Any]],
 ) -> None:
-    # 0. Envia SEMPRE a leitura diária do armário
-    send_daily_briefing(state, plan, report)
+    send_daily_briefing(state, plan, report, benchmarks)
 
-    # 1. Ofertas privadas a novos favoritos (Prioridade 1 — melhor preço)
     for o in plan["private_offers"]:
         iid = o["internal_id"]
         item = o["item"]
@@ -1917,7 +2603,6 @@ def deliver_daily_plan(
         }
         send_message(text, reply_markup=kb)
 
-    # 2. Reduções de preço público
     for d in plan["price_drops"]:
         iid = d["internal_id"]
         item = d["item"]
@@ -1942,18 +2627,21 @@ def deliver_daily_plan(
         }
         send_message(text, reply_markup=kb)
 
-    # 3. Lotes decididos pela IA
     bundles = plan["ai_bundles"]
     for idx, b in enumerate(bundles, start=1):
         send_bundle_proposal(b, idx, len(bundles))
 
-    # 4. Republicações (máx. 3/dia)
     relists = plan["relists"]
     for idx, r in enumerate(relists, start=1):
         iid = r["internal_id"]
         item = r["item"]
 
         enrich_item_from_public_page(item)
+        if item.get("vision_audit") is None and not DRY_RUN:
+            audit_item_vision(item)
+
+        vision = item.get("vision_audit") or {}
+        swap_cover = r["swap_cover"] or (vision.get("better_cover_photo") == 2)
 
         file_ids = item.get("photo_file_ids", [])
         if DRY_RUN:
@@ -1963,24 +2651,30 @@ def deliver_daily_plan(
                 b for fid in file_ids if (b := download_photo_from_telegram(fid))
             ]
             if raw_imgs:
-                processed = process_images_in_memory(
-                    raw_imgs, swap_cover=r["swap_cover"]
-                )
+                processed = process_images_in_memory(raw_imgs, swap_cover=swap_cover)
                 send_processed_album(processed)
-                photo_note = "Fotos tratadas acima (ordem original preservada)" + (
-                    " — capa trocada: 2 → 1"
-                    if r["swap_cover"] and len(processed) >= 3
-                    else ""
+                photo_note = (
+                    "Fotos tratadas acima (capa corrigida pela Visão IA: 2 → 1)"
+                    if swap_cover and len(processed) >= 2
+                    else "Fotos tratadas acima (ordem original preservada)"
                 )
             else:
                 photo_note = "⚠️ Sem backup de fotos em arquivo (guarda manualmente antes de apagar)"
+
+        vision_note = ""
+        if vision.get("quality") == "improve" and vision.get("tip"):
+            vision_note = f"\n<b>📷 Nota visual (IA):</b> <i>{html.escape(vision['tip'])}</i>"
+
+        bm = item.get("market_benchmark") or {}
+        bm_note = ""
+        if bm.get("median"):
+            bm_note = f"\n<b>📊 Mercado real:</b> mediana {bm['median']:.2f} € (P25: {bm['p25']:.2f} € em {bm['count']} anúncios)"
 
         real_desc = (item.get("description") or "").strip()
         suggested_seo_title = ""
         if real_desc:
             desc_label = "Descrição original (tocar para copiar):"
             desc_body = real_desc[:2400]
-            # Se tem 0 favoritos mesmo com descrição, sugere título SEO melhorado
             if int(item.get("favourites", 0)) == 0:
                 draft_t = ai_draft_relist_copy(item, title_only=True)
                 if draft_t["seo_title"] and draft_t["seo_title"].lower() != item["title"].lower():
@@ -2012,7 +2706,8 @@ def deliver_daily_plan(
             f"<b>🔄 REPUBLICAR ({idx}/{len(relists)}) — #{iid}</b> | {html.escape(r['reason'])}\n"
             f"<b>Preço sugerido:</b> {r['suggested_price']:.2f} € "
             f"(atual: {float(item['current_price']):.2f} € | chão IA: {float(item['min_price']):.2f} €)\n"
-            f"<i>{html.escape(photo_note)}</i>\n"
+            f"<i>{html.escape(photo_note)}</i>"
+            f"{vision_note}{bm_note}\n"
             f'<a href="{html.escape(item["url"])}">Abrir anúncio antigo (ver detalhes antes de apagar)</a>\n\n'
             f"{specs_block}\n\n"
             f"{title_block}\n\n"
@@ -2032,9 +2727,32 @@ def deliver_daily_plan(
         }
         send_message(text, reply_markup=kb)
 
+    for z in plan["zombies"]:
+        iid = z["internal_id"]
+        item = z["item"]
+        text = (
+            f"<b>🗑️ CORTE DE STOCK MORTO (#{iid})</b> — {html.escape(z['reason'])}\n"
+            f"{html.escape(item['title'])}\n"
+            "Sem tração após múltiplos ciclos no mínimo. Retirado da rotação de republicações — "
+            "liquida em lote a 2–3 €/peça ou remove para libertar atenção.\n"
+            f'<a href="{html.escape(item["url"])}">Abrir anúncio na Vinted</a>'
+        )
+        kb = {
+            "inline_keyboard": [
+                [
+                    {
+                        "text": "🗑️ Removi / Liquidei",
+                        "callback_data": f"archive_zombie:{iid}",
+                    },
+                    {"text": "💰 Vendi entretanto", "callback_data": f"sold:{iid}"},
+                ]
+            ]
+        }
+        send_message(text, reply_markup=kb)
+
 
 # =============================================================================
-# 11. ORQUESTRAÇÃO PRINCIPAL
+# 14. ORQUESTRAÇÃO PRINCIPAL
 # =============================================================================
 def main() -> None:
     verify_telegram_access()
@@ -2072,10 +2790,14 @@ def main() -> None:
             save_state(state)
         return
 
-    # Opcional: recuar idade de artigos já parados (usado via workflow_dispatch)
     apply_backdate_if_requested(state)
 
-    # Passo 4: Precificação automática por IA para artigos sem min_price (ou todos se REPRICE_ALL)
+    # Passo 4: Auditoria visual progressiva (lê etiquetas/cores antes de precificar novos artigos)
+    audited_n = run_vision_audits(state)
+    if audited_n:
+        log.info("Concluídas %d auditoria(s) visual(is) nesta execução.", audited_n)
+
+    # Passo 5: Precificação automática por IA (com contexto sazonal)
     if REPRICE_ALL:
         to_price = [
             k
@@ -2093,9 +2815,15 @@ def main() -> None:
         priced_ids = ai_price_items(state, to_price)
         notify_ai_pricing_summary(state, priced_ids)
 
-    # Passo 5: Calcular plano diário e enviar Leitura Diária + Pacotes de Ação no Telegram
+    # Passo 6: Benchmark cirúrgico de mercado (máx. 1 artigo estagnado >= 15 €/dia)
+    benchmarks = benchmark_stagnant_items(state)
+
+    # Passo 7: Plano diário + Leitura Diária + Pacotes de Ação
     plan = build_daily_plan(state)
-    deliver_daily_plan(state, plan, report)
+    deliver_daily_plan(state, plan, report, benchmarks)
+
+    # Passo 8: Atualizar folha fixa de contra-ofertas afixada no chat
+    update_pinned_negotiation_sheet(state)
 
     if not DRY_RUN:
         save_state(state)
