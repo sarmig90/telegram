@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90780",
-    "chollometro/90781",
     "descontosAinanas/182743",
     "descontosAinanas/182744",
     "chollometro/90782",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/183309",
     "bilbiamtengarsada/289586",
     "descontosAinanas/183310",
-    "descontosAinanas/183311"
+    "descontosAinanas/183311",
+    "descontosAinanas/183312",
+    "descontosAinanas/183313"
   ],
   "alerted_items": {
     "asin:B0FDFCZH6W": {
@@ -4632,6 +4632,10 @@
     "asin:B00XAP1G28": {
       "ts": 1797628602,
       "price": 12.49
+    },
+    "asin:B0DQF4P3PH": {
+      "ts": 1797628851,
+      "price": 9.43
     }
   },
   "evaluated_fingerprints": [
@@ -13435,6 +13439,22 @@
       "ts": 1797628602.8140378,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183311"
+    },
+    {
+      "tokens": [
+        "pack",
+        "pares",
+        "meias",
+        "termicas",
+        "soxco",
+        "unissexo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.43,
+      "ts": 1797628851.5221066,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183312"
     }
   ],
   "pending_verify": {},
@@ -13602,6 +13622,11 @@
     },
     "gemini-3.6-flash": {
       "ts": 1797594389,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.5-flash-lite": {
+      "ts": 1797628849,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -16416,7 +16441,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 662
+      "2026-12-18": 663
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27374,24 +27399,18 @@
         "p": 12.49,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DQF4P3PH": [
+      {
+        "ts": 1797628851,
+        "p": 9.43,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797623449,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289566",
-      "produto": "Miss Lulu Cachecol grande aos quadrados tartan cinzento para mulher, 1 unidade",
-      "promo": 9.03,
-      "market": 13.21,
-      "disc": 32,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um preço de 9,03 € face ao habitual de 13,21 €, mas não existem preços de retalhistas independentes suficientes na evidência para validar a…",
-      "url": "https://www.amazon.es/dp/B07KS31D96"
-    },
     {
       "ts": 1797623770,
       "channel": "Dezcontos.pt",
@@ -27573,6 +27592,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 12,49 € (com Subscreva e Poupe) fica ligeiramente abaixo da mediana de mercado de 13,50 €, mas representa um desconto real de apenas 7%…",
       "url": "https://www.amazon.es/dp/B00XAP1G28"
+    },
+    {
+      "ts": 1797628851,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183312",
+      "produto": "Pack de 6 pares de meias térmicas SOXCO HEAT",
+      "promo": 9.43,
+      "market": 11.0,
+      "disc": 14,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "Embora o desconto real face à média de mercado (11€) seja de 14%, o preço de 9,43€ é o mais baixo encontrado para este pack de 6 pares, tornando-o uma compra v…",
+      "url": "https://www.amazon.es/dp/B0DQF4P3PH"
     }
   ],
   "stage1_usage": {
@@ -27961,7 +27993,8 @@
       1797598911.1209667,
       1797613306.1825051,
       1797614178.7982163,
-      1797616897.6594841
+      1797616897.6594841,
+      1797628851.5220597
     ],
     "gemma-4-31b-it": []
   },
@@ -28016,8 +28049,8 @@
         "published": 26
       },
       "2026-12-18": {
-        "seen": 188,
-        "evaluated": 75,
+        "seen": 190,
+        "evaluated": 76,
         "published": 19
       }
     },
