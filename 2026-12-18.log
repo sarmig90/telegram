@@ -1353,3 +1353,32 @@
 08:15:56 | INFO | [Descontos AINANAS] Sem novas publicações.
 08:16:00 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:16:00 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-18 08:20:56 WET (#50255870101) =====
+08:20:56 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:20:56 | INFO | [Dezcontos.pt] Sem novas publicações.
+08:20:57 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:20:57 | INFO | [PortugalGeek] A avaliar portugalgeek/305604 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:21:00 | INFO | Pesquisa web [tinysearch] 'INVICTA Men's Watch preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [58 hoje, 4752 mês]
+08:21:00 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+08:21:00 | INFO | Pesquisa web [exa] 'INVICTA Men's Watch preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 1/2 lojas indep. relevantes) [17/45 hoje, 421 mês]
+08:21:03 | INFO | Pesquisa web [ddgs] 'INVICTA Men's Watch preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [5 hoje, 569 mês]
+08:21:04 | INFO | Pesquisa Google Shopping [serpapi] 'INVICTA Men's Watch' -> 3 loja(s) (3 independentes, 3/8 hoje, 59 mês)
+08:21:07 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (36.49 EUR vs mediana 79.0 EUR, -54%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:21:07 | INFO | [PortugalGeek] A avaliar portugalgeek/305605 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:21:12 | INFO | Pesquisa web [tinysearch] 'Giro Spur Capacetes unissexo preto mate YM preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [59 hoje, 4753 mês]
+08:21:13 | INFO | Pesquisa web [exa] 'Giro Spur Capacetes unissexo preto mate YM preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [18/45 hoje, 422 mês]
+08:21:21 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (42.39 EUR vs mediana 89.95 EUR, -53%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:21:21 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:21:21 | INFO | [Descontos AINANAS] Sem novas publicações.
+08:21:22 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:21:22 | INFO | [Chollometro] Sem novas publicações.
+08:21:23 | INFO | Pesquisa reviews [tinysearch] 'Invicta Men's Watch (modelo equivalente de entrada review pros cons problemas' -> 10 resultado(s) [60 hoje, 4754 mês]
+08:21:25 | INFO | Pesquisa reviews [tinysearch] 'Giro Spur Capacete de neve júnior/unissexo, preto mate, review pros cons problemas' -> 9 resultado(s) [61 hoje, 4755 mês]
+08:21:25 | INFO | A executar 2.ª auditoria em lote (2 item(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:22:10 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+08:22:10 | INFO | A executar 2.ª auditoria em lote (2 item(ns)) com gemini-3.8-flash (thinking=LOW)...
+08:22:53 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+08:22:53 | INFO | A executar 2.ª auditoria em lote (2 item(ns)) com gemini-3.6-flash (thinking=LOW)...
+08:23:22 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): Invicta Men's Watch (modelo de entrada de gama), 1 unidade — O post original não especifica a referência exata do modelo. Trata-se de um relógio de moda genérico com baixo valor real de construção, pelo que a compra não é imperdível. [Bloqueado Python: relação qualidade/preço baixa — Relógio de moda genérico com mecanismos básicos e fraca luminosidade dos ponteiros.]
+08:23:23 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (1/16 hoje)): Giro Spur Capacete de Neve Júnior, Preto Mate, YM, 1 unidade (-51% / 44.73 EUR)
