@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288717",
     "bilbiamtengarsada/288718",
     "bilbiamtengarsada/288719",
     "bilbiamtengarsada/288720",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/289573",
     "bilbiamtengarsada/289574",
     "chollometro/90890",
-    "bilbiamtengarsada/289575"
+    "bilbiamtengarsada/289575",
+    "bilbiamtengarsada/289576"
   ],
   "alerted_items": {
     "asin:B0BFQ9RD5B": {
@@ -4627,6 +4627,10 @@
     "asin:B0CHSJB79D": {
       "ts": 1797626157,
       "price": 162.63
+    },
+    "asin:B0C2BDGDYK": {
+      "ts": 1797626451,
+      "price": 78.26
     }
   },
   "evaluated_fingerprints": [
@@ -13438,6 +13442,25 @@
       "ts": 1797626157.8380127,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289575"
+    },
+    {
+      "tokens": [
+        "manscaped",
+        "beard",
+        "hedger",
+        "aparador",
+        "barba",
+        "fios",
+        "20",
+        "comprimentos",
+        "ajustaveis"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 78.26,
+      "ts": 1797626451.6015785,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289576"
     }
   ],
   "pending_verify": {},
@@ -13583,7 +13606,8 @@
       1797621486.6279724,
       1797621616.1801634,
       1797623821.1765807,
-      1797624416.3549342
+      1797624416.3549342,
+      1797626457.158996
     ],
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": []
@@ -16423,7 +16447,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 643
+      "2026-12-18": 646
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27391,24 +27415,18 @@
         "p": 162.63,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0C2BDGDYK": [
+      {
+        "ts": 1797626451,
+        "p": 78.26,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797621548,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305761",
-      "produto": "Omyaya, Conjunto de Natal com 25 unidades de loção corporal e mini creme para as mãos",
-      "promo": 10.16,
-      "market": 15.69,
-      "disc": 35,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado, não existem fontes externas independentes na evidência para validar o preço de mercado habitual ou confirmar o mínimo histórico.",
-      "url": "https://portugalgeek.com/nvRcB9"
-    },
     {
       "ts": 1797621611,
       "channel": "Descontos AINANAS",
@@ -27590,6 +27608,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 162,63 € bate os retalhistas independentes verificados (mínimo de 168,80 € na Refurbed e 199,99 € na Mundo Bebé), configurando um excele…",
       "url": "https://www.amazon.es/dp/B0CHSJB79D"
+    },
+    {
+      "ts": 1797626460,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289576",
+      "produto": "Manscaped The Beard Hedger Aparador de barba sem fios (1 unidade)",
+      "promo": 78.26,
+      "market": 109.99,
+      "disc": 29,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real é de 29%, abaixo do limiar de 30% exigido para aprovação automática. O mínimo histórico não foi comprovado com dados de histórico de preço Amaz…",
+      "url": "https://www.amazon.es/dp/B0C2BDGDYK"
     }
   ],
   "stage1_usage": {
@@ -27936,7 +27967,8 @@
       1797623992.2590992,
       1797624401.9613407,
       1797624414.146552,
-      1797626157.8379624
+      1797626157.8379624,
+      1797626451.6015391
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -27999,8 +28031,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 246,
-        "evaluated": 192,
+        "seen": 247,
+        "evaluated": 193,
         "published": 62
       }
     },
