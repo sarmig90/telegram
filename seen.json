@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288718",
-    "bilbiamtengarsada/288719",
-    "bilbiamtengarsada/288720",
-    "bilbiamtengarsada/288721",
     "bilbiamtengarsada/288722",
     "bilbiamtengarsada/288723",
     "bilbiamtengarsada/288724",
@@ -2005,7 +2001,11 @@
     "bilbiamtengarsada/289574",
     "chollometro/90890",
     "bilbiamtengarsada/289575",
-    "bilbiamtengarsada/289576"
+    "bilbiamtengarsada/289576",
+    "bilbiamtengarsada/289577",
+    "bilbiamtengarsada/289578",
+    "descontosAinanas/183302",
+    "chollometro/90891"
   ],
   "alerted_items": {
     "asin:B0BFQ9RD5B": {
@@ -2577,10 +2577,6 @@
     "asin:B0G48GDGC1": {
       "ts": 1797545148,
       "price": 42.54
-    },
-    "asin:B0C7CMS8CS": {
-      "ts": 1797540343,
-      "price": 14.99
     },
     "asin:B00KX6GQ4K": {
       "ts": 1797540664,
@@ -4631,6 +4627,10 @@
     "asin:B0C2BDGDYK": {
       "ts": 1797626451,
       "price": 78.26
+    },
+    "asin:B0GYDVYLJX": {
+      "ts": 1797626785,
+      "price": 7.75
     }
   },
   "evaluated_fingerprints": [
@@ -13461,6 +13461,22 @@
       "ts": 1797626451.6015785,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289576"
+    },
+    {
+      "tokens": [
+        "biancheriaweb",
+        "nadia",
+        "estendal",
+        "pe",
+        "compacto",
+        "varanda"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.75,
+      "ts": 1797626785.461416,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289578"
     }
   ],
   "pending_verify": {},
@@ -13607,7 +13623,8 @@
       1797621616.1801634,
       1797623821.1765807,
       1797624416.3549342,
-      1797626457.158996
+      1797626457.158996,
+      1797626788.3892572
     ],
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": []
@@ -16447,7 +16464,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 646
+      "2026-12-18": 648
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16467,7 +16484,7 @@
       "2026-12-15": 70,
       "2026-12-16": 88,
       "2026-12-17": 103,
-      "2026-12-18": 108
+      "2026-12-18": 110
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -16486,13 +16503,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GVP719SW": [
-      {
-        "ts": 1797294370,
-        "p": 29.31,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0CCJT5Q65": [
       {
         "ts": 1797294655,
@@ -27422,24 +27432,18 @@
         "p": 78.26,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GYDVYLJX": [
+      {
+        "ts": 1797626785,
+        "p": 7.75,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797621611,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183297",
-      "produto": "Prozis Meias GymPro Cushioned Crew (1 par)",
-      "promo": 4.0,
-      "market": 7.99,
-      "disc": 50,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Ainda que o preço anunciado apresente um desconto atrativo face ao valor habitual da marca, a ausência de pelo menos 2 retalhistas independentes na evidência i…",
-      "url": "https://prozis.com/26w3f"
-    },
     {
       "ts": 1797621626,
       "channel": "PortugalGeek",
@@ -27621,6 +27625,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real é de 29%, abaixo do limiar de 30% exigido para aprovação automática. O mínimo histórico não foi comprovado com dados de histórico de preço Amaz…",
       "url": "https://www.amazon.es/dp/B0C2BDGDYK"
+    },
+    {
+      "ts": 1797626791,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289578",
+      "produto": "BIANCHERIAWEB Nadia – Estendal de pé compacto para varanda (1 unidade)",
+      "promo": 7.75,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado: os preços de mercado indicados (Continente Online 12,99 € e Biano 25,00 €) não correspondem ao mesmo modelo/marca BIANCHERIAWEB Nadia — são produtos…",
+      "url": "https://www.amazon.es/dp/B0GYDVYLJX"
     }
   ],
   "stage1_usage": {
@@ -27968,7 +27985,8 @@
       1797624401.9613407,
       1797624414.146552,
       1797626157.8379624,
-      1797626451.6015391
+      1797626451.6015391,
+      1797626785.461371
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -28004,7 +28022,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797623177,
+      "ts": 1797626774,
       "reason": "erro 432"
     }
   },
@@ -28031,8 +28049,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 247,
-        "evaluated": 193,
+        "seen": 249,
+        "evaluated": 194,
         "published": 62
       }
     },
@@ -28053,7 +28071,7 @@
         "published": 26
       },
       "2026-12-18": {
-        "seen": 178,
+        "seen": 179,
         "evaluated": 70,
         "published": 18
       }
@@ -28075,7 +28093,7 @@
         "published": 1
       },
       "2026-12-18": {
-        "seen": 34,
+        "seen": 35,
         "evaluated": 7,
         "published": 3
       }
