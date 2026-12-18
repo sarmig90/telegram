@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90766",
     "bilbiamtengarsada/288589",
     "bilbiamtengarsada/288590",
     "bilbiamtengarsada/288591",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/183243",
     "descontosAinanas/183244",
     "chollometro/90880",
-    "descontosAinanas/183245"
+    "descontosAinanas/183245",
+    "bilbiamtengarsada/289509"
   ],
   "alerted_items": {
     "asin:B0DWXG97P3": {
@@ -2654,10 +2654,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B06Y1YBBMV": {
-      "ts": 1797520261,
-      "price": 12.92
-    },
     "asin:B0GGSHJWPS": {
       "ts": 1797522973,
       "price": 40.65
@@ -4791,30 +4787,13 @@
     "asin:B0FJRZCBHY": {
       "ts": 1797605262,
       "price": 45.73
+    },
+    "asin:B0FYH73FPT": {
+      "ts": 1797606969,
+      "price": 30.29
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "champo",
-        "wella",
-        "professionals",
-        "fusion",
-        "reparacao",
-        "intensa",
-        "1l",
-        "cabelo",
-        "seco",
-        "danificado",
-        "hidrata"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 12.92,
-      "ts": 1797520261.1434042,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183025"
-    },
     {
       "tokens": [
         "lexibook",
@@ -14297,6 +14276,29 @@
       "ts": 1797606087.1064646,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183244"
+    },
+    {
+      "tokens": [
+        "colhogar",
+        "ultra",
+        "suave",
+        "pack",
+        "108",
+        "rolos",
+        "papel",
+        "higienico",
+        "640",
+        "toalhitas"
+      ],
+      "codes": [
+        "108",
+        "640"
+      ],
+      "strong_codes": [],
+      "price": 30.29,
+      "ts": 1797606969.4415848,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289509"
     }
   ],
   "pending_verify": {},
@@ -17757,7 +17759,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 447
+      "2026-12-18": 449
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -28695,24 +28697,18 @@
         "p": 45.73,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FYH73FPT": [
+      {
+        "ts": 1797606969,
+        "p": 30.29,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797603456,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183227",
-      "produto": "Belkin UltraCharge Pro Qi2 10 000mAh (BPD022HQBK), 1 unidade",
-      "promo": 55.9,
-      "market": 74.99,
-      "disc": 25,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O desconto real face à referência mais baixa válida (74,99 EUR) é de apenas 25%, abaixo do limiar de 30%, e o mínimo histórico não está comprovado; além disso,…",
-      "url": "https://www.amazon.es/dp/B0GP13MJTJ"
-    },
     {
       "ts": 1797603668,
       "channel": "Dezcontos.pt",
@@ -28894,6 +28890,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 23,60€ é superior ao valor mínimo de mercado encontrado (23,26€), não oferecendo qualquer desconto real face às alternativas. [Bloqueado…",
       "url": "https://www.amazon.es/dp/B0GV4PB3JS"
+    },
+    {
+      "ts": 1797606969,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289509",
+      "produto": "Colhogar Ultra Suave | Pack de 108 rolos de papel higiénico e 640 toalhitas húmidas",
+      "promo": 30.29,
+      "market": 46.8,
+      "disc": 35,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O pack de 108 rolos fica a 30,29€ com cupão, comparando com uma proporção de mercado de cerca de 46,71€ para a mesma quantidade. No entanto, a confiança é baix…",
+      "url": "https://www.amazon.es/dp/B0FYH73FPT"
     }
   ],
   "stage1_usage": {
@@ -29116,7 +29125,8 @@
       1797605217.7439,
       1797605262.8946009,
       1797605462.700244,
-      1797606087.1064198
+      1797606087.1064198,
+      1797606969.4415364
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -29176,8 +29186,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 179,
-        "evaluated": 142,
+        "seen": 180,
+        "evaluated": 143,
         "published": 50
       }
     },
