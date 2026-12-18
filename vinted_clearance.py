@@ -40,10 +40,13 @@ AI_GROQ_MODEL = (os.getenv("AI_GROQ_MODEL") or "").strip()
 
 STATE_FILE = Path(os.getenv("STATE_FILE") or "wardrobe_state.json")
 MAX_RELIST_PER_DAY = int(os.getenv("MAX_RELIST_PER_DAY") or "3")
-MAX_AI_DISCOUNT_PCT = float(os.getenv("MAX_AI_DISCOUNT_PCT") or "0.50")  # Máx. 50% abaixo do preço inicial
-ABSOLUTE_MIN_FLOOR = float(os.getenv("ABSOLUTE_MIN_FLOOR") or "2.0")     # Nunca abaixo de 2 €
+MAX_AI_DISCOUNT_PCT = float(os.getenv("MAX_AI_DISCOUNT_PCT") or "0.50")
+ABSOLUTE_MIN_FLOOR = float(os.getenv("ABSOLUTE_MIN_FLOOR") or "2.0")
 CIRCUIT_BREAKER_DROP_RATIO = 0.50
-RELIST_MATCH_THRESHOLD = 0.78
+RELIST_MATCH_THRESHOLD = 0.72
+
+# Por defeito NÃO troca a ordem das fotos (evita pôr as costas da peça como capa)
+SWAP_COVER_ENABLED = (os.getenv("SWAP_COVER_ENABLED") or "false").lower() == "true"
 
 DRY_RUN = (os.getenv("DRY_RUN") or "false").lower() == "true"
 COMMANDS_ONLY = (os.getenv("COMMANDS_ONLY") or "false").lower() == "true"
@@ -56,10 +59,12 @@ HTTP_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
         "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-    )
+    ),
+    "Accept-Language": "pt-PT,pt;q=0.9,en;q=0.8",
 }
 
 ARCHIVE_AVAILABLE = True
+DETAIL_FETCH_BLOCKED = False
 
 # Parâmetros determinísticos por estratégia decidida pela IA
 STRATEGY_CONFIG: dict[str, dict[str, Any]] = {
@@ -239,7 +244,7 @@ def send_message(
     disable_preview: bool = True,
 ) -> dict[str, Any]:
     if DRY_RUN:
-        log.info("[DRY_RUN] sendMessage -> %s", text[:200].replace("\n", " "))
+        log.info("[DRY_RUN] sendMessage -> %s", text[:220].replace("\n", " "))
         return {}
     payload: dict[str, Any] = {
         "chat_id": chat_id,
@@ -253,7 +258,6 @@ def send_message(
 
 
 def send_long_message(lines: list[str], header: str = "") -> None:
-    """Divide listas longas em várias mensagens sem cortar a meio de tags HTML."""
     chunk = header
     for line in lines:
         candidate = f"{chunk}\n{line}" if chunk else line
@@ -383,10 +387,9 @@ def send_processed_album(images_bytes: list[bytes], chat_id: int = CHAT_ID) -> N
 
 
 # =============================================================================
-# 3. MOTOR DE PRECIFICAÇÃO POR IA (GEMINI → GROQ → OPENROUTER → FALLBACK)
+# 3. CLIENTE IA (GEMINI → GROQ → OPENROUTER) PARA PREÇOS E TEXTOS SEO
 # =============================================================================
 def extract_json_payload(raw_text: str) -> Any:
-    """Extrai JSON válido mesmo se o modelo envolver a resposta em blocos ```json."""
     cleaned = raw_text.strip()
     fence = re.search(r"```(?:json)?\s*([\s\S]*?)```", cleaned)
     if fence:
@@ -394,7 +397,6 @@ def extract_json_payload(raw_text: str) -> Any:
     try:
         return json.loads(cleaned)
     except json.JSONDecodeError:
-        # Tenta isolar o primeiro objeto ou array JSON
         start_obj, end_obj = cleaned.find("{"), cleaned.rfind("}")
         start_arr, end_arr = cleaned.find("["), cleaned.rfind("]")
         candidates = []
@@ -431,8 +433,8 @@ def discover_gemini_model() -> str:
             preferred.append(name)
         elif "gemini" in low:
             fallback.append(name)
-    # Ordena de forma a preferir versões numéricas mais recentes e estáveis (não exp/preview se houver estável)
-    def score_model(name: str) -> tuple[int, str]:
+
+    def score_model(name: str) -> tuple[int, int, str]:
         is_stable = 0 if any(t in name for t in ("exp", "preview", "thinking")) else 1
         is_lite = 0 if "lite" in name else 1
         return (is_stable, is_lite, name)
@@ -446,12 +448,12 @@ def discover_gemini_model() -> str:
 
 def call_gemini(prompt: str) -> str:
     model = discover_gemini_model()
-    log.info("A pedir avaliação de preços à Gemini (%s)...", model)
+    log.info("A consultar Gemini (%s)...", model)
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
-            "temperature": 0.2,
+            "temperature": 0.25,
             "responseMimeType": "application/json",
         },
     }
@@ -487,7 +489,7 @@ def discover_groq_model() -> str:
 
 def call_groq(prompt: str) -> str:
     model = discover_groq_model()
-    log.info("A pedir avaliação de preços à Groq (%s)...", model)
+    log.info("A consultar Groq (%s)...", model)
     resp = requests.post(
         "https://api.groq.com/openai/v1/chat/completions",
         headers={
@@ -496,7 +498,7 @@ def call_groq(prompt: str) -> str:
         },
         json={
             "model": model,
-            "temperature": 0.2,
+            "temperature": 0.25,
             "response_format": {"type": "json_object"},
             "messages": [
                 {
@@ -513,7 +515,7 @@ def call_groq(prompt: str) -> str:
 
 
 def call_openrouter(prompt: str) -> str:
-    log.info("A pedir avaliação de preços ao OpenRouter (openrouter/free)...")
+    log.info("A consultar OpenRouter (openrouter/free)...")
     resp = requests.post(
         "https://openrouter.ai/api/v1/chat/completions",
         headers={
@@ -522,7 +524,7 @@ def call_openrouter(prompt: str) -> str:
         },
         json={
             "model": "openrouter/free",
-            "temperature": 0.2,
+            "temperature": 0.25,
             "messages": [
                 {
                     "role": "system",
@@ -537,13 +539,29 @@ def call_openrouter(prompt: str) -> str:
     return resp.json()["choices"][0]["message"]["content"]
 
 
+def invoke_ai_json(prompt: str) -> tuple[Any | None, str]:
+    providers = []
+    if GEMINI_API_KEY:
+        providers.append(("gemini", call_gemini))
+    if GROQ_API_KEY:
+        providers.append(("groq", call_groq))
+    if OPENROUTER_API_KEY:
+        providers.append(("openrouter", call_openrouter))
+
+    for pname, fn in providers:
+        try:
+            raw = fn(prompt)
+            return extract_json_payload(raw), pname
+        except Exception as exc:
+            log.warning("Fornecedor IA '%s' falhou: %s", pname, exc)
+    return None, "fallback"
+
+
 def apply_price_guardrails(
     initial_price: float, current_price: float, raw_min: float
 ) -> float:
-    """Impede alucinações da IA: impõe chão absoluto e teto máximo de desconto."""
     floor_by_pct = initial_price * (1.0 - MAX_AI_DISCOUNT_PCT)
     hard_floor = max(ABSOLUTE_MIN_FLOOR, floor_by_pct)
-    # Se o artigo já está listado abaixo do chão absoluto, o mínimo é o preço atual
     if current_price <= ABSOLUTE_MIN_FLOOR:
         return round_vinted_price(current_price)
     clamped = max(hard_floor, min(current_price, raw_min))
@@ -551,7 +569,6 @@ def apply_price_guardrails(
 
 
 def deterministic_fallback_pricing(item: dict[str, Any]) -> dict[str, Any]:
-    """Plano B matemático caso nenhuma API de IA responda."""
     price = float(item["current_price"])
     initial = float(item.get("initial_price") or price)
     if price <= 10.0:
@@ -570,7 +587,6 @@ def deterministic_fallback_pricing(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def ai_price_items(state: dict[str, Any], target_ids: list[str]) -> list[str]:
-    """Usa IA em lote para definir min_price e estratégia para todos os artigos sem mínimo."""
     if not target_ids:
         return []
 
@@ -582,6 +598,9 @@ def ai_price_items(state: dict[str, Any], target_ids: list[str]) -> list[str]:
             {
                 "id": iid,
                 "title": it["title"],
+                "brand": it.get("brand") or "",
+                "size": it.get("size") or "",
+                "condition": it.get("condition") or "",
                 "description": (it.get("description") or "")[:300],
                 "current_price_eur": float(it["current_price"]),
                 "initial_price_eur": float(it.get("initial_price") or it["current_price"]),
@@ -589,57 +608,36 @@ def ai_price_items(state: dict[str, Any], target_ids: list[str]) -> list[str]:
             }
         )
 
-    prompt = (
-        "Analisa estes artigos de um armário na Vinted (mercados PT/ES/FR/IT/BE/NL) cujo objetivo é "
-        "maximizar o escoamento de stock parado sem destruir valor desnecessariamente.\n\n"
-        "Para CADA artigo, define:\n"
-        "1. `min_price`: preço mínimo aceitável em EUR (número). Regras de mercado:\n"
-        "   - Fast-fashion/básicos/baixo valor (<=12€): margem mais agressiva (-30% a -45%, chão >=2€).\n"
-        "   - Marcas intermédias, calçado ou casacos (13€ a 35€): equilibrado (-20% a -35%).\n"
-        "   - Artigos novos com etiqueta, eletrónica ou marcas de gama alta (>35€) ou muitos favoritos: conservador (-15% a -25%).\n"
-        f"   - Nunca baixar mais de {int(MAX_AI_DISCOUNT_PCT * 100)}% do preço inicial nem abaixo de {ABSOLUTE_MIN_FLOOR:.0f}€.\n"
-        "2. `strategy`: exatamente um de `aggressive`, `balanced`, `hold`.\n"
-        "3. `reason`: explicação objetiva em português de Portugal com máximo de 12 palavras.\n\n"
-        "Devolve EXCLUSIVAMENTE um objeto JSON no formato:\n"
-        '{"decisions": [{"id": "1", "min_price": 12, "strategy": "balanced", "reason": "..."}]}\n\n'
-        f"Artigos:\n{json.dumps(payload_items, ensure_ascii=False)}"
-    )
-
     ai_decisions: dict[str, dict[str, Any]] = {}
     provider_used = "fallback"
 
-    providers = []
-    if GEMINI_API_KEY:
-        providers.append(("gemini", call_gemini))
-    if GROQ_API_KEY:
-        providers.append(("groq", call_groq))
-    if OPENROUTER_API_KEY:
-        providers.append(("openrouter", call_openrouter))
-
-    # Processa em lotes de 25 artigos para manter o JSON fiável e rápido
     for start in range(0, len(payload_items), 25):
         batch = payload_items[start : start + 25]
-        batch_prompt = prompt.replace(
-            json.dumps(payload_items, ensure_ascii=False),
-            json.dumps(batch, ensure_ascii=False),
+        batch_prompt = (
+            "Analisa estes artigos de um armário na Vinted (mercados PT/ES/FR/IT/BE/NL) cujo objetivo é "
+            "maximizar o escoamento de stock parado sem destruir valor desnecessariamente.\n\n"
+            "Para CADA artigo, define:\n"
+            "1. `min_price`: preço mínimo aceitável em EUR (número). Regras de mercado:\n"
+            "   - Fast-fashion/básicos/baixo valor (<=12€): margem mais agressiva (-30% a -45%, chão >=2€).\n"
+            "   - Marcas intermédias, calçado ou casacos (13€ a 35€): equilibrado (-20% a -35%).\n"
+            "   - Artigos novos com etiqueta, eletrónica ou marcas de gama alta (>35€) ou muitos favoritos: conservador (-15% a -25%).\n"
+            f"   - Nunca baixar mais de {int(MAX_AI_DISCOUNT_PCT * 100)}% do preço inicial nem abaixo de {ABSOLUTE_MIN_FLOOR:.0f}€.\n"
+            "2. `strategy`: exatamente um de `aggressive`, `balanced`, `hold`.\n"
+            "3. `reason`: explicação objetiva em português de Portugal com máximo de 12 palavras.\n\n"
+            "Devolve EXCLUSIVAMENTE um objeto JSON no formato:\n"
+            '{"decisions": [{"id": "1", "min_price": 12, "strategy": "balanced", "reason": "..."}]}\n\n'
+            f"Artigos:\n{json.dumps(batch, ensure_ascii=False)}"
         )
-        raw_reply = None
-        for pname, fn in providers:
-            try:
-                raw_reply = fn(batch_prompt)
-                parsed = extract_json_payload(raw_reply)
-                dec_list = parsed.get("decisions") if isinstance(parsed, dict) else parsed
-                if not isinstance(dec_list, list):
-                    raise ValueError("Campo 'decisions' ausente ou inválido.")
+        parsed, pname = invoke_ai_json(batch_prompt)
+        if parsed is not None:
+            dec_list = parsed.get("decisions") if isinstance(parsed, dict) else parsed
+            if isinstance(dec_list, list):
                 for entry in dec_list:
                     eid = str(entry.get("id", "")).strip()
                     if eid in items_map:
                         ai_decisions[eid] = entry
                 provider_used = pname
                 log.info("IA (%s) avaliou lote com %d decisões.", pname, len(dec_list))
-                break
-            except Exception as exc:
-                log.warning("Fornecedor IA '%s' falhou: %s", pname, exc)
 
     priced_ids: list[str] = []
     for iid in target_ids:
@@ -692,14 +690,155 @@ def ai_price_items(state: dict[str, Any], target_ids: list[str]) -> list[str]:
     return priced_ids
 
 
+def ai_draft_relist_copy(item: dict[str, Any]) -> dict[str, str]:
+    """Gera sugestão de título SEO e descrição limpa quando o anúncio não tem descrição guardada."""
+    info = {
+        "title": item.get("title") or "",
+        "brand": item.get("brand") or "",
+        "size": item.get("size") or "",
+        "condition": item.get("condition") or "",
+        "color": item.get("color") or "",
+        "category": item.get("category") or "",
+        "price_eur": item.get("current_price"),
+    }
+    prompt = (
+        "Cria um título SEO otimizado e uma descrição pronta a colar para republicar este artigo na Vinted Portugal.\n"
+        "Regras:\n"
+        "- NÃO inventes factos (composição, medidas exatas, defeitos ou etiqueta) que não estejam nos dados.\n"
+        "- Título: formato limpo `Marca + Tipo + Detalhe + Cor + Tamanho` (sem emojis, máx. 65 caracteres), usando apenas os dados conhecidos.\n"
+        "- Descrição: texto natural, objetivo e curto em português de Portugal (3-5 linhas) com os dados conhecidos e nota de envio rápido em 24h/48h. Não incluas placeholders como [inserir] nem hashtags spam.\n"
+        'Devolve APENAS JSON: {"seo_title": "...", "description": "..."}\n\n'
+        f"Dados do artigo:\n{json.dumps(info, ensure_ascii=False)}"
+    )
+    parsed, pname = invoke_ai_json(prompt)
+    if isinstance(parsed, dict) and parsed.get("description"):
+        log.info("Texto de republicação gerado por IA (%s) para #%s.", pname, item.get("internal_id"))
+        return {
+            "seo_title": str(parsed.get("seo_title") or "").strip(),
+            "description": str(parsed.get("description") or "").strip(),
+            "source": pname,
+        }
+
+    # Fallback determinístico limpo caso nenhuma IA responda
+    parts = [item.get("title") or "Artigo"]
+    if item.get("brand"):
+        parts.append(f"Marca: {item['brand']}.")
+    if item.get("size"):
+        parts.append(f"Tamanho: {item['size']}.")
+    if item.get("condition"):
+        parts.append(f"Estado: {item['condition']}.")
+    if item.get("color"):
+        parts.append(f"Cor: {item['color']}.")
+    parts.append("Envio rápido e bem embalado. Qualquer dúvida ou pedido de medidas, envia mensagem.")
+    return {"seo_title": "", "description": "\n".join(parts), "source": "template"}
+
+
 # =============================================================================
-# 4. PROCESSAMENTO DE IMAGENS EM MEMÓRIA (ANTI-DUPLICADO)
+# 4. ENRIQUECIMENTO DE DETALHES DO ARTIGO (HTML PÚBLICO: JSON-LD / META TAGS)
+# =============================================================================
+def parse_item_html_metadata(html_text: str) -> dict[str, str]:
+    """Extrai descrição, marca, cor, categoria e estado a partir de JSON-LD e meta tags."""
+    extracted: dict[str, str] = {}
+
+    # 1. Blocos JSON-LD (schema.org Product)
+    for match in re.finditer(
+        r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>([\s\S]*?)</script>',
+        html_text,
+        re.IGNORECASE,
+    ):
+        try:
+            blob = json.loads(match.group(1).strip())
+        except Exception:
+            continue
+        nodes = blob if isinstance(blob, list) else [blob]
+        for node in nodes:
+            if not isinstance(node, dict):
+                continue
+            if node.get("@type") != "Product":
+                continue
+            if node.get("description") and not extracted.get("description"):
+                extracted["description"] = html.unescape(str(node["description"])).strip()
+            brand = node.get("brand")
+            if isinstance(brand, dict) and brand.get("name"):
+                extracted["brand"] = html.unescape(str(brand["name"])).strip()
+            elif isinstance(brand, str) and brand.strip():
+                extracted["brand"] = html.unescape(brand).strip()
+            if node.get("color") and not extracted.get("color"):
+                extracted["color"] = html.unescape(str(node["color"])).strip()
+            if node.get("category") and not extracted.get("category"):
+                extracted["category"] = html.unescape(str(node["category"])).strip()
+            offers = node.get("offers")
+            if isinstance(offers, dict) and offers.get("itemCondition") and not extracted.get("condition"):
+                cond = str(offers["itemCondition"]).rsplit("/", 1)[-1]
+                extracted["condition"] = cond
+
+    # 2. Fallback em meta tags og:description / description
+    if not extracted.get("description"):
+        meta_patterns = [
+            r'<meta[^>]+property=["\']og:description["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:description["\']',
+            r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)["\']',
+        ]
+        for pat in meta_patterns:
+            m = re.search(pat, html_text, re.IGNORECASE)
+            if m:
+                cand = html.unescape(m.group(1)).strip()
+                # Ignora meta descrições genéricas da Vinted
+                if len(cand) >= 15 and "vinted" not in cand.lower()[:25]:
+                    extracted["description"] = cand
+                    break
+
+    return extracted
+
+
+def enrich_item_from_public_page(item: dict[str, Any]) -> bool:
+    """Tenta obter descrição e atributos em falta diretamente do URL público do anúncio."""
+    global DETAIL_FETCH_BLOCKED
+    if DETAIL_FETCH_BLOCKED or not item.get("url"):
+        return False
+    # Só faz o pedido se faltar descrição ou algum atributo chave
+    if item.get("description") and item.get("brand") and item.get("size") and item.get("condition"):
+        return False
+
+    try:
+        resp = requests.get(item["url"], headers=HTTP_HEADERS, timeout=15)
+        if resp.status_code in (403, 429):
+            DETAIL_FETCH_BLOCKED = True
+            log.info(
+                "Página pública da Vinted bloqueada (HTTP %d); leitura direta desativada nesta execução.",
+                resp.status_code,
+            )
+            return False
+        if not resp.ok:
+            return False
+
+        meta = parse_item_html_metadata(resp.text)
+        updated = False
+        for field in ("description", "brand", "color", "category", "condition"):
+            if meta.get(field) and not item.get(field):
+                item[field] = meta[field]
+                updated = True
+        if updated:
+            log.info(
+                "Detalhes enriquecidos da página pública para #%s (%s).",
+                item.get("internal_id"),
+                ", ".join(k for k in meta if meta[k]),
+            )
+        return updated
+    except Exception as exc:
+        log.debug("Falha não crítica ao ler página pública de #%s: %s", item.get("internal_id"), exc)
+        return False
+
+
+# =============================================================================
+# 5. PROCESSAMENTO DE IMAGENS EM MEMÓRIA (ANTI-DUPLICADO)
 # =============================================================================
 def process_images_in_memory(
     raw_images: list[bytes], swap_cover: bool = False
 ) -> list[bytes]:
+    """Remove EXIF, aplica micro-recorte assimétrico (2%-4%) e ajuste fotométrico leve."""
     ordered = list(raw_images)
-    if swap_cover and len(ordered) >= 2:
+    if swap_cover and len(ordered) >= 3:
         ordered[0], ordered[1] = ordered[1], ordered[0]
 
     processed: list[bytes] = []
@@ -728,7 +867,7 @@ def process_images_in_memory(
 
 
 # =============================================================================
-# 5. LEITURA DE COMANDOS E BOTÕES ACUMULADOS (GETUPDATES)
+# 6. LEITURA DE COMANDOS E BOTÕES ACUMULADOS (GETUPDATES)
 # =============================================================================
 def is_authorized(user_id: int | None, chat_id: int | None) -> bool:
     return user_id == ADMIN_USER_ID or chat_id == CHAT_ID
@@ -970,7 +1109,7 @@ def process_telegram_updates(state: dict[str, Any]) -> None:
 
 
 # =============================================================================
-# 6. RECOLHA PASSIVA VIA APIFY
+# 7. RECOLHA PASSIVA VIA APIFY (COM EXTRAÇÃO COMPLETA DE ATRIBUTOS)
 # =============================================================================
 def parse_price(raw_price: Any) -> float:
     if isinstance(raw_price, (int, float)):
@@ -986,6 +1125,30 @@ def parse_price(raw_price: Any) -> float:
     if not match:
         return 0.0
     return float(match.group(1).replace(",", "."))
+
+
+def pick_text_field(raw: dict[str, Any], *keys: str) -> str:
+    for key in keys:
+        val = raw.get(key)
+        if isinstance(val, str) and val.strip():
+            return val.strip()
+        if isinstance(val, dict):
+            for sub in ("title", "name", "label", "value"):
+                sv = val.get(sub)
+                if isinstance(sv, str) and sv.strip():
+                    return sv.strip()
+        if isinstance(val, list) and val:
+            parts = []
+            for entry in val:
+                if isinstance(entry, str) and entry.strip():
+                    parts.append(entry.strip())
+                elif isinstance(entry, dict):
+                    sv = entry.get("title") or entry.get("name")
+                    if isinstance(sv, str) and sv.strip():
+                        parts.append(sv.strip())
+            if parts:
+                return ", ".join(dict.fromkeys(parts))
+    return ""
 
 
 def extract_image_urls(raw_item: dict[str, Any]) -> list[str]:
@@ -1039,6 +1202,9 @@ def fetch_wardrobe_from_apify() -> list[dict[str, Any]]:
     if not isinstance(raw_items, list):
         raise RuntimeError(f"Resposta inesperada da Apify: {type(raw_items)}")
 
+    if raw_items and isinstance(raw_items[0], dict):
+        log.info("Campos devolvidos pela Apify (1.º artigo): %s", sorted(raw_items[0].keys()))
+
     normalized: list[dict[str, Any]] = []
     for r in raw_items:
         vid = str(
@@ -1047,11 +1213,22 @@ def fetch_wardrobe_from_apify() -> list[dict[str, Any]]:
         title = str(r.get("title") or "").strip()
         if not vid or not title:
             continue
+
+        # Nota: na API da Vinted, "status" costuma ser o estado da peça (ex.: "Muito bom")
+        raw_condition = pick_text_field(r, "condition", "item_condition", "status")
+        if raw_condition.upper() in ("ACTIVE", "SOLD", "DRAFT"):
+            raw_condition = ""
+
         normalized.append(
             {
                 "vinted_id": vid,
                 "title": title,
-                "description": str(r.get("description") or "").strip(),
+                "description": pick_text_field(r, "description", "itemDescription", "item_description"),
+                "brand": pick_text_field(r, "brand_title", "brand", "brandName", "brand_name"),
+                "size": pick_text_field(r, "size_title", "size", "sizeName", "size_name"),
+                "condition": raw_condition,
+                "color": pick_text_field(r, "color1", "color", "colors", "colour"),
+                "category": pick_text_field(r, "catalog_title", "category", "category_title", "categoryName"),
                 "price": parse_price(
                     r.get("price")
                     or r.get("price_numeric")
@@ -1073,10 +1250,22 @@ def fetch_wardrobe_from_apify() -> list[dict[str, Any]]:
 
 
 # =============================================================================
-# 7. RECONCILIADOR DE ESTADO E CIRCUIT BREAKER
+# 8. RECONCILIADOR DE ESTADO E CIRCUIT BREAKER
 # =============================================================================
 def text_similarity(a: str, b: str) -> float:
+    if not a or not b:
+        return 0.0
     return SequenceMatcher(None, a.lower().strip(), b.lower().strip()).ratio()
+
+
+def sync_metadata_fields(target: dict[str, Any], scraped_item: dict[str, Any]) -> None:
+    """Atualiza ficha técnica sem apagar dados já guardados se a recolha vier vazia."""
+    for field in ("description", "brand", "size", "condition", "color", "category"):
+        val = scraped_item.get(field)
+        if val:
+            target[field] = val
+        elif field not in target:
+            target[field] = ""
 
 
 def reconcile_state(
@@ -1110,8 +1299,7 @@ def reconcile_state(
         if vid in scraped_by_vid:
             s = scraped_by_vid[vid]
             item["title"] = s["title"]
-            if s["description"]:
-                item["description"] = s["description"]
+            sync_metadata_fields(item, s)
             item["current_price"] = s["price"]
             item["favourites"] = s["favourites"]
             item["url"] = s["url"]
@@ -1143,7 +1331,11 @@ def reconcile_state(
         best_match_id = None
         best_score = 0.0
         for aid, aitem in awaiting.items():
-            score = text_similarity(s["title"], aitem["title"])
+            # Compara com título original e eventual título SEO sugerido na republicação
+            score = max(
+                text_similarity(s["title"], aitem.get("title", "")),
+                text_similarity(s["title"], aitem.get("suggested_relist_title", "")),
+            )
             if score > best_score:
                 best_score = score
                 best_match_id = aid
@@ -1152,8 +1344,7 @@ def reconcile_state(
             target = items[best_match_id]
             target["vinted_id"] = vid
             target["title"] = s["title"]
-            if s["description"]:
-                target["description"] = s["description"]
+            sync_metadata_fields(target, s)
             target["current_price"] = s["price"]
             target["favourites"] = s["favourites"]
             target["url"] = s["url"]
@@ -1161,6 +1352,7 @@ def reconcile_state(
             target["cycle_count"] = int(target.get("cycle_count", 0)) + 1
             target["listed_at"] = iso_now()
             target["snooze_until"] = None
+            target["suggested_relist_title"] = ""
             target["updated_at"] = iso_now()
             awaiting.pop(best_match_id, None)
             matched_relists.append(best_match_id)
@@ -1181,6 +1373,11 @@ def reconcile_state(
                 "vinted_id": vid,
                 "title": s["title"],
                 "description": s["description"],
+                "brand": s["brand"],
+                "size": s["size"],
+                "condition": s["condition"],
+                "color": s["color"],
+                "category": s["category"],
                 "url": s["url"],
                 "initial_price": s["price"],
                 "current_price": s["price"],
@@ -1210,7 +1407,6 @@ def reconcile_state(
 
 
 def apply_backdate_if_requested(state: dict[str, Any]) -> None:
-    """Permite recuar a data listed_at de artigos ativos já existentes para arrancar o escoamento já."""
     if BACKDATE_DAYS <= 0:
         return
     cutoff = (now_utc() - timedelta(days=BACKDATE_DAYS)).isoformat()
@@ -1224,7 +1420,7 @@ def apply_backdate_if_requested(state: dict[str, Any]) -> None:
 
 
 # =============================================================================
-# 8. MOTOR DE REGRAS (ORIENTADO PELA ESTRATÉGIA DA IA + RATE LIMITER)
+# 9. MOTOR DE REGRAS (ORIENTADO PELA ESTRATÉGIA DA IA + RATE LIMITER)
 # =============================================================================
 def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
     now = now_utc()
@@ -1256,7 +1452,6 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
         last_act = parse_iso(item.get("last_action_at"))
         days_since_action = (now - last_act).days if last_act else 999
 
-        # Regra 1: Saída para Lote (sem liquidez individual)
         if (price <= min_p and cycles >= cfg["bundle_cycles"]) or (
             price < 8.0 and days_active >= 14
         ):
@@ -1269,7 +1464,6 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
             )
             continue
 
-        # Regra 2: Redução de preço (artigo com interesse/favoritos)
         if (
             cfg["drop_min_days"] <= days_active <= cfg["drop_max_days"]
             and favs >= cfg["drop_min_favs"]
@@ -1289,7 +1483,6 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
                 )
             continue
 
-        # Regra 3: Candidatos a republicação (baixa tração ou anúncio estagnado)
         low_tr = (
             cfg["relist_low_fav_min_days"] <= days_active <= cfg["relist_low_fav_max_days"]
             and favs <= cfg["relist_low_fav_max"]
@@ -1306,7 +1499,7 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
                 {
                     "internal_id": internal_id,
                     "suggested_price": suggested,
-                    "swap_cover": favs < 2,
+                    "swap_cover": SWAP_COVER_ENABLED and favs < 2,
                     "reason": f"{days_active}d | {favs} fav | ciclo {cycles} | {strategy}",
                     "item": item,
                 }
@@ -1325,7 +1518,7 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
 
 
 # =============================================================================
-# 9. ENTREGA NO TELEGRAM (UX LIMPA SEM SPAM DE BOTÕES)
+# 10. ENTREGA NO TELEGRAM (FICHA COMPLETA + TEXTOS PRONTOS A COPIAR)
 # =============================================================================
 def notify_ai_pricing_summary(
     state: dict[str, Any],
@@ -1352,6 +1545,23 @@ def notify_ai_pricing_summary(
         "<code>/min ID VALOR</code> ou <code>/ignorar ID</code>.</i>"
     )
     send_long_message(lines, header=f"<b>{html.escape(heading)} ({len(priced_ids)})</b>")
+
+
+def format_specs_block(item: dict[str, Any]) -> str:
+    specs = []
+    if item.get("brand"):
+        specs.append(f"• <b>Marca:</b> {html.escape(item['brand'])}")
+    if item.get("size"):
+        specs.append(f"• <b>Tamanho:</b> {html.escape(item['size'])}")
+    if item.get("condition"):
+        specs.append(f"• <b>Estado:</b> {html.escape(item['condition'])}")
+    if item.get("color"):
+        specs.append(f"• <b>Cor:</b> {html.escape(item['color'])}")
+    if item.get("category"):
+        specs.append(f"• <b>Categoria:</b> {html.escape(item['category'])}")
+    if not specs:
+        return "<i>Ficha técnica não exposta na listagem — confirma Marca/Tamanho/Estado no link antes de apagar.</i>"
+    return "<b>Ficha para preencher na Vinted:</b>\n" + "\n".join(specs)
 
 
 def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
@@ -1409,8 +1619,11 @@ def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
     for idx, r in enumerate(relists, start=1):
         iid = r["internal_id"]
         item = r["item"]
-        file_ids = item.get("photo_file_ids", [])
 
+        # Tenta enriquecer descrição/atributos reais da página pública antes de montar o cartão
+        enrich_item_from_public_page(item)
+
+        file_ids = item.get("photo_file_ids", [])
         if DRY_RUN:
             photo_note = f"[DRY_RUN] {len(file_ids)} foto(s) em arquivo"
         else:
@@ -1422,25 +1635,51 @@ def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
                     raw_imgs, swap_cover=r["swap_cover"]
                 )
                 send_processed_album(processed)
-                photo_note = "Fotos tratadas acima" + (
-                    " (capa trocada: 2 → 1)"
-                    if r["swap_cover"] and len(processed) >= 2
+                photo_note = "Fotos tratadas acima (ordem original preservada)" + (
+                    " — capa trocada: 2 → 1"
+                    if r["swap_cover"] and len(processed) >= 3
                     else ""
                 )
             else:
                 photo_note = "⚠️ Sem backup de fotos em arquivo (guarda manualmente antes de apagar)"
 
-        desc = (item.get("description") or "(sem descrição guardada)")[:2800]
+        real_desc = (item.get("description") or "").strip()
+        suggested_seo_title = ""
+        if real_desc:
+            desc_label = "Descrição original (tocar para copiar):"
+            desc_body = real_desc[:2400]
+        else:
+            draft = ai_draft_relist_copy(item)
+            desc_label = (
+                f"Descrição sugerida ({draft['source']} — revê medidas/defeitos no link antes de apagar):"
+            )
+            desc_body = draft["description"][:2400]
+            if draft["seo_title"] and draft["seo_title"].lower() != item["title"].lower():
+                suggested_seo_title = draft["seo_title"]
+                item["suggested_relist_title"] = suggested_seo_title
+
+        specs_block = format_specs_block(item)
+
+        title_block = (
+            f"<b>Título atual (tocar para copiar):</b>\n"
+            f"<code>{html.escape(item['title'])}</code>"
+        )
+        if suggested_seo_title:
+            title_block += (
+                f"\n\n<b>Título SEO sugerido (tocar para copiar):</b>\n"
+                f"<code>{html.escape(suggested_seo_title)}</code>"
+            )
+
         text = (
             f"<b>REPUBLICAR ({idx}/{len(relists)}) — #{iid}</b> | {html.escape(r['reason'])}\n"
             f"<b>Preço sugerido:</b> {r['suggested_price']:.2f} € "
             f"(atual: {float(item['current_price']):.2f} € | chão IA: {float(item['min_price']):.2f} €)\n"
             f"<i>{html.escape(photo_note)}</i>\n"
-            f'<a href="{html.escape(item["url"])}">Abrir anúncio antigo para apagar</a>\n\n'
-            f"<b>Título (tocar para copiar):</b>\n"
-            f"<code>{html.escape(item['title'])}</code>\n\n"
-            f"<b>Descrição (tocar para copiar):</b>\n"
-            f"<pre>{html.escape(desc)}</pre>"
+            f'<a href="{html.escape(item["url"])}">Abrir anúncio antigo (ver detalhes antes de apagar)</a>\n\n'
+            f"{specs_block}\n\n"
+            f"{title_block}\n\n"
+            f"<b>{html.escape(desc_label)}</b>\n"
+            f"<pre>{html.escape(desc_body)}</pre>"
         )
         kb = {
             "inline_keyboard": [
@@ -1480,7 +1719,7 @@ def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
 
 
 # =============================================================================
-# 10. ORQUESTRAÇÃO PRINCIPAL
+# 11. ORQUESTRAÇÃO PRINCIPAL
 # =============================================================================
 def main() -> None:
     verify_telegram_access()
