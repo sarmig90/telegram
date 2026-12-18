@@ -10,11 +10,17 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qsl, urlparse
 
 import requests
 from PIL import Image
 
-from api_quota_tracker import QuotaTracker
+try:
+    from curl_cffi import requests as cffi_requests
+except ImportError:
+    cffi_requests = None
+
+from api_quota_tracker import QuotaTracker, fetch_apify_limits
 
 logging.basicConfig(
     level=logging.INFO,
@@ -25,10 +31,32 @@ log = logging.getLogger("vinted_deals")
 # --- Configuração via Variáveis de Ambiente ---
 BOT_TOKEN = os.environ["VINTED_BOT_TOKEN"].strip()
 CHAT_ID = int(os.environ["TELEGRAM_CHAT_ID"].strip())
-APIFY_TOKEN = os.environ["APIFY_API_TOKEN"].strip()
+
+# Pool de tokens Apify (suporta APIFY_API_TOKEN + opcionais APIFY_API_TOKEN_2, APIFY_API_TOKEN_3)
+APIFY_TOKENS: list[str] = [
+    t.strip()
+    for t in (
+        os.getenv("APIFY_API_TOKEN") or "",
+        os.getenv("APIFY_API_TOKEN_2") or "",
+        os.getenv("APIFY_API_TOKEN_3") or "",
+    )
+    if t and t.strip()
+]
+APIFY_TOKEN = APIFY_TOKENS[0] if APIFY_TOKENS else ""
 APIFY_ACTOR_ID = (
     os.getenv("APIFY_ACTOR_ID") or "epicscrapers~vinted-search-scraper"
 ).strip().replace("/", "~")
+
+# Modo de recolha: auto (Direto $0 -> Fallback Apify), direct_only, apify_only
+SCRAPER_MODE = (os.getenv("SCRAPER_MODE") or "auto").strip().lower()
+# Reserva de segurança na conta Apify principal para garantir que o Gestor de Vendas nunca pára
+APIFY_RESERVE_USD = float(os.getenv("APIFY_RESERVE_USD") or "0.85")
+# Limite diário de chamadas Apify para o Radar Compras (0 = automático: 4/dia por token configurado)
+_max_apify_day_env = (os.getenv("MAX_APIFY_DEALS_CALLS_PER_DAY") or "").strip()
+MAX_APIFY_DEALS_CALLS_PER_DAY = (
+    int(_max_apify_day_env) if _max_apify_day_env else max(4, 4 * max(1, len(APIFY_TOKENS)))
+)
+MAX_APIFY_CALLS_PER_RUN = int(os.getenv("MAX_APIFY_CALLS_PER_RUN") or "2")
 
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
 GROQ_API_KEY = (os.getenv("GROQ_API_KEY") or "").strip()
@@ -40,14 +68,13 @@ WATCHES_FILE = Path(os.getenv("WATCHES_FILE") or "vinted_watches.json")
 SEEN_FILE = Path(os.getenv("SEEN_FILE") or "vinted_deals_seen.json")
 
 ESTIMATED_SHIPPING_EUR = float(os.getenv("ESTIMATED_SHIPPING_EUR") or "3.50")
-# Escala do auditor cético: 7+ = approved (mas 8-10 vence sempre no Top-1 global)
 MIN_DISCOUNT_PCT = float(os.getenv("MIN_DISCOUNT_PCT") or "0.35")
 MIN_AI_SCORE = int(os.getenv("MIN_AI_SCORE") or "7")
 MAX_AI_AUDITS_PER_WATCH = int(os.getenv("MAX_AI_AUDITS_PER_WATCH") or "2")
 MAX_AI_AUDITS_PER_RUN = int(os.getenv("MAX_AI_AUDITS_PER_RUN") or "12")
 MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN") or "1")
 AI_PACE_SECONDS = float(os.getenv("AI_PACE_SECONDS") or "2.5")
-RE_ALERT_PRICE_DROP_RATIO = 0.15  # Volta a avaliar se o mesmo ID baixar >= 15%
+RE_ALERT_PRICE_DROP_RATIO = 0.15
 QUOTA_SUMMARY_UTC_HOUR = int(os.getenv("QUOTA_SUMMARY_UTC_HOUR") or "22")
 
 DRY_RUN = (os.getenv("DRY_RUN") or "false").lower() == "true"
@@ -91,7 +118,6 @@ CONDITION_RANK: dict[str, int] = {
     "discrete": 1,
 }
 
-# Rejeição determinística a 0 € alinhada com restrições biométricas, materiais e anti-burla
 GLOBAL_BLACKLIST_WORDS = (
     "para peças", "caixa vazia", "réplica", "replica", "imitação", "imitacao",
     "falso", "fake", "estragado", "rasgado", "queimado", "manchado", "descosido",
@@ -111,7 +137,6 @@ WOMENS_SIZE_PATTERNS = (
     r"\bxl\s*/\s*42\b",
 )
 
-# Prompt de sistema do auditor cético e rigoroso
 AUDITOR_SYSTEM_PROMPT = """És um auditor cético e rigoroso de vestuário masculino em segunda mão (Vinted). A tua função é analisar fotografias e metadados de anúncios e aprovar APENAS peças que combinem estética atual, estado físico impecável, bons materiais, compatibilidade com o perfil físico do comprador e preço competitivo já com portes ("à porta").
 
 Regra absoluta: Marca conhecida + preço baixo NÃO justifica aprovação. Uma peça barata mas desgastada, datada, sem estrutura ou com mau corte deve ser reprovada (score 1 a 4).
@@ -164,6 +189,11 @@ Responde EXCLUSIVAMENTE com um objeto JSON válido, em português de Portugal, s
 _GEMINI_MODELS_CACHE: list[str] | None = None
 _EXHAUSTED_GEMINI_MODELS: set[str] = set()
 _GROQ_MODELS_CACHE: list[str] | None = None
+
+# Estado da camada direta ($0) e pool de tokens Apify nesta execução
+_DIRECT_SESSION: Any = None
+_DIRECT_BLOCKED = False
+_APIFY_TOKEN_HEALTH: dict[str, bool] = {}
 QUOTA: QuotaTracker | None = None
 
 
@@ -176,7 +206,7 @@ def _parse_int_header(headers: Any, key: str) -> int | None:
 
 
 # =============================================================================
-# 1. PERSISTÊNCIA E CUSTO REAL
+# 1. PERSISTÊNCIA (HISTÓRICO + CURSOR DE ROTAÇÃO) E CUSTO REAL
 # =============================================================================
 def iso_now() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -200,20 +230,42 @@ def load_seen() -> dict[str, dict[str, Any]]:
 
 
 def save_seen(seen: dict[str, dict[str, Any]]) -> None:
-    if len(seen) > 3000:
+    meta = seen.get("_meta")
+    entries = {k: v for k, v in seen.items() if k != "_meta"}
+    if len(entries) > 3000:
         ordered = sorted(
-            seen.items(),
-            key=lambda kv: kv[1].get("ts", ""),
+            entries.items(),
+            key=lambda kv: kv[1].get("ts", "") if isinstance(kv[1], dict) else "",
             reverse=True,
         )[:3000]
-        seen = dict(ordered)
+        entries = dict(ordered)
+    if meta is not None:
+        entries["_meta"] = meta
     tmp = SEEN_FILE.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(seen, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.write_text(json.dumps(entries, ensure_ascii=False, indent=2), encoding="utf-8")
     tmp.replace(SEEN_FILE)
 
 
+def get_watch_cursor(seen: dict[str, dict[str, Any]], total_watches: int) -> int:
+    if total_watches <= 0:
+        return 0
+    meta = seen.get("_meta") if isinstance(seen.get("_meta"), dict) else {}
+    try:
+        return int(meta.get("watch_cursor", 0)) % total_watches
+    except (ValueError, TypeError):
+        return 0
+
+
+def set_watch_cursor(seen: dict[str, dict[str, Any]], next_idx: int, total_watches: int) -> None:
+    if total_watches <= 0:
+        return
+    meta = seen.get("_meta") if isinstance(seen.get("_meta"), dict) else {}
+    meta["watch_cursor"] = int(next_idx) % total_watches
+    meta["updated_at"] = iso_now()
+    seen["_meta"] = meta
+
+
 def calculate_landed_cost(listed_price: float) -> float:
-    """Preço listado + Proteção de Comprador Vinted (0,70 € + 5%) + Portes estimados."""
     protection = 0.70 + (0.05 * listed_price)
     return round(listed_price + protection + ESTIMATED_SHIPPING_EUR, 2)
 
@@ -334,7 +386,7 @@ def send_deal_alert(
 
 
 # =============================================================================
-# 3. RECOLHA APIFY + NORMALIZAÇÃO (EXTRAI ATÉ 2 FOTOS QUANDO DISPONÍVEIS)
+# 3. RECOLHA EM 2 CAMADAS: DIRETO GRATUITO ($0) → FALLBACK POOL APIFY
 # =============================================================================
 def parse_price(raw_price: Any) -> float:
     if isinstance(raw_price, (int, float)):
@@ -391,34 +443,11 @@ def extract_photo_urls(raw_item: dict[str, Any], max_photos: int = 2) -> list[st
     return list(dict.fromkeys(urls))[:max_photos]
 
 
-def fetch_watch_items_apify(watch: dict[str, Any]) -> list[dict[str, Any]]:
-    url = watch["url"]
-    max_items = int(watch.get("max_items") or 15)
-    endpoint = f"https://api.apify.com/v2/acts/{APIFY_ACTOR_ID}/run-sync-get-dataset-items"
-    actor_input = {
-        "urls": [url],
-        "startUrls": [{"url": url}],
-        "searchUrls": [url],
-        "maxItems": max_items,
-    }
-    resp = requests.post(
-        endpoint,
-        params={"token": APIFY_TOKEN, "clean": "true"},
-        json=actor_input,
-        timeout=150,
-    )
-    resp.raise_for_status()
-    raw_items = resp.json()
-    if not isinstance(raw_items, list):
-        if QUOTA:
-            QUOTA.record_apify(0)
-        return []
-
-    if QUOTA:
-        QUOTA.record_apify(len(raw_items))
-
+def normalize_raw_vinted_items(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     normalized: list[dict[str, Any]] = []
     for r in raw_items:
+        if not isinstance(r, dict):
+            continue
         vid = str(r.get("id") or r.get("itemId") or r.get("item_id") or "").strip()
         title = str(r.get("title") or "").strip()
         if not vid or not title:
@@ -427,6 +456,9 @@ def fetch_watch_items_apify(watch: dict[str, Any]) -> list[dict[str, Any]]:
         if raw_cond.upper() in ("ACTIVE", "SOLD", "DRAFT"):
             raw_cond = ""
         photo_urls = extract_photo_urls(r, max_photos=2)
+        raw_url = str(r.get("url") or r.get("path") or f"/items/{vid}").strip()
+        if raw_url.startswith("/"):
+            raw_url = f"https://www.vinted.pt{raw_url}"
         normalized.append(
             {
                 "vinted_id": vid,
@@ -441,7 +473,7 @@ def fetch_watch_items_apify(watch: dict[str, Any]) -> list[dict[str, Any]]:
                 "favourites": int(
                     r.get("favourite_count") or r.get("favouriteCount") or r.get("favourites") or 0
                 ),
-                "url": str(r.get("url") or f"https://www.vinted.pt/items/{vid}"),
+                "url": raw_url,
                 "cover_url": photo_urls[0] if photo_urls else "",
                 "photo_urls": photo_urls,
             }
@@ -449,8 +481,180 @@ def fetch_watch_items_apify(watch: dict[str, Any]) -> list[dict[str, Any]]:
     return normalized
 
 
+def _init_direct_session(force_refresh: bool = False) -> Any:
+    """Inicia sessão HTTP com impersonation Chrome (curl_cffi) e aquece cookies em vinted.pt."""
+    global _DIRECT_SESSION
+    if _DIRECT_SESSION is not None and not force_refresh:
+        return _DIRECT_SESSION
+
+    if cffi_requests is not None:
+        sess = cffi_requests.Session(impersonate="chrome")
+    else:
+        sess = requests.Session()
+        sess.headers.update(HTTP_HEADERS)
+
+    sess.headers.update(
+        {
+            "Accept-Language": "pt-PT,pt;q=0.9,en;q=0.8",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        }
+    )
+    resp = sess.get("https://www.vinted.pt/", timeout=20)
+    if resp.status_code in (403, 429):
+        raise RuntimeError(f"vinted.pt bloqueou aquecimento de sessão (HTTP {resp.status_code})")
+    _DIRECT_SESSION = sess
+    return sess
+
+
+def fetch_watch_items_direct(watch: dict[str, Any]) -> list[dict[str, Any]] | None:
+    """
+    Camada 1 (Custo $0,00): Consulta diretamente https://www.vinted.pt/api/v2/catalog/items.
+    Devolve lista normalizada se passar, ou None se bloqueado (ativando fallback Apify).
+    """
+    global _DIRECT_BLOCKED
+    if _DIRECT_BLOCKED:
+        return None
+
+    parsed_url = urlparse(watch["url"])
+    base_origin = f"{parsed_url.scheme or 'https'}://{parsed_url.netloc or 'www.vinted.pt'}"
+    query_pairs = list(parse_qsl(parsed_url.query, keep_blank_values=False))
+    max_items = int(watch.get("max_items") or 15)
+    params = query_pairs + [("per_page", str(max_items)), ("page", "1")]
+    api_url = f"{base_origin}/api/v2/catalog/items"
+
+    for attempt in range(2):
+        try:
+            sess = _init_direct_session(force_refresh=(attempt == 1))
+            resp = sess.get(
+                api_url,
+                params=params,
+                headers={
+                    "Accept": "application/json, text/plain, */*",
+                    "Referer": watch["url"],
+                    "X-Requested-With": "XMLHttpRequest",
+                },
+                timeout=20,
+            )
+            if resp.status_code == 401 and attempt == 0:
+                log.info("  [Direto $0] HTTP 401 — a renovar cookie de sessão...")
+                continue
+            if resp.status_code in (401, 403, 429):
+                _DIRECT_BLOCKED = True
+                if QUOTA:
+                    QUOTA.record_direct(0, ok=False)
+                log.info(
+                    "  [Direto $0] Bloqueado pela proteção Vinted (HTTP %d); a ativar fallback Apify.",
+                    resp.status_code,
+                )
+                return None
+            resp.raise_for_status()
+            payload = resp.json()
+            raw_items = payload.get("items") if isinstance(payload, dict) else None
+            if not isinstance(raw_items, list):
+                _DIRECT_BLOCKED = True
+                if QUOTA:
+                    QUOTA.record_direct(0, ok=False)
+                return None
+            items = normalize_raw_vinted_items(raw_items)
+            if QUOTA:
+                QUOTA.record_direct(len(items), ok=True)
+            log.info("  [Direto $0] %d anúncios recolhidos gratuitamente.", len(items))
+            return items
+        except Exception as exc:
+            if attempt == 0 and "401" in str(exc):
+                continue
+            _DIRECT_BLOCKED = True
+            if QUOTA:
+                QUOTA.record_direct(0, ok=False)
+            log.info("  [Direto $0] Indisponível (%s); a ativar fallback Apify.", str(exc)[:120])
+            return None
+    return None
+
+
+def _get_available_apify_token() -> str | None:
+    """
+    Seleciona o próximo token Apify saudável:
+    - Na conta principal (índice 0), respeita APIFY_RESERVE_USD para proteger o Gestor de Vendas.
+    - Se a conta 1 atingir a reserva ou der 402/403, roda automaticamente para APIFY_API_TOKEN_2/3.
+    """
+    for idx, tok in enumerate(APIFY_TOKENS):
+        if tok in _APIFY_TOKEN_HEALTH:
+            if _APIFY_TOKEN_HEALTH[tok]:
+                return tok
+            continue
+
+        snap = fetch_apify_limits(tok)
+        if snap is None:
+            _APIFY_TOKEN_HEALTH[tok] = True
+            return tok
+
+        reserve = APIFY_RESERVE_USD if idx == 0 else 0.05
+        rem = snap.get("remaining_usd", 0.0)
+        if snap.get("limit_usd", 0.0) > 0 and rem <= reserve:
+            _APIFY_TOKEN_HEALTH[tok] = False
+            log.warning(
+                "Apify Conta %d abaixo da reserva de segurança ($%.2f restantes <= $%.2f reservados para Vendas) — ignorada.",
+                idx + 1,
+                rem,
+                reserve,
+            )
+            continue
+
+        _APIFY_TOKEN_HEALTH[tok] = True
+        return tok
+    return None
+
+
+def fetch_watch_items_apify(watch: dict[str, Any]) -> list[dict[str, Any]]:
+    """Camada 2 (Fallback pago): Consulta Apify usando o pool de tokens e respeitando reserva."""
+    url = watch["url"]
+    max_items = int(watch.get("max_items") or 15)
+    endpoint = f"https://api.apify.com/v2/acts/{APIFY_ACTOR_ID}/run-sync-get-dataset-items"
+    actor_input = {
+        "urls": [url],
+        "startUrls": [{"url": url}],
+        "searchUrls": [url],
+        "maxItems": max_items,
+    }
+
+    last_exc: Exception | None = None
+    while True:
+        token = _get_available_apify_token()
+        if not token:
+            raise RuntimeError("Sem token Apify disponível acima da reserva de segurança.")
+        try:
+            resp = requests.post(
+                endpoint,
+                params={"token": token, "clean": "true"},
+                json=actor_input,
+                timeout=150,
+            )
+            if resp.status_code in (402, 403):
+                _APIFY_TOKEN_HEALTH[token] = False
+                log.warning("Token Apify sem quota (HTTP %d); a tentar próximo token no pool...", resp.status_code)
+                continue
+            resp.raise_for_status()
+            raw_items = resp.json()
+            if not isinstance(raw_items, list):
+                if QUOTA:
+                    QUOTA.record_apify(0)
+                return []
+            if QUOTA:
+                QUOTA.record_apify(len(raw_items))
+            items = normalize_raw_vinted_items(raw_items)
+            log.info("  [Fallback Apify] %d anúncios recolhidos.", len(items))
+            return items
+        except Exception as exc:
+            last_exc = exc
+            if any(code in str(exc) for code in ("402", "403")):
+                _APIFY_TOKEN_HEALTH[token] = False
+                continue
+            raise
+    raise RuntimeError(f"Apify falhou: {last_exc}")
+
+
 # =============================================================================
-# 4. FILTROS DETERMINÍSTICOS (CUSTO IA = 0 €)
+# 4. FILTROS DETERMINÍSTICOS COM WORD-BOUNDARIES (CUSTO IA = 0 €)
 # =============================================================================
 def condition_meets_min(item_cond: str, min_cond: str) -> bool:
     if not min_cond or not item_cond:
@@ -474,6 +678,16 @@ def size_matches_watch(item_size: str, allowed_sizes: list[str]) -> bool:
     if any(t in ("xs", "s", "m", "xl", "xxl", "xxxl", "2xl", "3xl") and t not in allowed_lower for t in tokens):
         return False
     return any(t in allowed_lower for t in tokens)
+
+
+def _contains_term(text: str, term: str) -> bool:
+    """Matching por fronteira de palavra para evitar falsos positivos (ex.: 'sweat' NÃO bloqueia 'sweater')."""
+    t = term.strip().lower()
+    if not t:
+        return False
+    # Usa lookarounds alfanuméricos para suportar acentos e pontuação (ex.: 'u.s. polo', 't-shirt', '100% acrílico')
+    pattern = r"(?<![0-9A-Za-zÀ-ÿ])" + re.escape(t) + r"(?![0-9A-Za-zÀ-ÿ])"
+    return re.search(pattern, text) is not None
 
 
 def passes_deterministic_filters(
@@ -505,13 +719,13 @@ def passes_deterministic_filters(
     )
 
     for bad in GLOBAL_BLACKLIST_WORDS:
-        if bad in haystack:
+        if _contains_term(haystack, bad):
             return False, f"blacklist global ({bad})"
     for bad in watch.get("exclude_words") or []:
-        if bad.lower() in haystack:
+        if _contains_term(haystack, bad):
             return False, f"palavra excluída ({bad})"
     for bad_b in watch.get("exclude_brands") or []:
-        if bad_b.lower() in (item.get("brand") or "").lower():
+        if _contains_term((item.get("brand") or "").lower(), bad_b):
             return False, f"marca excluída ({bad_b})"
 
     req_brands = [b.lower() for b in (watch.get("required_brands") or [])]
@@ -521,7 +735,7 @@ def passes_deterministic_filters(
             return False, f"marca fora do alvo ({item.get('brand') or 'vazia'})"
 
     must_any = [w.lower() for w in (watch.get("must_include_any") or [])]
-    if must_any and not any(w in title_low for w in must_any):
+    if must_any and not any(_contains_term(title_low, w) for w in must_any):
         return False, "tipo de peça fora do alvo no título"
 
     if not size_matches_watch(item.get("size", ""), watch.get("allowed_sizes") or []):
@@ -682,7 +896,6 @@ def get_groq_models() -> list[str]:
 
 
 def call_groq_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool]:
-    """Só usa Groq se existir modelo multimodal ativo (a foto prevalece sobre o texto)."""
     if not photos_bytes:
         raise RuntimeError("Sem fotografia para auditoria visual na Groq.")
 
@@ -807,9 +1020,6 @@ def _format_audit(parsed: dict[str, Any], source: str, used_vision: bool) -> dic
 
     approved = bool(parsed.get("approved"))
 
-    # Guardrails rígidos alinhados com as secções 2 e 4 do auditor:
-    # - Sem auditoria visual -> evidência insuficiente (score máximo 5, approved=False)
-    # - Score <= 6 -> nunca aprovado
     if not used_vision:
         score = min(score, 5)
         approved = False
@@ -831,7 +1041,6 @@ def _format_audit(parsed: dict[str, Any], source: str, used_vision: bool) -> dic
 def audit_deal_with_ai(
     watch: dict[str, Any], item: dict[str, Any], photos_bytes: list[bytes]
 ) -> dict[str, Any]:
-    # Regra 2 (Auditoria Visual): sem foto não há evidência suficiente -> score máx. 5, reprovado
     if not photos_bytes:
         return {
             "approved": False,
@@ -871,7 +1080,6 @@ def audit_deal_with_ai(
         except Exception as exc:
             log.warning("IA 'openrouter' (visão) falhou em #%s: %s", item["vinted_id"], exc)
 
-    # Nunca aprova às cegas sem visão
     return {
         "approved": False,
         "score": 5,
@@ -883,7 +1091,7 @@ def audit_deal_with_ai(
 
 
 # =============================================================================
-# 6. RANKING GLOBAL, RESUMO DIÁRIO DE QUOTAS E ORQUESTRAÇÃO
+# 6. RANKING GLOBAL, ROTAÇÃO JUSTA E ORQUESTRAÇÃO
 # =============================================================================
 def should_evaluate_item(
     vid: str, price: float, seen: dict[str, dict[str, Any]]
@@ -898,12 +1106,6 @@ def should_evaluate_item(
 
 
 def rank_approved_deals(approved_pool: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """
-    Ordena todos os achados aprovados (7 a 10) para enviar apenas o #1 melhor absoluto:
-    1. Maior nota IA (10 > 9 > 8 > 7)
-    2. Maior desconto real à porta vs. referência
-    3. Menor custo real à porta (desempate)
-    """
     return sorted(
         approved_pool,
         key=lambda d: (
@@ -925,26 +1127,72 @@ def main() -> None:
 
     watches = load_watches()
     seen = load_seen()
+    total_w = len(watches)
+    start_cursor = get_watch_cursor(seen, total_w)
+
+    # Começa pelo cursor rotativo (quando cai para Apify limitado, roda por todas as marcas de forma justa)
+    ordered_indices = [(start_cursor + offset) % total_w for offset in range(total_w)]
 
     ai_audits_used = 0
+    apify_calls_this_run = 0
     total_scraped = 0
+    watches_processed = 0
     approved_pool: list[dict[str, Any]] = []
 
-    for watch in watches:
+    log.info(
+        "Modo de recolha: %s | Tokens Apify: %d | Teto Apify/dia: %d (hoje: %d) | Cursor inicial: %d/%d",
+        SCRAPER_MODE,
+        len(APIFY_TOKENS),
+        MAX_APIFY_DEALS_CALLS_PER_DAY,
+        QUOTA.get_today_apify_calls("vinted_deals"),
+        start_cursor + 1,
+        total_w,
+    )
+
+    for w_idx in ordered_indices:
         if ai_audits_used >= MAX_AI_AUDITS_PER_RUN:
             log.info("Teto global de auditorias IA atingido; restantes pesquisas ficam para o próximo ciclo.")
             break
 
+        watch = watches[w_idx]
         wname = watch.get("name", watch.get("id", "watch"))
-        log.info("A pesquisar: %s", wname)
-        try:
-            items = fetch_watch_items_apify(watch)
-        except Exception as exc:
-            log.error("Erro Apify em '%s': %s", wname, exc)
+        log.info("A pesquisar [%d/%d]: %s", w_idx + 1, total_w, wname)
+
+        items: list[dict[str, Any]] | None = None
+
+        # Camada 1: Direto gratuito ($0)
+        if SCRAPER_MODE in ("auto", "direct_only"):
+            items = fetch_watch_items_direct(watch)
+
+        # Camada 2: Fallback Apify (controlado por orçamento diário e reserva de segurança)
+        if items is None and SCRAPER_MODE in ("auto", "apify_only"):
+            today_apify = QUOTA.get_today_apify_calls("vinted_deals")
+            if apify_calls_this_run >= MAX_APIFY_CALLS_PER_RUN:
+                log.info(
+                    "  Limite de fallback Apify nesta corrida atingido (%d/%d) — restantes marcas ficam para a próxima corrida.",
+                    apify_calls_this_run,
+                    MAX_APIFY_CALLS_PER_RUN,
+                )
+                break
+            if today_apify >= MAX_APIFY_DEALS_CALLS_PER_DAY:
+                log.info(
+                    "  Orçamento diário de Apify do Radar atingido (%d/%d chamadas hoje) — a poupar saldo mensal.",
+                    today_apify,
+                    MAX_APIFY_DEALS_CALLS_PER_DAY,
+                )
+                break
+            try:
+                items = fetch_watch_items_apify(watch)
+                apify_calls_this_run += 1
+            except Exception as exc:
+                log.error("  Erro fallback Apify em '%s': %s", wname, exc)
+                break
+
+        if items is None:
             continue
 
+        watches_processed += 1
         total_scraped += len(items)
-        log.info("  -> %d anúncios recolhidos.", len(items))
 
         candidates: list[dict[str, Any]] = []
         for item in items:
@@ -1011,6 +1259,10 @@ def main() -> None:
                     }
                 )
 
+    # Avança o cursor consoante o número de pesquisas realmente concluídas
+    if watches_processed > 0:
+        set_watch_cursor(seen, start_cursor + watches_processed, total_w)
+
     ranked = rank_approved_deals(approved_pool)
     winners = ranked[:MAX_ALERTS_PER_RUN]
     discarded = ranked[MAX_ALERTS_PER_RUN:]
@@ -1041,6 +1293,7 @@ def main() -> None:
     ):
         summary_html = QUOTA.build_daily_summary_html(
             apify_token=APIFY_TOKEN,
+            extra_apify_tokens=APIFY_TOKENS[1:],
             openrouter_key=OPENROUTER_API_KEY,
         )
         send_text_message(summary_html, disable_notification=True)
@@ -1052,7 +1305,9 @@ def main() -> None:
         QUOTA.save()
 
     log.info(
-        "Ciclo concluído: %d artigos lidos | %d auditados por IA | %d aprovados | %d enviado(s) (dry_run=%s).",
+        "Ciclo concluído: %d/%d pesquisas | %d artigos lidos | %d auditados por IA | %d aprovados | %d enviado(s) (dry_run=%s).",
+        watches_processed,
+        total_w,
         total_scraped,
         ai_audits_used,
         len(ranked),

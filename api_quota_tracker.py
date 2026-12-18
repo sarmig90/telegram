@@ -36,6 +36,9 @@ def _empty_day() -> dict[str, Any]:
 def _empty_script() -> dict[str, Any]:
     return {
         "runs": 0,
+        "direct_ok": 0,
+        "direct_fail": 0,
+        "direct_items": 0,
         "apify_calls": 0,
         "apify_items": 0,
         "ai_calls": 0,
@@ -69,9 +72,12 @@ def fetch_apify_limits(apify_token: str) -> dict[str, Any] | None:
         limits = data.get("limits") or {}
         current = data.get("current") or {}
         cycle = data.get("monthlyUsageCycle") or {}
+        usage_usd = float(current.get("monthlyUsageUsd") or 0.0)
+        limit_usd = float(limits.get("maxMonthlyUsageUsd") or 0.0)
         return {
-            "usage_usd": float(current.get("monthlyUsageUsd") or 0.0),
-            "limit_usd": float(limits.get("maxMonthlyUsageUsd") or 0.0),
+            "usage_usd": usage_usd,
+            "limit_usd": limit_usd,
+            "remaining_usd": max(0.0, limit_usd - usage_usd) if limit_usd > 0 else 0.0,
             "usage_cu": float(current.get("monthlyActorComputeUnits") or 0.0),
             "limit_cu": float(limits.get("maxMonthlyActorComputeUnits") or 0.0),
             "cycle_start": cycle.get("startAt"),
@@ -125,6 +131,9 @@ class QuotaTracker:
         self.data = self._load()
         day = self._day()
         s_rec = day["scripts"].setdefault(self.script_name, _empty_script())
+        s_rec.setdefault("direct_ok", 0)
+        s_rec.setdefault("direct_fail", 0)
+        s_rec.setdefault("direct_items", 0)
         s_rec["runs"] += 1
 
         # Regista linha de base da Apify no início do dia para calcular gasto diário real em USD
@@ -146,6 +155,24 @@ class QuotaTracker:
 
     def _day(self) -> dict[str, Any]:
         return self.data["days"].setdefault(self.today, _empty_day())
+
+    def get_today_apify_calls(self, script_name: str | None = None) -> int:
+        scripts = self._day().get("scripts") or {}
+        if script_name:
+            return int((scripts.get(script_name) or {}).get("apify_calls", 0))
+        return sum(int(s.get("apify_calls", 0)) for s in scripts.values())
+
+    def record_direct(self, items_returned: int = 0, ok: bool = True) -> None:
+        day = self._day()
+        s_rec = day["scripts"].setdefault(self.script_name, _empty_script())
+        s_rec.setdefault("direct_ok", 0)
+        s_rec.setdefault("direct_fail", 0)
+        s_rec.setdefault("direct_items", 0)
+        if ok:
+            s_rec["direct_ok"] += 1
+            s_rec["direct_items"] += max(0, int(items_returned))
+        else:
+            s_rec["direct_fail"] += 1
 
     def record_apify(self, items_returned: int = 0) -> None:
         day = self._day()
@@ -217,6 +244,7 @@ class QuotaTracker:
     def build_daily_summary_html(
         self,
         apify_token: str = "",
+        extra_apify_tokens: list[str] | None = None,
         openrouter_key: str = "",
         now: datetime | None = None,
     ) -> str:
@@ -225,6 +253,9 @@ class QuotaTracker:
         scripts = day.get("scripts") or {}
         providers = day.get("providers") or {}
 
+        total_direct_ok = sum(int(s.get("direct_ok", 0)) for s in scripts.values())
+        total_direct_fail = sum(int(s.get("direct_fail", 0)) for s in scripts.values())
+        total_direct_items = sum(int(s.get("direct_items", 0)) for s in scripts.values())
         total_apify_calls = sum(int(s.get("apify_calls", 0)) for s in scripts.values())
         total_apify_items = sum(int(s.get("apify_items", 0)) for s in scripts.values())
 
@@ -233,32 +264,57 @@ class QuotaTracker:
             "",
         ]
 
-        # 1. Apify (dados reais da conta + breakdown do dia)
-        apify_snap = fetch_apify_limits(apify_token or self.apify_token)
-        lines.append("<b>🕷️ Apify</b>")
-        lines.append(
-            f"• <b>Hoje:</b> {total_apify_calls} chamada(s) ({total_apify_items} anúncios lidos)"
-        )
-        if apify_snap:
-            u_usd = apify_snap["usage_usd"]
-            l_usd = apify_snap["limit_usd"]
-            pct = (u_usd / l_usd * 100.0) if l_usd > 0 else 0.0
-            start_usd = day.get("apify_usd_start")
-            today_usd_str = ""
-            if start_usd is not None:
-                delta_usd = max(0.0, u_usd - float(start_usd))
-                today_usd_str = f" (~${delta_usd:.3f} hoje)"
-            cycle_end = (apify_snap.get("cycle_end") or "")[:10]
-            cycle_str = f" · renova {cycle_end}" if cycle_end else ""
+        # 1. Recolha Vinted (Direto gratuito + Apify)
+        lines.append("<b>🕷️ Recolha Vinted</b>")
+        if total_direct_ok > 0 or total_direct_fail > 0:
             lines.append(
-                f"• <b>Mensal real:</b> ${u_usd:.2f} / ${l_usd:.2f} ({pct:.1f}%){today_usd_str}{cycle_str}"
+                f"• <b>Direto gratuito ($0):</b> {total_direct_ok} ok / {total_direct_fail} bloqueado(s) "
+                f"({total_direct_items} anúncios)"
             )
-            if apify_snap["limit_cu"] > 0:
+        lines.append(
+            f"• <b>Apify hoje:</b> {total_apify_calls} chamada(s) ({total_apify_items} anúncios lidos)"
+        )
+
+        primary_tok = apify_token or self.apify_token
+        all_tokens = [t for t in [primary_tok] + list(extra_apify_tokens or []) if t]
+        for idx, tok in enumerate(all_tokens, start=1):
+            snap = fetch_apify_limits(tok)
+            lbl = "Conta 1" if len(all_tokens) > 1 else "Mensal real"
+            if len(all_tokens) > 1 and idx > 1:
+                lbl = f"Conta {idx}"
+            if snap:
+                u_usd = snap["usage_usd"]
+                l_usd = snap["limit_usd"]
+                pct = (u_usd / l_usd * 100.0) if l_usd > 0 else 0.0
+                today_usd_str = ""
+                if idx == 1 and day.get("apify_usd_start") is not None:
+                    delta_usd = max(0.0, u_usd - float(day["apify_usd_start"]))
+                    today_usd_str = f" (~${delta_usd:.3f} hoje)"
+                cycle_end = (snap.get("cycle_end") or "")[:10]
+                cycle_str = f" · renova {cycle_end}" if cycle_end else ""
                 lines.append(
-                    f"• <b>Compute Units:</b> {apify_snap['usage_cu']:.2f} / {apify_snap['limit_cu']:.0f} CU"
+                    f"• <b>{lbl}:</b> ${u_usd:.2f} / ${l_usd:.2f} ({pct:.1f}%){today_usd_str}{cycle_str}"
                 )
-        else:
-            lines.append("• <i>Saldo mensal indisponível (falha na consulta /users/me/limits)</i>")
+                if idx == 1 and l_usd > 0 and cycle_end:
+                    try:
+                        end_dt = datetime.fromisoformat(cycle_end).replace(tzinfo=timezone.utc)
+                        days_left = max(1, (end_dt - now_dt).days)
+                        rem_usd = max(0.0, l_usd - u_usd)
+                        daily_budget = rem_usd / days_left
+                        warn = ""
+                        if day.get("apify_usd_start") is not None and (u_usd - float(day["apify_usd_start"])) > daily_budget * 1.2:
+                            warn = " ⚠️ ritmo acima do teto mensal"
+                        lines.append(
+                            f"• <b>Saldo restante:</b> ${rem_usd:.2f} ({days_left}d · ~${daily_budget:.3f}/dia){warn}"
+                        )
+                    except ValueError:
+                        pass
+                if snap["limit_cu"] > 0 and snap["usage_cu"] > 0:
+                    lines.append(
+                        f"• <b>Compute Units:</b> {snap['usage_cu']:.2f} / {snap['limit_cu']:.0f} CU"
+                    )
+            else:
+                lines.append(f"• <i>{lbl}: saldo indisponível</i>")
 
         # 2. IA (Gemini / Groq / OpenRouter)
         lines.append("")
@@ -298,14 +354,22 @@ class QuotaTracker:
         if not any_ai:
             lines.append("• Sem chamadas IA registadas hoje.")
 
-        # Saldo real OpenRouter (mesmo se 0 chamadas hoje, só mostra se houver chave e dados relevantes)
         or_info = fetch_openrouter_key_info(openrouter_key)
         if or_info:
             f_req = or_info.get("free_daily_requests")
             u_day = or_info.get("usage_daily")
             rem = or_info.get("limit_remaining")
             parts = []
-            if f_req is not None:
+            if isinstance(f_req, dict):
+                used = f_req.get("used")
+                lim = f_req.get("limit")
+                rem_req = f_req.get("remaining")
+                if used is not None and lim is not None:
+                    rem_txt = f" (restam {rem_req})" if rem_req is not None else ""
+                    parts.append(f"free hoje: {used}/{lim}{rem_txt}")
+                elif used is not None:
+                    parts.append(f"free hoje: {used} req")
+            elif f_req is not None:
                 parts.append(f"free hoje: {f_req} req")
             if u_day is not None and float(u_day) > 0:
                 parts.append(f"gasto hoje: ${float(u_day):.4f}")
@@ -324,9 +388,10 @@ class QuotaTracker:
             }
             for sname, srec in sorted(scripts.items()):
                 lbl = labels.get(sname, sname)
+                dir_str = f"{srec['direct_ok']} direto | " if srec.get("direct_ok") else ""
                 lines.append(
                     f"• <b>{html.escape(lbl)}:</b> {srec.get('runs', 0)} corridas | "
-                    f"{srec.get('apify_calls', 0)} Apify | {srec.get('ai_calls', 0)} IA"
+                    f"{dir_str}{srec.get('apify_calls', 0)} Apify | {srec.get('ai_calls', 0)} IA"
                     + (f" ({srec['ai_429']}×429)" if srec.get("ai_429") else "")
                 )
 
