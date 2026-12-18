@@ -6,12 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288590",
-    "bilbiamtengarsada/288591",
-    "bilbiamtengarsada/288592",
-    "bilbiamtengarsada/288593",
-    "bilbiamtengarsada/288594",
-    "bilbiamtengarsada/288595",
     "bilbiamtengarsada/288596",
     "bilbiamtengarsada/288597",
     "bilbiamtengarsada/288598",
@@ -2005,7 +1999,13 @@
     "chollometro/90880",
     "descontosAinanas/183245",
     "bilbiamtengarsada/289509",
-    "bilbiamtengarsada/289510"
+    "bilbiamtengarsada/289510",
+    "descontosAinanas/183246",
+    "descontosAinanas/183247",
+    "descontosAinanas/183248",
+    "descontosAinanas/183249",
+    "descontosAinanas/183250",
+    "descontosAinanas/183251"
   ],
   "alerted_items": {
     "asin:B09FFHFCGD": {
@@ -4775,6 +4775,14 @@
     "asin:B0F193XY2Z": {
       "ts": 1797607276,
       "price": 6.7
+    },
+    "asin:B0C49LP9M1": {
+      "ts": 1797607577,
+      "price": 103.33
+    },
+    "asin:B08BJQCJSD": {
+      "ts": 1797607629,
+      "price": 3.43
     }
   },
   "evaluated_fingerprints": [
@@ -14239,6 +14247,49 @@
       "ts": 1797607276.2107809,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289510"
+    },
+    {
+      "tokens": [
+        "sistema",
+        "hi-fi",
+        "sharp",
+        "tokyo",
+        "radio",
+        "dab+/fm",
+        "leitor",
+        "cd/mp3",
+        "usb",
+        "bluetooth",
+        "conta"
+      ],
+      "codes": [
+        "cd/mp3"
+      ],
+      "strong_codes": [
+        "cd/mp3"
+      ],
+      "price": 103.33,
+      "ts": 1797607577.4352517,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183246"
+    },
+    {
+      "tokens": [
+        "guardanapos",
+        "papel",
+        "renova",
+        "natal",
+        "pack",
+        "20",
+        "camadas",
+        "ultradecorados"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 3.43,
+      "ts": 1797607629.1670637,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183250"
     }
   ],
   "pending_verify": {},
@@ -17659,7 +17710,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 450
+      "2026-12-18": 453
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17679,7 +17730,7 @@
       "2026-12-15": 70,
       "2026-12-16": 88,
       "2026-12-17": 103,
-      "2026-12-18": 66
+      "2026-12-18": 67
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -17687,7 +17738,7 @@
       "2026-12-15": 371,
       "2026-12-16": 376,
       "2026-12-17": 322,
-      "2026-12-18": 212
+      "2026-12-18": 220
     },
     "vinted": {
       "2026-12-13": 6,
@@ -17698,13 +17749,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0CK2FZ38N": [
-      {
-        "ts": 1797271576,
-        "p": 48.01,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0HG6ZTKQV": [
       {
         "ts": 1797271595,
@@ -28604,37 +28648,25 @@
         "p": 6.7,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0C49LP9M1": [
+      {
+        "ts": 1797607577,
+        "p": 103.33,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B08BJQCJSD": [
+      {
+        "ts": 1797607629,
+        "p": 3.43,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797603728,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289502",
-      "produto": "Amazon Basics | Pack de 30 cabides de plástico resistentes e antideslizantes",
-      "promo": 10.12,
-      "market": 30.99,
-      "disc": 67,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de a comparação contra produtos equivalentes no mercado indicar um preço de referência superior, trata-se de um artigo de marca própria da Amazon sem hi…",
-      "url": "https://www.amazon.es/dp/B07Y8QBXGL"
-    },
-    {
-      "ts": 1797603742,
-      "channel": "Chollometro",
-      "post_id": "chollometro/90878",
-      "produto": "Dixan Gel Total 4 en 1, Detergente Lavadora Líquido, Pack de 4x30D (120 Doses)",
-      "promo": 16.98,
-      "market": 20.08,
-      "disc": 15,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O pack de 120 doses custa 16,98€, apresentando apenas um desconto real de 15% face ao preço unitário normalizado de 20,08€ na Clarel.",
-      "url": "https://www.amazon.es/dp/B0BZ4SCSLW"
-    },
     {
       "ts": 1797604287,
       "channel": "Dezcontos.pt",
@@ -28803,6 +28835,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A evidência fornecida não contém preços de retalhistas independentes válidos para o mesmo produto, impedindo a validação externa rigorosa do mercado.",
       "url": "https://www.amazon.es/dp/B0F193XY2Z"
+    },
+    {
+      "ts": 1797607582,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183246",
+      "produto": "Sistema Hi-Fi Sharp Tokyo XL-B720D (Unidade)",
+      "promo": 103.33,
+      "market": 108.94,
+      "disc": 5,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O sistema Hi-Fi Sharp Tokyo encontra-se a 103,33€ na Amazon.es, abaixo do preço praticado por retalhistas concorrentes como a PcComponentes (116,22€) e alinhad…",
+      "url": "https://www.amazon.es/dp/B0C49LP9M1"
+    },
+    {
+      "ts": 1797607629,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183250",
+      "produto": "Renova Guardanapos de Natal, pack de 20 un. (33x33cm)",
+      "promo": 3.43,
+      "market": 4.03,
+      "disc": 15,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O desconto anunciado é de apenas cerca de 15% via Subscreva e Poupe, não atingindo o patamar mínimo de 30% exigido para classificar a oferta como imperdível.",
+      "url": "https://www.amazon.es/dp/B08BJQCJSD"
     }
   ],
   "stage1_usage": {
@@ -29027,7 +29085,9 @@
       1797605462.700244,
       1797606087.1064198,
       1797606969.4415364,
-      1797607276.2107155
+      1797607276.2107155,
+      1797607577.4351985,
+      1797607629.1670134
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -29060,7 +29120,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797607254,
+      "ts": 1797607560,
       "reason": "erro 432"
     }
   },
@@ -29109,8 +29169,8 @@
         "published": 26
       },
       "2026-12-18": {
-        "seen": 122,
-        "evaluated": 54,
+        "seen": 128,
+        "evaluated": 56,
         "published": 15
       }
     },
