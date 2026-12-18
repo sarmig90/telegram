@@ -69,8 +69,10 @@ ARCHIVE_AVAILABLE = True
 DETAIL_FETCH_BLOCKED = False
 
 # Parâmetros determinísticos por estratégia decidida pela IA
+# Otimizado para liquidez rápida preservando margem (oferta privada antes de corte público)
 STRATEGY_CONFIG: dict[str, dict[str, Any]] = {
     "aggressive": {
+        "offer_pct": 0.12,
         "drop_min_days": 3,
         "drop_max_days": 5,
         "drop_min_favs": 2,
@@ -83,6 +85,7 @@ STRATEGY_CONFIG: dict[str, dict[str, Any]] = {
         "relist_discount_pct": 0.10,
     },
     "balanced": {
+        "offer_pct": 0.10,
         "drop_min_days": 4,
         "drop_max_days": 6,
         "drop_min_favs": 3,
@@ -95,6 +98,7 @@ STRATEGY_CONFIG: dict[str, dict[str, Any]] = {
         "relist_discount_pct": 0.05,
     },
     "hold": {
+        "offer_pct": 0.08,
         "drop_min_days": 6,
         "drop_max_days": 9,
         "drop_min_favs": 4,
@@ -623,7 +627,7 @@ def ai_price_items(state: dict[str, Any], target_ids: list[str]) -> list[str]:
         batch = payload_items[start : start + 25]
         batch_prompt = (
             "Analisa estes artigos de um armário na Vinted (mercados PT/ES/FR/IT/BE/NL) cujo objetivo é "
-            "maximizar o escoamento de stock parado sem destruir valor desnecessariamente.\n\n"
+            "maximizar o escoamento de stock parado o mais rápido possível ao melhor preço possível.\n\n"
             "Para CADA artigo, define:\n"
             "1. `min_price`: preço mínimo aceitável em EUR (número). Regras de mercado:\n"
             "   - Fast-fashion/básicos/baixo valor (<=12€): margem mais agressiva (-30% a -45%, chão >=2€).\n"
@@ -699,12 +703,6 @@ def ai_price_items(state: dict[str, Any], target_ids: list[str]) -> list[str]:
 
 
 def ai_plan_bundles(state: dict[str, Any], force_all_active: bool = False) -> list[dict[str, Any]]:
-    """
-    A IA analisa os artigos elegíveis do armário e decide autonomamente:
-    - Quais os artigos exatos (item_ids) que compõem cada lote (2 a 5 peças compatíveis)
-    - Preço do lote (com guardrails)
-    - Título SEO e descrição detalhada listando cada peça do lote
-    """
     now = now_utc()
     candidates: list[dict[str, Any]] = []
 
@@ -838,7 +836,7 @@ def ai_plan_bundles(state: dict[str, Any], force_all_active: bool = False) -> li
     return proposals
 
 
-def ai_draft_relist_copy(item: dict[str, Any]) -> dict[str, str]:
+def ai_draft_relist_copy(item: dict[str, Any], title_only: bool = False) -> dict[str, str]:
     info = {
         "title": item.get("title") or "",
         "brand": item.get("brand") or "",
@@ -848,6 +846,18 @@ def ai_draft_relist_copy(item: dict[str, Any]) -> dict[str, str]:
         "category": item.get("category") or "",
         "price_eur": item.get("current_price"),
     }
+    if title_only:
+        prompt = (
+            "Este anúncio na Vinted Portugal tem 0 favoritos. Melhora o título para SEO de pesquisa "
+            "usando apenas os dados fornecidos (formato `Marca + Tipo + Detalhe + Cor + Tamanho`, sem emojis, máx. 65 caracteres, sem inventar factos).\n"
+            'Devolve APENAS JSON: {"seo_title": "..."}\n\n'
+            f"Dados:\n{json.dumps(info, ensure_ascii=False)}"
+        )
+        parsed, pname = invoke_ai_json(prompt)
+        if isinstance(parsed, dict) and parsed.get("seo_title"):
+            return {"seo_title": str(parsed["seo_title"]).strip(), "description": "", "source": pname}
+        return {"seo_title": "", "description": "", "source": "none"}
+
     prompt = (
         "Cria um título SEO otimizado e uma descrição pronta a colar para republicar este artigo na Vinted Portugal.\n"
         "Regras:\n"
@@ -1086,7 +1096,27 @@ def process_telegram_updates(state: dict[str, Any]) -> None:
 
             title_safe = html.escape(item["title"])
 
-            if action == "drop_done" and len(parts) == 3:
+            if action == "offer_done" and len(parts) == 3:
+                offer_p = float(parts[2])
+                item["last_action_at"] = iso_now()
+                item["updated_at"] = iso_now()
+                record_log(
+                    state,
+                    internal_id,
+                    "PRIVATE_OFFER",
+                    item["current_price"],
+                    offer_p,
+                    "Oferta privada enviada (preço público mantido)",
+                )
+                answer_callback_silent(cq["id"], "Oferta privada registada.")
+                if msg_id:
+                    edit_message_text(
+                        msg_chat_id,
+                        msg_id,
+                        f"✅ <b>Oferta privada enviada:</b> #{internal_id} {title_safe} ({offer_p:.2f} €)",
+                    )
+
+            elif action == "drop_done" and len(parts) == 3:
                 new_p = float(parts[2])
                 old_p = item["current_price"]
                 item["current_price"] = new_p
@@ -1362,7 +1392,7 @@ def fetch_wardrobe_from_apify() -> list[dict[str, Any]]:
 
 
 # =============================================================================
-# 8. RECONCILIADOR DE ESTADO E CIRCUIT BREAKER
+# 8. RECONCILIADOR DE ESTADO, DELTA 24H E CIRCUIT BREAKER
 # =============================================================================
 def text_similarity(a: str, b: str) -> float:
     if not a or not b:
@@ -1404,11 +1434,21 @@ def reconcile_state(
     new_internal_ids: list[str] = []
     matched_relists: list[str] = []
     marked_sold: list[str] = []
+    new_favs_total = 0
+    new_favs_items = 0
 
     for internal_id, item in list(active_items.items()):
         vid = item.get("vinted_id")
         if vid in scraped_by_vid:
             s = scraped_by_vid[vid]
+            prev_favs = int(item.get("favourites", 0))
+            delta = max(0, int(s["favourites"]) - prev_favs)
+            item["prev_favourites"] = prev_favs
+            item["fav_delta_24h"] = delta
+            if delta > 0:
+                new_favs_total += delta
+                new_favs_items += 1
+
             item["title"] = s["title"]
             sync_metadata_fields(item, s)
             item["current_price"] = s["price"]
@@ -1421,6 +1461,7 @@ def reconcile_state(
                 )
         else:
             item["status"] = "SOLD"
+            item["fav_delta_24h"] = 0
             item["updated_at"] = iso_now()
             record_log(
                 state,
@@ -1456,7 +1497,12 @@ def reconcile_state(
             target["title"] = s["title"]
             sync_metadata_fields(target, s)
             target["current_price"] = s["price"]
+            target["prev_favourites"] = 0
             target["favourites"] = s["favourites"]
+            target["fav_delta_24h"] = int(s["favourites"])
+            if s["favourites"] > 0:
+                new_favs_total += int(s["favourites"])
+                new_favs_items += 1
             target["url"] = s["url"]
             target["status"] = "ACTIVE"
             target["cycle_count"] = int(target.get("cycle_count", 0)) + 1
@@ -1494,7 +1540,9 @@ def reconcile_state(
                 "min_price_source": None,
                 "strategy": "balanced",
                 "ai_reason": "",
+                "prev_favourites": s["favourites"],
                 "favourites": s["favourites"],
+                "fav_delta_24h": 0,
                 "cycle_count": 0,
                 "status": "ACTIVE",
                 "listed_at": iso_now(),
@@ -1511,6 +1559,8 @@ def reconcile_state(
         "new_ids": new_internal_ids,
         "matched_relists": matched_relists,
         "marked_sold": marked_sold,
+        "new_favs_total": new_favs_total,
+        "new_favs_items": new_favs_items,
     }
 
 
@@ -1528,24 +1578,62 @@ def apply_backdate_if_requested(state: dict[str, Any]) -> None:
 
 
 # =============================================================================
-# 9. MOTOR DE REGRAS (LOTES IA PRIMEIRO → DEPOIS BAIXAS E REPUBLICAÇÕES)
+# 9. MOTOR DE REGRAS (OFERTAS PRIVADAS → LOTES IA → BAIXAS → REPUBLICAÇÕES)
 # =============================================================================
 def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
     now = now_utc()
 
-    # 1. A IA decide primeiro se há artigos compatíveis a agrupar em lote hoje
-    ai_bundles = ai_plan_bundles(state)
-    bundled_item_ids: set[str] = set()
-    for b in ai_bundles:
-        bundled_item_ids.update(b["item_ids"])
-
-    price_drops: list[dict[str, Any]] = []
-    relist_candidates: list[dict[str, Any]] = []
+    # 1. Prioridade máxima (melhor preço + fecho rápido):
+    #    Artigos que ganharam novos favoritos nas últimas 24h → enviar oferta privada sem baixar o preço público
+    private_offers: list[dict[str, Any]] = []
+    offer_item_ids: set[str] = set()
 
     for internal_id, item in state["items"].items():
         if item["status"] != "ACTIVE":
             continue
-        if internal_id in bundled_item_ids:
+        min_price = item.get("min_price")
+        if min_price is None:
+            continue
+        delta = int(item.get("fav_delta_24h", 0))
+        price = float(item["current_price"])
+        min_p = float(min_price)
+        if delta >= 1 and price > min_p:
+            strategy = item.get("strategy") or "balanced"
+            cfg = STRATEGY_CONFIG.get(strategy, STRATEGY_CONFIG["balanced"])
+            target = price * (1.0 - cfg["offer_pct"])
+            suggested = round_vinted_price(max(min_p, min(price - 0.5, target)))
+            if suggested < price:
+                private_offers.append(
+                    {
+                        "internal_id": internal_id,
+                        "fav_delta": delta,
+                        "suggested_offer": suggested,
+                        "reason": f"+{delta} fav nas últimas 24h | total {item['favourites']} fav",
+                        "item": item,
+                    }
+                )
+                offer_item_ids.add(internal_id)
+
+    private_offers.sort(key=lambda x: (-x["fav_delta"], -float(x["item"]["current_price"])))
+
+    # 2. Lotes sugeridos pela IA (exclui peças que receberam favoritos quentes hoje)
+    raw_bundles = ai_plan_bundles(state)
+    ai_bundles = [
+        b for b in raw_bundles if not any(i in offer_item_ids for i in b["item_ids"])
+    ]
+    bundled_item_ids: set[str] = set()
+    for b in ai_bundles:
+        bundled_item_ids.update(b["item_ids"])
+
+    # 3. Baixas de preço público e Republicações (sem sobreposição com ofertas nem lotes)
+    price_drops: list[dict[str, Any]] = []
+    relist_candidates: list[dict[str, Any]] = []
+    next_action_in_days: int | None = None
+
+    for internal_id, item in state["items"].items():
+        if item["status"] != "ACTIVE":
+            continue
+        if internal_id in offer_item_ids or internal_id in bundled_item_ids:
             continue
 
         min_price = item.get("min_price")
@@ -1565,7 +1653,7 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
         last_act = parse_iso(item.get("last_action_at"))
         days_since_action = (now - last_act).days if last_act else 999
 
-        # Redução de preço (artigo com interesse/favoritos)
+        # Redução de preço público (notifica todos os interessados acumulados)
         if (
             cfg["drop_min_days"] <= days_active <= cfg["drop_max_days"]
             and favs >= cfg["drop_min_favs"]
@@ -1585,7 +1673,7 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
                 )
             continue
 
-        # Candidatos a republicação (baixa tração ou anúncio estagnado)
+        # Republicação (baixa tração ou fim da janela de frescura)
         low_tr = (
             cfg["relist_low_fav_min_days"] <= days_active <= cfg["relist_low_fav_max_days"]
             and favs <= cfg["relist_low_fav_max"]
@@ -1607,21 +1695,30 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
                     "item": item,
                 }
             )
+            continue
+
+        # Estimativa de quando este artigo entrará na próxima janela de ação
+        next_trigger = min(cfg["drop_min_days"], cfg["relist_low_fav_min_days"])
+        wait_d = max(1, next_trigger - days_active)
+        if next_action_in_days is None or wait_d < next_action_in_days:
+            next_action_in_days = wait_d
 
     relist_candidates.sort(
         key=lambda x: (-float(x["item"]["current_price"]), x["item"]["listed_at"])
     )
 
     return {
+        "private_offers": private_offers,
         "ai_bundles": ai_bundles,
         "price_drops": price_drops,
         "relists": relist_candidates[:MAX_RELIST_PER_DAY],
         "relists_backlog": len(relist_candidates),
+        "next_action_in_days": next_action_in_days,
     }
 
 
 # =============================================================================
-# 10. ENTREGA NO TELEGRAM (EXECUÇÃO PURA — ZERO DECISÕES MANUAIS)
+# 10. LEITURA DIÁRIA GARANTIDA + ENTREGA DAS AÇÕES NO TELEGRAM
 # =============================================================================
 def notify_ai_pricing_summary(
     state: dict[str, Any],
@@ -1663,17 +1760,69 @@ def format_specs_block(item: dict[str, Any]) -> str:
     return "<b>Ficha para preencher na Vinted:</b>\n" + "\n".join(specs)
 
 
+def send_daily_briefing(
+    state: dict[str, Any], plan: dict[str, Any], report: dict[str, Any]
+) -> None:
+    """Envia SEMPRE a leitura diária do armário + resumo ordenado das ações a executar."""
+    now = now_utc()
+    active = [i for i in state["items"].values() if i["status"] == "ACTIVE"]
+    total_val = sum(float(i["current_price"]) for i in active)
+    total_min = sum(float(i.get("min_price") or i["current_price"]) for i in active)
+    stagnant = sum(
+        1
+        for i in active
+        if int(i.get("favourites", 0)) == 0
+        and (now - (parse_iso(i.get("listed_at")) or now)).days >= 5
+    )
+
+    offers = plan["private_offers"]
+    drops = plan["price_drops"]
+    bundles = plan["ai_bundles"]
+    relists = plan["relists"]
+    total_actions = len(offers) + len(drops) + len(bundles) + len(relists)
+
+    mov_parts = [f"+{report.get('new_favs_total', 0)} favs (em {report.get('new_favs_items', 0)} artigos)"]
+    if report["marked_sold"]:
+        mov_parts.append(f"💰 {len(report['marked_sold'])} vendido(s)")
+    if report["matched_relists"]:
+        mov_parts.append(f"🔄 {len(report['matched_relists'])} republicado(s) emparelhado(s)")
+    if report["new_ids"]:
+        mov_parts.append(f"🆕 {len(report['new_ids'])} novo(s)")
+
+    lines = [
+        f"<b>📊 LEITURA DIÁRIA VINTED — {now.strftime('%d/%m')}</b>",
+        f"• <b>Armário:</b> {len(active)} ativos | {total_val:.2f} € listados (chão IA: {total_min:.2f} €)",
+        f"• <b>Últimas 24h:</b> {' · '.join(mov_parts)}",
+        f"• <b>Sem tração (0 fav ≥ 5d):</b> {stagnant} artigo(s)",
+        "",
+    ]
+
+    if total_actions == 0:
+        eta = plan.get("next_action_in_days")
+        eta_note = f" Próxima janela prevista em ~{eta} dia(s)." if eta else ""
+        lines.append(f"<b>Ações hoje:</b> Nenhuma — deixa os anúncios maturar na janela atual.{eta_note}")
+    else:
+        lines.append(f"<b>Ações a tomar hoje ({total_actions} — por ordem de prioridade):</b>")
+        if offers:
+            lines.append(f"1. 💬 <b>Oferta privada (novos favoritos):</b> {len(offers)} — fecha rápido sem baixar o preço público")
+        if drops:
+            lines.append(f"2. 📉 <b>Baixar preço público:</b> {len(drops)} — notifica interessados acumulados")
+        if bundles:
+            lines.append(f"3. 📦 <b>Criar lote (IA):</b> {len(bundles)} — agrupa peças paradas")
+        if relists:
+            lines.append(f"4. 🔄 <b>Republicar:</b> {len(relists)} (de {plan['relists_backlog']} elegíveis) — repõe frescura no algoritmo")
+
+    send_message("\n".join(lines))
+
+
 def send_bundle_proposal(bundle: dict[str, Any], index: int = 1, total: int = 1) -> None:
-    """Envia álbum de fotos pela ordem dos artigos + lista explícita das peças do lote + textos prontos."""
     ids = bundle["item_ids"]
     bundle_items = bundle["items"]
     ids_csv = ",".join(ids)
 
-    # Enriquecer atributos das peças do lote antes de mostrar a ficha
     for it in bundle_items:
         enrich_item_from_public_page(it)
 
-    # Junta a 1.ª foto de cada artigo pela ordem exata da lista
     photo_map: dict[str, int] = {}
     if DRY_RUN:
         photo_note = f"[DRY_RUN] Álbum de capa para {len(ids)} artigos"
@@ -1724,7 +1873,6 @@ def send_bundle_proposal(bundle: dict[str, Any], index: int = 1, total: int = 1)
         f"<pre>{html.escape(bundle['description'][:2000])}</pre>"
     )
 
-    # Sem botão de adiar — apenas confirmação de execução
     kb = {
         "inline_keyboard": [
             [
@@ -1738,44 +1886,44 @@ def send_bundle_proposal(bundle: dict[str, Any], index: int = 1, total: int = 1)
     send_message(text, reply_markup=kb)
 
 
-def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
-    bundles = plan["ai_bundles"]
-    drops = plan["price_drops"]
-    relists = plan["relists"]
+def deliver_daily_plan(
+    state: dict[str, Any], plan: dict[str, Any], report: dict[str, Any]
+) -> None:
+    # 0. Envia SEMPRE a leitura diária do armário
+    send_daily_briefing(state, plan, report)
 
-    if not bundles and not drops and not relists:
-        if report["matched_relists"] or report["marked_sold"]:
-            send_message(
-                "<b>Resumo Vinted</b>\n"
-                "• Sem ações urgentes hoje.\n"
-                f"• Emparelhados: {len(report['matched_relists'])} | "
-                f"Vendidos detetados: {len(report['marked_sold'])}"
-            )
-        else:
-            log.info("Sem ações para enviar hoje.")
-        return
+    # 1. Ofertas privadas a novos favoritos (Prioridade 1 — melhor preço)
+    for o in plan["private_offers"]:
+        iid = o["internal_id"]
+        item = o["item"]
+        offer_p = o["suggested_offer"]
+        text = (
+            f"<b>💬 OFERTA PRIVADA (#{iid})</b> — {html.escape(o['reason'])}\n"
+            f"{html.escape(item['title'])}\n"
+            f"Preço público atual: {float(item['current_price']):.2f} € (manter)\n"
+            f"<b>Enviar oferta privada de:</b> <b>{offer_p:.2f} €</b> (Chão IA: {float(item['min_price']):.2f} €)\n"
+            f'<a href="{html.escape(item["url"])}">Abrir anúncio na Vinted</a>'
+        )
+        kb = {
+            "inline_keyboard": [
+                [
+                    {
+                        "text": "✅ Oferta enviada",
+                        "callback_data": f"offer_done:{iid}:{offer_p:.2f}",
+                    },
+                    {"text": "💰 Vendido", "callback_data": f"sold:{iid}"},
+                ]
+            ]
+        }
+        send_message(text, reply_markup=kb)
 
-    summary = (
-        f"<b>PLANO VINTED — {now_utc().strftime('%d/%m')}</b>\n"
-        f"• Criar lote (IA): <b>{len(bundles)}</b>\n"
-        f"• Baixar preço: <b>{len(drops)}</b>\n"
-        f"• Republicar: <b>{len(relists)}</b> (de {plan['relists_backlog']} elegíveis)"
-    )
-    if report["marked_sold"]:
-        summary += f"\n• Vendidos detetados: <b>{len(report['marked_sold'])}</b>"
-    send_message(summary)
-
-    # 1. Lotes prontos a publicar decididos pela IA
-    for idx, b in enumerate(bundles, start=1):
-        send_bundle_proposal(b, idx, len(bundles))
-
-    # 2. Reduções de preço (apenas Feito ou Vendido)
-    for d in drops:
+    # 2. Reduções de preço público
+    for d in plan["price_drops"]:
         iid = d["internal_id"]
         item = d["item"]
         new_p = d["suggested_price"]
         text = (
-            f"<b>BAIXAR PREÇO (#{iid})</b> — {html.escape(d['reason'])}\n"
+            f"<b>📉 BAIXAR PREÇO (#{iid})</b> — {html.escape(d['reason'])}\n"
             f"{html.escape(item['title'])}\n"
             f"Atual: {float(item['current_price']):.2f} € → <b>Novo: {new_p:.2f} €</b> "
             f"(Chão IA: {float(item['min_price']):.2f} €)\n"
@@ -1794,7 +1942,13 @@ def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
         }
         send_message(text, reply_markup=kb)
 
-    # 3. Republicações (apenas Feito ou Já vendi — zero decisões de adiar/lote)
+    # 3. Lotes decididos pela IA
+    bundles = plan["ai_bundles"]
+    for idx, b in enumerate(bundles, start=1):
+        send_bundle_proposal(b, idx, len(bundles))
+
+    # 4. Republicações (máx. 3/dia)
+    relists = plan["relists"]
     for idx, r in enumerate(relists, start=1):
         iid = r["internal_id"]
         item = r["item"]
@@ -1826,8 +1980,14 @@ def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
         if real_desc:
             desc_label = "Descrição original (tocar para copiar):"
             desc_body = real_desc[:2400]
+            # Se tem 0 favoritos mesmo com descrição, sugere título SEO melhorado
+            if int(item.get("favourites", 0)) == 0:
+                draft_t = ai_draft_relist_copy(item, title_only=True)
+                if draft_t["seo_title"] and draft_t["seo_title"].lower() != item["title"].lower():
+                    suggested_seo_title = draft_t["seo_title"]
+                    item["suggested_relist_title"] = suggested_seo_title
         else:
-            draft = ai_draft_relist_copy(item)
+            draft = ai_draft_relist_copy(item, title_only=False)
             desc_label = (
                 f"Descrição sugerida ({draft['source']} — revê medidas/defeitos no link antes de apagar):"
             )
@@ -1849,7 +2009,7 @@ def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
             )
 
         text = (
-            f"<b>REPUBLICAR ({idx}/{len(relists)}) — #{iid}</b> | {html.escape(r['reason'])}\n"
+            f"<b>🔄 REPUBLICAR ({idx}/{len(relists)}) — #{iid}</b> | {html.escape(r['reason'])}\n"
             f"<b>Preço sugerido:</b> {r['suggested_price']:.2f} € "
             f"(atual: {float(item['current_price']):.2f} € | chão IA: {float(item['min_price']):.2f} €)\n"
             f"<i>{html.escape(photo_note)}</i>\n"
@@ -1901,7 +2061,7 @@ def main() -> None:
             save_state(state)
         sys.exit(1)
 
-    # Passo 3: Reconciliação + Circuit Breaker
+    # Passo 3: Reconciliação + Delta 24h + Circuit Breaker
     report = reconcile_state(state, scraped)
     if report["aborted"]:
         log.warning(report["reason"])
@@ -1933,9 +2093,9 @@ def main() -> None:
         priced_ids = ai_price_items(state, to_price)
         notify_ai_pricing_summary(state, priced_ids)
 
-    # Passo 5: Calcular fila diária (Lotes IA + Baixas + Republicações) e enviar no Telegram
+    # Passo 5: Calcular plano diário e enviar Leitura Diária + Pacotes de Ação no Telegram
     plan = build_daily_plan(state)
-    deliver_daily_plan(plan, report)
+    deliver_daily_plan(state, plan, report)
 
     if not DRY_RUN:
         save_state(state)
