@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182684",
-    "descontosAinanas/182685",
-    "bilbiamtengarsada/288634",
     "bilbiamtengarsada/288635",
     "descontosAinanas/182686",
     "descontosAinanas/182687",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/183273",
     "descontosAinanas/183274",
     "bilbiamtengarsada/289541",
-    "chollometro/90885"
+    "chollometro/90885",
+    "descontosAinanas/183275",
+    "descontosAinanas/183276",
+    "descontosAinanas/183277"
   ],
   "alerted_items": {
     "url:portugalgeek.com/5sgV39": {
@@ -4091,8 +4091,8 @@
       "price": 7.42
     },
     "url:amazon.es/amazonprime": {
-      "ts": 1797595950,
-      "price": 14.48
+      "ts": 1797618360,
+      "price": 10.16
     },
     "url:sh.ort.pt/bgd?p=1896503-CZ": {
       "ts": 1797595974,
@@ -4505,6 +4505,10 @@
     "asin:B0CGVSLM1C": {
       "ts": 1797618191,
       "price": 489.56
+    },
+    "asin:B00ZUUEBOQ": {
+      "ts": 1797618373,
+      "price": 90.47
     }
   },
   "evaluated_fingerprints": [
@@ -13090,6 +13094,25 @@
       "ts": 1797618191.615744,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289541"
+    },
+    {
+      "tokens": [
+        "radiador",
+        "oleo",
+        "longhi",
+        "radia",
+        "2000w",
+        "elementos",
+        "niveis"
+      ],
+      "codes": [
+        "2000w"
+      ],
+      "strong_codes": [],
+      "price": 90.47,
+      "ts": 1797618373.9580104,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183277"
     }
   ],
   "pending_verify": {},
@@ -16071,7 +16094,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 513
+      "2026-12-18": 514
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16099,7 +16122,7 @@
       "2026-12-15": 371,
       "2026-12-16": 376,
       "2026-12-17": 322,
-      "2026-12-18": 243
+      "2026-12-18": 246
     },
     "vinted": {
       "2026-12-13": 6,
@@ -16110,13 +16133,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B09XQYD3B6": [
-      {
-        "ts": 1797276685,
-        "p": 323.02,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B091DQNF4J": [
       {
         "ts": 1797276696,
@@ -27011,24 +27027,18 @@
         "p": 489.56,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B00ZUUEBOQ": [
+      {
+        "ts": 1797618373,
+        "p": 90.47,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797613592,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289521",
-      "produto": "Google Pixel 11 Pro 256GB com Fitbit Edge",
-      "promo": 949.0,
-      "market": 1043.4,
-      "disc": 9,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 949,00€ fixa-se abaixo do mercado nacional atual (mínimo de 1011,90€), representando um desconto real de cerca de 12% face à concorrênci…",
-      "url": "https://www.amazon.es/dp/B0HSVSX7Z6"
-    },
     {
       "ts": 1797613928,
       "channel": "Dezcontos.pt",
@@ -27210,6 +27220,19 @@
       "stage": "2.ª auditoria",
       "reason": "A Etapa 1 usou apenas Darty e Fnac (1.339 €) como referência de mercado, ignorando o Back Market a 686,40 € presente na mesma evidência. Com a referência mais…",
       "url": "https://www.amazon.es/dp/B0CGVSLM1C"
+    },
+    {
+      "ts": 1797618377,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183277",
+      "produto": "De'Longhi Radiador a óleo Radia S TRRS 0920C 2000W",
+      "promo": 90.47,
+      "market": 115.38,
+      "disc": 22,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 90,47€ fica ligeiramente abaixo do valor praticado por outros retalhistas como a Euronics (92,90€ a 137,85€), traduzindo-se num desconto…",
+      "url": "https://www.amazon.es/dp/B00ZUUEBOQ"
     }
   ],
   "stage1_usage": {
@@ -27468,7 +27491,8 @@
       1797618059.1780534,
       1797618080.1647682,
       1797618094.5498571,
-      1797618191.6157002
+      1797618191.6157002,
+      1797618373.9579678
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -27553,8 +27577,8 @@
         "published": 26
       },
       "2026-12-18": {
-        "seen": 151,
-        "evaluated": 61,
+        "seen": 154,
+        "evaluated": 62,
         "published": 17
       }
     },
