@@ -6,11 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182730",
-    "descontosAinanas/182731",
-    "descontosAinanas/182732",
-    "chollometro/90778",
-    "bilbiamtengarsada/288701",
     "descontosAinanas/182733",
     "bilbiamtengarsada/288702",
     "bilbiamtengarsada/288703",
@@ -2005,7 +2000,12 @@
     "descontosAinanas/183301",
     "chollometro/90887",
     "bilbiamtengarsada/289556",
-    "bilbiamtengarsada/289557"
+    "bilbiamtengarsada/289557",
+    "bilbiamtengarsada/289558",
+    "bilbiamtengarsada/289559",
+    "bilbiamtengarsada/289560",
+    "bilbiamtengarsada/289561",
+    "bilbiamtengarsada/289562"
   ],
   "alerted_items": {
     "asin:B0H6FZTFZP": {
@@ -4735,6 +4735,19 @@
     },
     "asin:B0FNX3B7FK": {
       "ts": 1797622256
+    },
+    "asin:B0FPF243WR": {
+      "ts": 1797622535
+    },
+    "asin:B0G27BNHZ2": {
+      "ts": 1797622563,
+      "price": 24.39
+    },
+    "asin:B098TV8C93": {
+      "ts": 1797622564
+    },
+    "asin:B0GGSRL31C": {
+      "ts": 1797622565
     }
   },
   "evaluated_fingerprints": [
@@ -13948,6 +13961,19 @@
       "ts": 1797621971.5559886,
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/305765"
+    },
+    {
+      "tokens": [
+        "alguns",
+        "tamanhos",
+        "modelos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 24.39,
+      "ts": 1797622563.3445747,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289559"
     }
   ],
   "pending_verify": {},
@@ -17127,7 +17153,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 628
+      "2026-12-18": 629
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17147,7 +17173,7 @@
       "2026-12-15": 70,
       "2026-12-16": 88,
       "2026-12-17": 103,
-      "2026-12-18": 105
+      "2026-12-18": 106
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -18902,6 +18928,11 @@
     "asin:B0G27BNHZ2": [
       {
         "ts": 1797359498,
+        "p": 24.39,
+        "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1797622563,
         "p": 24.39,
         "ch": "Dezcontos.pt"
       }
@@ -28091,19 +28122,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1797621117,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305748",
-      "produto": "PIAZZA Coctelera de 3 piezas de acero inoxidable – 500 ml",
-      "promo": 14.12,
-      "market": 15.98,
-      "disc": 12,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 14,12€ apresenta apenas cerca de 12% de desconto face ao único retalhista independente encontrado (15,98€), ficando longe do limiar de i…",
-      "url": "https://portugalgeek.com/ogQa1s"
-    },
-    {
       "ts": 1797621163,
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/305751",
@@ -28284,6 +28302,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um desconto inferior a 20% face ao PVP anunciado e carece de fontes de mercado externas suficientes para confirmar o mínimo histórico de for…",
       "url": "https://portugalgeek.com/Dso5Sl"
+    },
+    {
+      "ts": 1797622563,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289559",
+      "produto": "Reebok Viva Speed Sapatilhas de corrida para homem, 1 par",
+      "promo": 24.39,
+      "market": 61.0,
+      "disc": 60,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A evidência fornecida não contém preços de mercado verificáveis para este modelo específico, impedindo uma validação rigorosa.",
+      "url": "https://www.amazon.es/dp/B0G27BNHZ2"
     }
   ],
   "stage1_usage": {
@@ -28619,7 +28650,8 @@
       1797621578.6597216,
       1797621611.8373535,
       1797621953.709951,
-      1797621971.5559416
+      1797621971.5559416,
+      1797622563.3445299
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -28655,7 +28687,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797621959,
+      "ts": 1797622540,
       "reason": "erro 432"
     }
   },
@@ -28682,8 +28714,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 228,
-        "evaluated": 183,
+        "seen": 233,
+        "evaluated": 184,
         "published": 61
       }
     },
