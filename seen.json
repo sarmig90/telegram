@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288705",
     "bilbiamtengarsada/288706",
     "bilbiamtengarsada/288707",
     "bilbiamtengarsada/288708",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/289563",
     "bilbiamtengarsada/289564",
     "bilbiamtengarsada/289565",
-    "chollometro/90888"
+    "chollometro/90888",
+    "bilbiamtengarsada/289566"
   ],
   "alerted_items": {
     "url:portugalgeek.com/CEF0nZ": {
@@ -4697,6 +4697,10 @@
     "url:chollometro.com/ofertas/8x-calve-salsa-en-tarro-sabor-casero-sin-conservantes-30-menos-sal-210-ml-2122168": {
       "ts": 1797623209,
       "price": 5.0
+    },
+    "asin:B07KS31D96": {
+      "ts": 1797623449,
+      "price": 9.03
     }
   },
   "evaluated_fingerprints": [
@@ -13776,6 +13780,25 @@
       "ts": 1797623209.1154916,
       "channel": "Chollometro",
       "post_id": "chollometro/90888"
+    },
+    {
+      "tokens": [
+        "miss",
+        "lulu",
+        "cachecol",
+        "grande",
+        "aos",
+        "quadrados",
+        "tartan",
+        "cinzento",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.03,
+      "ts": 1797623449.191041,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289566"
     }
   ],
   "pending_verify": {},
@@ -16887,7 +16910,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 633
+      "2026-12-18": 634
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16926,20 +16949,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FJXWB78M": [
-      {
-        "ts": 1797292905,
-        "p": 19.3,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0F9LJLZJ1": [
-      {
-        "ts": 1797292923,
-        "p": 15.45,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0853TP6F3": [
       {
         "ts": 1797293150,
@@ -27864,24 +27873,18 @@
         "p": 5.0,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B07KS31D96": [
+      {
+        "ts": 1797623449,
+        "p": 9.03,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797621401,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305760",
-      "produto": "Amazon Basics Conjunto de marcadores pastel, ponta chanfrada, Pack de 10",
-      "promo": 4.4,
-      "market": 5.28,
-      "disc": 17,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O conjunto de 10 marcadores da Amazon Basics está a 4,40€ (mínimo histórico), representando um desconto real de 50% face ao PVP de 8,79€ e abaixo do custo prop…",
-      "url": "https://portugalgeek.com/8xcOh6"
-    },
     {
       "ts": 1797621428,
       "channel": "Descontos AINANAS",
@@ -28063,6 +28066,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto anunciado de 50%, não existem preços de referência suficientes na evidência para o formato exato de 210 ml em retalhistas independentes, res…",
       "url": "https://www.chollometro.com/ofertas/8x-calve-salsa-en-tarro-sabor-casero-sin-conservantes-30-menos-sal-210-ml-2122168?utm_source=telegram&utm_medium=social&utm_content=chollometro"
+    },
+    {
+      "ts": 1797623449,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289566",
+      "produto": "Miss Lulu Cachecol grande aos quadrados tartan cinzento para mulher, 1 unidade",
+      "promo": 9.03,
+      "market": 13.21,
+      "disc": 32,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um preço de 9,03 € face ao habitual de 13,21 €, mas não existem preços de retalhistas independentes suficientes na evidência para validar a…",
+      "url": "https://www.amazon.es/dp/B07KS31D96"
     }
   ],
   "stage1_usage": {
@@ -28402,7 +28418,8 @@
       1797622563.3445299,
       1797622849.6128464,
       1797623189.3382719,
-      1797623209.1154435
+      1797623209.1154435,
+      1797623449.1909819
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -28465,8 +28482,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 236,
-        "evaluated": 186,
+        "seen": 237,
+        "evaluated": 187,
         "published": 61
       }
     },
