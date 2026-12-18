@@ -151,14 +151,12 @@ Regra absoluta: Marca conhecida + preço baixo NÃO justifica aprovação. Uma p
 
 ---
 ### 1. PERFIL FÍSICO E CORTE (RESTRIÇÕES BIOMÉTRICAS)
-- Homem, 1,86 m de altura, ~86 kg.
-- Tronco retangular: Peito 102 cm | Cintura 101 cm.
-- Medida plana alvo (axila a axila): 53 cm a 55 cm (tolerância estrita).
+- Homem, 1,86 m de altura, ~86 kg (peito 102 cm, cintura 101 cm).
+- Critério de tamanho: O tamanho L (e equivalências numéricas configuradas na pesquisa) é suficiente como referência principal; NÃO reproves uma peça apenas por falta da medida plana axila a axila de 53–55 cm nem por cortes L ligeiramente mais amplos.
 - Regras de corte:
   - Priorizar queda reta (Regular, Straight ou Tailored europeu) com boa estrutura nos ombros.
   - Penalizar ou rejeitar cortes Super Slim / Body Fit que afunilem a cintura e decotes em V profundos.
-  - Atenção a cortes americanos largos ou antigos (ex.: Gant, Ralph Lauren, Tommy Hilfiger em tamanho L ultrapassam frequentemente os 57–60 cm axila a axila).
-  - Comprimento: Deve servir a 1,86 m; penalizar peças visualmente curtas de tronco ou mangas (em camisas, evitar comprimentos inferiores a 74 cm).
+  - Comprimento: Deve servir a 1,86 m; penalizar apenas peças visualmente muito curtas de tronco ou mangas (em camisas, evitar comprimentos claramente curtos, < 74 cm, quando visível).
   - Incompatíveis por defeito: Camisas Uniqlo (falha na proporção largura/comprimento) e Calvin Klein Slim Fit (afunilamento excessivo na cintura).
 
 ---
@@ -181,7 +179,7 @@ Ignora o estado declarado pelo vendedor ("Muito bom", "Como novo") se a fotograf
 - 1 a 4 (approved: false): Qualquer defeito estrutural visível, aspeto cansado, design datado, suspeita de peça de senhora, material sintético fraco ou mau valor à porta.
 - 5 a 6 (approved: false): Peça banal, fotos insuficientes para validar estado/estrutura ou desconto fraco face ao retalho novo em campanha.
 - 7 (approved: true apenas se sem falhas visuais nem risco de género): Boa peça e bom preço, mas dependente de validação de medidas ou composição.
-- 8 a 10 (approved: true): Peça visualmente impecável, estética atual, corte compatível com 1,86 m / tronco reto, material natural evidente/confirmado e preço à porta claramente vantajoso.
+- 8 a 10 (approved: true): Peça visualmente impecável, estética atual, tamanho/corte compatível com L e 1,86 m, material natural evidente/confirmado e preço à porta claramente vantajoso.
 
 ---
 ### 5. FORMATO DE SAÍDA OBRIGATÓRIO
@@ -191,7 +189,7 @@ Responde EXCLUSIVAMENTE com um objeto JSON válido, em português de Portugal, s
   "approved": false,
   "score": 1,
   "verdict": "1 a 2 frases diretas sobre o estado real observado na foto, estética/material e se o preço à porta compensa.",
-  "fit_note": "Ação concreta antes de comprar: medidas exatas a confirmar (ex.: axila a axila 53-55 cm e comprimento >= 74 cm), pedido de foto da etiqueta ou motivo técnico de rejeição."
+  "fit_note": "Ação concreta antes de comprar (opcional): confirmação de ajuste em L para 1,86 m, pedido de foto da etiqueta ou motivo técnico de rejeição."
 }"""
 
 _GEMINI_MODELS_CACHE: list[str] | None = None
