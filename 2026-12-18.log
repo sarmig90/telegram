@@ -5645,3 +5645,33 @@
 21:26:52 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (2 lojas indep., -48%): Hauck Duett 2 Carrinho de passeio duplo (1 unidade)
 21:26:57 | INFO | Amazon EU [B013BTPZ6K]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 181.73 € [312/900 hoje, 2076 mês]
 21:26:58 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (62/200 hoje)): Hauck Duett 2 Carrinho de passeio duplo (1 unidade) (-48% / 167.82 EUR)
+
+===== RUN 2026-12-18 21:30:52 WET (#50392446123) =====
+21:30:52 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:30:53 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289588 (ASIN=B0FX42QVY3, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+21:31:15 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [315/900 hoje, 2079 mês]
+21:31:15 | INFO | Pesquisa web [tinysearch] 'Freelander Faca de lâmina fixa em aço D2 com bainha preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [667 hoje, 5361 mês]
+21:31:20 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (19.3 EUR vs mediana 62.99 EUR, -69%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:31:21 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289589 (ASIN=B0058GP74U, modelo=gemini-3.1-flash-lite)...
+21:31:29 | INFO | Pesquisa web [tinysearch] 'Michael Kors Parker Relógio cronógrafo de quartzo para mulher 39 preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [668 hoje, 5362 mês]
+21:31:30 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:31:30 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:31:39 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [317/900 hoje, 2081 mês]
+21:31:39 | INFO | Pesquisa web [ddgs] 'Michael Kors Parker Relógio cronógrafo de quartzo para mulher 39 preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [117 hoje, 681 mês]
+21:31:47 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (115.71 EUR vs mediana 314.0 EUR, -63%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:31:47 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:31:47 | INFO | [PortugalGeek] Sem novas publicações.
+21:31:48 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:31:48 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DKF8Y6DN): descontosAinanas/183315
+21:31:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:31:48 | INFO | [Chollometro] Sem novas publicações.
+21:31:54 | INFO | Pesquisa reviews [tinysearch] 'Freelander Faca de lâmina fixa em aço D2 review pros cons problemas' -> 10 resultado(s) [669 hoje, 5363 mês]
+21:32:01 | INFO | Pesquisa reviews [tinysearch] 'Michael Kors Parker (Ref. MK5354 review pros cons problemas' -> 10 resultado(s) [670 hoje, 5364 mês]
+21:32:01 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:32:01 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:32:01 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:32:01 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+21:32:01 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+21:32:01 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+21:32:08 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Freelander Faca de lâmina fixa em aço D2 com bainha (1 unidade) — A única referência de mercado (knivesandtools 62,99€) é para uma faca D2 diferente, não para o modelo Freelander específico. Não existem >=2 retalhistas independentes para o mesmo produto, nem histórico Amazon verificado. O desconto de 69% não é confirmável. Rejeição por falta de fontes válidas.
+21:32:08 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Michael Kors Parker (Ref. MK5354), cronógrafo quartzo mulher, 39mm (1 unidade) — O desconto de 63% face à mediana de retalhistas PT (314€) é real e confirmado por 2+ fontes independentes. Contudo, Michael Kors é uma fashion watch com qualidade construtiva inferior ao preço: reviews apontam preço/qualidade fraco (opineo.pl nota 2/5 em preço/qualidade), material que pode desbotar e caixa volumosa. Mesmo a 115,71€, o valor é baixo para o que se oferece — alternativas com movimento suíço e melhor acabamento existem nessa faixa de preço. [Bloqueado Python: relação qualidade/preço baixa — Michael Kors é marca de moda que licencia relógios Fossil; qualidade construtiva fraca para o preço, reviews negativas sobre durabilidade.]
