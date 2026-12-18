@@ -3256,3 +3256,32 @@
 12:51:11 | INFO | [Descontos AINANAS] Sem novas publicações.
 12:51:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:51:11 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-18 12:55:35 WET (#50299629828) =====
+12:55:35 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:55:36 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289474 (ASIN=B082855JTF, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:55:58 | INFO | TinyFetch: 1/2 URL(s) lidos -> 0 preço(s) extraído(s) [165/900 hoje, 1929 mês]
+12:55:58 | INFO | Pesquisa web [tinysearch] 'Quiksilver Everyday Volley 15 Calções de banho para homem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [381 hoje, 5075 mês]
+12:55:58 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+12:55:58 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+12:56:05 | INFO | Pesquisa web [ddgs] 'Quiksilver Everyday Volley 15 Calções de banho para homem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [54 hoje, 618 mês]
+12:56:07 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.17 EUR vs mediana 21.0 EUR, -47%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:56:08 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289475 (ASIN=B07SHXD48W, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:56:11 | INFO | Pesquisa web [tinysearch] 'INVICTA Pro Diver Relógio de quartzo para homem em aço preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [382 hoje, 5076 mês]
+12:57:00 | WARNING | Modelo gemini-3.5-flash-lite indisponível (504 após 44.6s) na Etapa 1 — failover imediato no pool.
+12:57:02 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (56.97 EUR vs mediana 179.0 EUR, -68%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+12:57:02 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/289370): bilbiamtengarsada/289476
+12:57:03 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:57:03 | INFO | [PortugalGeek] Sem novas publicações.
+12:57:03 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:57:03 | INFO | [Descontos AINANAS] Sem novas publicações.
+12:57:04 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:57:04 | INFO | [Chollometro] Sem novas publicações.
+12:57:05 | INFO | Pesquisa reviews [tinysearch] 'Quiksilver Everyday Volley 15 | Calções de banho review pros cons problemas' -> 9 resultado(s) [383 hoje, 5077 mês]
+12:57:07 | INFO | Pesquisa reviews [tinysearch] 'Invicta Pro Diver, relógio de quartzo, 43 mm, review pros cons problemas' -> 10 resultado(s) [384 hoje, 5078 mês]
+12:57:07 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:57:07 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+12:57:07 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+12:57:07 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+12:57:22 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por openrouter:z-ai/glm-5.3:free (9/45 hoje)): Quiksilver Everyday Volley 15, calções de banho para homem, 1 unidade (-47% / 9.83 EUR)
+12:57:22 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Invicta Pro Diver, relógio de quartzo 43 mm, azul/prateado, 1 unidade — Não existem >= 2 retalhistas independentes para o mesmo modelo (a única referência de 179 € é a loja oficial da marca e os restantes preços são de modelos diferentes), nem histórico Amazon verificado na evidência, pelo que o desconto de 68% não é comprovável. Além disso, o PVPR da Invicta é cronicamente inflacionado e reviews citam vendas a ~30 USD, tornando o valor de compra fraco mesmo com desconto. [Bloqueado Python: relação qualidade/preço baixa — Invicta é marca de moda com PVPR habitualmente inflacionado; reviews documentam preços de saldo de ~30 USD para este modelo, indicando 179 € como referência irreal.]
