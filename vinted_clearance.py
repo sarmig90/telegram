@@ -31,14 +31,24 @@ APIFY_ACTOR_ID = (
     os.getenv("APIFY_ACTOR_ID") or "epicscrapers~vinted-search-scraper"
 ).strip().replace("/", "~")
 
+# Chaves de IA (reutilizadas do repositório)
+GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
+GROQ_API_KEY = (os.getenv("GROQ_API_KEY") or "").strip()
+OPENROUTER_API_KEY = (os.getenv("OPENROUTER_API_KEY") or "").strip()
+AI_GEMINI_MODEL = (os.getenv("AI_GEMINI_MODEL") or "").strip()
+AI_GROQ_MODEL = (os.getenv("AI_GROQ_MODEL") or "").strip()
+
 STATE_FILE = Path(os.getenv("STATE_FILE") or "wardrobe_state.json")
 MAX_RELIST_PER_DAY = int(os.getenv("MAX_RELIST_PER_DAY") or "3")
+MAX_AI_DISCOUNT_PCT = float(os.getenv("MAX_AI_DISCOUNT_PCT") or "0.50")  # Máx. 50% abaixo do preço inicial
+ABSOLUTE_MIN_FLOOR = float(os.getenv("ABSOLUTE_MIN_FLOOR") or "2.0")     # Nunca abaixo de 2 €
 CIRCUIT_BREAKER_DROP_RATIO = 0.50
 RELIST_MATCH_THRESHOLD = 0.78
-PRICE_DROP_COOLDOWN_DAYS = 3
 
 DRY_RUN = (os.getenv("DRY_RUN") or "false").lower() == "true"
 COMMANDS_ONLY = (os.getenv("COMMANDS_ONLY") or "false").lower() == "true"
+REPRICE_ALL = (os.getenv("REPRICE_ALL") or "false").lower() == "true"
+BACKDATE_DAYS = int(os.getenv("BACKDATE_DAYS") or "0")
 
 TG_API = f"https://api.telegram.org/bot{BOT_TOKEN}"
 TG_FILE_API = f"https://api.telegram.org/file/bot{BOT_TOKEN}"
@@ -49,8 +59,50 @@ HTTP_HEADERS = {
     )
 }
 
-# Estado global em memória para evitar repetir 50 falhas se o canal de arquivo estiver inacessível
 ARCHIVE_AVAILABLE = True
+
+# Parâmetros determinísticos por estratégia decidida pela IA
+STRATEGY_CONFIG: dict[str, dict[str, Any]] = {
+    "aggressive": {
+        "drop_min_days": 3,
+        "drop_max_days": 5,
+        "drop_min_favs": 2,
+        "drop_pct": 0.15,
+        "drop_cooldown": 2,
+        "relist_low_fav_min_days": 4,
+        "relist_low_fav_max_days": 6,
+        "relist_low_fav_max": 2,
+        "relist_stale_days": 7,
+        "relist_discount_pct": 0.10,
+        "bundle_cycles": 2,
+    },
+    "balanced": {
+        "drop_min_days": 4,
+        "drop_max_days": 6,
+        "drop_min_favs": 3,
+        "drop_pct": 0.10,
+        "drop_cooldown": 3,
+        "relist_low_fav_min_days": 5,
+        "relist_low_fav_max_days": 7,
+        "relist_low_fav_max": 2,
+        "relist_stale_days": 10,
+        "relist_discount_pct": 0.05,
+        "bundle_cycles": 2,
+    },
+    "hold": {
+        "drop_min_days": 6,
+        "drop_max_days": 9,
+        "drop_min_favs": 4,
+        "drop_pct": 0.08,
+        "drop_cooldown": 4,
+        "relist_low_fav_min_days": 8,
+        "relist_low_fav_max_days": 11,
+        "relist_low_fav_max": 2,
+        "relist_stale_days": 14,
+        "relist_discount_pct": 0.05,
+        "bundle_cycles": 3,
+    },
+}
 
 
 # =============================================================================
@@ -84,7 +136,6 @@ def load_state() -> dict[str, Any]:
 
 
 def save_state(state: dict[str, Any]) -> None:
-    # Mantém apenas os últimos 300 registos de auditoria para não engordar o JSON
     state["action_log"] = state.get("action_log", [])[-300:]
     tmp = STATE_FILE.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -109,6 +160,13 @@ def record_log(
             "executed_at": iso_now(),
         }
     )
+
+
+def round_vinted_price(value: float) -> float:
+    """Arredonda para preços naturais da Vinted (meios euros abaixo de 10 €, inteiros acima)."""
+    if value < 10.0:
+        return round(value * 2.0) / 2.0
+    return float(round(value))
 
 
 # =============================================================================
@@ -145,7 +203,6 @@ def verify_telegram_access() -> None:
     bot_user = me.get("username")
     log.info("Bot Telegram autenticado: @%s (id=%s)", bot_user, me.get("id"))
 
-    # Validar acesso ao chat principal antes de gastar créditos na Apify
     try:
         chat = tg_post("getChat", {"chat_id": CHAT_ID})
         log.info(
@@ -159,15 +216,9 @@ def verify_telegram_access() -> None:
             bot_user,
             exc,
         )
-        log.error(
-            "DICA: Abre @%s no Telegram e envia /start (ou confirma se o bot é membro/admin do grupo/canal). "
-            "No VintedClearance.yml, usa TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_USER_ID }} para chat privado.",
-            bot_user,
-        )
         if not DRY_RUN:
             sys.exit(1)
 
-    # Validar acesso ao canal de arquivo de fotos
     if ARCHIVE_CHAT_ID != CHAT_ID:
         try:
             arch = tg_post("getChat", {"chat_id": ARCHIVE_CHAT_ID})
@@ -178,13 +229,7 @@ def verify_telegram_access() -> None:
             )
         except Exception as exc:
             ARCHIVE_AVAILABLE = False
-            log.warning(
-                "Canal de arquivo (TELEGRAM_ARCHIVE_CHAT_ID) inacessível (%s). "
-                "O backup de fotos será ignorado nesta execução — adiciona @%s como admin do canal "
-                "e confirma o prefixo -100 no ID.",
-                exc,
-                bot_user,
-            )
+            log.warning("Canal de arquivo inacessível (%s).", exc)
 
 
 def send_message(
@@ -194,7 +239,7 @@ def send_message(
     disable_preview: bool = True,
 ) -> dict[str, Any]:
     if DRY_RUN:
-        log.info("[DRY_RUN] sendMessage -> %s", text[:180].replace("\n", " "))
+        log.info("[DRY_RUN] sendMessage -> %s", text[:200].replace("\n", " "))
         return {}
     payload: dict[str, Any] = {
         "chat_id": chat_id,
@@ -205,6 +250,20 @@ def send_message(
     if reply_markup:
         payload["reply_markup"] = reply_markup
     return tg_post("sendMessage", payload)
+
+
+def send_long_message(lines: list[str], header: str = "") -> None:
+    """Divide listas longas em várias mensagens sem cortar a meio de tags HTML."""
+    chunk = header
+    for line in lines:
+        candidate = f"{chunk}\n{line}" if chunk else line
+        if len(candidate) > 3800:
+            send_message(chunk)
+            chunk = line
+        else:
+            chunk = candidate
+    if chunk:
+        send_message(chunk)
 
 
 def edit_message_text(chat_id: int, message_id: int, text: str) -> None:
@@ -226,7 +285,6 @@ def edit_message_text(chat_id: int, message_id: int, text: str) -> None:
 
 
 def answer_callback_silent(callback_query_id: str, text: str) -> None:
-    """Ignora erros de expiração (o Telegram expira callback_id após alguns minutos)."""
     if DRY_RUN:
         return
     try:
@@ -239,10 +297,8 @@ def answer_callback_silent(callback_query_id: str, text: str) -> None:
 
 
 def normalize_to_jpeg(raw_bytes: bytes) -> bytes:
-    """Converte WebP/PNG/outros formatos da CDN da Vinted para JPEG padrão aceite pelo Telegram."""
     with Image.open(io.BytesIO(raw_bytes)) as img:
         rgb = img.convert("RGB")
-        # Telegram rejeita fotos muito grandes ou com dimensões somadas > 10000 px
         rgb.thumbnail((2048, 2048))
         out = io.BytesIO()
         rgb.save(out, format="JPEG", quality=90, optimize=True)
@@ -252,7 +308,6 @@ def normalize_to_jpeg(raw_bytes: bytes) -> bytes:
 def archive_photos_to_telegram(
     image_urls: list[str], internal_id: str, title: str
 ) -> list[str]:
-    """Descarrega fotos da Vinted, converte para JPEG e guarda no canal de arquivo."""
     global ARCHIVE_AVAILABLE
     if DRY_RUN or not image_urls or not ARCHIVE_AVAILABLE:
         return []
@@ -283,11 +338,17 @@ def archive_photos_to_telegram(
             )
             if any(
                 k in msg.lower()
-                for k in ("chat not found", "forbidden", "not enough rights", "kicked")
+                for k in (
+                    "chat not found",
+                    "forbidden",
+                    "not enough rights",
+                    "administrator rights",
+                    "kicked",
+                )
             ):
                 ARCHIVE_AVAILABLE = False
                 log.warning(
-                    "Arquivo de fotos desativado para o resto desta execução devido a erro de acesso ao chat."
+                    "Arquivo de fotos desativado para o resto desta execução devido a erro de permissões/acesso."
                 )
                 break
     return file_ids
@@ -322,12 +383,321 @@ def send_processed_album(images_bytes: list[bytes], chat_id: int = CHAT_ID) -> N
 
 
 # =============================================================================
-# 3. PROCESSAMENTO DE IMAGENS EM MEMÓRIA (ANTI-DUPLICADO)
+# 3. MOTOR DE PRECIFICAÇÃO POR IA (GEMINI → GROQ → OPENROUTER → FALLBACK)
+# =============================================================================
+def extract_json_payload(raw_text: str) -> Any:
+    """Extrai JSON válido mesmo se o modelo envolver a resposta em blocos ```json."""
+    cleaned = raw_text.strip()
+    fence = re.search(r"```(?:json)?\s*([\s\S]*?)```", cleaned)
+    if fence:
+        cleaned = fence.group(1).strip()
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        # Tenta isolar o primeiro objeto ou array JSON
+        start_obj, end_obj = cleaned.find("{"), cleaned.rfind("}")
+        start_arr, end_arr = cleaned.find("["), cleaned.rfind("]")
+        candidates = []
+        if start_obj != -1 and end_obj > start_obj:
+            candidates.append(cleaned[start_obj : end_obj + 1])
+        if start_arr != -1 and end_arr > start_arr:
+            candidates.append(cleaned[start_arr : end_arr + 1])
+        for cand in sorted(candidates, key=len, reverse=True):
+            try:
+                return json.loads(cand)
+            except json.JSONDecodeError:
+                continue
+        raise ValueError(f"JSON inválido devolvido pela IA: {raw_text[:250]}")
+
+
+def discover_gemini_model() -> str:
+    if AI_GEMINI_MODEL:
+        return AI_GEMINI_MODEL
+    url = "https://generativelanguage.googleapis.com/v1beta/models"
+    resp = requests.get(url, params={"key": GEMINI_API_KEY}, timeout=20)
+    resp.raise_for_status()
+    models = resp.json().get("models", [])
+    preferred: list[str] = []
+    fallback: list[str] = []
+    for m in models:
+        name = m.get("name", "").replace("models/", "")
+        methods = m.get("supportedGenerationMethods", [])
+        if "generateContent" not in methods:
+            continue
+        low = name.lower()
+        if any(bad in low for bad in ("tts", "image", "audio", "embedding", "vision", "veo", "aqa")):
+            continue
+        if "gemini" in low and "flash" in low:
+            preferred.append(name)
+        elif "gemini" in low:
+            fallback.append(name)
+    # Ordena de forma a preferir versões numéricas mais recentes e estáveis (não exp/preview se houver estável)
+    def score_model(name: str) -> tuple[int, str]:
+        is_stable = 0 if any(t in name for t in ("exp", "preview", "thinking")) else 1
+        is_lite = 0 if "lite" in name else 1
+        return (is_stable, is_lite, name)
+
+    pool = preferred or fallback
+    if not pool:
+        return "gemini-2.5-flash"
+    pool.sort(key=score_model, reverse=True)
+    return pool[0]
+
+
+def call_gemini(prompt: str) -> str:
+    model = discover_gemini_model()
+    log.info("A pedir avaliação de preços à Gemini (%s)...", model)
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.2,
+            "responseMimeType": "application/json",
+        },
+    }
+    resp = requests.post(url, params={"key": GEMINI_API_KEY}, json=payload, timeout=90)
+    resp.raise_for_status()
+    data = resp.json()
+    parts = data["candidates"][0]["content"]["parts"]
+    return "".join(p.get("text", "") for p in parts)
+
+
+def discover_groq_model() -> str:
+    if AI_GROQ_MODEL:
+        return AI_GROQ_MODEL
+    resp = requests.get(
+        "https://api.groq.com/openai/v1/models",
+        headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
+        timeout=20,
+    )
+    resp.raise_for_status()
+    ids = [m["id"] for m in resp.json().get("data", []) if m.get("active", True)]
+    for pref in ("qwen", "llama-3.3-70b", "llama-3.1-70b", "llama"):
+        matches = [
+            i
+            for i in ids
+            if pref in i.lower()
+            and not any(b in i.lower() for b in ("whisper", "guard", "tts", "vision", "audio"))
+        ]
+        if matches:
+            matches.sort(reverse=True)
+            return matches[0]
+    return "llama-3.3-70b-versatile"
+
+
+def call_groq(prompt: str) -> str:
+    model = discover_groq_model()
+    log.info("A pedir avaliação de preços à Groq (%s)...", model)
+    resp = requests.post(
+        "https://api.groq.com/openai/v1/chat/completions",
+        headers={
+            "Authorization": f"Bearer {GROQ_API_KEY}",
+            "Content-Type": "application/json",
+        },
+        json={
+            "model": model,
+            "temperature": 0.2,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {
+                    "role": "system",
+                    "content": "És um especialista em revenda na Vinted (Portugal/Espanha/França). Respondes apenas em JSON válido.",
+                },
+                {"role": "user", "content": prompt},
+            ],
+        },
+        timeout=90,
+    )
+    resp.raise_for_status()
+    return resp.json()["choices"][0]["message"]["content"]
+
+
+def call_openrouter(prompt: str) -> str:
+    log.info("A pedir avaliação de preços ao OpenRouter (openrouter/free)...")
+    resp = requests.post(
+        "https://openrouter.ai/api/v1/chat/completions",
+        headers={
+            "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+            "Content-Type": "application/json",
+        },
+        json={
+            "model": "openrouter/free",
+            "temperature": 0.2,
+            "messages": [
+                {
+                    "role": "system",
+                    "content": "És um especialista em revenda na Vinted. Respondes apenas em JSON válido sem texto adicional.",
+                },
+                {"role": "user", "content": prompt},
+            ],
+        },
+        timeout=90,
+    )
+    resp.raise_for_status()
+    return resp.json()["choices"][0]["message"]["content"]
+
+
+def apply_price_guardrails(
+    initial_price: float, current_price: float, raw_min: float
+) -> float:
+    """Impede alucinações da IA: impõe chão absoluto e teto máximo de desconto."""
+    floor_by_pct = initial_price * (1.0 - MAX_AI_DISCOUNT_PCT)
+    hard_floor = max(ABSOLUTE_MIN_FLOOR, floor_by_pct)
+    # Se o artigo já está listado abaixo do chão absoluto, o mínimo é o preço atual
+    if current_price <= ABSOLUTE_MIN_FLOOR:
+        return round_vinted_price(current_price)
+    clamped = max(hard_floor, min(current_price, raw_min))
+    return round_vinted_price(clamped)
+
+
+def deterministic_fallback_pricing(item: dict[str, Any]) -> dict[str, Any]:
+    """Plano B matemático caso nenhuma API de IA responda."""
+    price = float(item["current_price"])
+    initial = float(item.get("initial_price") or price)
+    if price <= 10.0:
+        ratio, strategy, reason = 0.65, "aggressive", "Artigo de baixo valor; escoamento rápido."
+    elif price <= 25.0:
+        ratio, strategy, reason = 0.72, "balanced", "Faixa média; equilíbrio entre margem e liquidez."
+    else:
+        ratio, strategy, reason = 0.78, "hold", "Artigo de valor elevado; proteger margem."
+    min_p = apply_price_guardrails(initial, price, price * ratio)
+    return {
+        "min_price": min_p,
+        "strategy": strategy,
+        "reason": reason,
+        "source": "fallback",
+    }
+
+
+def ai_price_items(state: dict[str, Any], target_ids: list[str]) -> list[str]:
+    """Usa IA em lote para definir min_price e estratégia para todos os artigos sem mínimo."""
+    if not target_ids:
+        return []
+
+    items_map = state["items"]
+    payload_items = []
+    for iid in target_ids:
+        it = items_map[iid]
+        payload_items.append(
+            {
+                "id": iid,
+                "title": it["title"],
+                "description": (it.get("description") or "")[:300],
+                "current_price_eur": float(it["current_price"]),
+                "initial_price_eur": float(it.get("initial_price") or it["current_price"]),
+                "favourites": int(it.get("favourites", 0)),
+            }
+        )
+
+    prompt = (
+        "Analisa estes artigos de um armário na Vinted (mercados PT/ES/FR/IT/BE/NL) cujo objetivo é "
+        "maximizar o escoamento de stock parado sem destruir valor desnecessariamente.\n\n"
+        "Para CADA artigo, define:\n"
+        "1. `min_price`: preço mínimo aceitável em EUR (número). Regras de mercado:\n"
+        "   - Fast-fashion/básicos/baixo valor (<=12€): margem mais agressiva (-30% a -45%, chão >=2€).\n"
+        "   - Marcas intermédias, calçado ou casacos (13€ a 35€): equilibrado (-20% a -35%).\n"
+        "   - Artigos novos com etiqueta, eletrónica ou marcas de gama alta (>35€) ou muitos favoritos: conservador (-15% a -25%).\n"
+        f"   - Nunca baixar mais de {int(MAX_AI_DISCOUNT_PCT * 100)}% do preço inicial nem abaixo de {ABSOLUTE_MIN_FLOOR:.0f}€.\n"
+        "2. `strategy`: exatamente um de `aggressive`, `balanced`, `hold`.\n"
+        "3. `reason`: explicação objetiva em português de Portugal com máximo de 12 palavras.\n\n"
+        "Devolve EXCLUSIVAMENTE um objeto JSON no formato:\n"
+        '{"decisions": [{"id": "1", "min_price": 12, "strategy": "balanced", "reason": "..."}]}\n\n'
+        f"Artigos:\n{json.dumps(payload_items, ensure_ascii=False)}"
+    )
+
+    ai_decisions: dict[str, dict[str, Any]] = {}
+    provider_used = "fallback"
+
+    providers = []
+    if GEMINI_API_KEY:
+        providers.append(("gemini", call_gemini))
+    if GROQ_API_KEY:
+        providers.append(("groq", call_groq))
+    if OPENROUTER_API_KEY:
+        providers.append(("openrouter", call_openrouter))
+
+    # Processa em lotes de 25 artigos para manter o JSON fiável e rápido
+    for start in range(0, len(payload_items), 25):
+        batch = payload_items[start : start + 25]
+        batch_prompt = prompt.replace(
+            json.dumps(payload_items, ensure_ascii=False),
+            json.dumps(batch, ensure_ascii=False),
+        )
+        raw_reply = None
+        for pname, fn in providers:
+            try:
+                raw_reply = fn(batch_prompt)
+                parsed = extract_json_payload(raw_reply)
+                dec_list = parsed.get("decisions") if isinstance(parsed, dict) else parsed
+                if not isinstance(dec_list, list):
+                    raise ValueError("Campo 'decisions' ausente ou inválido.")
+                for entry in dec_list:
+                    eid = str(entry.get("id", "")).strip()
+                    if eid in items_map:
+                        ai_decisions[eid] = entry
+                provider_used = pname
+                log.info("IA (%s) avaliou lote com %d decisões.", pname, len(dec_list))
+                break
+            except Exception as exc:
+                log.warning("Fornecedor IA '%s' falhou: %s", pname, exc)
+
+    priced_ids: list[str] = []
+    for iid in target_ids:
+        it = items_map[iid]
+        curr = float(it["current_price"])
+        init_p = float(it.get("initial_price") or curr)
+        dec = ai_decisions.get(iid)
+
+        if dec and dec.get("min_price") is not None:
+            try:
+                raw_min = float(str(dec["min_price"]).replace(",", "."))
+                strategy = str(dec.get("strategy", "balanced")).lower().strip()
+                if strategy not in STRATEGY_CONFIG:
+                    strategy = "balanced"
+                reason = str(dec.get("reason") or "").strip()[:120]
+                final_min = apply_price_guardrails(init_p, curr, raw_min)
+                source = provider_used
+            except Exception:
+                fb = deterministic_fallback_pricing(it)
+                final_min, strategy, reason, source = (
+                    fb["min_price"],
+                    fb["strategy"],
+                    fb["reason"],
+                    fb["source"],
+                )
+        else:
+            fb = deterministic_fallback_pricing(it)
+            final_min, strategy, reason, source = (
+                fb["min_price"],
+                fb["strategy"],
+                fb["reason"],
+                fb["source"],
+            )
+
+        it["min_price"] = final_min
+        it["min_price_source"] = source
+        it["strategy"] = strategy
+        it["ai_reason"] = reason
+        it["updated_at"] = iso_now()
+        record_log(
+            state,
+            iid,
+            "AI_PRICE",
+            curr,
+            final_min,
+            f"{source} | {strategy} | {reason}",
+        )
+        priced_ids.append(iid)
+
+    return priced_ids
+
+
+# =============================================================================
+# 4. PROCESSAMENTO DE IMAGENS EM MEMÓRIA (ANTI-DUPLICADO)
 # =============================================================================
 def process_images_in_memory(
     raw_images: list[bytes], swap_cover: bool = False
 ) -> list[bytes]:
-    """Remove EXIF, aplica micro-recorte assimétrico (2%-4%) e ajuste fotométrico leve."""
     ordered = list(raw_images)
     if swap_cover and len(ordered) >= 2:
         ordered[0], ordered[1] = ordered[1], ordered[0]
@@ -358,7 +728,7 @@ def process_images_in_memory(
 
 
 # =============================================================================
-# 4. LEITURA DE COMANDOS E BOTÕES ACUMULADOS (GETUPDATES)
+# 5. LEITURA DE COMANDOS E BOTÕES ACUMULADOS (GETUPDATES)
 # =============================================================================
 def is_authorized(user_id: int | None, chat_id: int | None) -> bool:
     return user_id == ADMIN_USER_ID or chat_id == CHAT_ID
@@ -393,7 +763,6 @@ def process_telegram_updates(state: dict[str, Any]) -> None:
     for upd in updates:
         state["last_update_id"] = max(state.get("last_update_id", 0), upd["update_id"])
 
-        # --- Cliques em botões inline ---
         if "callback_query" in upd:
             cq = upd["callback_query"]
             sender_id = cq.get("from", {}).get("id")
@@ -417,13 +786,14 @@ def process_telegram_updates(state: dict[str, Any]) -> None:
             if action == "min" and len(parts) == 3:
                 val = float(parts[2])
                 item["min_price"] = val
+                item["min_price_source"] = "manual"
                 item["updated_at"] = iso_now()
                 answer_callback_silent(cq["id"], f"Mínimo definido: {val:.2f} €")
                 if msg_id:
                     edit_message_text(
                         msg_chat_id,
                         msg_id,
-                        f"✅ <b>#{internal_id}</b> {title_safe}\nPreço mínimo definido: <b>{val:.2f} €</b>",
+                        f"✅ <b>#{internal_id}</b> {title_safe}\nPreço mínimo manual: <b>{val:.2f} €</b>",
                     )
 
             elif action == "ignore":
@@ -520,7 +890,6 @@ def process_telegram_updates(state: dict[str, Any]) -> None:
                         f"💰 <b>Vendido:</b> #{internal_id} {title_safe}",
                     )
 
-        # --- Comandos de texto ---
         elif "message" in upd:
             msg = upd["message"]
             sender_id = msg.get("from", {}).get("id")
@@ -544,34 +913,52 @@ def process_telegram_updates(state: dict[str, Any]) -> None:
                     continue
                 if target_id in items:
                     items[target_id]["min_price"] = val
+                    items[target_id]["min_price_source"] = "manual"
                     items[target_id]["updated_at"] = iso_now()
                     send_message(
                         f"✅ Preço mínimo do artigo <b>#{target_id}</b> "
-                        f"({html.escape(items[target_id]['title'])}) atualizado para <b>{val:.2f} €</b>."
+                        f"({html.escape(items[target_id]['title'])}) atualizado manualmente para <b>{val:.2f} €</b>."
                     )
                 else:
                     send_message(f"Artigo #{target_id} não encontrado.")
 
+            elif cmd == "/ignorar" and len(tokens) >= 2:
+                target_id = tokens[1].lstrip("#")
+                if target_id in items:
+                    items[target_id]["status"] = "IGNORED"
+                    items[target_id]["updated_at"] = iso_now()
+                    send_message(f"🚫 Artigo <b>#{target_id}</b> marcado como ignorado.")
+                else:
+                    send_message(f"Artigo #{target_id} não encontrado.")
+
+            elif cmd == "/reavaliar":
+                if len(tokens) >= 2:
+                    target_id = tokens[1].lstrip("#")
+                    if target_id in items:
+                        ai_price_items(state, [target_id])
+                        notify_ai_pricing_summary(state, [target_id], heading="Reavaliação IA concluída")
+                    else:
+                        send_message(f"Artigo #{target_id} não encontrado.")
+                else:
+                    active_ids = [k for k, v in items.items() if v["status"] == "ACTIVE"]
+                    ai_price_items(state, active_ids)
+                    notify_ai_pricing_summary(state, active_ids, heading="Reavaliação IA do armário")
+
             elif cmd == "/status":
                 active = [i for i in items.values() if i["status"] == "ACTIVE"]
-                awaiting = [
-                    i for i in items.values() if i["status"] == "AWAITING_RELIST"
-                ]
+                awaiting = [i for i in items.values() if i["status"] == "AWAITING_RELIST"]
                 bundles = [i for i in items.values() if i["status"] == "BUNDLE"]
-                missing_min = [i for i in active if i.get("min_price") is None]
                 total_val = sum(float(i["current_price"]) for i in active)
+                total_min = sum(float(i.get("min_price") or i["current_price"]) for i in active)
                 send_message(
                     "<b>Estado do Armário Vinted</b>\n"
-                    f"• Ativos: <b>{len(active)}</b> ({total_val:.2f} €)\n"
-                    f"• Sem preço mínimo: <b>{len(missing_min)}</b>\n"
+                    f"• Ativos: <b>{len(active)}</b> ({total_val:.2f} € | chão IA: {total_min:.2f} €)\n"
                     f"• A aguardar emparelhamento: <b>{len(awaiting)}</b>\n"
                     f"• Sinalizados para Lote: <b>{len(bundles)}</b>"
                 )
 
             elif cmd == "/lotes":
-                bundles = [
-                    (k, v) for k, v in items.items() if v["status"] == "BUNDLE"
-                ]
+                bundles = [(k, v) for k, v in items.items() if v["status"] == "BUNDLE"]
                 if not bundles:
                     send_message("Sem artigos marcados para lote.")
                 else:
@@ -579,32 +966,11 @@ def process_telegram_updates(state: dict[str, Any]) -> None:
                         f"• <b>#{k}</b> — {html.escape(v['title'])} ({float(v['current_price']):.2f} €)"
                         for k, v in bundles
                     ]
-                    send_message(
-                        "<b>Artigos para agrupar em Lote:</b>\n" + "\n".join(lines)
-                    )
-
-            elif cmd == "/pendentes":
-                pending = [
-                    (k, v)
-                    for k, v in items.items()
-                    if v["status"] == "ACTIVE" and v.get("min_price") is None
-                ]
-                if not pending:
-                    send_message("Todos os artigos ativos têm preço mínimo definido.")
-                else:
-                    lines = [
-                        f"• <b>#{k}</b> — {html.escape(v['title'])} (atual: {float(v['current_price']):.2f} €)"
-                        for k, v in pending
-                    ]
-                    send_message(
-                        "<b>Artigos sem preço mínimo:</b>\n"
-                        + "\n".join(lines)
-                        + "\n\nDefine com: <code>/min ID VALOR</code>"
-                    )
+                    send_long_message(lines, header="<b>Artigos para agrupar em Lote:</b>")
 
 
 # =============================================================================
-# 5. RECOLHA PASSIVA VIA APIFY
+# 6. RECOLHA PASSIVA VIA APIFY
 # =============================================================================
 def parse_price(raw_price: Any) -> float:
     if isinstance(raw_price, (int, float)):
@@ -703,21 +1069,11 @@ def fetch_wardrobe_from_apify() -> list[dict[str, Any]]:
             }
         )
     log.info("Recolhidos %d artigos públicos do armário.", len(normalized))
-    if DRY_RUN and normalized:
-        sample = normalized[0]
-        log.info(
-            "[DRY_RUN] Exemplo 1.º artigo: id=%s | titulo=%r | preco=%.2f | fav=%d | fotos=%d",
-            sample["vinted_id"],
-            sample["title"],
-            sample["price"],
-            sample["favourites"],
-            len(sample["image_urls"]),
-        )
     return normalized
 
 
 # =============================================================================
-# 6. RECONCILIADOR DE ESTADO E CIRCUIT BREAKER
+# 7. RECONCILIADOR DE ESTADO E CIRCUIT BREAKER
 # =============================================================================
 def text_similarity(a: str, b: str) -> float:
     return SequenceMatcher(None, a.lower().strip(), b.lower().strip()).ratio()
@@ -829,6 +1185,9 @@ def reconcile_state(
                 "initial_price": s["price"],
                 "current_price": s["price"],
                 "min_price": None,
+                "min_price_source": None,
+                "strategy": "balanced",
+                "ai_reason": "",
                 "favourites": s["favourites"],
                 "cycle_count": 0,
                 "status": "ACTIVE",
@@ -850,8 +1209,22 @@ def reconcile_state(
     }
 
 
+def apply_backdate_if_requested(state: dict[str, Any]) -> None:
+    """Permite recuar a data listed_at de artigos ativos já existentes para arrancar o escoamento já."""
+    if BACKDATE_DAYS <= 0:
+        return
+    cutoff = (now_utc() - timedelta(days=BACKDATE_DAYS)).isoformat()
+    count = 0
+    for item in state["items"].values():
+        if item["status"] == "ACTIVE":
+            item["listed_at"] = cutoff
+            item["updated_at"] = iso_now()
+            count += 1
+    log.info("BACKDATE_DAYS=%d aplicado a %d artigos ativos.", BACKDATE_DAYS, count)
+
+
 # =============================================================================
-# 7. MOTOR DE REGRAS (FILA DIÁRIA COM RATE LIMITER)
+# 8. MOTOR DE REGRAS (ORIENTADO PELA ESTRATÉGIA DA IA + RATE LIMITER)
 # =============================================================================
 def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
     now = now_utc()
@@ -870,6 +1243,9 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
         if snooze_dt and snooze_dt > now:
             continue
 
+        strategy = item.get("strategy") or "balanced"
+        cfg = STRATEGY_CONFIG.get(strategy, STRATEGY_CONFIG["balanced"])
+
         listed_dt = parse_iso(item.get("listed_at")) or now
         days_active = (now - listed_dt).days
         price = float(item["current_price"])
@@ -880,42 +1256,58 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
         last_act = parse_iso(item.get("last_action_at"))
         days_since_action = (now - last_act).days if last_act else 999
 
-        if (price <= min_p and cycles >= 2) or (price < 8.0 and days_active >= 14):
+        # Regra 1: Saída para Lote (sem liquidez individual)
+        if (price <= min_p and cycles >= cfg["bundle_cycles"]) or (
+            price < 8.0 and days_active >= 14
+        ):
             bundle_flags.append(
                 {
                     "internal_id": internal_id,
-                    "reason": f"{days_active}d | {cycles} ciclos | {price:.2f} €",
+                    "reason": f"{days_active}d | {cycles} ciclos | {price:.2f} € | {strategy}",
                     "item": item,
                 }
             )
             continue
 
+        # Regra 2: Redução de preço (artigo com interesse/favoritos)
         if (
-            4 <= days_active <= 6
-            and favs >= 3
+            cfg["drop_min_days"] <= days_active <= cfg["drop_max_days"]
+            and favs >= cfg["drop_min_favs"]
             and price > min_p
-            and days_since_action >= PRICE_DROP_COOLDOWN_DAYS
+            and days_since_action >= cfg["drop_cooldown"]
         ):
-            suggested = max(min_p, min(price - 1.0, round(price * 0.90, 0)))
+            target = price * (1.0 - cfg["drop_pct"])
+            suggested = round_vinted_price(max(min_p, min(price - 1.0, target)))
             if suggested < price:
                 price_drops.append(
                     {
                         "internal_id": internal_id,
                         "suggested_price": suggested,
-                        "reason": f"{days_active}d | {favs} fav",
+                        "reason": f"{days_active}d | {favs} fav | {strategy}",
                         "item": item,
                     }
                 )
             continue
 
-        if (5 <= days_active <= 7 and favs < 3) or days_active >= 10:
-            suggested = max(min_p, round(price * 0.95, 0)) if price > min_p else price
+        # Regra 3: Candidatos a republicação (baixa tração ou anúncio estagnado)
+        low_tr = (
+            cfg["relist_low_fav_min_days"] <= days_active <= cfg["relist_low_fav_max_days"]
+            and favs <= cfg["relist_low_fav_max"]
+        )
+        stale = days_active >= cfg["relist_stale_days"]
+        if low_tr or stale:
+            if price > min_p:
+                suggested = round_vinted_price(
+                    max(min_p, price * (1.0 - cfg["relist_discount_pct"]))
+                )
+            else:
+                suggested = price
             relist_candidates.append(
                 {
                     "internal_id": internal_id,
                     "suggested_price": suggested,
                     "swap_cover": favs < 2,
-                    "reason": f"{days_active}d | {favs} fav | ciclo {cycles}",
+                    "reason": f"{days_active}d | {favs} fav | ciclo {cycles} | {strategy}",
                     "item": item,
                 }
             )
@@ -933,48 +1325,33 @@ def build_daily_plan(state: dict[str, Any]) -> dict[str, Any]:
 
 
 # =============================================================================
-# 8. ENTREGA NO TELEGRAM (UX PARA TELEMÓVEL)
+# 9. ENTREGA NO TELEGRAM (UX LIMPA SEM SPAM DE BOTÕES)
 # =============================================================================
-def notify_new_items(state: dict[str, Any], new_ids: list[str]) -> None:
-    for internal_id in new_ids:
-        item = state["items"][internal_id]
-        price = float(item["current_price"])
-        p20 = max(1.0, round(price * 0.80, 0))
-        p30 = max(1.0, round(price * 0.70, 0))
-        p40 = max(1.0, round(price * 0.60, 0))
-        photos_n = len(item.get("photo_file_ids", []))
-
-        text = (
-            f"<b>Novo artigo detetado (#{internal_id})</b>\n"
-            f"{html.escape(item['title'])}\n"
-            f"Preço atual: <b>{price:.2f} €</b> | Backup: {photos_n} foto(s)\n\n"
-            f"Define o preço mínimo (ou envia <code>/min {internal_id} VALOR</code>):"
+def notify_ai_pricing_summary(
+    state: dict[str, Any],
+    priced_ids: list[str],
+    heading: str = "Preços mínimos definidos automaticamente pela IA",
+) -> None:
+    if not priced_ids:
+        return
+    badge = {"aggressive": "🔥", "balanced": "⚖️", "hold": "🛡️"}
+    lines: list[str] = []
+    for iid in priced_ids:
+        it = state["items"][iid]
+        strat = it.get("strategy", "balanced")
+        icon = badge.get(strat, "⚖️")
+        reason = html.escape(it.get("ai_reason") or "")
+        src = it.get("min_price_source") or "ai"
+        lines.append(
+            f"<b>#{iid}</b> {html.escape(it['title'][:45])}\n"
+            f"   {float(it['current_price']):.2f} € → chão <b>{float(it['min_price']):.2f} €</b> "
+            f"({icon} {strat}, {src}) — <i>{reason}</i>"
         )
-        keyboard = {
-            "inline_keyboard": [
-                [
-                    {
-                        "text": f"{p20:.0f} € (-20%)",
-                        "callback_data": f"min:{internal_id}:{p20:.0f}",
-                    },
-                    {
-                        "text": f"{p30:.0f} € (-30%)",
-                        "callback_data": f"min:{internal_id}:{p30:.0f}",
-                    },
-                    {
-                        "text": f"{p40:.0f} € (-40%)",
-                        "callback_data": f"min:{internal_id}:{p40:.0f}",
-                    },
-                ],
-                [
-                    {
-                        "text": "🚫 Ignorar este artigo",
-                        "callback_data": f"ignore:{internal_id}",
-                    },
-                ],
-            ]
-        }
-        send_message(text, reply_markup=keyboard)
+    lines.append(
+        "\n<i>Não precisas de fazer nada. Se quiseres corrigir algum valor manualmente, envia "
+        "<code>/min ID VALOR</code> ou <code>/ignorar ID</code>.</i>"
+    )
+    send_long_message(lines, header=f"<b>{html.escape(heading)} ({len(priced_ids)})</b>")
 
 
 def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
@@ -1012,7 +1389,7 @@ def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
             f"<b>BAIXAR PREÇO (#{iid})</b> — {html.escape(d['reason'])}\n"
             f"{html.escape(item['title'])}\n"
             f"Atual: {float(item['current_price']):.2f} € → <b>Novo: {new_p:.2f} €</b> "
-            f"(Mín: {float(item['min_price']):.2f} €)\n"
+            f"(Chão IA: {float(item['min_price']):.2f} €)\n"
             f'<a href="{html.escape(item["url"])}">Abrir anúncio na Vinted</a>'
         )
         kb = {
@@ -1057,7 +1434,7 @@ def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
         text = (
             f"<b>REPUBLICAR ({idx}/{len(relists)}) — #{iid}</b> | {html.escape(r['reason'])}\n"
             f"<b>Preço sugerido:</b> {r['suggested_price']:.2f} € "
-            f"(atual: {float(item['current_price']):.2f} € | mín: {float(item['min_price']):.2f} €)\n"
+            f"(atual: {float(item['current_price']):.2f} € | chão IA: {float(item['min_price']):.2f} €)\n"
             f"<i>{html.escape(photo_note)}</i>\n"
             f'<a href="{html.escape(item["url"])}">Abrir anúncio antigo para apagar</a>\n\n'
             f"<b>Título (tocar para copiar):</b>\n"
@@ -1103,13 +1480,13 @@ def deliver_daily_plan(plan: dict[str, Any], report: dict[str, Any]) -> None:
 
 
 # =============================================================================
-# 9. ORQUESTRAÇÃO PRINCIPAL
+# 10. ORQUESTRAÇÃO PRINCIPAL
 # =============================================================================
 def main() -> None:
     verify_telegram_access()
     state = load_state()
 
-    # Passo 1: Ler sempre primeiro os cliques e comandos acumulados no Telegram
+    # Passo 1: Ler cliques e comandos acumulados no Telegram
     process_telegram_updates(state)
 
     if COMMANDS_ONLY:
@@ -1141,9 +1518,26 @@ def main() -> None:
             save_state(state)
         return
 
-    # Passo 4: Pedir preço mínimo para artigos novos
-    if report["new_ids"]:
-        notify_new_items(state, report["new_ids"])
+    # Opcional: recuar idade de artigos já parados (usado via workflow_dispatch)
+    apply_backdate_if_requested(state)
+
+    # Passo 4: Precificação automática por IA para artigos sem min_price (ou todos se REPRICE_ALL)
+    if REPRICE_ALL:
+        to_price = [
+            k
+            for k, v in state["items"].items()
+            if v["status"] == "ACTIVE" and v.get("min_price_source") != "manual"
+        ]
+    else:
+        to_price = [
+            k
+            for k, v in state["items"].items()
+            if v["status"] == "ACTIVE" and v.get("min_price") is None
+        ]
+
+    if to_price:
+        priced_ids = ai_price_items(state, to_price)
+        notify_ai_pricing_summary(state, priced_ids)
 
     # Passo 5: Calcular fila diária e enviar pacotes prontos para telemóvel
     plan = build_daily_plan(state)
