@@ -81,17 +81,23 @@ jobs:
 
       - name: Guardar seen.json
         run: |
-          if ! git diff --quiet seen.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            cp seen.json /tmp/seen_local.json
-            git add seen.json
-            git commit -m "chore: atualizar seen.json"
-            if ! git pull --rebase origin main; then
-              git rebase --abort
-              git fetch origin main
-              git reset --hard origin/main
-              .venv/bin/python - <<'PY'
+          set -e
+          if git diff --quiet seen.json; then
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          cp seen.json /tmp/seen_local.json
+          git show HEAD:seen.json > /tmp/seen_base.json 2>/dev/null || rm -f /tmp/seen_base.json
+
+          merge_seen() {
+            if [ -f /tmp/seen_base.json ] && [ -f seen.json ] && cmp -s /tmp/seen_base.json seen.json; then
+              cp /tmp/seen_local.json seen.json
+              return 0
+            fi
+            .venv/bin/python - <<'PY'
           import json
           from pathlib import Path
 
@@ -257,12 +263,45 @@ jobs:
               encoding="utf-8",
           )
           PY
+          }
+
+          pushed=false
+          for attempt in 1 2 3; do
+            if [ "$attempt" -eq 1 ]; then
+              git add seen.json
+              git commit -m "chore: atualizar seen.json"
+              if ! git pull --rebase origin main; then
+                git rebase --abort || true
+                git fetch origin main
+                git reset --hard origin/main
+                merge_seen
+                if ! git diff --quiet seen.json; then
+                  git add seen.json
+                  git commit -m "chore: atualizar seen.json (merge)"
+                fi
+              fi
+            else
+              git fetch origin main
+              git reset --hard origin/main
+              merge_seen
               if ! git diff --quiet seen.json; then
                 git add seen.json
                 git commit -m "chore: atualizar seen.json (merge)"
               fi
             fi
-            git push
+
+            if git push origin main; then
+              pushed=true
+              break
+            fi
+            echo "Push do seen.json falhou na tentativa $attempt — a repetir..."
+            sleep 2
+          done
+
+          rm -f /tmp/seen_local.json /tmp/seen_base.json
+          if [ "$pushed" != "true" ]; then
+            echo "Falha ao fazer push do seen.json após 3 tentativas." >&2
+            exit 1
           fi
 
       - name: Guardar branch logs
