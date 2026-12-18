@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288575",
     "bilbiamtengarsada/288576",
     "bilbiamtengarsada/288577",
     "bilbiamtengarsada/288578",
@@ -2005,13 +2004,10 @@
     "bilbiamtengarsada/289506",
     "descontosAinanas/183231",
     "descontosAinanas/183232",
-    "descontosAinanas/183233"
+    "descontosAinanas/183233",
+    "bilbiamtengarsada/289507"
   ],
   "alerted_items": {
-    "asin:B0FDBN6JS8": {
-      "ts": 1797518115,
-      "price": 24.19
-    },
     "asin:B0CB6WH1DR": {
       "ts": 1797518404,
       "price": 12.36
@@ -4811,6 +4807,10 @@
     "asin:B0CT618D6Z": {
       "ts": 1797604359,
       "price": 15.85
+    },
+    "asin:B01533NKU0": {
+      "ts": 1797604550,
+      "price": 6.44
     }
   },
   "evaluated_fingerprints": [
@@ -14306,6 +14306,23 @@
       "ts": 1797604359.2327108,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183231"
+    },
+    {
+      "tokens": [
+        "hellmann's",
+        "mostarda",
+        "molho",
+        "250",
+        "ml"
+      ],
+      "codes": [
+        "250"
+      ],
+      "strong_codes": [],
+      "price": 6.44,
+      "ts": 1797604550.723632,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289507"
     }
   ],
   "pending_verify": {},
@@ -14443,26 +14460,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "replay",
-        "fw3004",
-        "mala",
-        "mao",
-        "mulher"
-      ],
-      "codes": [
-        "fw3004"
-      ],
-      "strong_codes": [
-        "fw3004"
-      ],
-      "price": 24.19,
-      "ts": 1797518115.812698,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289170",
-      "produto": "Replay FW3004 Mala de mão para mulher (1 unidade)"
-    },
     {
       "tokens": [
         "wella",
@@ -17839,7 +17836,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 436
+      "2026-12-18": 437
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17878,34 +17875,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DSZDYQZG": [
-      {
-        "ts": 1797270678,
-        "p": 52.32,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B08Q58QX91": [
-      {
-        "ts": 1797270958,
-        "p": 29.58,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0DJT98H53": [
-      {
-        "ts": 1797270988,
-        "p": 255.89,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0GLGLHYM2": [
-      {
-        "ts": 1797271004,
-        "p": 7.11,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FNX8JX14": [
       {
         "ts": 1797271271,
@@ -28795,24 +28764,18 @@
         "p": 15.85,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B01533NKU0": [
+      {
+        "ts": 1797604550,
+        "p": 6.44,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797600967,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289488",
-      "produto": "HUSKSWARE Pack de 6 boxers em algodão para homem",
-      "promo": 19.99,
-      "market": 39.99,
-      "disc": 50,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o preço promocional ser de 19,99 € face ao preço riscado de 39,99 €, a falta de comparadores ou retalhistas independentes válidos na evidência impede…",
-      "url": "https://www.amazon.es/dp/B0FPVL2G3N"
-    },
     {
       "ts": 1797601261,
       "channel": "Dezcontos.pt",
@@ -28994,6 +28957,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 15,85 € fica abaixo da mediana de mercado de 21,65 €, traduzindo-se num desconto real de 27% face aos retalhistas independentes. [Bloque…",
       "url": "https://www.amazon.es/dp/B0CT618D6Z"
+    },
+    {
+      "ts": 1797604550,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289507",
+      "produto": "Hellmann's Mostarda Molho de mostarda, 250 ml x 4",
+      "promo": 6.44,
+      "market": 12.56,
+      "disc": 49,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um preço de 6,44€ para o pack de 4 unidades com subscrição, comparado com o preço unitário de referência no retalho nacional (12,56€ pelas 4…",
+      "url": "https://www.amazon.es/dp/B01533NKU0"
     }
   ],
   "stage1_usage": {
@@ -29209,7 +29185,8 @@
       1797604287.5316343,
       1797604316.6363678,
       1797604334.7461712,
-      1797604359.2326696
+      1797604359.2326696,
+      1797604550.7235897
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -29269,8 +29246,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 177,
-        "evaluated": 141,
+        "seen": 178,
+        "evaluated": 142,
         "published": 50
       }
     },
