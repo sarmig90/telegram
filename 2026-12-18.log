@@ -2382,3 +2382,25 @@
 10:16:47 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 10:16:55 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Marc Jacobs The Snapshot Mala a tiracolo para mulher, 1 unidade — Embora o desconto nominal de 41% face à mediana de 395 € seja real, a evidência mostra que a mesma mala já foi vendida a 180 € na Zalando (cor forest) e a 275 € no El Corte Inglés, o que torna o preço de 234 € pouco atrativo para uma mala de moda. O texto do post afirma 'preço mínimo histórico', o que é falso dado o registo de 180 €. Valor de compra baixo: é uma peça de moda cujo preço real de mercado já foi significativamente inferior. [Bloqueado Python: relação qualidade/preço baixa — Marca de moda premium, mas a mesma mala já foi vendida a 180 € na Zalando; 234 € não é preço excecional.]
 10:16:55 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): New Balance FuelCell Rebel V5 Sapatilhas de corrida em estrada para homem, 1 unidade — O preço de 81,33 € representa um desconto de 19% face ao retalhista mais barato (Sprinter 99,95 €) e 27% face ao preço New Balance PT (112 €). Face ao PVP de 160 € o desconto atinge 49%. Com 2 retalhistas independentes confirmados e reviews favoráveis, o desconto real face ao mercado PT é de 19%, abaixo do limiar de 30%, mas o mínimo histórico está comprovado e o desconto face ao PVP é de 49%. A relação qualidade/preço é excelente para uma sapatilha de corrida técnica de marca especialista.
+
+===== RUN 2026-12-18 10:17:18 WET (#50274137241) =====
+10:17:18 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:17:18 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289423 (ASIN=B0H7XS38R5, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:17:23 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [97/900 hoje, 1861 mês]
+10:17:23 | INFO | Pesquisa web [tinysearch] 'Cuisinart ClickSmart Bateria de cozinha de 18 peças com pega preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [260 hoje, 4954 mês]
+10:17:25 | INFO | Pesquisa web [tinysearch] 'Cuisinart ClickSmart Bateria de cozinha de com pega preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [261 hoje, 4955 mês]
+10:17:25 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+10:17:25 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+10:17:28 | INFO | Pesquisa web [ddgs] 'Cuisinart ClickSmart Bateria de cozinha de 18 peças com pega preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [21 hoje, 585 mês]
+10:17:42 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [100/900 hoje, 1864 mês]
+10:17:42 | INFO | Pesquisa web [ddgs] 'Cuisinart ClickSmart Bateria de cozinha de com pega preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [22 hoje, 586 mês]
+10:17:45 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (138.14 EUR vs mediana 249.9 EUR, -45%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:17:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:17:46 | INFO | [PortugalGeek] Sem novas publicações.
+10:17:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:17:47 | INFO | [Descontos AINANAS] Sem novas publicações.
+10:17:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:17:47 | INFO | [Chollometro] Sem novas publicações.
+10:17:48 | INFO | Pesquisa reviews [tinysearch] 'Cuisinart ClickSmart | Bateria de cozinha de 18 review pros cons problemas' -> 10 resultado(s) [262 hoje, 4956 mês]
+10:17:48 | INFO | A executar 2.ª auditoria em lote (1 item(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:17:58 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Cuisinart ClickSmart Bateria de cozinha de 18 peças com pega amovível (azul denim) — Embora o preço de 138,14 EUR represente 45% de desconto face ao site oficial da Cuisinart (249,90 EUR), apenas existe 1 fonte externa válida para o conjunto exato de 18 peças e não há histórico Amazon verificado na evidência.
