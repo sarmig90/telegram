@@ -7,14 +7,17 @@
       "apify_cu_start": 0.0,
       "scripts": {
         "vinted_deals": {
-          "runs": 3,
+          "runs": 4,
           "apify_calls": 12,
           "apify_items": 240,
           "ai_calls": 25,
           "ai_429": 2,
           "direct_ok": 0,
-          "direct_fail": 1,
-          "direct_items": 0
+          "direct_fail": 2,
+          "direct_items": 0,
+          "proxy_ok": 0,
+          "proxy_fail": 0,
+          "proxy_items": 0
         }
       },
       "providers": {
@@ -39,7 +42,8 @@
             }
           }
         }
-      }
+      },
+      "scrapers": {}
     }
   }
 }
