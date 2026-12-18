@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288563",
-    "bilbiamtengarsada/288564",
     "bilbiamtengarsada/288565",
     "bilbiamtengarsada/288566",
     "bilbiamtengarsada/288567",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/289500",
     "descontosAinanas/183226",
     "descontosAinanas/183227",
-    "descontosAinanas/183228"
+    "descontosAinanas/183228",
+    "bilbiamtengarsada/289501",
+    "descontosAinanas/183229"
   ],
   "alerted_items": {
     "asin:B00NLLPEI8": {
@@ -4818,6 +4818,14 @@
     "asin:B0CTKHVRNB": {
       "ts": 1797603425,
       "price": 12.95
+    },
+    "asin:B0GX25ZM8G": {
+      "ts": 1797603662,
+      "price": 90.47
+    },
+    "asin:B0GNZNTKDJ": {
+      "ts": 1797603671,
+      "price": 55.9
     }
   },
   "evaluated_fingerprints": [
@@ -14366,6 +14374,24 @@
       "ts": 1797603425.9887466,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183228"
+    },
+    {
+      "tokens": [
+        "dreame",
+        "pocket",
+        "neo",
+        "gold",
+        "secador",
+        "cabelo",
+        "alta",
+        "velocidade"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 90.47,
+      "ts": 1797603662.9479628,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289501"
     }
   ],
   "pending_verify": {},
@@ -17891,7 +17917,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 427
+      "2026-12-18": 428
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17919,7 +17945,7 @@
       "2026-12-15": 371,
       "2026-12-16": 376,
       "2026-12-17": 322,
-      "2026-12-18": 200
+      "2026-12-18": 205
     },
     "vinted": {
       "2026-12-13": 6,
@@ -17930,34 +17956,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B09BZWZS6S": [
-      {
-        "ts": 1797269533,
-        "p": 142.3,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0G3XCM5SR": [
-      {
-        "ts": 1797269742,
-        "p": 35.78,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0DG29YYPS": [
-      {
-        "ts": 1797270045,
-        "p": 105.76,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0DP9J6LW2": [
-      {
-        "ts": 1797270065,
-        "p": 25.71,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0H41K4VBK": [
       {
         "ts": 1797270376,
@@ -28847,24 +28845,18 @@
         "p": 12.95,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0GX25ZM8G": [
+      {
+        "ts": 1797603662,
+        "p": 90.47,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797599206,
-      "channel": "Chollometro",
-      "post_id": "chollometro/90875",
-      "produto": "Coldplay - Catalogue Set [4 CD Box Set]",
-      "promo": 16.14,
-      "market": 21.9,
-      "disc": 26,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 16.14€ apresenta um desconto real de cerca de 26% face à mediana de mercado (21.90€), ficando abaixo do limiar de 30% necessário para se…",
-      "url": "https://www.amazon.es/dp/B009TO99TG"
-    },
     {
       "ts": 1797599486,
       "channel": "Dezcontos.pt",
@@ -29046,6 +29038,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real face à referência mais baixa válida (74,99 EUR) é de apenas 25%, abaixo do limiar de 30%, e o mínimo histórico não está comprovado; além disso,…",
       "url": "https://www.amazon.es/dp/B0GP13MJTJ"
+    },
+    {
+      "ts": 1797603668,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289501",
+      "produto": "Dreame Pocket Neo 2 Gold Secador de cabelo de alta velocidade (1 unidade)",
+      "promo": 90.47,
+      "market": 109.73,
+      "disc": 18,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O secador Dreame Pocket Neo 2 Gold está disponível por 90,47 €, o que representa uma poupança de 38,53 € face ao preço habitual de mercado de 129,00 €, cumprin…",
+      "url": "https://www.amazon.es/dp/B0GX25ZM8G"
     }
   ],
   "stage1_usage": {
@@ -29253,7 +29258,8 @@
       1797603367.141701,
       1797603387.426095,
       1797603412.5844016,
-      1797603425.9887056
+      1797603425.9887056,
+      1797603662.94792
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -29313,8 +29319,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 171,
-        "evaluated": 135,
+        "seen": 172,
+        "evaluated": 136,
         "published": 49
       }
     },
@@ -29335,7 +29341,7 @@
         "published": 26
       },
       "2026-12-18": {
-        "seen": 105,
+        "seen": 106,
         "evaluated": 47,
         "published": 15
       }
