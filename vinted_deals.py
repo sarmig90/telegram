@@ -61,8 +61,8 @@ MAX_APIFY_DEALS_CALLS_PER_DAY = (
     int(_max_apify_day_env) if _max_apify_day_env else max(4, 4 * max(1, len(APIFY_TOKENS)))
 )
 MAX_APIFY_CALLS_PER_RUN = int(os.getenv("MAX_APIFY_CALLS_PER_RUN") or "2")
-# 3 marcas/corrida × 4 corridas/dia = 12/dia (~360/mês) -> cobre as 6 marcas 2×/dia nos planos gratuitos
-MAX_FREE_PROXY_CALLS_PER_RUN = int(os.getenv("MAX_FREE_PROXY_CALLS_PER_RUN") or "3")
+# Com 4 marcas ativas, 4 chamadas/corrida varrem todas as marcas de cada vez
+MAX_FREE_PROXY_CALLS_PER_RUN = int(os.getenv("MAX_FREE_PROXY_CALLS_PER_RUN") or "4")
 
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
 GROQ_API_KEY = (os.getenv("GROQ_API_KEY") or "").strip()
@@ -76,9 +76,11 @@ SEEN_FILE = Path(os.getenv("SEEN_FILE") or "vinted_deals_seen.json")
 ESTIMATED_SHIPPING_EUR = float(os.getenv("ESTIMATED_SHIPPING_EUR") or "3.50")
 MIN_DISCOUNT_PCT = float(os.getenv("MIN_DISCOUNT_PCT") or "0.35")
 MIN_AI_SCORE = int(os.getenv("MIN_AI_SCORE") or "7")
-MAX_AI_AUDITS_PER_WATCH = int(os.getenv("MAX_AI_AUDITS_PER_WATCH") or "2")
+# 2.º e 3.º alertas na mesma corrida exigem nota forte (>= 8/10)
+EXTRA_ALERT_MIN_SCORE = int(os.getenv("EXTRA_ALERT_MIN_SCORE") or "8")
+MAX_AI_AUDITS_PER_WATCH = int(os.getenv("MAX_AI_AUDITS_PER_WATCH") or "3")
 MAX_AI_AUDITS_PER_RUN = int(os.getenv("MAX_AI_AUDITS_PER_RUN") or "12")
-MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN") or "1")
+MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN") or "3")
 AI_PACE_SECONDS = float(os.getenv("AI_PACE_SECONDS") or "2.5")
 RE_ALERT_PRICE_DROP_RATIO = 0.15
 QUOTA_SUMMARY_UTC_HOUR = int(os.getenv("QUOTA_SUMMARY_UTC_HOUR") or "22")
@@ -328,6 +330,8 @@ def send_deal_alert(
     item: dict[str, Any],
     audit: dict[str, Any],
     photo_bytes: bytes | None,
+    rank: int = 1,
+    total_sent: int = 1,
     total_approved: int = 1,
 ) -> None:
     price = float(item["price"])
@@ -339,10 +343,17 @@ def send_deal_alert(
     meta_parts = [p for p in (item.get("brand"), item.get("size"), item.get("condition")) if p]
     meta_line = f"<i>{html.escape(' · '.join(meta_parts))}</i>\n" if meta_parts else ""
     vis_tag = "👁️ " if audit.get("used_vision") else ""
-    rank_note = f" (1.º de {total_approved} aprovados)" if total_approved > 1 else ""
+
+    if total_sent == 1:
+        header_label = "🏆 MELHOR ACHADO"
+        rank_note = f" (1.º de {total_approved} aprovados)" if total_approved > 1 else ""
+    else:
+        medal = {1: "🏆", 2: "🥈", 3: "🥉"}.get(rank, "🎯")
+        header_label = f"{medal} ACHADO #{rank}/{total_sent}"
+        rank_note = f" (de {total_approved} aprovados)" if total_approved > total_sent else ""
 
     caption = (
-        f"<b>🏆 MELHOR ACHADO{disc_tag} | IA {audit['score']}/10</b>{rank_note}\n"
+        f"<b>{header_label}{disc_tag} | IA {audit['score']}/10</b>{rank_note}\n"
         f"<b>{html.escape(item['title'])}</b>\n"
         f"{meta_line}"
         f"• <b>Anunciado:</b> {price:.2f} € | <b>À porta:</b> ~{landed:.2f} €"
@@ -1629,6 +1640,28 @@ def rank_approved_deals(approved_pool: list[dict[str, Any]]) -> list[dict[str, A
     )
 
 
+def select_winning_deals(
+    ranked: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """
+    Seleciona até MAX_ALERTS_PER_RUN achados:
+    - O 1.º classificado passa com score >= MIN_AI_SCORE (7/10).
+    - Do 2.º em diante, só entra se tiver score >= EXTRA_ALERT_MIN_SCORE (8/10),
+      garantindo múltiplos alertas apenas quando os achados são realmente fortes.
+    """
+    winners: list[dict[str, Any]] = []
+    discarded: list[dict[str, Any]] = []
+    for deal in ranked:
+        score = int(deal["audit"]["score"])
+        if len(winners) == 0 and MAX_ALERTS_PER_RUN >= 1 and score >= MIN_AI_SCORE:
+            winners.append(deal)
+        elif len(winners) < MAX_ALERTS_PER_RUN and score >= EXTRA_ALERT_MIN_SCORE:
+            winners.append(deal)
+        else:
+            discarded.append(deal)
+    return winners, discarded
+
+
 def main() -> None:
     global QUOTA
     QUOTA = QuotaTracker(
@@ -1799,21 +1832,22 @@ def main() -> None:
         set_watch_cursor(seen, start_cursor + watches_processed, total_w)
 
     ranked = rank_approved_deals(approved_pool)
-    winners = ranked[:MAX_ALERTS_PER_RUN]
-    discarded = ranked[MAX_ALERTS_PER_RUN:]
+    winners, discarded = select_winning_deals(ranked)
 
-    for w in winners:
+    for pos, w in enumerate(winners, start=1):
         send_deal_alert(
             w["watch"],
             w["item"],
             w["audit"],
             w["photo_bytes"],
+            rank=pos,
+            total_sent=len(winners),
             total_approved=len(ranked),
         )
 
-    for idx, d in enumerate(discarded, start=2):
+    for idx, d in enumerate(discarded, start=len(winners) + 1):
         log.info(
-            "  [DESCARTADO #%d] #%s %r (%.2f € | IA %d/10 | -%.0f%%) — fora do Top %d.",
+            "  [DESCARTADO #%d] #%s %r (%.2f € | IA %d/10 | -%.0f%%) — fora dos critérios de envio (teto %d; extras >= %d/10).",
             idx,
             d["item"]["vinted_id"],
             d["item"]["title"][:40],
@@ -1821,6 +1855,7 @@ def main() -> None:
             d["audit"]["score"],
             d["discount_pct"] * 100,
             MAX_ALERTS_PER_RUN,
+            EXTRA_ALERT_MIN_SCORE,
         )
 
     if QUOTA.should_send_daily_summary(
