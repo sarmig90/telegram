@@ -5732,3 +5732,34 @@
 21:45:43 | INFO | [Descontos AINANAS] Sem novas publicações.
 21:45:43 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:45:43 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90894
+
+===== RUN 2026-12-18 21:50:46 WET (#50395671393) =====
+21:50:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:50:46 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:50:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:50:46 | INFO | [PortugalGeek] Sem novas publicações.
+21:50:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:50:47 | INFO | [Descontos AINANAS] Cooldown alerta levantado por baixa de preço (asin:B08ZF6Z176: 16.05 -> 0.85 EUR): descontosAinanas/183317
+21:50:47 | INFO | [Descontos AINANAS] Cooldown avaliação levantado por baixa de preço (asin:B08ZF6Z176: 16.05 -> 0.85 EUR): descontosAinanas/183317
+21:50:47 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183317 (ASIN=B08ZF6Z176, modelo=gemini-3.1-flash-lite)...
+21:50:56 | INFO | Pesquisa web [tinysearch] 'Geleia real Marny's Royal Provite pack de 20 ampolas bebíveis preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [679 hoje, 5373 mês]
+21:50:59 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (16.03 EUR vs mediana 39.22 EUR, -59%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:50:59 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183318 (ASIN=B09P8R5MN6, modelo=gemini-3.1-flash-lite)...
+21:51:10 | INFO | Pesquisa web [tinysearch] 'Gira-discos Lenco com iluminação LED dois altifalantes integrados USB para preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [680 hoje, 5374 mês]
+21:51:23 | INFO | Amazon EU [B09P8R5MN6]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 89.71 € [323/900 hoje, 2087 mês]
+21:51:23 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Gira-discos Lenco LS-50 LED — O desconto real face ao mercado nacional é de aproximadamente 13%, não atingindo o limiar de 20% necessário para ser considerado uma oportunidade imperdível. [Bloqueado Python: mediana real 99.84 EUR -> -10%]
+21:51:24 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183319 (ASIN=B0C61KMCKT, modelo=gemini-3.1-flash-lite)...
+21:51:26 | INFO | Pesquisa web [tinysearch] 'Fita LED Aqara T1 de 2 m com 16 milhões preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [681 hoje, 5375 mês]
+21:51:40 | INFO | Amazon EU [B0C61KMCKT]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 40.65 € [326/900 hoje, 2090 mês]
+21:51:40 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Fita LED Aqara T1 Basic 2m — O preço promocional de 40,65€ representa um desconto real de cerca de 15% face à média de mercado (47,95€), não atingindo o limiar de 20% necessário para ser considerado imperdível. [Bloqueado Python: mediana real 47.95 EUR -> -15%]
+21:51:41 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B07R3MSRWB): descontosAinanas/183320
+21:51:41 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:51:41 | INFO | [Chollometro] Sem novas publicações.
+21:51:47 | INFO | Pesquisa reviews [tinysearch] 'Marnys Royal Provite 5000, 20 ampolas review pros cons problemas' -> 1 resultado(s) [682 hoje, 5376 mês]
+21:51:47 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:51:47 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:51:47 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:51:47 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+21:51:48 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+21:51:48 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+21:52:01 | INFO | [Descontos AINANAS] Ignorado antes do Telegram (duplicado de chave asin:B08ZF6Z176): Marnys Royal Provite 5000, 20 ampolas bebíveis
