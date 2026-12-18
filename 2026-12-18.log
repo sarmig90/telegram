@@ -1987,3 +1987,72 @@
 09:22:09 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Levi's Free Normal Buckle, cinto preto para homem, 1 unidade — A Etapa 1 inflacionou o desconto usando a referência Zalando (34,95€), mas o mesmo modelo está listado no KuantoKusta desde 18,99€, reduzindo o desconto real para ~14%. Sem mínimo histórico comprovado e desconto abaixo de 20%, não cumpre nenhum critério de aprovação.
 09:22:09 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): FOREO FLIP Play Advanced, escova capilar com luz LED, 1 unidade — A única fonte independente (Notino) mostra já um preço próprio de 45,47€, pelo que o desconto real é ~22% e não os 34% alegados. Com apenas um retalhista independente e sem histórico de preço comprovado, não cumpre desconto >=30% nem mínimo histórico com >=20%.
 09:22:09 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (alta): Puma King 20 Play FG/AG Jr, chuteiras unissex junior, 1 par — O desconto real face ao retalhista independente mais barato (Forum Sport, 33,54€) é de ~19%, abaixo do limiar de 30%, e o mínimo histórico não está comprovado na evidência. Preço razoável para o produto, mas não cumpre os critérios de imperdível.
+
+===== RUN 2026-12-18 09:22:32 WET (#50265208278) =====
+09:22:32 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:22:33 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289390 (ASIN=B0CTTT6C5D, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:22:37 | INFO | Pesquisa web [tinysearch] 'Ambi Pur Brisa Marina Ambientador em spray 8 x 185 preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [192 hoje, 4886 mês]
+09:22:37 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:22:38 | INFO | Pesquisa web [exa] 'Ambi Pur Brisa Marina Ambientador em spray 8 x 185 preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [44/45 hoje, 448 mês]
+09:22:55 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (17.27 EUR vs mediana 23.36 EUR, -26%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:22:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289391 (ASIN=B084QXHHKZ, modelo=gemini-3.5-flash-lite)...
+09:23:00 | INFO | Pesquisa web [tinysearch] 'ghd Helios Secador de cabelo profissional iónico de 2200 W preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [193 hoje, 4887 mês]
+09:23:01 | INFO | Pesquisa web [exa] 'ghd Helios Secador de cabelo profissional iónico de 2200 W preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [45/45 hoje, 449 mês]
+09:23:44 | WARNING | Erro temporário na comparação Amazon EU [B084QXHHKZ] (The read operation timed out).
+09:23:44 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): GHD Secador de Cabelo Profissional Helios 2200W — O secador GHD Helios é encontrado habitualmente a 229,00€ em retalhistas autorizados, sendo o preço promocional de 142,30€ altamente competitivo e alinhado com as melhores ofertas do mercado. [Bloqueado Python: mediana real 155.47 EUR -> -8%]
+09:23:45 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/305662): bilbiamtengarsada/289392
+09:23:45 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/305662): bilbiamtengarsada/289393
+09:23:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:23:46 | INFO | [PortugalGeek] A avaliar portugalgeek/305671 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:23:56 | INFO | TinyFetch: 1/2 URL(s) lidos -> 0 preço(s) extraído(s) [60/900 hoje, 1824 mês]
+09:23:56 | INFO | Pesquisa web [tinysearch] '3 velas LED recarregáveis USB velas sem chama cintilantes com preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [194 hoje, 4888 mês]
+09:24:03 | INFO | TinyFetch: 1/3 URL(s) lidos -> 0 preço(s) extraído(s) [61/900 hoje, 1825 mês]
+09:24:03 | INFO | Pesquisa web [tinysearch] '3 velas LED recarregáveis USB velas sem chama preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [195 hoje, 4889 mês]
+09:24:03 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+09:24:06 | INFO | Pesquisa web [ddgs] '3 velas LED recarregáveis USB velas sem chama cintilantes com preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [8 hoje, 572 mês]
+09:24:09 | INFO | Pesquisa web [ddgs] '3 velas LED recarregáveis USB velas sem chama preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [9 hoje, 573 mês]
+09:24:12 | WARNING | Erro na pesquisa ddgs (3 velas LED recarregáveis USB preço): No results found.
+09:24:13 | INFO | Pesquisa Google Shopping [serpapi] '3 velas LED recarregáveis USB velas sem chama cintilantes com' -> 10 loja(s) (9 independentes, 7/8 hoje, 63 mês)
+09:24:23 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): PUTINEI, Conjunto de 3 velas LED recarregáveis USB com cobertura transparente cinzento escuro e controlo remoto — O conjunto custa 19,85€ face a alternativas comparáveis em retalhistas como a Outspot a 24,95€, traduzindo-se num desconto real de cerca de 20%, abaixo do limiar de imperdibilidade.
+09:24:23 | INFO | [PortugalGeek] A avaliar portugalgeek/305672 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+09:24:40 | INFO | TinyFetch: 1/2 URL(s) lidos -> 1 preço(s) extraído(s) [62/900 hoje, 1826 mês]
+09:24:40 | INFO | Pesquisa web [tinysearch] 'ACE Casaco polar para homem casaco quente sem capuz para preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [196 hoje, 4890 mês]
+09:24:43 | INFO | Pesquisa web [tinysearch] 'ACE Casaco polar para homem casaco quente sem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [197 hoje, 4891 mês]
+09:24:51 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | baixa): ACE Casaco polar para homem — O produto em causa é de uma marca sem presença comercial verificada em retalhistas independentes na evidência, impedindo uma validação rigorosa de preço de mercado.
+09:24:51 | INFO | [PortugalGeek] A avaliar portugalgeek/305673 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:24:57 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [63/900 hoje, 1827 mês]
+09:24:57 | INFO | Pesquisa web [tinysearch] 'Lenco LS-50LED Tocadiscos com alto-falante Tocadiscos LED USB transmissão por preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [198 hoje, 4892 mês]
+09:25:07 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [65/900 hoje, 1829 mês]
+09:25:07 | INFO | Pesquisa web [tinysearch] 'Lenco LS-50LED Tocadiscos com alto-falante Tocadiscos LED USB preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [199 hoje, 4893 mês]
+09:25:10 | INFO | Pesquisa web [ddgs] 'Lenco LS-50LED Tocadiscos com alto-falante Tocadiscos LED USB transmissão por preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [10 hoje, 574 mês]
+09:25:14 | WARNING | Erro na pesquisa ddgs (Lenco LS-50LED Tocadiscos com alto-falante Tocadiscos LED USB preço Portugal Espanha): No results found.
+09:25:15 | INFO | Pesquisa Google Shopping [serpapi] 'Lenco LS-50LED Tocadiscos com alto-falante Tocadiscos LED USB transmissão por' -> 7 loja(s) (7 independentes, 8/8 hoje, 64 mês)
+09:25:26 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (89.7 EUR vs mediana 139.99 EUR, -36%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:25:26 | INFO | [PortugalGeek] A avaliar portugalgeek/305674 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+09:25:30 | INFO | Pesquisa web [tinysearch] 'ASUS B850-PLUS WIFI Placa mãe AMD B850 ATX DDR5 PCIe preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [200 hoje, 4894 mês]
+09:25:38 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (152.47 EUR vs mediana 227.43 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:25:38 | INFO | [PortugalGeek] A avaliar portugalgeek/305675 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:25:40 | INFO | Pesquisa web [tinysearch] 'RayNeo GT MAX Óculos AR/XR 678.2 cm 120Hz MicroOLED FOV preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [201 hoje, 4895 mês]
+09:25:51 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): RayNeo GT Max Óculos AR/XR (1 unidade) — O preço promocional de 422,52 € representa um desconto real de cerca de 14% face ao preço de tabela oficial de 489 €, ficando abaixo do limiar de 30% necessário para ser considerado imperdível.
+09:25:51 | INFO | [PortugalGeek] A avaliar portugalgeek/305676 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:26:12 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [68/900 hoje, 1832 mês]
+09:26:12 | INFO | Pesquisa web [tinysearch] 'Samsung Capa magnética ultra fina para Galaxy S26 azul violeta preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [202 hoje, 4896 mês]
+09:26:16 | WARNING | Erro na pesquisa ddgs (Samsung Capa magnética ultra fina para Galaxy S26 azul violeta preço Portugal Espanha): No results found.
+09:26:16 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+09:26:26 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (16.67 EUR vs mediana 23.48 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:26:27 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:26:28 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0BS41731X): descontosAinanas/183159
+09:26:28 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0F5X5MNKZ): descontosAinanas/183160
+09:26:29 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:26:29 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90864
+09:26:30 | INFO | Pesquisa reviews [tinysearch] 'Ambi Pur Air Mist Brisa Marinha review pros cons problemas' -> 10 resultado(s) [203 hoje, 4897 mês]
+09:26:31 | INFO | Pesquisa reviews [tinysearch] 'Lenco LS-50LED Gira-discos com altifalante, USB, preto review pros cons problemas' -> 10 resultado(s) [204 hoje, 4898 mês]
+09:26:32 | INFO | Pesquisa reviews [tinysearch] 'ASUS PRIME B850-PLUS WIFI review pros cons problemas' -> 10 resultado(s) [205 hoje, 4899 mês]
+09:26:33 | INFO | Pesquisa reviews [tinysearch] 'Samsung Capa magnética ultra fina para Galaxy S26, review pros cons problemas' -> 10 resultado(s) [206 hoje, 4900 mês]
+09:26:33 | INFO | A executar 2.ª auditoria em lote (4 item(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:27:17 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+09:27:17 | INFO | A executar 2.ª auditoria em lote (4 item(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:27:27 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por gemini-3.8-flash (5/16 hoje)): Ambi Pur Air Mist Brisa Marinha, Pack 8x 185 ml (-26% / 6.09 EUR)
+09:27:27 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por gemini-3.8-flash (5/16 hoje)): Lenco LS-50LED Gira-discos com altifalante, USB, preto - 1 unidade (-36% / 50.29 EUR)
+09:27:27 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por gemini-3.8-flash (5/16 hoje)): ASUS PRIME B850-PLUS WIFI, 1 unidade (-33% / 74.96 EUR)
+09:27:28 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por gemini-3.8-flash (5/16 hoje)): Samsung Capa magnética ultra fina para Galaxy S26, azul violeta (EF-SS942CVEGWW) (-29% / 6.81 EUR)
