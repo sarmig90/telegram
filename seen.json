@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288615",
-    "bilbiamtengarsada/288616",
     "descontosAinanas/182671",
     "descontosAinanas/182672",
     "descontosAinanas/182673",
@@ -2005,13 +2003,11 @@
     "bilbiamtengarsada/289524",
     "bilbiamtengarsada/289525",
     "bilbiamtengarsada/289526",
-    "bilbiamtengarsada/289527"
+    "bilbiamtengarsada/289527",
+    "descontosAinanas/183259",
+    "descontosAinanas/183260"
   ],
   "alerted_items": {
-    "asin:B0GD97GVG4": {
-      "ts": 1797528080,
-      "price": 9.14
-    },
     "url:portugalgeek.com/PVNfVq": {
       "ts": 1797529411,
       "price": 39.8
@@ -4492,6 +4488,10 @@
     "asin:B0CKS188QW": {
       "ts": 1797614474,
       "price": 40.66
+    },
+    "asin:B0DQLB35SY": {
+      "ts": 1797614742,
+      "price": 32.41
     }
   },
   "evaluated_fingerprints": [
@@ -13083,6 +13083,26 @@
       "ts": 1797614474.3169308,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289527"
+    },
+    {
+      "tokens": [
+        "bicicleta",
+        "equilibrio",
+        "kinderkraft",
+        "cutie",
+        "flash",
+        "pedais",
+        "rodas",
+        "led",
+        "selim",
+        "ajustavel"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 32.41,
+      "ts": 1797614742.0379827,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183260"
     }
   ],
   "pending_verify": {},
@@ -13228,27 +13248,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "zuru",
-        "starbox",
-        "sad",
-        "baby",
-        "animals",
-        "serie",
-        "figura",
-        "colecionavel",
-        "blind",
-        "box"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 9.14,
-      "ts": 1797528080.5109365,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289230",
-      "produto": "ZURU Starbox Sad Baby Animals Série 1 — figura colecionável blind box (1 unidade)"
-    },
     {
       "tokens": [
         "bright",
@@ -16021,7 +16020,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 484
+      "2026-12-18": 485
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16060,20 +16059,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B07BZT2R5W": [
-      {
-        "ts": 1797274650,
-        "p": 6.69,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B09V2TKDQJ": [
-      {
-        "ts": 1797274866,
-        "p": 5.08,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0HGG39HG7": [
       {
         "ts": 1797274879,
@@ -26968,24 +26953,18 @@
         "p": 40.66,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DQLB35SY": [
+      {
+        "ts": 1797614742,
+        "p": 32.41,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797608821,
-      "channel": "Chollometro",
-      "post_id": "chollometro/90881",
-      "produto": "Playgro Família de Patos de Goma para Banho, pack de 4 peças",
-      "promo": 1.99,
-      "market": 7.99,
-      "disc": 75,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço de 1.99€ bate certo com o post e o Carrefour confirma 7.99€ para o mesmo produto (desconto ~75%). Contudo, só existe 1 retalhista independente válido n…",
-      "url": "https://www.chollometro.com/ofertas/juguete-de-bano-playgro-familia-de-patos-de-goma-4-piezas-resistente-al-agua-sellado-sin-suciedadmoho-2122093?utm_source=telegram&utm_medium=social&utm_content=chollometro"
-    },
     {
       "ts": 1797609965,
       "channel": "Descontos AINANAS",
@@ -27167,6 +27146,19 @@
       "stage": "2.ª auditoria",
       "reason": "A Decathlon vende o mesmo modelo regularmente a 40,00 €, praticamente igual ao preço 'promocional' de 40,66 €; o desconto anunciado de 32-49% baseia-se apenas…",
       "url": "https://www.amazon.es/dp/B0CKS188QW"
+    },
+    {
+      "ts": 1797614742,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183260",
+      "produto": "Kinderkraft Bicicleta de equilíbrio Cutie Flash",
+      "promo": 32.41,
+      "market": 39.99,
+      "disc": 19,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apresenta apenas uma fonte de mercado externa verificada com o preço de 39,99€, resultando num desconto real inferior a 30% e sem histórico suficiente para val…",
+      "url": "https://www.amazon.es/dp/B0DQLB35SY"
     }
   ],
   "stage1_usage": {
@@ -27409,7 +27401,8 @@
       1797613918.631474,
       1797614156.573081,
       1797614463.969826,
-      1797614474.3168855
+      1797614474.3168855,
+      1797614742.0379317
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -27493,8 +27486,8 @@
         "published": 26
       },
       "2026-12-18": {
-        "seen": 135,
-        "evaluated": 57,
+        "seen": 137,
+        "evaluated": 58,
         "published": 15
       }
     },
