@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90761",
     "descontosAinanas/182646",
     "descontosAinanas/182647",
     "descontosAinanas/182648",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/289479",
     "chollometro/90875",
     "bilbiamtengarsada/289480",
-    "bilbiamtengarsada/289481"
+    "bilbiamtengarsada/289481",
+    "bilbiamtengarsada/289482"
   ],
   "alerted_items": {
     "asin:B07VPRKN83": {
@@ -4772,6 +4772,10 @@
     "asin:B0CB8DMTMX": {
       "ts": 1797599516,
       "price": 3.01
+    },
+    "asin:B0HBQ9D626": {
+      "ts": 1797599747,
+      "price": 9.14
     }
   },
   "evaluated_fingerprints": [
@@ -14134,6 +14138,26 @@
       "ts": 1797599516.3358839,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289481"
+    },
+    {
+      "tokens": [
+        "aonat",
+        "conjunto",
+        "bombas",
+        "banho",
+        "efervescentes",
+        "forma",
+        "donut",
+        "400"
+      ],
+      "codes": [
+        "400"
+      ],
+      "strong_codes": [],
+      "price": 9.14,
+      "ts": 1797599747.937161,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289482"
     }
   ],
   "pending_verify": {},
@@ -17603,7 +17627,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 393
+      "2026-12-18": 394
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -28536,24 +28560,18 @@
         "p": 16.14,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0HBQ9D626": [
+      {
+        "ts": 1797599747,
+        "p": 9.14,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797596497,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183209",
-      "produto": "Relógio Armani Exchange Homem (Modelo B008MXO0EE)",
-      "promo": 90.15,
-      "market": 151.46,
-      "disc": 40,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A evidência fornecida não contém pelo menos dois preços em retalhistas independentes para este modelo específico, impedindo uma validação rigorosa de mercado.",
-      "url": "https://www.amazon.es/dp/B008MXO0EE"
-    },
     {
       "ts": 1797596763,
       "channel": "Dezcontos.pt",
@@ -28735,6 +28753,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 3.01 EUR fica abaixo da média de mercado (3.69 EUR no Carrefour), mas o desconto real de 18% não atinge os limiares mínimos exigidos par…",
       "url": "https://www.amazon.es/dp/B0CB8DMTMX"
+    },
+    {
+      "ts": 1797599747,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289482",
+      "produto": "AONAT Conjunto de 4 bombas de banho efervescentes em forma de donut, 400 g",
+      "promo": 9.14,
+      "market": 13.21,
+      "disc": 31,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 9,14€ para 4 bombas de banho (400g) é consideravelmente superior a alternativas de mercado equivalentes em superfícies como a Action, to…",
+      "url": "https://www.amazon.es/dp/B0HBQ9D626"
     }
   ],
   "stage1_usage": {
@@ -28921,7 +28952,8 @@
       1797599172.395571,
       1797599206.8316119,
       1797599486.8058207,
-      1797599516.3358278
+      1797599516.3358278,
+      1797599747.9371006
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -28981,8 +29013,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 152,
-        "evaluated": 118,
+        "seen": 153,
+        "evaluated": 119,
         "published": 41
       }
     },
