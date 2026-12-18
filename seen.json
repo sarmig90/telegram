@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288362",
     "bilbiamtengarsada/288363",
     "descontosAinanas/182544",
     "bilbiamtengarsada/288364",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/289353",
     "bilbiamtengarsada/289354",
     "bilbiamtengarsada/289355",
-    "bilbiamtengarsada/289356"
+    "bilbiamtengarsada/289356",
+    "bilbiamtengarsada/289357"
   ],
   "alerted_items": {
     "asin:B0DPFHK9TY": {
@@ -4585,6 +4585,9 @@
     "asin:B0793M7HRK": {
       "ts": 1797556852,
       "price": 11.96
+    },
+    "url:dezcontos.pt/promocoes/top-vendas": {
+      "ts": 1797557155
     }
   },
   "evaluated_fingerprints": [
@@ -13387,6 +13390,22 @@
       "ts": 1797556852.2695363,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289356"
+    },
+    {
+      "tokens": [
+        "ideias",
+        "prendas",
+        "criancas",
+        "ainda",
+        "tempo",
+        "natal"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": null,
+      "ts": 1797557155.5620365,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289357"
     }
   ],
   "pending_verify": {},
@@ -16817,7 +16836,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 42
+      "2026-12-18": 43
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16856,13 +16875,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0H7J5FZ99": [
-      {
-        "ts": 1797242740,
-        "p": 335.2,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0DX8B9K9S": [
       {
         "ts": 1797242749,
@@ -27745,19 +27757,6 @@
     {
       "ts": 1797550038,
       "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305600",
-      "produto": "AEG LFR7394O4V, máquina de lavar roupa 9kg 1400rpm, 1 unidade",
-      "promo": 465.73,
-      "market": 599.0,
-      "disc": 22,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Desconto real de ~22% confirmado face a retalhistas independentes, mas abaixo do limiar de 30% e sem mínimo histórico comprovado na evidência (sem histórico Am…",
-      "url": "https://portugalgeek.com/zQOPT0"
-    },
-    {
-      "ts": 1797550038,
-      "channel": "PortugalGeek",
       "post_id": "portugalgeek/305601",
       "produto": "Panasonic TB-32S40C, 32\" HD LED Smart TV TiVo, 1 unidade",
       "promo": 192.13,
@@ -27936,6 +27935,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado: a evidência de pesquisa não contém nenhum retalhista ou comparador real que venda este modelo específico ao preço de referência de 14,22€; os result…",
       "url": "https://www.amazon.es/dp/B0DN6QXCHM"
+    },
+    {
+      "ts": 1797557155,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289357",
+      "produto": "Seleção de brinquedos e acessórios infantis (diversos)",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "A oferta carece de especificações técnicas (ASIN, marca ou modelo exato), impedindo a comparação rigorosa com retalhistas independentes conforme o protocolo de…",
+      "url": "https://www.dezcontos.pt/promocoes/top-vendas#resultados"
     }
   ],
   "stage1_usage": {
@@ -28378,7 +28390,8 @@
       1797555697.0662436,
       1797555958.9462695,
       1797556259.7518466,
-      1797556852.2694912
+      1797556852.2694912,
+      1797557155.561998
     ],
     "gemma-4-31b-it": []
   },
@@ -28411,8 +28424,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 27,
-        "evaluated": 15,
+        "seen": 28,
+        "evaluated": 16,
         "published": 9
       }
     },
