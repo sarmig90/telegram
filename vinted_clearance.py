@@ -48,6 +48,7 @@ MAX_RELIST_ENV = (os.getenv("MAX_RELIST_PER_DAY") or "").strip()
 MAX_BUNDLES_PER_DAY = int(os.getenv("MAX_BUNDLES_PER_DAY") or "2")
 MAX_VISION_AUDITS_PER_RUN = int(os.getenv("MAX_VISION_AUDITS_PER_RUN") or "5")
 MAX_BENCHMARKS_PER_DAY = int(os.getenv("MAX_BENCHMARKS_PER_DAY") or "1")
+AI_PACE_SECONDS = float(os.getenv("AI_PACE_SECONDS") or "2.5")
 
 MAX_AI_DISCOUNT_PCT = float(os.getenv("MAX_AI_DISCOUNT_PCT") or "0.50")
 MAX_BENCHMARK_DISCOUNT_PCT = 0.60
@@ -512,6 +513,8 @@ def send_processed_album(images_bytes: list[bytes], chat_id: int = CHAT_ID) -> N
 # 3. CLIENTE IA MULTIMODAL (GEMINI → GROQ → OPENROUTER)
 # =============================================================================
 _GEMINI_MODELS_CACHE: list[str] | None = None
+_EXHAUSTED_GEMINI_MODELS: set[str] = set()
+_GROQ_MODELS_CACHE: list[str] | None = None
 
 
 def extract_json_payload(raw_text: str) -> Any:
@@ -538,6 +541,10 @@ def extract_json_payload(raw_text: str) -> Any:
 
 
 def discover_gemini_models() -> list[str]:
+    """
+    Prioriza modelos Flash-Lite estáveis (quotas gratuitas RPM/RPD mais altas e suporte a visão)
+    e exclui aliases '-latest', 'exp', 'thinking' e 'omni' que atingem rapidamente HTTP 429.
+    """
     global _GEMINI_MODELS_CACHE
     if AI_GEMINI_MODEL:
         return [AI_GEMINI_MODEL]
@@ -548,8 +555,7 @@ def discover_gemini_models() -> list[str]:
     resp = requests.get(url, params={"key": GEMINI_API_KEY}, timeout=20)
     resp.raise_for_status()
     models = resp.json().get("models", [])
-    preferred: list[str] = []
-    fallback: list[str] = []
+    candidates: list[str] = []
 
     for m in models:
         name = m.get("name", "").replace("models/", "")
@@ -559,28 +565,33 @@ def discover_gemini_models() -> list[str]:
         low = name.lower()
         if any(
             bad in low
-            for bad in ("tts", "image", "audio", "embedding", "veo", "aqa", "omni", "robotics", "computer")
+            for bad in (
+                "tts", "image", "audio", "embedding", "veo", "aqa",
+                "omni", "robotics", "computer", "latest", "exp", "thinking",
+            )
         ):
             continue
-        if "gemini" in low and "flash" in low:
-            preferred.append(name)
-        elif "gemini" in low:
-            fallback.append(name)
+        if ("gemini" in low and "flash" in low) or ("gemma-4" in low):
+            candidates.append(name)
 
     def score_model(name: str) -> tuple[int, int, str]:
-        is_stable = 0 if any(t in name for t in ("exp", "preview", "thinking")) else 1
-        is_lite = 0 if "lite" in name else 1
-        return (is_stable, is_lite, name)
+        low = name.lower()
+        is_lite = 2 if "flash-lite" in low else (1 if "flash" in low else 0)
+        is_stable = 0 if "preview" in low else 1
+        return (is_lite, is_stable, name)
 
-    preferred.sort(key=score_model, reverse=True)
-    fallback.sort(key=score_model, reverse=True)
-    ordered = (preferred + fallback)[:3] or ["gemini-2.5-flash"]
+    candidates.sort(key=score_model, reverse=True)
+    ordered = candidates[:4] or ["gemini-2.5-flash-lite", "gemini-2.5-flash"]
     _GEMINI_MODELS_CACHE = ordered
+    log.info("Pool Gemini selecionado: %s", ordered)
     return ordered
 
 
 def call_gemini(prompt: str, images_bytes: list[bytes] | None = None) -> str:
-    models = discover_gemini_models()
+    available = [m for m in discover_gemini_models() if m not in _EXHAUSTED_GEMINI_MODELS]
+    if not available:
+        raise RuntimeError("Todos os modelos Gemini atingiram quota (429) nesta execução.")
+
     last_exc: Exception | None = None
     parts_payload: list[dict[str, Any]] = [{"text": prompt}]
     if images_bytes:
@@ -595,7 +606,8 @@ def call_gemini(prompt: str, images_bytes: list[bytes] | None = None) -> str:
                 }
             )
 
-    for model in models:
+    req_timeout = 45 if images_bytes else 60
+    for model in available:
         try:
             log.info("A consultar Gemini (%s%s)...", model, " + visão" if images_bytes else "")
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -606,7 +618,11 @@ def call_gemini(prompt: str, images_bytes: list[bytes] | None = None) -> str:
                     "responseMimeType": "application/json",
                 },
             }
-            resp = requests.post(url, params={"key": GEMINI_API_KEY}, json=payload, timeout=90)
+            resp = requests.post(url, params={"key": GEMINI_API_KEY}, json=payload, timeout=req_timeout)
+            if resp.status_code == 429:
+                _EXHAUSTED_GEMINI_MODELS.add(model)
+                log.warning("Gemini (%s) em 429 — retirado da rotação nesta execução.", model)
+                continue
             resp.raise_for_status()
             data = resp.json()
             parts = data["candidates"][0]["content"]["parts"]
@@ -617,16 +633,24 @@ def call_gemini(prompt: str, images_bytes: list[bytes] | None = None) -> str:
     raise RuntimeError(f"Todos os modelos Gemini falharam: {last_exc}")
 
 
-def discover_groq_model(vision: bool = False) -> str | None:
-    if not vision and AI_GROQ_MODEL:
-        return AI_GROQ_MODEL
+def get_groq_models() -> list[str]:
+    global _GROQ_MODELS_CACHE
+    if _GROQ_MODELS_CACHE is not None:
+        return _GROQ_MODELS_CACHE
     resp = requests.get(
         "https://api.groq.com/openai/v1/models",
         headers={"Authorization": f"Bearer {GROQ_API_KEY}"},
         timeout=20,
     )
     resp.raise_for_status()
-    ids = [m["id"] for m in resp.json().get("data", []) if m.get("active", True)]
+    _GROQ_MODELS_CACHE = [m["id"] for m in resp.json().get("data", []) if m.get("active", True)]
+    return _GROQ_MODELS_CACHE
+
+
+def discover_groq_model(vision: bool = False) -> str | None:
+    if not vision and AI_GROQ_MODEL:
+        return AI_GROQ_MODEL
+    ids = get_groq_models()
     if vision:
         v_matches = [
             i
@@ -690,7 +714,7 @@ def call_groq(prompt: str, images_bytes: list[bytes] | None = None) -> str:
             "Content-Type": "application/json",
         },
         json=body,
-        timeout=90,
+        timeout=60,
     )
     resp.raise_for_status()
     return resp.json()["choices"][0]["message"]["content"]
@@ -726,7 +750,7 @@ def call_openrouter(prompt: str, images_bytes: list[bytes] | None = None) -> str
                 {"role": "user", "content": user_content},
             ],
         },
-        timeout=90,
+        timeout=60,
     )
     resp.raise_for_status()
     return resp.json()["choices"][0]["message"]["content"]
@@ -857,6 +881,8 @@ def run_vision_audits(state: dict[str, Any]) -> int:
     )
     done = 0
     for it in pending[:MAX_VISION_AUDITS_PER_RUN]:
+        if done > 0 and AI_PACE_SECONDS > 0:
+            time.sleep(AI_PACE_SECONDS)
         if audit_item_vision(it):
             done += 1
     return done
