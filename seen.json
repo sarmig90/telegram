@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288722",
-    "bilbiamtengarsada/288723",
     "bilbiamtengarsada/288724",
     "bilbiamtengarsada/288725",
     "bilbiamtengarsada/288726",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/289577",
     "bilbiamtengarsada/289578",
     "descontosAinanas/183302",
-    "chollometro/90891"
+    "chollometro/90891",
+    "bilbiamtengarsada/289579",
+    "bilbiamtengarsada/289580"
   ],
   "alerted_items": {
     "asin:B0BFQ9RD5B": {
@@ -4623,6 +4623,13 @@
     "asin:B0GYDVYLJX": {
       "ts": 1797626785,
       "price": 7.75
+    },
+    "asin:B07CZ6LWW4": {
+      "ts": 1797627349,
+      "price": 19.31
+    },
+    "asin:B0D6Y6TYF2": {
+      "ts": 1797627349
     }
   },
   "evaluated_fingerprints": [
@@ -13422,6 +13429,23 @@
       "ts": 1797626785.461416,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289578"
+    },
+    {
+      "tokens": [
+        "gxtrust",
+        "mantis",
+        "microfone",
+        "usb",
+        "tripe",
+        "filtro",
+        "anti-pop"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 19.31,
+      "ts": 1797627349.0206728,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289579"
     }
   ],
   "pending_verify": {},
@@ -16409,7 +16433,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 648
+      "2026-12-18": 649
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27377,24 +27401,18 @@
         "p": 7.75,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B07CZ6LWW4": [
+      {
+        "ts": 1797627349,
+        "p": 19.31,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797621626,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305762",
-      "produto": "JAKKS Pacific Super Mario Bros. Movie Jumbo Roto Plush (Mario, 50 cm)",
-      "promo": 20.43,
-      "market": 24.5,
-      "disc": 17,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "A Etapa 1 usou como referência principal o Yachew a 30,95 €, que é o modelo Luigi (Fig 2) e não o Mario (Fig 1) anunciado. A única referência válida para o pro…",
-      "url": "https://portugalgeek.com/FjBwj1"
-    },
     {
       "ts": 1797621626,
       "channel": "Descontos AINANAS",
@@ -27576,6 +27594,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado: os preços de mercado indicados (Continente Online 12,99 € e Biano 25,00 €) não correspondem ao mesmo modelo/marca BIANCHERIAWEB Nadia — são produtos…",
       "url": "https://www.amazon.es/dp/B0GYDVYLJX"
+    },
+    {
+      "ts": 1797627349,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289579",
+      "produto": "Trust Gaming, Microfone USB GXT 232 Mantis com Tripé e Filtro Pop",
+      "promo": 19.31,
+      "market": 36.5,
+      "disc": 47,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O microfone apresenta-se a 19,31€ na Amazon, um valor significativamente abaixo dos retalhistas nacionais onde custa entre 29,99€ e 36,50€, traduzindo-se num d…",
+      "url": "https://www.amazon.es/dp/B07CZ6LWW4"
     }
   ],
   "stage1_usage": {
@@ -27924,7 +27955,8 @@
       1797624414.146552,
       1797626157.8379624,
       1797626451.6015391,
-      1797626785.461371
+      1797626785.461371,
+      1797627349.020627
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -27987,8 +28019,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 249,
-        "evaluated": 194,
+        "seen": 251,
+        "evaluated": 195,
         "published": 62
       }
     },
