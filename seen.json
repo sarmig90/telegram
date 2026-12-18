@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182682",
-    "descontosAinanas/182683",
     "descontosAinanas/182684",
     "descontosAinanas/182685",
     "bilbiamtengarsada/288634",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/183271",
     "descontosAinanas/183272",
     "descontosAinanas/183273",
-    "descontosAinanas/183274"
+    "descontosAinanas/183274",
+    "bilbiamtengarsada/289541",
+    "chollometro/90885"
   ],
   "alerted_items": {
     "url:portugalgeek.com/5sgV39": {
@@ -4501,6 +4501,10 @@
     "asin:B08DYGN5W7": {
       "ts": 1797618094,
       "price": 21.01
+    },
+    "asin:B0CGVSLM1C": {
+      "ts": 1797618191,
+      "price": 489.56
     }
   },
   "evaluated_fingerprints": [
@@ -13063,6 +13067,29 @@
       "ts": 1797618094.5499005,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183273"
+    },
+    {
+      "tokens": [
+        "google",
+        "pixel",
+        "pro",
+        "512",
+        "gb",
+        "smartphone",
+        "android",
+        "desbloqueado",
+        "camara",
+        "teleobjetiva",
+        "autonomia"
+      ],
+      "codes": [
+        "512"
+      ],
+      "strong_codes": [],
+      "price": 489.56,
+      "ts": 1797618191.615744,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289541"
     }
   ],
   "pending_verify": {},
@@ -13192,7 +13219,8 @@
       1797596505.38776,
       1797596511.5294547,
       1797615357.4093494,
-      1797618099.1969244
+      1797618099.1969244,
+      1797618199.5305903
     ],
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": []
@@ -16043,7 +16071,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 511
+      "2026-12-18": 513
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16082,27 +16110,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B009K9MDUW": [
-      {
-        "ts": 1797276131,
-        "p": 2.32,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0GGSR7NW9": [
-      {
-        "ts": 1797276349,
-        "p": 46.66,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0B5RV2793": [
-      {
-        "ts": 1797276658,
-        "p": 8.24,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B09XQYD3B6": [
       {
         "ts": 1797276685,
@@ -26997,24 +27004,18 @@
         "p": 21.01,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0CGVSLM1C": [
+      {
+        "ts": 1797618191,
+        "p": 489.56,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797613570,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289520",
-      "produto": "HIFORNY Kit de desenho de 100 peças com lápis, carvão e estojo portátil",
-      "promo": 33.21,
-      "market": 43.7,
-      "disc": 24,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto de cerca de 24% face ao preço habitual visível, mas a ausência de histórico de preços verificado ou concorrentes independentes s…",
-      "url": "https://www.amazon.es/dp/B0FDWC79BM"
-    },
     {
       "ts": 1797613592,
       "channel": "Dezcontos.pt",
@@ -27196,6 +27197,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 31,26 € compara com uma mediana de mercado de 39,99 €, resultando num desconto real de 22%, o qual não atinge o limiar de 30% necessário…",
       "url": "https://www.amazon.es/dp/B0D2KRBV4S"
+    },
+    {
+      "ts": 1797618204,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289541",
+      "produto": "Google Pixel 8 Pro 512 GB (1 unidade)",
+      "promo": 489.56,
+      "market": 686.4,
+      "disc": 29,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "A Etapa 1 usou apenas Darty e Fnac (1.339 €) como referência de mercado, ignorando o Back Market a 686,40 € presente na mesma evidência. Com a referência mais…",
+      "url": "https://www.amazon.es/dp/B0CGVSLM1C"
     }
   ],
   "stage1_usage": {
@@ -27453,7 +27467,8 @@
       1797617753.843211,
       1797618059.1780534,
       1797618080.1647682,
-      1797618094.5498571
+      1797618094.5498571,
+      1797618191.6157002
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -27516,8 +27531,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 211,
-        "evaluated": 172,
+        "seen": 212,
+        "evaluated": 173,
         "published": 57
       }
     },
@@ -27560,7 +27575,7 @@
         "published": 1
       },
       "2026-12-18": {
-        "seen": 28,
+        "seen": 29,
         "evaluated": 5,
         "published": 2
       }
