@@ -2569,3 +2569,38 @@
 10:56:39 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
 10:56:39 | INFO | A executar 2.ª auditoria em lote (1 item(ns)) com gemini-3.6-flash (thinking=LOW)...
 10:57:16 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (9/16 hoje)): Got2b Glued Blasting Freeze Laca de fixação extrema 300 ml (-45% / 2.67 EUR)
+
+===== RUN 2026-12-18 11:00:00 WET (#50281225728) =====
+11:00:00 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:00:01 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289435 (ASIN=B00JXP38MU, modelo=gemini-3.5-flash-lite)...
+11:00:02 | INFO | Pesquisa web [tinysearch] 'Dymatize Elite Proteína de caseína em pó com sabor a preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [281 hoje, 4975 mês]
+11:00:34 | INFO | Amazon EU [B00JXP38MU]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 62.90 € [122/900 hoje, 1886 mês]
+11:00:34 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Dymatize Elite Casein Baunilha 1,8 kg — O preço promocional de 62,90 € fica abaixo da média de mercado, mas o desconto real face ao retalhista principal é de apenas 15%, não atingindo o limiar de 30% necessário para ser considerado imprensdível. [Bloqueado Python: mediana real 65.08 EUR -> -3%]
+11:00:35 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289436 (ASIN=B0CL7LXJDY, modelo=gemini-3.5-flash-lite)...
+11:00:37 | INFO | Pesquisa web [tinysearch] 'Dolce Gabbana Óculos de sol para homem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [282 hoje, 4976 mês]
+11:00:45 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Dolce & Gabbana | Óculos de sol para homem (ASIN B0CL7LXJDY) — Apesar do desconto aparente de 42% face ao preço indicado na imagem, não existem pelo menos 2 retalhistas independentes válidos na evidência de pesquisa com o modelo exato para validação rigorosa.
+11:00:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289437 (ASIN=B0DGGDC7VX, modelo=gemini-3.5-flash-lite)...
+11:00:51 | INFO | Pesquisa web [tinysearch] 'Pantene Pro-V Suave e Liso Champô sem silicones para cabelo preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [283 hoje, 4977 mês]
+11:00:58 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Pantene Pro-V Suave e Liso Champô 2 x 1 L — O pack de 2x 1 L fica a 15,24 € na Amazon face aos 23,58 € habituais de mercado (Alcampo), representando um desconto real de 35%. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+11:00:58 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B06Y1YBBMV): bilbiamtengarsada/289438
+11:00:59 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:00:59 | INFO | [PortugalGeek] Sem novas publicações.
+11:01:00 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:01:00 | INFO | [Descontos AINANAS] Ignorado (marca exclusiva Amazon sem sinal forte): descontosAinanas/183181
+11:01:00 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GTHM2XWM): descontosAinanas/183182
+11:01:00 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183183 (ASIN=B08148SRMC, modelo=gemini-3.5-flash-lite)...
+11:01:03 | INFO | Pesquisa web [tinysearch] 'Gorro Columbia Arctic Blast Heavyweight unissexo para criança preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [284 hoje, 4978 mês]
+11:01:11 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (13.55 EUR vs mediana 20.98 EUR, -35%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:01:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:01:14 | INFO | [Chollometro] Sem novas publicações.
+11:01:15 | INFO | Pesquisa reviews [tinysearch] 'Gorro Columbia Arctic Blast Heavyweight unissexo para criança review pros cons problemas' -> 10 resultado(s) [285 hoje, 4979 mês]
+11:01:15 | INFO | A executar 2.ª auditoria em lote (1 item(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:01:18 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:01:18 | INFO | A executar 2.ª auditoria em lote (1 item(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:01:25 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:01:25 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+11:01:26 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+11:01:26 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+11:02:01 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+11:02:01 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+11:02:03 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (1/95 hoje)): Gorro Columbia Arctic Blast Heavyweight unissexo para criança (1 unidade) (-35% / 7.43 EUR)
