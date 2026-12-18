@@ -3061,3 +3061,44 @@
 12:16:21 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B00STAYV6C): descontosAinanas/183206
 12:16:22 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:16:22 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-18 12:20:45 WET (#50294039390) =====
+12:20:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:20:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289464 (ASIN=B0DXK4ZZR4, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:20:48 | INFO | Pesquisa web [tinysearch] 'Stor Minnie Conjunto de loiça infantil com prato taça copo preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [355 hoje, 5049 mês]
+12:20:51 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.11 EUR vs mediana 14.38 EUR, -51%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:20:51 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:20:51 | INFO | [PortugalGeek] Sem novas publicações.
+12:20:52 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:21:02 | WARNING | Falha ao resolver URL https://sh.ort.pt/bgd/?p=2001911-CZ: The read operation timed out
+12:21:02 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183207 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+12:21:06 | INFO | Pesquisa web [tinysearch] 'SUPER COMPRA Fonte de alimentação DC regulável WANPTEK preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [356 hoje, 5050 mês]
+12:21:14 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Fonte de alimentação DC regulável WANPTEK (tensão até 160V, corrente até 10A) — O desconto anunciado é de apenas 15%, não atingindo o patamar mínimo de 30% exigido, e faltam dados suficientes de retalhistas independentes para confirmar o preço de mercado.
+12:21:14 | INFO | [Descontos AINANAS] Cooldown alerta levantado por baixa de preço (asin:B0DVZL2FKW: 9.60 -> 0.50 EUR): descontosAinanas/183208
+12:21:14 | INFO | [Descontos AINANAS] Cooldown avaliação levantado por baixa de preço (asin:B0DVZL2FKW: 9.60 -> 0.50 EUR): descontosAinanas/183208
+12:21:14 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183208 (ASIN=B0DVZL2FKW, modelo=gemini-3.5-flash-lite)...
+12:21:18 | INFO | Pesquisa web [tinysearch] 'Perfume unissexo Parfums Saphir Oud Eau de Parfum 200 ml preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [357 hoje, 5051 mês]
+12:21:26 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (9.11 EUR vs mediana 14.95 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:21:26 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183209 (ASIN=B008MXO0EE, modelo=gemini-3.5-flash-lite)...
+12:21:30 | INFO | Pesquisa web [tinysearch] 'Relógio Armani Exchange para homem preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [358 hoje, 5052 mês]
+12:21:37 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Relógio Armani Exchange Homem (Modelo B008MXO0EE) — A evidência fornecida não contém pelo menos dois preços em retalhistas independentes para este modelo específico, impedindo uma validação rigorosa de mercado.
+12:21:38 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0HHN8SJPF): descontosAinanas/183210
+12:21:38 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B07DVNMNWM): descontosAinanas/183211
+12:21:38 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0C249QC3M): descontosAinanas/183212
+12:21:39 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0F3BDBWK2): descontosAinanas/183213
+12:21:39 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GSX7V5HK): descontosAinanas/183214
+12:21:43 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:21:43 | INFO | [Chollometro] Sem novas publicações.
+12:21:44 | INFO | Pesquisa reviews [tinysearch] 'Stor Minnie Mouse, Conjunto de loiça infantil 5 review pros cons problemas' -> 9 resultado(s) [359 hoje, 5053 mês]
+12:21:44 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:21:44 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+12:21:44 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+12:21:44 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+12:21:45 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+12:21:45 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+12:21:50 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (42/200 hoje)): Stor Minnie Mouse, Conjunto de loiça infantil 5 peças (prato, taça, copo e talheres) (-51% / 7.28 EUR)
+12:21:51 | INFO | Pesquisa reviews [tinysearch] 'Parfums Saphir Oud Eau de Parfum review pros cons problemas' -> 10 resultado(s) [360 hoje, 5054 mês]
+12:21:51 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+12:21:51 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+12:21:51 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+12:21:57 | INFO | [Descontos AINANAS] Ignorado antes do Telegram (duplicado de chave asin:B0DVZL2FKW): Parfums Saphir Oud Eau de Parfum, 200 ml
