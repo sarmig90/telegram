@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288488",
-    "bilbiamtengarsada/288489",
-    "descontosAinanas/182605",
     "bilbiamtengarsada/288490",
     "bilbiamtengarsada/288491",
     "descontosAinanas/182606",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/183175",
     "descontosAinanas/183176",
     "bilbiamtengarsada/289427",
-    "bilbiamtengarsada/289428"
+    "bilbiamtengarsada/289428",
+    "bilbiamtengarsada/289429",
+    "descontosAinanas/183177",
+    "descontosAinanas/183178"
   ],
   "alerted_items": {
     "asin:B0DH5BPPQ6": {
@@ -4662,6 +4662,10 @@
     "asin:B0FN8KRG95": {
       "ts": 1797590192,
       "price": 19.1
+    },
+    "asin:B08MQLZDKF": {
+      "ts": 1797590458,
+      "price": 28.38
     }
   },
   "evaluated_fingerprints": [
@@ -13570,6 +13574,26 @@
       "ts": 1797590192.3353052,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289428"
+    },
+    {
+      "tokens": [
+        "voltou",
+        "camara",
+        "24mp",
+        "1080p"
+      ],
+      "codes": [
+        "24mp",
+        "1080p"
+      ],
+      "strong_codes": [
+        "24mp",
+        "1080p"
+      ],
+      "price": 28.38,
+      "ts": 1797590458.3519676,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289429"
     }
   ],
   "pending_verify": {},
@@ -13588,7 +13612,8 @@
       1797586101.7089684,
       1797588415.5006056,
       1797589068.4079742,
-      1797589551.1959229
+      1797589551.1959229,
+      1797590462.5706658
     ],
     "gemini-3.5-flash-lite": [],
     "gemini-3-flash-preview": [],
@@ -16960,7 +16985,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 270
+      "2026-12-18": 272
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16999,25 +17024,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B08MTWC7RD": [
-      {
-        "ts": 1797007910,
-        "p": 24.37,
-        "ch": "Dezcontos.pt"
-      },
-      {
-        "ts": 1797254762,
-        "p": 24.37,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0BQ1VD7X2": [
-      {
-        "ts": 1797255060,
-        "p": 247.83,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B07GGGWD9Q": [
       {
         "ts": 1797007894,
@@ -27902,24 +27908,18 @@
         "p": 19.1,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B08MQLZDKF": [
+      {
+        "ts": 1797590458,
+        "p": 28.38,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797588072,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289410",
-      "produto": "Top Towel | Pack de 2 toalhas de mãos em algodão 100%, 50 x 100 cm, azul-marinho",
-      "promo": 8.19,
-      "market": 9.63,
-      "disc": 15,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A evidência fornecida não inclui preços de mercado externos ou histórico verificável para este produto específico, impedindo uma validação rigorosa de preço mí…",
-      "url": "https://www.amazon.es/dp/B0CZSFG19R"
-    },
     {
       "ts": 1797588095,
       "channel": "Dezcontos.pt",
@@ -28101,6 +28101,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 19,10€ apresenta apenas uma poupança residual de 2% face ao retalhista independente encontrado (19,42€), ficando longe do limiar exigido…",
       "url": "https://www.amazon.es/dp/B0FN8KRG95"
+    },
+    {
+      "ts": 1797590467,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289429",
+      "produto": "OHO Sunshine Óculos inteligentes com câmara de 24 MP e 32 GB",
+      "promo": 28.38,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de retalhistas independentes na evidência de pesquisa para o mesmo modelo e ausência de histórico de preço Amazon verificado.",
+      "url": "https://www.amazon.es/dp/B08MQLZDKF"
     }
   ],
   "stage1_usage": {
@@ -28213,7 +28226,8 @@
       1797589547.6416228,
       1797589877.1017873,
       1797590175.3923209,
-      1797590192.3352468
+      1797590192.3352468,
+      1797590458.351919
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -28270,8 +28284,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 99,
-        "evaluated": 70,
+        "seen": 100,
+        "evaluated": 71,
         "published": 28
       }
     },
@@ -28292,7 +28306,7 @@
         "published": 26
       },
       "2026-12-18": {
-        "seen": 53,
+        "seen": 55,
         "evaluated": 26,
         "published": 10
       }
