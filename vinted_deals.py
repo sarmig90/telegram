@@ -38,12 +38,14 @@ WATCHES_FILE = Path(os.getenv("WATCHES_FILE") or "vinted_watches.json")
 SEEN_FILE = Path(os.getenv("SEEN_FILE") or "vinted_deals_seen.json")
 
 ESTIMATED_SHIPPING_EUR = float(os.getenv("ESTIMATED_SHIPPING_EUR") or "3.50")
-MIN_AI_SCORE = int(os.getenv("MIN_AI_SCORE") or "7")
-MAX_AI_AUDITS_PER_WATCH = int(os.getenv("MAX_AI_AUDITS_PER_WATCH") or "3")
-MAX_AI_AUDITS_PER_RUN = int(os.getenv("MAX_AI_AUDITS_PER_RUN") or "15")
-MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN") or "6")
+# Critério seletivo: envia no máximo o #1 melhor achado de toda a execução
+MIN_DISCOUNT_PCT = float(os.getenv("MIN_DISCOUNT_PCT") or "0.35")
+MIN_AI_SCORE = int(os.getenv("MIN_AI_SCORE") or "8")
+MAX_AI_AUDITS_PER_WATCH = int(os.getenv("MAX_AI_AUDITS_PER_WATCH") or "2")
+MAX_AI_AUDITS_PER_RUN = int(os.getenv("MAX_AI_AUDITS_PER_RUN") or "12")
+MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN") or "1")
 AI_PACE_SECONDS = float(os.getenv("AI_PACE_SECONDS") or "2.5")
-RE_ALERT_PRICE_DROP_RATIO = 0.15  # Volta a alertar se o mesmo ID baixar >= 15%
+RE_ALERT_PRICE_DROP_RATIO = 0.15  # Volta a avaliar se o mesmo ID baixar >= 15%
 
 DRY_RUN = (os.getenv("DRY_RUN") or "false").lower() == "true"
 IGNORE_SEEN = (os.getenv("IGNORE_SEEN") or "false").lower() == "true"
@@ -98,7 +100,6 @@ WOMENS_SIZE_PATTERNS = (
     r"\b42\s*/\s*xl\b",
 )
 
-# Caches por execução para evitar repetir chamadas a modelos em 429 ou timeouts
 _GEMINI_MODELS_CACHE: list[str] | None = None
 _EXHAUSTED_GEMINI_MODELS: set[str] = set()
 _GROQ_MODELS_CACHE: list[str] | None = None
@@ -147,6 +148,13 @@ def calculate_landed_cost(listed_price: float) -> float:
     return round(listed_price + protection + ESTIMATED_SHIPPING_EUR, 2)
 
 
+def calculate_discount_pct(listed_price: float, market_ref_price: float) -> float:
+    if market_ref_price <= 0:
+        return 0.0
+    landed = calculate_landed_cost(listed_price)
+    return max(0.0, 1.0 - (landed / market_ref_price))
+
+
 # =============================================================================
 # 2. CLIENTE TELEGRAM (APENAS ENVIO — ZERO CONFLITO COM BOT DE VENDAS)
 # =============================================================================
@@ -176,19 +184,21 @@ def send_deal_alert(
     item: dict[str, Any],
     audit: dict[str, Any],
     photo_bytes: bytes | None,
+    total_approved: int = 1,
 ) -> None:
     price = float(item["price"])
     landed = calculate_landed_cost(price)
     ref = float(watch.get("market_ref_price") or 0)
-    disc_pct = int(round((1.0 - (landed / ref)) * 100)) if ref > landed else 0
+    disc_pct = int(round(calculate_discount_pct(price, ref) * 100))
     disc_tag = f" · -{disc_pct}%" if disc_pct > 0 else ""
 
     meta_parts = [p for p in (item.get("brand"), item.get("size"), item.get("condition")) if p]
     meta_line = f"<i>{html.escape(' · '.join(meta_parts))}</i>\n" if meta_parts else ""
     vis_tag = "👁️ " if audit.get("used_vision") else ""
+    rank_note = f" (1.º de {total_approved} aprovados)" if total_approved > 1 else ""
 
     caption = (
-        f"<b>🛍️ ACHADO COMPRA{disc_tag} | IA {audit['score']}/10</b>\n"
+        f"<b>🏆 MELHOR ACHADO{disc_tag} | IA {audit['score']}/10</b>{rank_note}\n"
         f"<b>{html.escape(item['title'])}</b>\n"
         f"{meta_line}"
         f"• <b>Anunciado:</b> {price:.2f} € | <b>À porta:</b> ~{landed:.2f} €"
@@ -206,7 +216,7 @@ def send_deal_alert(
     }
 
     if DRY_RUN:
-        log.info("[DRY_RUN] ALERTA -> %s", caption.replace("\n", " | ")[:260])
+        log.info("[DRY_RUN] ALERTA VENCEDOR -> %s", caption.replace("\n", " | ")[:260])
         return
 
     if photo_bytes:
@@ -383,6 +393,12 @@ def passes_deterministic_filters(
     if landed > max_landed:
         return False, f"à porta {landed:.2f} € > teto {max_landed:.2f} €"
 
+    ref = float(watch.get("market_ref_price") or 0)
+    if ref > 0:
+        disc = calculate_discount_pct(price, ref)
+        if disc < MIN_DISCOUNT_PCT:
+            return False, f"desconto real {disc*100:.0f}% < mínimo {MIN_DISCOUNT_PCT*100:.0f}%"
+
     title_low = item.get("title", "").lower()
     haystack = " ".join(
         [
@@ -406,7 +422,6 @@ def passes_deterministic_filters(
     req_brands = [b.lower() for b in (watch.get("required_brands") or [])]
     if req_brands:
         brand_hay = f"{item.get('brand', '')} {title_low}".lower()
-        # Aceita também erro ortográfico comum ("massimo dutty") se o campo marca for Massimo Dutti
         if not any(rb in brand_hay for rb in req_brands):
             return False, f"marca fora do alvo ({item.get('brand') or 'vazia'})"
 
@@ -424,7 +439,7 @@ def passes_deterministic_filters(
 
 
 # =============================================================================
-# 5. AUDITORIA IA MULTIMODAL (COM ROTAÇÃO DE QUOTAS E GESTÃO DE 429)
+# 5. AUDITORIA IA MULTIMODAL (RUBRICA EXIGENTE + ROTAÇÃO DE QUOTAS)
 # =============================================================================
 def download_cover_jpeg(url: str) -> bytes | None:
     if not url:
@@ -458,10 +473,6 @@ def extract_json_payload(raw_text: str) -> Any:
 
 
 def discover_gemini_models() -> list[str]:
-    """
-    Prioriza modelos Flash-Lite e Flash estáveis (quotas gratuitas muito maiores) e
-    ignora aliases '-latest' que batem rapidamente em HTTP 429.
-    """
     global _GEMINI_MODELS_CACHE
     if AI_GEMINI_MODEL:
         return [AI_GEMINI_MODEL]
@@ -490,7 +501,6 @@ def discover_gemini_models() -> list[str]:
 
     def score(n: str) -> tuple[int, int, str]:
         low = n.lower()
-        # Flash-Lite tem RPM/RPD mais altos no tier gratuito e suporta visão
         is_lite = 2 if "flash-lite" in low else (1 if "flash" in low else 0)
         is_stable = 0 if "preview" in low else 1
         return (is_lite, is_stable, n)
@@ -599,7 +609,7 @@ def call_groq(prompt_vision: str, prompt_text_only: str, photo_bytes: bytes | No
         "model": model,
         "temperature": 0.2,
         "messages": [
-            {"role": "system", "content": "És um consultor rigoroso de compras na Vinted Portugal. Respondes apenas em JSON válido."},
+            {"role": "system", "content": "És um curador extremamente exigente de compras na Vinted Portugal. Respondes apenas em JSON válido."},
             {"role": "user", "content": user_content},
         ],
     }
@@ -640,7 +650,7 @@ def build_audit_prompts(watch: dict[str, Any], item: dict[str, Any]) -> tuple[st
     desc_text = (item.get("description") or "").strip() or "(não extraída na grelha de pesquisa — normal na Vinted)"
 
     base = (
-        "Avalia se este artigo da Vinted é um bom negócio para compra pessoal.\n\n"
+        "És extremamente seletivo: o utilizador só quer ser incomodado para oportunidades realmente fora da curva.\n\n"
         f"Critérios da missão ({watch['name']}):\n{watch.get('style_notes', '')}\n\n"
         f"Dados do anúncio:\n"
         f"- Título: {item['title']}\n"
@@ -649,9 +659,14 @@ def build_audit_prompts(watch: dict[str, Any], item: dict[str, Any]) -> tuple[st
         f"- Estado declarado: {item.get('condition') or '(não indicado)'}\n"
         f"- Preço listado: {item['price']:.2f} € | Custo real à porta: ~{landed:.2f} € | Referência mercado: ~{ref:.0f} €\n"
         f"- Descrição: {desc_text[:350]}\n\n"
-        "NOTA IMPORTANTE: Na recolha de catálogo da Vinted a descrição completa muitas vezes não vem preenchida. "
-        "A ausência de descrição ou de medidas NÃO é motivo para rejeitar nem para classificar risco como 'alto' — "
-        "basta assinalar no campo `fit_note` para confirmar medidas no anúncio.\n\n"
+        "ESCALA RIGOROSA DE PONTUAÇÃO (`score`):\n"
+        "- 1 a 5: Rejeitar (peça errada, estilo desadequado, desgaste ou preço normal).\n"
+        "- 6 a 7: Negócio razoável/comum mas dispensável (NÃO merece alerta).\n"
+        "- 8: Muito bom achado (peça sóbria, limpa, excelente estado aparente e desconto claro).\n"
+        "- 9: Excelente oportunidade (material nobre como 100% lã/merino/caxemira/Oxford denso ou estado como novo a preço de saldo).\n"
+        "- 10: Oportunidade rara / imperdível (novo com etiqueta ou peça de gama superior a preço simbólico).\n\n"
+        "NOTA: Na recolha da Vinted a descrição muitas vezes não vem preenchida; não penalizes risco para 'alto' "
+        "apenas por faltar descrição ou medidas — indica em `fit_note` para confirmar medidas.\n\n"
     )
 
     schema = (
@@ -663,18 +678,16 @@ def build_audit_prompts(watch: dict[str, Any], item: dict[str, Any]) -> tuple[st
 
     vision_rules = (
         "REGRAS DE REJEIÇÃO VISUAL E TEXTUAL (`approved = false`):\n"
-        "1. Tipo de peça errado para a missão (ex.: camisola numa missão de camisas) ou peça de mulher/criança.\n"
-        "2. Padrão chamativo visível na foto (riscas fortes, xadrez, flores, estampados) ou logótipo grande.\n"
+        "1. Tipo de peça errado para a missão ou peça de mulher/criança.\n"
+        "2. Padrão chamativo visível na foto (riscas fortes, xadrez, flores, estampados), cor berrante, cotoveleiras contrastantes ou logótipo grande.\n"
         "3. Desgaste visível na foto (borboto, manchas, gola/punhos gastos, tecido muito amachucado/desbotado).\n"
         "4. Corte skinny apertado ou demasiado largo/oversized.\n\n"
     )
 
     text_only_rules = (
-        "ESTÁS EM MODO APENAS TEXTO (a foto já existe no anúncio mas não foi anexada a este pedido).\n"
-        "NÃO rejeites por falta de foto nem por falta de descrição. Avalia apenas coerência de marca, tipo de peça, "
-        "tamanho, estado declarado e relação preço/referência:\n"
-        "- Aprova (`approved = true`, score 7-8, risk 'medio') se o título, marca, estado e preço indicam bom negócio coerente com a missão.\n"
-        "- Rejeita (`approved = false`) apenas se o título/marca/tamanho contrariar a missão (ex.: peça errada, mulher, padrão proibido, defeito).\n\n"
+        "ESTÁS EM MODO APENAS TEXTO (foto não anexada). Não rejeites por falta de foto nem de descrição.\n"
+        "Aprova (`approved = true`, score 8, risk 'medio') apenas se marca, peça, estado e preço representarem uma "
+        "poupança muito forte; caso contrário dá score <= 7.\n\n"
     )
 
     return base + vision_rules + schema, base + text_only_rules + schema
@@ -713,14 +726,12 @@ def audit_deal_with_ai(
         except Exception as exc:
             log.warning("IA 'openrouter' falhou em #%s: %s", item["vinted_id"], exc)
 
-    landed = calculate_landed_cost(float(item["price"]))
-    ref = float(watch.get("market_ref_price") or 0)
-    disc = (1.0 - landed / ref) if ref > 0 else 0.0
+    disc = calculate_discount_pct(float(item["price"]), float(watch.get("market_ref_price") or 0))
     return {
-        "approved": disc >= 0.35,
-        "score": 7 if disc >= 0.35 else 5,
+        "approved": disc >= 0.50,
+        "score": 8 if disc >= 0.50 else 6,
         "risk": "medio",
-        "verdict": "Passou filtros de preço, marca e estado (fallback sem IA).",
+        "verdict": "Passou filtros rígidos com desconto elevado (fallback sem IA).",
         "fit_note": "Confirmar fotos e medida axila-a-axila (53-55 cm).",
         "source": "regras",
         "used_vision": False,
@@ -744,7 +755,7 @@ def _format_audit(parsed: dict[str, Any], source: str, used_vision: bool) -> dic
 
 
 # =============================================================================
-# 6. ORQUESTRAÇÃO PRINCIPAL (QUOTA JUSTA POR PESQUISA + ZERO DESPERDÍCIO)
+# 6. RANKING GLOBAL E ORQUESTRAÇÃO (AVALIA TODAS AS PESQUISAS → ENVIA SÓ O TOP 1)
 # =============================================================================
 def should_evaluate_item(
     vid: str, price: float, seen: dict[str, dict[str, Any]]
@@ -758,18 +769,39 @@ def should_evaluate_item(
     return False
 
 
+def rank_approved_deals(approved_pool: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """
+    Ordena todos os achados aprovados da execução para escolher o melhor absoluto:
+    1. Maior nota IA (10 > 9 > 8)
+    2. Menor risco (baixo > medio)
+    3. Validado com visão (True > False)
+    4. Maior desconto real à porta vs. referência de mercado
+    5. Menor custo real à porta (desempate)
+    """
+    return sorted(
+        approved_pool,
+        key=lambda d: (
+            int(d["audit"]["score"]),
+            1 if d["audit"]["risk"] == "baixo" else 0,
+            1 if d["audit"].get("used_vision") else 0,
+            round(float(d["discount_pct"]), 4),
+            -calculate_landed_cost(float(d["item"]["price"])),
+        ),
+        reverse=True,
+    )
+
+
 def main() -> None:
     watches = load_watches()
     seen = load_seen()
 
     ai_audits_used = 0
-    alerts_sent = 0
     total_scraped = 0
+    approved_pool: list[dict[str, Any]] = []
 
     for watch in watches:
-        # Não gasta créditos Apify se o teto global da execução já foi atingido
-        if ai_audits_used >= MAX_AI_AUDITS_PER_RUN or alerts_sent >= MAX_ALERTS_PER_RUN:
-            log.info("Teto global de auditorias/alertas atingido; restantes pesquisas ficam para o próximo ciclo.")
+        if ai_audits_used >= MAX_AI_AUDITS_PER_RUN:
+            log.info("Teto global de auditorias IA atingido; restantes pesquisas ficam para o próximo ciclo.")
             break
 
         wname = watch.get("name", watch.get("id", "watch"))
@@ -783,7 +815,6 @@ def main() -> None:
         total_scraped += len(items)
         log.info("  -> %d anúncios recolhidos.", len(items))
 
-        # Filtra primeiro e ordena os candidatos novos pelo melhor preço (avalia primeiro os melhores negócios)
         candidates: list[dict[str, Any]] = []
         for item in items:
             vid = item["vinted_id"]
@@ -793,23 +824,24 @@ def main() -> None:
 
             ok, reason = passes_deterministic_filters(watch, item)
             if not ok:
-                # Rejeitado por regras determinísticas: grava logo como visto
                 seen[vid] = {"ts": iso_now(), "price": price, "watch": watch.get("id", "")}
                 log.debug("  [SKIP] #%s (%s): %s", vid, item["title"][:35], reason)
                 continue
 
             candidates.append(item)
 
-        candidates.sort(key=lambda x: float(x["price"]))
-        watch_audits = 0
+        # Ordena os candidatos novos desta pesquisa pelo maior desconto real primeiro
+        ref = float(watch.get("market_ref_price") or 0)
+        candidates.sort(
+            key=lambda x: (
+                -calculate_discount_pct(float(x["price"]), ref),
+                float(x["price"]),
+            )
+        )
 
+        watch_audits = 0
         for item in candidates:
-            if (
-                watch_audits >= MAX_AI_AUDITS_PER_WATCH
-                or ai_audits_used >= MAX_AI_AUDITS_PER_RUN
-                or alerts_sent >= MAX_ALERTS_PER_RUN
-            ):
-                # Não marca os restantes como vistos — ficam elegíveis para a próxima execução
+            if watch_audits >= MAX_AI_AUDITS_PER_WATCH or ai_audits_used >= MAX_AI_AUDITS_PER_RUN:
                 break
 
             vid = item["vinted_id"]
@@ -824,13 +856,15 @@ def main() -> None:
             ai_audits_used += 1
             watch_audits += 1
 
+            disc = calculate_discount_pct(price, ref)
             log.info(
-                "  [IA %s%s] #%s %r (%.2f €) -> approved=%s score=%d risk=%s | %s",
+                "  [IA %s%s] #%s %r (%.2f € | -%.0f%%) -> approved=%s score=%d risk=%s | %s",
                 audit["source"],
                 "+visão" if audit["used_vision"] else "",
                 vid,
                 item["title"][:40],
                 price,
+                disc * 100,
                 audit["approved"],
                 audit["score"],
                 audit["risk"],
@@ -838,17 +872,50 @@ def main() -> None:
             )
 
             if audit["approved"] and audit["score"] >= MIN_AI_SCORE and audit["risk"] != "alto":
-                send_deal_alert(watch, item, audit, photo_bytes)
-                alerts_sent += 1
+                approved_pool.append(
+                    {
+                        "watch": watch,
+                        "item": item,
+                        "audit": audit,
+                        "photo_bytes": photo_bytes,
+                        "discount_pct": disc,
+                    }
+                )
+
+    ranked = rank_approved_deals(approved_pool)
+    winners = ranked[:MAX_ALERTS_PER_RUN]
+    discarded = ranked[MAX_ALERTS_PER_RUN:]
+
+    for w in winners:
+        send_deal_alert(
+            w["watch"],
+            w["item"],
+            w["audit"],
+            w["photo_bytes"],
+            total_approved=len(ranked),
+        )
+
+    for idx, d in enumerate(discarded, start=2):
+        log.info(
+            "  [DESCARTADO #%d] #%s %r (%.2f € | IA %d/10 | -%.0f%%) — fora do Top %d.",
+            idx,
+            d["item"]["vinted_id"],
+            d["item"]["title"][:40],
+            float(d["item"]["price"]),
+            d["audit"]["score"],
+            d["discount_pct"] * 100,
+            MAX_ALERTS_PER_RUN,
+        )
 
     if not DRY_RUN:
         save_seen(seen)
 
     log.info(
-        "Ciclo concluído: %d artigos lidos | %d auditados por IA | %d achados enviados (dry_run=%s).",
+        "Ciclo concluído: %d artigos lidos | %d auditados por IA | %d aprovados | %d enviado(s) (dry_run=%s).",
         total_scraped,
         ai_audits_used,
-        alerts_sent,
+        len(ranked),
+        len(winners),
         DRY_RUN,
     )
 
