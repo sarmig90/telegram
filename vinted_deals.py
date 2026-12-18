@@ -8,6 +8,7 @@ import re
 import sys
 import time
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, urlparse
@@ -60,6 +61,8 @@ MAX_APIFY_DEALS_CALLS_PER_DAY = (
     int(_max_apify_day_env) if _max_apify_day_env else max(4, 4 * max(1, len(APIFY_TOKENS)))
 )
 MAX_APIFY_CALLS_PER_RUN = int(os.getenv("MAX_APIFY_CALLS_PER_RUN") or "2")
+# 3 marcas/corrida × 4 corridas/dia = 12/dia (~360/mês) -> cobre as 6 marcas 2×/dia nos planos gratuitos
+MAX_FREE_PROXY_CALLS_PER_RUN = int(os.getenv("MAX_FREE_PROXY_CALLS_PER_RUN") or "3")
 
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
 GROQ_API_KEY = (os.getenv("GROQ_API_KEY") or "").strip()
@@ -389,7 +392,7 @@ def send_deal_alert(
 
 
 # =============================================================================
-# 3. RECOLHA EM 3 CAMADAS: DIRETO ($0) → ZENROWS/SCRAPINGANT/SCRAPE.DO → APIFY
+# 3. PARSER HTML MULTI-ESTRATÉGIA (JSON + DATA-TESTID + DOM GENÉRICO)
 # =============================================================================
 def parse_price(raw_price: Any) -> float:
     if isinstance(raw_price, (int, float)):
@@ -487,7 +490,6 @@ def normalize_raw_vinted_items(raw_items: list[dict[str, Any]]) -> list[dict[str
 
 
 def _find_item_lists_recursive(node: Any, collected: list[dict[str, Any]]) -> None:
-    """Procura recursivamente listas de objetos de artigos Vinted em payloads __NEXT_DATA__ / RSC."""
     if isinstance(node, dict):
         if "id" in node and "title" in node and ("price" in node or "total_item_price" in node):
             if isinstance(node.get("title"), str) and str(node.get("id")).isdigit():
@@ -502,17 +504,36 @@ def _find_item_lists_recursive(node: Any, collected: list[dict[str, Any]]) -> No
                 _find_item_lists_recursive(elem, collected)
 
 
-def _parse_vinted_card_title_attr(title_attr: str) -> dict[str, Any]:
-    """
-    Interpreta o atributo title dos cartões HTML da Vinted (PT/ES/FR/EN), ex.:
-    'Camisa Oxford Azul, marca: Polo Ralph Lauren, estado: Muito bom, tamanho: L, 18,00 €, ...'
-    """
-    clean = html.unescape(title_attr).strip()
-    parts = [p.strip() for p in clean.split(",") if p.strip()]
-    base_title = parts[0] if parts else clean
-    brand, size, cond = "", "", ""
-    price = 0.0
+def _humanize_vinted_slug(url: str) -> str:
+    m = re.search(r"/items/\d+-([^/?#]+)", url)
+    if not m:
+        return ""
+    return re.sub(r"[-_]+", " ", m.group(1)).strip().capitalize()
 
+
+def _extract_first_eur_price(text: str) -> float:
+    m = re.search(r"(\d+(?:[.,]\d{1,2})?)\s*€|€\s*(\d+(?:[.,]\d{1,2})?)", text)
+    if not m:
+        return 0.0
+    raw_p = m.group(1) or m.group(2)
+    return float(raw_p.replace(",", "."))
+
+
+def _parse_vinted_card_summary_text(summary: str) -> dict[str, Any]:
+    """
+    Interpreta strings de acessibilidade/title/alt da Vinted (PT/ES/FR/EN), ex.:
+    'Camisa Oxford Azul, marca: Polo Ralph Lauren, estado: Muito bom, tamanho: L, 18,00 €, 19,60 € inclui...'
+    """
+    clean = html.unescape(summary or "").strip()
+    if not clean:
+        return {"title": "", "brand": "", "size": "", "condition": "", "price": 0.0}
+
+    parts = [p.strip() for p in clean.split(",") if p.strip()]
+    base_title = parts[0] if parts else ""
+    if re.search(r"^(?:marca|brand|marque|tamanho|talla|size|estado|condition)\s*:", base_title, re.IGNORECASE):
+        base_title = ""
+
+    brand, size, cond = "", "", ""
     m_brand = re.search(r"(?:marca|brand|marque)\s*:\s*([^,]+)", clean, re.IGNORECASE)
     if m_brand:
         brand = m_brand.group(1).strip()
@@ -523,22 +544,281 @@ def _parse_vinted_card_title_attr(title_attr: str) -> dict[str, Any]:
     if m_cond:
         cond = m_cond.group(1).strip()
 
-    # Primeiro preço em EUR (o preço listado aparece antes do preço com proteção)
-    m_price = re.search(r"(\d+(?:[.,]\d{1,2})?)\s*€|€\s*(\d+(?:[.,]\d{1,2})?)", clean)
-    if m_price:
-        raw_p = m_price.group(1) or m_price.group(2)
-        price = float(raw_p.replace(",", "."))
-
+    price = _extract_first_eur_price(clean)
     return {"title": base_title, "brand": brand, "size": size, "condition": cond, "price": price}
 
 
-def parse_vinted_catalog_html(html_text: str, max_items: int = 15) -> list[dict[str, Any]]:
+def _parse_subtitle_size_cond(subtitle: str) -> tuple[str, str]:
+    """Interpreta subtítulos de cartão Vinted como 'L · Muito bom' ou 'M / 48 · Novo sem etiquetas'."""
+    clean = html.unescape(subtitle or "").strip()
+    if not clean:
+        return "", ""
+    parts = [p.strip() for p in re.split(r"\s*[·•|]\s*", clean) if p.strip()]
+    size, cond = "", ""
+    for p in parts:
+        pl = p.lower()
+        if pl in CONDITION_RANK:
+            cond = p
+        elif not size and len(p) <= 18:
+            size = p
+    return size, cond
+
+
+class _VintedDOMParser(HTMLParser):
     """
-    Extrai anúncios de uma página HTML do catálogo da Vinted (Direto, ZenRows, ScrapingAnt ou Scrape.do).
-    Tenta por ordem:
+    Parser HTML em passagem única (stdlib, sem dependências) para o DOM renderizado da Vinted:
+    - Recolhe elementos por data-testid="product-item-id-<ID>--<campo>"
+    - Recolhe também qualquer <a href=".../items/<ID>..."> e as imagens/textos da vizinhança
+    """
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.page_title = ""
+        self._in_title = False
+
+        # Registo por ID de produto (data-testid="product-item-id-<ID>...")
+        self.items_by_id: dict[str, dict[str, Any]] = {}
+        self.item_order: list[str] = []
+
+        # Pilha ativa de data-testid para capturar texto dentro do elemento
+        self._active_capture: list[tuple[str, str, int]] = []  # (vid, field, depth)
+        self._depth = 0
+
+        # Fallback por links/imagens sequenciais no documento
+        self.recent_imgs: list[tuple[int, str, str]] = []  # (seq, src, alt)
+        self.seq = 0
+        self.current_card_vid: str | None = None
+        self.current_card_depth: int = 0
+        self.sample_testids: list[str] = []
+        self.sample_item_link: str = ""
+
+    def _ensure_item(self, vid: str) -> dict[str, Any]:
+        if vid not in self.items_by_id:
+            self.items_by_id[vid] = {
+                "id": vid,
+                "url": f"https://www.vinted.pt/items/{vid}",
+                "title": "",
+                "brand": "",
+                "size": "",
+                "condition": "",
+                "price": 0.0,
+                "photos": [],
+                "desc_title": "",
+                "desc_subtitle": "",
+                "price_text": "",
+                "card_texts": [],
+            }
+            self.item_order.append(vid)
+        return self.items_by_id[vid]
+
+    def _merge_summary(self, rec: dict[str, Any], summary_str: str) -> None:
+        parsed = _parse_vinted_card_summary_text(summary_str)
+        if parsed["title"] and not rec["title"]:
+            rec["title"] = parsed["title"]
+        if parsed["brand"] and not rec["brand"]:
+            rec["brand"] = parsed["brand"]
+        if parsed["size"] and not rec["size"]:
+            rec["size"] = parsed["size"]
+        if parsed["condition"] and not rec["condition"]:
+            rec["condition"] = parsed["condition"]
+        if parsed["price"] > 0 and rec["price"] <= 0:
+            rec["price"] = parsed["price"]
+
+    def _add_photo(self, rec: dict[str, Any], src: str) -> None:
+        if not src or "vinted.net" not in src or "/avatars/" in src:
+            return
+        if src not in rec["photos"]:
+            rec["photos"].append(src)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self._depth += 1
+        self.seq += 1
+        amap = {k.lower(): (v or "") for k, v in attrs}
+
+        if tag == "title":
+            self._in_title = True
+
+        testid = amap.get("data-testid", "")
+        if testid and len(self.sample_testids) < 8:
+            low_t = testid.lower()
+            if any(k in low_t for k in ("product-item", "grid-item", "catalog", "feed")) and testid not in self.sample_testids:
+                self.sample_testids.append(testid[:70])
+
+        # 1. Elementos com data-testid="product-item-id-<ID>..."
+        m_tid = re.match(r"product-item-id-(\d+)(?:--(.+))?$", testid)
+        if m_tid:
+            vid = m_tid.group(1)
+            field = (m_tid.group(2) or "root").lower()
+            rec = self._ensure_item(vid)
+            if field == "root":
+                self.current_card_vid = vid
+                self.current_card_depth = self._depth
+            if tag == "a":
+                href = amap.get("href", "")
+                if "/items/" in href:
+                    rec["url"] = href
+                for attr_name in ("title", "aria-label"):
+                    if amap.get(attr_name):
+                        self._merge_summary(rec, amap[attr_name])
+            elif tag == "img":
+                src = amap.get("src") or amap.get("data-src") or ""
+                if not src and amap.get("srcset"):
+                    src = amap["srcset"].split(",")[0].strip().split(" ")[0]
+                self._add_photo(rec, src)
+                if amap.get("alt"):
+                    self._merge_summary(rec, amap["alt"])
+            elif field in ("description-title", "description-subtitle", "price-text", "title-content"):
+                self._active_capture.append((vid, field, self._depth))
+            return
+
+        # 2. Imagens genéricas de produto Vinted (associa ao cartão ativo ou guarda para o link seguinte)
+        if tag == "img":
+            src = amap.get("src") or amap.get("data-src") or ""
+            if not src and amap.get("srcset"):
+                src = amap["srcset"].split(",")[0].strip().split(" ")[0]
+            alt = amap.get("alt", "")
+            if src and "vinted.net" in src and "/avatars/" not in src:
+                if self.current_card_vid:
+                    rec = self._ensure_item(self.current_card_vid)
+                    self._add_photo(rec, src)
+                    if alt:
+                        self._merge_summary(rec, alt)
+                self.recent_imgs.append((self.seq, src, alt))
+                if len(self.recent_imgs) > 6:
+                    self.recent_imgs.pop(0)
+
+        # 3. Qualquer link <a href=".../items/<ID>...">
+        if tag == "a":
+            href = amap.get("href", "")
+            m_href = re.search(r"/items/(\d+)", href)
+            if m_href:
+                vid = m_href.group(1)
+                if not self.sample_item_link:
+                    self.sample_item_link = (
+                        f"<a href={href[:80]!r} title={amap.get('title','')[:100]!r} "
+                        f"aria-label={amap.get('aria-label','')[:80]!r} data-testid={testid!r}>"
+                    )
+                rec = self._ensure_item(vid)
+                rec["url"] = href
+                self.current_card_vid = vid
+                self.current_card_depth = max(1, self._depth - 2)
+                for attr_name in ("title", "aria-label"):
+                    if amap.get(attr_name):
+                        self._merge_summary(rec, amap[attr_name])
+                # Associa imagem imediatamente anterior no DOM (típico no overlay-link da Vinted)
+                if not rec["photos"] and self.recent_imgs:
+                    last_seq, last_src, last_alt = self.recent_imgs[-1]
+                    if self.seq - last_seq <= 15:
+                        self._add_photo(rec, last_src)
+                        if last_alt:
+                            self._merge_summary(rec, last_alt)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self._in_title = False
+        while self._active_capture and self._active_capture[-1][2] >= self._depth:
+            self._active_capture.pop()
+        if self.current_card_vid and self._depth < self.current_card_depth:
+            self.current_card_vid = None
+        self._depth = max(0, self._depth - 1)
+
+    def handle_data(self, data: str) -> None:
+        txt = data.strip()
+        if not txt:
+            return
+        if self._in_title:
+            self.page_title += txt
+        if self._active_capture:
+            vid, field, _ = self._active_capture[-1]
+            rec = self.items_by_id.get(vid)
+            if rec:
+                if field == "description-title":
+                    rec["desc_title"] = (rec["desc_title"] + " " + txt).strip()
+                elif field == "description-subtitle":
+                    rec["desc_subtitle"] = (rec["desc_subtitle"] + " " + txt).strip()
+                elif field == "price-text":
+                    rec["price_text"] = (rec["price_text"] + " " + txt).strip()
+                elif field == "title-content":
+                    rec["card_texts"].append(txt)
+        elif self.current_card_vid:
+            rec = self.items_by_id.get(self.current_card_vid)
+            if rec and len(rec["card_texts"]) < 12:
+                rec["card_texts"].append(txt)
+
+    def to_raw_items(self, max_items: int) -> list[dict[str, Any]]:
+        results: list[dict[str, Any]] = []
+        for vid in self.item_order:
+            rec = self.items_by_id[vid]
+            # Completa preço a partir de price-text ou textos do cartão
+            if rec["price"] <= 0 and rec["price_text"]:
+                rec["price"] = _extract_first_eur_price(rec["price_text"])
+            if rec["price"] <= 0 and rec["card_texts"]:
+                for t in rec["card_texts"]:
+                    p = _extract_first_eur_price(t)
+                    if p > 0:
+                        rec["price"] = p
+                        break
+
+            # Completa marca / tamanho / estado a partir de description-title / subtitle
+            if rec["desc_title"] and not rec["brand"]:
+                rec["brand"] = rec["desc_title"]
+            if rec["desc_subtitle"]:
+                sz, cd = _parse_subtitle_size_cond(rec["desc_subtitle"])
+                if sz and not rec["size"]:
+                    rec["size"] = sz
+                if cd and not rec["condition"]:
+                    rec["condition"] = cd
+
+            # Completa título a partir do slug do URL ou description-title
+            if not rec["title"]:
+                rec["title"] = _humanize_vinted_slug(rec["url"]) or rec["desc_title"]
+
+            if rec["price"] > 0 and rec["title"]:
+                results.append(
+                    {
+                        "id": vid,
+                        "title": rec["title"],
+                        "brand_title": rec["brand"],
+                        "size_title": rec["size"],
+                        "condition": rec["condition"],
+                        "price": rec["price"],
+                        "url": rec["url"],
+                        "photos": rec["photos"][:2],
+                    }
+                )
+            if len(results) >= max_items:
+                break
+        return results
+
+
+def _log_html_diagnostics(source_label: str, html_text: str, dom_parser: _VintedDOMParser | None) -> None:
+    title = (dom_parser.page_title if dom_parser else "")[:90]
+    n_links = len(re.findall(r"/items/\d+", html_text))
+    n_tids = len(re.findall(r"product-item-id-\d+", html_text))
+    n_imgs = len(re.findall(r"images\d*\.vinted\.net", html_text))
+    sample_tids = (dom_parser.sample_testids[:4] if dom_parser else [])
+    sample_link = (dom_parser.sample_item_link if dom_parser else "")
+    log.warning(
+        "  [%s · diagnóstico] bytes=%d | <title>=%r | links_items=%d | product_testids=%d | vinted_imgs=%d | testids=%s | sample_a=%s",
+        source_label,
+        len(html_text),
+        title,
+        n_links,
+        n_tids,
+        n_imgs,
+        sample_tids,
+        sample_link[:180],
+    )
+
+
+def parse_vinted_catalog_html(
+    html_text: str, max_items: int = 15, source_label: str = "html"
+) -> list[dict[str, Any]]:
+    """
+    Extrai anúncios de uma página HTML do catálogo da Vinted (Direto, ZenRows, ScrapingAnt ou Scrape.do):
     1. <script id="__NEXT_DATA__">
-    2. Next.js App Router flight data (self.__next_f.push) com objetos de artigos embutidos
-    3. Cartões HTML (<a href=".../items/<id>" title="..."> + <img> próxima)
+    2. Next.js App Router flight chunks (self.__next_f.push)
+    3. DOM renderizado via _VintedDOMParser (data-testid="product-item-id-*" + links /items/<id>)
     """
     if not html_text or len(html_text) < 500:
         return []
@@ -560,16 +840,15 @@ def parse_vinted_catalog_html(html_text: str, max_items: int = 15) -> list[dict[
     if collected:
         return normalize_raw_vinted_items(collected)[:max_items]
 
-    # 2. Next.js RSC flight chunks (JSON escapado dentro de __next_f.push([1,"..."]))
+    # 2. Next.js RSC flight chunks
     if "__next_f.push" in html_text:
         for m_push in re.finditer(r'self\.__next_f\.push\(\[\s*\d+\s*,\s*("(?:\\.|[^"\\])*")\s*\]\)', html_text):
             try:
                 decoded_chunk = json.loads(m_push.group(1))
             except Exception:
                 continue
-            if '"brand_title"' not in decoded_chunk and '"total_item_price"' not in decoded_chunk:
+            if '"items"' not in decoded_chunk and '"brand_title"' not in decoded_chunk:
                 continue
-            # Extrai arrays JSON '"items":[{...}]' dentro do chunk
             for m_arr in re.finditer(r'"items"\s*:\s*\[', decoded_chunk):
                 start = m_arr.end() - 1
                 depth, in_str, esc = 0, False, False
@@ -604,50 +883,26 @@ def parse_vinted_catalog_html(html_text: str, max_items: int = 15) -> list[dict[
         if collected:
             return normalize_raw_vinted_items(collected)[:max_items]
 
-    # 3. Fallback DOM: cartões <a ... href=".../items/<id>..." title="..."> + <img> da Vinted na vizinhança
-    dom_items: list[dict[str, Any]] = []
-    seen_ids: set[str] = set()
-    link_re = re.compile(
-        r'<a\b[^>]*href=["\']((?:https://[^"\']+)?/items/(\d+)[^"\']*)["\'][^>]*>',
-        re.IGNORECASE,
-    )
-    for m in link_re.finditer(html_text):
-        href, vid = m.group(1), m.group(2)
-        if vid in seen_ids:
-            continue
-        tag = m.group(0)
-        m_title = re.search(r'title=["\']([^"\']{8,})["\']', tag, re.IGNORECASE)
-        if not m_title:
-            continue
-        parsed = _parse_vinted_card_title_attr(m_title.group(1))
-        if parsed["price"] <= 0:
-            continue
-        # Procura imagem do produto numa janela de 1800 caracteres antes/depois do link
-        win_start = max(0, m.start() - 1800)
-        win_end = min(len(html_text), m.end() + 800)
-        window = html_text[win_start:win_end]
-        img_urls = re.findall(r'https://images\d*\.vinted\.net/[^"\'\s<>]+', window)
-        cover = html.unescape(img_urls[-1]) if img_urls else ""
+    # 3. DOM renderizado completo (data-testid + links /items/<id> + imagens + preços)
+    dom = _VintedDOMParser()
+    try:
+        dom.feed(html_text)
+        dom.close()
+    except Exception as exc:
+        log.debug("Aviso não crítico no DOMParser: %s", exc)
 
-        seen_ids.add(vid)
-        dom_items.append(
-            {
-                "id": vid,
-                "title": parsed["title"],
-                "brand_title": parsed["brand"],
-                "size_title": parsed["size"],
-                "condition": parsed["condition"],
-                "price": parsed["price"],
-                "url": href,
-                "photos": [cover] if cover else [],
-            }
-        )
-        if len(dom_items) >= max_items:
-            break
+    dom_raw = dom.to_raw_items(max_items=max_items)
+    if dom_raw:
+        return normalize_raw_vinted_items(dom_raw)[:max_items]
 
-    return normalize_raw_vinted_items(dom_items)[:max_items]
+    if len(html_text) >= 10000:
+        _log_html_diagnostics(source_label, html_text, dom)
+    return []
 
 
+# =============================================================================
+# 4. RECOLHA EM 3 CAMADAS: DIRETO ($0) → ZENROWS/SCRAPINGANT/SCRAPE.DO → APIFY
+# =============================================================================
 def _init_direct_session(force_refresh: bool = False) -> Any:
     global _DIRECT_SESSION
     if _DIRECT_SESSION is not None and not force_refresh:
@@ -670,11 +925,6 @@ def _init_direct_session(force_refresh: bool = False) -> Any:
 
 
 def fetch_watch_items_direct(watch: dict[str, Any]) -> list[dict[str, Any]] | None:
-    """
-    Camada 1 (Custo $0,00):
-    1) Abre diretamente o URL de catálogo (watch['url']) via curl_cffi e tenta extrair os artigos do HTML SSR.
-    2) Se o HTML não trouxer os artigos mas responder 200 com cookies, tenta /api/v2/catalog/items na mesma sessão.
-    """
     global _DIRECT_BLOCKED
     if _DIRECT_BLOCKED:
         return None
@@ -699,14 +949,13 @@ def fetch_watch_items_direct(watch: dict[str, Any]) -> list[dict[str, Any]] | No
             return None
 
         if page_resp.ok:
-            html_items = parse_vinted_catalog_html(page_resp.text, max_items=max_items)
+            html_items = parse_vinted_catalog_html(page_resp.text, max_items=max_items, source_label="direto")
             if html_items:
                 if QUOTA:
                     QUOTA.record_direct(len(html_items), ok=True)
                 log.info("  [Direto $0 · HTML] %d anúncios recolhidos gratuitamente.", len(html_items))
                 return html_items
 
-            # HTML respondeu 200 (cookies aquecidos) mas sem itens inline: tenta API JSON no mesmo domínio
             parsed_final = urlparse(final_url)
             origin = f"{parsed_final.scheme or 'https'}://{parsed_final.netloc or 'www.vinted.pt'}"
             query_pairs = list(parse_qsl(urlparse(url).query, keep_blank_values=False))
@@ -730,7 +979,8 @@ def fetch_watch_items_direct(watch: dict[str, Any]) -> list[dict[str, Any]] | No
                     return items
 
             log.info(
-                "  [Direto $0] HTML 200 sem artigos extraíveis + API HTTP %d (%s); a avançar para fallback.",
+                "  [Direto $0] HTML 200 (%d bytes) sem artigos + API HTTP %d (%s); a avançar para fallback.",
+                len(page_resp.text),
                 api_resp.status_code,
                 origin,
             )
@@ -746,6 +996,12 @@ def fetch_watch_items_direct(watch: dict[str, Any]) -> list[dict[str, Any]] | No
         return None
 
 
+def _raise_with_body(resp: requests.Response, provider: str) -> None:
+    if not resp.ok:
+        snippet = re.sub(r"\s+", " ", resp.text or "")[:200]
+        raise RuntimeError(f"HTTP {resp.status_code} ({provider}): {snippet}")
+
+
 def _call_zenrows(url: str) -> str:
     resp = requests.get(
         "https://api.zenrows.com/v1/",
@@ -755,16 +1011,18 @@ def _call_zenrows(url: str) -> str:
             "js_render": "true",
             "premium_proxy": "true",
             "proxy_country": "pt",
+            "wait": "3000",
         },
-        timeout=90,
+        timeout=95,
     )
     if resp.status_code in (401, 402, 403, 429):
         _EXHAUSTED_FREE_SCRAPERS.add("zenrows")
-    resp.raise_for_status()
+    _raise_with_body(resp, "zenrows")
     return resp.text
 
 
 def _call_scrapingant(url: str) -> str:
+    # Nota: ScrapingAnt suporta ES/FR/DE/IT/NL/GB/US (não suporta código 'PT'); ES partilha o catálogo Vinted PT/ES
     resp = requests.get(
         "https://api.scrapingant.com/v2/general",
         params={
@@ -772,13 +1030,13 @@ def _call_scrapingant(url: str) -> str:
             "url": url,
             "browser": "true",
             "proxy_type": "residential",
-            "proxy_country": "PT",
+            "proxy_country": "ES",
         },
-        timeout=90,
+        timeout=95,
     )
     if resp.status_code in (401, 402, 403, 429):
         _EXHAUSTED_FREE_SCRAPERS.add("scrapingant")
-    resp.raise_for_status()
+    _raise_with_body(resp, "scrapingant")
     return resp.text
 
 
@@ -791,20 +1049,17 @@ def _call_scrapedo(url: str) -> str:
             "super": "true",
             "render": "true",
             "geoCode": "pt",
+            "customWait": "3000",
         },
-        timeout=90,
+        timeout=95,
     )
     if resp.status_code in (401, 402, 403, 429):
         _EXHAUSTED_FREE_SCRAPERS.add("scrapedo")
-    resp.raise_for_status()
+    _raise_with_body(resp, "scrapedo")
     return resp.text
 
 
 def fetch_watch_items_free_proxies(watch: dict[str, Any]) -> list[dict[str, Any]] | None:
-    """
-    Camada 2 (Unblockers com plano gratuito mensal):
-    Tenta ZenRows -> ScrapingAnt -> Scrape.do (apenas os que tiverem chave configurada).
-    """
     providers = []
     if ZENROWS_API_KEY and "zenrows" not in _EXHAUSTED_FREE_SCRAPERS:
         providers.append(("zenrows", _call_zenrows))
@@ -820,7 +1075,7 @@ def fetch_watch_items_free_proxies(watch: dict[str, Any]) -> list[dict[str, Any]
     for pname, fn in providers:
         try:
             html_text = fn(watch["url"])
-            items = parse_vinted_catalog_html(html_text, max_items=max_items)
+            items = parse_vinted_catalog_html(html_text, max_items=max_items, source_label=pname)
             if items:
                 if QUOTA:
                     QUOTA.record_scraper(pname, len(items), ok=True)
@@ -832,7 +1087,7 @@ def fetch_watch_items_free_proxies(watch: dict[str, Any]) -> list[dict[str, Any]
         except Exception as exc:
             if QUOTA:
                 QUOTA.record_scraper(pname, 0, ok=False)
-            log.warning("  [%s] Falhou: %s", pname, str(exc)[:140])
+            log.warning("  [%s] Falhou: %s", pname, str(exc)[:220])
     return None
 
 
@@ -913,7 +1168,7 @@ def fetch_watch_items_apify(watch: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 # =============================================================================
-# 4. FILTROS DETERMINÍSTICOS COM WORD-BOUNDARIES (CUSTO IA = 0 €)
+# 5. FILTROS DETERMINÍSTICOS COM WORD-BOUNDARIES (CUSTO IA = 0 €)
 # =============================================================================
 def condition_meets_min(item_cond: str, min_cond: str) -> bool:
     if not min_cond or not item_cond:
@@ -1005,7 +1260,7 @@ def passes_deterministic_filters(
 
 
 # =============================================================================
-# 5. AUDITORIA VISUAL CÉTICA & RIGOROSA (VISÃO OBRIGATÓRIA PARA APROVAR)
+# 6. AUDITORIA VISUAL CÉTICA & RIGOROSA (VISÃO OBRIGATÓRIA PARA APROVAR)
 # =============================================================================
 def download_jpeg(url: str) -> bytes | None:
     if not url:
@@ -1348,7 +1603,7 @@ def audit_deal_with_ai(
 
 
 # =============================================================================
-# 6. RANKING GLOBAL, ROTAÇÃO JUSTA E ORQUESTRAÇÃO
+# 7. RANKING GLOBAL, ROTAÇÃO JUSTA E ORQUESTRAÇÃO
 # =============================================================================
 def should_evaluate_item(
     vid: str, price: float, seen: dict[str, dict[str, Any]]
@@ -1399,15 +1654,17 @@ def main() -> None:
     ]
 
     ai_audits_used = 0
+    free_proxy_calls_this_run = 0
     apify_calls_this_run = 0
     total_scraped = 0
     watches_processed = 0
     approved_pool: list[dict[str, Any]] = []
 
     log.info(
-        "Modo: %s | Proxies gratuitos: %s | Tokens Apify: %d (teto/dia: %d, hoje: %d) | Cursor: %d/%d",
+        "Modo: %s | Proxies gratuitos: %s (teto/corrida: %d) | Tokens Apify: %d (teto/dia: %d, hoje: %d) | Cursor: %d/%d",
         SCRAPER_MODE,
         ", ".join(active_free_proxies) if active_free_proxies else "nenhum",
+        MAX_FREE_PROXY_CALLS_PER_RUN,
         len(APIFY_TOKENS),
         MAX_APIFY_DEALS_CALLS_PER_DAY,
         QUOTA.get_today_apify_calls("vinted_deals"),
@@ -1426,13 +1683,22 @@ def main() -> None:
 
         items: list[dict[str, Any]] | None = None
 
-        # Camada 1: Direto gratuito ($0) via HTML SSR -> API JSON
+        # Camada 1: Direto gratuito ($0)
         if SCRAPER_MODE in ("auto", "direct_only"):
             items = fetch_watch_items_direct(watch)
 
-        # Camada 2: Unblockers gratuitos com proxy residencial PT (ZenRows -> ScrapingAnt -> Scrape.do)
+        # Camada 2: Unblockers gratuitos com proxy residencial (ZenRows -> ScrapingAnt -> Scrape.do)
         if items is None and SCRAPER_MODE in ("auto", "free_proxies_only"):
+            if free_proxy_calls_this_run >= MAX_FREE_PROXY_CALLS_PER_RUN:
+                log.info(
+                    "  Limite de pesquisas por corrida em proxies gratuitos atingido (%d/%d) — restantes marcas rodam na próxima corrida.",
+                    free_proxy_calls_this_run,
+                    MAX_FREE_PROXY_CALLS_PER_RUN,
+                )
+                break
             items = fetch_watch_items_free_proxies(watch)
+            if items is not None:
+                free_proxy_calls_this_run += 1
 
         # Camada 3: Fallback Apify (controlado por orçamento diário e reserva para Vendas)
         if items is None and SCRAPER_MODE in ("auto", "apify_only"):
