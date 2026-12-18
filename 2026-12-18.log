@@ -4157,3 +4157,23 @@
 16:55:53 | INFO | [Descontos AINANAS] Sem novas publicações.
 16:55:54 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 16:55:54 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-18 17:01:06 WET (#50344454228) =====
+17:01:06 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:01:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289519 (ASIN=B0FPD39WG2, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:01:26 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [228/900 hoje, 1992 mês]
+17:01:26 | INFO | Pesquisa web [tinysearch] 'ToyUnited 60 Peças Blocos de construção magnéticos para crianças a preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [468 hoje, 5162 mês]
+17:01:40 | WARNING | Modelo gemini-3.5-flash-lite indisponível (503 após 13.2s) na Etapa 1 — failover imediato no pool.
+17:01:46 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.24 EUR vs mediana 50.79 EUR, -70%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+17:01:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:01:46 | INFO | [PortugalGeek] Sem novas publicações.
+17:01:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:01:47 | INFO | [Descontos AINANAS] Sem novas publicações.
+17:01:49 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:01:49 | INFO | [Chollometro] Sem novas publicações.
+17:01:50 | INFO | Pesquisa reviews [tinysearch] 'ToyUnited Blocos de construção magnéticos review pros cons problemas' -> 10 resultado(s) [469 hoje, 5163 mês]
+17:01:50 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:01:50 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:01:50 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:01:50 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+17:02:06 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): ToyUnited Blocos de construção magnéticos, 60 peças — A referência de mercado (50,79 €) é da marca Magnex, não da ToyUnited, pelo que o desconto de 70% não está validado para o mesmo produto; não existem >= 2 retalhistas independentes para o modelo ToyUnited nem histórico Amazon verificado. Além disso, as reviews documentam má qualidade de material e cheiro a tinta, pelo que o valor de compra é baixo mesmo ao preço promocional. [Bloqueado Python: relação qualidade/preço baixa — Marca genérica sem reputação; reviews reportam blocos leves, cheiro a tinta e má qualidade de material.]
