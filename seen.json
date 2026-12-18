@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/288502",
     "bilbiamtengarsada/288503",
     "descontosAinanas/182609",
     "bilbiamtengarsada/288504",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/183182",
     "descontosAinanas/183183",
     "bilbiamtengarsada/289439",
-    "chollometro/90869"
+    "chollometro/90869",
+    "bilbiamtengarsada/289440"
   ],
   "alerted_items": {
     "asin:B0BT1Y6X2G": {
@@ -4654,6 +4654,10 @@
     "asin:B0CGM2K8LD": {
       "ts": 1797591770,
       "price": 45.63
+    },
+    "asin:B0FZTHF9GM": {
+      "ts": 1797591978,
+      "price": 27.16
     }
   },
   "evaluated_fingerprints": [
@@ -13573,6 +13577,26 @@
       "ts": 1797591770.69859,
       "channel": "Chollometro",
       "post_id": "chollometro/90869"
+    },
+    {
+      "tokens": [
+        "tristar",
+        "princess",
+        "stormy",
+        "aspirador",
+        "mao",
+        "fios",
+        "succao",
+        "15",
+        "kpa",
+        "filtro"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 27.16,
+      "ts": 1797591978.955882,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289440"
     }
   ],
   "pending_verify": {},
@@ -16894,7 +16918,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 288
+      "2026-12-18": 290
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16914,7 +16938,7 @@
       "2026-12-15": 70,
       "2026-12-16": 88,
       "2026-12-17": 103,
-      "2026-12-18": 33
+      "2026-12-18": 34
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -16922,7 +16946,7 @@
       "2026-12-15": 371,
       "2026-12-16": 376,
       "2026-12-17": 322,
-      "2026-12-18": 125
+      "2026-12-18": 126
     },
     "vinted": {
       "2026-12-13": 6,
@@ -16933,20 +16957,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B07YS5MYJC": [
-      {
-        "ts": 1797256563,
-        "p": 76.88,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0HGXC9GQP": [
-      {
-        "ts": 1797256587,
-        "p": 6.08,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0BZ56KRRJ": [
       {
         "ts": 1797256609,
@@ -27821,24 +27831,18 @@
         "p": 45.63,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0FZTHF9GM": [
+      {
+        "ts": 1797591978,
+        "p": 27.16,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797588912,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183171",
-      "produto": "Pack de 1.350 guardanapos Renova Premium 2 folhas (18x75 un.)",
-      "promo": 37.5,
-      "market": 62.41,
-      "disc": 40,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto aparente de 40% face ao preço base indicado, mas a ausência de preços concorrentes independentes verificados na evidência impede…",
-      "url": "https://www.amazon.es/dp/B094YWFDZC"
-    },
     {
       "ts": 1797589015,
       "channel": "Dezcontos.pt",
@@ -28020,6 +28024,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 14,67 € apresenta um desconto de apenas 4% face ao preço oficial da marca (15,29 €), ficando inclusivamente acima do valor de outras pla…",
       "url": "https://www.amazon.es/dp/B0F4K4RCJK"
+    },
+    {
+      "ts": 1797591978,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289440",
+      "produto": "Princess Stormy Aspirador de Mão (339790)",
+      "promo": 27.16,
+      "market": 48.38,
+      "disc": 44,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do preço promocional atrativo face à média de 90 dias, a ausência de retalhistas independentes verificados na evidência impede a atribuição de confiança…",
+      "url": "https://www.amazon.es/dp/B0FZTHF9GM"
     }
   ],
   "stage1_usage": {
@@ -28144,7 +28161,8 @@
       1797591658.496245,
       1797591671.6218143,
       1797591752.8192663,
-      1797591770.6985366
+      1797591770.6985366,
+      1797591978.9558344
     ],
     "gemini-3.1-flash-lite": [
       1797582709.5474117,
@@ -28174,7 +28192,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797591052,
+      "ts": 1797591964,
       "reason": "erro 432"
     }
   },
@@ -28201,8 +28219,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 110,
-        "evaluated": 80,
+        "seen": 111,
+        "evaluated": 81,
         "published": 30
       }
     },
