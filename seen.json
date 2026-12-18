@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90769",
-    "bilbiamtengarsada/288624",
-    "bilbiamtengarsada/288625",
     "bilbiamtengarsada/288626",
     "descontosAinanas/182676",
     "descontosAinanas/182677",
@@ -2005,7 +2002,10 @@
     "chollometro/90883",
     "bilbiamtengarsada/289532",
     "bilbiamtengarsada/289533",
-    "descontosAinanas/183265"
+    "descontosAinanas/183265",
+    "bilbiamtengarsada/289534",
+    "descontosAinanas/183266",
+    "descontosAinanas/183267"
   ],
   "alerted_items": {
     "url:portugalgeek.com/5sgV39": {
@@ -4449,6 +4449,10 @@
     "asin:B0DL5XHBB4": {
       "ts": 1797616559,
       "price": 6.08
+    },
+    "asin:B0HGR2DH2V": {
+      "ts": 1797616897,
+      "price": 8.76
     }
   },
   "evaluated_fingerprints": [
@@ -12845,6 +12849,24 @@
       "ts": 1797616559.945352,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289533"
+    },
+    {
+      "tokens": [
+        "porupael",
+        "pack",
+        "camisolas",
+        "natalicias",
+        "malha",
+        "quente",
+        "caes",
+        "gatos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 8.76,
+      "ts": 1797616897.6595337,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289534"
     }
   ],
   "pending_verify": {},
@@ -15769,7 +15791,7 @@
       "2026-12-15": 577,
       "2026-12-16": 690,
       "2026-12-17": 687,
-      "2026-12-18": 495
+      "2026-12-18": 497
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15808,20 +15830,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0CZDHS41T": [
-      {
-        "ts": 1797275759,
-        "p": 121.98,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0H6M3RHCF": [
-      {
-        "ts": 1797275797,
-        "p": 274.45,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FWJW96JD": [
       {
         "ts": 1797275829,
@@ -26716,24 +26724,18 @@
         "p": 6.08,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0HGR2DH2V": [
+      {
+        "ts": 1797616897,
+        "p": 8.76,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797612121,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289513",
-      "produto": "Bewenda, brincos de Natal prata 925 floco de neve com zircónias (1 par)",
-      "promo": 8.61,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "A única referência de mercado é um produto 'equivalente' de outra marca, não o mesmo modelo Bewenda, e não existem 2 retalhistas independentes válidos nem hist…",
-      "url": "https://www.amazon.es/dp/B0FVLXF9HB"
-    },
     {
       "ts": 1797612354,
       "channel": "Dezcontos.pt",
@@ -26915,6 +26917,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do preço atrativo por unidade (0,76€), a oferta carece de pelo menos 2 preços de referência em retalhistas independentes externos na evidência, impedind…",
       "url": "https://www.amazon.es/dp/B0DL5XHBB4"
+    },
+    {
+      "ts": 1797616897,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289534",
+      "produto": "PORUPAEL, Pack de 2 camisolas natalícias de malha para animais",
+      "promo": 8.76,
+      "market": 14.92,
+      "disc": 41,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O produto apresenta um desconto real de 41% face ao preço habitual de mercado na plataforma. Sendo um artigo sazonal de marca genérica, o preço de 8,76€ por du…",
+      "url": "https://www.amazon.es/dp/B0HGR2DH2V"
     }
   ],
   "stage1_usage": {
@@ -27193,13 +27208,14 @@
       1797598622.1061292,
       1797598911.1209667,
       1797613306.1825051,
-      1797614178.7982163
+      1797614178.7982163,
+      1797616897.6594841
     ],
     "gemma-4-31b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797615065,
+      "ts": 1797616873,
       "reason": "erro 432"
     }
   },
@@ -27226,8 +27242,8 @@
         "published": 72
       },
       "2026-12-18": {
-        "seen": 204,
-        "evaluated": 165,
+        "seen": 205,
+        "evaluated": 166,
         "published": 55
       }
     },
@@ -27248,7 +27264,7 @@
         "published": 26
       },
       "2026-12-18": {
-        "seen": 142,
+        "seen": 144,
         "evaluated": 59,
         "published": 16
       }
