@@ -3303,3 +3303,28 @@
 12:35:38 | INFO | [Descontos AINANAS] Sem novas publicações.
 12:35:40 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:35:40 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-19 12:40:42 WET (#50488541490) =====
+12:40:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:40:42 | INFO | [Dezcontos.pt] Sem novas publicações.
+12:40:43 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:40:43 | INFO | [PortugalGeek] Sem novas publicações.
+12:40:43 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:40:44 | INFO | [Descontos AINANAS] Cooldown alerta levantado por baixa de preço (asin:B0DJ1BK3NG: 53.10 -> 2.80 EUR): descontosAinanas/183430
+12:40:44 | INFO | [Descontos AINANAS] Cooldown avaliação levantado por baixa de preço (asin:B0DJ1BK3NG: 53.10 -> 2.80 EUR): descontosAinanas/183430
+12:40:44 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183430 (ASIN=B0DJ1BK3NG, modelo=gemini-3.5-flash-lite)...
+12:40:47 | INFO | Pesquisa web [tinysearch] 'Ração Advance Veterinary Diets Gastroenteric Sensitive para gatos 7 5kg preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [424 hoje, 5900 mês]
+12:40:50 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (50.3 EUR vs mediana 63.55 EUR, -21%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:40:51 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:40:51 | INFO | [Chollometro] Sem novas publicações.
+12:40:55 | INFO | Pesquisa reviews [tinysearch] 'Advance Veterinary Diets Gastroenteric Sensitive para gatos, 7 review pros cons problemas' -> 2 resultado(s) [425 hoje, 5901 mês]
+12:40:55 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+12:40:55 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:40:55 | INFO | A executar 2.ª auditoria em lote (1 item(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:40:55 | WARNING | Quota diária (RPD) esgotada em gemini-3.8-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+12:40:55 | INFO | A executar 2.ª auditoria em lote (1 item(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:40:56 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:40:56 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+12:40:56 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+12:40:56 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+12:41:02 | INFO | [Descontos AINANAS] Ignorado antes do Telegram (duplicado de chave asin:B0DJ1BK3NG): Advance Veterinary Diets Gastroenteric Sensitive para gatos, 7,5 kg
