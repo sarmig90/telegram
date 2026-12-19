@@ -60,9 +60,10 @@ _max_apify_day_env = (os.getenv("MAX_APIFY_DEALS_CALLS_PER_DAY") or "").strip()
 MAX_APIFY_DEALS_CALLS_PER_DAY = (
     int(_max_apify_day_env) if _max_apify_day_env else max(4, 4 * max(1, len(APIFY_TOKENS)))
 )
+# 7 corridas/dia × 2 marcas/corrida = 14 pesquisas/dia (~420/mês), alternando os pares de marcas via cursor
+MAX_WATCHES_PER_RUN = int(os.getenv("MAX_WATCHES_PER_RUN") or "2")
 MAX_APIFY_CALLS_PER_RUN = int(os.getenv("MAX_APIFY_CALLS_PER_RUN") or "2")
-# Com 4 marcas ativas, 4 chamadas/corrida varrem todas as marcas de cada vez
-MAX_FREE_PROXY_CALLS_PER_RUN = int(os.getenv("MAX_FREE_PROXY_CALLS_PER_RUN") or "4")
+MAX_FREE_PROXY_CALLS_PER_RUN = int(os.getenv("MAX_FREE_PROXY_CALLS_PER_RUN") or "2")
 
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
 GROQ_API_KEY = (os.getenv("GROQ_API_KEY") or "").strip()
@@ -1692,10 +1693,10 @@ def main() -> None:
     approved_pool: list[dict[str, Any]] = []
 
     log.info(
-        "Modo: %s | Proxies gratuitos: %s (teto/corrida: %d) | Tokens Apify: %d (teto/dia: %d, hoje: %d) | Cursor: %d/%d",
+        "Modo: %s | Marcas/corrida: %d | Proxies gratuitos: %s | Tokens Apify: %d (teto/dia: %d, hoje: %d) | Cursor: %d/%d",
         SCRAPER_MODE,
+        MAX_WATCHES_PER_RUN,
         ", ".join(active_free_proxies) if active_free_proxies else "nenhum",
-        MAX_FREE_PROXY_CALLS_PER_RUN,
         len(APIFY_TOKENS),
         MAX_APIFY_DEALS_CALLS_PER_DAY,
         QUOTA.get_today_apify_calls("vinted_deals"),
@@ -1717,6 +1718,15 @@ def main() -> None:
         # Camada 1: Direto gratuito ($0)
         if SCRAPER_MODE in ("auto", "direct_only"):
             items = fetch_watch_items_direct(watch)
+
+        # Cap unificado de pesquisas não-diretas por corrida (alterna pares de marcas entre corridas)
+        if items is None and (free_proxy_calls_this_run + apify_calls_this_run) >= MAX_WATCHES_PER_RUN:
+            log.info(
+                "  Limite de marcas por corrida atingido (%d/%d) — restantes marcas rodam na próxima corrida.",
+                free_proxy_calls_this_run + apify_calls_this_run,
+                MAX_WATCHES_PER_RUN,
+            )
+            break
 
         # Camada 2: Unblockers gratuitos com proxy residencial (ZenRows -> ScrapingAnt -> Scrape.do)
         if items is None and SCRAPER_MODE in ("auto", "free_proxies_only"):
