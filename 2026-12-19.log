@@ -6476,3 +6476,36 @@
 20:18:27 | INFO | Amazon EU [B0HF92QDT8]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 167.60 € [432/900 hoje, 2560 mês]
 20:18:27 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (16/95 hoje)): Bose Ultra Open Earbuds (1 unidade) (-42% / 123.19 EUR)
 20:18:27 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): tado° Comando Universal Inteligente para Ar Condicionado V3+ (1 unidade) — Embora seja o mínimo histórico, o desconto real de 28% não atinge o limiar de 30% exigido para classificação de 'imperdível' com confiança alta, situando-se apenas 16€ abaixo do concorrente mais barato.
+
+===== RUN 2026-12-19 20:20:43 WET (#50535138577) =====
+20:20:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:20:44 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289876 (ASIN=B0B6W955LN, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:20:50 | INFO | Pesquisa web [tinysearch] 'Skip Active Clean Detergente líquido para roupa com aloe vera preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [883 hoje, 6359 mês]
+20:20:53 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (28.54 EUR vs mediana 67.96 EUR, -58%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:20:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289877 (ASIN=B084DB643R, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:20:59 | INFO | Pesquisa web [tinysearch] 'Polaroid PLD 4089/F/S Óculos de sol para mulher preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [884 hoje, 6360 mês]
+20:20:59 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+20:20:59 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+20:21:06 | INFO | Pesquisa web [ddgs] 'Polaroid PLD 4089/F/S Óculos de sol para mulher preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [174 hoje, 879 mês]
+20:21:14 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (22.24 EUR vs mediana 38.12 EUR, -42%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:21:14 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:21:14 | INFO | [PortugalGeek] Sem novas publicações.
+20:21:15 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:21:15 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:21:15 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:21:15 | INFO | [Chollometro] Sem novas publicações.
+20:21:17 | INFO | Pesquisa reviews [tinysearch] 'Skip Active Clean review pros cons problemas' -> 8 resultado(s) [885 hoje, 6361 mês]
+20:21:19 | INFO | Pesquisa reviews [tinysearch] 'Polaroid PLD 4089/F/S Óculos de sol para mulher review pros cons problemas' -> 9 resultado(s) [886 hoje, 6362 mês]
+20:21:19 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+20:21:19 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:21:19 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:21:19 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:21:19 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+20:21:19 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+20:21:19 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+20:21:55 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+20:21:55 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+20:21:55 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1055. The request's expected output tokens exceed the enforc…
+20:21:55 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+20:22:02 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (13/200 hoje)): Skip Active Clean, detergente líquido, 5 x 2 L (200 lavagens/doses) (-58% / 39.42 EUR)
+20:22:02 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (13/200 hoje)): Polaroid PLD 4089/F/S, óculos de sol para mulher (-42% / 15.88 EUR)
