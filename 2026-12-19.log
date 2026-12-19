@@ -6231,3 +6231,39 @@
 19:45:50 | INFO | [Descontos AINANAS] Sem novas publicações.
 19:45:51 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 19:45:51 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-19 19:46:58 WET (#50531714031) =====
+19:46:58 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:46:58 | INFO | [Dezcontos.pt] Sem novas publicações.
+19:46:59 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:46:59 | INFO | [PortugalGeek] A avaliar portugalgeek/306080 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:47:16 | INFO | TinyFetch: 1/2 URL(s) lidos -> 0 preço(s) extraído(s) [418/900 hoje, 2546 mês]
+19:47:16 | INFO | Pesquisa web [tinysearch] 'goobay Suporte de parede para TV de 109 a 254 preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [854 hoje, 6330 mês]
+19:47:16 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:47:16 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:47:20 | INFO | Pesquisa web [ddgs] 'goobay Suporte de parede para TV de 109 a 254 preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [167 hoje, 872 mês]
+19:47:23 | WARNING | Erro na pesquisa ddgs (goobay Suporte de parede para preço): No results found.
+19:47:23 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+19:47:25 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (36.59 EUR vs mediana 60.27 EUR, -39%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:47:26 | INFO | [PortugalGeek] A avaliar portugalgeek/306081 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:47:40 | INFO | TinyFetch: 1/3 URL(s) lidos -> 1 preço(s) extraído(s) [419/900 hoje, 2547 mês]
+19:47:40 | INFO | Pesquisa web [tinysearch] 'SteamOne Ferro a vapor 1800 W 28 g/min Autonomia de preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [855 hoje, 6331 mês]
+19:47:46 | INFO | Pesquisa web [tinysearch] 'SteamOne Ferro a vapor 1800 W 28 g/min preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 4/2 lojas indep. relevantes) [856 hoje, 6332 mês]
+19:47:54 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (27.52 EUR vs mediana 54.03 EUR, -49%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:47:56 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:47:56 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:47:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:47:56 | INFO | [Chollometro] Sem novas publicações.
+19:47:59 | INFO | Pesquisa reviews [tinysearch] 'Goobay Suporte de parede para TV Pro Fullmotion review pros cons problemas' -> 10 resultado(s) [857 hoje, 6333 mês]
+19:48:00 | INFO | Pesquisa reviews [tinysearch] 'SteamOne EUDTC120B, Ferro a vapor vertical 1800W review pros cons problemas' -> 1 resultado(s) [858 hoje, 6334 mês]
+19:48:00 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+19:48:00 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:48:00 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:48:00 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:48:00 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+19:48:00 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+19:48:00 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+19:48:36 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+19:48:36 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:48:37 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): Goobay Suporte de parede para TV Pro Fullmotion XL (43" a 100") — Rejeitado por falta de fontes independentes fiáveis para o modelo específico (100 polegadas); as referências encontradas são para modelos de menor capacidade (80") ou variantes diferentes, invalidando a comparação direta exigida pela regra 2.
+19:48:38 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (13/95 hoje)): SteamOne EUDTC120B, Ferro a vapor vertical 1800W (-49% / 26.51 EUR)
