@@ -7071,3 +7071,33 @@
 22:02:16 | INFO | [Descontos AINANAS] Sem novas publicações.
 22:02:17 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:02:17 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-19 22:05:53 WET (#50545605946) =====
+22:05:53 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:05:53 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:05:53 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:05:53 | INFO | [PortugalGeek] A avaliar portugalgeek/306124 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+22:05:57 | INFO | Pesquisa web [tinysearch] 'Revell 29619 Acessórios de modelagem e criação de maquetes Importados preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [967 hoje, 6443 mês]
+22:05:58 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+22:05:58 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+22:06:00 | INFO | Pesquisa web [ddgs] 'Revell 29619 Acessórios de modelagem e criação de maquetes Importados preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [194 hoje, 899 mês]
+22:06:08 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [472/900 hoje, 2600 mês]
+22:06:08 | INFO | Pesquisa web [ddgs] 'Revell 29619 Acessórios de modelagem preço' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [195 hoje, 900 mês]
+22:06:11 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (9.23 EUR vs mediana 15.6 EUR, -41%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:06:12 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:06:12 | INFO | [Descontos AINANAS] Sem novas publicações.
+22:06:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:06:12 | INFO | [Chollometro] Sem novas publicações.
+22:06:15 | INFO | Pesquisa reviews [tinysearch] 'Revell Model Set Plus 29619 (Conjunto de ferramentas review pros cons problemas' -> 10 resultado(s) [968 hoje, 6444 mês]
+22:06:15 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+22:06:15 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:06:15 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:06:15 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:06:15 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+22:06:16 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+22:06:16 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+22:06:51 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+22:06:51 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+22:06:51 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1167. The request's expected output tokens exceed the enforc…
+22:06:51 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+22:06:54 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (20/200 hoje)): Revell Model Set Plus 29619 (Conjunto de ferramentas de modelismo), 1 unidade (-41% / 6.37 EUR)
