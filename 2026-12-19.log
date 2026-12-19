@@ -7991,3 +7991,34 @@
 23:46:38 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 23:46:52 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Invicta Pro Diver, relógio de quartzo aço inoxidável bicolor, mostrador preto, 37 mm — A Etapa 1 usou como referência 99 € de um modelo diferente (dourado 40 mm ref. 14124) em vez do bicolor 37 mm. O único preço comparável na evidência é o Wuau.pt a 51,83 € (40 mm), resultando num desconto real de apenas ~19%. Invicta é notória por PVPR inflacionado e venda a preços muito abaixo da tabela; o valor real de mercado é significativamente inferior ao alegado. Desconto insuficiente e marca com reputação de preço artificial. [Bloqueado Python: relação qualidade/preço baixa — Invicta Pro Diver é conhecida por inflacionar PVPR e vender a preços muito inferiores; reviews confirmam valor real baixo face ao preço de tabela.]
 23:46:52 | INFO | [Dezcontos.pt] Ignorado antes do Telegram (duplicado de produto 'IMC Toys Cry Babies Loving Care Disney Stitch 1 unidade' (PortugalGeek)): IMC Toys Bebés Chorões Loving Care Disney Stitch, 1 unidade
+
+===== RUN 2026-12-19 23:50:43 WET (#50555902269) =====
+23:50:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:50:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289909 (ASIN=B0D2Y8BPYK, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:50:49 | INFO | Pesquisa web [tinysearch] 'AYAT PERFUMES Yara Jumrah Eau de parfum oriental para mulher preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [1119 hoje, 6595 mês]
+23:50:52 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.49 EUR vs mediana 14.96 EUR, -63%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:50:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289910 (ASIN=B0C5MVLHRK, modelo=gemini-3.1-flash-lite)...
+23:51:15 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+23:51:15 | INFO | Pesquisa web [tinysearch] 'Mega PIECES PCSCARLETT Gabardina feminina cinzenta preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [1120 hoje, 6596 mês]
+23:51:16 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+23:51:16 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+23:51:21 | INFO | Pesquisa web [ddgs] 'Mega PIECES PCSCARLETT Gabardina feminina cinzenta preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [226 hoje, 931 mês]
+23:51:28 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (32.99 EUR vs mediana 48.73 EUR, -32%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:51:29 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306105): bilbiamtengarsada/289911
+23:51:30 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:51:30 | INFO | [PortugalGeek] Sem novas publicações.
+23:51:30 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:51:30 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:51:31 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:51:31 | INFO | [Chollometro] Sem novas publicações.
+23:51:32 | INFO | Pesquisa reviews [tinysearch] 'AYAT PERFUMES Jumrah Eau de Parfum review pros cons problemas' -> 10 resultado(s) [1121 hoje, 6597 mês]
+23:51:35 | INFO | Pesquisa reviews [tinysearch] 'Pieces PCSCARLETT Gabardina feminina review pros cons problemas' -> 8 resultado(s) [1122 hoje, 6598 mês]
+23:51:35 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+23:51:35 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:51:35 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:51:35 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:51:35 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+23:51:35 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+23:51:35 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+23:51:49 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (83/200 hoje)): AYAT PERFUMES Jumrah Eau de Parfum 50 ml (-63% / 9.48 EUR)
+23:51:49 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Pieces PCSCARLETT Gabardina feminina cinzenta, 1 unidade — A Etapa 1 usou 57,99€ da Zalando (preço de tabela de outra cor) como referência, inflacionando o desconto para 32%. O preço real de mercado mais baixo é 35,98€ (Compara.pt), resultando num desconto real de apenas 16%, abaixo do limiar de 20%. Adicionalmente, a marca Pieces apresenta reclamações recorrentes em Trustpilot sobre erros de encomenda, e o próprio post não indica sinal forte, o que enfraquece a fiabilidade da alegação de mínimo histórico. [Bloqueado Python: relação qualidade/preço baixa — Marca fast-fashion dinamarquesa; Trustpilot reporta erros recorrentes de encomenda e qualidade inconsistente.]
