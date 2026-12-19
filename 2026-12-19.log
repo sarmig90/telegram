@@ -1160,3 +1160,24 @@
 07:30:58 | INFO | [Descontos AINANAS] Sem novas publicações.
 07:30:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 07:30:59 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-19 07:35:36 WET (#50460568363) =====
+07:35:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+07:35:36 | INFO | [Dezcontos.pt] Sem novas publicações.
+07:35:36 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+07:35:36 | INFO | [PortugalGeek] Sem novas publicações.
+07:35:37 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+07:35:37 | INFO | [Descontos AINANAS] Cooldown avaliação levantado por baixa de preço (asin:B08YNHJMS7: 34.94 -> 1.84 EUR): descontosAinanas/183351
+07:35:37 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183351 (ASIN=B08YNHJMS7, modelo=gemini-3.1-flash-lite)...
+07:35:43 | INFO | Pesquisa web [tinysearch] 'Comida húmida Felix Fantastic Carnes para o teu gato pack preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [37 hoje, 5513 mês]
+07:35:46 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (34.94 EUR vs mediana 51.28 EUR, -32%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+07:35:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+07:35:47 | INFO | [Chollometro] Sem novas publicações.
+07:35:49 | INFO | Pesquisa reviews [tinysearch] 'Purina Felix Fantastic Carnes review pros cons problemas' -> 10 resultado(s) [38 hoje, 5514 mês]
+07:35:49 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+07:35:49 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+07:35:49 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+07:35:49 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+07:35:50 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+07:35:50 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+07:35:56 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Purina Felix Fantastic Carnes, pack de 72 saquetas de 85g — O desconto real face à mediana dos dois retalhistas independentes é de aproximadamente 26%, abaixo do limiar de 30% exigido. Além disso, o preço de Tiendanimal (33,00€ para 72 unid) é inferior ao preço promocional de 34,94€, o que enfraquece significativamente a alegação de poupança. Rejeitado por desconto insuficiente e referência de mercado mais competitiva não considerada.
