@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/305397",
     "portugalgeek/305398",
     "descontosAinanas/182854",
     "portugalgeek/305399",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/183427",
     "descontosAinanas/183428",
     "chollometro/90908",
-    "descontosAinanas/183429"
+    "descontosAinanas/183429",
+    "descontosAinanas/183430"
   ],
   "alerted_items": {
     "asin:B09GBK9BW4": {
@@ -2681,14 +2681,6 @@
     "asin:B06XJ93TQF": {
       "ts": 1797603089,
       "price": 8.74
-    },
-    "asin:B09DGVYY3X": {
-      "ts": 1797597382,
-      "price": 8.0
-    },
-    "asin:B08XB69Q4F": {
-      "ts": 1797597397,
-      "price": 15.24
     },
     "asin:B09GBK9BW4": {
       "ts": 1797597706,
@@ -3599,8 +3591,8 @@
       "price": 31.91
     },
     "asin:B0DJ1BK3NG": {
-      "ts": 1797629816,
-      "price": 53.1
+      "ts": 1797684050,
+      "price": 50.3
     },
     "asin:B0G4VYL1CY": {
       "ts": 1797629829,
@@ -5025,23 +5017,6 @@
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "playgro",
-        "familia",
-        "patos",
-        "brinquedo",
-        "banho",
-        "facil",
-        "limpar"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 2.02,
-      "ts": 1797603367.1417465,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289499"
-    },
     {
       "tokens": [
         "technics",
@@ -14850,6 +14825,28 @@
       "ts": 1797683471.8071043,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183429"
+    },
+    {
+      "tokens": [
+        "racao",
+        "advance",
+        "veterinary",
+        "diets",
+        "gastroenteric",
+        "sensitive",
+        "gatos",
+        "5kg",
+        "gluten",
+        "peru"
+      ],
+      "codes": [
+        "5kg"
+      ],
+      "strong_codes": [],
+      "price": 50.3,
+      "ts": 1797684050.7671416,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183430"
     }
   ],
   "pending_verify": {},
@@ -14921,7 +14918,8 @@
       1797676798.964095,
       1797677372.859905,
       1797677978.9596846,
-      1797677993.1668425
+      1797677993.1668425,
+      1797684056.7522128
     ],
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": [],
@@ -14947,6 +14945,11 @@
   "exhausted_models": {
     "gemini-4-hydrogen": {
       "ts": 1797682856,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.8-flash": {
+      "ts": 1797684055,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -18182,7 +18185,7 @@
       "2026-12-16": 690,
       "2026-12-17": 687,
       "2026-12-18": 782,
-      "2026-12-19": 423
+      "2026-12-19": 425
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26746,6 +26749,11 @@
         "ts": 1797629816,
         "p": 53.1,
         "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1797684050,
+        "p": 50.3,
+        "ch": "Descontos AINANAS"
       }
     ],
     "asin:B0G4VYL1CY": [
@@ -29578,7 +29586,8 @@
       1797682852.9771001,
       1797683140.7352183,
       1797683152.0939472,
-      1797683471.8070607
+      1797683471.8070607,
+      1797684050.76709
     ],
     "gemini-3.1-flash-lite": [
       1797671508.0255277,
@@ -29662,8 +29671,8 @@
         "published": 23
       },
       "2026-12-19": {
-        "seen": 89,
-        "evaluated": 49,
+        "seen": 90,
+        "evaluated": 50,
         "published": 14
       }
     },
