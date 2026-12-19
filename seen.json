@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289074",
-    "portugalgeek/305470",
     "portugalgeek/305471",
     "portugalgeek/305472",
     "portugalgeek/305473",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/183487",
     "descontosAinanas/183488",
     "descontosAinanas/183489",
-    "chollometro/90923"
+    "chollometro/90923",
+    "descontosAinanas/183490",
+    "descontosAinanas/183491"
   ],
   "alerted_items": {
     "asin:B0FPXG94YQ": {
@@ -2925,13 +2925,6 @@
     "asin:B0DSJW8TYF": {
       "ts": 1797631293,
       "price": 43.33
-    },
-    "asin:B07CZ6LWW4": {
-      "ts": 1797627349,
-      "price": 19.31
-    },
-    "asin:B0D6Y6TYF2": {
-      "ts": 1797627349
     },
     "asin:B0CND2H7Z3": {
       "ts": 1797627682
@@ -5677,30 +5670,13 @@
     "asin:B08KXXBSJW": {
       "ts": 1797712585,
       "price": 18.55
+    },
+    "asin:B0B2NMPNJY": {
+      "ts": 1797714072,
+      "price": 10.45
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "prt",
-        "qutie",
-        "mini",
-        "dispositivo",
-        "etiquetagem",
-        "bluetooth",
-        "autocolante",
-        "impressora",
-        "etiquetas",
-        "portatil",
-        "autoadesiva"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 15.17,
-      "ts": 1797669124.6508684,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305843"
-    },
     {
       "tokens": [
         "redkey",
@@ -15623,6 +15599,22 @@
       "ts": 1797712585.7030032,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183487"
+    },
+    {
+      "tokens": [
+        "camisola",
+        "compressao",
+        "terecey",
+        "manga",
+        "comprida",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.45,
+      "ts": 1797714072.705002,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183491"
     }
   ],
   "pending_verify": {},
@@ -20415,7 +20407,7 @@
       "2026-12-16": 690,
       "2026-12-17": 687,
       "2026-12-18": 782,
-      "2026-12-19": 898
+      "2026-12-19": 899
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -31361,24 +31353,18 @@
         "p": 18.55,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0B2NMPNJY": [
+      {
+        "ts": 1797714072,
+        "p": 10.45,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797709717,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306080",
-      "produto": "Goobay Suporte de parede para TV Pro Fullmotion XL (43\" a 100\")",
-      "promo": 36.59,
-      "market": 60.27,
-      "disc": 39,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de fontes independentes fiáveis para o modelo específico (100 polegadas); as referências encontradas são para modelos de menor capacidade (…",
-      "url": "https://portugalgeek.com/xBbvjC"
-    },
     {
       "ts": 1797709857,
       "channel": "PortugalGeek",
@@ -31560,6 +31546,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço promocional de 354,77€ representa um mínimo histórico face aos preços de mercado encontrados (média de ~417€), mas o desconto real de 14% não atinge o…",
       "url": "https://portugalgeek.com/ND9FQW"
+    },
+    {
+      "ts": 1797714072,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183491",
+      "produto": "Camisola de compressão Terecey (marca genérica/white-label)",
+      "promo": 10.45,
+      "market": 10.45,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "A marca Terecey é um fabricante genérico sem presença em retalhistas independentes, impossibilitando a validação de um preço de mercado real. O desconto anunci…",
+      "url": "https://www.amazon.es/dp/B0B2NMPNJY"
     }
   ],
   "stage1_usage": {
@@ -32093,7 +32092,8 @@
       1797712552.3542023,
       1797712562.2443504,
       1797712573.0776298,
-      1797712585.70296
+      1797712585.70296,
+      1797714072.7049532
     ],
     "gemma-4-31b-it": []
   },
@@ -32158,8 +32158,8 @@
         "published": 23
       },
       "2026-12-19": {
-        "seen": 149,
-        "evaluated": 79,
+        "seen": 151,
+        "evaluated": 80,
         "published": 23
       }
     },
