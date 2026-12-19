@@ -97,3 +97,31 @@
 00:15:46 | INFO | [Descontos AINANAS] Sem novas publicações.
 00:15:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 00:15:47 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-19 00:20:40 WET (#50417281128) =====
+00:20:40 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:20:41 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289620 (ASIN=B0BYDVX24B, modelo=gemini-3.1-flash-lite)...
+00:20:45 | INFO | Pesquisa web [tinysearch] 'Mega Lactovit Lactourea ProLactic10 Gel de banho reparador com ureia preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [14 hoje, 5490 mês]
+00:20:48 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.76 EUR vs mediana 12.36 EUR, -45%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:20:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289621 (ASIN=B0C3HCD34R, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:20:58 | INFO | Pesquisa web [tinysearch] 'Soundcore Q20i Auscultadores Bluetooth circum-aurais com cancelamento de ruído híbrido preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [15 hoje, 5491 mês]
+00:20:58 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:20:58 | INFO | Pesquisa web [exa] 'Soundcore Q20i Auscultadores Bluetooth circum-aurais com cancelamento de ruído híbrido preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [2/45 hoje, 451 mês]
+00:21:05 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (30.49 EUR vs mediana 45.99 EUR, -34%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:21:06 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:21:06 | INFO | [PortugalGeek] Sem novas publicações.
+00:21:06 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:21:06 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:21:06 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:21:06 | INFO | [Chollometro] Sem novas publicações.
+00:21:08 | INFO | Pesquisa reviews [tinysearch] 'Lactovit Lactourea ProLactic10 Gel de banho review pros cons problemas' -> 8 resultado(s) [16 hoje, 5492 mês]
+00:21:10 | INFO | Pesquisa reviews [tinysearch] 'Soundcore Q20i Auscultadores Bluetooth circum-aurais review pros cons problemas' -> 10 resultado(s) [17 hoje, 5493 mês]
+00:21:10 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+00:21:10 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:21:10 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:21:10 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:21:10 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+00:21:11 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+00:21:11 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+00:21:19 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Lactovit Lactourea ProLactic10 Gel de banho, 4x 550ml — O desconto de ~47% face à mediana de retalhistas PT (13,96€ por 4un) é real e confirmado por 3+ fontes independentes. No entanto, o sinal_forte é false e a marca Lactovit, embora reconhecida, não é de primeira linha; o produto é um gel de banho de gama média com preço unitário promocional de 1,69€ que é competitivo mas não excepcional face ao preço normal em farmácias/supermercados (~3€/un). A ausência de sinal_forte e a dependência de subscrição recorrente reduzem a atratividade face a promoções diretas sem compromisso. Imperdivel definido como false por cautela na relação qualidade/preço face à alternativa de compra avulsa a ~3€/un em promoções regulares de supermercado.
+00:21:19 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (3/200 hoje)): Soundcore Q20i Auscultadores Bluetooth circum-aurais com ANC (-33% / 15.24 EUR)
