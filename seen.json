@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/305381",
-    "portugalgeek/305382",
-    "chollometro/90804",
     "portugalgeek/305383",
     "portugalgeek/305384",
     "portugalgeek/305385",
@@ -2005,13 +2002,12 @@
     "descontosAinanas/183411",
     "descontosAinanas/183412",
     "descontosAinanas/183413",
-    "chollometro/90906"
+    "chollometro/90906",
+    "descontosAinanas/183414",
+    "descontosAinanas/183415",
+    "descontosAinanas/183416"
   ],
   "alerted_items": {
-    "asin:B0CZPNPGP9": {
-      "ts": 1797593787,
-      "price": 27.39
-    },
     "asin:B0B6VVHFBF": {
       "ts": 1797594400,
       "price": 10.7
@@ -2713,14 +2709,6 @@
     "asin:B0GV4PB3JS": {
       "ts": 1797606087,
       "price": 23.6
-    },
-    "asin:B082DDJ3SJ": {
-      "ts": 1797593744,
-      "price": 106.73
-    },
-    "asin:B0CZPNPGP9": {
-      "ts": 1797593754,
-      "price": 27.39
     },
     "asin:B0GY4K3Q1M": {
       "ts": 1797594060,
@@ -5153,31 +5141,13 @@
     "asin:B0GNDJ3WZT": {
       "ts": 1797678980,
       "price": 592.27
+    },
+    "asin:B0FT3H53KQ": {
+      "ts": 1797680463,
+      "price": 17.88
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "catit",
-        "52094",
-        "vesper",
-        "cube",
-        "tower",
-        "torre",
-        "gatos",
-        "arranhador"
-      ],
-      "codes": [
-        "52094"
-      ],
-      "strong_codes": [
-        "52094"
-      ],
-      "price": 62.12,
-      "ts": 1797601559.1780496,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289491"
-    },
     {
       "tokens": [
         "dazztime",
@@ -15015,6 +14985,26 @@
       "ts": 1797678980.01797,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183410"
+    },
+    {
+      "tokens": [
+        "jogo",
+        "tiro",
+        "eletronico",
+        "mirthigig",
+        "pistola",
+        "alvos",
+        "luminosos",
+        "reinicio",
+        "automatico",
+        "marcador"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 17.88,
+      "ts": 1797680463.3362064,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183416"
     }
   ],
   "pending_verify": {},
@@ -15107,26 +15097,6 @@
   },
   "exhausted_models": {},
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "fato",
-        "treino",
-        "feminino",
-        "adidas",
-        "stripes",
-        "leopard",
-        "print",
-        "tamanho",
-        "xl"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 27.39,
-      "ts": 1797593787.4913876,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289449",
-      "produto": "Fato de treino feminino Adidas 3 Stripes Leopard Print (Tamanho XL)"
-    },
     {
       "tokens": [
         "3m",
@@ -18525,7 +18495,7 @@
       "2026-12-16": 690,
       "2026-12-17": 687,
       "2026-12-18": 782,
-      "2026-12-19": 410
+      "2026-12-19": 411
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -29496,24 +29466,18 @@
         "p": 592.27,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FT3H53KQ": [
+      {
+        "ts": 1797680463,
+        "p": 17.88,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797677596,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305938",
-      "produto": "Ice-Watch ICE boliday Dome, relógio de senhora, correia de silicone, 1 unidade",
-      "promo": 46.4,
-      "market": 54.0,
-      "disc": 14,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "A referência de 121,50€ do idealo é para uma variante específica (024487) sem confirmação de que corresponde ao modelo promovido, cuja variante mais barata na…",
-      "url": "https://portugalgeek.com/EDuZZV"
-    },
     {
       "ts": 1797677743,
       "channel": "PortugalGeek",
@@ -29695,6 +29659,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apenas foi encontrado um retalhista independente com preço comparável na evidência, impedindo uma validação de mercado robusta. O desconto real face ao mercado…",
       "url": "https://www.amazon.es/dp/B0GNDJ3WZT"
+    },
+    {
+      "ts": 1797680463,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183416",
+      "produto": "Mirthigig Jogo de tiro eletrónico com pistola e 3 alvos",
+      "promo": 17.88,
+      "market": 22.35,
+      "disc": 20,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 20% face ao preço base da Amazon, mas não existem pelo menos duas fontes de retalhistas independentes na evidência para confi…",
+      "url": "https://www.amazon.es/dp/B0FT3H53KQ"
     }
   ],
   "stage1_usage": {
@@ -29917,7 +29894,8 @@
       1797678474.3080046,
       1797678654.5638187,
       1797678680.9313006,
-      1797678980.0179322
+      1797678980.0179322,
+      1797680463.336163
     ],
     "gemini-3.1-flash-lite": [
       1797671508.0255277,
@@ -30001,8 +29979,8 @@
         "published": 23
       },
       "2026-12-19": {
-        "seen": 73,
-        "evaluated": 41,
+        "seen": 76,
+        "evaluated": 42,
         "published": 11
       }
     },
