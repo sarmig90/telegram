@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/305391",
-    "portugalgeek/305392",
     "portugalgeek/305393",
     "portugalgeek/305394",
     "portugalgeek/305395",
@@ -2005,7 +2003,9 @@
     "chollometro/90907",
     "descontosAinanas/183422",
     "descontosAinanas/183423",
-    "descontosAinanas/183424"
+    "descontosAinanas/183424",
+    "descontosAinanas/183425",
+    "descontosAinanas/183426"
   ],
   "alerted_items": {
     "asin:B0DXK4ZZR4": {
@@ -2655,6 +2655,10 @@
     "asin:B0CNZ869HJ": {
       "ts": 1797680764,
       "price": 10.88
+    },
+    "asin:B07SDH8KTR": {
+      "ts": 1797682869,
+      "price": 8.04
     }
   },
   "evaluated_items": {
@@ -2685,10 +2689,6 @@
     "url:amazon.es/amazonprime": {
       "ts": 1797618360,
       "price": 10.16
-    },
-    "asin:B07VFW8GK6": {
-      "ts": 1797596180,
-      "price": 19.75
     },
     "asin:B0DXK4ZZR4": {
       "ts": 1797596451,
@@ -5042,29 +5042,13 @@
     "asin:B08JTP4RTT": {
       "ts": 1797682544,
       "price": 10.66
+    },
+    "asin:B07SDH8KTR": {
+      "ts": 1797682852,
+      "price": 8.04
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "mandarina",
-        "duck",
-        "md20",
-        "wallet",
-        "carteira",
-        "mulher"
-      ],
-      "codes": [
-        "md20"
-      ],
-      "strong_codes": [
-        "md20"
-      ],
-      "price": 27.36,
-      "ts": 1797602757.5152645,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289495"
-    },
     {
       "tokens": [
         "tommy",
@@ -14886,6 +14870,29 @@
       "ts": 1797682544.9290318,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183424"
+    },
+    {
+      "tokens": [
+        "preservativos",
+        "control",
+        "finissimo",
+        "senso",
+        "ultrafinos",
+        "06mm",
+        "forma",
+        "anatomica",
+        "deposito",
+        "lubrificacao",
+        "largura"
+      ],
+      "codes": [
+        "06mm"
+      ],
+      "strong_codes": [],
+      "price": 8.04,
+      "ts": 1797682852.977148,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183425"
     }
   ],
   "pending_verify": {},
@@ -14926,7 +14933,8 @@
     "nvidia:z-ai/glm-5.3-flash": [],
     "openrouter:z-ai/glm-5.3:free": [
       1797663064.0840664,
-      1797677579.433109
+      1797677579.433109,
+      1797682860.7708423
     ],
     "nvidia:moonshotai/kimi-k3.1-pro": [],
     "nvidia:qwen/qwen4-35b-a3b": [
@@ -14978,7 +14986,13 @@
       1797672489.170894
     ]
   },
-  "exhausted_models": {},
+  "exhausted_models": {
+    "gemini-4-hydrogen": {
+      "ts": 1797682856,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    }
+  },
   "alerted_fingerprints": [
     {
       "tokens": [
@@ -18201,6 +18215,24 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183417",
       "produto": "Sloggi Soutien Zero Feel Bliss para mulher (1 unidade)"
+    },
+    {
+      "tokens": [
+        "control",
+        "finissimo",
+        "senso",
+        "preservativos",
+        "ultrafinos",
+        "pack",
+        "24"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 8.04,
+      "ts": 1797682869.2302904,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183425",
+      "produto": "Control Finissimo Senso, preservativos ultrafinos, pack de 24 unidades"
     }
   ],
   "tg_update_offset": 162590776,
@@ -18237,7 +18269,7 @@
       "2026-12-16": 690,
       "2026-12-17": 687,
       "2026-12-18": 782,
-      "2026-12-19": 417
+      "2026-12-19": 419
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -29208,6 +29240,13 @@
         "p": 10.66,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B07SDH8KTR": [
+      {
+        "ts": 1797682852,
+        "p": 8.04,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -29634,7 +29673,8 @@
       1797680754.1970415,
       1797681349.0386481,
       1797681673.6410825,
-      1797682544.9289887
+      1797682544.9289887,
+      1797682852.9771001
     ],
     "gemini-3.1-flash-lite": [
       1797671508.0255277,
@@ -29718,9 +29758,9 @@
         "published": 23
       },
       "2026-12-19": {
-        "seen": 84,
-        "evaluated": 46,
-        "published": 12
+        "seen": 86,
+        "evaluated": 47,
+        "published": 13
       }
     },
     "chollometro": {
