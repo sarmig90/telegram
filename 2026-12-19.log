@@ -5351,3 +5351,29 @@
 18:01:07 | INFO | [Descontos AINANAS] Sem novas publicações.
 18:01:08 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:01:08 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-19 18:05:33 WET (#50521221813) =====
+18:05:33 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:05:33 | INFO | [Dezcontos.pt] Sem novas publicações.
+18:05:34 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:05:34 | INFO | [PortugalGeek] Sem novas publicações.
+18:05:34 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:05:35 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183458 (ASIN=B0HR4KJMMR, modelo=gemini-3.5-flash-lite)...
+18:05:42 | INFO | Pesquisa web [tinysearch] 'Comboio elétrico de brincar SNONRDO com comando à distância vapor preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [714 hoje, 6190 mês]
+18:05:45 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Comboio elétrico de brincar SNONRDO com comando à distância, vapor, luzes e sons — A oferta apresenta um desconto aparente de 57%, mas a ausência de preços de referência em pelo menos dois retalhistas independentes para este modelo específico impede a validação rigorosa.
+18:05:45 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183459 (ASIN=B000273HTW, modelo=gemini-3.5-flash-lite)...
+18:05:49 | INFO | Pesquisa web [tinysearch] 'Eau de Toilette Tommy Hilfiger Tommy 100ml para homem com preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [715 hoje, 6191 mês]
+18:05:57 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (24.49 EUR vs mediana 33.71 EUR, -27%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:05:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:05:59 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90919
+18:06:01 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger Tommy Eau de Toilette review pros cons problemas' -> 10 resultado(s) [716 hoje, 6192 mês]
+18:06:01 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+18:06:01 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:06:01 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:06:01 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:06:01 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+18:06:02 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+18:06:02 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+18:06:37 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+18:06:37 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+18:06:38 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Tommy Hilfiger Tommy Eau de Toilette 100ml Homem — O desconto real de 27% face à mediana de mercado (33,71€) não atinge o limiar de 30% exigido para classificação de 'imperdivel', apesar de o preço ser competitivo e a oferta ser legítima.
