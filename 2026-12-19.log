@@ -5631,3 +5631,85 @@
 18:32:57 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
 18:32:57 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 18:33:28 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): JINER, Conjunto de 10 sacos de vácuo para roupa com bomba elétrica, vários tamanhos — Rejeitado: não existe nenhum retalhista independente na evidência que venda o mesmo produto JINER (10 sacos + bomba). A referência Jocca (29,99€) é de marca e produto diferente, e a referência Kuantokusta são sacos avulsos sem bomba. Sem pelo menos 2 fontes independentes para o mesmo modelo/marca, o desconto de 58% não é verificável e a alegação de preço mínimo histórico não é confirmável.
+
+===== RUN 2026-12-19 18:35:39 WET (#50524423437) =====
+18:35:39 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:35:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289800 (ASIN=B07F484RMJ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:35:44 | INFO | Pesquisa web [tinysearch] 'Pyro Feu 15752-12 Cubos ecológicos de acendalha para carvão 72 preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [757 hoje, 6233 mês]
+18:35:44 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:35:44 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:35:51 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [370/900 hoje, 2498 mês]
+18:35:51 | INFO | Pesquisa web [ddgs] 'Pyro Feu 15752-12 Cubos ecológicos de acendalha para carvão 72 preço Portugal Espanha' -> 5 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [137 hoje, 842 mês]
+18:35:56 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [371/900 hoje, 2499 mês]
+18:35:56 | INFO | Pesquisa web [ddgs] 'Pyro Feu 15752-12 Cubos ecológicos preço' -> 5 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [138 hoje, 843 mês]
+18:35:56 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+18:36:00 | INFO | Pesquisa histórico Amazon [tinysearch] 'B07F484RMJ camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [758 hoje, 6234 mês]
+18:36:03 | WARNING | Erro na pesquisa ddgs (B07F484RMJ camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+18:36:05 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Pyro Feu 15752-12 | Cubos ecológicos de acendalha, 72 unidades — Apesar da indicação de preço promocional de 3,95 € face ao habitual de 5,99 €, a falta de histórico de preços na evidência impede uma confirmação rigorosa do mínimo histórico.
+18:36:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289801 (ASIN=B0FP55BXSW, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:36:09 | INFO | Pesquisa web [tinysearch] 'Muhogxio Quadro de mensagens LED em acrílico 35 x 25 preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [759 hoje, 6235 mês]
+18:36:15 | WARNING | Quota diária (RPD) esgotada em gemini-3.5-flash-lite — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+18:36:17 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Muhogxio Quadro de mensagens LED em acrílico 35 x 25 cm — O preço promocional de 10,16€ não representa um mínimo histórico real nem um desconto agressivo, uma vez que existem soluções equivalentes no mercado publicitário e de brindes com preços base significativamente inferiores.
+18:36:18 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289802 (ASIN=B0H6FS13FK, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+18:36:21 | INFO | Pesquisa web [tinysearch] 'Orokiwi Andador Montessori Andador de madeira com brinquedos para bebé preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [760 hoje, 6236 mês]
+18:36:50 | INFO | Amazon EU [B0H6FS13FK]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 51.81 € [374/900 hoje, 2502 mês]
+18:36:50 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Orokiwi Andador Montessori de madeira com atividades — O preço promocional de 51,81€ não representa um mínimo histórico nem um desconto relevante, sendo superior ao preço de 44,00€ encontrado noutros retalhistas para produtos equivalentes.
+18:36:51 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306062): bilbiamtengarsada/289803
+18:36:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289804 (ASIN=B0D17VMQRV, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+18:36:56 | INFO | Pesquisa web [tinysearch] 'Hoover HF2 Urban Black Aspirador vertical preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [761 hoje, 6237 mês]
+18:37:03 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (153.01 EUR vs mediana 229.0 EUR, -33%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+18:37:04 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289805 (ASIN=B0H4MBNN11, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+18:37:08 | INFO | Pesquisa web [tinysearch] 'VITOACE Arca de Noé Brinquedo Montessori de madeira para empilhar preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [762 hoje, 6238 mês]
+18:37:25 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (18.04 EUR vs mediana 32.29 EUR, -44%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+18:37:25 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289806 (ASIN=B0GJTB5TR6, modelo=gemini-3.1-flash-lite)...
+18:37:31 | INFO | Pesquisa web [tinysearch] 'Cricut EasyPress SE Prensa térmica para t-shirts 30 5 x preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [763 hoje, 6239 mês]
+18:37:38 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Cricut EasyPress SE (30,5 x 25,4 cm) — O preço promocional de 101,65€ representa um desconto real de cerca de 15% face à média de mercado de 124,99€. Embora não atinja o limiar de 30% para 'imperdível' por via direta, é uma oferta sólida para o modelo de 30,5cm. [Bloqueado Python: mediana real 124.99 EUR -> -19%]
+18:37:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289807 (ASIN=B071RYNTWG, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+18:37:43 | INFO | Pesquisa web [tinysearch] 'Gourmet Gold Pack de 24 latas de comida húmida para preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [764 hoje, 6240 mês]
+18:37:50 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (12.72 EUR vs mediana 18.05 EUR, -30%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+18:37:51 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:37:51 | INFO | [PortugalGeek] Sem novas publicações.
+18:37:52 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:37:53 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0G6L2P1ZC): descontosAinanas/183471
+18:37:53 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183472 (ASIN=B0GC8SVTF4, modelo=gemini-3.1-flash-lite)...
+18:37:57 | INFO | Pesquisa web [tinysearch] 'Boneca Rainbow High My Fashion Style Skyler articulada com 28 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [765 hoje, 6241 mês]
+18:38:05 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (18.19 EUR vs mediana 25.04 EUR, -27%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+18:38:05 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183473 (ASIN=B0CSZFK75H, modelo=gemini-3.1-flash-lite)...
+18:38:08 | INFO | Pesquisa web [tinysearch] 'Camisola com capuz HUGO Nalves para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [766 hoje, 6242 mês]
+18:38:12 | INFO | Pesquisa web [ddgs] 'Camisola com capuz HUGO Nalves para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [139 hoje, 844 mês]
+18:38:21 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (44.12 EUR vs mediana 70.97 EUR, -38%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+18:38:22 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183474 (ASIN=B0090LK1RM, modelo=gemini-3.1-flash-lite)...
+18:38:41 | INFO | TinyFetch: 2/3 URL(s) lidos -> 1 preço(s) extraído(s) [376/900 hoje, 2504 mês]
+18:38:41 | INFO | Pesquisa web [tinysearch] 'Boneca articulada Unicorn Academy Sophia 24 cm com cabelo arco-íris preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [767 hoje, 6243 mês]
+18:38:44 | INFO | Pesquisa web [ddgs] 'Boneca articulada Unicorn Academy Sophia 24 cm com cabelo arco-íris preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [140 hoje, 845 mês]
+18:38:46 | INFO | Pesquisa web [ddgs] 'Boneca articulada Unicorn Academy Sophia preço' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [141 hoje, 846 mês]
+18:38:55 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Boneca articulada Spin Master Unicorn Academy Sophia (24 cm) — Embora o desconto seja atrativo (44%), a ausência de preços de retalhistas independentes na evidência impede a validação rigorosa do preço de mercado habitual, resultando em confiança baixa.
+18:38:58 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:38:58 | INFO | [Chollometro] Sem novas publicações.
+18:39:00 | INFO | Pesquisa reviews [tinysearch] 'Hoover HF2 Urban Black (HF210H 011 review pros cons problemas' -> 10 resultado(s) [768 hoje, 6244 mês]
+18:39:02 | INFO | Pesquisa reviews [tinysearch] 'VITOACE Arca de Noé, brinquedo Montessori de madeira review pros cons problemas' -> 10 resultado(s) [769 hoje, 6245 mês]
+18:39:04 | INFO | Pesquisa reviews [tinysearch] 'Purina Gourmet Gold, Pack de 24 latas (85g review pros cons problemas' -> 8 resultado(s) [770 hoje, 6246 mês]
+18:39:07 | INFO | Pesquisa reviews [tinysearch] 'Boneca Rainbow High My Fashion Style Skyler (28 review pros cons problemas' -> 10 resultado(s) [771 hoje, 6247 mês]
+18:39:07 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+18:39:07 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:39:07 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:39:07 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:39:07 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+18:39:07 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+18:39:07 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+18:39:42 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+18:39:42 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+18:39:45 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+18:40:17 | INFO | Amazon EU [B0D17VMQRV]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 153.01 € [379/900 hoje, 2507 mês]
+18:40:18 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (6/200 hoje)): Hoover HF2 Urban Black (HF210H 011), aspirador vertical, 1 unidade (-33% / 75.99 EUR)
+18:40:19 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (6/200 hoje)): VITOACE Arca de Noé, brinquedo Montessori de madeira, 1 unidade (-44% / 14.25 EUR)
+18:40:19 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (6/200 hoje)): Purina Gourmet Gold, pack de 24 latas de 85 g (frango e fígado), 2040 g total (-30% / 5.33 EUR)
+18:40:19 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (6/200 hoje)): Boneca Rainbow High My Fashion Style Skyler, 28 cm, 1 unidade (-27% / 6.85 EUR)
+18:40:22 | INFO | Pesquisa reviews [tinysearch] 'Camisola com capuz HUGO Nalves review pros cons problemas' -> 9 resultado(s) [772 hoje, 6248 mês]
+18:40:22 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+18:40:22 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:40:22 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:40:22 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:40:22 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+18:40:42 | INFO | Amazon EU [B0CSZFK75H]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 44.12 € [382/900 hoje, 2510 mês]
+18:40:43 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (7/200 hoje)): Camisola com capuz HUGO Nalves para homem (1 unidade) (-38% / 26.85 EUR)
