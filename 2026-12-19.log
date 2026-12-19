@@ -7101,3 +7101,37 @@
 22:06:51 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1167. The request's expected output tokens exceed the enforc…
 22:06:51 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 22:06:54 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (20/200 hoje)): Revell Model Set Plus 29619 (Conjunto de ferramentas de modelismo), 1 unidade (-41% / 6.37 EUR)
+
+===== RUN 2026-12-19 22:10:44 WET (#50546126458) =====
+22:10:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:10:44 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:10:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:10:45 | INFO | [PortugalGeek] A avaliar portugalgeek/306125 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+22:10:49 | INFO | Pesquisa web [tinysearch] 'Tommee Tippee Balde de Fraldas Twist Click 12 Recargas Branco preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [969 hoje, 6445 mês]
+22:10:51 | INFO | [PortugalGeek] Rejeitado (gemini-3.1-flash-lite | alta): Tommee Tippee Balde de Fraldas Twist & Click + 12 Recargas — O preço promocional de 50,71€ é inferior ao valor de mercado praticado em retalhistas nacionais e espanhóis, que oscila entre os 53€ e os 60€ para o mesmo conjunto. [Bloqueado Python: mediana real 56.49 EUR -> -10%]
+22:10:52 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:10:53 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183511 (ASIN=B08XC238DG, modelo=gemini-3.1-flash-lite)...
+22:11:00 | INFO | Pesquisa web [tinysearch] 'Picadora e liquidificadora Moulinex La Moulinette 2 em 1 com preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [970 hoje, 6446 mês]
+22:11:07 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (28.56 EUR vs mediana 49.5 EUR, -42%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:11:08 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FN847V6W): descontosAinanas/183512
+22:11:08 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183513 (ASIN=B00J4PAHM8, modelo=gemini-3.1-flash-lite)...
+22:11:11 | INFO | Pesquisa web [tinysearch] 'Frigideira IBILI Natura de 14cm com revestimento antiaderente de duas preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [971 hoje, 6447 mês]
+22:11:18 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Frigideira IBILI Natura 14cm — O preço promocional da Amazon é superior ao praticado em retalhistas independentes como a Bricoinn e a Hiperchef, não constituindo uma oportunidade de poupança real. [Bloqueado Python: mediana real 11.46 EUR -> +6%]
+22:11:18 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183514 (ASIN=B0F4RHDFZH, modelo=gemini-3.1-flash-lite)...
+22:11:20 | INFO | Pesquisa web [tinysearch] 'Conjunto Barbie Malibu com boneca e cãozinho que anda e preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [972 hoje, 6448 mês]
+22:11:28 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (19.28 EUR vs mediana 32.99 EUR, -42%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:11:28 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:11:28 | INFO | [Chollometro] Sem novas publicações.
+22:11:31 | INFO | Pesquisa reviews [tinysearch] 'Moulinex La Moulinette 2 em 1 (Picadora e review pros cons problemas' -> 10 resultado(s) [973 hoje, 6449 mês]
+22:11:33 | INFO | Pesquisa reviews [tinysearch] 'Barbie Malibu com Cãozinho Walk & Potty review pros cons problemas' -> 9 resultado(s) [974 hoje, 6450 mês]
+22:11:33 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+22:11:33 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:11:33 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:11:33 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:11:33 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+22:11:33 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+22:11:33 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+22:12:09 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+22:12:09 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+22:12:11 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (19/95 hoje)): Moulinex La Moulinette 2 em 1 (Picadora e Liquidificadora) - 1 unidade (-42% / 20.94 EUR)
+22:12:12 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (19/95 hoje)): Barbie Malibu com Cãozinho Walk & Potty - 1 unidade (-42% / 13.71 EUR)
