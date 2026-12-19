@@ -7820,3 +7820,37 @@
 23:12:30 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (77/200 hoje)): Burrito Blanco Hotelaria, Jogo de lençóis cama individual 90 cm, 50% algodão 50% poliéster, rosa nude (-38% / 9.8 EUR)
 23:12:30 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): Óculos de Sol Polaroid para mulher (modelo não identificado) — O post não identifica o modelo Polaroid; as referências de mercado (PLD 4179/S e PLD 6172/S) podem corresponder a modelos diferentes. Sem confirmação de equivalência, o desconto de 34% não pode ser validado. Rejeitado por falta de correspondência de modelo.
 23:12:30 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): Tesoura corta-relvas e arranjos a bateria 12V 2000 mAh (genérica, sem marca) — A referência de mercado (Anova TE12V, 86,58 €) é um produto de marca diferente com especificações e funcionalidades distintas (cabo telescópico, rodas, troca rápida). Comparar uma tesoura genérica de 2000 mAh com essa ferramenta inflaciona artificialmente o desconto para 77%. Sem fontes para o produto genérico real, o desconto não é validável. [Bloqueado Python: relação qualidade/preço baixa — Tesoura genérica sem marca identificável; comparação com Anova TE12V (86,58 €) é inválida por serem produtos de categorias e qualidade distintas.]
+
+===== RUN 2026-12-19 23:15:44 WET (#50552571988) =====
+23:15:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:15:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289894 (ASIN=B0CWVLLWYG, modelo=gemini-3.1-flash-lite)...
+23:16:08 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [527/900 hoje, 2655 mês]
+23:16:08 | INFO | Pesquisa web [tinysearch] 'VTech Kidi DJ Mix Mesa de mistura eletrónica para crianças preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [1102 hoje, 6578 mês]
+23:16:21 | INFO | Amazon EU [B0CWVLLWYG]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 53.36 € [530/900 hoje, 2658 mês]
+23:16:21 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): VTech Kidi DJ Mix (Mesa de mistura eletrónica) — O preço promocional da Amazon (53,36€) é superior ao preço praticado por retalhistas em Portugal, nomeadamente no El Corte Inglés, onde o produto se encontra a 44,95€. [Bloqueado Python: mediana real 48.83 EUR -> +9%]
+23:16:22 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289895 (ASIN=B0F1MBZS33, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:16:27 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger Pulseira de corrente em aço inoxidável com pendente preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [1103 hoje, 6579 mês]
+23:16:35 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (30.01 EUR vs mediana 52.55 EUR, -43%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:16:35 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:16:36 | INFO | [PortugalGeek] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/289876): portugalgeek/306200
+23:16:36 | INFO | [PortugalGeek] A avaliar portugalgeek/306201 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:16:41 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [531/900 hoje, 2659 mês]
+23:16:41 | INFO | Pesquisa web [tinysearch] 'Sillbird Robot 5 em 1 programável com APP e controlo preço Portugal Espanha' -> 4 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [1104 hoje, 6580 mês]
+23:16:41 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+23:16:41 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+23:16:45 | WARNING | Erro na pesquisa ddgs (Sillbird Robot 5 em 1 programável com APP e controlo preço Portugal Espanha): No results found.
+23:16:45 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+23:16:52 | INFO | [PortugalGeek] Rejeitado (gemini-3.1-flash-lite | baixa): Sillbird STEM 5-in-1 Building Robot Kit — O preço promocional de 53,74€ está alinhado com o valor de mercado internacional, não representando um desconto significativo ou um mínimo histórico real face a outras fontes globais.
+23:16:53 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:16:53 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:16:53 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:16:53 | INFO | [Chollometro] Sem novas publicações.
+23:16:57 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger Pulseira de corrente em aço inoxidável review pros cons problemas' -> 1 resultado(s) [1105 hoje, 6581 mês]
+23:16:57 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+23:16:57 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:16:57 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:16:57 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:16:57 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+23:16:58 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+23:16:58 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+23:17:10 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Tommy Hilfiger Pulseira de corrente em aço inoxidável com pendente circular (1 unidade) — A Etapa 1 usou o PVPR inflacionado (59 €) e o preço com desconto promocional (53,10 €) de Joyeria Parejo como referência de mercado, quando o preço real de mercado em Relogios.pt é 36,95 €. O desconto real face ao preço habitual é apenas ~19%, não 43%. Adicionalmente, a evidência de pesquisa refere 'Pulseira Aço Inoxidável' fixada a relógio por pinos de pressão, que pode não corresponder à pulseira de corrente com pendente circular anunciada no texto do post, levantando dúvidas de correspondência de modelo. Marca de moda licenciada com valor de compra baixo mesmo a 30 €. [Bloqueado Python: relação qualidade/preço baixa — Tommy Hilfiger é marca de moda com joalharia licenciada; aço inoxidável sem valor intrínseco, preço de mercado real ~37 €.]
