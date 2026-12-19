@@ -6267,3 +6267,38 @@
 19:48:36 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 19:48:37 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): Goobay Suporte de parede para TV Pro Fullmotion XL (43" a 100") — Rejeitado por falta de fontes independentes fiáveis para o modelo específico (100 polegadas); as referências encontradas são para modelos de menor capacidade (80") ou variantes diferentes, invalidando a comparação direta exigida pela regra 2.
 19:48:38 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (13/95 hoje)): SteamOne EUDTC120B, Ferro a vapor vertical 1800W (-49% / 26.51 EUR)
+
+===== RUN 2026-12-19 19:50:43 WET (#50532089035) =====
+19:50:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:50:43 | INFO | [Dezcontos.pt] Sem novas publicações.
+19:50:44 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:50:44 | INFO | [PortugalGeek] A avaliar portugalgeek/306082 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:50:48 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [420/900 hoje, 2548 mês]
+19:50:48 | INFO | Pesquisa web [tinysearch] 'hahaland Brinquedos para crianças de 1 ano Montessori de madeira preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [859 hoje, 6335 mês]
+19:50:48 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:50:48 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:50:51 | INFO | Pesquisa web [ddgs] 'hahaland Brinquedos para crianças de 1 ano Montessori de madeira preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [168 hoje, 873 mês]
+19:50:54 | WARNING | Erro na pesquisa ddgs (hahaland Brinquedos para crianças de preço): No results found.
+19:50:54 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+19:50:57 | INFO | [PortugalGeek] Rejeitado (gemini-3.1-flash-lite | alta): Hahaland Brinquedos Montessori de madeira (Carrinho 5 em 1) — O preço de 18,29€ representa um desconto real de cerca de 12% face ao preço habitual de mercado de 20,89€. Embora a poupança absoluta seja modesta, o valor situa-se abaixo do preço de venda recorrente, validando o estatuto de mínimo histórico. [Bloqueado Python: mediana real 20.89 EUR -> -12%]
+19:50:57 | INFO | [PortugalGeek] A avaliar portugalgeek/306083 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:51:03 | INFO | Pesquisa web [tinysearch] 'Arrancador de bateria para carro 9000 A booster de emergência preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [860 hoje, 6336 mês]
+19:51:06 | WARNING | Erro na pesquisa ddgs (Arrancador de bateria para carro 9000 A booster de emergência preço Portugal Espanha): No results found.
+19:51:06 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+19:51:14 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (52.04 EUR vs mediana 85.0 EUR, -39%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:51:14 | INFO | [PortugalGeek] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/289809): portugalgeek/306084
+19:51:15 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:51:15 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:51:15 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:51:15 | INFO | [Chollometro] Sem novas publicações.
+19:51:18 | INFO | Pesquisa reviews [tinysearch] 'Arrancador de bateria WIRSHK W20 9000A review pros cons problemas' -> 8 resultado(s) [861 hoje, 6337 mês]
+19:51:18 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+19:51:18 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:51:18 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:51:18 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:51:18 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+19:51:19 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+19:51:19 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+19:51:54 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+19:51:54 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:51:55 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): Arrancador de bateria WIRSHK W20 9000A (1 unidade) — Rejeitado porque a única referência de preço (85€) provém de um intervalo de categoria na Amazon e não de um retalhista independente ou comparador específico para o modelo WIRSHK W20, violando a regra de validação de fontes. A ausência de histórico de preço verificado e de fontes independentes impede a confirmação do desconto real e do mínimo histórico.
