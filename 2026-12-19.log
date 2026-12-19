@@ -7191,3 +7191,37 @@
 22:20:58 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0749WP35J): descontosAinanas/183516
 22:20:58 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:20:58 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90926
+
+===== RUN 2026-12-19 22:25:37 WET (#50547639029) =====
+22:25:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:25:37 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:25:37 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:25:37 | INFO | [PortugalGeek] Ignorado (filtro local): portugalgeek/306132
+22:25:37 | INFO | [PortugalGeek] A avaliar portugalgeek/306133 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+22:25:43 | INFO | Pesquisa web [tinysearch] 'Miniland Famílias do mundo bonecas para o ensino pele clara preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [983 hoje, 6459 mês]
+22:25:46 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (25.62 EUR vs mediana 34.9 EUR, -27%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:25:46 | INFO | [PortugalGeek] A avaliar portugalgeek/306134 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+22:25:49 | INFO | Pesquisa web [tinysearch] 'Disney Mochila Trolley GTS FAN Mochila Trolley GTS FAN Unisex preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [984 hoje, 6460 mês]
+22:25:57 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (38.52 EUR vs mediana 73.87 EUR, -48%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:25:57 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:25:58 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183517 (ASIN=B07JJ751HX, modelo=gemini-3.1-flash-lite)...
+22:26:01 | INFO | Pesquisa web [tinysearch] 'Difusor ultrassónico PRANAROM Céra com luz ambiente independente da difusão preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [985 hoje, 6461 mês]
+22:26:08 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (37.63 EUR vs mediana 52.23 EUR, -28%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:26:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:26:09 | INFO | [Chollometro] Sem novas publicações.
+22:26:11 | INFO | Pesquisa reviews [tinysearch] 'Miniland Famílias do Mundo (Pele Clara), set de review pros cons problemas' -> 4 resultado(s) [986 hoje, 6462 mês]
+22:26:13 | INFO | Pesquisa reviews [tinysearch] 'Disney Mochila Trolley GTS FAN (Mickey Mouse Year review pros cons problemas' -> 10 resultado(s) [987 hoje, 6463 mês]
+22:26:15 | INFO | Pesquisa reviews [tinysearch] 'Pranarom Difusor Ultrassónico Céra review pros cons problemas' -> 10 resultado(s) [988 hoje, 6464 mês]
+22:26:15 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+22:26:15 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:26:15 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:26:15 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:26:15 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+22:26:16 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+22:26:16 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+22:26:51 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+22:26:51 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+22:26:54 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+22:27:03 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (21/200 hoje)): Miniland Famílias do Mundo (Pele Clara), set de figuras, 1 unidade (-27% / 9.28 EUR)
+22:27:03 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (21/200 hoje)): Disney Mochila Trolley GTS FAN Mickey Mouse Year, 1 unidade (-48% / 35.35 EUR)
+22:27:04 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (21/200 hoje)): Pranarom Difusor Ultrassónico Céra, 1 unidade (-28% / 14.6 EUR)
