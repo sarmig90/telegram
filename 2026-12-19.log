@@ -3235,3 +3235,25 @@
 12:16:08 | INFO | [Descontos AINANAS] Sem novas publicações.
 12:16:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:16:11 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-19 12:20:45 WET (#50486633970) =====
+12:20:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:20:45 | INFO | [Dezcontos.pt] Sem novas publicações.
+12:20:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:20:46 | INFO | [PortugalGeek] Sem novas publicações.
+12:20:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:20:47 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183425 (ASIN=B07SDH8KTR, modelo=gemini-3.5-flash-lite)...
+12:20:50 | INFO | Pesquisa web [tinysearch] 'Preservativos Control Finissimo Senso ultrafinos com 0 06mm forma anatómica preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [418 hoje, 5894 mês]
+12:20:52 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (8.04 EUR vs mediana 13.97 EUR, -42%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:20:53 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B07RQH6N53): descontosAinanas/183426
+12:20:54 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:20:54 | INFO | [Chollometro] Sem novas publicações.
+12:20:56 | INFO | Pesquisa reviews [tinysearch] 'Control Preservativos Finissimo Senso review pros cons problemas' -> 10 resultado(s) [419 hoje, 5895 mês]
+12:20:56 | INFO | A executar 2.ª auditoria em lote (1 item(ns)) com gemini-4-hydrogen (thinking=LOW)...
+12:20:56 | WARNING | Quota diária (RPD) esgotada em gemini-4-hydrogen — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+12:20:56 | INFO | A executar 2.ª auditoria em lote (1 item(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:20:59 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:20:59 | INFO | A executar 2.ª auditoria em lote (1 item(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:21:00 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:21:00 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+12:21:09 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por openrouter:z-ai/glm-5.3:free (3/45 hoje)): Control Finissimo Senso, preservativos ultrafinos, pack de 24 unidades (-48% / 7.46 EUR)
