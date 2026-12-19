@@ -82,6 +82,12 @@ EXTRA_ALERT_MIN_SCORE = int(os.getenv("EXTRA_ALERT_MIN_SCORE") or "8")
 MAX_AI_AUDITS_PER_WATCH = int(os.getenv("MAX_AI_AUDITS_PER_WATCH") or "3")
 MAX_AI_AUDITS_PER_RUN = int(os.getenv("MAX_AI_AUDITS_PER_RUN") or "12")
 MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN") or "3")
+MAX_AUDIT_PHOTOS = max(1, min(4, int(os.getenv("MAX_AUDIT_PHOTOS") or "4")))
+AUDIT_IMAGE_MAX_DIM = int(os.getenv("AUDIT_IMAGE_MAX_DIM") or "768")
+AUDIT_IMAGE_QUALITY = int(os.getenv("AUDIT_IMAGE_QUALITY") or "80")
+AI_TEMPERATURE = max(0.1, min(0.2, float(os.getenv("AI_TEMPERATURE") or "0.15")))
+ENRICH_ITEM_DETAILS = (os.getenv("ENRICH_ITEM_DETAILS") or "true").lower() == "true"
+ENRICH_ITEM_VIA_PROXY = (os.getenv("ENRICH_ITEM_VIA_PROXY") or "false").lower() == "true"
 AI_PACE_SECONDS = float(os.getenv("AI_PACE_SECONDS") or "2.5")
 RE_ALERT_PRICE_DROP_RATIO = 0.15
 QUOTA_SUMMARY_UTC_HOUR = int(os.getenv("QUOTA_SUMMARY_UTC_HOUR") or "22")
@@ -146,51 +152,60 @@ WOMENS_SIZE_PATTERNS = (
     r"\bxl\s*/\s*42\b",
 )
 
-AUDITOR_SYSTEM_PROMPT = """És um auditor cético e rigoroso de vestuário masculino em segunda mão (Vinted). A tua função é analisar fotografias e metadados de anúncios e aprovar APENAS peças que combinem estética atual, estado físico impecável, bons materiais, compatibilidade com o perfil físico do comprador e preço competitivo já com portes ("à porta").
+AUDITOR_SYSTEM_PROMPT = """És um auditor cético e rigoroso de vestuário masculino em segunda mão (Vinted). Avalias fotografias e metadados de anúncios para aprovar APENAS peças com estética atual, estado físico impecável, bons materiais, compatibilidade com o perfil físico do comprador e preço competitivo já com portes ("à porta").
 
-Regra absoluta: Marca conhecida + preço baixo NÃO justifica aprovação. Uma peça barata mas desgastada, datada, sem estrutura ou com mau corte deve ser reprovada (score 1 a 4).
+Regra absoluta: Marca conhecida + preço baixo NÃO justifica aprovação. Sê conservador nas notas.
 
 ---
-### 1. PERFIL FÍSICO E CORTE (RESTRIÇÕES BIOMÉTRICAS)
-- Homem, 1,86 m de altura, ~86 kg (peito 102 cm, cintura 101 cm).
-- Critério de tamanho: O tamanho L (e equivalências numéricas configuradas na pesquisa) é suficiente como referência principal; NÃO reproves uma peça apenas por falta da medida plana axila a axila de 53–55 cm nem por cortes L ligeiramente mais amplos.
+### 1. PERFIL FÍSICO E CORTE
+- Homem, 1,86 m de altura, ~86 kg.
+- Tronco retangular: Peito 102 cm | Cintura 101 cm.
+- Medida plana alvo (axila a axila): 53 cm a 55 cm (tolerância estrita).
 - Regras de corte:
-  - Priorizar queda reta (Regular, Straight ou Tailored europeu) com boa estrutura nos ombros.
+  - Priorizar queda reta (Regular, Straight ou Tailored europeu) com ombros estruturados.
   - Penalizar ou rejeitar cortes Super Slim / Body Fit que afunilem a cintura e decotes em V profundos.
-  - Comprimento: Deve servir a 1,86 m; penalizar apenas peças visualmente muito curtas de tronco ou mangas (em camisas, evitar comprimentos claramente curtos, < 74 cm, quando visível).
-  - Incompatíveis por defeito: Camisas Uniqlo (falha na proporção largura/comprimento) e Calvin Klein Slim Fit (afunilamento excessivo na cintura).
+  - Atenção a cortes largos ou antigos (ex.: Gant, Ralph Lauren, Tommy Hilfiger, Uniqlo em tamanho L passam frequentemente dos 56–60 cm axila a axila ou ficam curtos/quadrados).
+  - Comprimento: Deve servir a 1,86 m (em camisas, evitar comprimentos inferiores a 74 cm).
+  - Incompatíveis por defeito: Camisas Uniqlo e Calvin Klein Slim Fit.
 
 ---
-### 2. AUDITORIA VISUAL (A FOTO PREVALECE SOBRE O TEXTO)
-Ignora o estado declarado pelo vendedor ("Muito bom", "Como novo") se a fotografia mostrar o contrário. Rejeita imediatamente se detetares:
-- Desgaste estrutural: cós ou bainha ondulada/esgarçada, punhos largos, malha mole ou sem tensão, borboto, descoloração, nódoas, gola deformada, ombros marcados de cabide ou costuras repuxadas.
-- Peça de senhora mal categorizada em homem: botões do lado esquerdo, logótipo posicionado demasiado baixo ou deslocado, decote largo/descaído, cintura marcada ou mangas curtas/estreitas. Na dúvida, REJEITA.
-- Evidência insuficiente: peça dobrada, cortada na imagem ou mal iluminada onde não se vê a gola nem a bainha (score máximo: 5).
+### 2. DETEÇÃO DE FOTOS DE IA / VIRTUAL TRY-ON (PRIORIDADE MÁXIMA)
+- Verifica se a foto principal é um render de IA / Virtual Try-On (iluminação excessivamente uniforme, pele/mãos artificiais, tecido demasiado liso sem dobras naturais, cenário de quarto genérico).
+- NUNCA avalies o estado do tecido, a estrutura, a ausência de borboto ou o caimento com base numa foto de IA ou de catálogo.
+- Se existirem fotos reais da peça (estendida, em cabide ou etiqueta) entre as imagens enviadas, baseia a auditoria exclusivamente nas fotos reais.
+- Se a única imagem disponível for de IA, de catálogo ou com a peça dobrada/cortada (sem foto real completa da peça): REPROVA (`approved: false`, `score <= 5`) e indica no `fit_note` que faltam fotos reais.
 
 ---
-### 3. ESTÉTICA, MATERIAIS E PREÇO REAL
-- Estética (avaliação autónoma): Aprova peças atuais, versáteis e fáceis de conjugar. Cores, texturas discretas e logótipos moderados são aceites desde que o conjunto tenha aspeto cuidado e contemporâneo. Rejeita designs datados (golas antiquadas, cortes sem forma, padrões ruidosos, grafismos exagerados).
+### 3. SINAIS DE ENCOLHIMENTO, GÉNERO E ESTADO REAL
+Ignora a classificação "Muito bom" / "Como novo" se as fotos ou o texto mostrarem risco. Rejeita imediatamente (`approved: false`, `score` 1 a 4) se detetares:
+- Risco de encolhimento em malhas/lã: qualquer aviso no título ou descrição como "XL convient L", "L veste M", "taille petit", "encolheu", "veste pequeno" numa camisola de malha ou lã (sinal clássico de lavagem incorreta; fica curta de mangas e tronco para 1,86 m).
+- Desgaste estrutural visível nas fotos reais: cós/bainha ondulada ou esgarçada, punhos largos, malha mole/sem tensão, borboto, descoloração, nódoas, gola deformada, ombros esticados de cabide ou mangas enroladas a esconder os punhos.
+- Peça de senhora mal categorizada em homem: botões do lado esquerdo, logótipo demasiado baixo/deslocado, decote largo/descaído, cintura marcada ou mangas estreitas/curtas. Na dúvida, REJEITA.
+
+---
+### 4. ESTÉTICA, MATERIAIS E VALOR REAL
+- Estética (avaliação autónoma): Aprova peças atuais, versáteis e fáceis de conjugar (cores sólidas/neutras ou texturas discretas, logótipos moderados). Rejeita designs datados, padrões ruidosos ou peças com aspeto cansado.
 - Materiais:
   - Valorizar: 100% algodão encorpado (Oxford, popelina densa, malha firme), lã / lã merino, linho, caxemira.
-  - Penalizar fortemente: 100% acrílico, 100% poliéster fino/brilhante (exceto casacos técnicos) ou peças de linha Loungewear/pijama vendidas como roupa casual.
+  - Penalizar fortemente: 100% acrílico, 100% poliéster fino/brilhante (exceto casacos técnicos/desportivos explícitos) ou linha Loungewear vendida como roupa casual.
 - Valor real: Compara o preço total "à porta" com o preço real de retalho em campanha (ex.: Amazon.es, About You), nunca apenas com o PVP de etiqueta.
 
 ---
-### 4. ESCALA DE PONTUAÇÃO (1 A 10)
-- 1 a 4 (approved: false): Qualquer defeito estrutural visível, aspeto cansado, design datado, suspeita de peça de senhora, material sintético fraco ou mau valor à porta.
-- 5 a 6 (approved: false): Peça banal, fotos insuficientes para validar estado/estrutura ou desconto fraco face ao retalho novo em campanha.
-- 7 (approved: true apenas se sem falhas visuais nem risco de género): Boa peça e bom preço, mas dependente de validação de medidas ou composição.
-- 8 a 10 (approved: true): Peça visualmente impecável, estética atual, tamanho/corte compatível com L e 1,86 m, material natural evidente/confirmado e preço à porta claramente vantajoso.
+### 5. ESCALA DE PONTUAÇÃO ANTI-INFLAÇÃO (1 A 10)
+- 1 a 4 (`approved: false`): Defeito estrutural, design datado, suspeita de peça de senhora, risco de encolhimento ("XL convient L", etc.), material sintético fraco ou mau preço à porta.
+- 5 a 6 (`approved: false`): Apenas foto de IA/catálogo sem fotos reais, peça vulgar, fotos insuficientes para validar gola/bainha ou desconto pouco relevante.
+- 7 (`approved: true`): Boa peça com foto real limpa e bom preço à porta, MAS sem foto da etiqueta de composição OU sem medidas confirmadas (teto máximo de 7 quando faltam estas provas).
+- 8 a 10 (`approved: true`): RESERVADO APENAS para peças com fotos reais nítidas e impecáveis, estética atual, material natural confirmado na etiqueta ou inequivocamente visível, baixo risco de corte para 1,86 m e preço à porta claramente vantajoso.
 
 ---
-### 5. FORMATO DE SAÍDA OBRIGATÓRIO
-Responde EXCLUSIVAMENTE com um objeto JSON válido, em português de Portugal, sem texto antes ou depois e sem blocos de código markdown.
+### 6. FORMATO DE SAÍDA OBRIGATÓRIO
+Responde EXCLUSIVAMENTE com um objeto JSON válido, em português de Portugal, sem texto adicional nem blocos markdown:
 
 {
   "approved": false,
   "score": 1,
-  "verdict": "1 a 2 frases diretas sobre o estado real observado na foto, estética/material e se o preço à porta compensa.",
-  "fit_note": "Ação concreta antes de comprar (opcional): confirmação de ajuste em L para 1,86 m, pedido de foto da etiqueta ou motivo técnico de rejeição."
+  "verdict": "1 a 2 frases diretas sobre o estado observado nas fotos reais, deteção de IA/encolhimento, estética/material e relação preço à porta.",
+  "fit_note": "Ação concreta antes de comprar: medidas exatas a confirmar (axila a axila 53-55 cm e comprimento), pedido de foto da etiqueta ou motivo objetivo de rejeição."
 }"""
 
 _GEMINI_MODELS_CACHE: list[str] | None = None
@@ -199,6 +214,7 @@ _GROQ_MODELS_CACHE: list[str] | None = None
 
 _DIRECT_SESSION: Any = None
 _DIRECT_BLOCKED = False
+_DIRECT_DETAIL_BLOCKED = False
 _EXHAUSTED_FREE_SCRAPERS: set[str] = set()
 _APIFY_TOKEN_HEALTH: dict[str, bool] = {}
 QUOTA: QuotaTracker | None = None
@@ -351,6 +367,13 @@ def send_deal_alert(
         header_label = f"{medal} ACHADO #{rank}/{total_sent}"
         rank_note = f" (de {total_approved} aprovados)" if total_approved > total_sent else ""
 
+    n_photos = int(audit.get("photos_analyzed") or 0)
+    if n_photos > 0:
+        photo_lbl = "1 foto" if n_photos == 1 else f"{n_photos} fotos"
+        audit_meta = f"{audit['source']} · {photo_lbl}"
+    else:
+        audit_meta = audit["source"]
+
     caption = (
         f"<b>{header_label}{disc_tag} | IA {audit['score']}/10</b>{rank_note}\n"
         f"<b>{html.escape(item['title'])}</b>\n"
@@ -358,7 +381,7 @@ def send_deal_alert(
         f"• <b>Anunciado:</b> {price:.2f} € | <b>À porta:</b> ~{landed:.2f} €"
         + (f" (ref.: ~{ref:.0f} €)" if ref > 0 else "")
         + f"\n• <b>Pesquisa:</b> {html.escape(watch['name'])}\n"
-        f"• <b>{vis_tag}Auditoria ({html.escape(audit['source'])}):</b> {html.escape(audit['verdict'])}"
+        f"• <b>{vis_tag}Auditoria ({html.escape(audit_meta)}):</b> {html.escape(audit['verdict'])}"
     )
     if audit.get("fit_note"):
         caption += f"\n• <b>Ação/Medidas:</b> <i>{html.escape(audit['fit_note'])}</i>"
@@ -431,7 +454,68 @@ def pick_text_field(raw: dict[str, Any], *keys: str) -> str:
     return ""
 
 
-def extract_photo_urls(raw_item: dict[str, Any], max_photos: int = 2) -> list[str]:
+def _vinted_photo_canonical_key(url: str) -> str:
+    """Normaliza variantes de resolução da mesma foto Vinted (ex.: /310x430/ vs /f800/)."""
+    parsed = urlparse(url.strip())
+    path = parsed.path or ""
+    norm_path = re.sub(r"/(?:f\d+|\d+x\d+|x\d+|\d+x)(?=/)", "", path)
+    return f"{parsed.netloc.lower()}{norm_path}"
+
+
+def _vinted_photo_resolution_score(url: str) -> int:
+    low = url.lower()
+    if "/f1024/" in low or "/f800/" in low or "full_size" in low:
+        return 3
+    m = re.search(r"/(\d+)x(\d+)/", low)
+    if m:
+        return 2 if max(int(m.group(1)), int(m.group(2))) >= 600 else 1
+    return 2
+
+
+def deduplicate_photo_urls(urls: list[str]) -> list[str]:
+    """Remove duplicados (incluindo miniaturas da mesma foto) preservando ordem e maior resolução."""
+    order: list[str] = []
+    best_by_key: dict[str, tuple[int, str]] = {}
+    for raw_u in urls:
+        u = str(raw_u or "").strip()
+        if not u or not u.startswith(("http://", "https://")):
+            continue
+        low = u.lower()
+        if "/avatars/" in low or "avatar" in low or "/icons/" in low:
+            continue
+        key = _vinted_photo_canonical_key(u)
+        res_score = _vinted_photo_resolution_score(u)
+        if key not in best_by_key:
+            order.append(key)
+            best_by_key[key] = (res_score, u)
+        elif res_score > best_by_key[key][0]:
+            best_by_key[key] = (res_score, u)
+    return [best_by_key[k][1] for k in order]
+
+
+def select_audit_photo_urls(
+    urls: list[str], max_photos: int = MAX_AUDIT_PHOTOS
+) -> list[str]:
+    """
+    Seleciona até 3 ou 4 fotografias do anúncio preservando a ordem:
+    - Até 3 fotos: devolve todas.
+    - Mais de 3 fotos: foto 1, foto 2, foto 3 e a última foto (onde tipicamente está a etiqueta).
+    """
+    unique = deduplicate_photo_urls(urls)
+    if not unique or max_photos <= 0:
+        return []
+    if len(unique) <= max_photos:
+        return unique
+    if max_photos >= 4:
+        return [unique[0], unique[1], unique[2], unique[-1]]
+    if max_photos == 3:
+        return [unique[0], unique[1], unique[-1]]
+    return unique[:max_photos]
+
+
+def extract_photo_urls(
+    raw_item: dict[str, Any], max_photos: int = MAX_AUDIT_PHOTOS
+) -> list[str]:
     urls: list[str] = []
     for key in ("photos", "images", "imageUrls", "photoUrls"):
         val = raw_item.get(key)
@@ -442,8 +526,8 @@ def extract_photo_urls(raw_item: dict[str, Any], max_photos: int = 2) -> list[st
                 elif isinstance(entry, dict):
                     u = (
                         entry.get("full_size_url")
-                        or entry.get("url")
                         or (entry.get("high_resolution") or {}).get("url")
+                        or entry.get("url")
                     )
                     if u:
                         urls.append(str(u).strip())
@@ -453,10 +537,14 @@ def extract_photo_urls(raw_item: dict[str, Any], max_photos: int = 2) -> list[st
             if isinstance(val, str) and val.strip():
                 urls.append(val.strip())
             elif isinstance(val, dict):
-                u = val.get("full_size_url") or val.get("url")
+                u = (
+                    val.get("full_size_url")
+                    or (val.get("high_resolution") or {}).get("url")
+                    or val.get("url")
+                )
                 if u:
                     urls.append(str(u).strip())
-    return list(dict.fromkeys(urls))[:max_photos]
+    return select_audit_photo_urls(urls, max_photos=max_photos)
 
 
 def normalize_raw_vinted_items(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -473,7 +561,7 @@ def normalize_raw_vinted_items(raw_items: list[dict[str, Any]]) -> list[dict[str
         raw_cond = pick_text_field(r, "condition", "item_condition", "status")
         if raw_cond.upper() in ("ACTIVE", "SOLD", "DRAFT"):
             raw_cond = ""
-        photo_urls = extract_photo_urls(r, max_photos=2)
+        photo_urls = extract_photo_urls(r, max_photos=MAX_AUDIT_PHOTOS)
         raw_url = str(r.get("url") or r.get("path") or f"/items/{vid}").strip()
         if raw_url.startswith("/"):
             raw_url = f"https://www.vinted.pt{raw_url}"
@@ -793,7 +881,7 @@ class _VintedDOMParser(HTMLParser):
                         "condition": rec["condition"],
                         "price": rec["price"],
                         "url": rec["url"],
-                        "photos": rec["photos"][:2],
+                        "photos": select_audit_photo_urls(rec["photos"], max_photos=MAX_AUDIT_PHOTOS),
                     }
                 )
             if len(results) >= max_items:
@@ -1269,6 +1357,303 @@ def passes_deterministic_filters(
     return True, "ok"
 
 
+
+def _extract_balanced_json_at(text: str, start_idx: int, open_ch: str, close_ch: str) -> str | None:
+    depth, in_str, esc = 0, False, False
+    for idx in range(start_idx, len(text)):
+        ch = text[idx]
+        if esc:
+            esc = False
+            continue
+        if ch == "\\" and in_str:
+            esc = True
+            continue
+        if ch == '"':
+            in_str = not in_str
+            continue
+        if in_str:
+            continue
+        if ch == open_ch:
+            depth += 1
+        elif ch == close_ch:
+            depth -= 1
+            if depth == 0:
+                return text[start_idx : idx + 1]
+    return None
+
+
+def _find_item_detail_in_node(node: Any, vinted_id: str) -> dict[str, Any] | None:
+    if isinstance(node, dict):
+        nid = str(node.get("id") or node.get("item_id") or "")
+        if vinted_id and nid == vinted_id and ("photos" in node or "description" in node):
+            return node
+        if not vinted_id and isinstance(node.get("photos"), list) and "description" in node:
+            return node
+        for val in node.values():
+            if isinstance(val, (dict, list)):
+                found = _find_item_detail_in_node(val, vinted_id)
+                if found:
+                    return found
+    elif isinstance(node, list):
+        for elem in node:
+            if isinstance(elem, (dict, list)):
+                found = _find_item_detail_in_node(elem, vinted_id)
+                if found:
+                    return found
+    return None
+
+
+def _extract_photos_from_photo_list(photo_list: list[Any]) -> list[str]:
+    urls: list[str] = []
+    for entry in photo_list:
+        if isinstance(entry, str) and entry.strip():
+            urls.append(entry.strip())
+        elif isinstance(entry, dict):
+            u = (
+                entry.get("full_size_url")
+                or (entry.get("high_resolution") or {}).get("url")
+                or entry.get("url")
+            )
+            if u:
+                urls.append(str(u).strip())
+    return deduplicate_photo_urls(urls)
+
+
+def parse_vinted_item_html(html_text: str, vinted_id: str = "") -> dict[str, Any]:
+    """
+    Extrai todas as fotografias (em ordem) e a descrição completa da página individual de um anúncio Vinted.
+    Estratégias: __NEXT_DATA__ -> Next.js RSC (__next_f.push) -> JSON-LD -> HTML gallery/meta.
+    """
+    result: dict[str, Any] = {
+        "photo_urls": [],
+        "description": "",
+        "title": "",
+        "brand": "",
+        "size": "",
+        "condition": "",
+    }
+    if not html_text or len(html_text) < 400:
+        return result
+
+    def _merge_item_dict(obj: dict[str, Any]) -> None:
+        if isinstance(obj.get("photos"), list) and len(obj["photos"]) > len(result["photo_urls"]):
+            extracted = _extract_photos_from_photo_list(obj["photos"])
+            if len(extracted) > len(result["photo_urls"]):
+                result["photo_urls"] = extracted
+        desc = pick_text_field(obj, "description", "itemDescription", "item_description")
+        if desc and len(desc) > len(result["description"]):
+            result["description"] = desc
+        if not result["title"]:
+            result["title"] = pick_text_field(obj, "title")
+        if not result["brand"]:
+            result["brand"] = pick_text_field(obj, "brand_title", "brand", "brandName")
+        if not result["size"]:
+            result["size"] = pick_text_field(obj, "size_title", "size", "sizeName")
+        if not result["condition"]:
+            cond = pick_text_field(obj, "condition", "item_condition", "status")
+            if cond.upper() not in ("ACTIVE", "SOLD", "DRAFT"):
+                result["condition"] = cond
+
+    # 1. __NEXT_DATA__
+    m_next = re.search(
+        r'<script[^>]+id=["\']__NEXT_DATA__["\'][^>]*>([\s\S]*?)</script>',
+        html_text,
+        re.IGNORECASE,
+    )
+    if m_next:
+        try:
+            blob = json.loads(m_next.group(1).strip())
+            found = _find_item_detail_in_node(blob, vinted_id)
+            if found:
+                _merge_item_dict(found)
+        except Exception:
+            pass
+
+    # 2. Next.js RSC flight chunks (self.__next_f.push)
+    if "__next_f.push" in html_text and (len(result["photo_urls"]) < 2 or not result["description"]):
+        for m_push in re.finditer(
+            r'self\.__next_f\.push\(\[\s*\d+\s*,\s*("(?:\\.|[^"\\])*")\s*\]\)',
+            html_text,
+        ):
+            try:
+                chunk = json.loads(m_push.group(1))
+            except Exception:
+                continue
+            if '"photos"' in chunk:
+                for m_p in re.finditer(r'"photos"\s*:\s*\[', chunk):
+                    arr_str = _extract_balanced_json_at(chunk, m_p.end() - 1, "[", "]")
+                    if arr_str:
+                        try:
+                            arr = json.loads(arr_str)
+                            if isinstance(arr, list):
+                                extracted = _extract_photos_from_photo_list(arr)
+                                if len(extracted) > len(result["photo_urls"]):
+                                    result["photo_urls"] = extracted
+                        except Exception:
+                            pass
+            if '"description"' in chunk and not result["description"]:
+                for m_d in re.finditer(r'"description"\s*:\s*("(?:\\.|[^"\\])*")', chunk):
+                    try:
+                        cand_desc = json.loads(m_d.group(1)).strip()
+                    except Exception:
+                        continue
+                    if cand_desc and len(cand_desc) > len(result["description"]):
+                        result["description"] = cand_desc
+
+    # 3. JSON-LD (application/ld+json)
+    if len(result["photo_urls"]) < 2 or not result["description"]:
+        for m_ld in re.finditer(
+            r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>([\s\S]*?)</script>',
+            html_text,
+            re.IGNORECASE,
+        ):
+            try:
+                ld_obj = json.loads(m_ld.group(1).strip())
+            except Exception:
+                continue
+            nodes = ld_obj if isinstance(ld_obj, list) else [ld_obj]
+            for node in nodes:
+                if not isinstance(node, dict):
+                    continue
+                if node.get("@type") in ("Product", "Offer") or "image" in node:
+                    imgs = node.get("image")
+                    if isinstance(imgs, str):
+                        imgs = [imgs]
+                    if isinstance(imgs, list):
+                        extracted = _extract_photos_from_photo_list(imgs)
+                        if len(extracted) > len(result["photo_urls"]):
+                            result["photo_urls"] = extracted
+                    desc = str(node.get("description") or "").strip()
+                    if desc and len(desc) > len(result["description"]):
+                        result["description"] = html.unescape(desc)
+                    if not result["title"] and node.get("name"):
+                        result["title"] = html.unescape(str(node["name"]).strip())
+
+    # 4. Fallback HTML da galeria principal (apenas item-photo-* / og:image — ignora recomendados)
+    if len(result["photo_urls"]) < 2:
+        gallery_urls: list[str] = []
+        for m_gp in re.finditer(
+            r'data-testid=["\']item-photo-\d+["\'][\s\S]{0,600}?(https://images\d*\.vinted\.net/[^"\'\s<>]+)',
+            html_text,
+            re.IGNORECASE,
+        ):
+            gallery_urls.append(html.unescape(m_gp.group(1)))
+        if not gallery_urls:
+            for m_og in re.finditer(
+                r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+                html_text,
+                re.IGNORECASE,
+            ):
+                gallery_urls.append(html.unescape(m_og.group(1)))
+        extracted = deduplicate_photo_urls(gallery_urls)
+        if len(extracted) > len(result["photo_urls"]):
+            result["photo_urls"] = extracted
+
+    if not result["description"]:
+        for meta_pat in (
+            r'<meta[^>]+property=["\']og:description["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)["\']',
+        ):
+            m_meta = re.search(meta_pat, html_text, re.IGNORECASE)
+            if m_meta:
+                cand = html.unescape(m_meta.group(1)).strip()
+                if cand:
+                    result["description"] = cand
+                    break
+
+    return result
+
+
+def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
+    """
+    Enriquece um candidato prestes a ser auditado pela IA com:
+    - Múltiplas fotografias do anúncio (foto 1, 2, 3 e última foto, até MAX_AUDIT_PHOTOS)
+    - Descrição completa do vendedor (sem truncar)
+    Usa pedido direto ($0 via curl_cffi) e só usa proxies gratuitos se ENRICH_ITEM_VIA_PROXY=true.
+    Em caso de falha, mantém intacta a foto de capa já recolhida (fallback seguro).
+    """
+    global _DIRECT_DETAIL_BLOCKED
+
+    existing_urls = deduplicate_photo_urls(
+        list(item.get("photo_urls") or [])
+        + ([item["cover_url"]] if item.get("cover_url") else [])
+    )
+    has_enough_photos = len(existing_urls) >= min(3, MAX_AUDIT_PHOTOS)
+    has_desc = bool((item.get("description") or "").strip())
+
+    if not ENRICH_ITEM_DETAILS or not item.get("url") or (has_enough_photos and has_desc):
+        selected = select_audit_photo_urls(existing_urls, max_photos=MAX_AUDIT_PHOTOS)
+        item["photo_urls"] = selected
+        item["total_photos_found"] = len(existing_urls)
+        item["included_last_photo"] = len(existing_urls) > 3 and len(selected) >= 4
+        if selected and not item.get("cover_url"):
+            item["cover_url"] = selected[0]
+        return item
+
+    html_text = ""
+    url = item["url"]
+
+    # Camada A ($0): GET direto à página do anúncio com impersonation Chrome
+    if not _DIRECT_DETAIL_BLOCKED:
+        try:
+            sess = _init_direct_session()
+            resp = sess.get(url, timeout=18)
+            if resp.status_code in (403, 429):
+                _DIRECT_DETAIL_BLOCKED = True
+                log.info(
+                    "  [Detalhe Direto $0] Bloqueado (HTTP %d); a manter dados do catálogo nesta corrida.",
+                    resp.status_code,
+                )
+            elif resp.ok and len(resp.text) > 1000:
+                html_text = resp.text
+        except Exception as exc:
+            log.debug("  [Detalhe Direto $0] Falha em #%s: %s", item.get("vinted_id"), str(exc)[:100])
+
+    # Camada B (Opcional — desativada por defeito para poupar quota mensal de proxies)
+    if not html_text and ENRICH_ITEM_VIA_PROXY:
+        for pname, fn in (
+            ("zenrows", _call_zenrows if ZENROWS_API_KEY and "zenrows" not in _EXHAUSTED_FREE_SCRAPERS else None),
+            ("scrapingant", _call_scrapingant if SCRAPINGANT_API_KEY and "scrapingant" not in _EXHAUSTED_FREE_SCRAPERS else None),
+            ("scrapedo", _call_scrapedo if SCRAPEDO_API_KEY and "scrapedo" not in _EXHAUSTED_FREE_SCRAPERS else None),
+        ):
+            if fn is None:
+                continue
+            try:
+                html_text = fn(url)
+                if html_text:
+                    break
+            except Exception as exc:
+                log.debug("  [Detalhe %s] Falha em #%s: %s", pname, item.get("vinted_id"), str(exc)[:100])
+
+    all_urls = list(existing_urls)
+    if html_text:
+        details = parse_vinted_item_html(html_text, vinted_id=str(item.get("vinted_id") or ""))
+        if details["photo_urls"]:
+            all_urls = deduplicate_photo_urls(details["photo_urls"] + existing_urls)
+        if details["description"] and len(details["description"]) > len(item.get("description") or ""):
+            item["description"] = details["description"]
+        for field in ("brand", "size", "condition"):
+            if not item.get(field) and details.get(field):
+                item[field] = details[field]
+
+    selected = select_audit_photo_urls(all_urls, max_photos=MAX_AUDIT_PHOTOS)
+    item["photo_urls"] = selected
+    item["total_photos_found"] = len(all_urls)
+    item["included_last_photo"] = len(all_urls) > 3 and len(selected) >= 4
+    if selected and not item.get("cover_url"):
+        item["cover_url"] = selected[0]
+
+    log.info(
+        "  [Detalhe #%s] fotos encontradas: %d -> selecionadas: %d%s | descrição: %d chars",
+        item.get("vinted_id"),
+        len(all_urls),
+        len(selected),
+        " (inclui última/etiqueta)" if item["included_last_photo"] else "",
+        len(item.get("description") or ""),
+    )
+    return item
+
+
 # =============================================================================
 # 6. AUDITORIA VISUAL CÉTICA & RIGOROSA (VISÃO OBRIGATÓRIA PARA APROVAR)
 # =============================================================================
@@ -1280,9 +1665,9 @@ def download_jpeg(url: str) -> bytes | None:
         r.raise_for_status()
         with Image.open(io.BytesIO(r.content)) as img:
             rgb = img.convert("RGB")
-            rgb.thumbnail((900, 900))
+            rgb.thumbnail((AUDIT_IMAGE_MAX_DIM, AUDIT_IMAGE_MAX_DIM))
             out = io.BytesIO()
-            rgb.save(out, format="JPEG", quality=84, optimize=True)
+            rgb.save(out, format="JPEG", quality=AUDIT_IMAGE_QUALITY, optimize=True)
             return out.getvalue()
     except Exception as exc:
         log.debug("Falha ao descarregar imagem %s: %s", url[:60], exc)
@@ -1290,9 +1675,10 @@ def download_jpeg(url: str) -> bytes | None:
 
 
 def download_item_photos(item: dict[str, Any]) -> list[bytes]:
-    urls = item.get("photo_urls") or ([item["cover_url"]] if item.get("cover_url") else [])
+    raw_urls = item.get("photo_urls") or ([item["cover_url"]] if item.get("cover_url") else [])
+    urls = select_audit_photo_urls(raw_urls, max_photos=MAX_AUDIT_PHOTOS)
     imgs: list[bytes] = []
-    for u in urls[:2]:
+    for u in urls:
         b = download_jpeg(u)
         if b:
             imgs.append(b)
@@ -1352,13 +1738,14 @@ def discover_gemini_models() -> list[str]:
     return _GEMINI_MODELS_CACHE
 
 
-def call_gemini(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool]:
+def call_gemini(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool, int]:
     available = [m for m in discover_gemini_models() if m not in _EXHAUSTED_GEMINI_MODELS]
     if not available:
         raise RuntimeError("Todos os modelos Gemini atingiram quota (429) nesta execução.")
 
+    selected_photos = photos_bytes[:MAX_AUDIT_PHOTOS]
     parts: list[dict[str, Any]] = [{"text": user_prompt}]
-    for pb in photos_bytes[:2]:
+    for pb in selected_photos:
         parts.append(
             {
                 "inline_data": {
@@ -1378,9 +1765,12 @@ def call_gemini(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool]
                 json={
                     "systemInstruction": {"parts": [{"text": AUDITOR_SYSTEM_PROMPT}]},
                     "contents": [{"parts": parts}],
-                    "generationConfig": {"temperature": 0.15, "responseMimeType": "application/json"},
+                    "generationConfig": {
+                        "temperature": AI_TEMPERATURE,
+                        "responseMimeType": "application/json",
+                    },
                 },
-                timeout=40,
+                timeout=50,
             )
             if resp.status_code == 429:
                 _EXHAUSTED_GEMINI_MODELS.add(model)
@@ -1394,7 +1784,7 @@ def call_gemini(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool]
             if QUOTA:
                 QUOTA.record_ai("gemini", model, ok=True, tokens=tokens)
             text = "".join(p.get("text", "") for p in body["candidates"][0]["content"]["parts"])
-            return text, bool(photos_bytes)
+            return text, bool(selected_photos), len(selected_photos)
         except Exception as exc:
             last_exc = exc
             if QUOTA:
@@ -1417,7 +1807,7 @@ def get_groq_models() -> list[str]:
     return _GROQ_MODELS_CACHE
 
 
-def call_groq_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool]:
+def call_groq_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool, int]:
     if not photos_bytes:
         raise RuntimeError("Sem fotografia para auditoria visual na Groq.")
 
@@ -1432,8 +1822,9 @@ def call_groq_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, 
     v_models.sort(reverse=True)
     model = v_models[0]
 
+    selected_photos = photos_bytes[:MAX_AUDIT_PHOTOS]
     user_content: list[dict[str, Any]] = [{"type": "text", "text": user_prompt}]
-    for pb in photos_bytes[:2]:
+    for pb in selected_photos:
         b64 = base64.b64encode(pb).decode("ascii")
         user_content.append(
             {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}
@@ -1444,13 +1835,13 @@ def call_groq_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, 
         headers={"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"},
         json={
             "model": model,
-            "temperature": 0.15,
+            "temperature": AI_TEMPERATURE,
             "messages": [
                 {"role": "system", "content": AUDITOR_SYSTEM_PROMPT},
                 {"role": "user", "content": user_content},
             ],
         },
-        timeout=45,
+        timeout=55,
     )
     rpd_rem = _parse_int_header(r.headers, "x-ratelimit-remaining-requests")
     rpd_lim = _parse_int_header(r.headers, "x-ratelimit-limit-requests")
@@ -1467,74 +1858,114 @@ def call_groq_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, 
     tokens = int((data.get("usage") or {}).get("total_tokens") or 0)
     if QUOTA:
         QUOTA.record_ai("groq", model, ok=True, tokens=tokens, rpd_remaining=rpd_rem, rpd_limit=rpd_lim)
-    return data["choices"][0]["message"]["content"], True
+    return data["choices"][0]["message"]["content"], True, len(selected_photos)
 
 
-def call_openrouter_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool]:
+def call_openrouter_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool, int]:
     if not photos_bytes:
         raise RuntimeError("Sem fotografia para auditoria visual no OpenRouter.")
 
     model = "openrouter/free"
-    user_content: list[dict[str, Any]] = [{"type": "text", "text": user_prompt}]
-    for pb in photos_bytes[:1]:
-        b64 = base64.b64encode(pb).decode("ascii")
-        user_content.append(
-            {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}
+    selected_photos = photos_bytes[:MAX_AUDIT_PHOTOS]
+    attempts = [selected_photos]
+    if len(selected_photos) > 1:
+        attempts.append(selected_photos[:1])
+
+    last_resp = None
+    for batch in attempts:
+        prompt_text = user_prompt
+        if len(batch) != len(selected_photos):
+            prompt_text = re.sub(
+                r"Fotos enviadas: \d+.*",
+                f"Fotos enviadas: {len(batch)}",
+                user_prompt,
+            )
+        user_content: list[dict[str, Any]] = [{"type": "text", "text": prompt_text}]
+        for pb in batch:
+            b64 = base64.b64encode(pb).decode("ascii")
+            user_content.append(
+                {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}
+            )
+
+        r = requests.post(
+            "https://openrouter.ai/api/v1/chat/completions",
+            headers={"Authorization": f"Bearer {OPENROUTER_API_KEY}", "Content-Type": "application/json"},
+            json={
+                "model": model,
+                "temperature": AI_TEMPERATURE,
+                "messages": [
+                    {"role": "system", "content": AUDITOR_SYSTEM_PROMPT},
+                    {"role": "user", "content": user_content},
+                ],
+            },
+            timeout=55,
         )
+        last_resp = r
+        if r.status_code == 400 and len(batch) > 1:
+            log.warning("OpenRouter recusou %d fotos (HTTP 400); a tentar fallback com 1 foto.", len(batch))
+            continue
+        if r.status_code == 429:
+            if QUOTA:
+                QUOTA.record_ai("openrouter", model, ok=False, is_429=True)
+            r.raise_for_status()
+        if not r.ok:
+            if QUOTA:
+                QUOTA.record_ai("openrouter", model, ok=False)
+            r.raise_for_status()
 
-    r = requests.post(
-        "https://openrouter.ai/api/v1/chat/completions",
-        headers={"Authorization": f"Bearer {OPENROUTER_API_KEY}", "Content-Type": "application/json"},
-        json={
-            "model": model,
-            "temperature": 0.15,
-            "messages": [
-                {"role": "system", "content": AUDITOR_SYSTEM_PROMPT},
-                {"role": "user", "content": user_content},
-            ],
-        },
-        timeout=45,
-    )
-    if r.status_code == 429:
+        data = r.json()
+        tokens = int((data.get("usage") or {}).get("total_tokens") or 0)
         if QUOTA:
-            QUOTA.record_ai("openrouter", model, ok=False, is_429=True)
-        r.raise_for_status()
-    if not r.ok:
-        if QUOTA:
-            QUOTA.record_ai("openrouter", model, ok=False)
-        r.raise_for_status()
+            QUOTA.record_ai("openrouter", model, ok=True, tokens=tokens)
+        return data["choices"][0]["message"]["content"], True, len(batch)
 
-    data = r.json()
-    tokens = int((data.get("usage") or {}).get("total_tokens") or 0)
-    if QUOTA:
-        QUOTA.record_ai("openrouter", model, ok=True, tokens=tokens)
-    return data["choices"][0]["message"]["content"], True
+    assert last_resp is not None
+    last_resp.raise_for_status()
+    raise RuntimeError("OpenRouter falhou sem resposta válida.")
 
 
 def build_item_audit_prompt(watch: dict[str, Any], item: dict[str, Any], num_photos: int) -> str:
-    landed = calculate_landed_cost(float(item["price"]))
+    price = float(item["price"])
+    landed = calculate_landed_cost(price)
     ref = float(watch.get("market_ref_price") or 0)
-    desc_text = (item.get("description") or "").strip() or "(não extraída na grelha de pesquisa da Vinted)"
+    ref_line = (
+        f"~{ref:.2f} € (valida também face ao preço real de retalho em campanha na Amazon.es / About You)"
+        if ref > 0
+        else "(não definido — valida face ao preço real de retalho em campanha)"
+    )
+    desc_text = (item.get("description") or "").strip() or "(sem descrição disponível no anúncio)"
+    total_found = int(item.get("total_photos_found") or num_photos)
+    if num_photos >= 4 and item.get("included_last_photo") and total_found > 3:
+        photos_detail = f"{num_photos} (fotos 1, 2, 3 e última foto de {total_found} no anúncio)"
+    elif total_found > num_photos:
+        photos_detail = f"{num_photos} (de {total_found} no anúncio)"
+    else:
+        photos_detail = str(num_photos)
 
     return (
         f"Audita este anúncio da Vinted seguindo rigorosamente todas as regras do sistema.\n\n"
         f"Missão ativa: {watch['name']}\n"
         f"Notas específicas da missão: {watch.get('style_notes', 'Nenhuma adicional.')}\n\n"
-        f"Metadados do anúncio:\n"
-        f"- Título: {item['title']}\n"
-        f"- Marca declarada: {item.get('brand') or '(não indicada)'}\n"
-        f"- Tamanho declarado: {item.get('size') or '(não indicado)'}\n"
-        f"- Estado declarado pelo vendedor: {item.get('condition') or '(não indicado)'}\n"
-        f"- Preço anunciado: {item['price']:.2f} €\n"
+        f"Metadados completos do anúncio:\n"
+        f"- Título completo: {item['title']}\n"
+        f"- Marca: {item.get('brand') or '(não indicada)'}\n"
+        f"- Tamanho listado: {item.get('size') or '(não indicado)'}\n"
+        f"- Estado declarado: {item.get('condition') or '(não indicado)'}\n"
+        f"- Preço anunciado: {price:.2f} €\n"
         f"- Preço total estimado à porta (c/ proteção + portes): ~{landed:.2f} €\n"
-        f"- Referência de mercado configurada na missão: ~{ref:.0f} € (valida também face ao preço real de retalho em campanha na Amazon.es / About You)\n"
-        f"- Descrição: {desc_text[:400]}\n"
-        f"- Fotografias anexadas: {num_photos}\n\n"
-        "Aplica o critério cético: a fotografia prevalece sobre o texto. Devolve apenas o JSON obrigatório."
+        f"- Preço de referência: {ref_line}\n"
+        f"- Fotos enviadas: {photos_detail}\n"
+        f"- Descrição completa do vendedor:\n{desc_text}\n\n"
+        "Aplica o critério cético e conservador: verifica primeiro se há fotos de IA/Virtual Try-On, sinais de encolhimento na descrição ou desgaste nas fotos reais. Devolve apenas o JSON obrigatório."
     )
 
 
-def _format_audit(parsed: dict[str, Any], source: str, used_vision: bool) -> dict[str, Any]:
+def _format_audit(
+    parsed: dict[str, Any],
+    source: str,
+    used_vision: bool,
+    photos_analyzed: int = 0,
+) -> dict[str, Any]:
     try:
         score = max(1, min(10, int(parsed.get("score") or 1)))
     except (ValueError, TypeError):
@@ -1542,10 +1973,10 @@ def _format_audit(parsed: dict[str, Any], source: str, used_vision: bool) -> dic
 
     approved = bool(parsed.get("approved"))
 
-    if not used_vision:
+    if not used_vision or photos_analyzed <= 0:
         score = min(score, 5)
         approved = False
-    if score < 7:
+    if score < MIN_AI_SCORE:
         approved = False
 
     verdict = str(parsed.get("verdict") or "").strip()[:320]
@@ -1557,6 +1988,7 @@ def _format_audit(parsed: dict[str, Any], source: str, used_vision: bool) -> dic
         "fit_note": fit_note,
         "source": source,
         "used_vision": used_vision,
+        "photos_analyzed": photos_analyzed,
     }
 
 
@@ -1571,34 +2003,35 @@ def audit_deal_with_ai(
             "fit_note": "Rejeitado automaticamente — foto obrigatória para validar estado e corte.",
             "source": "regras",
             "used_vision": False,
+            "photos_analyzed": 0,
         }
 
     user_prompt = build_item_audit_prompt(watch, item, len(photos_bytes))
 
     if GEMINI_API_KEY:
         try:
-            raw, used_vis = call_gemini(user_prompt, photos_bytes)
+            raw, used_vis, n_sent = call_gemini(user_prompt, photos_bytes)
             parsed = extract_json_payload(raw)
             if isinstance(parsed, dict) and "approved" in parsed:
-                return _format_audit(parsed, "gemini", used_vis)
+                return _format_audit(parsed, "gemini", used_vis, photos_analyzed=n_sent)
         except Exception as exc:
             log.warning("IA 'gemini' falhou em #%s: %s", item["vinted_id"], exc)
 
     if GROQ_API_KEY:
         try:
-            raw, used_vis = call_groq_vision(user_prompt, photos_bytes)
+            raw, used_vis, n_sent = call_groq_vision(user_prompt, photos_bytes)
             parsed = extract_json_payload(raw)
             if isinstance(parsed, dict) and "approved" in parsed:
-                return _format_audit(parsed, "groq", used_vis)
+                return _format_audit(parsed, "groq", used_vis, photos_analyzed=n_sent)
         except Exception as exc:
             log.warning("IA 'groq' (visão) falhou em #%s: %s", item["vinted_id"], exc)
 
     if OPENROUTER_API_KEY:
         try:
-            raw, used_vis = call_openrouter_vision(user_prompt, photos_bytes)
+            raw, used_vis, n_sent = call_openrouter_vision(user_prompt, photos_bytes)
             parsed = extract_json_payload(raw)
             if isinstance(parsed, dict) and "approved" in parsed:
-                return _format_audit(parsed, "openrouter", used_vis)
+                return _format_audit(parsed, "openrouter", used_vis, photos_analyzed=n_sent)
         except Exception as exc:
             log.warning("IA 'openrouter' (visão) falhou em #%s: %s", item["vinted_id"], exc)
 
@@ -1609,6 +2042,7 @@ def audit_deal_with_ai(
         "fit_note": "Rejeitado por evidência insuficiente — não aprovar sem validação visual da foto.",
         "source": "fallback",
         "used_vision": False,
+        "photos_analyzed": 0,
     }
 
 
@@ -1806,16 +2240,20 @@ def main() -> None:
             if ai_audits_used > 0 and AI_PACE_SECONDS > 0:
                 time.sleep(AI_PACE_SECONDS)
 
+            item = enrich_item_details(item)
             photos_bytes = download_item_photos(item)
             audit = audit_deal_with_ai(watch, item, photos_bytes)
             ai_audits_used += 1
             watch_audits += 1
 
             disc = calculate_discount_pct(price, ref)
+            n_fotos = int(audit.get("photos_analyzed") or 0)
+            foto_str = f" · {n_fotos} foto" if n_fotos == 1 else f" · {n_fotos} fotos"
             log.info(
-                "  [IA %s%s] #%s %r (%.2f € | -%.0f%%) -> approved=%s score=%d | %s",
+                "  [IA %s%s%s] #%s %r (%.2f € | -%.0f%%) -> approved=%s score=%d | %s",
                 audit["source"],
                 "+visão" if audit["used_vision"] else "",
+                foto_str if n_fotos > 0 else "",
                 vid,
                 item["title"][:40],
                 price,
