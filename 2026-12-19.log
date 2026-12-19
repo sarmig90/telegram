@@ -6326,3 +6326,35 @@
 20:01:09 | INFO | [Descontos AINANAS] Sem novas publicações.
 20:01:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 20:01:09 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-19 20:05:33 WET (#50533584318) =====
+20:05:33 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:05:33 | INFO | [Dezcontos.pt] Ignorado (cooldown alerta asin:B0HJB6SQS3): bilbiamtengarsada/289859
+20:05:34 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289860 (ASIN=B09W649GFV, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:05:37 | INFO | Pesquisa web [tinysearch] 'Rilastil Sun System Water Touch SPF50 Protetor solar facial de preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [863 hoje, 6339 mês]
+20:05:41 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.82 EUR vs mediana 19.9 EUR, -61%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:05:41 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289861 (ASIN=B009AZFSV2, modelo=gemini-3.1-flash-lite)...
+20:05:47 | INFO | Pesquisa web [tinysearch] 'Michael Kors Bradshaw Relógio cronógrafo de quartzo com bracelete em preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [864 hoje, 6340 mês]
+20:05:55 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (150.95 EUR vs mediana 207.4 EUR, -27%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:05:55 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/289861): bilbiamtengarsada/289862
+20:05:56 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/289861): bilbiamtengarsada/289863
+20:05:56 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:05:56 | INFO | [PortugalGeek] Sem novas publicações.
+20:05:56 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:05:56 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:05:57 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:05:57 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90922
+20:05:59 | INFO | Pesquisa reviews [tinysearch] 'Rilastil Sun System Water Touch SPF50+ review pros cons problemas' -> 10 resultado(s) [865 hoje, 6341 mês]
+20:06:01 | INFO | Pesquisa reviews [tinysearch] 'Michael Kors Bradshaw MK5739 (ou variante MK5722 review pros cons problemas' -> 10 resultado(s) [866 hoje, 6342 mês]
+20:06:01 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+20:06:01 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:06:01 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:06:01 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:06:01 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+20:06:01 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+20:06:01 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+20:06:36 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+20:06:36 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+20:06:38 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+20:06:47 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (11/200 hoje)): Rilastil Sun System Water Touch SPF50+, 50 ml (-61% / 12.08 EUR)
+20:06:47 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Michael Kors Bradshaw MK5739 (ou variante MK5722), 1 unidade — Desconto real de 27% face a 207,40 EUR em retalhistas independentes, mas abaixo do limiar de 30% e sem mínimo histórico comprovado na evidência. Valor de compra baixo por ser fashion watch de quartzo com problemas documentados (desbotamento, riscos, falhas de funcionamento), pelo que não é imperdível. [Bloqueado Python: relação qualidade/preço baixa — Michael Kors é marca de moda que licencia relógios de quartzo; mesmo com desconto, o preço promocional não oferece boa relação qualidade/preço face a alternativas relojoeiras dedicadas.]
