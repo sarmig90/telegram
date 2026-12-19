@@ -2,9 +2,10 @@ name: Vinted Deals Radar
 
 on:
   schedule:
-    # 4 corridas/dia (UTC): almoço (12h), fim de tarde (16h), pico pós-trabalho (19h) e noite + resumo quotas (22h)
-    # Cascata: Direto $0 -> Unblockers gratuitos (ZenRows/ScrapingAnt/Scrape.do) -> Apify (rotativo com teto diário)
-    - cron: "0 12,16,19,22 * * *"
+    # 7 corridas/dia (UTC) ao minuto :17 (fora do pico :00): de 2 em 2h das 10h17 às 22h17
+    # 2 marcas por corrida (alternando Ralph Lauren + Gant <-> Tommy Hilfiger + Uniqlo via cursor persistente)
+    # A corrida das 22h17 UTC envia automaticamente o resumo diário consolidado de quotas API
+    - cron: "17 10,12,14,16,18,20,22 * * *"
   workflow_dispatch:
     inputs:
       scraper_mode:
@@ -74,6 +75,9 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           APIFY_ACTOR_ID: ${{ vars.APIFY_ACTOR_ID }}
+          MAX_WATCHES_PER_RUN: "2"
+          MAX_FREE_PROXY_CALLS_PER_RUN: "2"
+          MAX_APIFY_CALLS_PER_RUN: "2"
           SCRAPER_MODE: ${{ github.event.inputs.scraper_mode || 'auto' }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           IGNORE_SEEN: ${{ github.event.inputs.ignore_seen || 'false' }}
