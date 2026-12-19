@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90822",
-    "descontosAinanas/182938",
-    "descontosAinanas/182939",
     "descontosAinanas/182940",
     "chollometro/90823",
     "descontosAinanas/182941",
@@ -2005,13 +2002,12 @@
     "descontosAinanas/183453",
     "descontosAinanas/183454",
     "descontosAinanas/183455",
-    "chollometro/90917"
+    "chollometro/90917",
+    "descontosAinanas/183456",
+    "descontosAinanas/183457",
+    "chollometro/90918"
   ],
   "alerted_items": {
-    "asin:B0D4F9XHW4": {
-      "ts": 1797615674,
-      "price": 13.91
-    },
     "asin:B0FT35RL8C": {
       "ts": 1797616574,
       "price": 36.58
@@ -2873,10 +2869,6 @@
     "asin:B08YNHJMS7": {
       "ts": 1797665746,
       "price": 34.94
-    },
-    "asin:B0D4F9XHW4": {
-      "ts": 1797615664,
-      "price": 13.91
     },
     "asin:B0HDS8L3WV": {
       "ts": 1797615950,
@@ -5673,31 +5665,13 @@
     "asin:B0771G89DF": {
       "ts": 1797700250,
       "price": 79.51
+    },
+    "asin:B0DSFL5SKS": {
+      "ts": 1797702356,
+      "price": 6.59
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "legami",
-        "garrafa",
-        "agua",
-        "infantil",
-        "hot",
-        "cold",
-        "bff",
-        "tiger",
-        "dupla",
-        "camada",
-        "aco",
-        "inoxidavel"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 7.29,
-      "ts": 1797631553.167715,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305768"
-    },
     {
       "tokens": [
         "wacom",
@@ -15609,6 +15583,22 @@
       "ts": 1797699947.7615898,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183452"
+    },
+    {
+      "tokens": [
+        "pulseira",
+        "suonie",
+        "inicial",
+        "coracao",
+        "ajustavel",
+        "unissexo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 6.59,
+      "ts": 1797702356.449675,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183457"
     }
   ],
   "pending_verify": {},
@@ -15771,23 +15761,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "columbia",
-        "corta-vento",
-        "challenger",
-        "ii",
-        "unissexo",
-        "crianca"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 13.91,
-      "ts": 1797615674.107757,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183263",
-      "produto": "Columbia, Corta-vento Challenger II unissexo para criança (1 unidade)"
-    },
     {
       "tokens": [
         "adidas",
@@ -20025,7 +19998,7 @@
       "2026-12-16": 690,
       "2026-12-17": 687,
       "2026-12-18": 782,
-      "2026-12-19": 712
+      "2026-12-19": 713
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -30991,24 +30964,18 @@
         "p": 7.5,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DSFL5SKS": [
+      {
+        "ts": 1797702356,
+        "p": 6.59,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797695169,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306056",
-      "produto": "Gima - Conjunto de 4 talheres Easy Grip (ref. 28921)",
-      "promo": 21.41,
-      "market": 26.99,
-      "disc": 21,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O desconto real face ao único retalhista independente encontrado (26,99 €) é de cerca de 21%, não atingindo os 30% exigidos e existindo apenas uma fonte extern…",
-      "url": "https://portugalgeek.com/iRRtYC"
-    },
     {
       "ts": 1797695224,
       "channel": "PortugalGeek",
@@ -31190,6 +31157,19 @@
       "stage": "2.ª auditoria",
       "reason": "A referência do Continente (12,99€) corresponde a um pack de 2 figuras (Rubble e Sr. Porter), não ao pack de 3 figuras (Rubble, Sr. Porter e Doninha) anunciado…",
       "url": "https://www.amazon.es/dp/B0DTKFHX72"
+    },
+    {
+      "ts": 1797702356,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183457",
+      "produto": "Suonie Pulseira com inicial E e coração ajustável unissexo",
+      "promo": 6.59,
+      "market": 12.19,
+      "disc": 46,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do desconto anunciado de 46%, faltam dados de retalhistas independentes suficientes na evidência web para confirmar o preço de mercado habitual.",
+      "url": "https://www.amazon.es/dp/B0DSFL5SKS"
     }
   ],
   "stage1_usage": {
@@ -31596,7 +31576,8 @@
       1797695770.3336906,
       1797695794.3051252,
       1797697545.52496,
-      1797699947.7615442
+      1797699947.7615442,
+      1797702356.449621
     ],
     "gemini-3.1-flash-lite": [
       1797671508.0255277,
@@ -31680,8 +31661,8 @@
         "published": 23
       },
       "2026-12-19": {
-        "seen": 115,
-        "evaluated": 61,
+        "seen": 117,
+        "evaluated": 62,
         "published": 19
       }
     },
@@ -31707,7 +31688,7 @@
         "published": 3
       },
       "2026-12-19": {
-        "seen": 21,
+        "seen": 22,
         "evaluated": 2,
         "published": 1
       }
