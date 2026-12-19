@@ -3168,3 +3168,26 @@
 11:55:49 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B07RY9L8SY): descontosAinanas/183419
 11:55:50 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:55:50 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-19 12:01:04 WET (#50484746328) =====
+12:01:04 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:01:04 | INFO | [Dezcontos.pt] Sem novas publicações.
+12:01:04 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:01:04 | INFO | [PortugalGeek] Sem novas publicações.
+12:01:05 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:01:05 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B071K33QN8): descontosAinanas/183420
+12:01:05 | INFO | [Descontos AINANAS] Cooldown alerta levantado por baixa de preço (asin:B07TXV26WD: 11.37 -> 1.27 EUR): descontosAinanas/183421
+12:01:05 | INFO | [Descontos AINANAS] Cooldown avaliação levantado por baixa de preço (asin:B07TXV26WD: 11.37 -> 1.27 EUR): descontosAinanas/183421
+12:01:05 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183421 (ASIN=B07TXV26WD, modelo=gemini-3.5-flash-lite)...
+12:01:10 | INFO | Pesquisa web [tinysearch] 'Creme hidratante Mizon Collagen Power Lifting 75ml com de colagénio preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [415 hoje, 5891 mês]
+12:01:13 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (11.37 EUR vs mediana 22.95 EUR, -50%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:01:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:01:14 | INFO | [Chollometro] Sem novas publicações.
+12:01:15 | INFO | Pesquisa reviews [tinysearch] 'Mizon Collagen Power Lifting Cream review pros cons problemas' -> 10 resultado(s) [416 hoje, 5892 mês]
+12:01:15 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+12:01:15 | INFO | A executar 2.ª auditoria em lote (1 item(ns)) com gemini-4-hydrogen (thinking=LOW)...
+12:01:27 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+12:01:27 | INFO | A executar 2.ª auditoria em lote (1 item(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:02:11 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+12:02:11 | INFO | A executar 2.ª auditoria em lote (1 item(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:02:50 | INFO | [Descontos AINANAS] Ignorado antes do Telegram (duplicado de chave asin:B07TXV26WD): Mizon Collagen Power Lifting Cream 75ml
