@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182982",
     "bilbiamtengarsada/289076",
     "bilbiamtengarsada/289077",
     "bilbiamtengarsada/289078",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/183497",
     "descontosAinanas/183498",
     "descontosAinanas/183499",
-    "chollometro/90924"
+    "chollometro/90924",
+    "descontosAinanas/183500"
   ],
   "alerted_items": {
     "asin:B013BTPZ6K": {
@@ -5637,26 +5637,13 @@
     "url:chollometro.com/ofertas/tcl-60-ultra-5g-smartphone-negro-72-fhd-120hz-nxtpaper-40-12-gb-512-gb-2123675": {
       "ts": 1797715448,
       "price": 349.0
+    },
+    "asin:B0FL9RWKPH": {
+      "ts": 1797715557,
+      "price": 115.88
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "finish",
-        "ultimate",
-        "infinity",
-        "shine",
-        "pastilhas",
-        "limao",
-        "80"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 13.72,
-      "ts": 1797669186.1609669,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305847"
-    },
     {
       "tokens": [
         "cecotec",
@@ -15571,6 +15558,27 @@
       "ts": 1797715274.9742754,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183499"
+    },
+    {
+      "tokens": [
+        "tablet",
+        "alexa",
+        "4gb",
+        "ram",
+        "64gb",
+        "armazenamento",
+        "google",
+        "play"
+      ],
+      "codes": [
+        "4gb",
+        "64gb"
+      ],
+      "strong_codes": [],
+      "price": 115.88,
+      "ts": 1797715557.3370204,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183500"
     }
   ],
   "pending_verify": {},
@@ -20350,7 +20358,7 @@
       "2026-12-16": 690,
       "2026-12-17": 687,
       "2026-12-18": 782,
-      "2026-12-19": 903
+      "2026-12-19": 904
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20381,7 +20389,7 @@
       "2026-12-16": 376,
       "2026-12-17": 322,
       "2026-12-18": 364,
-      "2026-12-19": 435
+      "2026-12-19": 438
     },
     "vinted": {
       "2026-12-13": 6,
@@ -31296,24 +31304,18 @@
         "p": 8.45,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FL9RWKPH": [
+      {
+        "ts": 1797715557,
+        "p": 115.88,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797710467,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289856",
-      "produto": "Gillette Venus ComfortGlide Breeze, máquina de barbear com 4 recargas",
-      "promo": 11.0,
-      "market": 14.99,
-      "disc": 27,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o preço seja competitivo, não atinge o limiar de 30% de desconto real face à média de mercado, nem constitui um mínimo histórico absoluto comparado com…",
-      "url": "https://www.amazon.es/dp/B0DWNFTRM6"
-    },
     {
       "ts": 1797710807,
       "channel": "Dezcontos.pt",
@@ -31495,6 +31497,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "A marca GIISSMO não possui presença comercial em retalhistas independentes na evidência, sendo tratada como marca genérica. A comparação foi feita com um model…",
       "url": "https://www.amazon.es/dp/B09FSN98RC"
+    },
+    {
+      "ts": 1797715560,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183500",
+      "produto": "Amazon Alexa Tablet 8 (8.7″, 4GB RAM, 64GB)",
+      "promo": 115.88,
+      "market": 126.5,
+      "disc": 8,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "Embora o desconto real face ao preço de mercado habitual (139€) seja de 17%, o valor de 115,88€ posiciona-se no patamar mais baixo encontrado no mercado, torna…",
+      "url": "https://www.amazon.es/dp/B0FL9RWKPH"
     }
   ],
   "stage1_usage": {
@@ -32032,7 +32047,8 @@
       1797714072.7049532,
       1797714650.065614,
       1797715262.828851,
-      1797715274.9742262
+      1797715274.9742262,
+      1797715557.336991
     ],
     "gemma-4-31b-it": []
   },
@@ -32097,8 +32113,8 @@
         "published": 23
       },
       "2026-12-19": {
-        "seen": 159,
-        "evaluated": 83,
+        "seen": 160,
+        "evaluated": 84,
         "published": 24
       }
     },
