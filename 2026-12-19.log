@@ -6756,3 +6756,35 @@
 21:30:54 | INFO | [Descontos AINANAS] Sem novas publicações.
 21:30:54 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:30:54 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-19 21:35:32 WET (#50542654288) =====
+21:35:32 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:35:32 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:35:33 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:35:33 | INFO | [PortugalGeek] A avaliar portugalgeek/306092 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+21:35:51 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [441/900 hoje, 2569 mês]
+21:35:51 | INFO | Pesquisa web [tinysearch] 'Bose Auriculares de botão desportivos abertos sem fios clipe carregamento preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [905 hoje, 6381 mês]
+21:35:55 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (167.6 EUR vs mediana 229.95 EUR, -27%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:35:56 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:35:56 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0BTPZCPYD): descontosAinanas/183501
+21:35:57 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183502 (ASIN=B0GDWX28RG, modelo=gemini-3.1-flash-lite)...
+21:36:03 | INFO | Pesquisa web [tinysearch] 'Protetor de colchão Bedsure antiácaros e impermeável com fecho de preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [906 hoje, 6382 mês]
+21:36:12 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Protetor de colchão Bedsure antiácaros e impermeável (1 unidade) — A marca Bedsure é um fabricante de marca própria da Amazon sem presença em retalhistas físicos de referência, pelo que a comparação com produtos genéricos de mercado resulta num desconto real inferior a 20%, não atingindo o critério de imperdível.
+21:36:12 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183503 (ASIN=B0D17935FM, modelo=gemini-3.1-flash-lite)...
+21:36:16 | INFO | Pesquisa web [tinysearch] 'Tubarão telecomandado Lexibook com modos de caça e dança programação preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [907 hoje, 6383 mês]
+21:36:23 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Lexibook Tubarão Telecomandado (Crazy Shark) — A evidência fornecida não contém retalhistas independentes com o modelo exato 'Lexibook Crazy Shark' em stock, impossibilitando a validação do preço de mercado e do desconto real. O preço de 30,49€ não pode ser classificado como imperdível por falta de comparabilidade.
+21:36:24 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B071HVMCKF): descontosAinanas/183504
+21:36:24 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:36:24 | INFO | [Chollometro] Sem novas publicações.
+21:36:28 | INFO | Pesquisa reviews [tinysearch] 'Bose Ultra Open Earbuds (Auriculares desportivos abertos review pros cons problemas' -> 10 resultado(s) [908 hoje, 6384 mês]
+21:36:28 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+21:36:28 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:36:28 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:36:28 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:36:28 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+21:36:29 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+21:36:29 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+21:37:04 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+21:37:04 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+21:37:05 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+21:37:08 | INFO | [PortugalGeek] Ignorado antes do Telegram (duplicado de produto 'Bose Ultra Open Earbuds (1 unidade)' (Dezcontos.pt)): Bose Ultra Open Earbuds (1 unidade)
