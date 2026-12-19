@@ -7317,3 +7317,38 @@
 22:35:47 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
 22:35:47 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 22:35:48 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): BEIMO Tapete de Salão Vintage 60x90cm — Rejeitado por comparação inválida: o preço de mercado de referência (25,40€) corresponde a um tapete de 120x170cm, enquanto a oferta é para 60x90cm, impossibilitando a validação do desconto real de 60%.
+
+===== RUN 2026-12-19 22:36:08 WET (#50548649383) =====
+22:36:08 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:36:08 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289879 (ASIN=B0CFW274ZS, modelo=gemini-3.1-flash-lite)...
+22:36:15 | INFO | Pesquisa web [tinysearch] 'Mega i preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [1003 hoje, 6479 mês]
+22:36:15 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+22:36:15 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+22:36:18 | WARNING | Erro na pesquisa ddgs (Mega i preço Portugal Espanha): No results found.
+22:36:21 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): LEGO Icons McLaren MP4/4 10330 — Embora o desconto aparente seja de 33%, não existem retalhistas independentes na evidência fornecida para validar o preço de mercado, resultando numa confiança baixa.
+22:36:22 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:36:22 | INFO | [PortugalGeek] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/289802): portugalgeek/306144
+22:36:22 | INFO | [PortugalGeek] A avaliar portugalgeek/306145 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+22:36:35 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [482/900 hoje, 2610 mês]
+22:36:35 | INFO | Pesquisa web [tinysearch] 'Tescoma Handy Liquidificadora preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [1004 hoje, 6480 mês]
+22:36:44 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [484/900 hoje, 2612 mês]
+22:36:44 | INFO | Pesquisa web [ddgs] 'Tescoma Handy Liquidificadora preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 3/2 lojas indep. relevantes) [203 hoje, 908 mês]
+22:36:52 | INFO | [PortugalGeek] Rejeitado (gemini-3.1-flash-lite | baixa): Tescoma Espremedor HANDY (1 unidade) — O desconto real face ao preço de venda recomendado na loja oficial da marca é de apenas 4,8%, não atingindo o limiar de 30% necessário para ser considerado uma oportunidade imperdível. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+22:36:52 | INFO | [PortugalGeek] A avaliar portugalgeek/306146 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+22:36:58 | INFO | Pesquisa web [tinysearch] 'Bulova Super Seville Relógio de quartzo para homem 37 mm preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [1005 hoje, 6481 mês]
+22:37:06 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (366.2 EUR vs mediana 474.05 EUR, -23%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:37:06 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:37:06 | INFO | [Descontos AINANAS] Ignorado (marca exclusiva Amazon sem sinal forte): descontosAinanas/183519
+22:37:06 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:37:06 | INFO | [Chollometro] Sem novas publicações.
+22:37:09 | INFO | Pesquisa reviews [tinysearch] 'Bulova Super Seville (37 mm review pros cons problemas' -> 10 resultado(s) [1006 hoje, 6482 mês]
+22:37:09 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+22:37:09 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:37:09 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:37:09 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:37:09 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+22:37:09 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+22:37:09 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+22:37:44 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+22:37:44 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+22:37:45 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (alta): Bulova Super Seville (37 mm) - 1 unidade — O desconto real de 23% não cumpre o critério de 30% nem a via do mínimo histórico (que não está comprovado na evidência, apenas alegado no post). Embora o preço esteja abaixo da mediana de mercado, a poupança absoluta (~108€) não justifica a classificação de 'imperdível' face ao preço final elevado.
