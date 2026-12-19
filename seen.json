@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289172",
-    "bilbiamtengarsada/289173",
     "bilbiamtengarsada/289174",
     "descontosAinanas/183018",
     "descontosAinanas/183019",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/289898",
     "bilbiamtengarsada/289899",
     "bilbiamtengarsada/289900",
-    "bilbiamtengarsada/289901"
+    "bilbiamtengarsada/289901",
+    "bilbiamtengarsada/289902",
+    "bilbiamtengarsada/289903"
   ],
   "alerted_items": {
     "asin:B0BP2QZLH7": {
@@ -3017,10 +3017,6 @@
     "asin:B0GZHMTD4G": {
       "ts": 1797692800,
       "price": 14.26
-    },
-    "asin:B0D5PP1W71": {
-      "ts": 1797636942,
-      "price": 34.85
     },
     "asin:B004HU9OME": {
       "ts": 1797636959,
@@ -6014,27 +6010,16 @@
     "asin:B0D8BZDPXB": {
       "ts": 1797723131,
       "price": 111.77
+    },
+    "asin:B07YYWRNF3": {
+      "ts": 1797723350
+    },
+    "asin:B0C8PKN9Y5": {
+      "ts": 1797723359,
+      "price": 11.89
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "oukeya",
-        "pack",
-        "sabonetes",
-        "enxofre",
-        "leite",
-        "cabra",
-        "acido",
-        "salicilico"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 12.19,
-      "ts": 1797674769.5099306,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289679"
-    },
     {
       "tokens": [
         "tommy",
@@ -15957,6 +15942,27 @@
       "ts": 1797723131.6453028,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289901"
+    },
+    {
+      "tokens": [
+        "mega",
+        "nivea",
+        "men",
+        "power",
+        "serum",
+        "facial",
+        "hidratante",
+        "antienvelhecimento",
+        "homem",
+        "30",
+        "ml"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 11.89,
+      "ts": 1797723359.7608597,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289903"
     }
   ],
   "pending_verify": {},
@@ -21196,7 +21202,7 @@
       "2026-12-16": 690,
       "2026-12-17": 687,
       "2026-12-18": 782,
-      "2026-12-19": 1110
+      "2026-12-19": 1111
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21238,13 +21244,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0G4N5JK34": [
-      {
-        "ts": 1797496627,
-        "p": 45.36,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0GF3JRD67": [
       {
         "ts": 1797496838,
@@ -32114,24 +32113,18 @@
         "p": 111.77,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0C8PKN9Y5": [
+      {
+        "ts": 1797723359,
+        "p": 11.89,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797721459,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289889",
-      "produto": "Muitomas Letreiro decorativo de néon LED (forma de mão), 1 unidade",
-      "promo": 10.8,
-      "market": 18.75,
-      "disc": 42,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por comparação inválida: o preço de mercado de 220€ refere-se a letreiros personalizados de vidro (The Art Neon), não a letreiros LED genéricos de pl…",
-      "url": "https://www.amazon.es/dp/B0DYPFZLNH"
-    },
     {
       "ts": 1797721459,
       "channel": "PortugalGeek",
@@ -32313,6 +32306,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço de 24,55€ para a versão de 50ml é significativamente inferior à média de mercado normalizada, representando um desconto real superior a 40% face aos re…",
       "url": "https://www.amazon.es/dp/B077T7QB2J"
+    },
+    {
+      "ts": 1797723359,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289903",
+      "produto": "NIVEA MEN Power Sérum Facial Antienvelhecimento 30 ml",
+      "promo": 11.89,
+      "market": 14.05,
+      "disc": 15,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 11,89 € representa um desconto real de 38% face ao preço de mercado de 19,15 €, cumprindo o critério de imperdível por superar os 30% de…",
+      "url": "https://www.amazon.es/dp/B0C8PKN9Y5"
     }
   ],
   "stage1_usage": {
@@ -32979,7 +32985,8 @@
       1797722212.8856924,
       1797722744.8209493,
       1797723062.7131863,
-      1797723131.645257
+      1797723131.645257,
+      1797723359.7608147
     ],
     "gemma-4-31b-it": []
   },
@@ -33017,8 +33024,8 @@
         "published": 71
       },
       "2026-12-19": {
-        "seen": 289,
-        "evaluated": 235,
+        "seen": 291,
+        "evaluated": 236,
         "published": 104
       }
     },
