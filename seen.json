@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/182932",
-    "descontosAinanas/182933",
     "descontosAinanas/182934",
     "descontosAinanas/182935",
     "descontosAinanas/182936",
@@ -2005,7 +2003,9 @@
     "portugalgeek/306076",
     "portugalgeek/306077",
     "chollometro/90914",
-    "chollometro/90915"
+    "chollometro/90915",
+    "descontosAinanas/183452",
+    "chollometro/90916"
   ],
   "alerted_items": {
     "asin:B0FL7KDCRN": {
@@ -2885,10 +2885,6 @@
     "asin:B08YNHJMS7": {
       "ts": 1797665746,
       "price": 34.94
-    },
-    "asin:B0FPD39WG2": {
-      "ts": 1797613306,
-      "price": 15.24
     },
     "asin:B0FDWC79BM": {
       "ts": 1797613570,
@@ -5729,33 +5725,13 @@
     "asin:B0DJC4XKY4": {
       "ts": 1797697545,
       "price": 9.0
+    },
+    "asin:B0DTKFHX72": {
+      "ts": 1797699947,
+      "price": 7.5
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "aspirador",
-        "vertical",
-        "fios",
-        "vactechpro",
-        "succao",
-        "55kpa",
-        "motor",
-        "600w",
-        "autonomia"
-      ],
-      "codes": [
-        "55kpa",
-        "600w"
-      ],
-      "strong_codes": [
-        "55kpa"
-      ],
-      "price": 78.72,
-      "ts": 1797631310.4510896,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183327"
-    },
     {
       "tokens": [
         "legami",
@@ -15670,6 +15646,25 @@
       "ts": 1797697545.5250041,
       "channel": "Chollometro",
       "post_id": "chollometro/90915"
+    },
+    {
+      "tokens": [
+        "conjunto",
+        "figuras",
+        "patrulha",
+        "pata",
+        "rubble",
+        "sr",
+        "porter",
+        "doninha",
+        "partes"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.5,
+      "ts": 1797699947.7615898,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183452"
     }
   ],
   "pending_verify": {},
@@ -15790,7 +15785,8 @@
       1797695386.7871485,
       1797695427.2055147,
       1797695513.9102263,
-      1797697548.0732217
+      1797697548.0732217,
+      1797699951.6580918
     ],
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": [],
@@ -20146,7 +20142,7 @@
       "2026-12-16": 690,
       "2026-12-17": 687,
       "2026-12-18": 782,
-      "2026-12-19": 710
+      "2026-12-19": 712
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -31112,24 +31108,18 @@
         "p": 9.0,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0DTKFHX72": [
+      {
+        "ts": 1797699947,
+        "p": 7.5,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797694963,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306049",
-      "produto": "MediaRange Powerbank 20.000 mAh 65W USB-C PD com cabo e ecrã (1 unidade)",
-      "promo": 25.22,
-      "market": 34.55,
-      "disc": 27,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Nenhum dos preços de mercado corresponde ao mesmo modelo MediaRange; todos são de marcas concorrentes (Gembird, Leotec, Nilox), pelo que a comparação não é vál…",
-      "url": "https://portugalgeek.com/DKPM96"
-    },
     {
       "ts": 1797695169,
       "channel": "PortugalGeek",
@@ -31311,6 +31301,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O desconto anunciado é de apenas 7% face ao preço de referência (9,50€), não cumprindo os critérios mínimos de imperdibilidade.",
       "url": "https://portugalgeek.com/jPVe4g"
+    },
+    {
+      "ts": 1797699968,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183452",
+      "produto": "Spin Master Patrulha Pata - Pack de Figuras Rubble, Sr. Porter e Doninha (3 peças)",
+      "promo": 7.5,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "A referência do Continente (12,99€) corresponde a um pack de 2 figuras (Rubble e Sr. Porter), não ao pack de 3 figuras (Rubble, Sr. Porter e Doninha) anunciado…",
+      "url": "https://www.amazon.es/dp/B0DTKFHX72"
     }
   ],
   "stage1_usage": {
@@ -31716,7 +31719,8 @@
       1797695756.1650567,
       1797695770.3336906,
       1797695794.3051252,
-      1797697545.52496
+      1797697545.52496,
+      1797699947.7615442
     ],
     "gemini-3.1-flash-lite": [
       1797671508.0255277,
@@ -31800,8 +31804,8 @@
         "published": 23
       },
       "2026-12-19": {
-        "seen": 111,
-        "evaluated": 60,
+        "seen": 112,
+        "evaluated": 61,
         "published": 19
       }
     },
@@ -31827,7 +31831,7 @@
         "published": 3
       },
       "2026-12-19": {
-        "seen": 19,
+        "seen": 20,
         "evaluated": 2,
         "published": 1
       }
