@@ -6697,3 +6697,29 @@
 21:16:02 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0F24F5V39): descontosAinanas/183496
 21:16:03 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:16:03 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-19 21:20:44 WET (#50541150272) =====
+21:20:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:20:44 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:20:44 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:20:44 | INFO | [PortugalGeek] Sem novas publicações.
+21:20:44 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:20:45 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183497 (ASIN=B0FPXGRFLV, modelo=gemini-3.1-flash-lite)...
+21:21:00 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [435/900 hoje, 2563 mês]
+21:21:00 | INFO | Pesquisa web [tinysearch] 'Carro de corridas LEGO Speed Champions Audi Revolut F1 Team preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [901 hoje, 6377 mês]
+21:21:02 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (19.3 EUR vs mediana 27.95 EUR, -31%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:21:03 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B01MYSAGWH): descontosAinanas/183498
+21:21:03 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183499 (ASIN=B09FSN98RC, modelo=gemini-3.1-flash-lite)...
+21:21:06 | INFO | Pesquisa web [tinysearch] 'Hub USB-C GIISSMO 6 em 1 com HDMI 4K USB preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [902 hoje, 6378 mês]
+21:21:14 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Hub USB-C GIISSMO 6 em 1 — A marca GIISSMO não possui presença comercial em retalhistas independentes na evidência, sendo tratada como marca genérica. A comparação foi feita com um modelo equivalente (HOCO HB28), mas a falta de fontes independentes para o produto exato impede a classificação como 'alta' confiança.
+21:21:15 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:21:15 | INFO | [Chollometro] Sem novas publicações.
+21:21:21 | INFO | Pesquisa reviews [tinysearch] 'LEGO Speed Champions Carro de Corrida Audi Revolut review pros cons problemas' -> 1 resultado(s) [903 hoje, 6379 mês]
+21:21:21 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+21:21:21 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:21:21 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:21:21 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:21:21 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+21:21:22 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+21:21:22 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+21:21:38 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (72/200 hoje)): LEGO Speed Champions Audi Revolut F1 Team R26 (77259) — 1 unidade (-31% / 8.65 EUR)
