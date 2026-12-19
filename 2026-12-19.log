@@ -6404,3 +6404,37 @@
 20:13:01 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 20:13:13 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (12/200 hoje)): adidas V-Back 3 Bandas, conjunto de biquíni para mulher (1 unidade) (-73% / 25.58 EUR)
 20:13:13 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Funn Hilt, punhos para bicicleta de montanha (1 par) — Preço de 11,69 EUR inferior à mediana de 21,07 EUR, mas a Etapa 1 usa preços de variantes diferentes (junior 115mm, rosa, castanhos) sem confirmar o modelo exato 130mm; sinal fraco e sem histórico Amazon verificado, confiança baixa.
+
+===== RUN 2026-12-19 20:14:32 WET (#50534513787) =====
+20:14:32 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:14:32 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289869 (ASIN=B0BJ33MZQY, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:14:37 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [423/900 hoje, 2551 mês]
+20:14:37 | INFO | Pesquisa web [tinysearch] 'AnySharp Afiador manual de facas com ventosa de fixação vermelho preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [873 hoje, 6349 mês]
+20:14:39 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (10.16 EUR vs mediana 19.49 EUR, -48%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:14:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289870 (ASIN=B09M7F9DD3, modelo=gemini-3.1-flash-lite)...
+20:14:46 | INFO | Pesquisa web [tinysearch] 'KH7 Pack de 3 panos multiusos de microfibra suave 38 preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [874 hoje, 6350 mês]
+20:14:55 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (2.69 EUR vs mediana 3.99 EUR, -33%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:14:55 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289871 (ASIN=B0DDPT4KTD, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:14:58 | INFO | Pesquisa web [tinysearch] 'Logitech MX Creative Console Consola de controlo criativo com teclado preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [875 hoje, 6351 mês]
+20:15:28 | WARNING | Erro temporário na comparação Amazon EU [B0DDPT4KTD] (The read operation timed out).
+20:15:28 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Logitech MX Creative Console — O preço de 165,79€ representa um mínimo histórico face aos retalhistas nacionais, que praticam valores acima dos 200€. Embora o desconto percentual seja ligeiramente inferior a 20%, a diferença de preço face ao mercado justifica a classificação de imperdível. [Bloqueado Python: mediana real 202.99 EUR -> -18%]
+20:15:28 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/305851): bilbiamtengarsada/289872
+20:15:28 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:15:29 | INFO | [PortugalGeek] Sem novas publicações.
+20:15:29 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:15:29 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:15:29 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:15:29 | INFO | [Chollometro] Sem novas publicações.
+20:15:31 | INFO | Pesquisa reviews [tinysearch] 'AnySharp Afiador manual de facas com ventosa, vermelho review pros cons problemas' -> 3 resultado(s) [876 hoje, 6352 mês]
+20:15:34 | INFO | Pesquisa reviews [tinysearch] 'KH7 Pack de 3 panos multiusos de microfibra review pros cons problemas' -> 10 resultado(s) [877 hoje, 6353 mês]
+20:15:34 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+20:15:34 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:15:34 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:15:34 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:15:34 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+20:15:35 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+20:15:35 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+20:16:10 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+20:16:10 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+20:16:13 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (15/95 hoje)): AnySharp Afiador manual de facas com ventosa, vermelho (1 unidade) (-48% / 9.33 EUR)
+20:16:13 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): KH-7 Pack de 3 panos multiusos de microfibra suave 38x40cm — Rejeitado por falta de evidência de mínimo histórico real e por ser uma marca genérica com sinal_forte=false. O desconto de 33% é atrativo, mas a poupança absoluta (1,30€) e a ausência de histórico comprovado não cumprem os critérios de 'imperdível' com confiança alta.
