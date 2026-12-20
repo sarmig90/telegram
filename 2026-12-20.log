@@ -3052,3 +3052,26 @@
 11:44:38 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
 11:44:54 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): WOOBLO Blocos magnéticos de construção para crianças, 63 peças com caixa metálica — A evidência contém apenas preços de marcas e variantes diferentes (MDUG, Educa, jogo de 72 peças), pelo que não é possível validar qualquer desconto real sobre o WOOBLO de 63 peças. Além disso, o link no post (B09HYFosb) não corresponde ao ASIN indicado (B0G25KRN5T), agravando a dúvida sobre o modelo; rejeitado por falta de fontes fiáveis.
 11:44:54 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Klarstein Beersafe Reflect, frigorífico de bebidas 47 L com porta de vidro — Existe apenas 1 retalhista/comparador independente válido (idealo.fr, 199,99 EUR, ~30% de desconto), abaixo do mínimo de 2 exigido, e não há histórico de preço Amazon verificado na evidência. A alegação de 'preço mínimo histórico' não é comprovável; rejeitado por fontes insuficientes, apesar do desconto aparente ser plausível.
+
+===== RUN 2026-12-20 11:45:41 WET (#50620850410) =====
+11:45:41 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:45:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289998 (ASIN=B06VXBXJB3, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:45:50 | INFO | Pesquisa web [tinysearch] 'Elizabeth Arden Green Tea Água de perfume para mulher 236 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [368 hoje, 6970 mês]
+11:45:52 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.2 EUR vs mediana 12.1 EUR, -57%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:45:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289999 (ASIN=B0FJS1Y46X, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:45:57 | INFO | Pesquisa web [tinysearch] 'Arlierss AMYD-002 Manta elétrica lombar sem fios com bateria de preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [369 hoje, 6971 mês]
+11:46:03 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Arlierss AMYD-002 Manta elétrica lombar sem fios com bateria 5000 mAh — Apesar de o desconto aparente rondar os 32%, a evidência web não dispõe de retalhistas independentes comparáveis suficientes para validar o preço habitual de mercado.
+11:46:04 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:46:04 | INFO | [PortugalGeek] Sem novas publicações.
+11:46:05 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:46:05 | INFO | [Descontos AINANAS] Sem novas publicações.
+11:46:06 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:46:06 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90937
+11:46:08 | INFO | Pesquisa reviews [tinysearch] 'Elizabeth Arden Green Tea Fine Fragrance Mist / review pros cons problemas' -> 10 resultado(s) [370 hoje, 6972 mês]
+11:46:08 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+11:46:08 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:46:15 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+11:46:15 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:46:17 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:46:17 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:46:48 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Elizabeth Arden Green Tea Fine Fragrance Mist / Spray Corporal 236 ml — Apesar do excelente preço promocional de 5,20 € com 'Subscreva e Poupe', a evidência apresenta apenas 1 retalhista externo comparável para o formato de 236 ml (Ferwer a 12,10 €) e carece de histórico verificado da Amazon, reduzindo a confiança na auditoria.
