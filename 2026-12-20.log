@@ -6606,3 +6606,37 @@
 21:20:48 | INFO | [Descontos AINANAS] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/290111): descontosAinanas/183712
 21:20:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:20:48 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-20 21:25:53 WET (#50681973965) =====
+21:25:53 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:25:53 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:25:53 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:25:53 | INFO | [PortugalGeek] Sem novas publicações.
+21:25:54 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:25:54 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183713 (ASIN=B0F43M3YFV, modelo=gemini-3.1-flash-lite)...
+21:26:06 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [504/900 hoje, 3171 mês]
+21:26:06 | INFO | Pesquisa web [tinysearch] 'Botas de montanha Mishansha para criança preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [864 hoje, 7466 mês]
+21:26:06 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:26:06 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:26:09 | INFO | Pesquisa web [ddgs] 'Botas de montanha Mishansha para criança preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [175 hoje, 1106 mês]
+21:26:11 | INFO | Pesquisa web [ddgs] 'Botas de montanha Mishansha para preço' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [176 hoje, 1107 mês]
+21:26:18 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0F43M3YFV camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [865 hoje, 7467 mês]
+21:26:20 | INFO | Pesquisa histórico Amazon [ddgs] 'B0F43M3YFV camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [177 hoje, 1108 mês]
+21:26:23 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Botas de montanha para criança Mishansha (1 par) — A marca Mishansha é de origem chinesa e opera via dropshipping/Amazon, sem presença em retalhistas independentes em Portugal. O desconto é calculado face ao preço de venda direto no site da marca, mas a falta de histórico de preços fiável impede a classificação como imperdível.
+21:26:24 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0GF7F3K6P): descontosAinanas/183714
+21:26:24 | INFO | [Descontos AINANAS] Ignorado (marca exclusiva Amazon sem sinal forte): descontosAinanas/183715
+21:26:25 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183716 (ASIN=B0B3L8ZFWV, modelo=gemini-3.1-flash-lite)...
+21:26:27 | INFO | Pesquisa web [tinysearch] 'Leggings térmicas Columbia Midweight Stretch para mulher preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [866 hoje, 7468 mês]
+21:26:35 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (29.59 EUR vs mediana 38.49 EUR, -23%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:26:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:26:37 | INFO | [Chollometro] Ignorado (cooldown alerta asin:B0839R2665): chollometro/90957
+21:26:40 | INFO | Pesquisa reviews [tinysearch] 'Leggings térmicas Columbia Midweight Stretch para mulher review pros cons problemas' -> 10 resultado(s) [867 hoje, 7469 mês]
+21:26:40 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+21:26:40 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:26:40 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:26:40 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:26:40 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+21:26:40 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+21:26:40 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+21:26:40 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+21:26:46 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Columbia Midweight Stretch Tight (leggings térmicas) para mulher, 1 unidade — Preço de 29,59 € representa 23% abaixo da mediana de mercado (38,49 €) e 46% abaixo do PVPR (54,99 €). Columbia é marca técnica consolidada em base layers; o modelo Midweight Stretch com Omni-Heat/Omni-Wick tem boa reputação. O desconto face ao preço mais baixo de mercado (Deporvillage 32,95 €) é de 10%, mas face à mediana é de 23%, e face ao PVPR legítimo de 54,99 € é de 46%. A relação qualidade/preço é claramente favorável ao consumidor. [Bloqueado Python (2.ª auditoria): mediana real 38.49 EUR -> -23%]
