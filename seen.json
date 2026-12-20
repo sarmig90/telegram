@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183126",
     "descontosAinanas/183127",
     "descontosAinanas/183128",
     "bilbiamtengarsada/289335",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/290031",
     "bilbiamtengarsada/290032",
     "chollometro/90942",
-    "descontosAinanas/183619"
+    "descontosAinanas/183619",
+    "descontosAinanas/183620"
   ],
   "alerted_items": {
     "url:portugalgeek.com/AhGICb": {
@@ -5798,28 +5798,13 @@
     "asin:B01CPCZYB0": {
       "ts": 1797773525,
       "price": 9.51
+    },
+    "asin:B0FMS4QB9M": {
+      "ts": 1797774369,
+      "price": 354.77
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "ha",
-        "padroes",
-        "yongfoto",
-        "cortinas",
-        "opacas",
-        "natal",
-        "ilhos",
-        "renas",
-        "vermelhas"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 8.63,
-      "ts": 1797704489.8056288,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289788"
-    },
     {
       "tokens": [
         "tamanho",
@@ -15621,6 +15606,28 @@
       "ts": 1797773525.411116,
       "channel": "Chollometro",
       "post_id": "chollometro/90942"
+    },
+    {
+      "tokens": [
+        "tablet",
+        "alexa",
+        "12",
+        "pro",
+        "128gb",
+        "8gb",
+        "ram",
+        "ecra",
+        "8k"
+      ],
+      "codes": [
+        "128gb",
+        "8gb"
+      ],
+      "strong_codes": [],
+      "price": 354.77,
+      "ts": 1797774369.8939145,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183620"
     }
   ],
   "pending_verify": {},
@@ -15683,7 +15690,8 @@
       1797769277.36785,
       1797769596.6885407,
       1797770152.1950023,
-      1797773534.3297248
+      1797773534.3297248,
+      1797774377.159231
     ],
     "nvidia:moonshotai/kimi-k3.1-pro": [],
     "nvidia:qwen/qwen4-35b-a3b": [
@@ -20546,7 +20554,7 @@
       "2026-12-17": 687,
       "2026-12-18": 782,
       "2026-12-19": 1126,
-      "2026-12-20": 425
+      "2026-12-20": 428
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20580,7 +20588,7 @@
       "2026-12-17": 322,
       "2026-12-18": 364,
       "2026-12-19": 539,
-      "2026-12-20": 221
+      "2026-12-20": 222
     },
     "vinted": {
       "2026-12-13": 6,
@@ -31440,24 +31448,18 @@
         "p": 9.51,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0FMS4QB9M": [
+      {
+        "ts": 1797774369,
+        "p": 354.77,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797768719,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290015",
-      "produto": "Transcend Cartão microSD 128GB",
-      "promo": 68.27,
-      "market": 54.33,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 68.27 EUR é superior aos preços habituais praticados no mercado para cartões microSD de 128GB da Transcend, que se encontram a partir de…",
-      "url": "https://www.amazon.es/dp/B00WS63GZK"
-    },
     {
       "ts": 1797768754,
       "channel": "Dezcontos.pt",
@@ -31639,6 +31641,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto anunciado de 41%, faltam fontes externas de preço ou histórico verificável na evidência para confirmar o valor de mercado habitual.",
       "url": "https://www.amazon.es/dp/B0DGTHBZNL"
+    },
+    {
+      "ts": 1797774386,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183620",
+      "produto": "Amazon Alexa Tablet 12 Pro, 8GB RAM, 128GB, ecrã 12\" 2.8K, 1 unidade",
+      "promo": 354.77,
+      "market": 499.0,
+      "disc": 29,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "Preço promocional de 354,77 EUR confirmado no texto; mediana de mercado independente é 499 EUR, dando desconto real de ~28,9%, abaixo do limiar de 30%. Sem pro…",
+      "url": "https://www.amazon.es/dp/B0FMS4QB9M"
     }
   ],
   "stage1_usage": {
@@ -31867,7 +31882,8 @@
       1797773457.8795125,
       1797773469.4785142,
       1797773507.6375606,
-      1797773525.4110763
+      1797773525.4110763,
+      1797774369.8938558
     ],
     "gemini-3.1-flash-lite": [
       1797757100.5567937,
@@ -31882,7 +31898,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797773371,
+      "ts": 1797774361,
       "reason": "erro 432"
     }
   },
@@ -31951,8 +31967,8 @@
         "published": 29
       },
       "2026-12-20": {
-        "seen": 99,
-        "evaluated": 49,
+        "seen": 100,
+        "evaluated": 50,
         "published": 20
       }
     },
