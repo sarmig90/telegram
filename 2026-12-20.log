@@ -3893,3 +3893,40 @@
 14:41:12 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
 14:41:12 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
 14:41:21 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Ténis Adidas VL Court 3.0 para homem, 1 par — O preço de 35,58€ está apenas ~26% abaixo da mediana real validada (48,13€) e a LPoint.pt vende o mesmo modelo a 35,00€ em promoção, pelo que o desconto anunciado de 50% face a 71,16€ não é sólido. Sem mínimo histórico comprovado e desconto real < 30%, não cumpre os critérios de imperdível.
+
+===== RUN 2026-12-20 14:45:43 WET (#50639310922) =====
+14:45:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:45:43 | INFO | [Dezcontos.pt] Sem novas publicações.
+14:45:43 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:45:43 | INFO | [PortugalGeek] Sem novas publicações.
+14:45:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:45:45 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183633 (ASIN=B0F3NPFNDJ, modelo=gemini-3.5-flash-lite)...
+14:45:49 | INFO | Pesquisa web [tinysearch] 'Mochila Samsonite Move 5.0 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [463 hoje, 7065 mês]
+14:45:49 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+14:45:49 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:45:52 | INFO | Pesquisa web [ddgs] 'Mochila Samsonite Move 5.0 preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [76 hoje, 1007 mês]
+14:45:55 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (63.33 EUR vs mediana 92.5 EUR, -32%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:45:56 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0DWDWK591): descontosAinanas/183634
+14:45:56 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183635 (ASIN=B0DSG5KNND, modelo=gemini-3.5-flash-lite)...
+14:45:58 | INFO | Pesquisa web [tinysearch] 'Pack de 3 autocolantes Crystal Art Harry Potter com desenhos preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [464 hoje, 7066 mês]
+14:46:02 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [245/900 hoje, 2912 mês]
+14:46:02 | INFO | Pesquisa web [tinysearch] 'de 3 autocolantes Crystal Art Harry Potter com preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [465 hoje, 7067 mês]
+14:46:07 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [246/900 hoje, 2913 mês]
+14:46:07 | INFO | Pesquisa web [ddgs] 'Pack de 3 autocolantes Crystal Art Harry Potter com desenhos preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [77 hoje, 1008 mês]
+14:46:10 | INFO | Pesquisa web [ddgs] 'de 3 autocolantes Crystal Art Harry Potter com preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [78 hoje, 1009 mês]
+14:46:12 | INFO | Pesquisa web [ddgs] 'Pack de 3 autocolantes Crystal preço' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [79 hoje, 1010 mês]
+14:46:20 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Craft Buddy Harry Potter Crystal Art Sticker Pack (3 autocolantes) — A oferta de 7,98€ na Amazon.es é superior ao preço encontrado noutros retalhistas (4,69€), não representando um desconto real.
+14:46:21 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:46:21 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90945
+14:46:29 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [247/900 hoje, 2914 mês]
+14:46:29 | INFO | Reforço 2.ª auditoria [tinysearch] 'Mochila Samsonite Move 5.0 Modelo S 12 L preço Portugal Espanha' -> 2 resultado(s) (2 com preço, 2 indep., 0 hist.) [466 hoje, 7068 mês]
+14:46:31 | INFO | Pesquisa reviews [tinysearch] 'Mochila Samsonite Move 5.0 (Modelo S / review pros cons problemas' -> 10 resultado(s) [467 hoje, 7069 mês]
+14:46:31 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+14:46:31 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:46:31 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:46:31 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:46:31 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+14:46:31 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+14:46:31 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+14:46:42 | INFO | Amazon EU [B0F3NPFNDJ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 63.33 € [250/900 hoje, 2917 mês]
+14:46:47 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por openrouter:z-ai/glm-5.3:free (22/45 hoje)): Mochila Samsonite Move 5.0 Modelo S (12 L), 1 unidade (-36% / 35.92 EUR)
