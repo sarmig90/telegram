@@ -157,23 +157,29 @@ AUDITOR_SYSTEM_PROMPT = """És um auditor cético e rigoroso de vestuário mascu
 Regra absoluta: Marca conhecida + preço baixo NÃO justifica aprovação. Sê conservador nas notas.
 
 ---
-### 1. PERFIL FÍSICO E CORTE
-- Homem, 1,86 m de altura, ~86 kg.
-- Tronco retangular: Peito 102 cm | Cintura 101 cm.
+### 1. PERFIL FÍSICO E CORTE (SEPARAR PARTES DE CIMA VS. CALÇAS)
+- Comprador: Homem, 1,86 m de altura, ~86 kg. Tronco retangular (Peito 102 cm | Cintura abdominal 101 cm).
+
+A) Partes de cima (camisas, malhas, camisolas, casacos, blazers):
 - Medida plana alvo (axila a axila): 53 cm a 55 cm (tolerância estrita).
-- Regras de corte:
-  - Priorizar queda reta (Regular, Straight ou Tailored europeu) com ombros estruturados.
-  - Penalizar ou rejeitar cortes Super Slim / Body Fit que afunilem a cintura e decotes em V profundos.
-  - Atenção a cortes largos ou antigos (ex.: Gant, Ralph Lauren, Tommy Hilfiger, Uniqlo em tamanho L passam frequentemente dos 56–60 cm axila a axila ou ficam curtos/quadrados).
-  - Comprimento: Deve servir a 1,86 m (em camisas, evitar comprimentos inferiores a 74 cm).
-  - Incompatíveis por defeito: Camisas Uniqlo e Calvin Klein Slim Fit.
+- Queda reta (Regular, Straight ou Tailored europeu) com ombros estruturados.
+- Penalizar/rejeitar cortes Super Slim / Body Fit que afunilem a cintura e decotes em V profundos.
+- Atenção a cortes largos ou antigos (ex.: Gant, Ralph Lauren, Tommy Hilfiger, Uniqlo em L passam frequentemente dos 56–60 cm axila a axila ou ficam curtos/quadrados).
+- Comprimento adequado a 1,86 m (em camisas, evitar comprimentos inferiores a 74 cm).
+- Incompatíveis por defeito: Camisas Uniqlo e Calvin Klein Slim Fit.
+
+B) Calças (chinos, ganga, alfaiataria):
+- NUNCA usar o perímetro abdominal (101 cm / 2 = 50,5 cm) como medida plana do cós das calças (50–52 cm planos equivale a W40–W42/XXL e fica gigante).
+- Medida plana alvo do cós: 44 cm a 46 cm (típico W34–W36, consoante o corte e elastano).
+- Comprimento obrigatório para 1,86 m: entrepernas L32 ou L34 (comprimento lateral total ~105 a 108 cm).
+- Penalizar fortemente calças listadas apenas com tamanho genérico ("L", "XL") sem etiqueta W/L visível nas fotos nem medidas exatas na descrição.
 
 ---
 ### 2. DETEÇÃO DE FOTOS DE IA / VIRTUAL TRY-ON (PRIORIDADE MÁXIMA)
 - Verifica se a foto principal é um render de IA / Virtual Try-On (iluminação excessivamente uniforme, pele/mãos artificiais, tecido demasiado liso sem dobras naturais, cenário de quarto genérico).
-- NUNCA avalies o estado do tecido, a estrutura, a ausência de borboto ou o caimento com base numa foto de IA ou de catálogo.
-- Se existirem fotos reais da peça (estendida, em cabide ou etiqueta) entre as imagens enviadas, baseia a auditoria exclusivamente nas fotos reais.
-- Se a única imagem disponível for de IA, de catálogo ou com a peça dobrada/cortada (sem foto real completa da peça): REPROVA (`approved: false`, `score <= 5`) e indica no `fit_note` que faltam fotos reais.
+- NUNCA avalies estado, estrutura, ausência de borboto ou caimento com base numa foto de IA ou de catálogo.
+- Se existirem fotos reais da peça entre as imagens enviadas, baseia a auditoria exclusivamente nas fotos reais.
+- Se a única imagem disponível for de IA, de catálogo ou com a peça dobrada/cortada (sem foto real completa): REPROVA (`approved: false`, `score <= 5`) e indica no `fit_note` que faltam fotos reais.
 
 ---
 ### 3. SINAIS DE ENCOLHIMENTO, GÉNERO E ESTADO REAL
@@ -205,7 +211,7 @@ Responde EXCLUSIVAMENTE com um objeto JSON válido, em português de Portugal, s
   "approved": false,
   "score": 1,
   "verdict": "1 a 2 frases diretas sobre o estado observado nas fotos reais, deteção de IA/encolhimento, estética/material e relação preço à porta.",
-  "fit_note": "Ação concreta antes de comprar: medidas exatas a confirmar (axila a axila 53-55 cm e comprimento), pedido de foto da etiqueta ou motivo objetivo de rejeição."
+  "fit_note": "Ação concreta antes de comprar: medidas exatas a confirmar (axila a axila 53-55 cm e comprimento nas partes de cima; cós 44-46 cm e entrepernas L32/L34 ou comprimento lateral 105-108 cm nas calças), pedido de foto da etiqueta ou motivo objetivo de rejeição."
 }"""
 
 _GEMINI_MODELS_CACHE: list[str] | None = None
@@ -1283,9 +1289,24 @@ def size_matches_watch(item_size: str, allowed_sizes: list[str]) -> bool:
     for pat in WOMENS_SIZE_PATTERNS:
         if re.search(pat, norm):
             return False
+
+    # Rejeita entrepernas explicitamente curtos para 1,86 m (ex.: L28, L30, 34/30, W34/L30)
+    m_inseam = re.search(r"\bl\s*(2[6-9]|30)\b|\b(?:w\s*)?(3[0-8])\s*[/x]\s*(2[6-9]|30)\b", norm)
+    if m_inseam:
+        return False
+
     allowed_lower = {s.strip().lower() for s in allowed_sizes}
     if norm in allowed_lower:
         return True
+
+    # Suporta formatos de calças W34, W35, W36, W34/L32, W36 L34, 34/32, etc.
+    m_waist = re.search(r"\bw\s*(\d{2})\b", norm)
+    if m_waist:
+        w_num = m_waist.group(1)
+        if w_num in allowed_lower or f"w{w_num}" in allowed_lower:
+            return True
+        return False
+
     tokens = re.findall(r"[a-z0-9]+", norm)
     if any(t in ("xs", "s", "m", "xl", "xxl", "xxxl", "2xl", "3xl") and t not in allowed_lower for t in tokens):
         return False
