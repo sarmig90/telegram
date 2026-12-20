@@ -6,11 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90856",
-    "portugalgeek/305585",
-    "portugalgeek/305586",
-    "portugalgeek/305587",
-    "portugalgeek/305588",
     "portugalgeek/305589",
     "portugalgeek/305590",
     "portugalgeek/305591",
@@ -2005,7 +2000,12 @@
     "bilbiamtengarsada/290010",
     "descontosAinanas/183610",
     "descontosAinanas/183611",
-    "chollometro/90938"
+    "chollometro/90938",
+    "bilbiamtengarsada/290011",
+    "bilbiamtengarsada/290012",
+    "descontosAinanas/183612",
+    "descontosAinanas/183613",
+    "descontosAinanas/183614"
   ],
   "alerted_items": {
     "asin:B07SDH8KTR": {
@@ -2995,6 +2995,14 @@
     "asin:B0792H38NW": {
       "ts": 1797768279,
       "price": 54.41
+    },
+    "asin:B0DF48QFNY": {
+      "ts": 1797768419,
+      "price": 70.95
+    },
+    "asin:B0CSPLMKB8": {
+      "ts": 1797768425,
+      "price": 33.64
     }
   },
   "evaluated_items": {
@@ -5947,48 +5955,17 @@
     "asin:B0792H38NW": {
       "ts": 1797768197,
       "price": 54.41
+    },
+    "asin:B0DF48QFNY": {
+      "ts": 1797768368,
+      "price": 70.95
+    },
+    "asin:B0CSPLMKB8": {
+      "ts": 1797768385,
+      "price": 33.64
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "uno",
-        "legacy",
-        "switch",
-        "descarga"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 8.4,
-      "ts": 1797695329.8489554,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306067"
-    },
-    {
-      "tokens": [
-        "moulinex",
-        "ar680120",
-        "picador",
-        "liquidificador",
-        "800",
-        "200",
-        "750",
-        "ml"
-      ],
-      "codes": [
-        "ar680120",
-        "800",
-        "200",
-        "750"
-      ],
-      "strong_codes": [
-        "ar680120"
-      ],
-      "price": 28.56,
-      "ts": 1797695343.7954643,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306068"
-    },
     {
       "tokens": [
         "ibili",
@@ -15759,6 +15736,46 @@
       "ts": 1797768197.6590629,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183610"
+    },
+    {
+      "tokens": [
+        "lacoste",
+        "lacoste.12.12",
+        "flow",
+        "relogio",
+        "quartzo",
+        "tres",
+        "ponteiros",
+        "mulher",
+        "bracelete"
+      ],
+      "codes": [
+        "lacoste.12.12"
+      ],
+      "strong_codes": [
+        "lacoste.12.12"
+      ],
+      "price": 70.95,
+      "ts": 1797768368.3782902,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290011"
+    },
+    {
+      "tokens": [
+        "pepe",
+        "jeans",
+        "kenton",
+        "court",
+        "sapatilhas",
+        "casuais",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 33.64,
+      "ts": 1797768385.0419455,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290012"
     }
   ],
   "pending_verify": {},
@@ -15814,7 +15831,8 @@
       1797765551.1912756,
       1797766362.3563437,
       1797767078.5140226,
-      1797767488.3457725
+      1797767488.3457725,
+      1797768392.7609107
     ],
     "nvidia:moonshotai/kimi-k3.1-pro": [],
     "nvidia:qwen/qwen4-35b-a3b": [
@@ -15863,6 +15881,16 @@
   "exhausted_models": {
     "gemini-4-hydrogen": {
       "ts": 1797767484,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.8-flash": {
+      "ts": 1797768392,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.6-flash": {
+      "ts": 1797768392,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -20789,6 +20817,54 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183610",
       "produto": "Geox Sapatilhas Homem U Wells"
+    },
+    {
+      "tokens": [
+        "lacoste",
+        "lacoste.12.12",
+        "flow",
+        "relogio",
+        "quartzo",
+        "mulher",
+        "bracelete",
+        "silicone",
+        "champanhe"
+      ],
+      "codes": [
+        "lacoste.12.12"
+      ],
+      "strong_codes": [
+        "lacoste.12.12"
+      ],
+      "price": 70.95,
+      "ts": 1797768419.50229,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290011",
+      "produto": "Lacoste LACOSTE.12.12 Flow, relógio de quartzo para mulher, bracelete silicone champanhe, 1 unidade"
+    },
+    {
+      "tokens": [
+        "pepe",
+        "jeans",
+        "kenton",
+        "court",
+        "sapatilhas",
+        "mulher",
+        "ref",
+        "pls31588",
+        "par"
+      ],
+      "codes": [
+        "pls31588"
+      ],
+      "strong_codes": [
+        "pls31588"
+      ],
+      "price": 33.64,
+      "ts": 1797768425.7617445,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290012",
+      "produto": "Pepe Jeans Kenton Court W, sapatilhas para mulher (Ref. PLS31588), 1 par"
     }
   ],
   "tg_update_offset": 162590776,
@@ -20827,7 +20903,7 @@
       "2026-12-17": 687,
       "2026-12-18": 782,
       "2026-12-19": 1126,
-      "2026-12-20": 386
+      "2026-12-20": 391
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20861,7 +20937,7 @@
       "2026-12-17": 322,
       "2026-12-18": 364,
       "2026-12-19": 539,
-      "2026-12-20": 190
+      "2026-12-20": 198
     },
     "vinted": {
       "2026-12-13": 6,
@@ -20872,41 +20948,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GTHM2XWM": [
-      {
-        "ts": 1797532310,
-        "p": 4.83,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0CDLR5XMH": [
-      {
-        "ts": 1797532325,
-        "p": 2.64,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0F9WTGSK8": [
-      {
-        "ts": 1797532339,
-        "p": 33.1,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0DJT3T9PM": [
-      {
-        "ts": 1797532360,
-        "p": 38.34,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0DJLJKWSH": [
-      {
-        "ts": 1797532374,
-        "p": 67.17,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0HN19NGZ8": [
       {
         "ts": 1797532388,
@@ -31751,6 +31792,20 @@
         "p": 54.41,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DF48QFNY": [
+      {
+        "ts": 1797768368,
+        "p": 70.95,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0CSPLMKB8": [
+      {
+        "ts": 1797768385,
+        "p": 33.64,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -32156,7 +32211,9 @@
       1797768113.7998223,
       1797768142.6964622,
       1797768177.4200583,
-      1797768197.6590219
+      1797768197.6590219,
+      1797768368.3782496,
+      1797768385.0418973
     ],
     "gemini-3.1-flash-lite": [
       1797757100.5567937,
@@ -32208,9 +32265,9 @@
         "published": 106
       },
       "2026-12-20": {
-        "seen": 96,
-        "evaluated": 76,
-        "published": 25
+        "seen": 98,
+        "evaluated": 78,
+        "published": 27
       }
     },
     "descontosainanas": {
@@ -32240,7 +32297,7 @@
         "published": 29
       },
       "2026-12-20": {
-        "seen": 91,
+        "seen": 94,
         "evaluated": 46,
         "published": 19
       }
