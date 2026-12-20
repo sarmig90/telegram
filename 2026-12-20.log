@@ -216,3 +216,28 @@
 00:41:29 | INFO | [Descontos AINANAS] Sem novas publicações.
 00:41:29 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 00:41:29 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-20 00:46:00 WET (#50561078732) =====
+00:46:00 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:46:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289934 (ASIN=B0F6ZNB85Q, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:46:05 | INFO | Pesquisa web [tinysearch] 'Fjällräven Skule 28 Mochila casual unissexo de 28 L preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [29 hoje, 6631 mês]
+00:46:15 | INFO | Amazon EU [B0F6ZNB85Q]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 78.08 € [17/900 hoje, 2684 mês]
+00:46:15 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Fjällräven Skule 28, mochila casual de 28L — O preço promocional de 78,08€ representa um desconto de cerca de 19% face ao preço de mercado habitual de 96,60€, não atingindo o limiar de 20% necessário para ser considerado imperdível. [Bloqueado Python: mediana real 88.31 EUR -> -12%]
+00:46:16 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289935 (ASIN=B0GGYZLXC3, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:46:17 | INFO | Pesquisa web [tinysearch] 'RAVIAD 3 em 1 Cabo de carregamento de 1 2 preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [30 hoje, 6632 mês]
+00:46:28 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.07 EUR vs mediana 10.98 EUR, -54%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:46:29 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:46:29 | INFO | [PortugalGeek] Sem novas publicações.
+00:46:30 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:46:30 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:46:30 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:46:30 | INFO | [Chollometro] Sem novas publicações.
+00:46:33 | INFO | Pesquisa reviews [tinysearch] 'RAVIAD Cabo de carregamento 3 em 1 (USB-A review pros cons problemas' -> 10 resultado(s) [31 hoje, 6633 mês]
+00:46:33 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+00:46:33 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:46:33 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:46:33 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:46:33 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+00:46:33 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+00:46:33 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+00:46:47 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): RAVIAD Cabo de carregamento 3 em 1 (USB-A para Lightning, USB-C e Apple Watch), 1,2m — 1 unidade — O desconto de 54% face à mediana de mercado (10,98 €) é real e confirmado por dois retalhistas independentes. No entanto, o produto é de marca genérica sem reputação, não suporta fast charging (confirmado nas reviews), o conector Lightning está a tornar-se obsoleto com a transição da Apple para USB-C, e existem alternativas de marcas reconhecidas (Baseus, Anker) por preço similar ou inferior. O valor de compra é baixo apesar do desconto elevado. [Bloqueado Python: relação qualidade/preço baixa — Marca genérica sem reputação; cabo 3-em-1 sem fast charging confirmado, Lightning obsoleto com transição da Apple para USB-C.]
