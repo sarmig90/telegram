@@ -3619,3 +3619,50 @@
 13:46:17 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
 13:46:17 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
 13:46:26 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Amazon Alexa Tablet 12 Pro, 8GB RAM, 128GB, ecrã 12" 2.8K, 1 unidade — Preço promocional de 354,77 EUR confirmado no texto; mediana de mercado independente é 499 EUR, dando desconto real de ~28,9%, abaixo do limiar de 30%. Sem prova de mínimo histórico, não cumpre nenhuma das vias de aprovação.
+
+===== RUN 2026-12-20 13:50:41 WET (#50633554517) =====
+13:50:41 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:50:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290033 (ASIN=B00BCZZD7M, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:50:53 | INFO | Pesquisa web [tinysearch] 'Fartools DWS 180C Lixadora orbital de parede de 900 W preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [429 hoje, 7031 mês]
+13:50:53 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+13:50:53 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+13:50:58 | INFO | Pesquisa web [ddgs] 'Fartools DWS 180C Lixadora orbital de parede de 900 W preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [67 hoje, 998 mês]
+13:51:00 | WARNING | Erro na pesquisa ddgs (Fartools DWS 180C Lixadora orbital preço): No results found.
+13:51:00 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+13:51:04 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (63.38 EUR vs mediana 115.0 EUR, -45%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:51:04 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290034 (ASIN=B0CXJ2K38S, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:51:09 | INFO | Pesquisa web [tinysearch] 'Lexibook Disney Stitch C45D Calculadora de bolso azul preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [430 hoje, 7032 mês]
+13:51:17 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (4.49 EUR vs mediana 7.99 EUR, -44%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:51:17 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290035 (ASIN=B0C5CZ9PW3, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:51:32 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [225/900 hoje, 2892 mês]
+13:51:32 | INFO | Pesquisa web [tinysearch] 'Korffe Carro telecomandado todo-o-terreno 4WD com rotação de e resistente preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [431 hoje, 7033 mês]
+13:51:36 | INFO | Pesquisa web [ddgs] 'Korffe Carro telecomandado todo-o-terreno 4WD com rotação de e resistente preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [68 hoje, 999 mês]
+13:51:39 | INFO | Pesquisa web [ddgs] 'Korffe Carro telecomandado todo-o-terreno 4WD preço' -> 6 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [69 hoje, 1000 mês]
+13:51:39 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+13:51:49 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (22.25 EUR vs mediana 29.39 EUR, -24%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:51:50 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:51:50 | INFO | [PortugalGeek] Sem novas publicações.
+13:51:50 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:51:50 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:51:52 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:51:52 | INFO | [Chollometro] Sem novas publicações.
+13:51:56 | INFO | Reforço 2.ª auditoria [tinysearch] 'Fartools DWS 180C Lixadora orbital de parede 900W 180mm preço Portugal Espanha' -> 5 resultado(s) (2 com preço, 2 indep., 0 hist.) [432 hoje, 7034 mês]
+13:51:58 | INFO | Pesquisa reviews [tinysearch] 'Fartools DWS 180C Lixadora orbital de parede 900W review pros cons problemas' -> 10 resultado(s) [433 hoje, 7035 mês]
+13:52:00 | INFO | Pesquisa reviews [tinysearch] 'Lexibook Disney Stitch C45D Calculadora de bolso azul review pros cons problemas' -> 9 resultado(s) [434 hoje, 7036 mês]
+13:52:00 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+13:52:00 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:52:00 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:52:00 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:52:00 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+13:52:01 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+13:52:01 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+13:52:19 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Fartools DWS 180C, lixadora orbital de parede 900W, disco 180mm, 1 unidade — A evidência só contém preços da variante DWS 180 (710W), não do DWS 180C (900W), pelo que não é possível validar o desconto de 63,38 EUR; sem retalhistas independentes nem histórico Amazon verificado para o modelo exato, a oferta fica não aprovada.
+13:52:23 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por openrouter:z-ai/glm-5.3:free (15/45 hoje)): Lexibook Disney Stitch C45D, calculadora de bolso azul, 1 unidade (-44% / 3.5 EUR)
+13:52:31 | INFO | Reforço 2.ª auditoria [tinysearch] 'Korffe Carro telecomandado todo-o-terreno 4WD 1 preço Portugal Espanha' -> 6 resultado(s) (1 com preço, 1 indep., 0 hist.) [435 hoje, 7037 mês]
+13:52:33 | INFO | Pesquisa reviews [tinysearch] 'Korffe | Carro telecomandado todo-o-terreno 4WD review pros cons problemas' -> 10 resultado(s) [436 hoje, 7038 mês]
+13:52:33 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+13:52:33 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:52:33 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:52:33 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:52:33 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+13:52:42 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Korffe Carro Telecomandado Todo-o-Terreno 4WD 360° 2.4GHz, 1 unidade — A evidência não contém qualquer retalhista independente a vender o mesmo modelo Korffe: os preços do Kuantokusta referem-se a marcas e modelos distintos, e a referência de 27.03 EUR vs 40.10 EUR provém de fonte não identificada (provável listagem Amazon/PVPR), não validável. Sem fontes externas fiáveis nem histórico Amazon verificado, é impossível comprovar o desconto de 22.25 EUR, pelo que a oferta é rejeitada.
