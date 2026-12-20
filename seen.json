@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90838",
     "bilbiamtengarsada/289188",
     "bilbiamtengarsada/289189",
     "bilbiamtengarsada/289190",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/289935",
     "bilbiamtengarsada/289936",
     "bilbiamtengarsada/289937",
-    "descontosAinanas/183523"
+    "descontosAinanas/183523",
+    "bilbiamtengarsada/289938"
   ],
   "alerted_items": {
     "asin:B08VH86B3G": {
@@ -6022,24 +6022,13 @@
     "asin:B0DGGDC7VX": {
       "ts": 1797727994,
       "price": 15.24
+    },
+    "asin:B08VQ4X4RC": {
+      "ts": 1797728484,
+      "price": 16.86
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "mandarina",
-        "duck",
-        "hunter",
-        "crossover",
-        "mulher"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 34.18,
-      "ts": 1797676362.7410173,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305922"
-    },
     {
       "tokens": [
         "guess",
@@ -15962,6 +15951,25 @@
       "ts": 1797727994.7871447,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289936"
+    },
+    {
+      "tokens": [
+        "tamanho",
+        "hugo",
+        "t-shirt",
+        "canelada",
+        "gola",
+        "redonda",
+        "corte",
+        "regular",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.86,
+      "ts": 1797728484.710645,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289938"
     }
   ],
   "pending_verify": {},
@@ -20923,7 +20931,7 @@
       "2026-12-17": 45,
       "2026-12-18": 45,
       "2026-12-19": 45,
-      "2026-12-20": 6
+      "2026-12-20": 7
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -20936,7 +20944,7 @@
       "2026-12-17": 687,
       "2026-12-18": 782,
       "2026-12-19": 1126,
-      "2026-12-20": 33
+      "2026-12-20": 34
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20970,7 +20978,7 @@
       "2026-12-17": 322,
       "2026-12-18": 364,
       "2026-12-19": 539,
-      "2026-12-20": 17
+      "2026-12-20": 19
     },
     "vinted": {
       "2026-12-13": 6,
@@ -31855,24 +31863,18 @@
         "p": 5.07,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B08VQ4X4RC": [
+      {
+        "ts": 1797728484,
+        "p": 16.86,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797724556,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289913",
-      "produto": "Timex Essex Day and Date 45 mm (1 unidade)",
-      "promo": 63.01,
-      "market": 63.01,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Não foram encontrados retalhistas independentes ou histórico de preços verificável para este modelo específico, impossibilitando a validação do desconto face a…",
-      "url": "https://www.amazon.es/dp/B0GNSMJP7K"
-    },
     {
       "ts": 1797724734,
       "channel": "Dezcontos.pt",
@@ -32054,6 +32056,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto de 54% face à mediana de mercado (10,98 €) é real e confirmado por dois retalhistas independentes. No entanto, o produto é de marca genérica sem rep…",
       "url": "https://www.amazon.es/dp/B0GGYZLXC3"
+    },
+    {
+      "ts": 1797728484,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289938",
+      "produto": "HUGO T-shirt canelada de gola redonda (Tamanho S)",
+      "promo": 16.86,
+      "market": 35.42,
+      "disc": 52,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "Embora não existam retalhistas independentes na evidência para validar o preço, o desconto de 52% face à média de 90 dias da Amazon é extremamente agressivo pa…",
+      "url": "https://www.amazon.es/dp/B08VQ4X4RC"
     }
   ],
   "stage1_usage": {
@@ -32750,13 +32765,14 @@
       1797727288.1069386,
       1797727568.088106,
       1797727588.8998914,
-      1797727994.7870917
+      1797727994.7870917,
+      1797728484.7105951
     ],
     "gemma-4-31b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797727280,
+      "ts": 1797728482,
       "reason": "erro 432"
     }
   },
@@ -32793,8 +32809,8 @@
         "published": 106
       },
       "2026-12-20": {
-        "seen": 23,
-        "evaluated": 19,
+        "seen": 24,
+        "evaluated": 20,
         "published": 7
       }
     },
