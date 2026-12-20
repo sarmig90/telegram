@@ -5655,3 +5655,109 @@
 19:16:52 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 19:17:04 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Apple AirTag (2.ª geração), 1 unidade — Desconto real de ~27% face ao único retalhista independente válido (MEO 34,99€), abaixo do limiar de 30%. A evidência de pesquisa contém apenas 1 fonte fiável (bixo.es com preço claramente errado), pelo que não é possível confirmar o desconto com confiança suficiente para aprovação.
 19:17:04 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (alta): AISENS Carregador GaN 20W (1x USB-C PD3.0 + 1x USB-A QC3.0), preto, 1 unidade — Desconto real de ~17% face à mediana de retalhistas independentes (6,51€), abaixo do limiar de 30%. O rótulo 'MINIMO HISTORICO' e 'PVP 7,98€' não é confirmado pela evidência externa; o PVPR de 7,98€ parece inflacionado face aos preços reais de mercado. Oferta não atinge critérios de aprovação. [Bloqueado Python (2.ª auditoria): mediana real 6.51 EUR -> -24%]
+
+===== RUN 2026-12-20 19:20:43 WET (#50668833826) =====
+19:20:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:20:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290086 (ASIN=B0DF2SQFFF, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:20:51 | INFO | Pesquisa web [tinysearch] 'Nesquik Preparado em pó de morango para bebidas lácteas 14 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [722 hoje, 7324 mês]
+19:20:53 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (35.96 EUR vs mediana 53.62 EUR, -33%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:20:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290087 (ASIN=B07KLY84NB, modelo=gemini-3.1-flash-lite)...
+19:20:57 | INFO | Pesquisa web [tinysearch] 'XIAOSTAR LB-A4-ES Mesa de luz LED A4 para desenho preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [723 hoje, 7325 mês]
+19:21:04 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (22.93 EUR vs mediana 58.85 EUR, -61%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:21:06 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:21:06 | INFO | [PortugalGeek] A avaliar portugalgeek/306427 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:21:13 | INFO | TinyFetch: 2/3 URL(s) lidos -> 2 preço(s) extraído(s) [433/900 hoje, 3100 mês]
+19:21:13 | INFO | Pesquisa web [tinysearch] 'Juego de construcción de Halloween Evil House Haunted Deadly Darkness preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 0/2 lojas indep. relevantes) [724 hoje, 7326 mês]
+19:21:13 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:21:13 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:21:16 | INFO | Pesquisa web [ddgs] 'Juego de construcción de Halloween Evil House Haunted Deadly Darkness preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [143 hoje, 1074 mês]
+19:21:18 | INFO | Pesquisa web [ddgs] 'Juego de construcción de Halloween preço' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [144 hoje, 1075 mês]
+19:21:18 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+19:21:25 | INFO | [PortugalGeek] Rejeitado (gemini-3.1-flash-lite | alta): Evil House Building Set (639 peças, compatível com Lego) — O preço promocional de 20,61€ representa um desconto real de 31% face ao valor de mercado verificado de 29,99€, cumprindo o critério de imperdível. [Bloqueado Python: mediana real 23.99 EUR -> -14%]
+19:21:25 | INFO | [PortugalGeek] A avaliar portugalgeek/306428 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+19:21:28 | INFO | Pesquisa web [tinysearch] 'ARTIACH Dinosaurus Choco Branco 264g 6 saquinhos preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [725 hoje, 7327 mês]
+19:21:35 | INFO | [PortugalGeek] Rejeitado (gemini-3.1-flash-lite | alta): Artiach Dinosaurus Choco Branco 264g (2 packs de 6 saquinhos) — O preço promocional de 5,68€ representa uma poupança de apenas 16% face à mediana dos preços de mercado (6,94€), não atingindo o limiar de 30% necessário para ser considerado imperdível. [Bloqueado Python: mediana real 6.94 EUR -> -18%]
+19:21:35 | INFO | [PortugalGeek] A avaliar portugalgeek/306429 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:21:53 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [436/900 hoje, 3103 mês]
+19:21:53 | INFO | Pesquisa web [tinysearch] 'Vicloon Pegadas para bebé recém-nascido 6 cartões de impressão e preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [726 hoje, 7328 mês]
+19:22:16 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+19:22:16 | INFO | Pesquisa web [ddgs] 'Vicloon Pegadas para bebé recém-nascido 6 cartões de impressão e preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [145 hoje, 1076 mês]
+19:22:24 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (5.5 EUR vs mediana 7.55 EUR, -27%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:22:24 | INFO | [PortugalGeek] A avaliar portugalgeek/306430 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+19:22:27 | INFO | Pesquisa web [tinysearch] 'WMF Tacho 28 cm com Tampa de Vidro 4 5 preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [727 hoje, 7329 mês]
+19:22:34 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (44.01 EUR vs mediana 82.48 EUR, -47%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:22:34 | INFO | [PortugalGeek] A avaliar portugalgeek/306431 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:22:37 | INFO | Pesquisa web [tinysearch] 'Funko Popsies Disney The Nightmare Before Christmas Jack Skellington Valentine's preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [728 hoje, 7330 mês]
+19:22:44 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (4.88 EUR vs mediana 10.08 EUR, -52%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:22:44 | INFO | [PortugalGeek] A avaliar portugalgeek/306432 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:22:47 | INFO | Pesquisa web [tinysearch] 'EASTPAK Delegate Bolsa de tiracolo preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [729 hoje, 7331 mês]
+19:22:54 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (26.21 EUR vs mediana 45.7 EUR, -43%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:22:54 | INFO | [PortugalGeek] A avaliar portugalgeek/306433 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+19:23:01 | INFO | Pesquisa web [tinysearch] 'Lacoste Pulseira de corrente para mulher Coleção CROCODILE disponível em preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [730 hoje, 7332 mês]
+19:23:08 | INFO | [PortugalGeek] Rejeitado (gemini-3.1-flash-lite | alta): Pulseira Lacoste Coleção CROCODILE (1 unidade) — O preço promocional de 45,53€ está alinhado com o valor de mercado praticado em retalhistas como a Zalando, não representando um desconto real superior a 30% face à mediana de mercado. [Bloqueado Python: mediana real 57.28 EUR -> -21%]
+19:23:08 | INFO | [PortugalGeek] A avaliar portugalgeek/306434 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+19:23:31 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [438/900 hoje, 3105 mês]
+19:23:31 | INFO | Pesquisa web [tinysearch] 'Levi's Levi's L-pack Standard Issue mochila unissexo para adulto preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [731 hoje, 7333 mês]
+19:23:34 | INFO | Pesquisa web [ddgs] 'Levi's Levi's L-pack Standard Issue mochila unissexo para adulto preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [146 hoje, 1077 mês]
+19:23:46 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [441/900 hoje, 3108 mês]
+19:23:46 | INFO | Pesquisa web [ddgs] 'Levi's Levi's L-pack Standard Issue preço' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [147 hoje, 1078 mês]
+19:23:54 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (23.84 EUR vs mediana 38.4 EUR, -38%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:23:57 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:23:58 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183705 (ASIN=B0BTYCJXBK, modelo=gemini-3.1-flash-lite)...
+19:24:04 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [443/900 hoje, 3110 mês]
+19:24:04 | INFO | Pesquisa web [tinysearch] 'Auriculares Bluetooth Soundcore P20i da Anker com diafragmas de 10mm preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [732 hoje, 7334 mês]
+19:24:11 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Auriculares Bluetooth Soundcore P20i da Anker (1 unidade) — O preço promocional de 18,29€ está alinhado com o valor de mercado praticado por outros retalhistas (17,99€), não representando um desconto real significativo face à concorrência. [Bloqueado Python: mediana real 17.99 EUR -> +2%]
+19:24:11 | INFO | [Descontos AINANAS] Cooldown alerta levantado por baixa de preço (asin:B0BZS7CRQ8: 28.87 -> 1.52 EUR): descontosAinanas/183706
+19:24:11 | INFO | [Descontos AINANAS] Cooldown avaliação levantado por baixa de preço (asin:B0BZS7CRQ8: 28.87 -> 1.52 EUR): descontosAinanas/183706
+19:24:11 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183706 (ASIN=B0BZS7CRQ8, modelo=gemini-3.1-flash-lite)...
+19:24:19 | INFO | TinyFetch: 2/3 URL(s) lidos -> 2 preço(s) extraído(s) [445/900 hoje, 3112 mês]
+19:24:19 | INFO | Pesquisa web [tinysearch] 'Sérum facial FOREO Supercharged Serum 2.0 com ácido hialurónico colagénio preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [733 hoje, 7335 mês]
+19:24:26 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (28.87 EUR vs mediana 52.58 EUR, -45%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:24:26 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B09V86H2WN): descontosAinanas/183707
+19:24:29 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:24:30 | INFO | [Chollometro] A avaliar chollometro/90953 (ASIN=0349720983, modelo=gemini-3.1-flash-lite)...
+19:24:33 | INFO | Pesquisa web [tinysearch] 'UN Cuaderno Frida Kahlo tapa dura preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [734 hoje, 7336 mês]
+19:24:40 | INFO | [Chollometro] Rejeitado (gemini-3.1-flash-lite | alta): Caderno de capa dura Frida Kahlo (1 unidade) — O preço promocional de 12,76€ é superior ao praticado pelo Continente (12,55€), não representando qualquer poupança real face ao mercado nacional. [Bloqueado Python: mediana real 13.75 EUR -> -7%]
+19:24:42 | INFO | Pesquisa reviews [tinysearch] 'Nesquik Preparado em pó de morango review pros cons problemas' -> 10 resultado(s) [735 hoje, 7337 mês]
+19:24:45 | INFO | Pesquisa reviews [tinysearch] 'XIAOSTAR LB-A4-ES Mesa de luz LED A4 review pros cons problemas' -> 10 resultado(s) [736 hoje, 7338 mês]
+19:24:45 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+19:24:45 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:24:45 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:24:45 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:24:45 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+19:24:45 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+19:24:45 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+19:24:45 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+19:25:01 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Nesquik Preparado em pó de morango para bebidas lácteas, Pack 14x350g — Embora o desconto nominal face à mediana (57,33€) seja ~37%, o preço promocional de 35,96€ (2,57€/un) está abaixo do preço promocional ativo do Pingo Doce (3,29€/un), o que indica que a Amazon.es está a alinhar com promoções de retalho PT e não a oferecer uma poupança real adicional. O alegado 'preço mínimo histórico' não é verificável na evidência. Confiança baixa pela ausência de histórico Amazon e pela suspeita de desconto inflacionado face a promoções ativas em supermercado.
+19:25:01 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): XIAOSTAR LB-A4-ES Mesa de luz LED A4 para desenho — Rejeitado por múltiplos motivos: (1) sinal_forte=false com marca genérica XIAOSTAR sem reputação estabelecida na categoria; (2) apenas 1 retalhista independente válido (Riera Alta) para produto possivelmente diferente (Ultra-Thin vs. modelo LB-A4-ES), não cumprindo o mínimo de 2 fontes; (3) valor_compra baixo — marca dropshipping sem reviews conclusivas, alternativas de marcas estabelecidas (ArtCreation, outros fabricantes) disponíveis a preços comparáveis em retalho PT. [Bloqueado Python: relação qualidade/preço baixa — XIAOSTAR é marca genérica de dropshipping sem reputação técnica; mesa de luz LED A4 básica com alternativas de marcas estabelecidas a preços similares.]
+19:25:07 | INFO | Pesquisa reviews [tinysearch] 'Vicloon Kit de Impressão de Pegadas (3 almofadas review pros cons problemas' -> 7 resultado(s) [737 hoje, 7339 mês]
+19:25:09 | INFO | Pesquisa reviews [tinysearch] 'WMF Tacho/Frigideira 28 cm com tampa de vidro review pros cons problemas' -> 10 resultado(s) [738 hoje, 7340 mês]
+19:25:09 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+19:25:09 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:25:09 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:25:09 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:25:09 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+19:25:09 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+19:25:29 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): Vicloon Kit de Impressão de Pegadas para bebé recém-nascido (3 almofadas de tinta, 6 cartões, azul) — Desconto real de apenas 27% face ao único preço de mercado confirmado (7,55 EUR), abaixo do limiar de 30%. Marca genérica sem reviews verificáveis; não há fontes suficientes para aprovar com confiança.
+19:25:29 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): WMF Tacho 28 cm com tampa de vidro, 4,5 L, indução, antiaderente — Desconto real de 38% face ao único retalhista independente confirmado (70,49 EUR), acima do limiar de 30%. No entanto, apenas 1 fonte independente válida (não 2), o que impede aprovação com confiança alta nos termos da regra.
+19:25:32 | INFO | Pesquisa reviews [tinysearch] 'Funko Popsies: Disney The Nightmare Before Christmas - review pros cons problemas' -> 10 resultado(s) [739 hoje, 7341 mês]
+19:25:35 | INFO | Pesquisa reviews [tinysearch] 'Eastpak Delegate Bolsa de tiracolo review pros cons problemas' -> 10 resultado(s) [740 hoje, 7342 mês]
+19:25:35 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+19:25:35 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:25:35 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:25:35 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:25:35 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+19:25:35 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+19:26:00 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (42/200 hoje)): Funko Popsies: Disney The Nightmare Before Christmas - Jack Skellington (Valentine's Day) - 1 unidade (-52% / 5.2 EUR)
+19:26:01 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (42/200 hoje)): Eastpak Delegate + Bolsa de tiracolo (conjunto mochila 20L + bolsa) - 1 conjunto (-31% / 11.74 EUR)
+19:26:05 | INFO | Reforço 2.ª auditoria [tinysearch] 'Mochila Levi's L-Pack Standard Issue preço Portugal Espanha' -> 6 resultado(s) (4 com preço, 4 indep., 0 hist.) [741 hoje, 7343 mês]
+19:26:08 | INFO | Pesquisa reviews [tinysearch] 'Mochila Levi's L-Pack Standard Issue review pros cons problemas' -> 7 resultado(s) [742 hoje, 7344 mês]
+19:26:10 | INFO | Pesquisa reviews [tinysearch] 'FOREO Supercharged Serum 2.0 review pros cons problemas' -> 10 resultado(s) [743 hoje, 7345 mês]
+19:26:10 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+19:26:10 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:26:10 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:26:10 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:26:10 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+19:26:10 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+19:26:26 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): Levi's L-Pack Standard Issue Mochila (1 unidade) — O PVPR de 30,39€ é inferior ao preço normal em Spartoo.pt (36,90€), About You (39,90€) e SportsDirect.pt (32,00€), sugerindo PVPR inflacionado para baixo. O site oficial Levi's ES/BE vende a 19,50–19,98€, abaixo do preço promocional de 23,84€. Desconto real face à mediana (~33,60€) ≈ 29%, abaixo do limiar de 30%. Rejeitado.
+19:26:26 | INFO | [Descontos AINANAS] Ignorado antes do Telegram (duplicado de chave asin:B0BZS7CRQ8): FOREO Supercharged Serum 2.0, 30ml (1 unidade)
