@@ -85,6 +85,7 @@ MAX_AI_AUDITS_PER_WATCH = int(os.getenv("MAX_AI_AUDITS_PER_WATCH") or "4")
 MAX_AI_AUDITS_PER_RUN = int(os.getenv("MAX_AI_AUDITS_PER_RUN") or "12")
 MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN") or "2")
 MAX_AUDIT_PHOTOS = max(1, min(4, int(os.getenv("MAX_AUDIT_PHOTOS") or "4")))
+MAX_ALERT_PHOTOS = max(1, min(10, int(os.getenv("MAX_ALERT_PHOTOS") or "10")))
 AUDIT_IMAGE_MAX_DIM = int(os.getenv("AUDIT_IMAGE_MAX_DIM") or "768")
 AUDIT_IMAGE_QUALITY = int(os.getenv("AUDIT_IMAGE_QUALITY") or "80")
 AI_TEMPERATURE = max(0.1, min(0.2, float(os.getenv("AI_TEMPERATURE") or "0.15")))
@@ -346,10 +347,25 @@ def tg_post(
     files: dict[str, Any] | None = None,
 ) -> Any:
     url = f"{TG_API}/{method}"
-    if files:
-        resp = requests.post(url, data=payload or {}, files=files, timeout=60)
-    else:
-        resp = requests.post(url, json=payload or {}, timeout=30)
+    req_timeout = 90 if (files and len(files) > 1) else (60 if files else 30)
+    last_exc: Exception | None = None
+    resp = None
+    for attempt in range(2):
+        try:
+            if files:
+                resp = requests.post(url, data=payload or {}, files=files, timeout=req_timeout)
+            else:
+                resp = requests.post(url, json=payload or {}, timeout=req_timeout)
+            break
+        except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as exc:
+            last_exc = exc
+            if attempt == 0:
+                log.warning("Telegram %s falhou por rede (%s); a tentar novamente...", method, exc)
+                time.sleep(1.5)
+                continue
+            raise
+    if resp is None:
+        raise RuntimeError(f"Telegram {method} sem resposta: {last_exc}")
     try:
         data = resp.json()
     except ValueError:
@@ -377,15 +393,30 @@ def send_text_message(text: str, disable_notification: bool = False) -> None:
     )
 
 
-def send_deal_alert(
+def _html_plain_len(html_text: str) -> int:
+    return len(html.unescape(re.sub(r"<[^>]+>", "", html_text)))
+
+
+def _truncate_text(text: str, max_chars: int) -> str:
+    if max_chars <= 0:
+        return ""
+    if len(text) <= max_chars:
+        return text
+    if max_chars == 1:
+        return "…"
+    return text[: max_chars - 1].rstrip() + "…"
+
+
+def _build_deal_caption(
     watch: dict[str, Any],
     item: dict[str, Any],
     audit: dict[str, Any],
-    photo_bytes: bytes | None,
-    rank: int = 1,
-    total_sent: int = 1,
-    total_approved: int = 1,
-) -> None:
+    rank: int,
+    total_sent: int,
+    total_approved: int,
+    include_inline_link: bool = False,
+    max_plain_chars: int = 1020,
+) -> str:
     price = float(item["price"])
     landed = calculate_landed_cost(price)
     ref = float(watch.get("market_ref_price") or 0)
@@ -411,17 +442,87 @@ def send_deal_alert(
     else:
         audit_meta = audit["source"]
 
-    caption = (
+    title_txt = _truncate_text(str(item.get("title") or "").strip(), 140)
+    head = (
         f"<b>{header_label}{disc_tag} | IA {audit['score']}/10</b>{rank_note}\n"
-        f"<b>{html.escape(item['title'])}</b>\n"
+        f"<b>{html.escape(title_txt)}</b>\n"
         f"{meta_line}"
         f"• <b>Anunciado:</b> {price:.2f} € | <b>À porta:</b> ~{landed:.2f} €"
         + (f" (ref.: ~{ref:.0f} €)" if ref > 0 else "")
-        + f"\n• <b>Pesquisa:</b> {html.escape(watch['name'])}\n"
-        f"• <b>{vis_tag}Auditoria ({html.escape(audit_meta)}):</b> {html.escape(audit['verdict'])}"
+        + f"\n• <b>Pesquisa:</b> {html.escape(watch['name'])}"
     )
-    if audit.get("fit_note"):
-        caption += f"\n• <b>Ação/Medidas:</b> <i>{html.escape(audit['fit_note'])}</i>"
+
+    link_footer = (
+        f'\n\n<a href="{html.escape(item["url"], quote=True)}">🛒 Abrir na Vinted</a>'
+        if include_inline_link and item.get("url")
+        else ""
+    )
+
+    verdict_raw = str(audit.get("verdict") or "").strip()
+    fit_raw = str(audit.get("fit_note") or "").strip()
+    audit_prefix = f"\n• <b>{vis_tag}Auditoria ({html.escape(audit_meta)}):</b> "
+    fit_prefix = "\n• <b>Ação/Medidas:</b> "
+
+    def _assemble(v_txt: str, f_txt: str) -> str:
+        body = head + audit_prefix + html.escape(v_txt)
+        if f_txt:
+            body += fit_prefix + f"<i>{html.escape(f_txt)}</i>"
+        return body + link_footer
+
+    caption = _assemble(verdict_raw, fit_raw)
+    if _html_plain_len(caption) <= max_plain_chars:
+        return caption
+
+    # Ajusta primeiro fit_note e depois verdict sem nunca partir tags HTML nem o link final
+    overhead_plain = _html_plain_len(head + audit_prefix + (fit_prefix if fit_raw else "") + link_footer)
+    avail = max(40, max_plain_chars - overhead_plain)
+    if fit_raw:
+        v_budget = min(len(verdict_raw), max(120, int(avail * 0.62)))
+        f_budget = max(0, avail - v_budget)
+        if f_budget < 25:
+            f_budget = 0
+            v_budget = max(40, max_plain_chars - _html_plain_len(head + audit_prefix + link_footer))
+        return _assemble(_truncate_text(verdict_raw, v_budget), _truncate_text(fit_raw, f_budget))
+    return _assemble(_truncate_text(verdict_raw, avail), "")
+
+
+def send_deal_alert(
+    watch: dict[str, Any],
+    item: dict[str, Any],
+    audit: dict[str, Any],
+    photos: list[bytes] | bytes | None,
+    rank: int = 1,
+    total_sent: int = 1,
+    total_approved: int = 1,
+) -> None:
+    if isinstance(photos, (bytes, bytearray)):
+        photo_list = [bytes(photos)]
+    elif isinstance(photos, list):
+        photo_list = [p for p in photos if p][:MAX_ALERT_PHOTOS]
+    else:
+        photo_list = []
+
+    use_album = len(photo_list) >= 2
+    caption_album = _build_deal_caption(
+        watch,
+        item,
+        audit,
+        rank=rank,
+        total_sent=total_sent,
+        total_approved=total_approved,
+        include_inline_link=True,
+        max_plain_chars=1020,
+    )
+    caption_single = _build_deal_caption(
+        watch,
+        item,
+        audit,
+        rank=rank,
+        total_sent=total_sent,
+        total_approved=total_approved,
+        include_inline_link=False,
+        max_plain_chars=1020,
+    )
 
     reply_markup = {
         "inline_keyboard": [
@@ -430,30 +531,70 @@ def send_deal_alert(
     }
 
     if DRY_RUN:
-        log.info("[DRY_RUN] ALERTA VENCEDOR -> %s", caption.replace("\n", " | ")[:320])
+        preview = (caption_album if use_album else caption_single).replace("\n", " | ")[:320]
+        log.info("[DRY_RUN] ALERTA VENCEDOR (%d foto(s)) -> %s", len(photo_list), preview)
         return
 
-    if photo_bytes:
+    # 1. Álbum Telegram (2 a 10 fotos) com legenda completa + link clicável na legenda
+    if use_album:
+        try:
+            media_payload: list[dict[str, Any]] = []
+            files_payload: dict[str, tuple[str, bytes, str]] = {}
+            for idx, pb in enumerate(photo_list):
+                attach_key = f"photo_{idx}"
+                entry: dict[str, Any] = {
+                    "type": "photo",
+                    "media": f"attach://{attach_key}",
+                }
+                if idx == 0:
+                    entry["caption"] = caption_album
+                    entry["parse_mode"] = "HTML"
+                media_payload.append(entry)
+                files_payload[attach_key] = (
+                    f"deal_{item['vinted_id']}_{idx}.jpg",
+                    pb,
+                    "image/jpeg",
+                )
+            tg_post(
+                "sendMediaGroup",
+                payload={
+                    "chat_id": str(CHAT_ID),
+                    "media": json.dumps(media_payload, ensure_ascii=False),
+                },
+                files=files_payload,
+            )
+            return
+        except Exception as exc:
+            log.warning(
+                "sendMediaGroup (%d fotos) falhou para #%s (%s); a tentar sendPhoto.",
+                len(photo_list),
+                item["vinted_id"],
+                exc,
+            )
+
+    # 2. Fallback para foto única (com botão inline)
+    if photo_list:
         try:
             tg_post(
                 "sendPhoto",
                 payload={
                     "chat_id": str(CHAT_ID),
-                    "caption": caption[:1024],
+                    "caption": caption_single,
                     "parse_mode": "HTML",
                     "reply_markup": json.dumps(reply_markup),
                 },
-                files={"photo": (f"deal_{item['vinted_id']}.jpg", photo_bytes, "image/jpeg")},
+                files={"photo": (f"deal_{item['vinted_id']}.jpg", photo_list[0], "image/jpeg")},
             )
             return
         except Exception as exc:
             log.warning("sendPhoto falhou para #%s (%s); a tentar sendMessage.", item["vinted_id"], exc)
 
+    # 3. Fallback final em texto (com botão inline)
     tg_post(
         "sendMessage",
         payload={
             "chat_id": CHAT_ID,
-            "text": caption[:4096],
+            "text": caption_single[:4096],
             "parse_mode": "HTML",
             "disable_web_page_preview": False,
             "reply_markup": reply_markup,
@@ -550,9 +691,25 @@ def select_audit_photo_urls(
     return unique[:max_photos]
 
 
-def extract_photo_urls(
-    raw_item: dict[str, Any], max_photos: int = MAX_AUDIT_PHOTOS
+def select_alert_photo_urls(
+    urls: list[str], max_photos: int = MAX_ALERT_PHOTOS
 ) -> list[str]:
+    """
+    Seleciona até max_photos (máx. 10, limite do álbum Telegram) em ordem:
+    - Até max_photos: devolve todas.
+    - Mais do que max_photos: primeiras (max_photos - 1) + última foto (etiqueta).
+    """
+    unique = deduplicate_photo_urls(urls)
+    if not unique or max_photos <= 0:
+        return []
+    if len(unique) <= max_photos:
+        return unique
+    if max_photos >= 2:
+        return unique[: max_photos - 1] + [unique[-1]]
+    return unique[:1]
+
+
+def extract_all_photo_urls(raw_item: dict[str, Any]) -> list[str]:
     urls: list[str] = []
     for key in ("photos", "images", "imageUrls", "photoUrls"):
         val = raw_item.get(key)
@@ -581,7 +738,13 @@ def extract_photo_urls(
                 )
                 if u:
                     urls.append(str(u).strip())
-    return select_audit_photo_urls(urls, max_photos=max_photos)
+    return deduplicate_photo_urls(urls)
+
+
+def extract_photo_urls(
+    raw_item: dict[str, Any], max_photos: int = MAX_AUDIT_PHOTOS
+) -> list[str]:
+    return select_audit_photo_urls(extract_all_photo_urls(raw_item), max_photos=max_photos)
 
 
 def normalize_raw_vinted_items(raw_items: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -598,7 +761,10 @@ def normalize_raw_vinted_items(raw_items: list[dict[str, Any]]) -> list[dict[str
         raw_cond = pick_text_field(r, "condition", "item_condition", "status")
         if raw_cond.upper() in ("ACTIVE", "SOLD", "DRAFT"):
             raw_cond = ""
-        photo_urls = extract_photo_urls(r, max_photos=MAX_AUDIT_PHOTOS)
+        all_photo_urls = select_alert_photo_urls(
+            extract_all_photo_urls(r), max_photos=MAX_ALERT_PHOTOS
+        )
+        photo_urls = select_audit_photo_urls(all_photo_urls, max_photos=MAX_AUDIT_PHOTOS)
         raw_url = str(r.get("url") or r.get("path") or f"/items/{vid}").strip()
         if raw_url.startswith("/"):
             raw_url = f"https://www.vinted.pt{raw_url}"
@@ -619,6 +785,7 @@ def normalize_raw_vinted_items(raw_items: list[dict[str, Any]]) -> list[dict[str
                 "url": raw_url,
                 "cover_url": photo_urls[0] if photo_urls else "",
                 "photo_urls": photo_urls,
+                "all_photo_urls": all_photo_urls,
             }
         )
     return normalized
@@ -1681,7 +1848,8 @@ def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
     global _DIRECT_DETAIL_BLOCKED
 
     existing_urls = deduplicate_photo_urls(
-        list(item.get("photo_urls") or [])
+        list(item.get("all_photo_urls") or [])
+        + list(item.get("photo_urls") or [])
         + ([item["cover_url"]] if item.get("cover_url") else [])
     )
     has_enough_photos = len(existing_urls) >= min(3, MAX_AUDIT_PHOTOS)
@@ -1690,6 +1858,7 @@ def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
     if not ENRICH_ITEM_DETAILS or not item.get("url") or (has_enough_photos and has_desc):
         selected = select_audit_photo_urls(existing_urls, max_photos=MAX_AUDIT_PHOTOS)
         item["photo_urls"] = selected
+        item["all_photo_urls"] = select_alert_photo_urls(existing_urls, max_photos=MAX_ALERT_PHOTOS)
         item["total_photos_found"] = len(existing_urls)
         item["included_last_photo"] = len(existing_urls) > 3 and len(selected) >= 4
         if selected and not item.get("cover_url"):
@@ -1749,6 +1918,7 @@ def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
 
     selected = select_audit_photo_urls(all_urls, max_photos=MAX_AUDIT_PHOTOS)
     item["photo_urls"] = selected
+    item["all_photo_urls"] = select_alert_photo_urls(all_urls, max_photos=MAX_ALERT_PHOTOS)
     item["total_photos_found"] = len(all_urls)
     item["included_last_photo"] = len(all_urls) > 3 and len(selected) >= 4
     if selected and not item.get("cover_url"):
@@ -1785,12 +1955,41 @@ def download_jpeg(url: str) -> bytes | None:
         return None
 
 
-def download_item_photos(item: dict[str, Any]) -> list[bytes]:
+def download_item_photos(
+    item: dict[str, Any],
+    cache_by_url: dict[str, bytes] | None = None,
+) -> list[bytes]:
     raw_urls = item.get("photo_urls") or ([item["cover_url"]] if item.get("cover_url") else [])
     urls = select_audit_photo_urls(raw_urls, max_photos=MAX_AUDIT_PHOTOS)
     imgs: list[bytes] = []
     for u in urls:
-        b = download_jpeg(u)
+        b = cache_by_url.get(u) if cache_by_url is not None else None
+        if b is None:
+            b = download_jpeg(u)
+            if b and cache_by_url is not None:
+                cache_by_url[u] = b
+        if b:
+            imgs.append(b)
+    return imgs
+
+
+def download_alert_photos(
+    item: dict[str, Any],
+    cache_by_url: dict[str, bytes] | None = None,
+) -> list[bytes]:
+    raw_urls = (
+        item.get("all_photo_urls")
+        or item.get("photo_urls")
+        or ([item["cover_url"]] if item.get("cover_url") else [])
+    )
+    urls = select_alert_photo_urls(raw_urls, max_photos=MAX_ALERT_PHOTOS)
+    imgs: list[bytes] = []
+    for u in urls:
+        b = cache_by_url.get(u) if cache_by_url is not None else None
+        if b is None:
+            b = download_jpeg(u)
+            if b and cache_by_url is not None:
+                cache_by_url[u] = b
         if b:
             imgs.append(b)
     return imgs
@@ -2387,7 +2586,8 @@ def main() -> None:
                 )
                 continue
 
-            photos_bytes = download_item_photos(item)
+            photo_cache: dict[str, bytes] = {}
+            photos_bytes = download_item_photos(item, cache_by_url=photo_cache)
             audit = audit_deal_with_ai(watch, item, photos_bytes)
             ai_audits_used += 1
             watch_audits += 1
@@ -2416,6 +2616,7 @@ def main() -> None:
                         "item": item,
                         "audit": audit,
                         "photo_bytes": photos_bytes[0] if photos_bytes else None,
+                        "photo_cache": photo_cache,
                         "discount_pct": disc,
                     }
                 )
@@ -2427,11 +2628,16 @@ def main() -> None:
     winners, discarded = select_winning_deals(ranked)
 
     for pos, w in enumerate(winners, start=1):
+        alert_photos = download_alert_photos(
+            w["item"], cache_by_url=w.get("photo_cache")
+        )
+        if not alert_photos and w.get("photo_bytes"):
+            alert_photos = [w["photo_bytes"]]
         send_deal_alert(
             w["watch"],
             w["item"],
             w["audit"],
-            w["photo_bytes"],
+            alert_photos,
             rank=pos,
             total_sent=len(winners),
             total_approved=len(ranked),
