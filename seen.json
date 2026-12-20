@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289326",
     "bilbiamtengarsada/289327",
     "bilbiamtengarsada/289328",
     "bilbiamtengarsada/289329",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/290023",
     "bilbiamtengarsada/290024",
     "bilbiamtengarsada/290025",
-    "chollometro/90940"
+    "chollometro/90940",
+    "descontosAinanas/183618"
   ],
   "alerted_items": {
     "url:portugalgeek.com/9nMRUJ": {
@@ -5995,28 +5995,13 @@
     "asin:B0GQVG2D3Z": {
       "ts": 1797770147,
       "price": 144.35
+    },
+    "asin:B0HJVCZRDB": {
+      "ts": 1797771075,
+      "price": 243.96
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "mascara",
-        "facial",
-        "hidrogel",
-        "caraseoul",
-        "glowganic",
-        "pro",
-        "collagen",
-        "pack",
-        "niacinamida"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 7.79,
-      "ts": 1797703885.482292,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183462"
-    },
     {
       "tokens": [
         "mini",
@@ -15814,6 +15799,32 @@
       "ts": 1797770147.8853617,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290025"
+    },
+    {
+      "tokens": [
+        "computador",
+        "portatil",
+        "bvate",
+        "14",
+        "polegadas",
+        "processador",
+        "celeron",
+        "4020",
+        "6gb",
+        "ram",
+        "ssd"
+      ],
+      "codes": [
+        "4020",
+        "6gb"
+      ],
+      "strong_codes": [
+        "4020"
+      ],
+      "price": 243.96,
+      "ts": 1797771075.1431239,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183618"
     }
   ],
   "pending_verify": {},
@@ -20972,7 +20983,7 @@
       "2026-12-17": 687,
       "2026-12-18": 782,
       "2026-12-19": 1126,
-      "2026-12-20": 413
+      "2026-12-20": 414
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20996,7 +21007,7 @@
       "2026-12-17": 103,
       "2026-12-18": 141,
       "2026-12-19": 226,
-      "2026-12-20": 61
+      "2026-12-20": 62
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -21006,7 +21017,7 @@
       "2026-12-17": 322,
       "2026-12-18": 364,
       "2026-12-19": 539,
-      "2026-12-20": 216
+      "2026-12-20": 218
     },
     "vinted": {
       "2026-12-13": 6,
@@ -31866,24 +31877,18 @@
         "p": 62.51,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0HJVCZRDB": [
+      {
+        "ts": 1797771075,
+        "p": 243.96,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797767479,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290001",
-      "produto": "Takara Tomy / Hasbro, Beyblade X BX-26 Booster Unicorn Sting 5-60GP, 1 unidade",
-      "promo": 18.3,
-      "market": 23.76,
-      "disc": 23,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 18,30 € na Amazon.es fica abaixo da média recente de 23,76 €, mas o desconto real de 23% não atinge o limiar de 30% necessário para ser…",
-      "url": "https://www.amazon.es/dp/B0D64TGH27"
-    },
     {
       "ts": 1797767741,
       "channel": "Dezcontos.pt",
@@ -32065,6 +32070,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço promocional de 144,35 EUR confirmado, mas o desconto real face à mediana da mesma variante com base AutoEmpty (181,45 EUR) é de apenas ~20%, abaixo do li…",
       "url": "https://www.amazon.es/dp/B0GQVG2D3Z"
+    },
+    {
+      "ts": 1797771075,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183618",
+      "produto": "Portátil Bvate 14 polegadas Celeron N4020 6GB RAM 256GB SSD",
+      "promo": 243.96,
+      "market": 243.96,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Trata-se de uma marca genérica de baixo custo sem presença comercial em retalhistas independentes verificados, faltando dados externos para comprovar o preço h…",
+      "url": "https://www.amazon.es/dp/B0HJVCZRDB"
     }
   ],
   "stage1_usage": {
@@ -32286,7 +32304,8 @@
       1797769593.0918865,
       1797769862.2368703,
       1797769888.0818453,
-      1797770147.8853192
+      1797770147.8853192,
+      1797771075.1430743
     ],
     "gemini-3.1-flash-lite": [
       1797757100.5567937,
@@ -32301,7 +32320,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797769864,
+      "ts": 1797771063,
       "reason": "erro 432"
     }
   },
@@ -32370,8 +32389,8 @@
         "published": 29
       },
       "2026-12-20": {
-        "seen": 97,
-        "evaluated": 48,
+        "seen": 98,
+        "evaluated": 49,
         "published": 20
       }
     },
