@@ -3869,3 +3869,27 @@
 14:35:40 | INFO | [Descontos AINANAS] Sem novas publicações.
 14:35:41 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:35:41 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-20 14:40:43 WET (#50638781583) =====
+14:40:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:40:43 | INFO | [Dezcontos.pt] Sem novas publicações.
+14:40:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:40:46 | INFO | [PortugalGeek] Sem novas publicações.
+14:40:48 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:40:49 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183631 (ASIN=B0CYTCFTLZ, modelo=gemini-3.5-flash-lite)...
+14:40:51 | INFO | Pesquisa web [tinysearch] 'Ténis adidas VL Court 3.0 para homem preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [460 hoje, 7062 mês]
+14:40:54 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (35.58 EUR vs mediana 65.62 EUR, -46%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:40:55 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183632 (ASIN=B0GVF24ZCJ, modelo=gemini-3.5-flash-lite)...
+14:41:00 | INFO | Pesquisa web [tinysearch] 'Pack de 2 walkie-talkies Kearui para crianças leves e fáceis preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [461 hoje, 7063 mês]
+14:41:09 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Pack de 2 walkie-talkies Kearui WTK-08 para crianças — A oferta apresenta um desconto de 28% face ao preço anterior na Amazon, mas a ausência de preços de referência em pelo menos dois retalhistas independentes na evidência impede uma classificação de confiança alta.
+14:41:10 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:41:10 | INFO | [Chollometro] Sem novas publicações.
+14:41:12 | INFO | Pesquisa reviews [tinysearch] 'Ténis Adidas VL Court 3.0 para homem review pros cons problemas' -> 10 resultado(s) [462 hoje, 7064 mês]
+14:41:12 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+14:41:12 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:41:12 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:41:12 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:41:12 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+14:41:12 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+14:41:12 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+14:41:21 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Ténis Adidas VL Court 3.0 para homem, 1 par — O preço de 35,58€ está apenas ~26% abaixo da mediana real validada (48,13€) e a LPoint.pt vende o mesmo modelo a 35,00€ em promoção, pelo que o desconto anunciado de 50% face a 71,16€ não é sólido. Sem mínimo histórico comprovado e desconto real < 30%, não cumpre os critérios de imperdível.
