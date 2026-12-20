@@ -6935,3 +6935,45 @@
 22:51:08 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
 22:51:08 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 22:51:25 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Hasbro Play-Doh F1259 O Dentista Brincalhão (8 boiões) — Preço de 11,78 € representa 27% de desconto face à mediana de 16,14 €, abaixo do limiar de 30%. Globerada já lista a 11,99 €, o que torna a poupança face ao mercado praticamente nula. Sem histórico comprovado e desconto <30%, não cumpre os critérios de aprovação automática. [Bloqueado Python (2.ª auditoria): mediana real 16.14 EUR -> -27%]
+
+===== RUN 2026-12-20 22:55:38 WET (#50691405722) =====
+22:55:38 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:55:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290121 (ASIN=B07RB5TJ82, modelo=gemini-3.1-flash-lite)...
+22:55:42 | INFO | Pesquisa web [tinysearch] 'Ufesa EX4950 Espremedor de citrinos elétrico com braço 600 W preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [886 hoje, 7488 mês]
+22:55:43 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+22:55:43 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+22:55:54 | INFO | TinyFetch: 2/3 URL(s) lidos -> 2 preço(s) extraído(s) [506/900 hoje, 3173 mês]
+22:55:54 | INFO | Pesquisa web [ddgs] 'Ufesa EX4950 Espremedor de citrinos elétrico com braço 600 W preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [184 hoje, 1115 mês]
+22:55:56 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (35.57 EUR vs mediana 65.5 EUR, -46%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:55:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290122 (ASIN=B00X0W9WZY, modelo=gemini-3.1-flash-lite)...
+22:55:58 | INFO | Pesquisa web [tinysearch] 'Mega Tommy Hilfiger Eton Carteira para homem com compartimento para preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [887 hoje, 7489 mês]
+22:56:06 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (34.42 EUR vs mediana 55.86 EUR, -38%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:56:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290123 (ASIN=B0CHS2GGN7, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+22:56:09 | INFO | Pesquisa web [tinysearch] 'Grupo Erik Lilo e Stitch Caderno A5 pontilhado com separadores preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [888 hoje, 7490 mês]
+22:56:16 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.06 EUR vs mediana 10.99 EUR, -54%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:56:17 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:56:17 | INFO | [PortugalGeek] Sem novas publicações.
+22:56:17 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:56:17 | INFO | [Descontos AINANAS] Sem novas publicações.
+22:56:17 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:56:17 | INFO | [Chollometro] Sem novas publicações.
+22:56:20 | INFO | Pesquisa reviews [tinysearch] 'Ufesa EX4950 Espremedor de citrinos elétrico 600W review pros cons problemas' -> 10 resultado(s) [889 hoje, 7491 mês]
+22:56:23 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger Eton, carteira para homem com compartimento review pros cons problemas' -> 3 resultado(s) [890 hoje, 7492 mês]
+22:56:23 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+22:56:23 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:56:23 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:56:23 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:56:23 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+22:56:23 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+22:56:23 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+22:56:23 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+22:56:34 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (76/200 hoje)): Ufesa EX4950 Espremedor de citrinos elétrico 600W (1 unidade) (-46% / 29.93 EUR)
+22:56:40 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (76/200 hoje)): Tommy Hilfiger Eton carteira para homem com compartimento para moedas (1 unidade) (-38% / 20.99 EUR)
+22:56:42 | INFO | Pesquisa reviews [tinysearch] 'Grupo Erik Lilo e Stitch Caderno A5 pontilhado review pros cons problemas' -> 9 resultado(s) [891 hoje, 7493 mês]
+22:56:42 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+22:56:42 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:56:42 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:56:42 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:56:42 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+22:56:42 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+22:56:47 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Grupo Erik Lilo e Stitch Caderno A5 pontilhado com separadores, 1 unidade — Sem fontes independentes para o produto exato (Lilo & Stitch, A5 pontilhado, 160 páginas, 1 unidade), impossível validar desconto real nem preço de mercado. Todas as referências na evidência correspondem a variantes ou quantidades diferentes. Rejeitado por falta de base de comparação fiável.
