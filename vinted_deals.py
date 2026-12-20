@@ -1286,9 +1286,13 @@ def condition_meets_min(item_cond: str, min_cond: str) -> bool:
     return item_rank >= min_rank
 
 
-def size_matches_watch(item_size: str, allowed_sizes: list[str]) -> bool:
-    if not allowed_sizes or not item_size:
+def size_matches_watch(
+    item_size: str, allowed_sizes: list[str], strict: bool = False
+) -> bool:
+    if not allowed_sizes:
         return True
+    if not item_size or not item_size.strip():
+        return not strict
     norm = item_size.strip().lower()
     for pat in WOMENS_SIZE_PATTERNS:
         if re.search(pat, norm):
@@ -1326,7 +1330,7 @@ def _contains_term(text: str, term: str) -> bool:
 
 
 def passes_deterministic_filters(
-    watch: dict[str, Any], item: dict[str, Any]
+    watch: dict[str, Any], item: dict[str, Any], strict_metadata: bool = False
 ) -> tuple[bool, str]:
     price = float(item["price"])
     if price <= 0:
@@ -1377,8 +1381,10 @@ def passes_deterministic_filters(
     if must_any and not any(_contains_term(title_low, w) for w in must_any):
         return False, "tipo de peça fora do alvo no título"
 
-    if not size_matches_watch(item.get("size", ""), watch.get("allowed_sizes") or []):
-        return False, f"tamanho incompatível ({item.get('size')})"
+    if not size_matches_watch(
+        item.get("size", ""), watch.get("allowed_sizes") or [], strict=strict_metadata
+    ):
+        return False, f"tamanho incompatível ({item.get('size') or 'desconhecido'})"
 
     if not condition_meets_min(item.get("condition", ""), watch.get("min_condition", "")):
         return False, f"estado abaixo do mínimo ({item.get('condition')})"
@@ -1528,6 +1534,24 @@ def parse_vinted_item_html(html_text: str, vinted_id: str = "") -> dict[str, Any
                         continue
                     if cand_desc and len(cand_desc) > len(result["description"]):
                         result["description"] = cand_desc
+            if not result["size"]:
+                for m_sz in re.finditer(r'"(?:size_title|sizeTitle|size)"\s*:\s*("(?:\\.|[^"\\])*")', chunk):
+                    try:
+                        cand_sz = json.loads(m_sz.group(1)).strip()
+                    except Exception:
+                        continue
+                    if cand_sz and len(cand_sz) <= 24:
+                        result["size"] = cand_sz
+                        break
+            if not result["condition"]:
+                for m_cd in re.finditer(r'"(?:status|condition|item_condition)"\s*:\s*("(?:\\.|[^"\\])*")', chunk):
+                    try:
+                        cand_cd = json.loads(m_cd.group(1)).strip()
+                    except Exception:
+                        continue
+                    if cand_cd and cand_cd.lower() in CONDITION_RANK:
+                        result["condition"] = cand_cd
+                        break
 
     # 3. JSON-LD (application/ld+json)
     if len(result["photo_urls"]) < 2 or not result["description"]:
@@ -1662,7 +1686,7 @@ def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
         if details["description"] and len(details["description"]) > len(item.get("description") or ""):
             item["description"] = details["description"]
         for field in ("brand", "size", "condition"):
-            if not item.get(field) and details.get(field):
+            if details.get(field) and (not item.get(field) or field in ("size", "condition")):
                 item[field] = details[field]
 
     selected = select_audit_photo_urls(all_urls, max_photos=MAX_AUDIT_PHOTOS)
@@ -2276,6 +2300,18 @@ def main() -> None:
                 time.sleep(AI_PACE_SECONDS)
 
             item = enrich_item_details(item)
+            ok_post, reason_post = passes_deterministic_filters(
+                watch, item, strict_metadata=True
+            )
+            if not ok_post:
+                log.info(
+                    "  [SKIP pós-detalhe] #%s (%s): %s",
+                    vid,
+                    item["title"][:35],
+                    reason_post,
+                )
+                continue
+
             photos_bytes = download_item_photos(item)
             audit = audit_deal_with_ai(watch, item, photos_bytes)
             ai_audits_used += 1
