@@ -1454,6 +1454,23 @@ def _extract_photos_from_photo_list(photo_list: list[Any]) -> list[str]:
     return deduplicate_photo_urls(urls)
 
 
+_NON_SIZE_FIT_VALUES = {
+    "regular", "regular fit", "classic", "classic fit", "custom", "custom fit",
+    "slim", "slim fit", "super slim", "extra slim", "body fit", "relaxed",
+    "relaxed fit", "straight", "straight fit", "tailored", "oversize", "oversized",
+    "cropped", "crop", "boxy", "standard",
+}
+
+
+def _is_valid_size_value(val: str) -> bool:
+    v = re.sub(r"\s+", " ", (val or "").strip().lower())
+    if not v or len(v) > 24:
+        return False
+    if v in _NON_SIZE_FIT_VALUES:
+        return False
+    return True
+
+
 def parse_vinted_item_html(html_text: str, vinted_id: str = "") -> dict[str, Any]:
     """
     Extrai todas as fotografias (em ordem) e a descrição completa da página individual de um anúncio Vinted.
@@ -1535,13 +1552,19 @@ def parse_vinted_item_html(html_text: str, vinted_id: str = "") -> dict[str, Any
                     if cand_desc and len(cand_desc) > len(result["description"]):
                         result["description"] = cand_desc
             if not result["size"]:
-                for m_sz in re.finditer(r'"(?:size_title|sizeTitle|size)"\s*:\s*("(?:\\.|[^"\\])*")', chunk):
-                    try:
-                        cand_sz = json.loads(m_sz.group(1)).strip()
-                    except Exception:
-                        continue
-                    if cand_sz and len(cand_sz) <= 24:
-                        result["size"] = cand_sz
+                for pat_sz in (
+                    r'"(?:size_title|sizeTitle)"\s*:\s*("(?:\\.|[^"\\])*")',
+                    r'"size"\s*:\s*("(?:\\.|[^"\\])*")',
+                ):
+                    for m_sz in re.finditer(pat_sz, chunk):
+                        try:
+                            cand_sz = json.loads(m_sz.group(1)).strip()
+                        except Exception:
+                            continue
+                        if _is_valid_size_value(cand_sz):
+                            result["size"] = cand_sz
+                            break
+                    if result["size"]:
                         break
             if not result["condition"]:
                 for m_cd in re.finditer(r'"(?:status|condition|item_condition)"\s*:\s*("(?:\\.|[^"\\])*")', chunk):
@@ -1685,9 +1708,14 @@ def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
             all_urls = deduplicate_photo_urls(details["photo_urls"] + existing_urls)
         if details["description"] and len(details["description"]) > len(item.get("description") or ""):
             item["description"] = details["description"]
-        for field in ("brand", "size", "condition"):
-            if details.get(field) and (not item.get(field) or field in ("size", "condition")):
-                item[field] = details[field]
+        if details.get("brand") and not item.get("brand"):
+            item["brand"] = details["brand"]
+        cand_size = (details.get("size") or "").strip()
+        if _is_valid_size_value(cand_size):
+            item["size"] = cand_size
+        cand_cond = (details.get("condition") or "").strip()
+        if cand_cond and cand_cond.lower() in CONDITION_RANK:
+            item["condition"] = cand_cond
 
     selected = select_audit_photo_urls(all_urls, max_photos=MAX_AUDIT_PHOTOS)
     item["photo_urls"] = selected
@@ -2299,9 +2327,13 @@ def main() -> None:
             if ai_audits_used > 0 and AI_PACE_SECONDS > 0:
                 time.sleep(AI_PACE_SECONDS)
 
+            prev_size = (item.get("size") or "").strip()
             item = enrich_item_details(item)
+            if not _is_valid_size_value(item.get("size") or "") and _is_valid_size_value(prev_size):
+                item["size"] = prev_size
+            has_valid_size = _is_valid_size_value(item.get("size") or "")
             ok_post, reason_post = passes_deterministic_filters(
-                watch, item, strict_metadata=True
+                watch, item, strict_metadata=has_valid_size
             )
             if not ok_post:
                 log.info(
