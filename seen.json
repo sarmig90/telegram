@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289386",
-    "bilbiamtengarsada/289387",
     "bilbiamtengarsada/289388",
     "bilbiamtengarsada/289389",
     "portugalgeek/305667",
@@ -2005,7 +2003,9 @@
     "portugalgeek/306415",
     "portugalgeek/306416",
     "portugalgeek/306417",
-    "chollometro/90949"
+    "chollometro/90949",
+    "descontosAinanas/183661",
+    "descontosAinanas/183662"
   ],
   "alerted_items": {
     "asin:B0FDQTCFXY": {
@@ -2873,10 +2873,6 @@
     "asin:B0FM6ZNCQ1": {
       "ts": 1797703885,
       "price": 7.79
-    },
-    "asin:B0771G89DF": {
-      "ts": 1797700250,
-      "price": 79.51
     },
     "asin:B0DSFL5SKS": {
       "ts": 1797702356,
@@ -5649,26 +5645,13 @@
     "asin:B09WW3XS9F": {
       "ts": 1797786354,
       "price": 4.99
+    },
+    "asin:B0HL91WZPQ": {
+      "ts": 1797787036,
+      "price": 111.81
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "tom",
-        "tailor",
-        "analisa",
-        "bolso",
-        "mulheres",
-        "preto",
-        "medio"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 26.51,
-      "ts": 1797717166.4919958,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306109"
-    },
     {
       "tokens": [
         "timex",
@@ -15456,6 +15439,28 @@
       "ts": 1797786354.7152832,
       "channel": "Chollometro",
       "post_id": "chollometro/90949"
+    },
+    {
+      "tokens": [
+        "tablet",
+        "yestel",
+        "10",
+        "polegadas",
+        "android",
+        "15",
+        "30gb",
+        "ram",
+        "128gb"
+      ],
+      "codes": [
+        "30gb",
+        "128gb"
+      ],
+      "strong_codes": [],
+      "price": 111.81,
+      "ts": 1797787036.553341,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183661"
     }
   ],
   "pending_verify": {},
@@ -19904,7 +19909,7 @@
       "2026-12-17": 687,
       "2026-12-18": 782,
       "2026-12-19": 1126,
-      "2026-12-20": 615
+      "2026-12-20": 616
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -19928,7 +19933,7 @@
       "2026-12-17": 103,
       "2026-12-18": 141,
       "2026-12-19": 226,
-      "2026-12-20": 116
+      "2026-12-20": 118
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -19938,7 +19943,7 @@
       "2026-12-17": 322,
       "2026-12-18": 364,
       "2026-12-19": 539,
-      "2026-12-20": 349
+      "2026-12-20": 353
     },
     "vinted": {
       "2026-12-13": 6,
@@ -30763,24 +30768,18 @@
         "p": 4.99,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0HL91WZPQ": [
+      {
+        "ts": 1797787036,
+        "p": 111.81,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797784945,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306397",
-      "produto": "Lacoste Pulseira com contas para mulher coleção ORBE",
-      "promo": 46.95,
-      "market": 79.0,
-      "disc": 41,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto encontra-se a 46,95€ na Amazon, consideravelmente abaixo do preço praticado em retalhistas nacionais como a Boutique dos Relógios (79,00€), traduzind…",
-      "url": "https://portugalgeek.com/6sOJ7a"
-    },
     {
       "ts": 1797785191,
       "channel": "PortugalGeek",
@@ -30962,6 +30961,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto anunciado de 41%, não existem retalhistas independentes ou dados de histórico suficientes na evidência para confirmar o preço de mercado hab…",
       "url": "https://portugalgeek.com/4aVCaA"
+    },
+    {
+      "ts": 1797787036,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183661",
+      "produto": "Tablet YESTEL 10,1 polegadas Android 15 (30GB RAM, 128GB ROM) com teclado, rato e capa",
+      "promo": 111.81,
+      "market": 203.3,
+      "disc": 45,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto aparente de 45%, mas não existem retalhistas independentes suficientes na evidência para validar o preço de mercado habitual, re…",
+      "url": "https://www.amazon.es/dp/B0HL91WZPQ"
     }
   ],
   "stage1_usage": {
@@ -31311,7 +31323,8 @@
       1797785536.91427,
       1797785549.8361008,
       1797785561.086721,
-      1797786354.7152388
+      1797786354.7152388,
+      1797787036.5532963
     ],
     "gemini-3.1-flash-lite": [
       1797757100.5567937,
@@ -31326,7 +31339,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797785168,
+      "ts": 1797786982,
       "reason": "erro 432"
     }
   },
@@ -31395,8 +31408,8 @@
         "published": 29
       },
       "2026-12-20": {
-        "seen": 140,
-        "evaluated": 78,
+        "seen": 142,
+        "evaluated": 79,
         "published": 26
       }
     },
