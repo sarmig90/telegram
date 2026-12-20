@@ -6977,3 +6977,34 @@
 22:56:42 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
 22:56:42 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 22:56:47 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Grupo Erik Lilo e Stitch Caderno A5 pontilhado com separadores, 1 unidade — Sem fontes independentes para o produto exato (Lilo & Stitch, A5 pontilhado, 160 páginas, 1 unidade), impossível validar desconto real nem preço de mercado. Todas as referências na evidência correspondem a variantes ou quantidades diferentes. Rejeitado por falta de base de comparação fiável.
+
+===== RUN 2026-12-20 23:01:04 WET (#50691957823) =====
+23:01:04 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:01:05 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290124 (ASIN=B08LLW4R6G, modelo=gemini-3.1-flash-lite)...
+23:01:08 | INFO | Pesquisa web [tinysearch] 'Mega Milka Oreo Pack de 3 tabletes de chocolate de preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [892 hoje, 7494 mês]
+23:01:10 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (3.2 EUR vs mediana 5.32 EUR, -40%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:01:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290125 (ASIN=B0F979GZ8B, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:01:14 | INFO | Pesquisa web [tinysearch] 'Mattel Games UNO Liars Jogo de cartas em caixa metálica preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [893 hoje, 7495 mês]
+23:01:21 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.82 EUR vs mediana 12.99 EUR, -24%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:01:21 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290126 (ASIN=B0C4FY8FXW, modelo=gemini-3.1-flash-lite)...
+23:01:25 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://lovi.care/skincare/pt-br/p/grace-and-stella/under-eye-mask/for/sensitive-skin -> https://lovi.care/skincare/pt-br/p/grace-and-stella/under-eye-mask/for/sensitive-skin
+23:01:26 | INFO | Pesquisa web [tinysearch] 'Grace Stella Máscaras para o contorno dos olhos para reduzir preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [894 hoje, 7496 mês]
+23:01:33 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Grace & Stella Máscaras para o contorno dos olhos, Pack 6 pares — A marca Grace & Stella não possui presença comercial em retalhistas independentes em Portugal para validação de preço, impossibilitando a confirmação de um desconto real face ao mercado.
+23:01:33 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:01:33 | INFO | [PortugalGeek] Sem novas publicações.
+23:01:34 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:01:34 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:01:34 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:01:34 | INFO | [Chollometro] Sem novas publicações.
+23:01:36 | INFO | Pesquisa reviews [tinysearch] 'Milka Oreo review pros cons problemas' -> 10 resultado(s) [895 hoje, 7497 mês]
+23:01:40 | INFO | Pesquisa reviews [tinysearch] 'Mattel Games UNO Liars, jogo de cartas em review pros cons problemas' -> 10 resultado(s) [896 hoje, 7498 mês]
+23:01:40 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+23:01:40 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:01:40 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:01:40 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:01:40 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+23:01:40 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+23:01:40 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+23:01:40 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+23:02:07 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (78/200 hoje)): Milka Oreo, Pack de 3 tabletes de 100g (300g total) (-40% / 2.12 EUR)
+23:02:07 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Mattel Games UNO Liars, jogo de cartas em caixa metálica — Desconto real de 24% face à única fonte independente (12,99€) não atinge o limiar de 30%. Sem histórico nos canais (sem registos 90d), a alegação de 'preço mínimo histórico' não é verificável. Apenas 1 retalhista independente válido na evidência, o que fragiliza a validação do preço de mercado.
