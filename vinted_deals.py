@@ -79,7 +79,7 @@ MIN_DISCOUNT_PCT = float(os.getenv("MIN_DISCOUNT_PCT") or "0.35")
 MIN_AI_SCORE = int(os.getenv("MIN_AI_SCORE") or "7")
 # 2.º e 3.º alertas na mesma corrida exigem nota forte (>= 8/10)
 EXTRA_ALERT_MIN_SCORE = int(os.getenv("EXTRA_ALERT_MIN_SCORE") or "8")
-MAX_AI_AUDITS_PER_WATCH = int(os.getenv("MAX_AI_AUDITS_PER_WATCH") or "3")
+MAX_AI_AUDITS_PER_WATCH = int(os.getenv("MAX_AI_AUDITS_PER_WATCH") or "4")
 MAX_AI_AUDITS_PER_RUN = int(os.getenv("MAX_AI_AUDITS_PER_RUN") or "12")
 MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN") or "3")
 MAX_AUDIT_PHOTOS = max(1, min(4, int(os.getenv("MAX_AUDIT_PHOTOS") or "4")))
@@ -174,6 +174,10 @@ B) Calças (chinos, ganga, alfaiataria):
 - Comprimento obrigatório para 1,86 m: entrepernas L32 ou L34 (comprimento lateral total ~105 a 108 cm).
 - Penalizar fortemente calças listadas apenas com tamanho genérico ("L", "XL") sem etiqueta W/L visível nas fotos nem medidas exatas na descrição.
 
+Regra de desempate nas medidas (CRÍTICA — distingue erro provado de ausência de medidas):
+- Medida ou etiqueta PROVADA como incompatível (ex.: fita métrica a marcar 56–60 cm axila a axila, etiqueta 15/38 ou M, descrição a indicar corte deformado/encolhido): REPROVA imediatamente (`approved: false`, `score` 1 a 4).
+- Peça de cima tamanho L com fotos reais limpas, estética atual e bom preço à porta, mas SEM medidas nem fita métrica nas fotos: NÃO reproves preventivamente só pelo risco genérico da marca. Aprova com teto máximo de `7/10` (`approved: true`) e pede a confirmação das medidas exatas (53–55 cm axila a axila e comprimento) no `fit_note`.
+
 ---
 ### 2. DETEÇÃO DE FOTOS DE IA / VIRTUAL TRY-ON (PRIORIDADE MÁXIMA)
 - Verifica se a foto principal é um render de IA / Virtual Try-On (iluminação excessivamente uniforme, pele/mãos artificiais, tecido demasiado liso sem dobras naturais, cenário de quarto genérico).
@@ -200,7 +204,7 @@ Ignora a classificação "Muito bom" / "Como novo" se as fotos ou o texto mostra
 ### 5. ESCALA DE PONTUAÇÃO ANTI-INFLAÇÃO (1 A 10)
 - 1 a 4 (`approved: false`): Defeito estrutural, design datado, suspeita de peça de senhora, risco de encolhimento ("XL convient L", etc.), material sintético fraco ou mau preço à porta.
 - 5 a 6 (`approved: false`): Apenas foto de IA/catálogo sem fotos reais, peça vulgar, fotos insuficientes para validar gola/bainha ou desconto pouco relevante.
-- 7 (`approved: true`): Boa peça com foto real limpa e bom preço à porta, MAS sem foto da etiqueta de composição OU sem medidas confirmadas (teto máximo de 7 quando faltam estas provas).
+- 7 (`approved: true`): Boa peça com foto real limpa, estética atual e bom preço à porta, MAS sem foto da etiqueta de composição OU sem medidas confirmadas (teto máximo de 7 quando faltam estas provas; não baixar para 4–6 apenas por ausência de medidas em peças L visualmente impecáveis).
 - 8 a 10 (`approved: true`): RESERVADO APENAS para peças com fotos reais nítidas e impecáveis, estética atual, material natural confirmado na etiqueta ou inequivocamente visível, baixo risco de corte para 1,86 m e preço à porta claramente vantajoso.
 
 ---
@@ -1328,6 +1332,10 @@ def passes_deterministic_filters(
     if price <= 0:
         return False, "preço inválido"
 
+    min_listed = float(watch.get("min_listed_price") or 0)
+    if min_listed > 0 and price < min_listed:
+        return False, f"preço {price:.2f} € < piso {min_listed:.2f} €"
+
     landed = calculate_landed_cost(price)
     max_landed = float(watch["max_landed_price"])
     if landed > max_landed:
@@ -2249,9 +2257,15 @@ def main() -> None:
             )
         )
 
+        used_direct_this_watch = (free_proxy_calls_this_run == 0 and apify_calls_this_run == 0)
+        if used_direct_this_watch and total_w > MAX_WATCHES_PER_RUN:
+            watch_audit_limit = min(MAX_AI_AUDITS_PER_WATCH, max(1, MAX_AI_AUDITS_PER_RUN // total_w))
+        else:
+            watch_audit_limit = MAX_AI_AUDITS_PER_WATCH
+
         watch_audits = 0
         for item in candidates:
-            if watch_audits >= MAX_AI_AUDITS_PER_WATCH or ai_audits_used >= MAX_AI_AUDITS_PER_RUN:
+            if watch_audits >= watch_audit_limit or ai_audits_used >= MAX_AI_AUDITS_PER_RUN:
                 break
 
             vid = item["vinted_id"]
