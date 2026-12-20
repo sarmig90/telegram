@@ -5823,3 +5823,24 @@
 19:29:19 | INFO | [Descontos AINANAS] Sem novas publicações.
 19:29:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 19:29:19 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-20 19:31:02 WET (#50669917004) =====
+19:31:02 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:31:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290095 (ASIN=B0D6GC21W1, modelo=gemini-3.1-flash-lite)...
+19:31:08 | INFO | Pesquisa web [tinysearch] 'Asmodee Dixit Odyssey Jogo de cartas de imaginação e criatividade preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [754 hoje, 7356 mês]
+19:31:12 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (25.2 EUR vs mediana 35.98 EUR, -30%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:31:14 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:31:14 | INFO | [PortugalGeek] Sem novas publicações.
+19:31:16 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:31:16 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:31:17 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:31:17 | INFO | [Chollometro] Sem novas publicações.
+19:31:19 | INFO | Pesquisa reviews [tinysearch] 'Asmodee Dixit Odyssey (Jogo de tabuleiro review pros cons problemas' -> 10 resultado(s) [755 hoje, 7357 mês]
+19:31:19 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:31:19 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:31:19 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:31:19 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+19:31:19 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+19:31:19 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+19:31:19 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+19:31:25 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Asmodee Dixit Odyssey (Jogo de tabuleiro/cartas) — 1 unidade — O desconto real face à mediana de retalhistas PT é de apenas 29,8%, abaixo do limiar de 30%. Adicionalmente, o texto do post identifica o produto como 'Dixit Odyssey' com URL Amazon B0dCBz6tW, enquanto a URL do candidato aponta para B0D6GC21W1 — divergência que levanta dúvidas sobre o produto exato a comprar. Sem aprovação.
