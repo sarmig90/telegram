@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289447",
-    "portugalgeek/305679",
     "portugalgeek/305680",
     "portugalgeek/305681",
     "portugalgeek/305682",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/290090",
     "bilbiamtengarsada/290091",
     "bilbiamtengarsada/290092",
-    "descontosAinanas/183708"
+    "descontosAinanas/183708",
+    "bilbiamtengarsada/290093",
+    "bilbiamtengarsada/290094"
   ],
   "alerted_items": {
     "url:portugalgeek.com/1WKdqK": {
@@ -5595,30 +5595,13 @@
     "asin:B08CY42S33": {
       "ts": 1797794883,
       "price": 30.49
+    },
+    "asin:B0BQF4NY2L": {
+      "ts": 1797794954,
+      "price": 34.46
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "durex",
-        "preservativos",
-        "perfect",
-        "connection",
-        "extra",
-        "lubrificados",
-        "adequado",
-        "sexo",
-        "anal",
-        "10",
-        "silicone"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 7.31,
-      "ts": 1797721324.9138281,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306185"
-    },
     {
       "tokens": [
         "oleo",
@@ -15380,6 +15363,26 @@
       "ts": 1797794881.5136807,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290092"
+    },
+    {
+      "tokens": [
+        "vichy",
+        "mineral",
+        "89",
+        "conjunto",
+        "serum",
+        "hidratante",
+        "75",
+        "ml",
+        "creme",
+        "72"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 34.46,
+      "ts": 1797794954.522798,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290094"
     }
   ],
   "pending_verify": {},
@@ -19474,7 +19477,7 @@
       "2026-12-17": 687,
       "2026-12-18": 782,
       "2026-12-19": 1126,
-      "2026-12-20": 752
+      "2026-12-20": 753
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -19519,34 +19522,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/xZcgt5": [
-      {
-        "ts": 1797584851,
-        "p": 41.16,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/p0kQj4": [
-      {
-        "ts": 1797584872,
-        "p": 394.73,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "asin:B0FPGS6543": [
-      {
-        "ts": 1797585052,
-        "p": 7.11,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "url:portugalgeek.com/xNm5MZ": [
-      {
-        "ts": 1797585069,
-        "p": 31.86,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/R4507U": [
       {
         "ts": 1797585083,
@@ -30366,24 +30341,18 @@
         "p": 7.2,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0BQF4NY2L": [
+      {
+        "ts": 1797794954,
+        "p": 34.46,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797794224,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290083",
-      "produto": "Apple AirTag (2.ª geração), 1 unidade",
-      "promo": 25.41,
-      "market": 34.99,
-      "disc": 27,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Desconto real de ~27% face ao único retalhista independente válido (MEO 34,99€), abaixo do limiar de 30%. A evidência de pesquisa contém apenas 1 fonte fiável…",
-      "url": "https://www.amazon.es/dp/B0GJTFY58R"
-    },
     {
       "ts": 1797794224,
       "channel": "PortugalGeek",
@@ -30565,6 +30534,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto de ~31% face à mediana de €161.95 cumpre o limiar de 30%, mas o preço de €110.80 é praticamente igual ao retalhista mais barato (Wau €100.64) e ao p…",
       "url": "https://www.amazon.es/dp/B0CZPMXGSH"
+    },
+    {
+      "ts": 1797794954,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290094",
+      "produto": "Vichy Minéral 89 Conjunto (Sérum 75 ml + Creme 15 ml)",
+      "promo": 34.46,
+      "market": 47.6,
+      "disc": 28,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O conjunto apresenta um desconto real de 28% face ao preço de mercado de 47,60€. Embora não atinja o limiar de 30% para 'imperdível' por via direta, a relação…",
+      "url": "https://www.amazon.es/dp/B0BQF4NY2L"
     }
   ],
   "stage1_usage": {
@@ -31009,7 +30991,8 @@
       1797794826.5779786,
       1797794848.2411585,
       1797794870.3351338,
-      1797794881.513643
+      1797794881.513643,
+      1797794954.522755
     ],
     "gemma-4-31b-it": []
   },
@@ -31052,8 +31035,8 @@
         "published": 106
       },
       "2026-12-20": {
-        "seen": 178,
-        "evaluated": 147,
+        "seen": 180,
+        "evaluated": 148,
         "published": 41
       }
     },
