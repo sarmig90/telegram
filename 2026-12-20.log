@@ -1124,3 +1124,29 @@
 06:55:57 | INFO | [Descontos AINANAS] Sem novas publicações.
 06:55:57 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 06:55:57 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-20 07:01:01 WET (#50594081231) =====
+07:01:01 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+07:01:01 | INFO | [Dezcontos.pt] Sem novas publicações.
+07:01:02 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+07:01:02 | INFO | [PortugalGeek] Sem novas publicações.
+07:01:02 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+07:01:02 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0H415FTZT): descontosAinanas/183532
+07:01:03 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183533 (ASIN=B01N25I1M2, modelo=gemini-3.1-flash-lite)...
+07:01:25 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [21/900 hoje, 2688 mês]
+07:01:25 | INFO | Pesquisa web [tinysearch] 'Sapatos Geox Uomo Symbol B para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [42 hoje, 6644 mês]
+07:01:25 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+07:01:25 | INFO | Pesquisa web [exa] 'Sapatos Geox Uomo Symbol B para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [8/45 hoje, 502 mês]
+07:01:28 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (50.8 EUR vs mediana 89.9 EUR, -43%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+07:01:29 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+07:01:29 | INFO | [Chollometro] Sem novas publicações.
+07:01:32 | INFO | Pesquisa reviews [tinysearch] 'Geox Uomo Symbol B review pros cons problemas' -> 9 resultado(s) [43 hoje, 6645 mês]
+07:01:32 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+07:01:32 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+07:01:32 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+07:01:32 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+07:01:32 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+07:01:32 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+07:01:32 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+07:01:57 | INFO | Amazon EU [B01N25I1M2]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 50.80 € [24/900 hoje, 2691 mês]
+07:01:57 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (12/200 hoje)): Geox Uomo Symbol B (U74A5B) sapato homem couro preto — 1 unidade (-43% / 39.1 EUR)
