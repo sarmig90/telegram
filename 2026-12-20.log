@@ -2754,3 +2754,34 @@
 11:05:34 | INFO | [Descontos AINANAS] Sem novas publicações.
 11:05:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:05:36 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-20 11:10:42 WET (#50617487360) =====
+11:10:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:10:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289972 (ASIN=B0FZVJGG4S, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:10:57 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [144/900 hoje, 2811 mês]
+11:10:57 | INFO | Pesquisa web [tinysearch] 'Braun Silk-épil 5 5-060 Depiladora elétrica para mulher com 3 preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [322 hoje, 6924 mês]
+11:11:00 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (60.98 EUR vs mediana 89.52 EUR, -32%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:11:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289973 (ASIN=B0H634CFSV, modelo=gemini-3.5-flash-lite)...
+11:11:04 | INFO | Pesquisa web [tinysearch] 'Google Pixel 11 Pro Smartphone Android livre com 512 GB preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [323 hoje, 6925 mês]
+11:11:29 | INFO | Amazon EU [B0H634CFSV]: 3/3 lidas (ok=1, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 914.78 € [147/900 hoje, 2814 mês]
+11:11:29 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Google Pixel 11 Pro 512 GB (16 GB RAM) — O preço promocional de 914,78 € fica significativamente abaixo do mercado (mediana de 1.103,26 €), traduzindo-se num desconto real de cerca de 20% face ao retalho nacional. [Bloqueado Python: mediana real 1103.26 EUR -> -17%]
+11:11:30 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:11:30 | INFO | [PortugalGeek] Sem novas publicações.
+11:11:30 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:11:30 | INFO | [Descontos AINANAS] Cooldown alerta levantado por baixa de preço (asin:B08LZPL6RD: 11.04 -> 1.42 EUR): descontosAinanas/183586
+11:11:30 | INFO | [Descontos AINANAS] Cooldown avaliação levantado por baixa de preço (asin:B08LZPL6RD: 11.04 -> 1.42 EUR): descontosAinanas/183586
+11:11:30 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183586 (ASIN=B08LZPL6RD, modelo=gemini-3.5-flash-lite)...
+11:11:33 | INFO | Pesquisa web [tinysearch] 'Barritas proteicas Warrior Flapjack pack de 12 com 75 g preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [324 hoje, 6926 mês]
+11:11:41 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (12.83 EUR vs mediana 21.33 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:11:41 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GNSMJP7K): descontosAinanas/183587
+11:11:42 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:11:42 | INFO | [Chollometro] Sem novas publicações.
+11:11:44 | INFO | Pesquisa reviews [tinysearch] 'Braun Silk-épil 5 5-060 com 3 acessórios review pros cons problemas' -> 10 resultado(s) [325 hoje, 6927 mês]
+11:11:46 | INFO | Pesquisa reviews [tinysearch] 'Warrior Flapjack review pros cons problemas' -> 9 resultado(s) [326 hoje, 6928 mês]
+11:11:46 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+11:11:46 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:12:18 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+11:12:18 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:13:03 | INFO | Amazon EU [B0FZVJGG4S]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 60.98 € [150/900 hoje, 2817 mês]
+11:13:04 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por gemini-3.8-flash (10/16 hoje)): Braun Silk-épil 5 5-060 com 3 acessórios (-28% / 23.44 EUR)
+11:13:04 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Warrior Flapjack Pack de 12 barritas x 75g Caramelo Salgado — Faltam retalhistas independentes fiáveis na evidência (apenas agregadores de descontos e histórico Amazon nos canais a 11,04 €), impossibilitando validar desconto real.
