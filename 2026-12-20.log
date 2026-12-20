@@ -7103,3 +7103,32 @@
 23:16:15 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
 23:16:15 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 23:16:20 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Reebok R125 Sapatilhas casuais para mulher (1 par) — Com apenas 1 fonte independente (e ainda variante masculina), não há base sólida para confirmar o desconto real de 39% nem o alegado preço mínimo histórico. A evidência não permite validação fiável da oferta.
+
+===== RUN 2026-12-20 23:20:46 WET (#50693998259) =====
+23:20:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:20:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290134 (ASIN=B09H5MT5GG, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:20:52 | INFO | Pesquisa web [tinysearch] 'Praticamente ao Gobikey Conjunto de luzes dianteira e traseira para preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [908 hoje, 7510 mês]
+23:20:53 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Gobikey Conjunto de luzes dianteira e traseira para bicicleta — Trata-se de um produto de marca genérica sem presença em retalhistas de referência, impossibilitando a validação de um preço de mercado real ou a confirmação de um desconto genuíno.
+23:20:53 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290135 (ASIN=B0B8BGTSG4, modelo=gemini-3.1-flash-lite)...
+23:21:01 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [519/900 hoje, 3186 mês]
+23:21:01 | INFO | Pesquisa web [tinysearch] 'Mega KIKO Milano Creamy Colour Comfort Lip Liner Lápis delineador preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [909 hoje, 7511 mês]
+23:21:01 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+23:21:01 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+23:21:04 | WARNING | Erro na pesquisa ddgs (Mega KIKO Milano Creamy Colour Comfort Lip Liner Lápis delineador preço Portugal Espanha): No results found.
+23:21:11 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.95 EUR vs mediana 9.99 EUR, -40%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:21:11 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:21:11 | INFO | [PortugalGeek] Sem novas publicações.
+23:21:11 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:21:12 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GGGRR21J): descontosAinanas/183734
+23:21:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:21:12 | INFO | [Chollometro] Sem novas publicações.
+23:21:17 | INFO | Reforço 2.ª auditoria [tinysearch] 'KIKO Milano Creamy Colour Comfort Lip Liner 1 2 preço Portugal Espanha' -> 6 resultado(s) (6 com preço, 4 indep., 0 hist.) [910 hoje, 7512 mês]
+23:21:23 | INFO | Pesquisa reviews [tinysearch] 'KIKO Milano Creamy Colour Comfort Lip Liner, 1 review pros cons problemas' -> 1 resultado(s) [911 hoje, 7513 mês]
+23:21:23 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:21:23 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:21:23 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:21:23 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+23:21:23 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+23:21:23 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+23:21:23 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+23:21:38 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (81/200 hoje)): KIKO Milano Creamy Colour Comfort Lip Liner, tom Red Amber, 1,2 g (-36% / 3.34 EUR)
