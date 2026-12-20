@@ -5844,3 +5844,36 @@
 19:31:19 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
 19:31:19 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 19:31:25 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Asmodee Dixit Odyssey (Jogo de tabuleiro/cartas) — 1 unidade — O desconto real face à mediana de retalhistas PT é de apenas 29,8%, abaixo do limiar de 30%. Adicionalmente, o texto do post identifica o produto como 'Dixit Odyssey' com URL Amazon B0dCBz6tW, enquanto a URL do candidato aponta para B0D6GC21W1 — divergência que levanta dúvidas sobre o produto exato a comprar. Sem aprovação.
+
+===== RUN 2026-12-20 19:35:37 WET (#50670433309) =====
+19:35:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:35:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290096 (ASIN=B0FX4CB51S, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:35:47 | INFO | Pesquisa web [tinysearch] 'há várias cores preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [756 hoje, 7358 mês]
+19:35:50 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Ficerd | Pack de 3 t-shirts para mulher — Não existem retalhistas independentes ou histórico de preços verificável para este produto genérico, impossibilitando a validação do desconto anunciado face ao mercado.
+19:35:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290097 (ASIN=B09H3GPXFZ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:35:57 | INFO | Pesquisa web [tinysearch] 'Forvert Melange Laptop Louis B Mochila para portátil em cinzento preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [757 hoje, 7359 mês]
+19:36:04 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (44.75 EUR vs mediana 58.75 EUR, -24%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:36:05 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306434): bilbiamtengarsada/290098
+19:36:05 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290099 (ASIN=B09CGSCBK5, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:36:14 | INFO | Pesquisa web [tinysearch] 'De Longhi Evo Máquina de café superautomática com 5 bebidas preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [758 hoje, 7360 mês]
+19:36:40 | INFO | Amazon EU [B09CGSCBK5]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 343.49 € [452/900 hoje, 3119 mês]
+19:36:40 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): De'Longhi Magnifica Evo ECAM290.61.SB, 1 unidade — O preço de 343,49€ é o mais baixo encontrado no mercado atual, situando-se abaixo da média de 376€-380€ praticada por retalhistas independentes. Embora o desconto percentual seja moderado, trata-se de um valor competitivo para este modelo superautomático. [Bloqueado Python: mediana real 379.99 EUR -> -10%]
+19:36:41 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290100 (ASIN=B0BQW9B92S, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:36:46 | INFO | Pesquisa web [tinysearch] 'Levi's Sneaker Pack de 2 sapatilhas casuais para homem preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [759 hoje, 7361 mês]
+19:36:54 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Levi's, Pack de meias (o post refere sapatilhas, mas a imagem e o ASIN correspondem a pack de meias) — O post induz em erro ao classificar um pack de meias como 'sapatilhas'. Sem dados de mercado fiáveis para este pack específico, não é possível validar o desconto como uma oportunidade real de mercado.
+19:36:57 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:36:57 | INFO | [PortugalGeek] Sem novas publicações.
+19:36:59 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:36:59 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:37:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:37:01 | INFO | [Chollometro] Sem novas publicações.
+19:37:02 | INFO | Pesquisa reviews [tinysearch] 'Forvert Melange Laptop Louis B review pros cons problemas' -> 10 resultado(s) [760 hoje, 7362 mês]
+19:37:02 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+19:37:02 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:37:02 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:37:02 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:37:02 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+19:37:02 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+19:37:02 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+19:37:02 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+19:37:20 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Forvert Melange Laptop Louis B, 1 unidade — Apenas 1 retalhista independente válido (58,75 €) na evidência, o que não cumpre o mínimo de 2 fontes exigidas para ofertas Amazon. O desconto real face a essa única referência é de 24%, abaixo do limiar de 30%. A alegação de preço mínimo histórico não é sustentável: a Amazon.es já listou este produto a 40,99 €, abaixo do preço promocional de 44,75 €. Rejeitado por insuficiência de fontes independentes e desconto abaixo do exigido.
