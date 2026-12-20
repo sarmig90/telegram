@@ -8,7 +8,7 @@ import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, parse_qsl, unquote, urlencode, urlparse, urlunparse
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import httpx
@@ -211,6 +211,7 @@ INFO_NOTICE_LINE_RE = re.compile(
     r"(?:\b(?:no|ao|en\s+el|al)\s+(?:checkout|carrinho|cesto|carrito|finalizar\s+a\s+compra|tramitar\s+el\s+pedido)\b)|"
     r"(?:\b(?:seleciona|selecciona|ativa|activa|marca)\b.{0,30}\b(?:subscreva\s+e\s+poupe|compra\s+recurrente|suscr[ií]bete\s+y\s+ahorra|cup[ãa]o|cup[óo]n|caixa|casilla)\b)|"
     r"(?:\b(?:cancel[áa]vel|cancelable)\s+(?:a\s+qualquer|ap[óo]s|en\s+cualquier|tras|cuando)\b)|"
+    r"(?:^\s*(?:[^\w\s]*\s*)?(?:adiciona(?:r)?|a[ñn]ad(?:e|ir)|coloca(?:r)?|mete(?:r)?|junta(?:r)?|leva(?:r)?|lleva(?:r)?|compra(?:r)?)\s+\d+\s*(?:x\b|packs?|unidades?|uds?\.?|un\.?|embalagens?|caixas?|cajas?|artigos?|produtos?)\b.{0,35}$)|"
     r"(?:\b(?:vendido\s+e\s+enviado|envio\s+gr[áa]tis\s+a\s+partir|portes\s+gr[áa]tis\s+a\s+partir|clica\s+no\s+link|segue-nos|siga-nos|descobre\s+mais\s+promos)\b)",
     re.IGNORECASE,
 )
@@ -579,6 +580,19 @@ NON_RETAILER_DOMAINS = (
     "researchgate.net",
     "grandeconsumo.com",
     "picclick.",
+    "ctt.pt",
+    "sicnoticias.pt",
+    "publico.pt",
+    "observador.pt",
+    "jn.pt",
+    "dn.pt",
+    "expresso.pt",
+    "cmjornal.pt",
+    "rtp.pt",
+    "tvi.iol.pt",
+    "cnnportugal.iol.pt",
+    "eco.sapo.pt",
+    "nit.pt",
 )
 FONTES_NOISE_WORDS = frozenset(
     {
@@ -3283,21 +3297,41 @@ def _extract_price_from_html_soup(soup) -> str | None:
     return ", ".join(unique)
 
 
-def extract_page_price(http: httpx.Client, url: str) -> str | None:
-    if not is_price_page_fetchable(url):
-        return None
+def fetch_page_price_and_meta(http: httpx.Client, url: str) -> tuple[str | None, str, bool]:
+    """Extrai preço JSON-LD/meta, devolvendo (preço, url_canónico_resolvido, is_broken)."""
+    clean_in = unwrap_direct_store_url(url) or normalize_http_url(url)
+    if not is_price_page_fetchable(clean_in):
+        return None, clean_in, False
 
     try:
-        resp = http.get(url, timeout=4.0)
+        resp = http.get(clean_in, timeout=4.0)
+        if resp.status_code in (404, 410):
+            return None, clean_in, True
         if resp.status_code != 200:
-            return None
+            return None, clean_in, False
+        final_u = unwrap_direct_store_url(str(resp.url)) or clean_in
+        if not is_amazon_history_domain(final_u):
+            final_host = urlparse(final_u).netloc.lower()
+            if not final_host or is_non_retailer_host(final_host):
+                return None, final_u, True
+            is_cat_f, pdp_f = _url_product_page_signals(final_u)
+            if is_cat_f or pdp_f <= 0:
+                return None, final_u, True
         if "text/html" not in resp.headers.get("content-type", "").lower():
-            return None
+            return None, final_u, False
         soup = BeautifulSoup(resp.text[:300000], "html.parser")
+        title_tag = soup.find("title")
+        title_txt = title_tag.get_text(" ", strip=True) if title_tag else ""
+        if title_txt and SOFT_404_TITLE_RE.search(title_txt):
+            return None, final_u, True
+        return _extract_price_from_html_soup(soup), final_u, False
     except Exception:
-        return None
+        return None, clean_in, False
 
-    return _extract_price_from_html_soup(soup)
+
+def extract_page_price(http: httpx.Client, url: str) -> str | None:
+    price, _final_u, is_broken = fetch_page_price_and_meta(http, url)
+    return None if is_broken else price
 
 
 def is_tinyfetch_price_fetchable(url: str, allow_amazon: bool = False) -> bool:
@@ -4474,6 +4508,50 @@ def is_search_engine_url(url: str) -> bool:
         return False
 
 
+TRACKING_QUERY_PARAMS = frozenset(
+    {
+        "srsltid",
+        "gclid",
+        "fbclid",
+        "gad_source",
+        "gbraid",
+        "wbraid",
+        "msclkid",
+        "yclid",
+        "mc_cid",
+        "mc_eid",
+        "_gl",
+        "_ga",
+        "igsh",
+        "igshid",
+        "s_kwcid",
+        "ef_id",
+        "trk",
+        "ref",
+        "ref_",
+    }
+)
+
+
+def strip_tracking_query_params(url: str) -> str:
+    if not _valid_http_url(url) or "?" not in url:
+        return url
+    try:
+        parsed = urlparse(url)
+        pairs = parse_qsl(parsed.query, keep_blank_values=False)
+        kept = [
+            (k, v)
+            for k, v in pairs
+            if k.lower() not in TRACKING_QUERY_PARAMS and not k.lower().startswith("utm_")
+        ]
+        if len(kept) == len(pairs):
+            return url
+        new_query = urlencode(kept, doseq=True)
+        return urlunparse((parsed.scheme, parsed.netloc, parsed.path, parsed.params, new_query, parsed.fragment))
+    except Exception:
+        return url
+
+
 def unwrap_direct_store_url(url: str) -> str:
     cur = normalize_http_url(url)
     if not _valid_http_url(cur):
@@ -4509,7 +4587,7 @@ def unwrap_direct_store_url(url: str) -> str:
             break
         if not changed:
             break
-    return cur
+    return strip_tracking_query_params(cur)
 
 
 PT_COM_DOMAINS = frozenset({"pcdiga.com"})
@@ -4528,7 +4606,10 @@ ES_LOCALE_PATH_RE = re.compile(
     re.IGNORECASE,
 )
 SOFT_404_TITLE_RE = re.compile(
-    r"\b(?:404|not\s+found|p[áa]gina\s+n[ãa]o\s+encontrada|n[ãa]o\s+encontrad[oa]|no\s+encontrad[oa]|error\s+404)\b",
+    r"\b(?:404|not\s+found|p[áa]gina\s+n[ãa]o\s+encontrada|p[áa]gina\s+no\s+encontrada|"
+    r"n[ãa]o\s+encontrad[oa]|no\s+encontrad[oa]|error\s+404|page\s+introuvable|"
+    r"pagina\s+non\s+trovata|seite\s+nicht\s+gefunden|producto\s+no\s+disponible|"
+    r"produto\s+indispon[ií]vel)\b",
     re.IGNORECASE,
 )
 PT_LOCALIZABLE_TLDS = (".com.be", ".co.uk", ".es", ".com", ".eu", ".de", ".fr", ".it", ".nl", ".be")
@@ -4921,6 +5002,78 @@ def get_store_links(
     return out[:max_links]
 
 
+def verify_store_links_before_send(
+    http: httpx.Client,
+    search_meta: dict | None,
+    verdict: dict | None = None,
+    max_links: int = 5,
+) -> list[dict]:
+    """Valida e canonicaliza links de lojas antes de enviar ao Telegram (resolve 301/302 e descarta 404/soft-404/categorias)."""
+    links = get_store_links(search_meta, max_links=max_links, verdict=verdict)
+    if not links:
+        return []
+
+    verified: list[dict] = []
+    seen_final: set[str] = set()
+
+    for item in links:
+        url = unwrap_direct_store_url(str(item.get("url") or "").strip())
+        if not _valid_http_url(url):
+            continue
+        if is_amazon_history_domain(url):
+            if url not in seen_final:
+                seen_final.add(url)
+                verified.append({"label": item["label"], "url": url})
+            continue
+
+        final_url = url
+        keep = True
+        try:
+            with http.stream("GET", url, timeout=3.5) as resp:
+                code = int(resp.status_code)
+                if code in (404, 410):
+                    keep = False
+                elif code == 200:
+                    final_url = unwrap_direct_store_url(str(resp.url)) or url
+                    final_host = urlparse(final_url).netloc.lower()
+                    if not final_host or is_non_retailer_host(final_host):
+                        keep = False
+                    else:
+                        is_cat_f, pdp_f = _url_product_page_signals(final_url)
+                        if is_cat_f or pdp_f <= 0:
+                            keep = False
+                    if keep and "text/html" in str(resp.headers.get("content-type") or "").lower():
+                        chunks: list[str] = []
+                        read_len = 0
+                        for chunk in resp.iter_text():
+                            chunks.append(chunk)
+                            read_len += len(chunk)
+                            if read_len >= 32768:
+                                break
+                        head_html = "".join(chunks)
+                        m_title = re.search(r"<title[^>]*>(.*?)</title>", head_html, re.IGNORECASE | re.DOTALL)
+                        if m_title:
+                            t_clean = html.unescape(" ".join(m_title.group(1).split()))
+                            if t_clean and SOFT_404_TITLE_RE.search(t_clean):
+                                keep = False
+        except Exception:
+            # Timeout / WAF / network glitch on a valid store -> keep cleaned URL
+            keep = True
+
+        if not keep:
+            log.info("Link de loja descartado antes do Telegram (404/soft-404/categoria): %s -> %s", url, final_url)
+            continue
+        if final_url in seen_final:
+            continue
+        seen_final.add(final_url)
+        new_label = _format_store_label(final_url) if final_url != url else item["label"]
+        verified.append({"label": new_label or item["label"], "url": final_url})
+
+    if isinstance(search_meta, dict):
+        search_meta["store_links"] = verified
+    return verified
+
+
 def _merge_enriched_results(
     base: list[dict],
     incoming: list[dict],
@@ -5074,15 +5227,22 @@ def _enrich_search_results(
 
     for r in filtered_results[:6]:
         title = r.get("title", "")
-        href = r.get("href", "")
+        href = unwrap_direct_store_url(str(r.get("href") or "").strip()) or str(r.get("href") or "").strip()
         body = r.get("body", "")
         has_text_price = bool(PRICE_RE.search(f"{title} {body}"))
         page_price = None
+        url_verified = False
         if fetch_attempts < 3 and not has_text_price and is_price_page_fetchable(href):
             is_cat_html, pdp_s_html = _url_product_page_signals(href)
             if not is_cat_html and pdp_s_html > 0:
                 fetch_attempts += 1
-                page_price = extract_page_price(http, href)
+                page_price, resolved_href, is_broken = fetch_page_price_and_meta(http, href)
+                if is_broken:
+                    log.info("Ignorado resultado com URL inválido/redirecionado para categoria: %s -> %s", href, resolved_href)
+                    continue
+                if resolved_href:
+                    href = resolved_href
+                    url_verified = True
                 if page_price:
                     jsonld_hits += 1
 
@@ -5096,6 +5256,7 @@ def _enrich_search_results(
                 "body": body,
                 "page_price": page_price,
                 "has_text_price": has_text_price,
+                "url_verified": url_verified,
             }
         )
 
@@ -7570,13 +7731,16 @@ def send_deal_alert(
     if image_bytes is None and post.get("image_url"):
         image_bytes = fetch_image_bytes(http, post.get("image_url"))
 
+    s_meta = cand.get("search_meta") or {}
+    verify_store_links_before_send(http, s_meta, verdict=verdict, max_links=5)
+
     html_msg = format_deal_telegram_html(
         ch_name=display_ch_name,
         verdict=verdict,
         has_photo=bool(image_bytes),
         stage1_model=stage1_model,
         audit_status=audit_status,
-        search_meta=cand.get("search_meta") or {},
+        search_meta=s_meta,
         tg_url=post.get("tg_url", ""),
         channel_history_summary=str(cand.get("channel_history_summary") or ""),
         amazon_eu_alt=eu_alt,
@@ -8864,6 +9028,10 @@ def _url_product_page_signals(url: str) -> tuple[bool, int]:
         return True, 0
     if host.startswith("radiopopular."):
         if "/produto/" in path_low:
+            return False, 3
+        return True, 0
+    if host.startswith("joguiba."):
+        if "/p/" in path_low:
             return False, 3
         return True, 0
     if host.startswith("bricodepot."):
@@ -10973,6 +11141,7 @@ def process_manual_messages(
             amazon_eu_rescued=(manual_eu_rescued and final_approved),
         )
 
+        verify_store_links_before_send(http, search_meta, verdict=final_verdict, max_links=5)
         reply_html = format_manual_verdict_html(
             source_label=source_label,
             verdict=final_verdict,
