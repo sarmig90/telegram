@@ -7073,3 +7073,33 @@
 23:13:14 | INFO | [Descontos AINANAS] Sem novas publicações.
 23:13:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 23:13:14 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-20 23:15:52 WET (#50693475932) =====
+23:15:52 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:15:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290133 (ASIN=B0G26ZSKG3, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:15:58 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [516/900 hoje, 3183 mês]
+23:15:58 | INFO | Pesquisa web [tinysearch] 'Reebok R125 Sapatilhas casuais para mulher preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [905 hoje, 7507 mês]
+23:15:58 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+23:15:58 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+23:16:03 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [518/900 hoje, 3185 mês]
+23:16:03 | INFO | Pesquisa web [ddgs] 'Reebok R125 Sapatilhas casuais para mulher preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [187 hoje, 1118 mês]
+23:16:06 | WARNING | Erro na pesquisa ddgs (Reebok R125 Sapatilhas casuais para preço): No results found.
+23:16:06 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+23:16:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (33.54 EUR vs mediana 54.99 EUR, -39%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:16:08 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:16:08 | INFO | [PortugalGeek] Sem novas publicações.
+23:16:09 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:16:09 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:16:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:16:09 | INFO | [Chollometro] Sem novas publicações.
+23:16:11 | INFO | Reforço 2.ª auditoria [tinysearch] 'Reebok R125 Sapatilhas casuais para mulher 1 par preço Portugal Espanha' -> 1 resultado(s) (1 com preço, 1 indep., 0 hist.) [906 hoje, 7508 mês]
+23:16:15 | INFO | Pesquisa reviews [tinysearch] 'Reebok R125 Sapatilhas casuais para mulher (1 par review pros cons problemas' -> 1 resultado(s) [907 hoje, 7509 mês]
+23:16:15 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+23:16:15 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:16:15 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:16:15 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:16:15 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+23:16:15 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+23:16:15 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+23:16:15 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+23:16:20 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Reebok R125 Sapatilhas casuais para mulher (1 par) — Com apenas 1 fonte independente (e ainda variante masculina), não há base sólida para confirmar o desconto real de 39% nem o alegado preço mínimo histórico. A evidência não permite validação fiável da oferta.
