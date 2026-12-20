@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289192",
-    "bilbiamtengarsada/289193",
     "bilbiamtengarsada/289194",
     "bilbiamtengarsada/289195",
     "bilbiamtengarsada/289196",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/183524",
     "descontosAinanas/183525",
     "descontosAinanas/183526",
-    "descontosAinanas/183527"
+    "descontosAinanas/183527",
+    "descontosAinanas/183528",
+    "descontosAinanas/183529"
   ],
   "alerted_items": {
     "asin:B08VH86B3G": {
@@ -6046,29 +6046,13 @@
     "asin:B0F1MBB946": {
       "ts": 1797732955,
       "price": 40.46
+    },
+    "asin:B0DHKMPPGK": {
+      "ts": 1797748262,
+      "price": 17.79
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "jyqoqh",
-        "cesta",
-        "presente",
-        "30x20x12cm",
-        "cinza",
-        "nuvens"
-      ],
-      "codes": [
-        "30x20x12cm"
-      ],
-      "strong_codes": [
-        "30x20x12cm"
-      ],
-      "price": 9.14,
-      "ts": 1797676444.538311,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305926"
-    },
     {
       "tokens": [
         "dreadout",
@@ -15977,6 +15961,26 @@
       "ts": 1797732955.5055287,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183527"
+    },
+    {
+      "tokens": [
+        "mascaras",
+        "hidrogel",
+        "mixsoon",
+        "contorno",
+        "olhos",
+        "colagenio",
+        "frances",
+        "300"
+      ],
+      "codes": [
+        "300"
+      ],
+      "strong_codes": [],
+      "price": 17.79,
+      "ts": 1797748262.9382663,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183528"
     }
   ],
   "pending_verify": {},
@@ -20991,7 +20995,7 @@
       "2026-12-17": 687,
       "2026-12-18": 782,
       "2026-12-19": 1126,
-      "2026-12-20": 40
+      "2026-12-20": 41
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -31910,24 +31914,18 @@
         "p": 40.46,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DHKMPPGK": [
+      {
+        "ts": 1797748262,
+        "p": 17.79,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797724903,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289915",
-      "produto": "Essie Expressie 025 Checked In, 1 unidade",
-      "promo": 5.94,
-      "market": 6.52,
-      "disc": 9,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O desconto real face ao mercado é de apenas 9%, não atingindo o limiar de 20% necessário para ser considerado uma oferta imperdível. A evidência externa não co…",
-      "url": "https://www.amazon.es/dp/B08P4X6CCG"
-    },
     {
       "ts": 1797724916,
       "channel": "Descontos AINANAS",
@@ -32109,6 +32107,19 @@
       "stage": "2.ª auditoria",
       "reason": "A comparação de mercado é problemática: cada loja lista um modelo Tommy Hilfiger diferente (elástico aço, layered prateada, olho de tigre, IP dourado) sem que…",
       "url": "https://www.amazon.es/dp/B0F1MBB946"
+    },
+    {
+      "ts": 1797748262,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183528",
+      "produto": "Mixsoon Collagen Hydrogel Eye Patch (30 pares/60 unidades)",
+      "promo": 17.79,
+      "market": 21.42,
+      "disc": 17,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 17,79€ representa um desconto real de cerca de 17% face à média de mercado (21,42€). Embora seja um bom preço para o produto, não atinge…",
+      "url": "https://www.amazon.es/dp/B0DHKMPPGK"
     }
   ],
   "stage1_usage": {
@@ -32809,7 +32820,8 @@
       1797728484.7105951,
       1797732074.6770194,
       1797732673.4701111,
-      1797732955.505479
+      1797732955.505479,
+      1797748262.9382205
     ],
     "gemma-4-31b-it": []
   },
@@ -32884,8 +32896,8 @@
         "published": 29
       },
       "2026-12-20": {
-        "seen": 7,
-        "evaluated": 4,
+        "seen": 9,
+        "evaluated": 5,
         "published": 2
       }
     },
