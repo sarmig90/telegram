@@ -469,3 +469,24 @@
 02:11:16 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
 02:11:16 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 02:11:25 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (10/200 hoje)): Mattel Boneca Barbie Deluxe Style nº1 Vestido de Ganga Rosa com Estrelas (1 unidade) (-48% / 9.53 EUR)
+
+===== RUN 2026-12-20 02:15:46 WET (#50569335081) =====
+02:15:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+02:15:46 | INFO | [Dezcontos.pt] Sem novas publicações.
+02:15:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+02:15:46 | INFO | [PortugalGeek] Sem novas publicações.
+02:15:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+02:15:47 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183527 (ASIN=B0F1MBB946, modelo=gemini-3.1-flash-lite)...
+02:15:52 | INFO | Pesquisa web [tinysearch] 'Pulseira Tommy Hilfiger para mulher preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [39 hoje, 6641 mês]
+02:15:55 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (40.46 EUR vs mediana 69.0 EUR, -41%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+02:15:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+02:15:56 | INFO | [Chollometro] Sem novas publicações.
+02:15:58 | INFO | Pesquisa reviews [tinysearch] 'Pulseira Tommy Hilfiger para mulher (modelo em aço review pros cons problemas' -> 10 resultado(s) [40 hoje, 6642 mês]
+02:15:58 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+02:15:58 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+02:15:58 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+02:15:58 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+02:15:58 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+02:15:58 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+02:15:58 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+02:16:06 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Pulseira Tommy Hilfiger para mulher (modelo em aço, referência não confirmada) — A comparação de mercado é problemática: cada loja lista um modelo Tommy Hilfiger diferente (elástico aço, layered prateada, olho de tigre, IP dourado) sem que se consiga confirmar que algum corresponde ao ASIN Amazon B0F1MBB946. O desconto de 41% face à mediana de 69€ é plausível mas não verificável com rigor. Adicionalmente, Tommy Hilfiger é marca de moda que licencia a produção de pulseiras; a 40,46€ o valor percebido é baixo face à qualidade de materiais de joalharia dedicada, pelo que se classifica como compra de baixo valor. [Bloqueado Python: relação qualidade/preço baixa — Tommy Hilfiger é marca de moda; pulseiras de aço a ~40€ são acessório fashion com valor percebido baixo.]
