@@ -5188,3 +5188,27 @@
 18:26:04 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Amazon Fire TV Stick 4K (2ª Geração / 2023) - 1 unidade — A evidência de pesquisa web não contém preços de retalhistas independentes suficientes para validar o desconto do Fire Stick 4K, impedindo uma auditoria rigorosa de mercado.
 18:26:04 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:26:04 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90951
+
+===== RUN 2026-12-20 18:31:03 WET (#50663506359) =====
+18:31:03 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:31:03 | INFO | [Dezcontos.pt] Sem novas publicações.
+18:31:03 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:31:03 | INFO | [PortugalGeek] Sem novas publicações.
+18:31:05 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:31:05 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183683 (ASIN=B0BTHFNNH1, modelo=gemini-3.5-flash-lite)...
+18:31:10 | INFO | Pesquisa web [tinysearch] 'Aspirador de manchas Vacmaster EasyClean de 800W com depósito de preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [639 hoje, 7241 mês]
+18:31:11 | INFO | Pesquisa web [tinysearch] 'Aspirador de manchas Vacmaster EasyClean de 800W com preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [640 hoje, 7242 mês]
+18:31:16 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (84.36 EUR vs mediana 109.99 EUR, -23%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:31:16 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FLDQGH39): descontosAinanas/183684
+18:31:17 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:31:17 | INFO | [Chollometro] Sem novas publicações.
+18:31:20 | INFO | Pesquisa reviews [tinysearch] 'Vacmaster Aspirador de manchas EasyClean Rapid SCA0801 800W review pros cons problemas' -> 10 resultado(s) [641 hoje, 7243 mês]
+18:31:20 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+18:31:20 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:31:20 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:31:20 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:31:20 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+18:31:20 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+18:31:20 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+18:31:20 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+18:31:26 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Vacmaster EasyClean Rapid SCA0801 Aspirador de manchas 800W, 1 unidade — O PVPR de 132,14€ está inflacionado face ao preço habitual real de retalhistas independentes (109,99€). O desconto real validado é 23%, abaixo do limiar de 30%, e não há histórico mínimo comprovado nos últimos 90 dias. A oferta é legítima mas o desconto anunciado de 36% não se confirma. [Bloqueado Python (2.ª auditoria): mediana real 109.99 EUR -> -23%]
