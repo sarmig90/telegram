@@ -4847,7 +4847,7 @@ def _format_compact_evidence(enriched: list[dict], header_line: str) -> str:
         shop_store = str(r.get("shopping_store") or "").strip()
 
         dom = f"Google Shopping: {shop_store}" if shop_store else (urlparse(href).netloc.lower().removeprefix("www.") or "?")
-        short_title = " ".join(title.split())[:75]
+        short_title = " ".join(title.split())[:95]
         if shop_store and page_price:
             price_tag = f" [{page_price}]"
         elif page_price and r.get("tinyfetch_price"):
@@ -4859,19 +4859,19 @@ def _format_compact_evidence(enriched: list[dict], header_line: str) -> str:
             price_tag = f" [{', '.join(found_prices)}]" if found_prices else ""
 
         if page_price or has_text_price:
-            if priced_added < 8:
-                excerpt = extract_price_excerpt(body, 220)
+            if priced_added < 10:
+                excerpt = extract_price_excerpt(body, 280)
                 compact_lines.append(f"- {dom} | {short_title}{price_tag} | {excerpt}")
                 priced_added += 1
         elif len(fallback_lines) < 2:
             fallback_lines.append(
-                f"- {dom} | {short_title} | {extract_price_excerpt(body, 140)}"
+                f"- {dom} | {short_title} | {extract_price_excerpt(body, 160)}"
             )
 
     if priced_added == 0:
         compact_lines.extend(fallback_lines)
 
-    return "\n".join(compact_lines)[:2200]
+    return "\n".join(compact_lines)[:3800]
 
 
 def _enrich_search_results(
@@ -5353,6 +5353,198 @@ REVIEW_QTY_SUFFIX_RE = re.compile(
     r"|pack\s*(?:de\s*)?\d+(?:\b|x\b|x\s*\d)|\d+\s*(?:ml|cl|l|g|kg)\b(?:\s*x\s*\d+\b)?)[^,]*$",
     re.IGNORECASE,
 )
+
+
+def build_stage2_price_query(cand: dict) -> str:
+    s1 = cand.get("stage1_verdict") or {}
+    prod = str(s1.get("produto") or "").strip()
+    if not prod:
+        return ""
+    cleaned = SINGLE_UNIT_PAREN_RE.sub(" ", prod)
+    cleaned = re.sub(r"[|•]+", " ", cleaned)
+    words = _clean_query_line(cleaned)
+    if len(words) < 2:
+        words = [w for w in re.sub(r"[^\w\s\-'.+/]", " ", cleaned).split() if w]
+    if len(words) < 2:
+        return ""
+    core = " ".join(words[:9]).strip()
+    return sanitize_search_query(f"{core} preço Portugal Espanha")
+
+
+def reinforce_stage2_price_evidence(
+    http: httpx.Client,
+    cand: dict,
+    provider_state: dict,
+    state: dict | None,
+    cfg: dict | None,
+) -> bool:
+    """Reforça pesquisa de preços antes da 2.ª auditoria usando etapa_1.produto quando faltam retalhistas (< min_market_sources)."""
+    if cand.get("stage2_price_reinforced"):
+        return False
+    cand["stage2_price_reinforced"] = True
+
+    cfg_d = cfg if isinstance(cfg, dict) else {}
+    min_mkt = max(1, int(cfg_d.get("min_market_sources", 2) or 2))
+    s_meta = cand.setdefault("search_meta", {})
+    if not isinstance(s_meta, dict):
+        s_meta = {}
+        cand["search_meta"] = s_meta
+
+    indep_now = int(s_meta.get("independent_priced_domains", 0) or 0)
+    if indep_now >= min_mkt:
+        return False
+
+    query = build_stage2_price_query(cand)
+    if not query:
+        return False
+
+    prev_queries = [str(q).strip().lower() for q in (s_meta.get("queries") or []) if str(q).strip()]
+    if query.lower() in prev_queries:
+        return False
+
+    providers = get_search_providers(cfg_d)
+    exa_type = str(cfg_d.get("exa_search_type", "lite")).strip().lower()
+    is_amz_deal = bool(cand.get("is_amazon_deal") or cand.get("asin"))
+    is_amz_brand = bool(cand.get("is_amazon_brand"))
+
+    for provider in providers:
+        p_state = provider_state.setdefault(provider, {"disabled": False})
+        if p_state.get("disabled"):
+            continue
+        cap = get_search_provider_cap(provider, cfg_d)
+        if cap > 0 and provider in ("tinysearch", "tavily", "exa"):
+            t_cnt, _m_cnt = get_search_usage_counts(state, provider)
+            if t_cnt >= cap:
+                p_state["disabled"] = True
+                continue
+
+        if provider == "tinysearch":
+            ts_loc = str(cfg_d.get("tinysearch_location", "PT")).strip() or "PT"
+            ts_lang = str(cfg_d.get("tinysearch_language", "pt")).strip() or "pt"
+            ts_excl = list(TINYSEARCH_EXCLUDE_DOMAINS)
+            if is_amz_deal and not is_amz_brand:
+                ts_excl.extend(["amazon.es", "amazon.com"])
+            results, disable, err = search_tinysearch(
+                http,
+                query,
+                location=ts_loc,
+                language=ts_lang,
+                purpose="Encontrar preços atuais em EUR em lojas online de Portugal e Espanha para validar o preço habitual deste produto exato.",
+                state=state,
+                exclude_domains=ts_excl,
+            )
+            if disable:
+                p_state["disabled"] = True
+        elif provider == "tavily":
+            results, disable, err = search_tavily(http, query, state=state)
+            if disable:
+                p_state["disabled"] = True
+        elif provider == "exa":
+            results, disable, err = search_exa(http, query, search_type=exa_type, state=state)
+            if disable:
+                p_state["disabled"] = True
+        elif provider == "ddgs":
+            results, err = search_ddgs(query)
+        else:
+            continue
+
+        if err:
+            continue
+
+        s_meta.setdefault("queries", []).append(query)
+        s_meta["calls"] = int(s_meta.get("calls", 0) or 0) + 1
+        badge = ""
+        if provider in ("tinysearch", "tavily", "exa", "ddgs"):
+            t_cnt, m_cnt = increment_search_usage(state, provider)
+            badge = format_provider_usage_badge(provider, t_cnt, m_cnt, cap)
+        if provider not in s_meta.setdefault("sources", []):
+            s_meta["sources"].append(provider)
+        if badge:
+            s_meta.setdefault("source_usage", {})[provider] = badge
+
+        if not results:
+            log.info(
+                "Reforço 2.ª auditoria [%s] '%s' -> 0 resultados%s",
+                provider,
+                query,
+                f" [{badge}]" if badge else "",
+            )
+            return False
+
+        prov_enriched, _prov_compact, priced_cnt, _j_hits = _enrich_search_results(
+            http,
+            results,
+            provider,
+            query,
+            provider_state=provider_state,
+            state=state,
+            cfg=cfg_d,
+            search_meta=s_meta,
+            target_indep=min_mkt,
+            allow_tinyfetch=True,
+        )
+        new_indep, new_hist, new_amz = classify_evidence_domains(prov_enriched)
+        log.info(
+            "Reforço 2.ª auditoria [%s] '%s' -> %d resultado(s) (%d com preço, %d indep., %d hist.)%s",
+            provider,
+            query,
+            len(prov_enriched),
+            priced_cnt,
+            new_indep,
+            new_hist,
+            f" [{badge}]" if badge else "",
+        )
+        if priced_cnt == 0:
+            return False
+
+        extra_compact = _format_compact_evidence(prov_enriched, f"Q2 (reforço) [{provider}]: {query}")
+        existing_compact = str(cand.get("compact_evidence") or "").strip()
+        if existing_compact:
+            existing_lines = set(existing_compact.splitlines())
+            new_lines = [ln for ln in extra_compact.splitlines() if ln not in existing_lines]
+            if new_lines:
+                cand["compact_evidence"] = f"{existing_compact}\n" + "\n".join(new_lines)
+                cand["compact_evidence"] = cand["compact_evidence"][:3800]
+        else:
+            cand["compact_evidence"] = extra_compact[:3800]
+
+        # Update independent/history counters conservatively using unique domains across links + new results
+        old_links = get_store_links(s_meta, max_links=5)
+        new_links = extract_store_links(prov_enriched, is_amazon_deal=is_amz_deal, max_links=5)
+        merged_links: list[dict] = []
+        seen_urls: set[str] = set()
+        for item in old_links + new_links:
+            u = item["url"]
+            if u not in seen_urls:
+                seen_urls.add(u)
+                merged_links.append(item)
+        s_meta["store_links"] = merged_links[:5]
+
+        # Count unique independent domains across old store_links (non-history) and new enriched results
+        old_indep_doms = {
+            urlparse(it["url"]).netloc.lower().removeprefix("www.")
+            for it in old_links
+            if is_independent_retailer_domain(it["url"])
+        }
+        new_indep_doms = {
+            urlparse(str(r.get("href") or "")).netloc.lower().removeprefix("www.")
+            for r in prov_enriched
+            if (r.get("page_price") or r.get("has_text_price"))
+            and is_independent_retailer_domain(str(r.get("href") or ""))
+        }
+        s_meta["independent_priced_domains"] = max(
+            indep_now,
+            new_indep,
+            len(old_indep_doms | new_indep_doms),
+        )
+        if new_hist > 0:
+            s_meta["history_priced_domains"] = max(int(s_meta.get("history_priced_domains", 0) or 0), new_hist)
+            s_meta["has_amazon_history"] = True
+        if new_amz > 0:
+            s_meta["amazon_priced_domains"] = max(int(s_meta.get("amazon_priced_domains", 0) or 0), new_amz)
+        return True
+
+    return False
 
 
 def build_review_search_query(cand: dict) -> str:
@@ -5895,6 +6087,104 @@ def apply_median_gate(
         just = str(verdict.get("justificacao", "")).strip()
         if "[bloqueado python:" not in just.lower():
             verdict["justificacao"] = f"{just} {_median_block_reason()}".strip()
+        return False
+
+    return True
+
+
+def apply_stage2_median_gate(
+    audited: dict,
+    cand: dict,
+    cfg: dict,
+) -> bool:
+    """Crivo determinístico Python na saída da 2.ª auditoria: filtra fontes inválidas/Amazon e recalcula a mediana."""
+    if not isinstance(audited, dict) or not isinstance(cand, dict):
+        return False
+
+    strong_signal = bool(cand.get("strong_signal"))
+    is_amz_deal = bool(cand.get("is_amazon_deal")) or is_amazon_deal_context(
+        str(cand.get("final_url", "")),
+        cand.get("asin"),
+        str((cand.get("post") or {}).get("text", "")),
+    )
+    has_amz_hist = bool((cand.get("search_meta") or {}).get("has_amazon_history"))
+    min_sources = (
+        int(cfg.get("strong_signal_min_market_sources", 1))
+        if strong_signal
+        else int(cfg.get("min_market_sources", 2))
+    )
+
+    raw_prices = audited.get("precos_mercado_encontrados")
+    by_store: dict[str, float] = {}
+    rejected_plain_amazon = False
+    rejected_unverified_history = False
+
+    if isinstance(raw_prices, list):
+        for item in raw_prices:
+            if not isinstance(item, dict):
+                continue
+            store = normalize_store_name(str(item.get("loja", "")))
+            price = to_float(item.get("preco_eur"), -1.0)
+            if is_invalid_market_store_name(store):
+                continue
+            if is_amz_deal:
+                if is_plain_amazon_store_name(store):
+                    rejected_plain_amazon = True
+                    continue
+                if is_amazon_history_store_name(store) and not has_amz_hist:
+                    rejected_unverified_history = True
+                    continue
+            if 0 < price < 50000:
+                by_store[store] = min(by_store.get(store, price), price)
+
+    if len(by_store) < min_sources:
+        was_positive = to_bool(audited.get("imperdivel")) or (
+            str(audited.get("confianca", "")).strip().lower() == "alta"
+        )
+        audited["imperdivel"] = False
+        audited["confianca"] = "baixa"
+        if was_positive:
+            just = str(audited.get("justificacao", "")).strip()
+            if is_amz_deal and len(by_store) == 0 and (rejected_plain_amazon or rejected_unverified_history):
+                reason = (
+                    "[Bloqueado Python (2.ª auditoria): Amazon é a única fonte sem histórico de preço verificado "
+                    "(CamelCamelCamel/Keepa/Savemoney)]"
+                )
+            else:
+                reason = (
+                    f"[Bloqueado Python (2.ª auditoria): apenas {len(by_store)} fonte(s) externa(s) válida(s) "
+                    f"em precos_mercado_encontrados, mínimo {min_sources}]"
+                )
+            if "[bloqueado python" not in just.lower():
+                audited["justificacao"] = f"{just} {reason}".strip()
+        return False
+
+    median_market = round(statistics.median(by_store.values()), 2)
+    audited["preco_mercado_habitual_eur"] = median_market
+    audited["mediana_fontes"] = [f"{k}: {v:.2f} EUR" for k, v in by_store.items()]
+    if not str(audited.get("fontes") or "").strip():
+        audited["fontes"] = "; ".join(audited["mediana_fontes"])
+
+    promo = to_float(audited.get("preco_promo_eur"), 0.0)
+    max_price = to_float(cfg.get("max_price_eur", 1500))
+    if promo > 0 and median_market > promo:
+        audited["poupanca_eur"] = round(median_market - promo, 2)
+        audited["desconto_real_pct"] = round(((median_market - promo) / median_market) * 100)
+    else:
+        audited["poupanca_eur"] = 0.0
+        audited["desconto_real_pct"] = 0
+
+    if to_bool(audited.get("imperdivel")) and not should_notify(audited, cfg):
+        audited["imperdivel"] = False
+        just = str(audited.get("justificacao", "")).strip()
+        if promo > max_price:
+            reason = f"[Bloqueado Python (2.ª auditoria): preço {promo:.2f} EUR acima do máximo {max_price:.0f} EUR]"
+        else:
+            disc = round(((median_market - promo) / median_market) * 100) if median_market > 0 else 0
+            disc_txt = f"-{disc}%" if disc >= 0 else f"+{abs(disc)}%"
+            reason = f"[Bloqueado Python (2.ª auditoria): mediana real {median_market:.2f} EUR -> {disc_txt}]"
+        if "[bloqueado python" not in just.lower():
+            audited["justificacao"] = f"{just} {reason}".strip()
         return False
 
     return True
@@ -6542,6 +6832,7 @@ def verify_deals_batch_single(
     cfg: dict,
     state: dict | None = None,
     deadline: float | None = None,
+    image_cache: dict[str, bytes] | None = None,
 ) -> tuple[dict[str, dict], str, str]:
     min_disc = cfg.get("min_real_discount_pct", 30)
     hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
@@ -6569,15 +6860,9 @@ def verify_deals_batch_single(
             "etapa_1": {
                 "produto": s1.get("produto"),
                 "preco_promo_eur": s1.get("preco_promo_eur"),
-                "preco_mercado_mediana_eur": s1.get("preco_mercado_habitual_eur"),
-                "desconto_real_pct": s1.get("desconto_real_pct"),
-                "minimo_historico_real": s1.get("minimo_historico_real"),
                 "condicoes": s1.get("condicoes"),
-                "precos_mercado_encontrados": s1.get("precos_mercado_encontrados"),
-                "mediana_fontes": s1.get("mediana_fontes"),
-                "justificacao": s1.get("justificacao"),
             },
-            "evidencia_pesquisa": cand["compact_evidence"][:2200],
+            "evidencia_pesquisa": cand["compact_evidence"][:3800],
             "evidencia_reviews": str(cand.get("review_evidence") or "Sem reviews externas encontradas.")[:900],
             "historico_canais_90d": str(cand.get("channel_history_summary") or "Sem registos anteriores nos canais."),
         }
@@ -6587,15 +6872,15 @@ def verify_deals_batch_single(
             item_payload["amazon_eu_resgatada"] = cand["amazon_eu_offer"]
         payload_items.append(item_payload)
 
-    prompt = f"""Atuas como auditor sénior e cético (2.ª verificação em lote). Avalia de forma independente CADA oferta da lista abaixo: confirma tanto a solidez factual do desconto como a relação qualidade/preço real da marca e do produto ao preço promocional final. Responde sempre em português de Portugal.
+    prompt = f"""Atuas como auditor sénior e cético (2.ª verificação independente em lote). Avalia de raiz CADA oferta da lista abaixo, sem assumir que a identificação da Etapa 1 está correta: confirma tanto a solidez factual do desconto como a relação qualidade/preço real da marca e do produto ao preço promocional final. Responde sempre em português de Portugal.
 
 Candidatos a auditar (JSON):
 {json.dumps(payload_items, ensure_ascii=False, indent=2)}
 
 Regras obrigatórias para CADA candidato (critério estritamente percentual, sem mínimo em euros):
-1. Confirma se `preco_promo_eur` bate certo com `texto_post` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). EXCEÇÃO AMAZON EU: se existir `amazon_eu_resgatada` no JSON do candidato, valida `preco_promo_eur` contra `est_total_eur` dessa oferta verificada noutra loja Amazon europeia (já com acerto IVA 23% e portes) em vez do preço de `texto_post`, mantendo essa condição explícita em `condicoes`. Nos restantes casos, assume envio gratuito em Amazon Prime e retalhistas PT; SÓ soma portes se o texto indicar explicitamente um custo de envio.
-2. Confirma se os preços em `precos_mercado_encontrados` provêm de RETALHISTAS/COMPARADORES REAIS presentes em `evidencia_pesquisa` para o MESMO modelo/marca (REJEITA imediatamente se a referência vier de blogs/agregadores de promoções como Portugal Geek, Dezcontos, Chollometro, Ainanas, Boacena, Cupões Tá Fixe ou sites de cupões ou sites de reviews como DECO Proteste) e se estão normalizados para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se `preco_promo_eur` é para 2 unidades, o preço de mercado tem de ser para 2 unidades; se a Etapa 1 misturou unidade com pack ou multiplicou mal, corrige ambos os valores para a mesma base total antes de decidir; rejeita se a comparação for com versão superior ou marca diferente).
-3. REGRA AMAZON E MARCAS: se `oferta_amazon` for true, é PROIBIDO aprovar usando apenas o preço atual/base da própria Amazon.es como referência. Contudo, se existirem >= {min_mkt_sources} retalhistas independentes válidos na `evidencia_pesquisa` para o mesmo produto/modelo, o histórico de preço Amazon é DISPENSÁVEL — NÃO reduzas `confianca` para `"baixa"` pela ausência de CamelCamelCamel/Keepa. SÓ exijas histórico de preço verificado na evidência (`historico_amazon_na_evidencia: true`) quando não existirem retalhistas independentes suficientes; se faltarem ambos, rejeita com `confianca: "baixa"`. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= {min_mkt_sources} fontes independentes fiáveis; se `sinal_forte` for true, exige máximo ceticismo contra PVPR inflacionado, cupões falsos ou preços normais de mercado. Nota: `historico_canais_90d` serve apenas como contexto de recorrência promocional nos canais (NUNCA o uses como preço habitual de mercado nem em substituição de retalhistas independentes ou histórico Amazon).
+1. Preço promocional real e imagem: confirma `preco_promo_eur` em `texto_post` e nas imagens anexadas (quando existirem) para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). Se a imagem mostrar "Média 90 dias" inferior às lojas externas, usa-a como teto de ceticismo (nunca uses o PVPR riscado como referência). EXCEÇÃO AMAZON EU: se existir `amazon_eu_resgatada` no JSON do candidato, valida `preco_promo_eur` contra `est_total_eur` dessa oferta verificada noutra loja Amazon europeia (já com acerto IVA 23% e portes) em vez do preço de `texto_post`, mantendo essa condição explícita em `condicoes`. Nos restantes casos, assume envio gratuito em Amazon Prime e retalhistas PT; SÓ soma portes se o texto indicar explicitamente um custo de envio.
+2. Extração independente de `precos_mercado_encontrados` (obrigatório — o Python vai recalcular a mediana a partir desta lista): preenche `precos_mercado_encontrados` APENAS com preços reais efetivamente presentes em `evidencia_pesquisa` de RETALHISTAS ou COMPARADORES INDEPENDENTES para o MESMO produto/modelo/variante (REJEITA imediatamente referências de PVPR, blogs/agregadores de promoções como Portugal Geek, Dezcontos, Chollometro, Ainanas, Boacena, Cupões Tá Fixe ou sites de cupões, ou sites de reviews como DECO Proteste). Normaliza obrigatoriamente cada `preco_eur` para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se a oferta é para 2 unidades e a loja vende 1 unidade a 18 EUR, regista 36.0 EUR e indica "2x 18 EUR" em `fontes`; rejeita se a evidência for de versão superior, variante diferente ou outra marca). Nunca incluas o preço promocional da oferta nesta lista.
+3. REGRA AMAZON E MARCAS: se `oferta_amazon` for true, é PROIBIDO incluir o preço atual/base da própria Amazon (ex.: "Amazon.es") em `precos_mercado_encontrados` ou aprovar usando apenas a Amazon como referência. Contudo, se existirem >= {min_mkt_sources} retalhistas independentes válidos na `evidencia_pesquisa` para o mesmo produto/modelo, o histórico de preço Amazon é DISPENSÁVEL — NÃO reduzas `confianca` para `"baixa"` pela ausência de CamelCamelCamel/Keepa. SÓ exijas histórico de preço verificado na evidência (`historico_amazon_na_evidencia: true`) quando não existirem retalhistas independentes suficientes; se faltarem ambos, rejeita com `confianca: "baixa"`. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= {min_mkt_sources} fontes independentes fiáveis; se `sinal_forte` for true, exige máximo ceticismo contra PVPR inflacionado, cupões falsos ou preços normais de mercado. Nota: `historico_canais_90d` serve apenas como contexto de recorrência promocional nos canais (NUNCA o uses como preço habitual de mercado nem em substituição de retalhistas independentes ou histórico Amazon).
 4. Relação qualidade/preço (objetiva, sem preferências pessoais — não rejeites por ser nicho ou produto infantil): avalia a marca e o modelo ao `preco_promo_eur` final com base em `evidencia_reviews` e conhecimento técnico verificado, segundo 4 critérios:
    a) Reputação real da marca na categoria (marca técnica/especialista vs. marca de moda a licenciar relógios/eletrónica ou marca genérica fraca).
    b) Obsolescência ou especificações claramente ultrapassadas para o preço promocional final.
@@ -6605,7 +6890,7 @@ Regras obrigatórias para CADA candidato (critério estritamente percentual, sem
    - Preenche `nota_qualidade` com 1 frase curta e factual (máx. 140 caracteres) sobre a marca/modelo e qualidade/preço.
    - Se `valor_compra` for `"baixo"` (ex.: fashion watch caro mesmo com desconto, modelo obsoleto ou defeito crónico grave), define obrigatoriamente `"imperdivel": false` e explica porquê em `justificacao`.
 5. Decisão final e coerência obrigatória:
-   - Define obrigatoriamente `"imperdivel": true` e `"confianca": "alta"` sempre que `valor_compra` não for `"baixo"`, o preço for <= {max_price} EUR, existirem fontes externas válidas confirmadas e cumprir uma destas vias face ao preço real validado na mesma base de quantidade:
+   - Define obrigatoriamente `"imperdivel": true` e `"confianca": "alta"` sempre que `valor_compra` não for `"baixo"`, o preço for <= {max_price} EUR, existirem fontes externas válidas em `precos_mercado_encontrados` e cumprir uma destas vias face à mediana real validada na mesma base de quantidade:
      a) desconto real >= {min_disc}%;
      b) mínimo histórico comprovado E desconto real >= {hist_low_min_disc}%.
    - Caso contrário, define `"imperdivel": false` (usa `"confianca": "baixa"` apenas quando faltarem fontes fiáveis ou houver dúvida no modelo/quantidade). Nunca aproves o desconto na `justificacao` deixando `"confianca": "baixa"` ou `"imperdivel": false`.
@@ -6623,6 +6908,9 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
       "produto": "Marca, modelo exato e quantidade total",
       "preco_promo_eur": 0.0,
       "preco_mercado_habitual_eur": 0.0,
+      "precos_mercado_encontrados": [
+        {{"loja": "Nome da loja ou comparador", "preco_eur": 0.0}}
+      ],
       "poupanca_eur": 0.0,
       "desconto_real_pct": 0,
       "condicoes": "Nenhuma",
@@ -6660,26 +6948,42 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
             return {}, f"Sem avaliações mapeáveis ({verifier_model})", "invalid_output"
         return results_by_id, f"Validado em lote por {verifier_model}", "ok"
 
+    contents: list = [prompt]
+    attached_images = 0
+    for cand in batch:
+        pid = str((cand.get("post") or {}).get("id") or "").strip()
+        img_bytes = image_cache.get(pid) if isinstance(image_cache, dict) and pid else None
+        if img_bytes is None:
+            img_url = (cand.get("post") or {}).get("image_url")
+            if img_url:
+                img_bytes = fetch_image_bytes(http, img_url)
+                if img_bytes and isinstance(image_cache, dict) and pid:
+                    image_cache[pid] = img_bytes
+        if img_bytes:
+            contents.append(f"Imagem da publicação do candidato id='{pid}':")
+            contents.append(types.Part.from_bytes(data=img_bytes, mime_type="image/jpeg"))
+            attached_images += 1
+
     config = build_verifier_config(thinking_level)
     try:
         log.info(
-            "A executar 2.ª auditoria em lote (%d item(ns)) com %s (thinking=%s)...",
+            "A executar 2.ª auditoria em lote (%d item(ns), %d imagem(ns)) com %s (thinking=%s)...",
             len(batch),
+            attached_images,
             verifier_model,
             thinking_level or "default",
         )
         try:
             response = client.models.generate_content(
                 model=verifier_model,
-                contents=prompt,
+                contents=contents if attached_images else prompt,
                 config=config,
             )
         except genai_errors.APIError as exc:
-            if exc.code == 400 and thinking_level:
+            if exc.code == 400 and (thinking_level or attached_images):
                 log.warning(
-                    "Modelo %s rejeitou thinking_level=%s (400) — a tentar sem thinking_config.",
+                    "Modelo %s rejeitou pedido multimodal/thinking (400) — a tentar apenas texto sem thinking_config.",
                     verifier_model,
-                    thinking_level,
                 )
                 response = client.models.generate_content(
                     model=verifier_model,
@@ -6773,6 +7077,7 @@ def verify_deals_with_pool(
     cfg: dict,
     disabled_verifiers: set[str],
     deadline: float | None = None,
+    image_cache: dict[str, bytes] | None = None,
 ) -> tuple[dict[str, dict], str, bool]:
     usage = state.setdefault("verifier_usage", {})
     exhausted = state.setdefault("exhausted_models", {})
@@ -6846,7 +7151,14 @@ def verify_deals_with_pool(
 
         ts_list.append(time.time())
         results_by_id, status, err_kind = verify_deals_batch_single(
-            client, http, eligible_batch, model_name, cfg, state=state, deadline=deadline
+            client,
+            http,
+            eligible_batch,
+            model_name,
+            cfg,
+            state=state,
+            deadline=deadline,
+            image_cache=image_cache,
         )
         if err_kind == "ok":
             return results_by_id, f"{status} ({len(ts_list)}/{cap} hoje)", False
@@ -7885,6 +8197,9 @@ def process_verify_group(
         for cand in batch:
             if verify_deadline is not None and time.monotonic() >= (verify_deadline - 12.0):
                 break
+            reinforce_stage2_price_evidence(http, cand, p_state, state, cfg)
+            if verify_deadline is not None and time.monotonic() >= (verify_deadline - 12.0):
+                break
             fetch_review_evidence(http, cand, p_state, state, cfg)
         results_by_id, audit_status, is_transient = verify_deals_with_pool(
             client,
@@ -7896,6 +8211,7 @@ def process_verify_group(
             cfg,
             disabled_verifiers,
             deadline=verify_deadline,
+            image_cache=image_cache,
         )
         hit_time_budget = audit_status.startswith("Limite de tempo")
 
@@ -7908,10 +8224,11 @@ def process_verify_group(
                 pending_verify.pop(pid, None)
                 audited = results_by_id[pid]
                 qual_ok = passes_quality_gate(audited, cfg)
-                if qual_ok:
+                median_ok = apply_stage2_median_gate(audited, cand, cfg)
+                if qual_ok and median_ok:
                     reconcile_audited_verdict(audited, cand, cfg)
                 amz_ok = passes_amazon_reference_gate(audited, cand)
-                channel_ok = qual_ok and should_notify(audited, cfg) and amz_ok
+                channel_ok = qual_ok and median_ok and should_notify(audited, cfg) and amz_ok
 
                 wl_match = cand.get("watchlist_match") or find_watchlist_match(
                     f"{cand['post'].get('text', '')}\n{audited.get('produto', '')}",
@@ -7922,7 +8239,7 @@ def process_verify_group(
                     bool(wl_match)
                     and qual_ok
                     and should_notify_watchlist(audited, wl_match, cfg)
-                    and (wl_has_max or amz_ok)
+                    and (wl_has_max or (median_ok and amz_ok))
                 )
 
                 if channel_ok or wl_ok:
@@ -10295,7 +10612,7 @@ def process_manual_messages(
                     f"{compact_evidence}\n- {manual_eu_offer['store']} (TinyFetch verificado) | "
                     f"{manual_eu_offer['local_price_eur']:.2f} EUR "
                     f"(~{manual_eu_offer['est_total_eur']:.2f} EUR PT c/ IVA 23% e portes)"
-                )[:2200]
+                )[:3800]
 
         final_verdict = verdict
         final_approved = stage1_passed
@@ -10320,24 +10637,35 @@ def process_manual_messages(
                 "amazon_eu_offer": manual_eu_offer if manual_eu_rescued else None,
                 "amazon_eu_checked": manual_eu_checked,
             }
+            reinforce_stage2_price_evidence(http, cand, provider_state, state, cfg)
             fetch_review_evidence(http, cand, provider_state, state, cfg)
             if is_priority_candidate(cand, cfg):
                 chain = list(dict.fromkeys(priority_verifiers + standard_verifiers + fallback_verifiers))
             else:
                 chain = list(dict.fromkeys((standard_verifiers + fallback_verifiers) or priority_verifiers))
 
+            manual_img_cache = {pseudo_post["id"]: image_bytes} if image_bytes else {}
             res_by_id, v_status, _is_trans = verify_deals_with_pool(
-                client, http, [cand], chain, fallback_set, state, cfg, disabled_verifiers
+                client,
+                http,
+                [cand],
+                chain,
+                fallback_set,
+                state,
+                cfg,
+                disabled_verifiers,
+                image_cache=manual_img_cache,
             )
             if pseudo_post["id"] in res_by_id:
                 audited = res_by_id[pseudo_post["id"]]
-                if not audited.get("precos_mercado_encontrados") and verdict.get("precos_mercado_encontrados"):
-                    audited["precos_mercado_encontrados"] = verdict["precos_mercado_encontrados"]
                 qual_ok = passes_quality_gate(audited, cfg)
-                if qual_ok:
+                median_ok = apply_stage2_median_gate(audited, cand, cfg)
+                if qual_ok and median_ok:
                     reconcile_audited_verdict(audited, cand, cfg)
                 amz_ok = passes_amazon_reference_gate(audited, cand)
-                final_approved = qual_ok and should_notify(audited, cfg) and amz_ok
+                final_approved = qual_ok and median_ok and should_notify(audited, cfg) and amz_ok
+                if not audited.get("precos_mercado_encontrados") and verdict.get("precos_mercado_encontrados"):
+                    audited["precos_mercado_encontrados"] = verdict["precos_mercado_encontrados"]
                 final_verdict = audited
                 audit_status = v_status
             else:
@@ -10991,7 +11319,7 @@ def _run_main(
                                         f"{compact_evidence}\n- {eu_offer_res['store']} (TinyFetch verificado) | "
                                         f"{eu_offer_res['local_price_eur']:.2f} EUR "
                                         f"(~{eu_offer_res['est_total_eur']:.2f} EUR PT c/ IVA 23% e portes)"
-                                    )[:2200]
+                                    )[:3800]
 
                             if stage1_ok:
                                 cand = {
