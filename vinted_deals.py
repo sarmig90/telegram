@@ -76,12 +76,12 @@ SEEN_FILE = Path(os.getenv("SEEN_FILE") or "vinted_deals_seen.json")
 
 ESTIMATED_SHIPPING_EUR = float(os.getenv("ESTIMATED_SHIPPING_EUR") or "3.50")
 MIN_DISCOUNT_PCT = float(os.getenv("MIN_DISCOUNT_PCT") or "0.35")
-MIN_AI_SCORE = int(os.getenv("MIN_AI_SCORE") or "7")
-# 2.º e 3.º alertas na mesma corrida exigem nota forte (>= 8/10)
+MIN_AI_SCORE = int(os.getenv("MIN_AI_SCORE") or "8")
+# Alertas na mesma corrida exigem nota forte (>= 8/10)
 EXTRA_ALERT_MIN_SCORE = int(os.getenv("EXTRA_ALERT_MIN_SCORE") or "8")
 MAX_AI_AUDITS_PER_WATCH = int(os.getenv("MAX_AI_AUDITS_PER_WATCH") or "4")
 MAX_AI_AUDITS_PER_RUN = int(os.getenv("MAX_AI_AUDITS_PER_RUN") or "12")
-MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN") or "3")
+MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN") or "2")
 MAX_AUDIT_PHOTOS = max(1, min(4, int(os.getenv("MAX_AUDIT_PHOTOS") or "4")))
 AUDIT_IMAGE_MAX_DIM = int(os.getenv("AUDIT_IMAGE_MAX_DIM") or "768")
 AUDIT_IMAGE_QUALITY = int(os.getenv("AUDIT_IMAGE_QUALITY") or "80")
@@ -152,60 +152,64 @@ WOMENS_SIZE_PATTERNS = (
     r"\bxl\s*/\s*42\b",
 )
 
-AUDITOR_SYSTEM_PROMPT = """És um auditor cético e rigoroso de vestuário masculino em segunda mão (Vinted). Avalias fotografias e metadados de anúncios para aprovar APENAS peças com estética atual, estado físico impecável, bons materiais, compatibilidade com o perfil físico do comprador e preço competitivo já com portes ("à porta").
+PRE_AI_NOISE_PATTERNS = (
+    r"\bw\s*(?:28|29|30|31|32|33)\b",
+    r"\bl\s*(?:28|29|30)\b",
+    r"\bconvient\s+l\b",
+    r"\btaille\s+petit\b",
+    r"\by2k\b",
+    r"\bvintage\b",
+)
 
-Regra absoluta: Marca conhecida + preço baixo NÃO justifica aprovação. Sê conservador nas notas.
+AUDITOR_SYSTEM_PROMPT = """És um auditor implacável de vestuário masculino em segunda mão (Vinted). Parte sempre do princípio de que o anúncio é para REJEITAR (`approved: false`). Só aprovas se a peça passar TODOS os filtros abaixo sem exceções nem desculpas.
+
+Regra absoluta: Marca conhecida + preço baixo NÃO justifica aprovação. Nunca racionalizes defeitos ou medidas curtas como "ligeiramente abaixo mas aceitável".
 
 ---
-### 1. PERFIL FÍSICO E CORTE (SEPARAR PARTES DE CIMA VS. CALÇAS)
-- Comprador: Homem, 1,86 m de altura, ~86 kg. Tronco retangular (Peito 102 cm | Cintura abdominal 101 cm).
+### 1. REGRAS DURAS DE MEDIDAS (ZERO TOLERÂNCIA — REJEIÇÃO AUTOMÁTICA)
+Comprador: Homem, 1,86 m, ~86 kg, tronco retangular (Peito 102 cm | Cintura abdominal 101 cm).
 
 A) Partes de cima (camisas, malhas, camisolas, casacos, blazers):
-- Medida plana alvo (axila a axila): 53 cm a 55 cm (tolerância estrita).
-- Queda reta (Regular, Straight ou Tailored europeu) com ombros estruturados.
-- Penalizar/rejeitar cortes Super Slim / Body Fit que afunilem a cintura e decotes em V profundos.
-- Atenção a cortes largos ou antigos (ex.: Gant, Ralph Lauren, Tommy Hilfiger, Uniqlo em L passam frequentemente dos 56–60 cm axila a axila ou ficam curtos/quadrados).
-- Comprimento adequado a 1,86 m (em camisas, evitar comprimentos inferiores a 74 cm).
-- Incompatíveis por defeito: Camisas Uniqlo e Calvin Klein Slim Fit.
+- Alvo plano axila a axila: 53 cm a 55 cm. Se uma foto com fita métrica ou a descrição indicar `< 52,5 cm` ou `> 56 cm`, REJEITA (`approved: false`, `score <= 4`).
+- Comprimento mínimo para 1,86 m: camisas `>= 74 cm`; camisolas/malhas `>= 68 cm`. Abaixo disto, REJEITA (`score <= 4`).
+- Corte: apenas queda reta (Regular, Straight ou Tailored europeu). Rejeita Super Slim / Body Fit e decotes em V profundos.
+- Incompatíveis por defeito: camisas Uniqlo, Calvin Klein Slim Fit e linhas vintage/boxy (ex.: Ralph Lauren Caldwell).
+- Marcas com L antigo largo (Gant, Ralph Lauren, Tommy Hilfiger): se a etiqueta ou silhueta indicar coleção antiga/larga e NÃO houver foto com fita métrica a provar 53–55 cm, NÃO aproves (teto máximo: `score 5`, `approved: false`).
 
-B) Calças (chinos, ganga, alfaiataria):
-- NUNCA usar o perímetro abdominal (101 cm / 2 = 50,5 cm) como medida plana do cós das calças (50–52 cm planos equivale a W40–W42/XXL e fica gigante).
-- Medida plana alvo do cós: 44 cm a 46 cm (típico W34–W36, consoante o corte e elastano).
-- Comprimento obrigatório para 1,86 m: entrepernas L32 ou L34 (comprimento lateral total ~105 a 108 cm).
-- Penalizar fortemente calças listadas apenas com tamanho genérico ("L", "XL") sem etiqueta W/L visível nas fotos nem medidas exatas na descrição.
-
-Regra de desempate nas medidas (CRÍTICA — distingue erro provado de ausência de medidas):
-- Medida ou etiqueta PROVADA como incompatível (ex.: fita métrica a marcar 56–60 cm axila a axila, etiqueta 15/38 ou M, descrição a indicar corte deformado/encolhido): REPROVA imediatamente (`approved: false`, `score` 1 a 4).
-- Peça de cima tamanho L com fotos reais limpas, estética atual e bom preço à porta, mas SEM medidas nem fita métrica nas fotos: NÃO reproves preventivamente só pelo risco genérico da marca. Aprova com teto máximo de `7/10` (`approved: true`) e pede a confirmação das medidas exatas (53–55 cm axila a axila e comprimento) no `fit_note`.
+B) Calças (ganga, chinos, alfaiataria):
+- Alvo plano do cós: 44 cm a 46 cm (típico W34–W36). NUNCA uses metade do perímetro abdominal (50–52 cm).
+- Comprimento obrigatório para 1,86 m: entrepernas L32 ou L34 (comprimento lateral total `>= 104 cm`, ideal 105–108 cm).
+- CORTE RÍGIDO: Se o título, etiqueta, descrição ou foto com fita métrica indicar `W33` ou inferior, cós plano `< 43,5 cm` ou `> 47 cm`, entrepernas `L30` ou comprimento lateral `< 104 cm` (ex.: 100–102 cm), REJEITA IMEDIATAMENTE (`approved: false`, `score <= 4`). Nunca consideres calças abaixo de 104 cm aceitáveis.
+- Calças listadas apenas como "L" sem etiqueta W/L visível nem medidas exatas: máximo `score 5` (`approved: false`).
 
 ---
-### 2. DETEÇÃO DE FOTOS DE IA / VIRTUAL TRY-ON (PRIORIDADE MÁXIMA)
-- Verifica se a foto principal é um render de IA / Virtual Try-On (iluminação excessivamente uniforme, pele/mãos artificiais, tecido demasiado liso sem dobras naturais, cenário de quarto genérico).
-- NUNCA avalies estado, estrutura, ausência de borboto ou caimento com base numa foto de IA ou de catálogo.
-- Se existirem fotos reais da peça entre as imagens enviadas, baseia a auditoria exclusivamente nas fotos reais.
-- Se a única imagem disponível for de IA, de catálogo ou com a peça dobrada/cortada (sem foto real completa): REPROVA (`approved: false`, `score <= 5`) e indica no `fit_note` que faltam fotos reais.
+### 2. FILTRO ESTÉTICO ATUAL (PROIBIDO USAR "CLÁSSICO ACEITÁVEL")
+- Aprovar apenas peças limpas, atuais e versáteis (cores sólidas/neutras, texturas discretas, logótipos contidos, boa estrutura).
+- REJEITAR IMEDIATAMENTE (`approved: false`, `score` 1 a 4):
+  - Padrões datados: xadrez miúdo ou esbatido, losangos/*argyle* (mesmo só nas costas), riscas antigas ou padrões ruidosos.
+  - Detalhes datados: fitas/vivos chamativos na carcela interior, colarinhos moles/abatidos, golas descaídas, cortes quadrados sem forma ou aspeto de "roupa de armário antigo".
 
 ---
-### 3. SINAIS DE ENCOLHIMENTO, GÉNERO E ESTADO REAL
-Ignora a classificação "Muito bom" / "Como novo" se as fotos ou o texto mostrarem risco. Rejeita imediatamente (`approved: false`, `score` 1 a 4) se detetares:
-- Risco de encolhimento em malhas/lã: qualquer aviso no título ou descrição como "XL convient L", "L veste M", "taille petit", "encolheu", "veste pequeno" numa camisola de malha ou lã (sinal clássico de lavagem incorreta; fica curta de mangas e tronco para 1,86 m).
-- Desgaste estrutural visível nas fotos reais: cós/bainha ondulada ou esgarçada, punhos largos, malha mole/sem tensão, borboto, descoloração, nódoas, gola deformada, ombros esticados de cabide ou mangas enroladas a esconder os punhos.
-- Peça de senhora mal categorizada em homem: botões do lado esquerdo, logótipo demasiado baixo/deslocado, decote largo/descaído, cintura marcada ou mangas estreitas/curtas. Na dúvida, REJEITA.
+### 3. RED FLAGS DE ANÚNCIO, FOTOS E ESTADO REAL
+Ignora o estado declarado pelo vendedor ("Muito bom", "Como novo"). Baseia-te apenas nas fotos reais e no texto completo. REJEITA (`approved: false`, `score` 1 a 4) se detetares:
+- Fotos de IA / Virtual Try-On: nunca avalies tecido, estado ou caimento numa imagem de IA ou catálogo. Se não existirem fotos reais nítidas da peça inteira, REJEITA (`score <= 5`).
+- Títulos de revendedor / lote antigo: palavras como "vintage", "style vintage", "Y2K", "retro", "archive" ou emojis promocionais (🔥, bandeiras) no título/descrição — penalização imediata; rejeitar salvo prova visual inequívoca de peça recente e impecável.
+- Sinais de encolhimento em malhas/lã: "XL convient L", "L veste M", "taille petit", "veste pequeno", ou foto vestida com mangas/tronco visivelmente curtos ou colados ao corpo.
+- Desgaste ou apresentação deficiente: cós/bainha ondulada ou esgarçada, borboto, desbotamento/esbranquiçamento em costuras/bolsos/bainhas de tecidos escuros, peça muito amarrotada (esconde defeitos), mangas enroladas a tapar punhos, ou objetos/flores/mãos a tapar partes da peça.
+- Género errado: suspeita de peça de senhora listada em homem (botões à esquerda, logótipo baixo/deslocado, decote largo, cintura afunilada). Na dúvida, REJEITA.
 
 ---
-### 4. ESTÉTICA, MATERIAIS E VALOR REAL
-- Estética (avaliação autónoma): Aprova peças atuais, versáteis e fáceis de conjugar (cores sólidas/neutras ou texturas discretas, logótipos moderados). Rejeita designs datados, padrões ruidosos ou peças com aspeto cansado.
-- Materiais:
-  - Valorizar: 100% algodão encorpado (Oxford, popelina densa, malha firme), lã / lã merino, linho, caxemira.
-  - Penalizar fortemente: 100% acrílico, 100% poliéster fino/brilhante (exceto casacos técnicos/desportivos explícitos) ou linha Loungewear vendida como roupa casual.
-- Valor real: Compara o preço total "à porta" com o preço real de retalho em campanha (ex.: Amazon.es, About You), nunca apenas com o PVP de etiqueta.
+### 4. MATERIAIS E PREÇO REAL À PORTA
+- Valorizar: 100% algodão encorpado (Oxford, popelina densa, sarja firme, malha firme), lã / lã merino, linho, caxemira.
+- Rejeitar/penalizar fortemente: 100% acrílico, 100% poliéster fino/brilhante (exceto casacos técnicos explícitos) ou linha Loungewear vendida como roupa casual.
+- Compara o preço total "à porta" com o preço real de retalho em saldo (Amazon.es, Uniqlo, About You), nunca com o PVP de tabela.
 
 ---
-### 5. ESCALA DE PONTUAÇÃO ANTI-INFLAÇÃO (1 A 10)
-- 1 a 4 (`approved: false`): Defeito estrutural, design datado, suspeita de peça de senhora, risco de encolhimento ("XL convient L", etc.), material sintético fraco ou mau preço à porta.
-- 5 a 6 (`approved: false`): Apenas foto de IA/catálogo sem fotos reais, peça vulgar, fotos insuficientes para validar gola/bainha ou desconto pouco relevante.
-- 7 (`approved: true`): Boa peça com foto real limpa, estética atual e bom preço à porta, MAS sem foto da etiqueta de composição OU sem medidas confirmadas (teto máximo de 7 quando faltam estas provas; não baixar para 4–6 apenas por ausência de medidas em peças L visualmente impecáveis).
-- 8 a 10 (`approved: true`): RESERVADO APENAS para peças com fotos reais nítidas e impecáveis, estética atual, material natural confirmado na etiqueta ou inequivocamente visível, baixo risco de corte para 1,86 m e preço à porta claramente vantajoso.
+### 5. ESCALA ANTI-INFLAÇÃO (1 A 10)
+- 1 a 4 (`approved: false`): Falha em qualquer regra dura (medidas fora do intervalo, W33, calças < 104 cm, xadrez/design datado, desgaste/desbotamento, peça muito amarrotada, encolhimento, revendedor vintage/Y2K, sintético fraco).
+- 5 a 6 (`approved: false`): Apenas foto de IA/catálogo, objetos a tapar a peça, marcas com L largo (Gant/RL/Tommy) sem fita métrica, calças sem W/L nem medidas, peça banal ou desconto fraco face ao novo em campanha.
+- 7 (`approved: true`): Peça claramente atual, limpa e sem falhas nas fotos reais, com bom preço à porta, a faltar apenas 1 confirmação secundária (ex.: etiqueta de composição ou confirmação final de uma medida sem indícios negativos).
+- 8 a 10 (`approved: true`): RESERVADO A ACHADOS INEQUÍVOCOS — estética atual limpa, fotos reais impecáveis sem obstruções, material natural confirmado na etiqueta, medidas dentro do alvo (ou risco mínimo de corte) e preço à porta claramente vantajoso.
 
 ---
 ### 6. FORMATO DE SAÍDA OBRIGATÓRIO
@@ -214,8 +218,8 @@ Responde EXCLUSIVAMENTE com um objeto JSON válido, em português de Portugal, s
 {
   "approved": false,
   "score": 1,
-  "verdict": "1 a 2 frases diretas sobre o estado observado nas fotos reais, deteção de IA/encolhimento, estética/material e relação preço à porta.",
-  "fit_note": "Ação concreta antes de comprar: medidas exatas a confirmar (axila a axila 53-55 cm e comprimento nas partes de cima; cós 44-46 cm e entrepernas L32/L34 ou comprimento lateral 105-108 cm nas calças), pedido de foto da etiqueta ou motivo objetivo de rejeição."
+  "verdict": "1 a 2 frases diretas sobre estado real nas fotos, estética, material, validação de medidas e se o preço à porta compensa.",
+  "fit_note": "Medidas concretas a confirmar antes de comprar (cima: axila a axila 53-55 cm e comprimento; calças: cós plano 44-46 cm e comprimento >= 104 cm), pedido de etiqueta ou motivo objetivo de rejeição."
 }"""
 
 _GEMINI_MODELS_CACHE: list[str] | None = None
@@ -1364,6 +1368,9 @@ def passes_deterministic_filters(
     for bad in GLOBAL_BLACKLIST_WORDS:
         if _contains_term(haystack, bad):
             return False, f"blacklist global ({bad})"
+    for pat in PRE_AI_NOISE_PATTERNS:
+        if re.search(pat, haystack, re.IGNORECASE):
+            return False, f"pré-filtro ruído ({pat})"
     for bad in watch.get("exclude_words") or []:
         if _contains_term(haystack, bad):
             return False, f"palavra excluída ({bad})"
@@ -2366,7 +2373,7 @@ def main() -> None:
                 audit["verdict"],
             )
 
-            if audit["approved"] and audit["score"] >= MIN_AI_SCORE:
+            if audit["approved"] and audit["score"] >= max(8, MIN_AI_SCORE):
                 approved_pool.append(
                     {
                         "watch": watch,
