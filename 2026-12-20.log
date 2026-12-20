@@ -110,3 +110,34 @@
 00:20:51 | INFO | [Descontos AINANAS] Sem novas publicações.
 00:20:51 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 00:20:51 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-20 00:25:50 WET (#50559164393) =====
+00:25:50 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:25:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289925 (ASIN=B0H87PJCST, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:25:54 | INFO | Pesquisa web [tinysearch] 'MAKEASY Estúdio Baco Puzzle 3D de madeira com iluminação LED preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [15 hoje, 6617 mês]
+00:25:54 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:25:54 | INFO | Pesquisa web [exa] 'MAKEASY Estúdio Baco Puzzle 3D de madeira com iluminação LED preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 1/2 lojas indep. relevantes) [4/45 hoje, 498 mês]
+00:25:57 | INFO | Pesquisa web [ddgs] 'MAKEASY Estúdio Baco Puzzle 3D de madeira com iluminação LED preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [3 hoje, 934 mês]
+00:26:00 | INFO | Pesquisa web [ddgs] 'MAKEASY Estúdio Baco Puzzle 3D preço' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [4 hoje, 935 mês]
+00:26:01 | INFO | Pesquisa Google Shopping [serpapi] 'MAKEASY Estúdio Baco Puzzle 3D de madeira com iluminação LED' -> 3 loja(s) (2 independentes, 2/8 hoje, 74 mês)
+00:26:04 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (31.86 EUR vs mediana 41.9 EUR, -24%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:26:04 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/289926 (ASIN=B0H415FTZT, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:26:10 | INFO | Pesquisa web [tinysearch] 'ZDK Projetor Portátil Full HD 1080p com Android 14 aplicações preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [16 hoje, 6618 mês]
+00:26:10 | INFO | Pesquisa web [exa] 'ZDK Projetor Portátil Full HD 1080p com Android 14 aplicações preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [5/45 hoje, 499 mês]
+00:26:22 | INFO | Amazon EU [B0H415FTZT]: 3/3 lidas (ok=0, captcha=0, indisp=3, nao_fba=0) -> nenhuma mais barata que 106.22 € [5/900 hoje, 2672 mês]
+00:26:22 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): ZDK Projetor Portátil 2026 (Android 14, 300 ANSI Lumens) — O preço promocional de 106.22€ apresenta um desconto real superior a 30% face à mediana de mercado (154.32€), posicionando-se próximo do mínimo histórico verificado em marketplaces europeus. [Bloqueado Python: mediana real 99.99 EUR -> +6%]
+00:26:23 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:26:23 | INFO | [PortugalGeek] Sem novas publicações.
+00:26:23 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:26:23 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0F9YHPQZC): descontosAinanas/183522
+00:26:24 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:26:24 | INFO | [Chollometro] Sem novas publicações.
+00:26:26 | INFO | Pesquisa reviews [tinysearch] 'MAKEASY Estúdio Baco, Puzzle 3D de madeira com review pros cons problemas' -> 10 resultado(s) [17 hoje, 6619 mês]
+00:26:26 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+00:26:26 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:26:26 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:26:26 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:26:26 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+00:26:27 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+00:26:27 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+00:26:36 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): MAKEASY Estúdio Baco, Puzzle 3D de madeira com iluminação LED (1 unidade) — Nenhum dos preços de mercado corresponde ao MAKEASY Estúdio Baco; todos os resultados da pesquisa são produtos de outras marcas e modelos (2Kids Toys, ROWOOD, curiosite.pt Torre Eiffel, etc.). Sem pelo menos 2 retalhistas independentes para o mesmo produto, o desconto real não pode ser validado e o mínimo histórico não é comprovável. Rejeitado por falta de fontes fiáveis.
