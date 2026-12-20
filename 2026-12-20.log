@@ -3592,3 +3592,30 @@
 13:40:47 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DYJZQQQ9): descontosAinanas/183619
 13:40:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 13:40:48 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-20 13:45:46 WET (#50633044650) =====
+13:45:46 | WARNING | Falha ao ler getUpdates do Telegram: [Errno 104] Connection reset by peer
+13:45:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:45:47 | INFO | [Dezcontos.pt] Sem novas publicações.
+13:45:47 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:45:47 | INFO | [PortugalGeek] Sem novas publicações.
+13:45:48 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:45:48 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183620 (ASIN=B0FMS4QB9M, modelo=gemini-3.5-flash-lite)...
+13:46:01 | INFO | TinyFetch: 1/2 URL(s) lidos -> 0 preço(s) extraído(s) [222/900 hoje, 2889 mês]
+13:46:01 | INFO | Pesquisa web [tinysearch] 'Tablet Alexa 12 Pro com 128GB 8GB de RAM ecrã preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [426 hoje, 7028 mês]
+13:46:01 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+13:46:01 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+13:46:07 | WARNING | Erro na pesquisa ddgs (Tablet Alexa 12 Pro com 128GB 8GB de RAM ecrã preço Portugal Espanha): No results found.
+13:46:09 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (354.77 EUR vs mediana 499.5 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:46:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:46:11 | INFO | [Chollometro] Sem novas publicações.
+13:46:14 | INFO | Reforço 2.ª auditoria [tinysearch] 'Alexa Tablet 12 Pro 128GB 8GB RAM preço Portugal Espanha' -> 5 resultado(s) (3 com preço, 3 indep., 0 hist.) [427 hoje, 7029 mês]
+13:46:17 | INFO | Pesquisa reviews [tinysearch] 'Amazon Alexa Tablet 12 Pro 128GB 8GB RAM review pros cons problemas' -> 10 resultado(s) [428 hoje, 7030 mês]
+13:46:17 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+13:46:17 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:46:17 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:46:17 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:46:17 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+13:46:17 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+13:46:17 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+13:46:26 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Amazon Alexa Tablet 12 Pro, 8GB RAM, 128GB, ecrã 12" 2.8K, 1 unidade — Preço promocional de 354,77 EUR confirmado no texto; mediana de mercado independente é 499 EUR, dando desconto real de ~28,9%, abaixo do limiar de 30%. Sem prova de mínimo histórico, não cumpre nenhuma das vias de aprovação.
