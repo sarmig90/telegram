@@ -3075,3 +3075,36 @@
 11:46:17 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
 11:46:17 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 11:46:48 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Elizabeth Arden Green Tea Fine Fragrance Mist / Spray Corporal 236 ml — Apesar do excelente preço promocional de 5,20 € com 'Subscreva e Poupe', a evidência apresenta apenas 1 retalhista externo comparável para o formato de 236 ml (Ferwer a 12,10 €) e carece de histórico verificado da Amazon, reduzindo a confiança na auditoria.
+
+===== RUN 2026-12-20 11:50:45 WET (#50621328545) =====
+11:50:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:50:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290000 (ASIN=B08X4N9KV3, modelo=gemini-3.5-flash-lite)...
+11:50:54 | INFO | Pesquisa web [tinysearch] 'HUGO Relógio analógico de quartzo para homem com bracelete em preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [371 hoje, 6973 mês]
+11:51:00 | INFO | Pesquisa web [tinysearch] 'HUGO Relógio analógico de quartzo para homem com preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [372 hoje, 6974 mês]
+11:51:02 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (80.54 EUR vs mediana 133.8 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:51:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290001 (ASIN=B0D64TGH27, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:51:07 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [169/900 hoje, 2836 mês]
+11:51:07 | INFO | Pesquisa web [tinysearch] 'Beyblade BBX Sting Unicorn Pack de reforço de cartas colecionáveis preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [373 hoje, 6975 mês]
+11:51:10 | INFO | Pesquisa web [tinysearch] 'Beyblade BBX Sting Unicorn de reforço de cartas preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [374 hoje, 6976 mês]
+11:51:19 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Takara Tomy / Hasbro, Beyblade X BX-26 Booster Unicorn Sting 5-60GP, 1 unidade — O preço promocional de 18,30 € na Amazon.es fica abaixo da média recente de 23,76 €, mas o desconto real de 23% não atinge o limiar de 30% necessário para ser considerado imperdível.
+11:51:20 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:51:20 | INFO | [PortugalGeek] Sem novas publicações.
+11:51:21 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:51:21 | INFO | [Descontos AINANAS] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306231): descontosAinanas/183607
+11:51:21 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0BVMYD84K): descontosAinanas/183608
+11:51:21 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0G7KBQBLD): descontosAinanas/183609
+11:51:22 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:51:22 | INFO | [Chollometro] Sem novas publicações.
+11:51:24 | INFO | Pesquisa reviews [tinysearch] 'HUGO Relógio analógico de quartzo para homem (Modelo review pros cons problemas' -> 10 resultado(s) [375 hoje, 6977 mês]
+11:51:24 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:51:24 | WARNING | Quota diária (RPD) esgotada em gemini-4-hydrogen — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+11:51:24 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:51:27 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:51:27 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:51:28 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:51:28 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+11:51:28 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+11:51:28 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+11:51:40 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (3 lojas indep., -40%): HUGO Relógio analógico de quartzo para homem, modelo Amazon B08X4N9KV3, 1 unidade
+11:51:53 | INFO | Amazon EU [B08X4N9KV3]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 80.54 € [172/900 hoje, 2839 mês]
+11:51:57 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por openrouter:z-ai/glm-5.3:free (6/45 hoje)): HUGO Relógio analógico de quartzo para homem, modelo Amazon B08X4N9KV3, 1 unidade (-40% / 53.56 EUR)
