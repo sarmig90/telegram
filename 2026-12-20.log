@@ -3828,3 +3828,34 @@
 14:30:22 | INFO | [Descontos AINANAS] Sem novas publicações.
 14:30:23 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:30:23 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-20 14:31:18 WET (#50637752277) =====
+14:31:18 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:31:18 | INFO | [Dezcontos.pt] Sem novas publicações.
+14:31:19 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:31:19 | INFO | [PortugalGeek] Sem novas publicações.
+14:31:19 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:31:20 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183628 (ASIN=B0BQX2YVXG, modelo=gemini-3.5-flash-lite)...
+14:31:23 | INFO | Pesquisa web [tinysearch] 'Calções de treino adidas Train Essentials All Set para homem preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [456 hoje, 7058 mês]
+14:31:29 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (15.24 EUR vs mediana 34.02 EUR, -55%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:31:30 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183629 (ASIN=B0CTN11GGT, modelo=gemini-3.5-flash-lite)...
+14:31:36 | INFO | Pesquisa web [tinysearch] 'Saco de dormir Trinordic ultraleve e compacto com 700g fecho preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [457 hoje, 7059 mês]
+14:31:41 | INFO | Pesquisa web [tinysearch] 'Saco de dormir Trinordic ultraleve e compacto com preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [458 hoje, 7060 mês]
+14:31:41 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+14:31:41 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:31:44 | INFO | Pesquisa web [ddgs] 'Saco de dormir Trinordic ultraleve e compacto com 700g fecho preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [73 hoje, 1004 mês]
+14:31:46 | INFO | Pesquisa web [ddgs] 'Saco de dormir Trinordic ultraleve e compacto com preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [74 hoje, 1005 mês]
+14:31:49 | INFO | Pesquisa web [ddgs] 'Saco de dormir Trinordic ultraleve preço' -> 6 resultados (3 com preço | acumulado: 0/2 lojas indep. relevantes) [75 hoje, 1006 mês]
+14:31:59 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Trinordic Saco de dormir ultraleve e compacto 700g (1 unidade) — Apesar de o desconto aparente face ao mercado cumprir o critério percentual, a ausência de histórico de preços verificado e de retalhistas independentes múltiplos qualificados limita a confiança da auditoria a um nível baixo.
+14:32:00 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DT479KZG): descontosAinanas/183630
+14:32:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:32:01 | INFO | [Chollometro] Sem novas publicações.
+14:32:03 | INFO | Pesquisa reviews [tinysearch] 'Adidas Calções de treino Train Essentials All Set review pros cons problemas' -> 7 resultado(s) [459 hoje, 7061 mês]
+14:32:03 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+14:32:03 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:32:03 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:32:03 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:32:03 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+14:32:03 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+14:32:03 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+14:32:12 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Adidas Calções de treino Train Essentials All Set para homem, 1 unidade — Existe apenas 1 retalhista independente válido (El Corte Inglés a 23,09 EUR, já em promoção de -30%), abaixo dos 2 exigidos, e não há histórico de preço Amazon verificado na evidência, pelo que o desconto de ~34% face a essa referência única não pode ser confirmado com fiabilidade. O preço riscado de 33,55 EUR não é validável como preço habitual de mercado.
