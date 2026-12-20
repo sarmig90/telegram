@@ -7188,3 +7188,37 @@
 23:31:35 | INFO | [Descontos AINANAS] Sem novas publicações.
 23:31:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 23:31:36 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-20 23:35:36 WET (#50695522577) =====
+23:35:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:35:37 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290141 (ASIN=B077ZXNCWP, modelo=gemini-3.1-flash-lite)...
+23:35:40 | INFO | Pesquisa web [tinysearch] 'Under Armour Tech 2.0 Tee Novelty T-shirt desportiva de manga preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [918 hoje, 7520 mês]
+23:35:42 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.22 EUR vs mediana 25.48 EUR, -40%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:35:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290142 (ASIN=B0HMH2H8D7, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:35:44 | INFO | Pesquisa web [tinysearch] 'TOGETDREAM Pack de 2 passa-montanhas de Pai Natal com design preço Portugal Espanha' -> 0 resultados [919 hoje, 7521 mês]
+23:35:46 | INFO | Pesquisa web [tinysearch] 'TOGETDREAM de 2 passa-montanhas de Pai Natal com preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [920 hoje, 7522 mês]
+23:35:53 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): TOGETDREAM, Pack de 2 passa-montanhas de Pai Natal — Não existem retalhistas independentes ou histórico de preços verificável para este produto genérico, impossibilitando a validação de um mínimo histórico real. O desconto é calculado apenas sobre o preço de referência da Amazon, pelo que a confiança na oferta é baixa.
+23:35:53 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290144 (ASIN=B0HDN8JCLT, modelo=gemini-3.1-flash-lite)...
+23:35:55 | INFO | Pesquisa web [tinysearch] 'Mega Lunule Serpente Teledirigida Serpente magnética com comando preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [921 hoje, 7523 mês]
+23:35:56 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+23:35:56 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+23:35:59 | INFO | Pesquisa web [ddgs] 'Mega Lunule Serpente Teledirigida Serpente magnética com comando preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [193 hoje, 1124 mês]
+23:36:03 | INFO | Pesquisa web [ddgs] 'Mega Lunule Serpente Teledirigida Serpente preço' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [194 hoje, 1125 mês]
+23:36:11 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Lunule Serpente Teledirigida Magnética (Brinquedo genérico) — Trata-se de um produto genérico (dropshipping) sem marca reconhecida, o que invalida a comparação de mercado rigorosa. Embora o preço seja inferior à média de 90 dias da Amazon, a falta de fontes independentes fiáveis e a natureza do produto impedem a classificação como imperdível.
+23:36:11 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/290120): bilbiamtengarsada/290145
+23:36:11 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:36:11 | INFO | [PortugalGeek] Sem novas publicações.
+23:36:12 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:36:12 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:36:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:36:12 | INFO | [Chollometro] Sem novas publicações.
+23:36:14 | INFO | Pesquisa reviews [tinysearch] 'Under Armour Tech 2.0 Tee Novelty review pros cons problemas' -> 10 resultado(s) [922 hoje, 7524 mês]
+23:36:14 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+23:36:14 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:36:14 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:36:14 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:36:14 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+23:36:15 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+23:36:15 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+23:36:15 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+23:36:25 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (83/200 hoje)): Under Armour Tech 2.0 Tee Novelty T-shirt desportiva manga curta homem (1 unidade) (-40% / 10.26 EUR)
