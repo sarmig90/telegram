@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289191",
     "bilbiamtengarsada/289192",
     "bilbiamtengarsada/289193",
     "bilbiamtengarsada/289194",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/289938",
     "descontosAinanas/183524",
     "descontosAinanas/183525",
-    "descontosAinanas/183526"
+    "descontosAinanas/183526",
+    "descontosAinanas/183527"
   ],
   "alerted_items": {
     "asin:B08VH86B3G": {
@@ -6042,32 +6042,13 @@
     "asin:B0FDH1TVR4": {
       "ts": 1797732673,
       "price": 10.46
+    },
+    "asin:B0F1MBB946": {
+      "ts": 1797732955,
+      "price": 40.46
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "ravensburger",
-        "gravitrax",
-        "starter",
-        "set",
-        "xxl",
-        "circuito",
-        "bolas",
-        "242",
-        "pecas",
-        "quebra-cabecas",
-        "criancas"
-      ],
-      "codes": [
-        "242"
-      ],
-      "strong_codes": [],
-      "price": 115.41,
-      "ts": 1797676430.3491752,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/305925"
-    },
     {
       "tokens": [
         "jyqoqh",
@@ -15982,6 +15963,20 @@
       "ts": 1797732673.4701543,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183526"
+    },
+    {
+      "tokens": [
+        "pulseira",
+        "tommy",
+        "hilfiger",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 40.46,
+      "ts": 1797732955.5055287,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183527"
     }
   ],
   "pending_verify": {},
@@ -16033,7 +16028,8 @@
       1797727593.4595838,
       1797727998.9356344,
       1797732077.6992564,
-      1797732676.3673697
+      1797732676.3673697,
+      1797732958.7663558
     ],
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": [],
@@ -20995,7 +20991,7 @@
       "2026-12-17": 687,
       "2026-12-18": 782,
       "2026-12-19": 1126,
-      "2026-12-20": 38
+      "2026-12-20": 40
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21040,13 +21036,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FV8SKXM9": [
-      {
-        "ts": 1797498752,
-        "p": 21.04,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0GBF2BDVD": [
       {
         "ts": 1797498959,
@@ -31921,24 +31910,18 @@
         "p": 10.46,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0F1MBB946": [
+      {
+        "ts": 1797732955,
+        "p": 40.46,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797724734,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289914",
-      "produto": "LOPHE Corta-unhas elétrico automático (1 unidade)",
-      "promo": 5.58,
-      "market": 16.77,
-      "disc": 67,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Os preços de mercado citados (Worten Tommy01, Fruugo unbranded) são produtos genéricos diferentes, não o modelo LOPHE específico; a comparação direta é inválid…",
-      "url": "https://www.amazon.es/dp/B0DLGMYQPK"
-    },
     {
       "ts": 1797724903,
       "channel": "Dezcontos.pt",
@@ -32120,6 +32103,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "Embora não existam retalhistas independentes na evidência para validar o preço, o desconto de 52% face à média de 90 dias da Amazon é extremamente agressivo pa…",
       "url": "https://www.amazon.es/dp/B08VQ4X4RC"
+    },
+    {
+      "ts": 1797732966,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183527",
+      "produto": "Pulseira Tommy Hilfiger para mulher (modelo em aço, referência não confirmada)",
+      "promo": 40.46,
+      "market": 69.0,
+      "disc": 41,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "A comparação de mercado é problemática: cada loja lista um modelo Tommy Hilfiger diferente (elástico aço, layered prateada, olho de tigre, IP dourado) sem que…",
+      "url": "https://www.amazon.es/dp/B0F1MBB946"
     }
   ],
   "stage1_usage": {
@@ -32819,7 +32815,8 @@
       1797727994.7870917,
       1797728484.7105951,
       1797732074.6770194,
-      1797732673.4701111
+      1797732673.4701111,
+      1797732955.505479
     ],
     "gemma-4-31b-it": []
   },
@@ -32894,8 +32891,8 @@
         "published": 29
       },
       "2026-12-20": {
-        "seen": 6,
-        "evaluated": 3,
+        "seen": 7,
+        "evaluated": 4,
         "published": 2
       }
     },
