@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183032",
-    "descontosAinanas/183033",
     "chollometro/90837",
     "bilbiamtengarsada/289178",
     "bilbiamtengarsada/289179",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/289919",
     "bilbiamtengarsada/289920",
     "bilbiamtengarsada/289921",
-    "bilbiamtengarsada/289922"
+    "bilbiamtengarsada/289922",
+    "bilbiamtengarsada/289923",
+    "bilbiamtengarsada/289924"
   ],
   "alerted_items": {
     "asin:B0C3HCD34R": {
@@ -6023,30 +6023,16 @@
     "asin:B00Q55771O": {
       "ts": 1797725768,
       "price": 15.25
+    },
+    "asin:B082VV8MLS": {
+      "ts": 1797726049,
+      "price": 3.85
+    },
+    "asin:B0F2JB3VPF": {
+      "ts": 1797726050
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "frosch",
-        "detergente",
-        "manual",
-        "loica",
-        "vinagre",
-        "framboesa",
-        "pack",
-        "10",
-        "750"
-      ],
-      "codes": [
-        "750"
-      ],
-      "strong_codes": [],
-      "price": 15.73,
-      "ts": 1797675960.385341,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289698"
-    },
     {
       "tokens": [
         "tamanho",
@@ -15952,6 +15938,27 @@
       "ts": 1797725768.218135,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/289922"
+    },
+    {
+      "tokens": [
+        "rexona",
+        "invisible",
+        "pack",
+        "desodorizantes",
+        "antitranspirantes",
+        "spray",
+        "mulher",
+        "anti-manchas",
+        "200"
+      ],
+      "codes": [
+        "200"
+      ],
+      "strong_codes": [],
+      "price": 3.85,
+      "ts": 1797726049.6639755,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289923"
     }
   ],
   "pending_verify": {},
@@ -21005,7 +21012,7 @@
       "2026-12-17": 687,
       "2026-12-18": 782,
       "2026-12-19": 1126,
-      "2026-12-20": 13
+      "2026-12-20": 14
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21050,13 +21057,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/nvPLEI": [
-      {
-        "ts": 1797498140,
-        "p": 20.32,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/m5yfd1": [
       {
         "ts": 1797498154,
@@ -31926,24 +31926,18 @@
         "p": 15.25,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B082VV8MLS": [
+      {
+        "ts": 1797726049,
+        "p": 3.85,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797721950,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306199",
-      "produto": "Tesoura corta-relvas e arranjos a bateria 12V 2000 mAh (genérica, sem marca)",
-      "promo": 20.09,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "A referência de mercado (Anova TE12V, 86,58 €) é um produto de marca diferente com especificações e funcionalidades distintas (cabo telescópico, rodas, troca r…",
-      "url": "https://portugalgeek.com/3QdAUV"
-    },
     {
       "ts": 1797722181,
       "channel": "Dezcontos.pt",
@@ -32125,6 +32119,19 @@
       "stage": "2.ª auditoria",
       "reason": "A referência de mercado (Leroy Merlin WHT12) não é confirmada na evidência de pesquisa, que não inclui Leroy Merlin nem o modelo WHT12. Além disso, a WORFCI é…",
       "url": "https://www.amazon.es/dp/B0GCZSWVNG"
+    },
+    {
+      "ts": 1797726049,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289923",
+      "produto": "Rexona Invisible, Pack de 2x 200ml",
+      "promo": 3.85,
+      "market": 7.67,
+      "disc": 50,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço de 3,85€ representa um desconto de 50% face ao valor de mercado mais elevado encontrado e é ligeiramente inferior ao preço de retalho habitual em perfu…",
+      "url": "https://www.amazon.es/dp/B082VV8MLS"
     }
   ],
   "stage1_usage": {
@@ -32808,7 +32815,8 @@
       1797725150.8449438,
       1797725455.184133,
       1797725477.0667243,
-      1797725768.218094
+      1797725768.218094,
+      1797726049.6639276
     ],
     "gemma-4-31b-it": []
   },
@@ -32851,8 +32859,8 @@
         "published": 106
       },
       "2026-12-20": {
-        "seen": 8,
-        "evaluated": 6,
+        "seen": 10,
+        "evaluated": 7,
         "published": 4
       }
     },
