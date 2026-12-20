@@ -6033,3 +6033,36 @@
 19:59:10 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 19:59:25 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Lee Extreme Motion Lenny, calças de ganga slim fit, 1 unidade — Sem pelo menos 2 retalhistas independentes com preço verificável para o modelo Lenny específico, não é possível confirmar desconto real nem preço de mercado habitual. A evidência de pesquisa não confirma o modelo exato nem o preço de referência. Rejeitado por falta de fontes fiáveis.
 19:59:25 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Toblerone Miniaturas Mix Sortido (leite, branco, negro), 904 g — Mediana dos 2 preços válidos: 26,06€. Desconto real face à mediana: ~13%, muito abaixo do limiar de 30%. O preço de 22,70€ está praticamente igualado ao mínimo do comparador (22,69€), não constituindo uma oportunidade diferenciada. Rejeitado por desconto insuficiente.
+
+===== RUN 2026-12-20 20:01:15 WET (#50673019445) =====
+20:01:15 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:01:16 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290113 (ASIN=B0DWS712HH, modelo=gemini-3.1-flash-lite)...
+20:01:20 | INFO | Pesquisa web [tinysearch] 'Sharpie Pack de 6 marcadores acrílicos à base de água preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [779 hoje, 7381 mês]
+20:01:22 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.13 EUR vs mediana 14.29 EUR, -64%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:01:23 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290114 (ASIN=B0H4VJ8ZWD, modelo=gemini-3.1-flash-lite)...
+20:01:26 | INFO | Pesquisa web [tinysearch] 'JMSHIDAI Casa Assombrada de Halloween Conjunto de construção com temática preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [780 hoje, 7382 mês]
+20:01:27 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+20:01:27 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+20:01:30 | WARNING | Erro na pesquisa ddgs (JMSHIDAI Casa Assombrada de Halloween Conjunto de construção com temática preço Portugal Espanha): No results found.
+20:01:37 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): JMSHIDAI Casa Assombrada de Halloween (Conjunto de construção genérico) — O produto é de uma marca genérica sem presença no retalho independente português, impossibilitando a validação de um preço de mercado real. A comparação baseia-se apenas no preço riscado fornecido pela publicação, o que não garante um desconto real.
+20:01:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290115 (ASIN=B0D81BJ6K3, modelo=gemini-3.1-flash-lite)...
+20:01:39 | INFO | Pesquisa web [tinysearch] 'HP LaserJet M235sdw Impressora laser multifunções monocromática A4 com impressão preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [781 hoje, 7383 mês]
+20:01:46 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (174.35 EUR vs mediana 240.85 EUR, -28%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:01:47 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:01:47 | INFO | [PortugalGeek] Sem novas publicações.
+20:01:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:01:47 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:01:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:01:47 | INFO | [Chollometro] Sem novas publicações.
+20:01:49 | INFO | Pesquisa reviews [tinysearch] 'Sharpie Creative Marker review pros cons problemas' -> 10 resultado(s) [782 hoje, 7384 mês]
+20:01:51 | INFO | Pesquisa reviews [tinysearch] 'HP LaserJet M235sdw review pros cons problemas' -> 10 resultado(s) [783 hoje, 7385 mês]
+20:01:51 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+20:01:51 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:01:51 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:01:51 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:01:51 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+20:01:51 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+20:01:51 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+20:01:51 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+20:02:05 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Sharpie Creative Marker, pack de 6 marcadores acrílicos ponta pincel (cor lilás) — Único preço externo válido é pack de 12 cores (11,48€), não pack de 6 cores lilás; não há referência direta ao mesmo produto/quantidade. Desconto de 55% face a pack 12 cores seria alto, mas sem correspondência exata de variante e quantidade, a confiança é baixa e o desconto não é verificável com rigor.
+20:02:05 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): HP LaserJet M235sdw (1 unidade) — Desconto real de 16% face à mediana de 208,70€ não atinge o limiar mínimo de 30% exigido para aprovação automática. Sem histórico de mínimo comprovado, a oferta não cumpre os critérios de imperdível. [Bloqueado Python (2.ª auditoria): mediana real 208.69 EUR -> -16%]
