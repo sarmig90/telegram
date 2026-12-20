@@ -3942,3 +3942,34 @@
 14:50:49 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Lumene Nordic-C [Valo] Glow Boost Essence 30ml — Apenas existe uma fonte independente válida na evidência para este produto específico (Notino a 22,00€), impedindo a validação rigorosa com duas fontes distintas.
 14:50:50 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:50:50 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-20 14:55:36 WET (#50640339743) =====
+14:55:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:55:36 | INFO | [Dezcontos.pt] Sem novas publicações.
+14:55:36 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:55:36 | INFO | [PortugalGeek] Sem novas publicações.
+14:55:39 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:55:40 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B08P4X6CCG): descontosAinanas/183637
+14:55:40 | INFO | [Descontos AINANAS] Cooldown alerta levantado por baixa de preço (asin:B000NRVG26: 13.44 -> 0.71 EUR): descontosAinanas/183638
+14:55:40 | INFO | [Descontos AINANAS] Cooldown avaliação levantado por baixa de preço (asin:B000NRVG26: 13.44 -> 0.71 EUR): descontosAinanas/183638
+14:55:40 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183638 (ASIN=B000NRVG26, modelo=gemini-3.5-flash-lite)...
+14:55:43 | INFO | Pesquisa web [tinysearch] 'Óleo anticelulítico de Bétula Weleda 100 ml com bétula BIO preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [469 hoje, 7071 mês]
+14:55:46 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (12.73 EUR vs mediana 22.88 EUR, -44%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:55:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183639 (ASIN=B01ET4MA4G, modelo=gemini-3.5-flash-lite)...
+14:55:48 | INFO | Pesquisa web [tinysearch] 'Casaco impermeável Helly Hansen Dubliner para homem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [470 hoje, 7072 mês]
+14:55:56 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (54.06 EUR vs mediana 166.97 EUR, -68%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:55:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:55:56 | INFO | [Chollometro] Sem novas publicações.
+14:55:58 | INFO | Pesquisa reviews [tinysearch] 'Weleda Óleo Anticelulítico de Bétula review pros cons problemas' -> 10 resultado(s) [471 hoje, 7073 mês]
+14:56:00 | INFO | Pesquisa reviews [tinysearch] 'Helly Hansen Casaco impermeável Dubliner para homem review pros cons problemas' -> 9 resultado(s) [472 hoje, 7074 mês]
+14:56:00 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+14:56:00 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:56:00 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:56:00 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:56:00 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+14:56:00 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+14:56:00 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+14:56:22 | INFO | [Descontos AINANAS] Ignorado antes do Telegram (duplicado de chave asin:B000NRVG26): Weleda Óleo Anticelulítico de Bétula, 1x100 ml
+14:56:25 | INFO | Amazon EU [B01ET4MA4G]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 54.06 € [253/900 hoje, 2920 mês]
+14:56:26 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://skisport.pt/helly-hansen-dubliner-insulated-impermeavel-homem-verde -> https://skisport.pt/helly-hansen-dubliner-insulated-impermeavel-homem-verde
+14:56:28 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM (gemini-3.5-flash-lite | Validado em lote por openrouter:z-ai/glm-5.3:free (23/45 hoje)): Helly Hansen Casaco impermeável Dubliner, 1 unidade (-59% / 77.99 EUR)
