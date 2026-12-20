@@ -6748,3 +6748,33 @@
 22:05:38 | INFO | [Descontos AINANAS] Sem novas publicações.
 22:05:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:05:38 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-20 22:10:41 WET (#50686722279) =====
+22:10:41 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:10:41 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:10:41 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:10:41 | INFO | [PortugalGeek] Sem novas publicações.
+22:10:42 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:10:42 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183723 (ASIN=B08DD7GTL6, modelo=gemini-3.1-flash-lite)...
+22:10:45 | INFO | Pesquisa web [tinysearch] 'Boxers PUMA para homem preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [871 hoje, 7473 mês]
+22:10:48 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (22.46 EUR vs mediana 34.18 EUR, -34%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:10:49 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183724 (ASIN=B076B1MY8F, modelo=gemini-3.1-flash-lite)...
+22:10:53 | INFO | Pesquisa web [tinysearch] 'Escorrega dobrável Palplay Junior estável e fácil de guardar indicado preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [872 hoje, 7474 mês]
+22:10:53 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+22:10:53 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+22:10:58 | INFO | Pesquisa web [ddgs] 'Escorrega dobrável Palplay Junior estável e fácil de guardar indicado preço Portugal Espanha' -> 4 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [179 hoje, 1110 mês]
+22:11:02 | INFO | Pesquisa web [ddgs] 'Escorrega dobrável Palplay Junior estável preço' -> 6 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [180 hoje, 1111 mês]
+22:11:09 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Escorrega dobrável Palplay Junior (130x47x72cm) — O preço promocional de 31,46€ é superior ao encontrado na Queralto (29,95€), tornando a oferta pouco competitiva. O desconto real face à média de mercado não atinge o limiar de 30% necessário para ser considerado imperdível.
+22:11:09 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0HDRYRCVJ): descontosAinanas/183725
+22:11:10 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:11:10 | INFO | [Chollometro] Sem novas publicações.
+22:11:12 | INFO | Pesquisa reviews [tinysearch] 'Pack 5 Boxers Puma (modelo básico review pros cons problemas' -> 8 resultado(s) [873 hoje, 7475 mês]
+22:11:12 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+22:11:12 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:11:12 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:11:12 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:11:12 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+22:11:12 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+22:11:12 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+22:11:12 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+22:11:18 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Pack 5 Boxers Puma (modelo básico) — Sem nenhum retalhista independente na evidência que venda o pack 5 exato do mesmo modelo PUMA, é impossível validar o PVPR de €45,64 nem calcular desconto real. As referências encontradas são packs de 2 e 3 unidades de modelos distintos. Rejeição por falta de fontes comparáveis.
