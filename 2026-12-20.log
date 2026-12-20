@@ -6906,3 +6906,32 @@
 22:46:20 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
 22:46:20 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 22:46:26 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): David Beckham Instinct Eau de Parfum, Edição 20.º Aniversário, 50 ml — Preço de 14,38 € face à mediana de 18,97 € (OhFeliz 22,99 € e Idealo 14,95 €) representa um desconto real de 24%, abaixo do limiar de 30% e sem comprovação de mínimo histórico. O produto é uma fragrância licenciada de qualidade aceitável com bom valor a este preço, mas o desconto não é suficientemente forte para aprovação como oferta imperdível. [Bloqueado Python (2.ª auditoria): mediana real 18.97 EUR -> -24%]
+
+===== RUN 2026-12-20 22:50:46 WET (#50690923396) =====
+22:50:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:50:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290119 (ASIN=B08F2NJYRQ, modelo=gemini-3.1-flash-lite)...
+22:50:50 | INFO | Pesquisa web [tinysearch] 'Play-Doh F1259 O Dentista Brincalhão Conjunto de dentista com 8 preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [883 hoje, 7485 mês]
+22:50:52 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.78 EUR vs mediana 23.05 EUR, -49%, gemini-3.1-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+22:50:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290120 (ASIN=B0DFRSW6NT, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+22:50:54 | INFO | Pesquisa web [tinysearch] 'Disponível em alguns tamanhos preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 1/2 lojas indep. relevantes) [884 hoje, 7486 mês]
+22:50:54 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+22:50:54 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+22:50:57 | INFO | Pesquisa web [ddgs] 'Disponível em alguns tamanhos preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [183 hoje, 1114 mês]
+22:50:57 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+22:51:04 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Skechers Hotshot For The Win, 1 par — A ausência de dados de mercado externos para este modelo de sapatilhas impede a validação do preço habitual e do desconto anunciado. A oferta não cumpre os critérios de confiança necessários para ser classificada como imperdível.
+22:51:04 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:51:04 | INFO | [PortugalGeek] Sem novas publicações.
+22:51:04 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:51:04 | INFO | [Descontos AINANAS] Sem novas publicações.
+22:51:05 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:51:05 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90959
+22:51:08 | INFO | Pesquisa reviews [tinysearch] 'Hasbro Play-Doh F1259 O Dentista Brincalhão (8 boiões review pros cons problemas' -> 9 resultado(s) [885 hoje, 7487 mês]
+22:51:08 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+22:51:08 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:51:08 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:51:08 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:51:08 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+22:51:08 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+22:51:08 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+22:51:08 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+22:51:25 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Hasbro Play-Doh F1259 O Dentista Brincalhão (8 boiões) — Preço de 11,78 € representa 27% de desconto face à mediana de 16,14 €, abaixo do limiar de 30%. Globerada já lista a 11,99 €, o que torna a poupança face ao mercado praticamente nula. Sem histórico comprovado e desconto <30%, não cumpre os critérios de aprovação automática. [Bloqueado Python (2.ª auditoria): mediana real 16.14 EUR -> -27%]
