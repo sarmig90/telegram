@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289292",
-    "bilbiamtengarsada/289293",
     "bilbiamtengarsada/289294",
     "bilbiamtengarsada/289295",
     "bilbiamtengarsada/289296",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/289960",
     "descontosAinanas/183580",
     "descontosAinanas/183581",
-    "descontosAinanas/183582"
+    "descontosAinanas/183582",
+    "bilbiamtengarsada/289961",
+    "bilbiamtengarsada/289962"
   ],
   "alerted_items": {
     "url:portugalgeek.com/6r3C5f": {
@@ -2989,22 +2989,6 @@
     "asin:B07TXV26WD": {
       "ts": 1797681673,
       "price": 11.37
-    },
-    "url:portugalgeek.com/EDuZZV": {
-      "ts": 1797677450,
-      "price": 46.4
-    },
-    "url:portugalgeek.com/DxCIsN": {
-      "ts": 1797677461,
-      "price": 14.11
-    },
-    "url:portugalgeek.com/6r3C5f": {
-      "ts": 1797677472,
-      "price": 27.93
-    },
-    "asin:B09R2HHKRC": {
-      "ts": 1797677482,
-      "price": 22.6
     },
     "url:portugalgeek.com/Gm5TCJ": {
       "ts": 1797677743,
@@ -5832,30 +5816,16 @@
     "asin:B0FGK2ZH18": {
       "ts": 1797763744,
       "price": 35.16
+    },
+    "asin:B0D9PSSF9P": {
+      "ts": 1797763956,
+      "price": 9.95
+    },
+    "asin:B00B0327QQ": {
+      "ts": 1797763957
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "fairy",
-        "original",
-        "tudo",
-        "100",
-        "capsulas",
-        "maquina",
-        "lavar",
-        "loica",
-        "aroma"
-      ],
-      "codes": [
-        "100"
-      ],
-      "strong_codes": [],
-      "price": 15.24,
-      "ts": 1797692197.447221,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/289755"
-    },
     {
       "tokens": [
         "caraseoul",
@@ -15686,6 +15656,25 @@
       "ts": 1797763744.2975926,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183582"
+    },
+    {
+      "tokens": [
+        "rolife",
+        "ramo",
+        "flores",
+        "madeira",
+        "puzzle",
+        "3d",
+        "montar",
+        "forma",
+        "lirio"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.95,
+      "ts": 1797763956.7370934,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289961"
     }
   ],
   "pending_verify": {},
@@ -20618,7 +20607,7 @@
       "2026-12-17": 687,
       "2026-12-18": 782,
       "2026-12-19": 1126,
-      "2026-12-20": 301
+      "2026-12-20": 303
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20642,7 +20631,7 @@
       "2026-12-17": 103,
       "2026-12-18": 141,
       "2026-12-19": 226,
-      "2026-12-20": 40
+      "2026-12-20": 43
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -31502,24 +31491,18 @@
         "p": 35.16,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0D9PSSF9P": [
+      {
+        "ts": 1797763956,
+        "p": 9.95,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797763259,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306323",
-      "produto": "Furinno Jaya estante de 5 níveis 9,5 x 24,5 x 71",
-      "promo": 45.28,
-      "market": 45.28,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A evidência web não disponibiliza preços de mercado concorrentes ou histórico verificável para validar o desconto real, impedindo a confirmação de preço imperd…",
-      "url": "https://portugalgeek.com/m15Bzz"
-    },
     {
       "ts": 1797763293,
       "channel": "PortugalGeek",
@@ -31701,6 +31684,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 35,16€ é superior ao preço de mercado praticado por outros retalhistas (a partir de 29,99€), não representando qualquer desconto real fa…",
       "url": "https://www.amazon.es/dp/B0FGK2ZH18"
+    },
+    {
+      "ts": 1797763956,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/289961",
+      "produto": "Rolife Ramo de Flores de Madeira | Puzzle 3D Lirio Rosa (1 unidade)",
+      "promo": 9.95,
+      "market": 12.25,
+      "disc": 19,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta o puzzle a 9,95 EUR, mas como não existem pelo menos dois retalhistas independentes na evidência com preços comparáveis e falta histórico ve…",
+      "url": "https://www.amazon.es/dp/B0D9PSSF9P"
     }
   ],
   "stage1_usage": {
@@ -31857,7 +31853,8 @@
       1797763615.2792833,
       1797763709.2179804,
       1797763721.3900018,
-      1797763744.2975495
+      1797763744.2975495,
+      1797763956.7370462
     ],
     "gemini-3.1-flash-lite": [
       1797757100.5567937,
@@ -31872,7 +31869,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797763699,
+      "ts": 1797763938,
       "reason": "erro 432"
     }
   },
@@ -31909,8 +31906,8 @@
         "published": 106
       },
       "2026-12-20": {
-        "seen": 46,
-        "evaluated": 38,
+        "seen": 48,
+        "evaluated": 39,
         "published": 14
       }
     },
