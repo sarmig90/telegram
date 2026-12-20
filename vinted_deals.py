@@ -60,10 +60,12 @@ _max_apify_day_env = (os.getenv("MAX_APIFY_DEALS_CALLS_PER_DAY") or "").strip()
 MAX_APIFY_DEALS_CALLS_PER_DAY = (
     int(_max_apify_day_env) if _max_apify_day_env else max(4, 4 * max(1, len(APIFY_TOKENS)))
 )
-# 7 corridas/dia × 2 marcas/corrida = 14 pesquisas/dia (~420/mês), alternando os pares de marcas via cursor
+# 15 corridas/dia (08h17–22h17 UTC): em Direto ($0) varre as 4 marcas; em fallback (proxies/Apify)
+# limita a 2 marcas/corrida e trava os proxies gratuitos no teto diário para nunca rebentar a quota mensal (~320/mês)
 MAX_WATCHES_PER_RUN = int(os.getenv("MAX_WATCHES_PER_RUN") or "2")
 MAX_APIFY_CALLS_PER_RUN = int(os.getenv("MAX_APIFY_CALLS_PER_RUN") or "2")
 MAX_FREE_PROXY_CALLS_PER_RUN = int(os.getenv("MAX_FREE_PROXY_CALLS_PER_RUN") or "2")
+MAX_FREE_PROXY_CALLS_PER_DAY = int(os.getenv("MAX_FREE_PROXY_CALLS_PER_DAY") or "10")
 
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
 GROQ_API_KEY = (os.getenv("GROQ_API_KEY") or "").strip()
@@ -295,6 +297,32 @@ def set_watch_cursor(seen: dict[str, dict[str, Any]], next_idx: int, total_watch
     meta["watch_cursor"] = int(next_idx) % total_watches
     meta["updated_at"] = iso_now()
     seen["_meta"] = meta
+
+
+def utc_today_str() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def get_today_free_proxy_calls(seen: dict[str, dict[str, Any]]) -> int:
+    meta = seen.get("_meta") if isinstance(seen.get("_meta"), dict) else {}
+    if meta.get("free_proxy_day") != utc_today_str():
+        return 0
+    try:
+        return max(0, int(meta.get("free_proxy_calls", 0)))
+    except (ValueError, TypeError):
+        return 0
+
+
+def record_today_free_proxy_call(seen: dict[str, dict[str, Any]], count: int = 1) -> int:
+    today = utc_today_str()
+    meta = seen.get("_meta") if isinstance(seen.get("_meta"), dict) else {}
+    if meta.get("free_proxy_day") != today:
+        meta["free_proxy_day"] = today
+        meta["free_proxy_calls"] = 0
+    meta["free_proxy_calls"] = max(0, int(meta.get("free_proxy_calls", 0))) + count
+    meta["updated_at"] = iso_now()
+    seen["_meta"] = meta
+    return int(meta["free_proxy_calls"])
 
 
 def calculate_landed_cost(listed_price: float) -> float:
@@ -2210,10 +2238,12 @@ def main() -> None:
     approved_pool: list[dict[str, Any]] = []
 
     log.info(
-        "Modo: %s | Marcas/corrida: %d | Proxies gratuitos: %s | Tokens Apify: %d (teto/dia: %d, hoje: %d) | Cursor: %d/%d",
+        "Modo: %s | Marcas/corrida (fallback): %d | Proxies gratuitos: %s (teto/dia: %d, hoje: %d) | Tokens Apify: %d (teto/dia: %d, hoje: %d) | Cursor: %d/%d",
         SCRAPER_MODE,
         MAX_WATCHES_PER_RUN,
         ", ".join(active_free_proxies) if active_free_proxies else "nenhum",
+        MAX_FREE_PROXY_CALLS_PER_DAY,
+        get_today_free_proxy_calls(seen),
         len(APIFY_TOKENS),
         MAX_APIFY_DEALS_CALLS_PER_DAY,
         QUOTA.get_today_apify_calls("vinted_deals"),
@@ -2247,6 +2277,7 @@ def main() -> None:
 
         # Camada 2: Unblockers gratuitos com proxy residencial (ZenRows -> ScrapingAnt -> Scrape.do)
         if items is None and SCRAPER_MODE in ("auto", "free_proxies_only"):
+            today_free_proxies = get_today_free_proxy_calls(seen)
             if free_proxy_calls_this_run >= MAX_FREE_PROXY_CALLS_PER_RUN:
                 log.info(
                     "  Limite de pesquisas por corrida em proxies gratuitos atingido (%d/%d) — restantes marcas rodam na próxima corrida.",
@@ -2254,9 +2285,19 @@ def main() -> None:
                     MAX_FREE_PROXY_CALLS_PER_RUN,
                 )
                 break
-            items = fetch_watch_items_free_proxies(watch)
-            if items is not None:
-                free_proxy_calls_this_run += 1
+            if today_free_proxies >= MAX_FREE_PROXY_CALLS_PER_DAY:
+                log.info(
+                    "  Orçamento diário de proxies gratuitos atingido (%d/%d chamadas hoje) — a poupar quota mensal.",
+                    today_free_proxies,
+                    MAX_FREE_PROXY_CALLS_PER_DAY,
+                )
+                if SCRAPER_MODE == "free_proxies_only":
+                    break
+            else:
+                items = fetch_watch_items_free_proxies(watch)
+                if items is not None:
+                    free_proxy_calls_this_run += 1
+                    record_today_free_proxy_call(seen, 1)
 
         # Camada 3: Fallback Apify (controlado por orçamento diário e reserva para Vendas)
         if items is None and SCRAPER_MODE in ("auto", "apify_only"):
