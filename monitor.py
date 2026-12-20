@@ -567,6 +567,16 @@ NON_RETAILER_DOMAINS = (
     "tiktok.com",
     "x.com",
     "twitter.com",
+    "zenodo.org",
+    "github.com",
+    "gitlab.com",
+    "archive.org",
+    "medium.com",
+    "substack.com",
+    "scribd.com",
+    "academia.edu",
+    "researchgate.net",
+    "grandeconsumo.com",
 )
 FONTES_NOISE_WORDS = frozenset(
     {
@@ -817,8 +827,20 @@ SKIP_PRICE_EXTS = (
     ".pdf",
     ".zip",
     ".xml",
+    ".txt",
+    ".csv",
+    ".tsv",
+    ".json",
+    ".gz",
+    ".tar",
+    ".rar",
+    ".7z",
     ".doc",
     ".docx",
+    ".xls",
+    ".xlsx",
+    ".ppt",
+    ".pptx",
 ) + IMAGE_URL_EXTS
 HEADERS = {
     "User-Agent": (
@@ -4377,7 +4399,9 @@ def classify_evidence_domains(enriched: list[dict]) -> tuple[int, int, int]:
         elif is_amazon_domain(href):
             amz.add(dom)
         elif is_independent_retailer_domain(href):
-            indep.add(dom)
+            is_cat_e, pdp_e = _url_product_page_signals(href)
+            if not is_cat_e and pdp_e > 0:
+                indep.add(dom)
     return len(indep), len(hist), len(amz)
 
 
@@ -4408,6 +4432,9 @@ def count_relevant_independent_domains(enriched: list[dict], query: str) -> int:
 
         href = str(r.get("href", ""))
         if not is_independent_retailer_domain(href):
+            continue
+        is_cat_r, pdp_r = _url_product_page_signals(href)
+        if is_cat_r or pdp_r <= 0:
             continue
         dom = urlparse(href).netloc.lower().removeprefix("www.")
         if not dom:
@@ -4709,9 +4736,10 @@ def extract_store_links(
                 dedup_key = f"dom:{dom}"
 
             is_cat_url, pdp_s = _url_product_page_signals(url)
-            cat_rank = 1 if (is_cat_url and not is_amazon_history_domain(url)) else 0
+            if (is_cat_url or pdp_s <= 0) and not is_amazon_history_domain(url):
+                continue
             reg_prio = _url_region_priority(url)
-            candidates.append(((cat_rank, prio, reg_prio, -pdp_s), dedup_key, label, url))
+            candidates.append(((0, prio, reg_prio, -pdp_s), dedup_key, label, url))
 
         candidates.sort(key=lambda item: item[0])
         out: list[dict] = []
@@ -4897,8 +4925,14 @@ def _enrich_search_results(
             continue
         href_raw = str(r.get("href") or "").strip()
         if _valid_http_url(href_raw) and not is_amazon_history_domain(href_raw):
-            h_low = urlparse(href_raw).netloc.lower()
+            parsed_raw = urlparse(href_raw)
+            h_low = parsed_raw.netloc.lower()
             if h_low and is_non_retailer_host(h_low):
+                continue
+            if parsed_raw.path.lower().endswith(SKIP_PRICE_EXTS):
+                continue
+            is_cat_raw, pdp_raw = _url_product_page_signals(href_raw)
+            if is_cat_raw or pdp_raw <= 0:
                 continue
         filtered_results.append(r)
 
@@ -8360,6 +8394,9 @@ def find_cheaper_same_product_offers(
             url = unwrap_direct_store_url(raw_href)
             if not _valid_http_url(url) or is_search_engine_url(url) or is_image_url(url):
                 continue
+            is_cat_m, pdp_m = _url_product_page_signals(url)
+            if is_cat_m or pdp_m <= 0:
+                continue
             shop_store = normalize_store_name(str(r.get("shopping_store") or ""))
             if shop_store and (shop_store == norm_store or norm_store in shop_store or shop_store in norm_store):
                 return url
@@ -8523,12 +8560,17 @@ URL_LISTING_SEGMENTS = frozenset(
         "c", "cat", "category", "categories", "categoria", "categorias",
         "collection", "collections", "colecao", "coleccion", "colecciones",
         "search", "searchresult", "pesquisa", "buscar", "busqueda", "find",
-        "s", "b", "w", "tag", "tags", "brand", "brands", "marca", "marcas",
+        "s", "b", "w", "v", "tag", "tags", "brand", "brands", "marca", "marcas",
         "fabricante", "fabricantes", "manufacturer", "manufacturers", "marque", "marques",
         "departamento", "department", "departments", "browse", "catalog", "catalogo",
+        "deals", "deal", "oportunidades", "campanha", "campanhas", "campana", "campanas",
+        "black-friday", "cyber-monday",
         "outlet", "saldos", "sale", "sales", "promocoes", "promociones", "ofertas",
         "novidades", "novedades", "new-arrivals", "best-sellers", "top-vendas",
         "all", "todos", "tudo", "shop", "store", "loja", "tienda",
+        "blog", "blogs", "news", "noticias", "noticia", "artigo", "artigos",
+        "article", "articles", "guide", "guides", "guia", "guias",
+        "review", "reviews", "files", "record", "records",
     }
 )
 URL_TAXONOMY_WORDS = frozenset(
@@ -8568,7 +8610,11 @@ URL_TAXONOMY_WORDS = frozenset(
     }
 )
 URL_SEARCH_QUERY_PARAMS = frozenset(
-    {"q", "k", "s", "query", "search", "keyword", "keywords", "filter", "filters", "sort", "orderby", "page"}
+    {
+        "q", "k", "s", "query", "search", "keyword", "keywords",
+        "filter", "filters", "facet", "facets", "sort", "orderby", "order", "dir",
+        "page", "from", "offset", "limit",
+    }
 )
 PDP_EXPLICIT_SEGMENTS = frozenset(
     {"dp", "p", "pd", "pr", "product", "producto", "produto", "articulo", "item", "t", "sku", "buy"}
@@ -8614,6 +8660,11 @@ def _url_product_page_signals(url: str) -> tuple[bool, int]:
     except Exception:
         return True, 0
 
+    host = parsed.netloc.lower().removeprefix("www.")
+    raw_path_low = parsed.path.lower()
+    if raw_path_low.endswith(SKIP_PRICE_EXTS):
+        return True, 0
+
     raw_segs = [unquote(s).strip() for s in parsed.path.split("/") if s.strip()]
     segs_low = [s.lower() for s in raw_segs]
 
@@ -8630,6 +8681,37 @@ def _url_product_page_signals(url: str) -> tuple[bool, int]:
     leaf_base = re.sub(r"\.(?:html?|php|aspx?)$", "", leaf)
     qs = parse_qs(parsed.query)
     has_search_param = any(k.lower() in URL_SEARCH_QUERY_PARAMS for k in qs)
+
+    # Hard store-specific rules for major retailers with strict PDP URL structures
+    if host.startswith("decathlon."):
+        if "/p/" in path_low or re.search(r"r-p-[a-z0-9]+", path_low):
+            return False, 3
+        return True, 0
+    if host.startswith("ikea.") or host.endswith(".ikea.com"):
+        if "/p/" in path_low:
+            return False, 3
+        return True, 0
+    if host.startswith("worten."):
+        if re.search(r"(?:-\d{5,}|mrkean-\d+)$", leaf_base):
+            return False, 3
+        return True, 0
+    if host.startswith("fnac."):
+        if re.search(r"/a\d{5,}(?:/|$)", path_low):
+            return False, 3
+        return True, 0
+    if host.startswith("leroymerlin."):
+        if re.search(r"-\d{5,}\.html$", leaf) or "/p/" in path_low:
+            return False, 3
+        return True, 0
+    if host.startswith("bricodepot."):
+        if any(seg in ("v", "c", "cat", "categorias") for seg in segs):
+            return True, 0
+
+    # Faceted filter URLs (e.g. deporvillage /black-friday:neutro:alforjas:...) or editorial/blog paths
+    if any(":" in seg and seg.count(":") >= 2 for seg in segs):
+        return True, 0
+    if any(seg in ("blog", "blogs", "news", "noticias", "noticia", "artigo", "artigos", "article", "articles", "guide", "guides", "guia", "guias", "review", "reviews") for seg in segs):
+        return True, 0
 
     # Strong PDP markers
     pdp_strength = 0
@@ -8656,6 +8738,25 @@ def _url_product_page_signals(url: str) -> tuple[bool, int]:
             return True, 0
         if has_search_param:
             return True, 0
+        # Pagination query params (e.g. ?from=200&size=40)
+        if "size" in {k.lower() for k in qs} and any(k.lower() in ("from", "page", "start", "offset") for k in qs):
+            return True, 0
+        # PrestaShop category URL: single segment like /748-chupa-chups (no .html, 1-4 digit prefix, no model code)
+        if len(segs) == 1 and not leaf.endswith(".html") and re.match(r"^\d{1,4}-[a-z][a-z-]+$", leaf_base):
+            rest_words = [w for w in leaf_base.split("-")[1:] if w]
+            if len(rest_words) <= 3:
+                return True, 0
+        # Brand + brand-category URL (e.g. /under-armour/under-armour-accessories)
+        if len(segs) >= 2:
+            parent_words = set(re.findall(r"[a-z0-9]+", normalize_text(segs[-2])))
+            leaf_words_all = [w for w in re.findall(r"[a-z0-9]+", normalize_text(leaf_base)) if w]
+            novel_leaf = [
+                w
+                for w in leaf_words_all
+                if w not in parent_words and w not in URL_TAXONOMY_WORDS and w not in URL_LOCALE_SEGMENTS
+            ]
+            if parent_words and not novel_leaf:
+                return True, 0
         if segs[0] in ("produtos", "productos", "products") and len(segs) >= 2:
             # e.g. /produtos/cozinha/frigideiras -> category unless leaf is a rich product slug
             leaf_words = [w for w in re.split(r"[-_]+", leaf_base) if w]
