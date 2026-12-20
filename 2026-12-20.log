@@ -6876,3 +6876,33 @@
 22:40:44 | INFO | [Descontos AINANAS] Sem novas publicações.
 22:40:44 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:40:44 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-20 22:45:42 WET (#50690409883) =====
+22:45:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:45:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290118 (ASIN=B0F9FN86JZ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+22:45:48 | INFO | Pesquisa web [tinysearch] 'David Beckham Instinct Água de perfume para homem edição de preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [879 hoje, 7481 mês]
+22:45:50 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (14.38 EUR vs mediana 18.97 EUR, -24%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:45:50 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:45:50 | INFO | [PortugalGeek] Sem novas publicações.
+22:45:50 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:45:51 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183732 (ASIN=B0C3GDWS9B, modelo=gemini-3.1-flash-lite)...
+22:45:56 | INFO | Pesquisa web [tinysearch] 'Telescópio refrator MEEZAA 80mm distância focal de 600mm com tripé preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [880 hoje, 7482 mês]
+22:45:56 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+22:45:56 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+22:45:59 | INFO | Pesquisa web [ddgs] 'Telescópio refrator MEEZAA 80mm distância focal de 600mm com tripé preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [181 hoje, 1112 mês]
+22:46:03 | INFO | Pesquisa web [ddgs] 'Telescópio refrator MEEZAA 80mm distância preço' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [182 hoje, 1113 mês]
+22:46:07 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0C3GDWS9B camelcamelcamel keepa savemoney historico precio amazon.es' -> 5 resultados (0 histórico, 0 retalhistas) [881 hoje, 7483 mês]
+22:46:10 | WARNING | Erro na pesquisa ddgs (B0C3GDWS9B camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+22:46:17 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Telescópio refrator MEEZAA 80mm/600mm (1 unidade) — A marca MEEZAA é um fabricante genérico sem presença em retalhistas independentes. Como não existem fontes externas para validar o preço de mercado nem histórico verificado, a confiança é baixa e o desconto não pode ser confirmado como real.
+22:46:18 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:46:18 | INFO | [Chollometro] Sem novas publicações.
+22:46:20 | INFO | Pesquisa reviews [tinysearch] 'David Beckham Instinct Eau de Parfum, Edição 20.º review pros cons problemas' -> 10 resultado(s) [882 hoje, 7484 mês]
+22:46:20 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+22:46:20 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:46:20 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:46:20 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:46:20 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+22:46:20 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+22:46:20 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+22:46:20 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+22:46:26 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): David Beckham Instinct Eau de Parfum, Edição 20.º Aniversário, 50 ml — Preço de 14,38 € face à mediana de 18,97 € (OhFeliz 22,99 € e Idealo 14,95 €) representa um desconto real de 24%, abaixo do limiar de 30% e sem comprovação de mínimo histórico. O produto é uma fragrância licenciada de qualidade aceitável com bom valor a este preço, mas o desconto não é suficientemente forte para aprovação como oferta imperdível. [Bloqueado Python (2.ª auditoria): mediana real 18.97 EUR -> -24%]
