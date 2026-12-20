@@ -6834,3 +6834,25 @@
 22:25:35 | INFO | [Descontos AINANAS] Sem novas publicações.
 22:25:35 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:25:35 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-20 22:30:55 WET (#50688873220) =====
+22:30:55 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:30:55 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:30:55 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:30:55 | INFO | [PortugalGeek] Sem novas publicações.
+22:30:56 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:30:56 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183731 (ASIN=B092DPFDLL, modelo=gemini-3.1-flash-lite)...
+22:31:03 | INFO | Pesquisa web [tinysearch] 'Calças de Lee Brooklyn Straight para homem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [877 hoje, 7479 mês]
+22:31:05 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (43.68 EUR vs mediana 63.0 EUR, -31%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:31:06 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:31:06 | INFO | [Chollometro] Sem novas publicações.
+22:31:09 | INFO | Pesquisa reviews [tinysearch] 'Lee Brooklyn Straight (L452 review pros cons problemas' -> 1 resultado(s) [878 hoje, 7480 mês]
+22:31:09 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+22:31:09 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:31:09 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:31:09 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:31:09 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+22:31:09 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+22:31:09 | INFO | Pool: openrouter:z-ai/glm-5.3:free (OpenRouter) no teto diário partilhado (45/45) — a avançar.
+22:31:09 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+22:31:14 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Lee Brooklyn Straight (L452) — Calça de ganga masculina, 1 unidade — Mediana dos 4 preços independentes: 56,69€. Desconto real face à mediana: 22,9%, abaixo do limiar de 30% exigido. Sem histórico mínimo comprovado, não cumpre nenhuma das vias de aprovação automática (via a: 23% < 30%; via b: sem histórico). A poupança de ~15€ é real mas modesta para um produto de ~57€ habitual. [Bloqueado Python (2.ª auditoria): mediana real 56.69 EUR -> -23%]
