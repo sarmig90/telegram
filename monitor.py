@@ -483,6 +483,7 @@ SHOPPING_EXCLUDED_STORES = (
     "shein",
     "wish",
     "ebay",
+    "picclick",
     "wallapop",
     "vinted",
     "olx",
@@ -577,6 +578,7 @@ NON_RETAILER_DOMAINS = (
     "academia.edu",
     "researchgate.net",
     "grandeconsumo.com",
+    "picclick.",
 )
 FONTES_NOISE_WORDS = frozenset(
     {
@@ -649,6 +651,9 @@ TINYSEARCH_EXCLUDE_DOMAINS = TINYSEARCH_AGGREGATOR_DOMAINS + (
     "wish.com",
     "ebay.com",
     "ebay.es",
+    "picclick.es",
+    "picclick.com",
+    "picclick.fr",
     "wallapop.com",
     "vinted.pt",
     "vinted.es",
@@ -687,6 +692,7 @@ TINYFETCH_SKIP_DOMAINS = (
     "shein.",
     "wish.",
     "ebay.",
+    "picclick.",
     "wallapop.",
     "vinted.",
     "olx.",
@@ -4678,16 +4684,112 @@ def _try_localize_pt_url(
     return url, current_price
 
 
+STORE_MATCH_ALIASES: dict[str, tuple[str, ...]] = {
+    "eci": ("elcorteingles",),
+    "elcorteingles": ("elcorteingles", "eci"),
+    "rp": ("radiopopular",),
+    "radiopopular": ("radiopopular",),
+    "mm": ("mediamarkt", "darty"),
+    "mediamarkt": ("mediamarkt", "darty"),
+    "darty": ("mediamarkt", "darty"),
+    "kk": ("kuantokusta",),
+    "kuantokusta": ("kuantokusta",),
+    "pcc": ("pccomponentes",),
+    "pccomponentes": ("pccomponentes",),
+    "sportzone": ("sprinter", "sportzone"),
+    "sprinter": ("sprinter", "sportzone"),
+    "ccc": ("camelcamelcamel",),
+    "camel": ("camelcamelcamel",),
+}
+
+
+def _compact_store_token(name: str) -> str:
+    norm = normalize_store_name(name or "")
+    return re.sub(r"[^a-z0-9]", "", norm)
+
+
+def _extract_verdict_store_keys(verdict: dict | None) -> set[str]:
+    if not isinstance(verdict, dict):
+        return set()
+    keys: set[str] = set()
+
+    def _add_raw(store_raw: str) -> None:
+        c = _compact_store_token(store_raw)
+        if len(c) < 2:
+            return
+        keys.add(c)
+        for alias in STORE_MATCH_ALIASES.get(c, ()):
+            keys.add(alias)
+
+    raw_prices = verdict.get("precos_mercado_encontrados")
+    if isinstance(raw_prices, list):
+        for item in raw_prices:
+            if isinstance(item, dict) and item.get("loja"):
+                _add_raw(str(item.get("loja")))
+
+    med_fontes = verdict.get("mediana_fontes")
+    if isinstance(med_fontes, list):
+        for entry in med_fontes:
+            if isinstance(entry, str) and ":" in entry:
+                _add_raw(entry.split(":", 1)[0])
+
+    return keys
+
+
+def _link_matches_verdict_stores(item: dict, store_keys: set[str], verdict: dict | None) -> bool:
+    if not store_keys:
+        return True
+    url = str(item.get("url") or "")
+    label = str(item.get("label") or "")
+    parsed = urlparse(url)
+    host_base = parsed.netloc.lower().removeprefix("www.")
+    # Strip leading subdomains like shopping.mattel.com -> mattelcom, es.iherb.com -> iherbcom
+    host_parts = [p for p in host_base.split(".") if p and p not in ("www", "m", "es", "pt", "en", "eu", "fr", "de", "it", "shop", "store", "shopping", "com", "net", "org")]
+    cand_tokens = set()
+    lbl_c = _compact_store_token(label)
+    if len(lbl_c) >= 2:
+        cand_tokens.add(lbl_c)
+    host_c = re.sub(r"[^a-z0-9]", "", host_base.split(".")[0] if host_base else "")
+    if len(host_c) >= 2:
+        cand_tokens.add(host_c)
+    for hp in host_parts:
+        hc = re.sub(r"[^a-z0-9]", "", hp)
+        if len(hc) >= 2:
+            cand_tokens.add(hc)
+    full_host_c = _compact_store_token(host_base)
+    if len(full_host_c) >= 2:
+        cand_tokens.add(full_host_c)
+
+    if is_amazon_history_domain(url):
+        fontes_c = _compact_store_token(str((verdict or {}).get("fontes") or ""))
+        if bool((verdict or {}).get("minimo_historico_real")):
+            return True
+        if any(ct in fontes_c for ct in cand_tokens if len(ct) >= 4):
+            return True
+
+    for sk in store_keys:
+        for ct in cand_tokens:
+            if sk == ct:
+                return True
+            if len(sk) >= 4 and len(ct) >= 4 and (sk in ct or ct in sk):
+                return True
+    return False
+
+
 def extract_store_links(
     enriched: list[dict],
     is_amazon_deal: bool = False,
     max_links: int = 5,
+    query_hint: str = "",
 ) -> list[dict]:
     if not enriched or max_links <= 0:
         return []
 
+    clean_hint = _clean_shopping_query(query_hint) if query_hint else ""
+    hint_brand, hint_all, hint_dist = _extract_alt_product_tokens(clean_hint) if clean_hint else ("", set(), set())
+
     def _collect(only_priced: bool) -> list[dict]:
-        candidates: list[tuple[int, str, str, str]] = []
+        candidates: list[tuple[tuple, str, str, str]] = []
         for r in enriched:
             if not isinstance(r, dict):
                 continue
@@ -4735,11 +4837,27 @@ def extract_store_links(
                 label = _format_store_label(url)
                 dedup_key = f"dom:{dom}"
 
+            is_hist_dom = is_amazon_history_domain(url)
             is_cat_url, pdp_s = _url_product_page_signals(url)
-            if (is_cat_url or pdp_s <= 0) and not is_amazon_history_domain(url):
+            if (is_cat_url or pdp_s <= 0) and not is_hist_dom:
                 continue
+
+            rel_hits = 0
+            if clean_hint and not is_hist_dom and not shop_store:
+                path_toks = set(re.findall(r"[a-z0-9]+", normalize_text(unquote(parsed.path))))
+                title_toks = set(re.findall(r"[a-z0-9]+", normalize_text(str(r.get("title") or ""))))
+                url_title_toks = path_toks | title_toks
+                dist_hits = len(hint_dist & url_title_toks)
+                brand_hit = bool(hint_brand and (hint_brand in url_title_toks or hint_brand in normalize_text(dom)))
+                all_hits = len(hint_all & url_title_toks)
+                if hint_dist and dist_hits == 0 and not brand_hit:
+                    continue
+                if not hint_dist and hint_all and all_hits == 0:
+                    continue
+                rel_hits = dist_hits * 2 + (1 if brand_hit else 0) + min(all_hits, 3)
+
             reg_prio = _url_region_priority(url)
-            candidates.append(((0, prio, reg_prio, -pdp_s), dedup_key, label, url))
+            candidates.append(((0, prio, reg_prio, -rel_hits, -pdp_s), dedup_key, label, url))
 
         candidates.sort(key=lambda item: item[0])
         out: list[dict] = []
@@ -4761,7 +4879,11 @@ def extract_store_links(
     return _collect(only_priced=False)
 
 
-def get_store_links(search_meta: dict | None, max_links: int = 5) -> list[dict]:
+def get_store_links(
+    search_meta: dict | None,
+    max_links: int = 5,
+    verdict: dict | None = None,
+) -> list[dict]:
     if not isinstance(search_meta, dict) or max_links <= 0:
         return []
     raw = search_meta.get("store_links")
@@ -4776,13 +4898,27 @@ def get_store_links(search_meta: dict | None, max_links: int = 5) -> list[dict]:
         url = unwrap_direct_store_url(str(item.get("url") or "").strip())
         if not label or not _valid_http_url(url) or any(ch.isspace() for ch in url) or is_search_engine_url(url):
             continue
+        host = urlparse(url).netloc.lower()
+        if not host or is_non_retailer_host(host):
+            continue
+        if not is_amazon_history_domain(url):
+            is_cat_u, pdp_u = _url_product_page_signals(url)
+            if is_cat_u or pdp_u <= 0:
+                continue
         if url in seen_urls:
             continue
         seen_urls.add(url)
         out.append({"label": truncate_utf16(label, 28), "url": url})
-        if len(out) >= max_links:
-            break
-    return out
+
+    store_keys = _extract_verdict_store_keys(verdict)
+    if store_keys and out:
+        matched = [it for it in out if _link_matches_verdict_stores(it, store_keys, verdict)]
+        if matched:
+            return matched[:max_links]
+        if isinstance(verdict, dict) and to_bool(verdict.get("imperdivel")):
+            return []
+
+    return out[:max_links]
 
 
 def _merge_enriched_results(
@@ -5377,7 +5513,9 @@ def run_web_search(
     search_stats["history_priced_domains"] = hist_cnt
     search_stats["amazon_priced_domains"] = amz_cnt
     search_stats["has_amazon_history"] = hist_cnt > 0
-    search_stats["store_links"] = extract_store_links(enriched, is_amazon_deal=amz_deal, max_links=5)
+    search_stats["store_links"] = extract_store_links(
+        enriched, is_amazon_deal=amz_deal, max_links=5, query_hint=primary_query
+    )
 
     return enriched, compact, search_stats
 
@@ -5544,7 +5682,9 @@ def reinforce_stage2_price_evidence(
 
         # Update independent/history counters conservatively using unique domains across links + new results
         old_links = get_store_links(s_meta, max_links=5)
-        new_links = extract_store_links(prov_enriched, is_amazon_deal=is_amz_deal, max_links=5)
+        new_links = extract_store_links(
+            prov_enriched, is_amazon_deal=is_amz_deal, max_links=5, query_hint=query
+        )
         merged_links: list[dict] = []
         seen_urls: set[str] = set()
         for item in old_links + new_links:
@@ -7313,7 +7453,7 @@ def format_deal_telegram_html(
         )
 
     sources_used = format_search_sources_label(search_meta, compact=has_photo)
-    store_links = get_store_links(search_meta, max_links=5)
+    store_links = get_store_links(search_meta, max_links=5, verdict=verdict)
     ch_hist = truncate_smart_utf16(str(channel_history_summary or "").strip(), 110 if has_photo else 180)
     s1_label = (stage1_model or "-").strip()
     if has_photo:
@@ -7563,7 +7703,7 @@ def format_watchlist_telegram_html(
         price_html = "<b>Preço:</b> consultar oferta"
 
     sources_used = format_search_sources_label(search_meta)
-    store_links = get_store_links(search_meta, max_links=5)
+    store_links = get_store_links(search_meta, max_links=5, verdict=verdict)
     norm_tg_url = normalize_http_url(tg_url)
     has_tg_link = _valid_http_url(norm_tg_url)
     tg_link_text = norm_tg_url.removeprefix("https://").removeprefix("http://") if has_tg_link else ""
@@ -8568,6 +8708,9 @@ URL_LISTING_SEGMENTS = frozenset(
         "outlet", "saldos", "sale", "sales", "promocoes", "promociones", "ofertas",
         "novidades", "novedades", "new-arrivals", "best-sellers", "top-vendas",
         "all", "todos", "tudo", "shop", "store", "loja", "tienda",
+        "online-shop", "onlineshop", "eshop", "e-shop", "webshop",
+        "catalogue", "katalog", "merchandising", "univers", "universe",
+        "licencias", "licenses", "content", "pages", "page",
         "blog", "blogs", "news", "noticias", "noticia", "artigo", "artigos",
         "article", "articles", "guide", "guides", "guia", "guias",
         "review", "reviews", "files", "record", "records",
@@ -8703,6 +8846,26 @@ def _url_product_page_signals(url: str) -> tuple[bool, int]:
         if re.search(r"-\d{5,}\.html$", leaf) or "/p/" in path_low:
             return False, 3
         return True, 0
+    if host.startswith("1001hobbies.") or host.startswith("1001modelkits."):
+        if len(segs) >= 2 and leaf.endswith(".html") and re.match(r"^\d{4,}-", leaf_base):
+            return False, 3
+        return True, 0
+    if host.startswith("elcorteingles."):
+        if re.search(r"/(?:a\d{6,}|mp_\d+|\d{8,})", path_low):
+            return False, 3
+        return True, 0
+    if host.startswith("sprintersports."):
+        if "/p/" in path_low or re.search(r"(?:-mk\d+|-\d{5,})$", leaf_base):
+            return False, 3
+        return True, 0
+    if host.startswith("continente."):
+        if "/produto/" in path_low or re.search(r"-\d{5,}\.html$", leaf):
+            return False, 3
+        return True, 0
+    if host.startswith("radiopopular."):
+        if "/produto/" in path_low:
+            return False, 3
+        return True, 0
     if host.startswith("bricodepot."):
         if any(seg in ("v", "c", "cat", "categorias") for seg in segs):
             return True, 0
@@ -8741,11 +8904,9 @@ def _url_product_page_signals(url: str) -> tuple[bool, int]:
         # Pagination query params (e.g. ?from=200&size=40)
         if "size" in {k.lower() for k in qs} and any(k.lower() in ("from", "page", "start", "offset") for k in qs):
             return True, 0
-        # PrestaShop category URL: single segment like /748-chupa-chups (no .html, 1-4 digit prefix, no model code)
-        if len(segs) == 1 and not leaf.endswith(".html") and re.match(r"^\d{1,4}-[a-z][a-z-]+$", leaf_base):
-            rest_words = [w for w in leaf_base.split("-")[1:] if w]
-            if len(rest_words) <= 3:
-                return True, 0
+        # PrestaShop category/brand URL: single segment like /748-chupa-chups or /23006-masters-of-the-universe (no .html/.htm, pure alpha slug)
+        if len(segs) == 1 and not leaf.endswith((".html", ".htm")) and re.match(r"^\d{1,6}-[a-z][a-z-]+$", leaf_base):
+            return True, 0
         # Brand + brand-category URL (e.g. /under-armour/under-armour-accessories)
         if len(segs) >= 2:
             parent_words = set(re.findall(r"[a-z0-9]+", normalize_text(segs[-2])))
@@ -10242,7 +10403,7 @@ def format_manual_verdict_html(
         price_line = "<b>Preço:</b> não identificado com clareza"
 
     sources_used = format_search_sources_label(search_meta)
-    store_links = get_store_links(search_meta, max_links=5)
+    store_links = get_store_links(search_meta, max_links=5, verdict=verdict)
     produto = truncate_utf16(produto, 240)
     cond = truncate_utf16(cond, 240)
     audit_label = truncate_utf16((audit_status or "-").strip(), 140)
@@ -10638,7 +10799,10 @@ def process_manual_messages(
                     search_meta["amazon_priced_domains"] = amz_b
                     search_meta["has_amazon_history"] = hist_b > 0
                     search_meta["store_links"] = extract_store_links(
-                        enriched_results, is_amazon_deal=is_amz_deal, max_links=5
+                        enriched_results,
+                        is_amazon_deal=is_amz_deal,
+                        max_links=5,
+                        query_hint=(search_meta.get("queries") or [""])[-1],
                     )
                     compact_evidence = _format_compact_evidence(
                         enriched_results,
