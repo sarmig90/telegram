@@ -3365,3 +3365,72 @@
 13:05:46 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 13:05:48 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Roborock F25 Steam, aspirador vertical e esfregona a vapor — Rejeitado por falha na verificação do histórico de preços: a evidência fornecida (Keepa) refere-se a um ASIN distinto do produto anunciado, impedindo a confirmação do 'mínimo histórico' ou do desconto real face ao preço de mercado de 589 €.
 13:05:48 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Huifengjie Calendário do Advento 2026 (24 carros de brincar) — Rejeitado por ausência de fontes independentes: a evidência de pesquisa não contém preços para a marca 'Huifengjie', impedindo a validação do desconto e da relação qualidade/preço.
+
+===== RUN 2026-12-21 13:06:06 WET (#50807010752) =====
+13:06:06 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:06:07 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290315 (ASIN=B0CRZFX4J1, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:06:13 | INFO | TinyFetch: 1/2 URL(s) lidos -> 0 preço(s) extraído(s) [166/900 hoje, 3359 mês]
+13:06:13 | INFO | Pesquisa web [tinysearch] 'Transcend ESD320A SSD portátil de 2 TB com velocidades até preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [403 hoje, 7940 mês]
+13:06:13 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+13:06:13 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+13:06:16 | WARNING | Erro na pesquisa ddgs (Transcend ESD320A SSD portátil de 2 TB com velocidades até preço Portugal Espanha): No results found.
+13:06:16 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+13:06:18 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Transcend ESD320A | SSD portátil de 2 TB — O preço promocional de 384,17 EUR compara com o valor de referência encontrado de 692,00 EUR no mercado espanhol, mas a confiança é baixa por falta de histórico verificado na Amazon e multiplicidade de retalhistas independentes em Portugal.
+13:06:19 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290316 (ASIN=B0DT4NZJCL, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:06:23 | INFO | Pesquisa web [tinysearch] 'ÚLTIMOS 2 Hedgren Trip L P Mochila de viagem expansível preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [404 hoje, 7941 mês]
+13:06:27 | INFO | Pesquisa web [ddgs] 'ÚLTIMOS 2 Hedgren Trip L P Mochila de viagem expansível preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 0/2 lojas indep. relevantes) [37 hoje, 1164 mês]
+13:06:30 | INFO | Pesquisa web [ddgs] 'ÚLTIMOS 2 Hedgren Trip L preço' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [38 hoje, 1165 mês]
+13:06:30 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+13:06:33 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0DT4NZJCL camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [405 hoje, 7942 mês]
+13:06:36 | WARNING | Erro na pesquisa ddgs (B0DT4NZJCL camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+13:06:42 | WARNING | API Gemini indisponível (503 em 0.6s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+13:06:51 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (41.05 EUR vs mediana 169.0 EUR, -76%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:06:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290317 (ASIN=B0039KM7SQ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:06:58 | INFO | Pesquisa web [tinysearch] 'IBILI Indubasic 405016 Frigideira preta de 16 cm preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [406 hoje, 7943 mês]
+13:07:01 | INFO | Pesquisa web [ddgs] 'IBILI Indubasic 405016 Frigideira preta de 16 cm preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [39 hoje, 1166 mês]
+13:07:14 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [168/900 hoje, 3361 mês]
+13:07:14 | INFO | Pesquisa web [ddgs] 'IBILI Indubasic 405016 Frigideira preta preço' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [40 hoje, 1167 mês]
+13:07:14 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+13:07:22 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.61 EUR vs mediana 14.9 EUR, -49%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:07:22 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290318 (ASIN=B0GQT56FRV, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:07:27 | INFO | Pesquisa web [tinysearch] 'ECOVACS DEEBOT T50 Omni Gen3 Robot aspirador e lavador de preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [407 hoje, 7944 mês]
+13:07:36 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (253.12 EUR vs mediana 349.0 EUR, -27%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:07:37 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:07:37 | INFO | [PortugalGeek] Sem novas publicações.
+13:07:37 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:07:48 | WARNING | Falha ao resolver URL https://sh.ort.pt/bgd/?p=2000873-CZ: The read operation timed out
+13:07:48 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183802 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+13:07:51 | INFO | Pesquisa web [tinysearch] 'Fonte de alimentação mini NICE-POWER com ajuste por encoder de preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [408 hoje, 7945 mês]
+13:07:54 | INFO | Pesquisa web [tinysearch] 'Fonte de alimentação mini NICE-POWER com ajuste por preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [409 hoje, 7946 mês]
+13:08:02 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.walmart.com/ip/NICE-POWER-Adjustable-DC-Power-Supply-Variable-30V-5A-Switching-Regulated-Power-Supply-Encoder-Upgraded-3-Digits-LED-Display-Mini-Regulated-DC-Bench/5966169233 -> https://www.walmart.com/blocked?url=L2lwL05JQ0UtUE9XRVItQWRqdXN0YWJsZS1EQy1Qb3dlci1TdXBwbHktVmFyaWFibGUtMzBWLTVBLVN3aXRjaGluZy1SZWd1bGF0ZWQtUG93ZXItU3VwcGx5LUVuY29kZXItVXBncmFkZWQtMy1EaWdpdHMtTEVELURpc3BsYXktTWluaS1SZWd1bGF0ZWQtREMtQmVuY2gvNTk2NjE2OTIzMw==&uuid=8d51f5c3-fd3f-11f1-b143-48625557e7b1&vid=&g=b
+13:08:02 | INFO | Pesquisa web [ddgs] 'Fonte de alimentação mini NICE-POWER com ajuste por encoder de preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [41 hoje, 1168 mês]
+13:08:10 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): NICE-POWER Mini Fonte de Alimentação DC SPS-E305 (0-30V, 0-5A) — O preço promocional de 37,57€ é praticamente idêntico ao preço regular praticado noutros pontos de venda online (cerca de 37,74€), não existindo um desconto real significativo face ao mercado.
+13:08:20 | WARNING | Falha ao resolver URL https://sh.ort.pt/bgd/?p=1989997-CZ: The read operation timed out
+13:08:20 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183803 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+13:08:26 | INFO | Pesquisa web [tinysearch] 'COMPACTA E POTENTE preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [410 hoje, 7947 mês]
+13:08:34 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Lanterna LED Astrolux 12.600 lúmenes — A oferta apresenta um preço promocional de 51,67€ face aos 84,55€ indicados, mas a ausência de preços de referência em pelo menos dois retalhistas independentes válidos na evidência impede uma validação rigorosa.
+13:08:35 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:08:35 | INFO | [Chollometro] Ignorado (já avaliado asin:B0FLXPL3S7): chollometro/90977
+13:08:52 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [170/900 hoje, 3363 mês]
+13:08:52 | INFO | Reforço 2.ª auditoria [tinysearch] 'Hedgren Mochila de viagem expansível Trip L P 15 preço Portugal Espanha' -> 2 resultado(s) (2 com preço, 1 indep., 0 hist.) [411 hoje, 7948 mês]
+13:08:58 | INFO | Pesquisa reviews [tinysearch] 'Hedgren Mochila de viagem expansível Trip L P review pros cons problemas' -> 3 resultado(s) [412 hoje, 7949 mês]
+13:09:01 | INFO | Pesquisa reviews [tinysearch] 'IBILI Indubasic 405016 Frigideira preta de 16 cm review pros cons problemas' -> 10 resultado(s) [413 hoje, 7950 mês]
+13:09:04 | INFO | Pesquisa reviews [tinysearch] 'Ecovacs DEEBOT T50 Omni Gen3 Robot aspirador e review pros cons problemas' -> 10 resultado(s) [414 hoje, 7951 mês]
+13:09:04 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:09:04 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+13:09:47 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+13:09:47 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+13:09:47 | WARNING | Quota diária (RPD) esgotada em gemini-3.8-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+13:09:47 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+13:10:32 | WARNING | Timeout/erro em gemini-3.6-flash (The read operation timed out) — failover imediato.
+13:10:32 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+13:10:33 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+13:10:33 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+13:11:08 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+13:11:08 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+13:11:29 | INFO | Amazon EU [B0DT4NZJCL]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 41.05 € [173/900 hoje, 3366 mês]
+13:11:31 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (7/95 hoje)): Hedgren Mochila de viagem expansível Trip L P 15,6" com proteção RFID (1 unidade) (-74% / 117.95 EUR)
+13:11:31 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (1 lojas indep., -49%): IBILI Indubasic 405016 Frigideira preta de 16 cm (1 unidade)
+13:11:31 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (7/95 hoje)): IBILI Indubasic 405016 Frigideira preta de 16 cm (1 unidade) (-49% / 7.29 EUR)
+13:11:45 | INFO | Amazon EU [B0GQT56FRV]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 253.12 € [176/900 hoje, 3369 mês]
+13:11:54 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (7/95 hoje)): Ecovacs DEEBOT T50 Omni Gen3 Robot aspirador e lavador de chão (1 unidade) (-27% / 95.88 EUR)
