@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289540",
-    "descontosAinanas/183271",
     "descontosAinanas/183272",
     "descontosAinanas/183273",
     "descontosAinanas/183274",
@@ -2005,7 +2003,9 @@
     "chollometro/90960",
     "descontosAinanas/183740",
     "chollometro/90961",
-    "chollometro/90962"
+    "chollometro/90962",
+    "descontosAinanas/183741",
+    "descontosAinanas/183742"
   ],
   "alerted_items": {
     "asin:B0DFWDWX7M": {
@@ -5293,26 +5293,13 @@
     "asin:8402422705": {
       "ts": 1797839159,
       "price": 19.9
+    },
+    "asin:B07ZQL34DH": {
+      "ts": 1797839447,
+      "price": 10.91
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "rockdove",
-        "sapatilhas",
-        "dois",
-        "tons",
-        "espuma",
-        "viscoelastica",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 18.66,
-      "ts": 1797761541.7324953,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306284"
-    },
     {
       "tokens": [
         "samsung",
@@ -15118,6 +15105,28 @@
       "ts": 1797839159.5619676,
       "channel": "Chollometro",
       "post_id": "chollometro/90962"
+    },
+    {
+      "tokens": [
+        "lampada",
+        "led",
+        "secretaria",
+        "uraqt",
+        "pinca",
+        "bateria",
+        "recarregavel",
+        "1200mah",
+        "braco",
+        "flexivel"
+      ],
+      "codes": [
+        "1200mah"
+      ],
+      "strong_codes": [],
+      "price": 10.91,
+      "ts": 1797839447.1544151,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183742"
     }
   ],
   "pending_verify": {},
@@ -18660,7 +18669,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 92
+      "2026-12-21": 93
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -18708,13 +18717,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0F18T82R9": [
-      {
-        "ts": 1797604886,
-        "p": 26.25,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0DTPYS2J7": [
       {
         "ts": 1797605172,
@@ -29514,24 +29516,18 @@
         "p": 19.9,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B07ZQL34DH": [
+      {
+        "ts": 1797839447,
+        "p": 10.91,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797813994,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290174",
-      "produto": "Crifeton Conjunto de construção magnética, 36 peças (12 figuras articuladas e 24 cubos)",
-      "promo": 23.33,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Sem qualquer retalhista independente que venda o mesmo produto Crifeton, é impossível validar o desconto nem o preço de mercado habitual. A alegação de \"preço…",
-      "url": "https://www.amazon.es/dp/B0H4QB8V6B"
-    },
     {
       "ts": 1797814292,
       "channel": "Dezcontos.pt",
@@ -29713,6 +29709,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço promocional de 19,90€ está alinhado com o mercado, apresentando um desconto residual de apenas 5% face ao preço habitual de 20,95€, não cumprindo os cr…",
       "url": "https://www.amazon.es/dp/8402422705"
+    },
+    {
+      "ts": 1797839447,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183742",
+      "produto": "Lâmpada LED de secretária URAQT (modelo genérico com pinça/base)",
+      "promo": 10.91,
+      "market": 19.9,
+      "disc": 45,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "Trata-se de um produto genérico de marca branca sem presença comercial consolidada, pelo que a comparação com produtos similares de outras marcas é meramente i…",
+      "url": "https://www.amazon.es/dp/B07ZQL34DH"
     }
   ],
   "stage1_usage": {
@@ -30313,7 +30322,8 @@
       1797817258.0078065,
       1797817269.713561,
       1797835552.2632284,
-      1797839159.5619245
+      1797839159.5619245,
+      1797839447.15437
     ],
     "gemma-4-31b-it": []
   },
@@ -30398,8 +30408,8 @@
         "published": 33
       },
       "2026-12-21": {
-        "seen": 6,
-        "evaluated": 2
+        "seen": 8,
+        "evaluated": 3
       }
     },
     "chollometro": {
