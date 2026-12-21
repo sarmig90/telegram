@@ -170,47 +170,47 @@
       "apify_cu_start": 0.0,
       "scripts": {
         "vinted_deals": {
-          "runs": 11,
-          "direct_ok": 16,
+          "runs": 12,
+          "direct_ok": 20,
           "direct_fail": 0,
-          "direct_items": 768,
+          "direct_items": 960,
           "proxy_ok": 10,
           "proxy_fail": 0,
           "proxy_items": 480,
           "apify_calls": 2,
           "apify_items": 40,
-          "ai_calls": 116,
+          "ai_calls": 136,
           "ai_429": 0
         }
       },
       "providers": {
         "gemini": {
-          "calls": 115,
-          "ok": 89,
+          "calls": 133,
+          "ok": 99,
           "err_429": 0,
-          "err_other": 26,
-          "tokens": 659232,
+          "err_other": 34,
+          "tokens": 741404,
           "models": {
             "gemini-3.5-flash-lite": {
-              "calls": 90,
-              "ok": 69,
+              "calls": 102,
+              "ok": 79,
               "err_429": 0,
-              "tokens": 518238
+              "tokens": 600410
             },
             "gemini-3.1-flash-lite": {
-              "calls": 21,
+              "calls": 23,
               "ok": 19,
               "err_429": 0,
               "tokens": 134644
             },
             "gemini-2.5-flash-lite": {
-              "calls": 2,
+              "calls": 4,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
             },
             "gemini-3.1-flash-lite-preview": {
-              "calls": 2,
+              "calls": 4,
               "ok": 1,
               "err_429": 0,
               "tokens": 6350
@@ -218,14 +218,14 @@
           }
         },
         "openrouter": {
-          "calls": 1,
+          "calls": 3,
           "ok": 0,
           "err_429": 0,
-          "err_other": 1,
+          "err_other": 3,
           "tokens": 0,
           "models": {
             "openrouter/free": {
-              "calls": 1,
+              "calls": 3,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
