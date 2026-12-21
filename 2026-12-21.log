@@ -5754,3 +5754,18 @@
 20:11:56 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 20:11:57 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): PUMA Wired Run PS (Sapatilhas casuais para crianças) — O desconto real é de ~27% face ao preço de mercado (23.00 EUR), abaixo do limiar de 35% exigido para aprovação automática. A evidência de 'mínimo histórico' não está validada por fontes independentes de histórico de preços.
 20:12:01 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (19/95 hoje)): Corsair RS360 II Unified Frame PWM (Pack 3 ventoinhas) (-55% / 25.25 EUR)
+
+===== RUN 2026-12-21 20:15:48 WET (#50889478731) =====
+20:15:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:15:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290447 (ASIN=B001419S9S, modelo=gemini-3.1-flash-lite)...
+20:15:51 | INFO | Pesquisa web [tinysearch] 'Bosch X-Line Conjunto de 43 pontas de aparafusar e brocas preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [701 hoje, 8238 mês]
+20:15:51 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+20:15:51 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+20:15:55 | WARNING | Erro na pesquisa ddgs (Bosch X-Line Conjunto de 43 pontas de aparafusar e brocas preço Portugal Espanha): No results found.
+20:16:03 | INFO | Pesquisa histórico Amazon [tinysearch] 'B001419S9S camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [702 hoje, 8239 mês]
+20:16:07 | INFO | Pesquisa histórico Amazon [ddgs] 'B001419S9S camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [114 hoje, 1241 mês]
+20:16:10 | WARNING | API Gemini indisponível (503 em 2.2s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+20:17:03 | WARNING | Timeout em gemini-3.1-flash-lite após 45.1s na Etapa 1 — failover imediato no pool.
+20:17:47 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 44.6s) na Etapa 1 — failover imediato no pool.
+20:18:32 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.3s) na Etapa 1 — failover imediato no pool.
+20:18:32 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
