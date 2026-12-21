@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183428",
-    "chollometro/90908",
-    "descontosAinanas/183429",
     "descontosAinanas/183430",
     "descontosAinanas/183431",
     "portugalgeek/305959",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/183943",
     "descontosAinanas/183944",
     "descontosAinanas/183945",
-    "descontosAinanas/183946"
+    "descontosAinanas/183946",
+    "portugalgeek/306581",
+    "portugalgeek/306582",
+    "descontosAinanas/183947"
   ],
   "alerted_items": {
     "asin:B07RB5TJ82": {
@@ -4562,6 +4562,10 @@
     "url:portugalgeek.com/Dblu2M": {
       "ts": 1797892001,
       "price": 19.02
+    },
+    "url:portugalgeek.com/ZEFy11": {
+      "ts": 1797892854,
+      "price": 56.91
     }
   },
   "evaluated_fingerprints": [
@@ -14179,6 +14183,30 @@
       "ts": 1797892001.0058575,
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/306579"
+    },
+    {
+      "tokens": [
+        "magcubic",
+        "projetor",
+        "portatil",
+        "wifi",
+        "bt5.4",
+        "260ansi",
+        "foco",
+        "eletrico"
+      ],
+      "codes": [
+        "bt5.4",
+        "260ansi"
+      ],
+      "strong_codes": [
+        "bt5.4",
+        "260ansi"
+      ],
+      "price": 56.91,
+      "ts": 1797892854.7604797,
+      "channel": "PortugalGeek",
+      "post_id": "portugalgeek/306581"
     }
   ],
   "pending_verify": {},
@@ -14326,7 +14354,8 @@
       1797889857.0533836,
       1797890541.84151,
       1797891702.6481733,
-      1797892006.4352841
+      1797892006.4352841,
+      1797892858.4784784
     ],
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": [],
@@ -17130,7 +17159,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 793
+      "2026-12-21": 795
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27913,24 +27942,18 @@
         "p": 19.02,
         "ch": "PortugalGeek"
       }
+    ],
+    "url:portugalgeek.com/ZEFy11": [
+      {
+        "ts": 1797892854,
+        "p": 56.91,
+        "ch": "PortugalGeek"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797889023,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290479",
-      "produto": "Calvin Klein Eternity Amber Essence Eau de Parfum para homem, 200 ml",
-      "promo": 44.71,
-      "market": 41.92,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o desconto percentual seja elevado, a oferta refere-se a um formato de 200ml, enquanto o mercado retalhista comum opera maioritariamente em formatos de…",
-      "url": "https://www.amazon.es/dp/B0DHW9RP48"
-    },
     {
       "ts": 1797889036,
       "channel": "Dezcontos.pt",
@@ -28112,6 +28135,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto face ao preço normal do Continente (8,29€) é de 76%, o que cumpriria o limiar de 35%. No entanto, o preço promocional de 2,02€ não é confirmado no t…",
       "url": "https://www.amazon.es/dp/B075N3P1P2"
+    },
+    {
+      "ts": 1797892867,
+      "channel": "PortugalGeek",
+      "post_id": "portugalgeek/306581",
+      "produto": "Magcubic HY310 Projetor portátil WiFi 6 BT5.4 260 ANSI (1 unidade)",
+      "promo": 56.91,
+      "market": 81.32,
+      "disc": 30,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Com apenas 1 fonte independente válida (81,32 €), o desconto real é ~30%, abaixo do limiar de 35% exigido. A alegação de 'mínimo histórico' não é verificável s…",
+      "url": "https://portugalgeek.com/ZEFy11"
     }
   ],
   "stage1_usage": {
@@ -28519,7 +28555,8 @@
       1797891699.2512596,
       1797891945.793661,
       1797891958.7409978,
-      1797892001.00581
+      1797892001.00581,
+      1797892854.76043
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -28610,7 +28647,7 @@
         "published": 33
       },
       "2026-12-21": {
-        "seen": 209,
+        "seen": 210,
         "evaluated": 64,
         "published": 9
       }
@@ -28679,8 +28716,8 @@
         "published": 67
       },
       "2026-12-21": {
-        "seen": 94,
-        "evaluated": 79,
+        "seen": 96,
+        "evaluated": 80,
         "published": 20
       }
     }
