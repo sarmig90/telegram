@@ -485,3 +485,32 @@
 01:16:17 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
 01:16:17 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 01:16:21 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Listerine Cuidado Total Colutório com Álcool, Pack 4x 750 ml (3000 ml total) — Sem retalhistas independentes que vendam o pack exato 4x750 ml, é impossível validar o desconto real. O preço de 12,31 € (≈4,11 €/750 ml) parece competitivo face a referências parciais, mas a ausência de comparável direto na mesma quantidade impede aprovação com confiança.
+
+===== RUN 2026-12-21 01:20:42 WET (#50706787508) =====
+01:20:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+01:20:42 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306446): bilbiamtengarsada/290195
+01:20:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290196 (ASIN=B0DN6F2BV4, modelo=gemini-3.1-flash-lite)...
+01:20:47 | INFO | Pesquisa web [tinysearch] 'Mega Mattel Disney Vaiana 2 Tautai Boneca nadadora com acessórios preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [71 hoje, 7608 mês]
+01:20:47 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+01:20:47 | INFO | Pesquisa web [exa] 'Mega Mattel Disney Vaiana 2 Tautai Boneca nadadora com acessórios preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [11/45 hoje, 550 mês]
+01:20:49 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (14.17 EUR vs mediana 27.47 EUR, -48%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+01:20:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290197 (ASIN=B0FLWXWVCQ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+01:20:52 | INFO | Pesquisa web [tinysearch] 'Pantene Pro-V Hydra Heat Glow Acondicionador capilar com proteção térmica preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [72 hoje, 7609 mês]
+01:20:58 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.28 EUR vs mediana 9.95 EUR, -37%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+01:20:59 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+01:20:59 | INFO | [PortugalGeek] Sem novas publicações.
+01:20:59 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+01:20:59 | INFO | [Descontos AINANAS] Sem novas publicações.
+01:20:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+01:20:59 | INFO | [Chollometro] Sem novas publicações.
+01:21:03 | INFO | Pesquisa reviews [tinysearch] 'Mattel Disney Vaiana 2 Tautai (JFF09 review pros cons problemas' -> 10 resultado(s) [73 hoje, 7610 mês]
+01:21:05 | INFO | Pesquisa reviews [tinysearch] 'Pantene Pro-V Hydra Revitaliza Heat & Glow Creme review pros cons problemas' -> 10 resultado(s) [74 hoje, 7611 mês]
+01:21:05 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+01:21:05 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+01:21:05 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+01:21:05 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+01:21:05 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+01:21:06 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+01:21:06 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+01:21:22 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (17/200 hoje)): Mattel Disney Vaiana 2 Tautai (JFF09), 1 unidade (-48% / 13.3 EUR)
+01:21:22 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Pantene Pro-V Hydra Revitaliza Heat & Glow Creme sem Enxaguamento 135 ml, 1 unidade — Desconto real de 37% face à mediana de 9,95€ cumpre o limiar de 35%, mas o preço de 6,28€ depende exclusivamente da subscrição 'Subscreva e Poupe' (recorrência), o que não é um desconto pontual simples. O texto do post não menciona explicitamente este preço final de 6,28€, gerando incerteza sobre o valor real confirmado. Rejeitado por condição de recorrência não verificável de forma autónoma.
