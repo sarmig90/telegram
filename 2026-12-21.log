@@ -4620,3 +4620,30 @@
 16:45:50 | INFO | [Descontos AINANAS] Sem novas publicações.
 16:45:51 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 16:45:51 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90984
+
+===== RUN 2026-12-21 16:50:44 WET (#50850670492) =====
+16:50:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:50:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290388 (ASIN=B0D3FL2B4C, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:50:50 | INFO | Pesquisa web [tinysearch] 'Brooks Ghost Max L Sapatilhas de corrida para mulher preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [556 hoje, 8093 mês]
+16:50:54 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (81.33 EUR vs mediana 123.38 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:50:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290389 (ASIN=B0F9YH3Q7C, modelo=gemini-3.5-flash-lite)...
+16:50:59 | INFO | Pesquisa web [tinysearch] 'Sanex Dermo Extra Control Desodorizante antitranspirante roll-on pack de 6 preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [557 hoje, 8094 mês]
+16:51:08 | WARNING | API Gemini indisponível (503 em 3.1s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+16:51:17 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Sanex Desodorizante Roll-On Dermo+ Extra Control 72H, Pack de 6 x 50 ml — O pack de 6 unidades fica a 8,43€ na Amazon com Subscreva e Poupe, comparado com uma mediana de mercado de 12,54€ nas lojas nacionais, representando um desconto real de 33%. [Bloqueado Python: mediana real 12.54 EUR -> -33%]
+16:51:18 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:51:18 | INFO | [PortugalGeek] Sem novas publicações.
+16:51:19 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+16:51:19 | INFO | [Descontos AINANAS] Sem novas publicações.
+16:51:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:51:19 | INFO | [Chollometro] Sem novas publicações.
+16:51:22 | INFO | Pesquisa reviews [tinysearch] 'Brooks Ghost Max L Sapatilhas de corrida para review pros cons problemas' -> 10 resultado(s) [558 hoje, 8095 mês]
+16:51:22 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+16:51:22 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+16:51:22 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:51:22 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:51:22 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+16:51:22 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+16:51:22 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+16:51:57 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+16:51:57 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+16:52:00 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Brooks Ghost Max L Sapatilhas de corrida para mulher (1 unidade) — O preço promocional de 81,33 € está significativamente abaixo do preço de mercado mais baixo encontrado (112,00 € na Runnea), o que sugere fortemente um erro de preço, uma variante errada ou uma oferta fraudulenta, dado que o Brooks Ghost Max L raramente desce abaixo dos 100 € em Portugal/Espanha. A ausência de histórico de preço verificado na Amazon e a discrepância com os retalhistas independentes impedem a validação como 'imperdivel' com confiança alta.
