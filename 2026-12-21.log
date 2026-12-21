@@ -5486,3 +5486,59 @@
 19:42:47 | WARNING | API Gemini indisponível (503 em 0.8s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 19:42:56 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.8s) na Etapa 1 — failover imediato no pool.
 19:42:56 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-21 19:43:18 WET (#50882967229) =====
+19:43:18 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:43:19 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290435 (ASIN=B0FVXXZSX6, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:43:26 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [322/900 hoje, 3515 mês]
+19:43:26 | INFO | Pesquisa web [tinysearch] 'ColorBaby CB Games Pinball de Mesa Jogo eletrónico com luzes preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [658 hoje, 8195 mês]
+19:43:31 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): ColorBaby CB Games Pinball de Mesa Neon (39516) — O desconto real face à média de mercado é de apenas 13%, não atingindo o limiar de 20% necessário para ser considerado imperdível, apesar de ser um preço competitivo. [Bloqueado Python: mediana real 42.63 EUR -> -14%]
+19:43:32 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290436 (ASIN=B0BGGPH1TQ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:43:39 | INFO | Pesquisa web [tinysearch] 'Catit PIXI Brinquedo interativo dispensador de snacks para gatos em preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [659 hoje, 8196 mês]
+19:43:48 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (4.38 EUR vs mediana 8.95 EUR, -51%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:43:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290437 (ASIN=B0DT7GBVV4, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:43:51 | INFO | Pesquisa web [tinysearch] 'Bizak Madballs Poção Mágica Bola monstruosa que salta até 3 preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [660 hoje, 8197 mês]
+19:43:51 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:43:51 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:44:09 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [323/900 hoje, 3516 mês]
+19:44:09 | INFO | Pesquisa web [ddgs] 'Bizak Madballs Poção Mágica Bola monstruosa que salta até 3 preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [104 hoje, 1231 mês]
+19:44:17 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Bizak Madballs Poção Mágica (1 unidade) — Embora o preço na Amazon seja inferior ao praticado no El Corte Inglés, a existência de um retalhista (MGI) com o produto a 2,00€ invalida a classificação de 'mínimo histórico' ou 'imperdível'. [Bloqueado Python: mediana real 3.75 EUR -> +4%]
+19:44:20 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:44:20 | INFO | [PortugalGeek] Sem novas publicações.
+19:44:21 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:44:21 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183901 (ASIN=B0CMX7RGGB, modelo=gemini-3.1-flash-lite)...
+19:44:38 | INFO | TinyFetch: 2/3 URL(s) lidos -> 2 preço(s) extraído(s) [325/900 hoje, 3518 mês]
+19:44:38 | INFO | Pesquisa web [tinysearch] 'Cubo de atividades Airlab 6 em 1 com labirinto de preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [661 hoje, 8198 mês]
+19:44:44 | WARNING | API Gemini indisponível (503 em 1.1s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+19:44:55 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Cubo de atividades Airlab 6 em 1 — Embora o preço seja significativamente inferior aos retalhistas encontrados, a marca Airlab é um fabricante genérico de marketplace sem histórico de preço fiável, o que impede a validação de um 'mínimo histórico' real e reduz a confiança na comparação direta com produtos de marcas estabelecidas.
+19:44:55 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183902 (ASIN=B0F4DM577K, modelo=gemini-3.1-flash-lite)...
+19:44:59 | INFO | Pesquisa web [tinysearch] 'Mochila adidas Essentials Back To Campus unissexo preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [662 hoje, 8199 mês]
+19:45:09 | WARNING | API Gemini indisponível (503 em 4.9s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+19:45:20 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Mochila Adidas Essentials Back To Campus (1 unidade) — O preço promocional de 21,35€ é superior aos valores praticados habitualmente por outros retalhistas, que rondam os 17,50€ a 19,00€. A oferta não apresenta um desconto real face ao mercado, sendo uma oportunidade pouco atrativa. [Bloqueado Python: mediana real 18.04 EUR -> +18%]
+19:45:21 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B003FW0YZG): descontosAinanas/183903
+19:45:21 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0F4RCSCGQ): descontosAinanas/183904
+19:45:22 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0H8XTNKS6): descontosAinanas/183905
+19:45:23 | INFO | [Descontos AINANAS] Cooldown alerta levantado por baixa de preço (asin:B0H7K5SHSB: 28.45 -> 25.40 EUR): descontosAinanas/183906
+19:45:23 | INFO | [Descontos AINANAS] Cooldown avaliação levantado por baixa de preço (asin:B0H7K5SHSB: 28.45 -> 25.40 EUR): descontosAinanas/183906
+19:45:23 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183906 (ASIN=B0H7K5SHSB, modelo=gemini-3.1-flash-lite)...
+19:45:26 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://store.nintendo.com/pt-pt/the-crew-motorfest-Dee0q9j7dwf6wkvbb -> https://queue-noe.nintendo.com/?c=nintendostore&e=lrwr&ver=javascript-4.4.4&cver=11&man=store.nintendo.com&t=https%3A%2F%2Fstore.nintendo.com%2Fpt-pt%2Fthe-crew-motorfest-Dee0q9j7dwf6wkvbb
+19:45:26 | INFO | Pesquisa web [tinysearch] 'Jogo The Crew Motorfest para Nintendo Switch 2 em cartão preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [663 hoje, 8200 mês]
+19:45:38 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (25.4 EUR vs mediana 44.98 EUR, -44%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:45:39 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183907 (ASIN=B0GZ3YD4YG, modelo=gemini-3.1-flash-lite)...
+19:45:43 | INFO | Pesquisa web [tinysearch] 'Mochila Eastpak Padded Pak r unissexo 24L preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [664 hoje, 8201 mês]
+19:46:34 | WARNING | Timeout em gemini-3.1-flash-lite após 45.0s na Etapa 1 — failover imediato no pool.
+19:47:19 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 44.6s) na Etapa 1 — failover imediato no pool.
+19:48:03 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.0s) na Etapa 1 — failover imediato no pool.
+19:48:03 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+19:48:05 | INFO | Pesquisa reviews [tinysearch] 'Catit PIXI, dispensador de snacks para gatos em review pros cons problemas' -> 10 resultado(s) [665 hoje, 8202 mês]
+19:48:09 | INFO | Pesquisa reviews [tinysearch] 'The Crew Motorfest (Cartão Chave de Jogo) para review pros cons problemas' -> 3 resultado(s) [666 hoje, 8203 mês]
+19:48:09 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:48:09 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:48:09 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:48:09 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:48:09 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+19:48:09 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+19:48:09 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+19:48:32 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (3 lojas indep., -83%): Catit PIXI — dispensador de snacks para gatos (rato branco)
+19:48:34 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (58/200 hoje)): Catit PIXI — dispensador de snacks para gatos (rato branco) (-83% / 22.11 EUR)
+19:48:35 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (58/200 hoje)): The Crew Motorfest (Cartão Chave de Jogo) para Nintendo Switch 2 (-42% / 18.09 EUR)
