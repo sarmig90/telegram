@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/305814",
     "portugalgeek/305815",
     "portugalgeek/305816",
     "descontosAinanas/183338",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/183796",
     "descontosAinanas/183797",
     "bilbiamtengarsada/290306",
-    "descontosAinanas/183798"
+    "descontosAinanas/183798",
+    "bilbiamtengarsada/290307"
   ],
   "alerted_items": {
     "asin:B0HD5YJ7LQ": {
@@ -2585,14 +2585,6 @@
     "asin:B0BZS7CRQ8": {
       "ts": 1797794666,
       "price": 28.87
-    },
-    "asin:B0GZ3S1V1Z": {
-      "ts": 1797769862,
-      "price": 53.06
-    },
-    "asin:B09HH3WVZW": {
-      "ts": 1797769888,
-      "price": 62.51
     },
     "asin:B0GQVG2D3Z": {
       "ts": 1797770147,
@@ -4975,26 +4967,13 @@
     "asin:B0F1N2K3QW": {
       "ts": 1797855989,
       "price": 211.0
+    },
+    "asin:B0CGCDP1YF": {
+      "ts": 1797856366,
+      "price": 5.89
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "mochila",
-        "eastpak",
-        "padded",
-        "pak'r",
-        "24",
-        "litros",
-        "unissexo"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 20.32,
-      "ts": 1797781673.417603,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183657"
-    },
     {
       "tokens": [
         "wmf",
@@ -14853,6 +14832,29 @@
       "ts": 1797855989.537968,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183798"
+    },
+    {
+      "tokens": [
+        "revlon",
+        "limitless",
+        "matte",
+        "002",
+        "poster",
+        "child",
+        "batom",
+        "mate",
+        "longa",
+        "duracao",
+        "ml"
+      ],
+      "codes": [
+        "002"
+      ],
+      "strong_codes": [],
+      "price": 5.89,
+      "ts": 1797856366.6544094,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290307"
     }
   ],
   "pending_verify": {},
@@ -17833,7 +17835,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 388
+      "2026-12-21": 390
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -28646,24 +28648,18 @@
         "p": 211.0,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0CGCDP1YF": [
+      {
+        "ts": 1797856366,
+        "p": 5.89,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797852181,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290285",
-      "produto": "OhO sunshine Óculos de Áudio Bluetooth (1 unidade)",
-      "promo": 14.92,
-      "market": 50.81,
-      "disc": 71,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado de 71%, a oferta não possui preços de retalhistas independentes ou histórico verificável na evidência fornecida, impedindo uma val…",
-      "url": "https://www.amazon.es/dp/B08Y1LVZF3"
-    },
     {
       "ts": 1797852382,
       "channel": "Dezcontos.pt",
@@ -28845,6 +28841,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto de 36% face à mediana (9,99 €) cumpre o limiar de 35%, mas a Zalando.es vende o mesmo produto a 3,95 €, o que torna o preço promocional de 6,40 € cl…",
       "url": "https://www.amazon.es/dp/B0CK4H9VLV"
+    },
+    {
+      "ts": 1797856366,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290307",
+      "produto": "REVLON Limitless Matte 002 Poster Child Batom mate 5 ml",
+      "promo": 5.89,
+      "market": 12.71,
+      "disc": 54,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o preço promocional ser de 5,89 € face ao valor listado de 12,71 €, a evidência web não apresenta preços de retalhistas independentes suficientes par…",
+      "url": "https://www.amazon.es/dp/B0CGCDP1YF"
     }
   ],
   "stage1_usage": {
@@ -29014,7 +29023,8 @@
       1797855677.6490922,
       1797855696.6137497,
       1797855954.03357,
-      1797855989.5379205
+      1797855989.5379205,
+      1797856366.6543605
     ],
     "gemini-3.1-flash-lite": [
       1797846688.0649397,
@@ -29035,7 +29045,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797855957,
+      "ts": 1797856357,
       "reason": "erro 432"
     }
   },
@@ -29077,8 +29087,8 @@
         "published": 51
       },
       "2026-12-21": {
-        "seen": 154,
-        "evaluated": 131,
+        "seen": 155,
+        "evaluated": 132,
         "published": 54
       }
     },
