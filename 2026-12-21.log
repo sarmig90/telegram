@@ -5070,3 +5070,38 @@
 18:23:36 | WARNING | API Gemini indisponível (503 em 0.9s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 18:24:28 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.6s) na Etapa 1 — failover imediato no pool.
 18:24:28 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-21 18:25:39 WET (#50868923320) =====
+18:25:39 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:25:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290415 (ASIN=B0CYWLSCFW, modelo=gemini-3.1-flash-lite)...
+18:26:05 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+18:26:05 | INFO | Pesquisa web [tinysearch] 'Turtle Beach Stealth 500 Auscultadores gaming sem fios com Bluetooth preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [606 hoje, 8143 mês]
+18:26:06 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:26:06 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:26:09 | WARNING | Erro na pesquisa ddgs (Turtle Beach Stealth 500 Auscultadores gaming sem fios com Bluetooth preço Portugal Espanha): No results found.
+18:26:26 | INFO | Amazon EU [B0CYWLSCFW]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 60.98 € [292/900 hoje, 3485 mês]
+18:26:26 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Turtle Beach Stealth 500 (Xbox) — O preço promocional de 60,98€ representa um desconto de 32% face ao valor de mercado habitual de 89,99€, não atingindo o limiar de 35% necessário para ser considerado imperdível. [Bloqueado Python: mediana real 89.99 EUR -> -32%]
+18:26:27 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:26:27 | INFO | [PortugalGeek] Sem novas publicações.
+18:26:28 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:26:28 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0HQNN6FDF): descontosAinanas/183882
+18:26:29 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GVJSYH49): descontosAinanas/183883
+18:26:29 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DQ9J56MG): descontosAinanas/183884
+18:26:29 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:26:31 | INFO | [Chollometro] A avaliar chollometro/90988 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+18:26:32 | INFO | Pesquisa web [tinysearch] 'Dron FPV con 2 cámaras 4K preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [607 hoje, 8144 mês]
+18:26:40 | WARNING | API Gemini indisponível (503 em 2.8s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+18:26:50 | INFO | [Chollometro] Rejeitado (gemini-3.1-flash-lite | baixa): Dron FPV genérico com câmara 4K e comando com ecrã LCD — O produto é um drone genérico de baixo custo cujo preço de mercado em retalhistas independentes é inferior ao valor promocional anunciado. A oferta é enganadora, apresentando um PVP inflacionado que não corresponde à realidade do segmento.
+18:26:51 | INFO | [Chollometro] A avaliar chollometro/90989 (ASIN=B0H5JR9T4Z, modelo=gemini-3.1-flash-lite)...
+18:26:56 | INFO | Pesquisa web [tinysearch] 'Teclado gaming con cable Corsair SKIFF 100 PLUS RGB preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [608 hoje, 8145 mês]
+18:27:04 | WARNING | API Gemini indisponível (503 em 2.7s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+18:27:20 | INFO | [Chollometro] Candidato aprovado no crivo Python (49.99 EUR vs mediana 69.99 EUR, -29%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+18:27:23 | INFO | Pesquisa reviews [tinysearch] 'Teclado Corsair SKIFF 100 PLUS RGB review pros cons problemas' -> 10 resultado(s) [609 hoje, 8146 mês]
+18:27:23 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:27:23 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:27:23 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:27:23 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:27:23 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+18:27:23 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+18:27:23 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+18:27:42 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (baixa): Corsair SKIFF 100 PLUS RGB (1 unidade) — O desconto real face ao preço habitual de 69,99 € é de 28,6%, abaixo do limiar de 35%. Embora 49,99 € seja o mínimo histórico comprovado (2 anos), o desconto não atinge os 35% exigidos para aprovação automática. Adicionalmente, a Amazon.it já vende a 40,98 €, o que torna o preço promocional de 49,99 € pouco competitivo face ao mercado europeu. Não é uma oferta imperdível. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
