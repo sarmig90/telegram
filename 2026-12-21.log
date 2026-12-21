@@ -2232,3 +2232,31 @@
 09:59:16 | INFO | [Descontos AINANAS] Sem novas publicações.
 09:59:16 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 09:59:16 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-21 10:01:10 WET (#50775715310) =====
+10:01:10 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:01:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290263 (ASIN=B0F6749CNK, modelo=gemini-3.5-flash-lite)...
+10:01:13 | INFO | Pesquisa web [tinysearch] 'Dora a Exploradora Canta e Explora Boneca com canções efeitos preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [231 hoje, 7768 mês]
+10:01:15 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.27 EUR vs mediana 44.99 EUR, -55%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:01:16 | INFO | [PortugalGeek] Encontradas 19 publicações na pré-visualização.
+10:01:16 | INFO | [PortugalGeek] Sem novas publicações.
+10:01:16 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:01:16 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0D6Z9BRTB): descontosAinanas/183765
+10:01:17 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0CT2H538D): descontosAinanas/183766
+10:01:17 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:01:17 | INFO | [Chollometro] Sem novas publicações.
+10:01:19 | INFO | Pesquisa reviews [tinysearch] 'Spin Master, Boneca Dora a Exploradora Canta e review pros cons problemas' -> 10 resultado(s) [232 hoje, 7769 mês]
+10:01:19 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+10:01:20 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+10:01:20 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:01:46 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+10:01:46 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+10:01:49 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+10:01:49 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+10:01:49 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+10:01:49 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+10:01:50 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+10:01:50 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+10:02:25 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+10:02:25 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+10:02:34 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (2/95 hoje)): Spin Master, Boneca Dora a Exploradora Canta e Explora 30 cm (-52% / 22.22 EUR)
