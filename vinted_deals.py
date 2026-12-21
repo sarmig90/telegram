@@ -7,7 +7,11 @@ import os
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:
+    ZoneInfo = None  # type: ignore[assignment]
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -98,6 +102,16 @@ QUOTA_SUMMARY_UTC_HOUR = int(os.getenv("QUOTA_SUMMARY_UTC_HOUR") or "22")
 DRY_RUN = (os.getenv("DRY_RUN") or "false").lower() == "true"
 IGNORE_SEEN = (os.getenv("IGNORE_SEEN") or "false").lower() == "true"
 SEND_QUOTA_SUMMARY = (os.getenv("SEND_QUOTA_SUMMARY") or "false").lower() == "true"
+SEND_TODAY_LOG = (os.getenv("SEND_TODAY_LOG") or "false").lower() == "true"
+
+VINTED_LOGS_DIR = (os.getenv("VINTED_LOGS_DIR") or "").strip()
+LOG_RETENTION_DAYS = max(1, int(os.getenv("LOG_RETENTION_DAYS") or "30"))
+LOG_TIMEZONE_NAME = (os.getenv("LOG_TIMEZONE") or "Europe/Lisbon").strip()
+LOG_ALLOWED_CHAT_IDS: set[int] = {CHAT_ID}
+for _cid_raw in (os.getenv("LOG_ALLOWED_CHAT_IDS") or "").split(","):
+    _cid_s = _cid_raw.strip()
+    if _cid_s and re.fullmatch(r"-?\d+", _cid_s):
+        LOG_ALLOWED_CHAT_IDS.add(int(_cid_s))
 
 TG_API = f"https://api.telegram.org/bot{BOT_TOKEN}"
 HTTP_HEADERS = {
@@ -411,20 +425,374 @@ def tg_post(
     return data["result"]
 
 
-def send_text_message(text: str, disable_notification: bool = False) -> None:
+def send_text_message(
+    text: str,
+    disable_notification: bool = False,
+    chat_id: int | None = None,
+) -> None:
+    target_chat = CHAT_ID if chat_id is None else chat_id
     if DRY_RUN:
-        log.info("[DRY_RUN] sendMessage -> %s", text.replace("\n", " | ")[:300])
+        log.info("[DRY_RUN] sendMessage (%s) -> %s", target_chat, text.replace("\n", " | ")[:300])
         return
     tg_post(
         "sendMessage",
         payload={
-            "chat_id": CHAT_ID,
+            "chat_id": target_chat,
             "text": text[:4096],
             "parse_mode": "HTML",
             "disable_web_page_preview": True,
             "disable_notification": disable_notification,
         },
     )
+
+
+def send_document_bytes(
+    filename: str,
+    content_bytes: bytes,
+    caption: str = "",
+    chat_id: int | None = None,
+    disable_notification: bool = False,
+) -> None:
+    target_chat = CHAT_ID if chat_id is None else chat_id
+    if DRY_RUN:
+        log.info(
+            "[DRY_RUN] sendDocument (%s) -> %s (%d bytes) | %s",
+            target_chat,
+            filename,
+            len(content_bytes),
+            caption.replace("\n", " | ")[:180],
+        )
+        return
+    payload: dict[str, Any] = {
+        "chat_id": str(target_chat),
+        "disable_notification": "true" if disable_notification else "false",
+    }
+    if caption:
+        payload["caption"] = caption[:1024]
+        payload["parse_mode"] = "HTML"
+    tg_post(
+        "sendDocument",
+        payload=payload,
+        files={"document": (filename, content_bytes, "text/plain; charset=utf-8")},
+    )
+
+
+# =============================================================================
+# 2B. LOGS DIÁRIOS (BRANCH ÓRFÃ `logs`) E COMANDO TELEGRAM `/log`
+# =============================================================================
+class _LocalTzFormatter(logging.Formatter):
+    def __init__(self, fmt: str, datefmt: str, tz: Any) -> None:
+        super().__init__(fmt=fmt, datefmt=datefmt)
+        self._tz = tz
+
+    def formatTime(self, record: logging.LogRecord, datefmt: str | None = None) -> str:
+        dt = datetime.fromtimestamp(record.created, tz=self._tz)
+        return dt.strftime(datefmt or "%Y-%m-%d %H:%M:%S")
+
+
+def _get_log_tz() -> Any:
+    if ZoneInfo is not None:
+        try:
+            return ZoneInfo(LOG_TIMEZONE_NAME)
+        except Exception:
+            pass
+    return timezone.utc
+
+
+def local_now() -> datetime:
+    return datetime.now(_get_log_tz())
+
+
+def get_logs_dir() -> Path | None:
+    if not VINTED_LOGS_DIR:
+        return None
+    p = Path(VINTED_LOGS_DIR)
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def get_daily_log_path(target_day: date, logs_dir: Path | None = None) -> Path | None:
+    base = logs_dir or get_logs_dir()
+    if base is None:
+        return None
+    return base / f"{target_day.strftime('%Y-%m-%d')}.log"
+
+
+def setup_daily_file_logger() -> logging.FileHandler | None:
+    """
+    Anexa um FileHandler apenas ao logger da aplicação (`vinted_deals`) —
+    filtrando automaticamente ruído de bibliotecas externas (urllib3/requests/PIL).
+    """
+    logs_dir = get_logs_dir()
+    if logs_dir is None:
+        return None
+
+    now = local_now()
+    log_path = get_daily_log_path(now.date(), logs_dir=logs_dir)
+    assert log_path is not None
+    handler = logging.FileHandler(log_path, mode="a", encoding="utf-8")
+    handler.setLevel(logging.INFO)
+    handler.setFormatter(
+        _LocalTzFormatter(
+            fmt="%(asctime)s [%(levelname)s] %(message)s",
+            datefmt="%Y-%m-%d %H:%M:%S",
+            tz=_get_log_tz(),
+        )
+    )
+    log.addHandler(handler)
+    log.info("========== RUN %s (%s) ==========", now.strftime("%Y-%m-%d %H:%M:%S"), now.tzname() or "LOCAL")
+    return handler
+
+
+def prune_old_daily_logs(logs_dir: Path | None = None, retention_days: int = LOG_RETENTION_DAYS) -> int:
+    base = logs_dir or get_logs_dir()
+    if base is None or not base.exists():
+        return 0
+    cutoff = local_now().date() - timedelta(days=retention_days)
+    removed = 0
+    for f in base.glob("*.log"):
+        m = re.fullmatch(r"(\d{4}-\d{2}-\d{2})\.log", f.name)
+        if not m:
+            continue
+        try:
+            f_day = datetime.strptime(m.group(1), "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        if f_day < cutoff:
+            try:
+                f.unlink()
+                removed += 1
+            except OSError:
+                pass
+    return removed
+
+
+_LOG_CMD_RE = re.compile(r"^/log(?:@[A-Za-z0-9_]+)?(?:\s+(.*))?$", re.IGNORECASE)
+_LOG_ERROR_LINE_RE = re.compile(
+    r"\[(?:WARNING|ERROR|CRITICAL)\]|Traceback|Exception|\b429\b|\bfalhou\b|\bErro\b",
+    re.IGNORECASE,
+)
+
+
+def parse_log_command(text: str, today: date | None = None) -> tuple[date, bool, str | None] | None:
+    """
+    Interpreta `/log [erros] [ontem | YYYY-MM-DD | DD/MM/YYYY]`.
+    Devolve `(target_date, errors_only, parse_error)` ou `None` se não for comando `/log`.
+    """
+    clean = (text or "").strip()
+    m = _LOG_CMD_RE.match(clean)
+    if not m:
+        return None
+
+    ref_today = today or local_now().date()
+    target_day = ref_today
+    errors_only = False
+
+    args_raw = (m.group(1) or "").strip()
+    if not args_raw:
+        return target_day, errors_only, None
+
+    for tok in args_raw.split():
+        low = tok.lower()
+        if low in ("erros", "erro", "error", "errors", "warn", "warnings", "avisos"):
+            errors_only = True
+        elif low in ("hoje", "today"):
+            target_day = ref_today
+        elif low in ("ontem", "yesterday"):
+            target_day = ref_today - timedelta(days=1)
+        elif re.fullmatch(r"\d{4}-\d{2}-\d{2}", tok):
+            try:
+                target_day = datetime.strptime(tok, "%Y-%m-%d").date()
+            except ValueError:
+                return target_day, errors_only, f"Data inválida: {tok}"
+        elif re.fullmatch(r"\d{2}/\d{2}/\d{4}", tok):
+            try:
+                target_day = datetime.strptime(tok, "%d/%m/%Y").date()
+            except ValueError:
+                return target_day, errors_only, f"Data inválida: {tok}"
+        else:
+            return (
+                target_day,
+                errors_only,
+                f"Argumento não reconhecido: {tok}. Usa /log, /log erros, /log ontem ou /log DD/MM/YYYY.",
+            )
+    return target_day, errors_only, None
+
+
+def filter_error_log_lines(raw_text: str) -> str:
+    """Filtra apenas avisos/erros mantendo o cabeçalho `=== RUN ... ===` das corridas afetadas."""
+    out_lines: list[str] = []
+    pending_run_header: str | None = None
+    for line in raw_text.splitlines():
+        if "========== RUN " in line:
+            pending_run_header = line
+            continue
+        if _LOG_ERROR_LINE_RE.search(line):
+            if pending_run_header:
+                if out_lines:
+                    out_lines.append("")
+                out_lines.append(pending_run_header)
+                pending_run_header = None
+            out_lines.append(line)
+    return "\n".join(out_lines)
+
+
+def send_daily_log_to_chat(
+    target_day: date,
+    errors_only: bool = False,
+    chat_id: int | None = None,
+    logs_dir: Path | None = None,
+) -> None:
+    day_str = target_day.strftime("%Y-%m-%d")
+    day_pt = target_day.strftime("%d/%m/%Y")
+    log_path = get_daily_log_path(target_day, logs_dir=logs_dir)
+
+    if log_path is None or not log_path.exists():
+        send_text_message(
+            f"📄 Sem ficheiro de log disponível para <b>{day_pt}</b>.",
+            chat_id=chat_id,
+            disable_notification=True,
+        )
+        return
+
+    raw_text = log_path.read_text(encoding="utf-8", errors="replace").strip()
+    if not raw_text:
+        send_text_message(
+            f"📄 O ficheiro de log de <b>{day_pt}</b> está vazio.",
+            chat_id=chat_id,
+            disable_notification=True,
+        )
+        return
+
+    if errors_only:
+        payload_text = filter_error_log_lines(raw_text).strip()
+        if not payload_text:
+            send_text_message(
+                f"✅ Sem erros nem avisos registados no Radar Vinted em <b>{day_pt}</b>.",
+                chat_id=chat_id,
+                disable_notification=True,
+            )
+            return
+        fname = f"vinted_deals_{day_str}_erros.txt"
+        n_err_lines = sum(1 for ln in payload_text.splitlines() if ln.strip() and "========== RUN " not in ln)
+        caption = f"⚠️ <b>Log Radar Vinted (Erros/Avisos) — {day_pt}</b>\n• {n_err_lines} linha(s) de aviso/erro"
+    else:
+        payload_text = raw_text
+        fname = f"vinted_deals_{day_str}.txt"
+        lines_all = payload_text.splitlines()
+        n_runs = sum(1 for ln in lines_all if "========== RUN " in ln)
+        n_warns = sum(1 for ln in lines_all if "[WARNING]" in ln)
+        n_errs = sum(1 for ln in lines_all if "[ERROR]" in ln or "[CRITICAL]" in ln)
+        caption = (
+            f"📄 <b>Log Radar Vinted — {day_pt}</b>\n"
+            f"• {n_runs} corrida(s) | {len(lines_all)} linhas | ⚠️ {n_warns} avisos | ❌ {n_errs} erros"
+        )
+
+    send_document_bytes(
+        filename=fname,
+        content_bytes=(payload_text + "\n").encode("utf-8"),
+        caption=caption,
+        chat_id=chat_id,
+        disable_notification=True,
+    )
+
+
+def _get_handled_log_update_ids(seen: dict[str, dict[str, Any]]) -> list[int]:
+    meta = seen.get("_meta") if isinstance(seen.get("_meta"), dict) else {}
+    raw = meta.get("handled_log_update_ids")
+    if not isinstance(raw, list):
+        return []
+    out: list[int] = []
+    for x in raw:
+        try:
+            out.append(int(x))
+        except (ValueError, TypeError):
+            pass
+    return out
+
+
+def _mark_handled_log_update_id(seen: dict[str, dict[str, Any]], update_id: int) -> None:
+    meta = seen.get("_meta") if isinstance(seen.get("_meta"), dict) else {}
+    ids = _get_handled_log_update_ids(seen)
+    if update_id not in ids:
+        ids.append(update_id)
+    meta["handled_log_update_ids"] = ids[-200:]
+    meta["updated_at"] = iso_now()
+    seen["_meta"] = meta
+
+
+def process_telegram_log_commands(seen: dict[str, dict[str, Any]]) -> int:
+    """
+    Lê comandos `/log` pendentes via `getUpdates` em MODO NÃO DESTRUTIVO (sem `offset`),
+    para nunca consumir cliques de botões nem comandos do `vinted_clearance.py`.
+    Suporta chat direto/grupo (`message`) e canal (`channel_post`).
+    """
+    try:
+        updates = tg_post(
+            "getUpdates",
+            payload={
+                "timeout": 0,
+                "limit": 100,
+                "allowed_updates": ["message", "channel_post"],
+            },
+        )
+    except Exception as exc:
+        if "409" in str(exc):
+            log.info("getUpdates ignorado (HTTP 409 — outro processo a ler updates neste instante).")
+        else:
+            log.warning("Falha ao verificar comandos /log no Telegram: %s", exc)
+        return 0
+
+    if not isinstance(updates, list):
+        return 0
+
+    handled_ids = set(_get_handled_log_update_ids(seen))
+    processed = 0
+
+    for upd in updates:
+        if not isinstance(upd, dict):
+            continue
+        try:
+            uid = int(upd.get("update_id"))
+        except (TypeError, ValueError):
+            continue
+        if uid in handled_ids:
+            continue
+
+        msg = upd.get("message") or upd.get("channel_post")
+        if not isinstance(msg, dict):
+            continue
+
+        chat = msg.get("chat") or {}
+        try:
+            cid = int(chat.get("id"))
+        except (TypeError, ValueError):
+            continue
+        if cid not in LOG_ALLOWED_CHAT_IDS:
+            continue
+
+        text = str(msg.get("text") or "").strip()
+        parsed = parse_log_command(text)
+        if parsed is None:
+            continue
+
+        target_day, errors_only, err_msg = parsed
+        _mark_handled_log_update_id(seen, uid)
+        handled_ids.add(uid)
+        processed += 1
+
+        if err_msg:
+            send_text_message(f"⚠️ {html.escape(err_msg)}", chat_id=cid, disable_notification=True)
+        else:
+            log.info(
+                "Comando /log recebido (chat=%s, data=%s, erros=%s).",
+                cid,
+                target_day.strftime("%Y-%m-%d"),
+                errors_only,
+            )
+            send_daily_log_to_chat(target_day=target_day, errors_only=errors_only, chat_id=cid)
+
+    return processed
 
 
 def _html_plain_len(html_text: str) -> int:
@@ -2758,6 +3126,7 @@ def select_winning_deals(
 
 def main() -> None:
     global QUOTA
+    file_log_handler = setup_daily_file_logger()
     QUOTA = QuotaTracker(
         script_name="vinted_deals",
         apify_token=APIFY_TOKEN,
@@ -3039,10 +3408,6 @@ def main() -> None:
         QUOTA.mark_summary_sent()
         log.info("Resumo diário de quotas API enviado.")
 
-    if not DRY_RUN:
-        save_seen(seen)
-        QUOTA.save()
-
     log.info(
         "Ciclo concluído: %d/%d pesquisas | %d artigos lidos | %d auditados por IA | %d aprovados | %d enviado(s) (dry_run=%s).",
         watches_processed,
@@ -3054,6 +3419,30 @@ def main() -> None:
         DRY_RUN,
     )
 
+    if file_log_handler is not None:
+        file_log_handler.flush()
+
+    if SEND_TODAY_LOG:
+        send_daily_log_to_chat(target_day=local_now().date(), errors_only=False)
+
+    process_telegram_log_commands(seen)
+    pruned = prune_old_daily_logs()
+    if pruned > 0:
+        log.info("Limpeza de logs: %d ficheiro(s) antigo(s) removido(s) (> %d dias).", pruned, LOG_RETENTION_DAYS)
+
+    if not DRY_RUN:
+        save_seen(seen)
+        QUOTA.save()
+
+    if file_log_handler is not None:
+        file_log_handler.flush()
+        log.removeHandler(file_log_handler)
+        file_log_handler.close()
+
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        log.exception("Erro fatal durante a execução do vinted_deals.py")
+        raise
