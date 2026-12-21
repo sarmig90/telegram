@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289643",
-    "bilbiamtengarsada/289644",
     "descontosAinanas/183373",
     "descontosAinanas/183374",
     "descontosAinanas/183375",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/183871",
     "chollometro/90987",
     "bilbiamtengarsada/290409",
-    "descontosAinanas/183872"
+    "descontosAinanas/183872",
+    "bilbiamtengarsada/290410",
+    "descontosAinanas/183873"
   ],
   "alerted_items": {
     "asin:B0DB1B7WG6": {
@@ -2541,10 +2541,6 @@
     "asin:B0BZS7CRQ8": {
       "ts": 1797794666,
       "price": 28.87
-    },
-    "asin:B0D92BC4KM": {
-      "ts": 1797789058,
-      "price": 25.98
     },
     "asin:B0BR3L78XN": {
       "ts": 1797789405,
@@ -4812,30 +4808,13 @@
     "asin:B09KNP6P7B": {
       "ts": 1797875480,
       "price": 21.35
+    },
+    "asin:B08M19SLDM": {
+      "ts": 1797875751,
+      "price": 10.91
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "homcom",
-        "aquecedor",
-        "eletrico",
-        "ceramico",
-        "ptc",
-        "2000",
-        "oscilacao"
-      ],
-      "codes": [
-        "2000"
-      ],
-      "strong_codes": [
-        "2000"
-      ],
-      "price": 32.72,
-      "ts": 1797792852.1219358,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290067"
-    },
     {
       "tokens": [
         "adidas",
@@ -14703,6 +14682,23 @@
       "ts": 1797875480.7894442,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290409"
+    },
+    {
+      "tokens": [
+        "l'angelica",
+        "balsamo",
+        "labial",
+        "cacau",
+        "vitamina",
+        "pack",
+        "12"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.91,
+      "ts": 1797875751.1471648,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290410"
     }
   ],
   "pending_verify": {},
@@ -14851,6 +14847,11 @@
     },
     "gemini-3.6-flash": {
       "ts": 1797859320,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.5-flash-lite": {
+      "ts": 1797875740,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -17581,7 +17582,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 590
+      "2026-12-21": 591
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17630,13 +17631,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/llGqK2": [
-      {
-        "ts": 1797670297,
-        "p": 13.21,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/T1xqtk": [
       {
         "ts": 1797670331,
@@ -28401,24 +28395,18 @@
         "p": 21.35,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B08M19SLDM": [
+      {
+        "ts": 1797875751,
+        "p": 10.91,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797873166,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290394",
-      "produto": "OUTIGO Aparador de relva sem fios com 4 acessórios de corte e 2 baterias de 21V",
-      "promo": 18.56,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Sem qualquer preço de retalhista independente para o mesmo modelo OUTIGO na evidência, é impossível verificar o desconto real nem o preço mínimo histórico aleg…",
-      "url": "https://www.amazon.es/dp/B0FB3XFSTF"
-    },
     {
       "ts": 1797873229,
       "channel": "Dezcontos.pt",
@@ -28600,6 +28588,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 21,35 € apresenta um desconto real de apenas 11% face aos retalhistas de referência, ficando abaixo do limiar de 35% necessário para ser…",
       "url": "https://www.amazon.es/dp/B09KNP6P7B"
+    },
+    {
+      "ts": 1797875751,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290410",
+      "produto": "L'Angelica Bálsamo Labial Coco e Vitamina E, Pack de 12 unidades (4,8g cada)",
+      "promo": 10.91,
+      "market": 17.74,
+      "disc": 39,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "Embora o desconto aparente ser elevado, a falta de concorrência direta no mercado português e a ausência de múltiplos retalhistas independentes impedem a class…",
+      "url": "https://www.amazon.es/dp/B08M19SLDM"
     }
   ],
   "stage1_usage": {
@@ -28900,7 +28901,8 @@
       1797849665.9658928,
       1797849685.2073932,
       1797849698.530198,
-      1797858104.6798625
+      1797858104.6798625,
+      1797875751.1470942
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -28951,8 +28953,8 @@
         "published": 51
       },
       "2026-12-21": {
-        "seen": 257,
-        "evaluated": 223,
+        "seen": 258,
+        "evaluated": 224,
         "published": 74
       }
     },
@@ -28988,7 +28990,7 @@
         "published": 33
       },
       "2026-12-21": {
-        "seen": 136,
+        "seen": 137,
         "evaluated": 39,
         "published": 1
       }
