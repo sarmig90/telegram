@@ -6171,3 +6171,35 @@
 21:21:32 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
 21:21:32 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 21:21:39 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): KREUL Mucki 2305, Conjunto de 8 tintas de dedos Premium wildChild, 8x 150 ml — Sem qualquer retalhista independente na evidência para o mesmo modelo e quantidade (8x150ml), é impossível validar o desconto nem o alegado preço mínimo histórico. Rejeitado por falta de fontes de comparação.
+
+===== RUN 2026-12-21 21:25:39 WET (#50902772484) =====
+21:25:39 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:25:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290470 (ASIN=B0CZPQRVRN, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+21:25:46 | INFO | Pesquisa web [tinysearch] 'adidas Sportswear Basic 3 Stripes Tricot Fato de treino para preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [753 hoje, 8290 mês]
+21:25:50 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Fato de treino adidas Sportswear Basic 3-Stripes Tricot (1 unidade) — O preço de 38,12€ representa um desconto real de cerca de 49% face ao valor de mercado habitual de 75€. A oferta é sólida e encontra-se alinhada com os preços mais baixos praticados por retalhistas especializados. [Bloqueado Python: mediana real 36.95 EUR -> +3%]
+21:25:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290471 (ASIN=B0GL95VVG8, modelo=gemini-3.1-flash-lite)...
+21:25:53 | INFO | Pesquisa web [tinysearch] 'Bizak Nano Art Kit Creativo Mix Play Conjunto criativo para preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [754 hoje, 8291 mês]
+21:25:55 | INFO | Pesquisa web [tinysearch] 'Bizak Nano Art Kit Creativo Mix Play Conjunto preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [755 hoje, 8292 mês]
+21:25:55 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:25:55 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:25:58 | WARNING | Erro na pesquisa ddgs (Bizak Nano Art Kit Creativo Mix Play Conjunto criativo para preço Portugal Espanha): No results found.
+21:26:06 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Bizak Nano Art Kit Creativo Mix & Play (1 unidade) — O preço promocional de 15,08€ representa um desconto de 39% face ao preço de mercado de 24,25€, cumprindo o critério de imperdível, apesar da baixa confiança por falta de múltiplas fontes independentes.
+21:26:07 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:26:07 | INFO | [PortugalGeek] Sem novas publicações.
+21:26:07 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:26:08 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183930 (ASIN=B01EOX0B6Q, modelo=gemini-3.1-flash-lite)...
+21:26:10 | INFO | Pesquisa web [tinysearch] 'Casaco Helly Hansen Dubliner para homem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [756 hoje, 8293 mês]
+21:26:18 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (55.25 EUR vs mediana 134.95 EUR, -59%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:26:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:26:19 | INFO | [Chollometro] Sem novas publicações.
+21:26:21 | INFO | Pesquisa reviews [tinysearch] 'Casaco Helly Hansen Dubliner Insulated review pros cons problemas' -> 10 resultado(s) [757 hoje, 8294 mês]
+21:26:21 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:26:21 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:26:21 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:26:21 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:26:21 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+21:26:21 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+21:26:21 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+21:26:33 | INFO | Amazon EU [B01EOX0B6Q]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 55.25 € [364/900 hoje, 3557 mês]
+21:26:38 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://skisport.pt/helly-hansen-dubliner-insulated-impermeavel-homem-verde -> https://skisport.pt/helly-hansen-dubliner-insulated-impermeavel-homem-verde
+21:26:39 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (67/200 hoje)): Helly Hansen Dubliner Insulated Jacket (1 unidade) (-55% / 66.2 EUR)
