@@ -112,3 +112,51 @@
 00:16:15 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
 00:16:15 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 00:16:19 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Vilico Luvas de ciclismo de inverno para mulher (1 par) — Apenas 1 retalhista independente válido (viamotor.pt, 19 EUR) na evidência de pesquisa; a regra exige ≥2 para aprovar ofertas Amazon sem histórico CamelCamelCamel. O desconto face a essa única referência é ~42%, mas a base de comparação é insuficiente para confirmar o preço de mercado habitual com confiança. Rejeição por falta de fontes independentes suficientes, não por qualidade do produto.
+
+===== RUN 2026-12-21 00:20:42 WET (#50700182986) =====
+00:20:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:20:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290162 (ASIN=B00NSW2SV6, modelo=gemini-3.1-flash-lite)...
+00:20:46 | INFO | Pesquisa web [tinysearch] 'Mega Beurer FB 35 Banheira para pés com massagem vibratória preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [13 hoje, 7550 mês]
+00:20:46 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:20:46 | INFO | Pesquisa web [exa] 'Mega Beurer FB 35 Banheira para pés com massagem vibratória preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [3/45 hoje, 542 mês]
+00:20:48 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (40.65 EUR vs mediana 55.99 EUR, -27%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:20:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290163 (ASIN=B0G3XC4LHM, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:21:00 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [11/900 hoje, 3204 mês]
+00:21:00 | INFO | Pesquisa web [tinysearch] 'Joseph Joseph EasyStore Suporte de chão para papel higiénico com preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [14 hoje, 7551 mês]
+00:21:06 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (29.27 EUR vs mediana 46.21 EUR, -37%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:21:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290164 (ASIN=B0862RFPTY, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:21:31 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+00:21:31 | INFO | Pesquisa web [tinysearch] 'Mattel Games UNO Jogo de cartas gigante para 2 a preço Portugal Espanha' -> 4 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [15 hoje, 7552 mês]
+00:21:31 | INFO | Pesquisa web [exa] 'Mattel Games UNO Jogo de cartas gigante para 2 a preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [4/45 hoje, 543 mês]
+00:21:38 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (21.34 EUR vs mediana 36.13 EUR, -41%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:21:38 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:21:38 | INFO | [PortugalGeek] A avaliar portugalgeek/306479 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:21:45 | INFO | Pesquisa web [tinysearch] 'Fisher-Price Sensory Adventures almofada para bebé preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [16 hoje, 7553 mês]
+00:21:53 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (18.29 EUR vs mediana 27.42 EUR, -33%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:21:53 | INFO | [PortugalGeek] Ignorado (filtro local): portugalgeek/306480
+00:21:53 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:21:53 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:21:53 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:21:53 | INFO | [Chollometro] Sem novas publicações.
+00:21:55 | INFO | Pesquisa reviews [tinysearch] 'Beurer FB 35 Banheira para pés review pros cons problemas' -> 10 resultado(s) [17 hoje, 7554 mês]
+00:21:57 | INFO | Pesquisa reviews [tinysearch] 'Joseph Joseph EasyStore, suporte de chão para papel review pros cons problemas' -> 10 resultado(s) [18 hoje, 7555 mês]
+00:21:57 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+00:21:57 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:21:57 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:21:57 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:21:57 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+00:21:58 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+00:21:58 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+00:22:22 | INFO | Amazon EU [B00NSW2SV6]: 3/3 lidas (ok=1, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 40.65 € [14/900 hoje, 3207 mês]
+00:22:30 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (5/200 hoje)): Beurer FB 35 Banheira para pés com massagem vibratória (1 unidade) (-42% / 29.34 EUR)
+00:22:30 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Joseph Joseph EasyStore suporte de chão para papel higiénico branco (1 unidade) — Não é possível validar o desconto: os preços encontrados referem-se a variantes distintas (EasyStore inox, 4 rolos) e não ao modelo branco com arrumação para 3 rolos. Sem fontes independentes para o produto exato, o desconto não pode ser confirmado.
+00:22:33 | INFO | Pesquisa reviews [tinysearch] 'Mattel Games UNO Giant (GPJ46 review pros cons problemas' -> 10 resultado(s) [19 hoje, 7556 mês]
+00:22:35 | INFO | Pesquisa reviews [tinysearch] 'Fisher-Price Almofada Sensorial (Aventuras Sensoriais/Gamer review pros cons problemas' -> 10 resultado(s) [20 hoje, 7557 mês]
+00:22:35 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+00:22:35 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:22:35 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:22:35 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:22:35 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+00:22:44 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Mattel Games UNO Giant (GPJ46), 1 unidade — Desconto real de ~16% face à mediana de retalhistas independentes (25,48€), abaixo do limiar de 20%. O preço de 21,34€ é competitivo mas não constitui mínimo histórico comprovado nem desconto suficiente para aprovação. [Bloqueado Python (2.ª auditoria): Amazon é a única fonte sem histórico de preço verificado (CamelCamelCamel/Keepa/Savemoney)]
+00:22:46 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://centroxogo.pt/brinquedos/brinquedos-para-bebe/ginasios-parques-e-projetores/fisher-price-coj-c3-adn-beb-c3-a9-gamer-065hgb89.html -> https://centroxogo.pt/brinquedos/brinquedos-para-bebe/ginasios-parques-e-projetores/fisher-price-coj-c3-adn-beb-c3-a9-gamer-065hgb89.html
+00:22:46 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (6/200 hoje)): Fisher-Price Sensory Adventures Almofada para Bebé, 1 unidade (-33% / 9.13 EUR)
