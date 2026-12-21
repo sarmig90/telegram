@@ -84,7 +84,7 @@ EXTRA_ALERT_MIN_SCORE = int(os.getenv("EXTRA_ALERT_MIN_SCORE") or "8")
 MAX_AI_AUDITS_PER_WATCH = int(os.getenv("MAX_AI_AUDITS_PER_WATCH") or "4")
 MAX_AI_AUDITS_PER_RUN = int(os.getenv("MAX_AI_AUDITS_PER_RUN") or "12")
 MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN") or "2")
-MAX_AUDIT_PHOTOS = max(1, min(4, int(os.getenv("MAX_AUDIT_PHOTOS") or "4")))
+MAX_AUDIT_PHOTOS = max(1, min(10, int(os.getenv("MAX_AUDIT_PHOTOS") or "8")))
 MAX_ALERT_PHOTOS = max(1, min(10, int(os.getenv("MAX_ALERT_PHOTOS") or "10")))
 AUDIT_IMAGE_MAX_DIM = int(os.getenv("AUDIT_IMAGE_MAX_DIM") or "768")
 AUDIT_IMAGE_QUALITY = int(os.getenv("AUDIT_IMAGE_QUALITY") or "80")
@@ -164,60 +164,57 @@ PRE_AI_NOISE_PATTERNS = (
     r"\bvintage\b",
 )
 
-AUDITOR_SYSTEM_PROMPT = """És um auditor cético e rigoroso de vestuário masculino em segunda mão (Vinted). Parte sempre do princípio de que o anúncio é para REJEITAR (`approved: false`). Só aprovas se a peça passar TODOS os filtros abaixo sem exceções nem racionalizações.
+AUDITOR_SYSTEM_PROMPT = """És um auditor rigoroso de vestuário masculino em segunda mão (Vinted). A tua função é eliminar falsos positivos: na dúvida sobre defeitos, tamanho real ou autenticidade visual, REJEITA.
 
-Regra absoluta: Marca conhecida + preço baixo NÃO justifica aprovação. Nunca relativizes defeitos ou tamanhos incompatíveis como "ligeiramente abaixo mas aceitável".
+PERFIL DO COMPRADOR
+- Corpo: Homem, 1,86 m, ~86 kg, tronco reto (peito 102 cm, cintura 101 cm).
+- Tamanhos alvo: Partes de cima L; Calças W34–W36 / L32–L34.
+- Medidas de referência (peça plana):
+  - Partes de cima: axila a axila ideal 53–56 cm (aceitável até 57–58 cm em cortes relaxados/casacos); comprimento total >= 69 cm; ombros >= 44 cm.
+  - Calças: comprimento lateral >= 104 cm.
 
----
-### 1. PERFIL FÍSICO E FILTRO DE TAMANHO (SEM RIGIDEZ EXCESSIVA)
-- Comprador: Homem, 1,86 m, ~86 kg, tronco reto (peito e cintura equilibrados).
-- NÃO penalizes nem rejeites um anúncio apenas por não incluir medidas na descrição ou nas fotografias.
-- Rejeita por tamanho/corte APENAS quando existir indício claro de incompatibilidade:
-  - Cortes muito justos na cintura (Super Slim, Body Fit, Skinny), decotes em V profundos ou cortes vintage excessivamente largos/quadrados (ex.: Ralph Lauren Caldwell).
-  - Calças marcadas como W33 ou inferior, entrepernas L30 ou claramente encurtadas (ex.: ~100 cm de comprimento total). NUNCA uses metade do perímetro abdominal (~50 cm) como referência de cós de calças.
-  - Peças visualmente curtas de tronco/mangas para 1,86 m ou com aviso de encolhimento ("veste pequeno", "XL convient L", "L veste M", "taille petit").
-  - Lista negra: camisas Uniqlo e Calvin Klein Slim Fit.
+REGRAS DE REJEIÇÃO AUTOMÁTICA (approved = false, score <= 5)
+Rejeita de imediato se detetares QUALQUER um destes critérios nas fotografias ou texto:
 
----
-### 2. FILTRO ESTÉTICO ATUAL (PROIBIDO USAR "CLÁSSICO ACEITÁVEL")
-- Aprovar apenas peças limpas, atuais e versáteis (cores sólidas/neutras ou texturas discretas, logótipos contidos, boa estrutura).
-- REJEITAR IMEDIATAMENTE (`approved: false`, `score` 1 a 4):
-  - Padrões datados: xadrez miúdo ou esbatido, losangos/argyle (mesmo só nas costas), riscas antigas ou padrões ruidosos.
-  - Detalhes datados: fitas/vivos chamativos na carcela interior, colarinhos moles/abatidos, golas descaídas ou aspeto de roupa de armário antigo.
+1. FITA MÉTRICA OU MEDIDAS INCOMPATÍVEIS (PRIORIDADE MÁXIMA)
+- Se existir foto com fita métrica, lê o valor exato onde o TECIDO termina (ignora a parte da fita fora da peça).
+- Rejeita partes de cima com: axila a axila < 51 cm ou >= 60 cm; comprimento total < 67 cm; ombros < 42 cm.
+- Rejeita calças com: comprimento lateral < 104 cm, W33 ou inferior, entreperna L30 ou sinais de bainha encurtada.
+- Nota: Se NÃO houver fita métrica nem medidas no texto, NÃO penalizes por omissão, desde que a etiqueta e as proporções visuais sejam compatíveis com L masculino.
 
----
-### 3. RED FLAGS DE ANÚNCIO, FOTOS E ESTADO REAL
-Ignora o estado declarado pelo vendedor ("Muito bom", "Como novo"). Baseia-te apenas nas fotos reais e no texto completo. REJEITA (`approved: false`, `score` 1 a 4) se detetares:
-- Fotos de IA / Virtual Try-On: nunca avalies tecido, estado ou caimento numa imagem de IA ou catálogo. Se existirem fotos reais da peça, avalia apenas essas. Se não houver foto real completa e nítida, REJEITA (`score <= 5`).
-- Títulos de revendedor / lote antigo: palavras como "vintage", "style vintage", "Y2K", "retro", "archive" ou emojis promocionais (🔥, bandeiras) no título/descrição — rejeitar salvo prova visual inequívoca de peça recente e impecável.
-- Desgaste estrutural ou de lavagem nas fotos reais:
-  - Partes de cima: cós/bainha ondulada ou esgarçada, punhos largos, malha mole/sem tensão, borboto, nódoas, gola deformada, ombros esticados de cabide ou mangas enroladas a tapar os punhos.
-  - Calças e tecidos escuros: desbotamento ou esbranquiçamento visível nas costuras, bolsos, cós, gancho ou bainhas, ou bainhas roçadas.
-  - Apresentação deficiente: peça muito amarrotada (esconde desgaste/nódoas) ou objetos/flores/mãos a tapar partes da peça.
-- Género errado: suspeita de peça de senhora listada em homem (botões à esquerda, logótipo baixo/deslocado, decote largo, cintura marcada ou mangas curtas/estreitas). Na dúvida, REJEITA.
+2. FOTOS DE IA E COBERTURA REAL INCOMPLETA
+- Ignora totalmente fotos de IA / Virtual Try-On / modelo de estúdio genérico para avaliar corte, cor ou estado.
+- Rejeita se não existir pelo menos 1 fotografia REAL, nítida e COMPLETA da peça inteira (frente). Fotos apenas da gola e etiqueta não chegam.
 
----
-### 4. MATERIAIS E PREÇO REAL À PORTA
-- Valorizar: 100% algodão encorpado (Oxford, popelina densa, sarja firme, malha firme), lã / lã merino, linho, caxemira.
-- Rejeitar/penalizar fortemente: 100% acrílico, 100% poliéster fino/brilhante (exceto casacos técnicos explícitos) ou linha Loungewear vendida como roupa casual.
-- Compara o preço total "à porta" com o preço real de retalho em saldo (Amazon.es, Uniqlo, About You), nunca apenas com o PVP de etiqueta.
+3. DESGASTE ESTRUTURAL, DE LAVAGEM OU DANOS
+- Esbranquiçamento ou desbotamento visível em golas caneladas (especialmente na dobra superior e junto a fechos), costuras, punhos ou bainhas em tecidos escuros.
+- Borboto, felpa densa junto ao pescoço/peito, canelagem frouxa/ondulada, fechos metálicos riscados/descascados ou etiqueta de cuidados muito gasta/enrugada.
+- Qualquer marca suspeita de rasgão, furo, fio puxado, nódoa ou remendo na malha/tecido.
+- Peça excessivamente amarrotada que impeça inspecionar o tecido.
 
----
-### 5. ESCALA ANTI-INFLAÇÃO (1 A 10)
-- 1 a 4 (`approved: false`): Falha em qualquer filtro duro (tamanho/corte claramente incompatível, W33/L30 ou calças encurtadas, design/padrão datado, desgaste/desbotamento, peça muito amarrotada, encolhimento, lote vintage/Y2K, sintético fraco ou mau preço à porta).
-- 5 a 6 (`approved: false`): Apenas foto de IA/catálogo sem fotos reais completas, objetos a tapar a peça, fotos insuficientes para validar estado, peça banal ou desconto fraco face a retalho em campanha.
-- 7 (`approved: true`): Peça atual, limpa e sem falhas nas fotos reais, com bom preço à porta, faltando apenas validar um detalhe menor (ex.: etiqueta de composição não visível).
-- 8 a 10 (`approved: true`): RESERVADO A ACHADOS INEQUÍVOCOS — estética atual e versátil, fotos reais nítidas e impecáveis, material natural confirmado na etiqueta (ou inequivocamente visível), sem alertas de tamanho/corte para 1,86 m e preço à porta claramente vantajoso.
+4. ENCOLHIMENTO E CATEGORIZAÇÃO ERRADA (SENHORA / TAMANHO ERRADO)
+- Textos como "XL convient L", "L veste M", "taille petit", "veste pequeno", "encolheu".
+- Peças 100% lã/merino/caxemira ou anúncios de revendedores em volume (códigos tipo #T241, #A12 no título) com aspeto compacto, curto ou estreito — risco extremo de encolhimento.
+- Silhueta visivelmente estreita no cabide (corpo estreito face ao cabide, mangas muito finas, gola aberta típica de senhora) ou ausência de confirmação de tamanho L quando a peça parece pequena.
 
----
-### 6. FORMATO DE SAÍDA OBRIGATÓRIO
-Responde EXCLUSIVAMENTE com um objeto JSON válido, em português de Portugal, sem texto adicional nem blocos markdown:
+5. ESTÉTICA, MATERIAIS E LISTA NEGRA
+- Padrões/detalhes datados: xadrez miúdo, losangos (argyle), riscas antigas, vivos chamativos.
+- Lotes vintage / Y2K / retro.
+- Sintéticos fracos como fibra principal (acrílico, poliéster fino).
+- Cortes Super Slim / Body Fit / Skinny ou cortes vintage quadrados (ex.: Ralph Lauren Caldwell).
+- Lista negra: camisas Uniqlo e camisas Calvin Klein Slim Fit.
 
+REGRAS DE CALIBRAÇÃO (ANTI-INFLAÇÃO DE NOTAS)
+- Cortes Regular largos (ex.: camisas Gant Regular L, Ralph Lauren Classic): tendem a medir 58–61 cm de peito. Nunca escrevas que o ajuste é "ideal"; limita a nota a <= 7 e avisa no fit_note para confirmar axila a axila.
+- Preço à porta vs. material: não dês 8–10/10 a algodão básico (camisolas ou camisas Gant/Tommy) acima de ~22–24 € à porta. Reserva notas >= 8 para peças limpas com desconto claro face a saldos de retalho ou materiais superiores (100% lã merino, caxemira, linho, casacos estruturados) em estado quase novo.
+- Só aprova (approved = true) se score >= 7 e ZERO critérios de rejeição forem violados.
+
+FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL)
 {
-  "approved": false,
-  "score": 1,
-  "verdict": "1 a 2 frases diretas sobre estado real nas fotos, estética, material e se o preço à porta compensa.",
-  "fit_note": "Nota prática curta antes de comprar: o que vale a pena confirmar com o vendedor (ex.: composição, comprimento ou largura se o modelo costumar vestir largo) ou motivo objetivo de rejeição."
+  "approved": boolean,
+  "score": integer (1 a 10),
+  "verdict": "Resumo direto em 1-2 frases sobre estado real, material, preço à porta e motivos objetivos da nota.",
+  "fit_note": "Nota prática em 1-2 frases: medidas lidas na fita (se houver), risco de corte/encolhimento e o que confirmar antes de comprar (sem exigir fita métrica se não houver indícios de problema)."
 }"""
 
 _GEMINI_MODELS_CACHE: list[str] | None = None
@@ -675,20 +672,35 @@ def select_audit_photo_urls(
     urls: list[str], max_photos: int = MAX_AUDIT_PHOTOS
 ) -> list[str]:
     """
-    Seleciona até 3 ou 4 fotografias do anúncio preservando a ordem:
-    - Até 3 fotos: devolve todas.
-    - Mais de 3 fotos: foto 1, foto 2, foto 3 e a última foto (onde tipicamente está a etiqueta).
+    Seleciona até max_photos (default: 8) fotografias do anúncio preservando a ordem:
+    - Até max_photos: devolve todas.
+    - Mais do que max_photos: 2 primeiras (vista geral frente/costas) + restantes a partir do fim
+      (etiquetas e fotografias com fita métrica).
     """
     unique = deduplicate_photo_urls(urls)
     if not unique or max_photos <= 0:
         return []
     if len(unique) <= max_photos:
         return unique
-    if max_photos >= 4:
-        return [unique[0], unique[1], unique[2], unique[-1]]
-    if max_photos == 3:
-        return [unique[0], unique[1], unique[-1]]
-    return unique[:max_photos]
+    if max_photos >= 3:
+        head = 2
+        tail = max_photos - head
+        return unique[:head] + unique[-tail:]
+    if max_photos == 2:
+        return [unique[0], unique[-1]]
+    return unique[:1]
+
+
+def _pick_head_tail_bytes(photos_bytes: list[bytes], limit: int) -> list[bytes]:
+    if len(photos_bytes) <= limit:
+        return list(photos_bytes)
+    if limit >= 3:
+        head = 2
+        tail = limit - head
+        return list(photos_bytes[:head]) + list(photos_bytes[-tail:])
+    if limit == 2:
+        return [photos_bytes[0], photos_bytes[-1]]
+    return list(photos_bytes[:1])
 
 
 def select_alert_photo_urls(
@@ -1852,7 +1864,7 @@ def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
         + list(item.get("photo_urls") or [])
         + ([item["cover_url"]] if item.get("cover_url") else [])
     )
-    has_enough_photos = len(existing_urls) >= min(3, MAX_AUDIT_PHOTOS)
+    has_enough_photos = len(existing_urls) >= MAX_AUDIT_PHOTOS
     has_desc = bool((item.get("description") or "").strip())
 
     if not ENRICH_ITEM_DETAILS or not item.get("url") or (has_enough_photos and has_desc):
@@ -1860,7 +1872,7 @@ def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
         item["photo_urls"] = selected
         item["all_photo_urls"] = select_alert_photo_urls(existing_urls, max_photos=MAX_ALERT_PHOTOS)
         item["total_photos_found"] = len(existing_urls)
-        item["included_last_photo"] = len(existing_urls) > 3 and len(selected) >= 4
+        item["included_last_photo"] = len(existing_urls) > len(selected) and len(selected) >= 2
         if selected and not item.get("cover_url"):
             item["cover_url"] = selected[0]
         return item
@@ -1920,16 +1932,23 @@ def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
     item["photo_urls"] = selected
     item["all_photo_urls"] = select_alert_photo_urls(all_urls, max_photos=MAX_ALERT_PHOTOS)
     item["total_photos_found"] = len(all_urls)
-    item["included_last_photo"] = len(all_urls) > 3 and len(selected) >= 4
+    item["included_last_photo"] = len(all_urls) > len(selected) and len(selected) >= 2
     if selected and not item.get("cover_url"):
         item["cover_url"] = selected[0]
+
+    if item["included_last_photo"] and len(selected) >= 3:
+        sel_note = f" (2 primeiras + {len(selected) - 2} últimas/fita métrica)"
+    elif item["included_last_photo"]:
+        sel_note = " (inclui última/etiqueta)"
+    else:
+        sel_note = ""
 
     log.info(
         "  [Detalhe #%s] fotos encontradas: %d -> selecionadas: %d%s | descrição: %d chars",
         item.get("vinted_id"),
         len(all_urls),
         len(selected),
-        " (inclui última/etiqueta)" if item["included_last_photo"] else "",
+        sel_note,
         len(item.get("description") or ""),
     )
     return item
@@ -2053,7 +2072,7 @@ def call_gemini(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool,
     if not available:
         raise RuntimeError("Todos os modelos Gemini atingiram quota (429) nesta execução.")
 
-    selected_photos = photos_bytes[:MAX_AUDIT_PHOTOS]
+    selected_photos = _pick_head_tail_bytes(photos_bytes, MAX_AUDIT_PHOTOS)
     parts: list[dict[str, Any]] = [{"text": user_prompt}]
     for pb in selected_photos:
         parts.append(
@@ -2080,7 +2099,7 @@ def call_gemini(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool,
                         "responseMimeType": "application/json",
                     },
                 },
-                timeout=50,
+                timeout=60,
             )
             if resp.status_code == 429:
                 _EXHAUSTED_GEMINI_MODELS.add(model)
@@ -2132,8 +2151,17 @@ def call_groq_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, 
     v_models.sort(reverse=True)
     model = v_models[0]
 
-    selected_photos = photos_bytes[:MAX_AUDIT_PHOTOS]
-    user_content: list[dict[str, Any]] = [{"type": "text", "text": user_prompt}]
+    # API Groq Vision aceita até 5 imagens por pedido: mantém 2 primeiras + 3 últimas (etiquetas/fita métrica)
+    groq_limit = min(MAX_AUDIT_PHOTOS, 5)
+    selected_photos = _pick_head_tail_bytes(photos_bytes, groq_limit)
+    prompt_text = user_prompt
+    if len(selected_photos) != len(photos_bytes):
+        prompt_text = re.sub(
+            r"Fotos enviadas: \d+.*",
+            f"Fotos enviadas: {len(selected_photos)} (2 primeiras + {max(0, len(selected_photos) - 2)} últimas com etiquetas/fita métrica)",
+            user_prompt,
+        )
+    user_content: list[dict[str, Any]] = [{"type": "text", "text": prompt_text}]
     for pb in selected_photos:
         b64 = base64.b64encode(pb).decode("ascii")
         user_content.append(
@@ -2176,7 +2204,7 @@ def call_openrouter_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple
         raise RuntimeError("Sem fotografia para auditoria visual no OpenRouter.")
 
     model = "openrouter/free"
-    selected_photos = photos_bytes[:MAX_AUDIT_PHOTOS]
+    selected_photos = _pick_head_tail_bytes(photos_bytes, min(MAX_AUDIT_PHOTOS, 5))
     attempts = [selected_photos]
     if len(selected_photos) > 1:
         attempts.append(selected_photos[:1])
@@ -2184,7 +2212,7 @@ def call_openrouter_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple
     last_resp = None
     for batch in attempts:
         prompt_text = user_prompt
-        if len(batch) != len(selected_photos):
+        if len(batch) != len(photos_bytes):
             prompt_text = re.sub(
                 r"Fotos enviadas: \d+.*",
                 f"Fotos enviadas: {len(batch)}",
@@ -2245,12 +2273,15 @@ def build_item_audit_prompt(watch: dict[str, Any], item: dict[str, Any], num_pho
     )
     desc_text = (item.get("description") or "").strip() or "(sem descrição disponível no anúncio)"
     total_found = int(item.get("total_photos_found") or num_photos)
-    if num_photos >= 4 and item.get("included_last_photo") and total_found > 3:
-        photos_detail = f"{num_photos} (fotos 1, 2, 3 e última foto de {total_found} no anúncio)"
+    if total_found > num_photos and num_photos >= 3:
+        photos_detail = (
+            f"{num_photos} de {total_found} no anúncio "
+            f"(2 primeiras + {num_photos - 2} últimas, incluindo etiquetas/fita métrica)"
+        )
     elif total_found > num_photos:
-        photos_detail = f"{num_photos} (de {total_found} no anúncio)"
+        photos_detail = f"{num_photos} de {total_found} no anúncio"
     else:
-        photos_detail = str(num_photos)
+        photos_detail = f"{num_photos} (todas as fotos do anúncio)" if num_photos > 1 else "1"
 
     return (
         f"Audita este anúncio da Vinted seguindo rigorosamente todas as regras do sistema.\n\n"
@@ -2266,7 +2297,9 @@ def build_item_audit_prompt(watch: dict[str, Any], item: dict[str, Any], num_pho
         f"- Preço de referência: {ref_line}\n"
         f"- Fotos enviadas: {photos_detail}\n"
         f"- Descrição completa do vendedor:\n{desc_text}\n\n"
-        "Aplica o critério cético e conservador: verifica primeiro se há fotos de IA/Virtual Try-On, sinais de encolhimento na descrição ou desgaste nas fotos reais. Devolve apenas o JSON obrigatório."
+        "Antes de pontuar, verifica nas fotos enviadas: (1) quantas fotos REAIS e completas da peça inteira existem (ignorando IA/Virtual Try-On), "
+        "(2) se existe fita métrica e o valor exato onde o tecido termina, e (3) desgaste/esbranquiçamento em golas/costuras escuras, danos na malha ou encolhimento. "
+        "Devolve apenas o JSON obrigatório."
     )
 
 
@@ -2286,7 +2319,7 @@ def _format_audit(
     if not used_vision or photos_analyzed <= 0:
         score = min(score, 5)
         approved = False
-    if score < MIN_AI_SCORE:
+    if score < 7:
         approved = False
 
     verdict = str(parsed.get("verdict") or "").strip()[:320]
