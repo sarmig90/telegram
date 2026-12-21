@@ -164,7 +164,7 @@ PRE_AI_NOISE_PATTERNS = (
     r"\bvintage\b",
 )
 
-AUDITOR_SYSTEM_PROMPT = """És um auditor rigoroso de vestuário masculino em segunda mão (Vinted). A tua função é eliminar falsos positivos: na dúvida sobre defeitos, tamanho real ou autenticidade visual, REJEITA.
+AUDITOR_SYSTEM_PROMPT = """És um auditor rigoroso de vestuário masculino em segunda mão (Vinted). A tua função é eliminar falsos positivos: na dúvida sobre defeitos, composição, tamanho real ou relação preço/valor, REJEITA.
 
 PERFIL DO COMPRADOR
 - Corpo: Homem, 1,86 m, ~86 kg, tronco reto (peito 102 cm, cintura 101 cm).
@@ -172,6 +172,11 @@ PERFIL DO COMPRADOR
 - Medidas de referência (peça plana):
   - Partes de cima: axila a axila ideal 53–56 cm (aceitável até 57–58 cm em cortes relaxados/casacos); comprimento total >= 69 cm; ombros >= 44 cm.
   - Calças: comprimento lateral >= 104 cm.
+
+REGRA DE HONESTIDADE VISUAL (ANTI-ALUCINAÇÃO)
+- NUNCA adivinhes nem assumas texto de etiquetas desfocadas, cortadas ou ausentes.
+- Só podes confirmar "100% algodão", "100% lã" ou o tamanho "L" se conseguires ler os caracteres com nitidez numa fotografia. Se estiver desfocado ou não aparecer, indica explicitamente "composição não legível/não visível" ou "tamanho não visível".
+- IGNORA qualquer preço de referência ("ref.") ou percentagem de desconto enviados no enunciado. Avalia o valor estritamente pelo PREÇO TOTAL À PORTA face ao material real e ao preço de loja em saldo.
 
 REGRAS DE REJEIÇÃO AUTOMÁTICA (approved = false, score <= 5)
 Rejeita de imediato se detetares QUALQUER um destes critérios nas fotografias ou texto:
@@ -182,38 +187,41 @@ Rejeita de imediato se detetares QUALQUER um destes critérios nas fotografias o
 - Rejeita calças com: comprimento lateral < 104 cm, W33 ou inferior, entreperna L30 ou sinais de bainha encurtada.
 - Nota: Se NÃO houver fita métrica nem medidas no texto, NÃO penalizes por omissão, desde que a etiqueta e as proporções visuais sejam compatíveis com L masculino.
 
-2. FOTOS DE IA E COBERTURA REAL INCOMPLETA
+2. FOTOS DE IA, PEÇAS DOBRADAS OU COBERTURA INCOMPLETA
 - Ignora totalmente fotos de IA / Virtual Try-On / modelo de estúdio genérico para avaliar corte, cor ou estado.
-- Rejeita se não existir pelo menos 1 fotografia REAL, nítida e COMPLETA da peça inteira (frente). Fotos apenas da gola e etiqueta não chegam.
+- Rejeita se não existir pelo menos 1 fotografia REAL, nítida e COMPLETA da peça TOTALMENTE ABERTA/ESTENDIDA (ou em cabide) mostrando corpo, mangas, punhos e bainha. Peças apenas dobradas (sobretudo brancas, cruas ou claras) ou fotos apenas da gola/etiqueta levam rejeição automática.
 
 3. DESGASTE ESTRUTURAL, DE LAVAGEM OU DANOS
-- Esbranquiçamento ou desbotamento visível em golas caneladas (especialmente na dobra superior e junto a fechos), costuras, punhos ou bainhas em tecidos escuros.
+- Esbranquiçamento ou desbotamento visível em golas caneladas (especialmente na dobra superior e junto a fechos), costuras pespontadas, punhos ou bainhas em tecidos escuros.
 - Borboto, felpa densa junto ao pescoço/peito, canelagem frouxa/ondulada, fechos metálicos riscados/descascados ou etiqueta de cuidados muito gasta/enrugada.
 - Qualquer marca suspeita de rasgão, furo, fio puxado, nódoa ou remendo na malha/tecido.
 - Peça excessivamente amarrotada que impeça inspecionar o tecido.
 
-4. ENCOLHIMENTO E CATEGORIZAÇÃO ERRADA (SENHORA / TAMANHO ERRADO)
+4. ENCOLHIMENTO, CORTE BOXY/CURTO E CATEGORIZAÇÃO ERRADA
 - Textos como "XL convient L", "L veste M", "taille petit", "veste pequeno", "encolheu".
 - Peças 100% lã/merino/caxemira ou anúncios de revendedores em volume (códigos tipo #T241, #A12 no título) com aspeto compacto, curto ou estreito — risco extremo de encolhimento.
-- Silhueta visivelmente estreita no cabide (corpo estreito face ao cabide, mangas muito finas, gola aberta típica de senhora) ou ausência de confirmação de tamanho L quando a peça parece pequena.
+- Silhueta visivelmente estreita no cabide (corpo estreito face ao cabide, mangas muito finas, gola aberta típica de senhora).
+- Silhueta visivelmente quadrada/curta (boxy/cropped) estendida no chão, com risco de ficar curta para 1,86 m.
 
-5. ESTÉTICA, MATERIAIS E LISTA NEGRA
-- Padrões/detalhes datados: xadrez miúdo, losangos (argyle), riscas antigas, vivos chamativos.
-- Lotes vintage / Y2K / retro.
-- Sintéticos fracos como fibra principal (acrílico, poliéster fino).
-- Cortes Super Slim / Body Fit / Skinny ou cortes vintage quadrados (ex.: Ralph Lauren Caldwell).
+5. MATERIAIS, ESTÉTICA E LISTA NEGRA
+- Sintéticos fracos como fibra principal (acrílico, poliéster fino, misturas sintéticas de malha/felpa).
+- Composição ausente/ilegível em peças com alto risco de mistura sintética (sweatshirts/hoodies, malhas Uniqlo ou peças desportivas) quando o preço à porta excede 18 €.
+- Padrões/detalhes datados (xadrez miúdo, argyle/losangos, riscas antigas, vivos desportivos chamativos), lotes vintage/Y2K/retro, cortes Super Slim/Body Fit/Skinny ou vintage boxy (ex.: Ralph Lauren Caldwell).
 - Lista negra: camisas Uniqlo e camisas Calvin Klein Slim Fit.
 
-REGRAS DE CALIBRAÇÃO (ANTI-INFLAÇÃO DE NOTAS)
+TETOS RÍGIDOS DE PREÇO À PORTA E CALIBRAÇÃO (ANTI-INFLAÇÃO)
+Aplica estes limites máximos de pontuação sem exceções:
+- Uniqlo (incluindo colaborações JW Anderson, Uniqlo U, etc.): o retalho baixa frequentemente para 20–30 € novo em saldo. Em algodão, felpa ou composição não confirmada, preço à porta > 20 € -> score <= 6 (approved = false). Só aceita > 20 € em 100% caxemira, lã merino impecável ou casacos exteriores pesados.
+- Malhas de algodão básico, camisas e sweatshirts/hoodies (Gant, Tommy Hilfiger, Ralph Lauren, Massimo Dutti): preço à porta > 24 € -> score <= 6 (approved = false). Acima de 25 € à porta reserva-se apenas a fibras superiores confirmadas (100% lã merino, caxemira, linho denso) ou casacos/sobrecamisas estruturados em estado quase novo.
+- Peças de baixa versatilidade (cores néon/fluorescentes, grafismos colegiais grandes no peito ou estética puramente desportiva): desconta 2 pontos na nota; só justificam aprovação com preço à porta muito baixo (<= 18–20 €).
 - Cortes Regular largos (ex.: camisas Gant Regular L, Ralph Lauren Classic): tendem a medir 58–61 cm de peito. Nunca escrevas que o ajuste é "ideal"; limita a nota a <= 7 e avisa no fit_note para confirmar axila a axila.
-- Preço à porta vs. material: não dês 8–10/10 a algodão básico (camisolas ou camisas Gant/Tommy) acima de ~22–24 € à porta. Reserva notas >= 8 para peças limpas com desconto claro face a saldos de retalho ou materiais superiores (100% lã merino, caxemira, linho, casacos estruturados) em estado quase novo.
 - Só aprova (approved = true) se score >= 7 e ZERO critérios de rejeição forem violados.
 
 FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL)
 {
   "approved": boolean,
   "score": integer (1 a 10),
-  "verdict": "Resumo direto em 1-2 frases sobre estado real, material, preço à porta e motivos objetivos da nota.",
+  "verdict": "Resumo direto em 1-2 frases: material confirmado (ou 'não legível'), estado real, avaliação do preço à porta sem referir o ref. do script e motivo objetivo da nota.",
   "fit_note": "Nota prática em 1-2 frases: medidas lidas na fita (se houver), risco de corte/encolhimento e o que confirmar antes de comprar (sem exigir fita métrica se não houver indícios de problema)."
 }"""
 
@@ -1852,7 +1860,7 @@ def parse_vinted_item_html(html_text: str, vinted_id: str = "") -> dict[str, Any
 def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
     """
     Enriquece um candidato prestes a ser auditado pela IA com:
-    - Múltiplas fotografias do anúncio (foto 1, 2, 3 e última foto, até MAX_AUDIT_PHOTOS)
+    - Múltiplas fotografias do anúncio (até MAX_AUDIT_PHOTOS: 2 primeiras + últimas/fita métrica)
     - Descrição completa do vendedor (sem truncar)
     Usa pedido direto ($0 via curl_cffi) e só usa proxies gratuitos se ENRICH_ITEM_VIA_PROXY=true.
     Em caso de falha, mantém intacta a foto de capa já recolhida (fallback seguro).
@@ -2265,12 +2273,6 @@ def call_openrouter_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple
 def build_item_audit_prompt(watch: dict[str, Any], item: dict[str, Any], num_photos: int) -> str:
     price = float(item["price"])
     landed = calculate_landed_cost(price)
-    ref = float(watch.get("market_ref_price") or 0)
-    ref_line = (
-        f"~{ref:.2f} € (valida também face ao preço real de retalho em campanha na Amazon.es / About You)"
-        if ref > 0
-        else "(não definido — valida face ao preço real de retalho em campanha)"
-    )
     desc_text = (item.get("description") or "").strip() or "(sem descrição disponível no anúncio)"
     total_found = int(item.get("total_photos_found") or num_photos)
     if total_found > num_photos and num_photos >= 3:
@@ -2294,12 +2296,12 @@ def build_item_audit_prompt(watch: dict[str, Any], item: dict[str, Any], num_pho
         f"- Estado declarado: {item.get('condition') or '(não indicado)'}\n"
         f"- Preço anunciado: {price:.2f} €\n"
         f"- Preço total estimado à porta (c/ proteção + portes): ~{landed:.2f} €\n"
-        f"- Preço de referência: {ref_line}\n"
         f"- Fotos enviadas: {photos_detail}\n"
         f"- Descrição completa do vendedor:\n{desc_text}\n\n"
-        "Antes de pontuar, verifica nas fotos enviadas: (1) quantas fotos REAIS e completas da peça inteira existem (ignorando IA/Virtual Try-On), "
-        "(2) se existe fita métrica e o valor exato onde o tecido termina, e (3) desgaste/esbranquiçamento em golas/costuras escuras, danos na malha ou encolhimento. "
-        "Devolve apenas o JSON obrigatório."
+        "Antes de pontuar, verifica nas fotos enviadas: (1) se existe pelo menos 1 foto REAL e COMPLETA da peça totalmente aberta/estendida ou em cabide (ignorando IA e rejeitando peças apenas dobradas), "
+        "(2) se as etiquetas de tamanho e composição são realmente legíveis (nunca assumas texto desfocado ou ausente), "
+        "(3) fita métrica onde o tecido termina, corte boxy/encolhido e desgaste em golas/costuras escuras, e "
+        "(4) os tetos rígidos de preço total à porta face ao material real. Devolve apenas o JSON obrigatório."
     )
 
 
