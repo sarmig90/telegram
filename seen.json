@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289537",
     "bilbiamtengarsada/289538",
     "descontosAinanas/183268",
     "descontosAinanas/183269",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/290206",
     "bilbiamtengarsada/290207",
     "descontosAinanas/183736",
-    "descontosAinanas/183737"
+    "descontosAinanas/183737",
+    "descontosAinanas/183738"
   ],
   "alerted_items": {
     "asin:B01N25I1M2": {
@@ -5313,31 +5313,13 @@
     "asin:B0FDWW1SC3": {
       "ts": 1797817269,
       "price": 9.66
+    },
+    "asin:B0H9SRVM1S": {
+      "ts": 1797835552,
+      "price": 23.28
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "colorbaby",
-        "kuromi",
-        "peluche",
-        "kawaii",
-        "30",
-        "cm",
-        "sanrio",
-        "oficial",
-        "material",
-        "macio",
-        "bandito",
-        "cor-de-rosa"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 10.16,
-      "ts": 1797761515.3472507,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306282"
-    },
     {
       "tokens": [
         "beurer",
@@ -15142,6 +15124,27 @@
       "ts": 1797817269.7136085,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183736"
+    },
+    {
+      "tokens": [
+        "conjunto",
+        "23",
+        "utensilios",
+        "cozinha",
+        "cecotec",
+        "pop",
+        "stone",
+        "cabecas",
+        "flexiveis",
+        "resistentes",
+        "ao"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 23.28,
+      "ts": 1797835552.263282,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183738"
     }
   ],
   "pending_verify": {},
@@ -18712,7 +18715,7 @@
       "2026-12-18": 45,
       "2026-12-19": 45,
       "2026-12-20": 45,
-      "2026-12-21": 12
+      "2026-12-21": 13
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -18726,7 +18729,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 89
+      "2026-12-21": 91
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -29573,24 +29576,18 @@
         "p": 9.66,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0H9SRVM1S": [
+      {
+        "ts": 1797835552,
+        "p": 23.28,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797813680,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290173",
-      "produto": "Orbegozo MQ 4510 Mata-insetos elétrico 10W",
-      "promo": 15.93,
-      "market": 18.79,
-      "disc": 15,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço promocional de 15,93€ representa um desconto real de cerca de 16% face à média de mercado (aprox. 18,75€), não atingindo o limiar de 20% necessário par…",
-      "url": "https://www.amazon.es/dp/B0FQV9RPGY"
-    },
     {
       "ts": 1797813986,
       "channel": "Dezcontos.pt",
@@ -29772,6 +29769,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real face à mediana dos retalhistas independentes PT é de apenas ~4% (€31,24 vs €40,66), muito abaixo do limiar de 35%. A oferta é acessível mas não…",
       "url": "https://www.amazon.es/dp/B0GNVGXK5F"
+    },
+    {
+      "ts": 1797835552,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183738",
+      "produto": "Cecotec POP Stone, conjunto de 23 utensílios de cozinha",
+      "promo": 23.28,
+      "market": 22.9,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional na Amazon (23,28€) é superior ao preço de venda habitual no site oficial da marca (22,90€), não existindo qualquer desconto real face ao me…",
+      "url": "https://www.amazon.es/dp/B0H9SRVM1S"
     }
   ],
   "stage1_usage": {
@@ -30370,13 +30380,14 @@
       1797816688.6242754,
       1797816698.8303788,
       1797817258.0078065,
-      1797817269.713561
+      1797817269.713561,
+      1797835552.2632284
     ],
     "gemma-4-31b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797816365,
+      "ts": 1797835549,
       "reason": "erro 432"
     }
   },
@@ -30455,8 +30466,8 @@
         "published": 33
       },
       "2026-12-21": {
-        "seen": 3,
-        "evaluated": 1
+        "seen": 4,
+        "evaluated": 2
       }
     },
     "chollometro": {
