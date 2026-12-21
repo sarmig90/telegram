@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183274",
-    "bilbiamtengarsada/289541",
     "chollometro/90885",
     "descontosAinanas/183275",
     "descontosAinanas/183276",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/183741",
     "descontosAinanas/183742",
     "descontosAinanas/183743",
-    "chollometro/90963"
+    "chollometro/90963",
+    "descontosAinanas/183744",
+    "descontosAinanas/183745"
   ],
   "alerted_items": {
     "asin:B0DSW67NJ4": {
@@ -3393,8 +3393,8 @@
       "ts": 1797764178
     },
     "asin:B0BRT7L96H": {
-      "ts": 1797764192,
-      "price": 15.93
+      "ts": 1797841250,
+      "price": 14.18
     },
     "asin:B095HY4BKM": {
       "ts": 1797764205,
@@ -5272,24 +5272,6 @@
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "marvel",
-        "studios",
-        "avengers",
-        "doomsday",
-        "movie",
-        "teaser",
-        "poster",
-        "t-shirt"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 14.62,
-      "ts": 1797761574.9333916,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306286"
-    },
     {
       "tokens": [
         "konix",
@@ -15094,6 +15076,25 @@
       "ts": 1797840366.279613,
       "channel": "Chollometro",
       "post_id": "chollometro/90963"
+    },
+    {
+      "tokens": [
+        "pack",
+        "construcao",
+        "rubble",
+        "crew",
+        "elementos",
+        "oficina",
+        "figura",
+        "molde",
+        "ferramentas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.18,
+      "ts": 1797841250.9496686,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183745"
     }
   ],
   "pending_verify": {},
@@ -18516,7 +18517,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 94
+      "2026-12-21": 95
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26292,6 +26293,11 @@
         "ts": 1797764192,
         "p": 15.93,
         "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1797841250,
+        "p": 14.18,
+        "ch": "Descontos AINANAS"
       }
     ],
     "asin:B095HY4BKM": [
@@ -29369,19 +29375,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1797814567,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290183",
-      "produto": "Hot Wheels Pack de 15 veículos (3 packs de 5 unidades)",
-      "promo": 25.4,
-      "market": 24.99,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço de 25,40€ por 15 carros representa um custo unitário de 1,69€, significativamente inferior aos 2,50€ por unidade praticados no mercado nacional (Contin…",
-      "url": "https://www.amazon.es/dp/B0D6X8366C"
-    },
-    {
       "ts": 1797814874,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290184",
@@ -29562,11 +29555,25 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 30.33€ compara favoravelmente com a mediana de mercado de 47.98€, representando um desconto real de 37% face aos retalhistas independent…",
       "url": "https://www.amazon.es/dp/B000WCFZN8"
+    },
+    {
+      "ts": 1797841250,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183745",
+      "produto": "Spin Master, Rubble & Crew Pack de Construção com Oficina e Areia Kinetic Sand",
+      "promo": 14.18,
+      "market": 15.93,
+      "disc": 11,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O desconto de 11% face ao preço anterior é reduzido e não existem pelo menos duas fontes independentes na evidência para confirmar o preço de mercado.",
+      "url": "https://www.amazon.es/dp/B0BRT7L96H"
     }
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
-      1797840366.2795727
+      1797840366.2795727,
+      1797841250.9496262
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": []
@@ -29652,8 +29659,8 @@
         "published": 33
       },
       "2026-12-21": {
-        "seen": 9,
-        "evaluated": 3
+        "seen": 11,
+        "evaluated": 4
       }
     },
     "chollometro": {
