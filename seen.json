@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183431",
     "portugalgeek/305959",
     "portugalgeek/305960",
     "portugalgeek/305961",
@@ -2005,7 +2004,8 @@
     "portugalgeek/306581",
     "portugalgeek/306582",
     "descontosAinanas/183947",
-    "chollometro/90999"
+    "chollometro/90999",
+    "bilbiamtengarsada/290493"
   ],
   "alerted_items": {
     "asin:B07RB5TJ82": {
@@ -2545,14 +2545,6 @@
     "asin:B0BZ4SCSLW": {
       "ts": 1797866022,
       "price": 1.92
-    },
-    "asin:B08F2NJYRQ": {
-      "ts": 1797807052,
-      "price": 11.78
-    },
-    "asin:B0DFRSW6NT": {
-      "ts": 1797807064,
-      "price": 34.98
     },
     "asin:B07RB5TJ82": {
       "ts": 1797807356,
@@ -4558,43 +4550,13 @@
     "url:portugalgeek.com/ZEFy11": {
       "ts": 1797892854,
       "price": 56.91
+    },
+    "asin:B0HLQ4XX6Q": {
+      "ts": 1797893748,
+      "price": 14.57
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "play-doh",
-        "f1259",
-        "dentista",
-        "brincalhao",
-        "conjunto",
-        "boioes",
-        "plasticina"
-      ],
-      "codes": [
-        "f1259"
-      ],
-      "strong_codes": [
-        "f1259"
-      ],
-      "price": 11.78,
-      "ts": 1797807052.0873506,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290119"
-    },
-    {
-      "tokens": [
-        "disponivel",
-        "alguns",
-        "tamanhos"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 34.98,
-      "ts": 1797807064.1715722,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290120"
-    },
     {
       "tokens": [
         "ufesa",
@@ -14151,6 +14113,22 @@
       "ts": 1797892854.7604797,
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/306581"
+    },
+    {
+      "tokens": [
+        "alpro",
+        "caramel",
+        "barista",
+        "bebida",
+        "aveia",
+        "caramelo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.57,
+      "ts": 1797893748.9779701,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290493"
     }
   ],
   "pending_verify": {},
@@ -14299,7 +14277,8 @@
       1797890541.84151,
       1797891702.6481733,
       1797892006.4352841,
-      1797892858.4784784
+      1797892858.4784784,
+      1797893752.9589045
     ],
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": [],
@@ -17103,7 +17082,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 795
+      "2026-12-21": 797
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27886,24 +27865,18 @@
         "p": 56.91,
         "ch": "PortugalGeek"
       }
+    ],
+    "asin:B0HLQ4XX6Q": [
+      {
+        "ts": 1797893748,
+        "p": 14.57,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797889036,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290480",
-      "produto": "Krups Nescafé Dolce Gusto Piccolo XS (1 unidade)",
-      "promo": 39.64,
-      "market": 42.49,
-      "disc": 7,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço da Amazon está alinhado com a média do mercado português, não representando um desconto significativo face a outras lojas nacionais onde o produto se e…",
-      "url": "https://www.amazon.es/dp/B08HSJY2JT"
-    },
     {
       "ts": 1797889280,
       "channel": "Dezcontos.pt",
@@ -28085,6 +28058,19 @@
       "stage": "2.ª auditoria",
       "reason": "Com apenas 1 fonte independente válida (81,32 €), o desconto real é ~30%, abaixo do limiar de 35% exigido. A alegação de 'mínimo histórico' não é verificável s…",
       "url": "https://portugalgeek.com/ZEFy11"
+    },
+    {
+      "ts": 1797893758,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290493",
+      "produto": "Alpro Barista Bebida de Aveia e Soja com Caramelo, Pack 8 x 1 L",
+      "promo": 14.57,
+      "market": 21.52,
+      "disc": 32,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "Preço de 14,57€ para 8×1L representa 32% de desconto face à mediana de retalhistas PT/ES (21,52€). Desconto abaixo do limiar de 35% e sem comprovação de mínimo…",
+      "url": "https://www.amazon.es/dp/B0HLQ4XX6Q"
     }
   ],
   "stage1_usage": {
@@ -28493,7 +28479,8 @@
       1797891945.793661,
       1797891958.7409978,
       1797892001.00581,
-      1797892854.76043
+      1797892854.76043,
+      1797893748.9779227
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -28547,8 +28534,8 @@
         "published": 51
       },
       "2026-12-21": {
-        "seen": 340,
-        "evaluated": 302,
+        "seen": 341,
+        "evaluated": 303,
         "published": 92
       }
     },
