@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/305872",
-    "portugalgeek/305873",
-    "portugalgeek/305874",
     "portugalgeek/305875",
     "portugalgeek/305876",
     "portugalgeek/305877",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/183845",
     "descontosAinanas/183846",
     "descontosAinanas/183847",
-    "chollometro/90980"
+    "chollometro/90980",
+    "descontosAinanas/183848",
+    "descontosAinanas/183849",
+    "descontosAinanas/183850"
   ],
   "alerted_items": {
     "asin:B0FLDQGH39": {
@@ -2593,21 +2593,6 @@
     "asin:B0BZS7CRQ8": {
       "ts": 1797794666,
       "price": 28.87
-    },
-    "asin:B0F99JK86B": {
-      "ts": 1797779767,
-      "price": 23.37
-    },
-    "asin:B089VLMNKN": {
-      "ts": 1797779792,
-      "price": 12.3
-    },
-    "asin:B0D7XWPZ2Y": {
-      "ts": 1797780048
-    },
-    "asin:B0FLDQGH39": {
-      "ts": 1797780053,
-      "price": 128.07
     },
     "asin:B0DWXG97P3": {
       "ts": 1797780067,
@@ -5127,34 +5112,13 @@
     "url:amazon.es/amazonprime": {
       "ts": 1797866051,
       "price": 35.48
+    },
+    "asin:B0DW4DVZKZ": {
+      "ts": 1797866505,
+      "price": 21.34
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "tablet",
-        "android",
-        "15",
-        "25.4",
-        "cm",
-        "gemini",
-        "ai",
-        "30",
-        "gb",
-        "ram",
-        "expansivel"
-      ],
-      "codes": [
-        "25.4"
-      ],
-      "strong_codes": [
-        "25.4"
-      ],
-      "price": 101.65,
-      "ts": 1797785549.83614,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306416"
-    },
     {
       "tokens": [
         "harry",
@@ -15017,6 +14981,26 @@
       "ts": 1797866051.2091317,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183845"
+    },
+    {
+      "tokens": [
+        "peluche",
+        "musical",
+        "fisher-price",
+        "movimento",
+        "respiratorio",
+        "ritmico",
+        "luzes",
+        "suaves",
+        "30",
+        "min"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 21.34,
+      "ts": 1797866505.606053,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183848"
     }
   ],
   "pending_verify": {},
@@ -18120,7 +18104,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 525
+      "2026-12-21": 526
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -18157,7 +18141,7 @@
       "2026-12-18": 364,
       "2026-12-19": 539,
       "2026-12-20": 526,
-      "2026-12-21": 249
+      "2026-12-21": 251
     },
     "vinted": {
       "2026-12-13": 6,
@@ -28918,24 +28902,18 @@
         "p": 35.48,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DW4DVZKZ": [
+      {
+        "ts": 1797866505,
+        "p": 21.34,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797864066,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290357",
-      "produto": "Motorola Moto g86 5G 8 GB / 256 GB",
-      "promo": 222.62,
-      "market": 246.75,
-      "disc": 10,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 222,62 € fica abaixo da média de mercado nas lojas independentes (cerca de 246,75 €), representando um desconto real de aproximadamente…",
-      "url": "https://www.amazon.es/dp/B0GPXHSCPH"
-    },
     {
       "ts": 1797864665,
       "channel": "Dezcontos.pt",
@@ -29117,6 +29095,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Não existem pelo menos dois retalhistas independentes válidos na evidência web para o mesmo modelo exato, nem histórico de preço verificado.",
       "url": "https://www.amazon.es/amazonprime?linkCode=sl2&tag=a1n4n45tv-21&linkId=6f3bdf0341ea4307662931d3139ba78a&ref_=as_li_ss_tl&ascsubtag=srctok-7bfc5b2d6ca52862&btn_type=ss&btn_ref=srctok-7bfc5b2d6ca52862"
+    },
+    {
+      "ts": 1797866505,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183848",
+      "produto": "Fisher-Price Peluche musical com movimento respiratório",
+      "promo": 21.34,
+      "market": 43.7,
+      "disc": 51,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto aparente de 51% face ao preço riscado, mas a evidência web não dispõe de fontes independentes suficientes para confirmar o preço…",
+      "url": "https://www.amazon.es/dp/B0DW4DVZKZ"
     }
   ],
   "stage1_usage": {
@@ -29359,7 +29350,8 @@
       1797865768.1001554,
       1797865806.7203453,
       1797866006.9138193,
-      1797866051.2090893
+      1797866051.2090893,
+      1797866505.6060088
     ],
     "gemini-3.1-flash-lite": [
       1797846688.0649397,
@@ -29384,7 +29376,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797866014,
+      "ts": 1797866484,
       "reason": "erro 432"
     }
   },
@@ -29463,8 +29455,8 @@
         "published": 33
       },
       "2026-12-21": {
-        "seen": 111,
-        "evaluated": 33,
+        "seen": 114,
+        "evaluated": 34,
         "published": 1
       }
     },
