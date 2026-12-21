@@ -5684,3 +5684,40 @@
 20:01:15 | INFO | [Descontos AINANAS] Sem novas publicações.
 20:01:15 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 20:01:15 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-21 20:05:59 WET (#50887574268) =====
+20:05:59 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:06:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290443 (ASIN=B08KHLPFTN, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:06:15 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [335/900 hoje, 3528 mês]
+20:06:15 | INFO | Pesquisa web [tinysearch] 'FLAMIGNI Gran Gianduia Panettone artesanal recheado com creme de gianduia preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [690 hoje, 8227 mês]
+20:06:16 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+20:06:16 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+20:06:19 | WARNING | Erro na pesquisa ddgs (FLAMIGNI Gran Gianduia Panettone artesanal recheado com creme de gianduia preço Portugal Espanha): No results found.
+20:06:19 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+20:06:22 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (30.86 EUR vs mediana 45.0 EUR, -31%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:06:23 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290444 (ASIN=B0CZ5PBKVG, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:06:27 | INFO | Pesquisa web [tinysearch] 'NYX Professional Makeup Buttermelt Colorete semi-mate tom Butta With Time preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [691 hoje, 8228 mês]
+20:06:34 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.24 EUR vs mediana 10.95 EUR, -43%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:06:35 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290445 (ASIN=B088RFT2RJ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:06:38 | INFO | Pesquisa web [tinysearch] 'no 35 PUMA Wired Run PS Sapatilhas casuais para crianças preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [692 hoje, 8229 mês]
+20:06:55 | INFO | TinyFetch: 1/3 URL(s) lidos -> 0 preço(s) extraído(s) [336/900 hoje, 3529 mês]
+20:06:55 | INFO | Pesquisa web [ddgs] 'no 35 PUMA Wired Run PS Sapatilhas casuais para crianças preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [113 hoje, 1240 mês]
+20:07:02 | WARNING | API Gemini indisponível (503 em 1.4s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+20:07:11 | WARNING | Modelo gemini-3.1-flash-lite indisponível (503 após 1.4s) na Etapa 1 — failover imediato no pool.
+20:07:13 | WARNING | API Gemini indisponível (503 em 1.7s) em gemma-4-31b-it. Nova tentativa em 8s...
+20:07:38 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 17.4s) na Etapa 1 — failover imediato no pool.
+20:08:23 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.5s) na Etapa 1 — failover imediato no pool.
+20:08:23 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+20:08:29 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [337/900 hoje, 3530 mês]
+20:08:29 | INFO | Reforço 2.ª auditoria [tinysearch] 'Flamigni Panettone Gran Gianduia 950 g preço Portugal Espanha' -> 2 resultado(s) (1 com preço, 1 indep., 0 hist.) [693 hoje, 8230 mês]
+20:08:31 | INFO | Pesquisa reviews [tinysearch] 'Flamigni Panettone Gran Gianduia review pros cons problemas' -> 10 resultado(s) [694 hoje, 8231 mês]
+20:08:33 | INFO | Pesquisa reviews [tinysearch] 'NYX Professional Makeup Buttermelt Blush, tom 07 Butta review pros cons problemas' -> 10 resultado(s) [695 hoje, 8232 mês]
+20:08:33 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:08:33 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:08:33 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:08:33 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:08:33 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+20:08:34 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+20:08:34 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+20:08:54 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Flamigni Gran Gianduia Panettone artesanal recheado, 950 g — O desconto real face à mediana (36,80 €) é de apenas 16% e face ao melhor preço externo (33,12 €) é de 7%. Não atinge o limiar mínimo de 20% exigido, pelo que a alegação de 'preço mínimo histórico' não se sustenta com as evidências disponíveis.
+20:08:57 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (61/200 hoje)): NYX Professional Makeup Buttermelt Blush, tom 07 Butta With Time, 5 g (-47% / 5.56 EUR)
