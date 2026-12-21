@@ -5037,3 +5037,36 @@
 18:16:21 | WARNING | API Gemini indisponível (503 em 0.5s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 18:17:14 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.6s) na Etapa 1 — failover imediato no pool.
 18:17:14 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-21 18:20:48 WET (#50868019602) =====
+18:20:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:20:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290414 (ASIN=B0DPHFYNY4, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+18:20:49 | INFO | Pesquisa web [tinysearch] 'KOORUI G2711V Monitor gaming IPS Full HD de 27 polegadas preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [602 hoje, 8139 mês]
+18:20:49 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:20:49 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:20:52 | INFO | Pesquisa web [ddgs] 'KOORUI G2711V Monitor gaming IPS Full HD de 27 polegadas preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [93 hoje, 1220 mês]
+18:20:56 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.walmart.com/ip/KOORUI-27-FHD-1080P-Gaming-Monitor-Black-N01/5213812734 -> https://www.walmart.com/blocked?url=L2lwL0tPT1JVSS0yNy1GSEQtMTA4MFAtR2FtaW5nLU1vbml0b3ItQmxhY2stTjAxLzUyMTM4MTI3MzQ=&uuid=43696719-fd6b-11f1-aa24-f0cd803b55e3&vid=&g=b
+18:21:18 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+18:21:18 | INFO | Pesquisa web [ddgs] 'KOORUI G2711V Monitor gaming IPS preço' -> 5 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [94 hoje, 1221 mês]
+18:21:18 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+18:21:23 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0DPHFYNY4 camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (1 histórico, 0 retalhistas) [603 hoje, 8140 mês]
+18:21:59 | INFO | Amazon EU [B0DPHFYNY4]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 91.48 € [289/900 hoje, 3482 mês]
+18:21:59 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Monitor Gaming KOORUI G2711V 27" IPS 180Hz — O preço atual de 91,48€ representa um desconto de 19% face à média de 90 dias, não atingindo o limiar de 20% necessário para ser considerado imperdível segundo os critérios estabelecidos. [Bloqueado Python: mediana real 113.44 EUR -> -19%]
+18:21:59 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:21:59 | INFO | [PortugalGeek] Sem novas publicações.
+18:22:00 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:22:00 | INFO | [Descontos AINANAS] Ignorado (marca exclusiva Amazon sem sinal forte): descontosAinanas/183879
+18:22:01 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FB3XFSTF): descontosAinanas/183880
+18:22:02 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183881 (ASIN=B0FT35CFGQ, modelo=gemini-3.1-flash-lite)...
+18:22:07 | INFO | Pesquisa web [tinysearch] 'Boina clássica para mulher preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [604 hoje, 8141 mês]
+18:22:14 | WARNING | API Gemini indisponível (503 em 1.4s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+18:22:23 | WARNING | Modelo gemini-3.1-flash-lite indisponível (503 após 0.7s) na Etapa 1 — failover imediato no pool.
+18:22:25 | WARNING | API Gemini indisponível (503 em 1.5s) em gemma-4-31b-it. Nova tentativa em 8s...
+18:22:33 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 0.8s) na Etapa 1 — failover imediato no pool.
+18:23:17 | INFO | [Descontos AINANAS] Rejeitado (gemma-4-26b-a4b-it | baixa): Boina clássica para mulher (genérica) — Não foi possível encontrar o mesmo modelo ou marca em retalhistas independentes; os preços externos referem-se a produtos de marcas e materiais distintos (linho, lã, design específico), impossibilitando a comparação direta.
+18:23:18 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:23:19 | INFO | [Chollometro] A avaliar chollometro/90988 (ASIN=-, modelo=gemma-4-26b-a4b-it)...
+18:23:20 | INFO | Pesquisa web [tinysearch] 'Dron FPV con 2 cámaras 4K preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [605 hoje, 8142 mês]
+18:23:36 | WARNING | API Gemini indisponível (503 em 0.9s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+18:24:28 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.6s) na Etapa 1 — failover imediato no pool.
+18:24:28 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
