@@ -170,47 +170,47 @@
       "apify_cu_start": 0.0,
       "scripts": {
         "vinted_deals": {
-          "runs": 16,
-          "direct_ok": 36,
+          "runs": 17,
+          "direct_ok": 40,
           "direct_fail": 0,
-          "direct_items": 1728,
+          "direct_items": 1920,
           "proxy_ok": 10,
           "proxy_fail": 0,
           "proxy_items": 480,
           "apify_calls": 2,
           "apify_items": 40,
-          "ai_calls": 225,
-          "ai_429": 1
+          "ai_calls": 244,
+          "ai_429": 2
         }
       },
       "providers": {
         "gemini": {
-          "calls": 215,
-          "ok": 140,
-          "err_429": 1,
-          "err_other": 74,
-          "tokens": 1071989,
+          "calls": 232,
+          "ok": 150,
+          "err_429": 2,
+          "err_other": 80,
+          "tokens": 1166339,
           "models": {
             "gemini-3.5-flash-lite": {
-              "calls": 149,
-              "ok": 108,
-              "err_429": 1,
-              "tokens": 840487
+              "calls": 158,
+              "ok": 116,
+              "err_429": 2,
+              "tokens": 911583
             },
             "gemini-3.1-flash-lite": {
-              "calls": 42,
-              "ok": 30,
+              "calls": 46,
+              "ok": 32,
               "err_429": 0,
-              "tokens": 217787
+              "tokens": 241041
             },
             "gemini-2.5-flash-lite": {
-              "calls": 12,
+              "calls": 14,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
             },
             "gemini-3.1-flash-lite-preview": {
-              "calls": 12,
+              "calls": 14,
               "ok": 2,
               "err_429": 0,
               "tokens": 13715
@@ -218,14 +218,14 @@
           }
         },
         "openrouter": {
-          "calls": 10,
+          "calls": 12,
           "ok": 0,
           "err_429": 0,
-          "err_other": 10,
+          "err_other": 12,
           "tokens": 0,
           "models": {
             "openrouter/free": {
-              "calls": 10,
+              "calls": 12,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
