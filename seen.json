@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183408",
     "descontosAinanas/183409",
     "descontosAinanas/183410",
     "descontosAinanas/183411",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/290484",
     "bilbiamtengarsada/290485",
     "bilbiamtengarsada/290486",
-    "chollometro/90997"
+    "chollometro/90997",
+    "descontosAinanas/183933"
   ],
   "alerted_items": {
     "asin:B08TJ1Z1NP": {
@@ -4554,6 +4554,10 @@
     "asin:B0FKNG257B": {
       "ts": 1797889425,
       "price": 18.19
+    },
+    "asin:B0G3X79XFL": {
+      "ts": 1797889853,
+      "price": 32.52
     }
   },
   "evaluated_fingerprints": [
@@ -14133,6 +14137,27 @@
       "ts": 1797889425.2827377,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290486"
+    },
+    {
+      "tokens": [
+        "boneca",
+        "monster",
+        "high",
+        "wednesday",
+        "addams",
+        "colecao",
+        "vestido",
+        "preto",
+        "meias",
+        "condizer",
+        "maozinha"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 32.52,
+      "ts": 1797889853.8054073,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183933"
     }
   ],
   "pending_verify": {},
@@ -14276,7 +14301,8 @@
       1797888381.7426786,
       1797888730.2458398,
       1797889324.062501,
-      1797889428.5286307
+      1797889428.5286307,
+      1797889857.0533836
     ],
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": [],
@@ -17085,7 +17111,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 780
+      "2026-12-21": 782
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27868,24 +27894,18 @@
         "p": 18.19,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0G3X79XFL": [
+      {
+        "ts": 1797889853,
+        "p": 32.52,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797887774,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290468",
-      "produto": "Capslpad Tapete redondo de pelo comprido, 120 cm",
-      "promo": 16.46,
-      "market": 16.46,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Não existem dados de mercado independentes para validar o preço habitual ou o histórico deste produto genérico. A ausência de concorrência comparável impede a…",
-      "url": "https://www.amazon.es/dp/B0H8MXSLBR"
-    },
     {
       "ts": 1797887790,
       "channel": "Descontos AINANAS",
@@ -28067,6 +28087,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado: não foi possível encontrar nenhum retalhista independente que venda o irrigador BarberBoss específico na evidência de pesquisa, pelo que não é possí…",
       "url": "https://www.amazon.es/dp/B0FKNG257B"
+    },
+    {
+      "ts": 1797889871,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183933",
+      "produto": "Mattel Monster High x Wednesday Addams Boneca JNJ91 (1 unidade)",
+      "promo": 32.52,
+      "market": 44.99,
+      "disc": 28,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Com apenas 1 retalhista independente válido (juguetilandia.pt a 44,99 EUR), o desconto real é de 28%, abaixo do limiar de 35% exigido. A segunda fonte (peluche…",
+      "url": "https://www.amazon.es/dp/B0G3X79XFL"
     }
   ],
   "stage1_usage": {
@@ -28465,7 +28498,8 @@
       1797889276.4937449,
       1797889291.4412181,
       1797889314.7154934,
-      1797889425.2826908
+      1797889425.2826908,
+      1797889853.805347
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -28556,8 +28590,8 @@
         "published": 33
       },
       "2026-12-21": {
-        "seen": 195,
-        "evaluated": 61,
+        "seen": 196,
+        "evaluated": 62,
         "published": 8
       }
     },
