@@ -401,3 +401,30 @@
 01:02:50 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 01:03:06 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Mattel Barbie Family & Friends Malibu (Boneca e acessórios), 1 unidade — Rejeitado: desconto real de ~32% face à mediana (24,99 €) não atinge o limiar de 35%. Além disso, o Idealo.es regista o mesmo produto a 16,77 €, abaixo do preço promocional de 17,07 €, o que desmente o alegado preço mínimo histórico.
 01:03:09 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (13/200 hoje)): Severin KP 1092, Placa elétrica portátil 1 queimador 1500W, 1 unidade (-29% / 8.75 EUR)
+
+===== RUN 2026-12-21 01:05:34 WET (#50705107446) =====
+01:05:34 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+01:05:34 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290188 (ASIN=B0FPGS2V3G, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+01:05:38 | INFO | Pesquisa web [tinysearch] 'Stanley 1913 Quencher H2.0 FlowState Copo térmico de 1 18 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [58 hoje, 7595 mês]
+01:05:40 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (33.23 EUR vs mediana 55.43 EUR, -40%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+01:05:40 | INFO | [Dezcontos.pt] Ignorado (filtro local): bilbiamtengarsada/290189
+01:05:41 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290190 (ASIN=B0FGFM181Q, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+01:05:48 | INFO | Pesquisa web [tinysearch] 'Barbie Cutie Reveal Cuddly Boneca com disfarce de cordeiro cor-de-rosa preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [59 hoje, 7596 mês]
+01:05:55 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (18.29 EUR vs mediana 27.99 EUR, -35%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+01:05:56 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+01:05:56 | INFO | [PortugalGeek] Sem novas publicações.
+01:05:56 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+01:05:56 | INFO | [Descontos AINANAS] Sem novas publicações.
+01:05:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+01:05:56 | INFO | [Chollometro] Sem novas publicações.
+01:05:59 | INFO | Pesquisa reviews [tinysearch] 'Stanley 1913 Quencher H2.0 FlowState 1 review pros cons problemas' -> 10 resultado(s) [60 hoje, 7597 mês]
+01:06:01 | INFO | Pesquisa reviews [tinysearch] 'Barbie Cutie Reveal Cuddly (Cordeiro Rosa review pros cons problemas' -> 9 resultado(s) [61 hoje, 7598 mês]
+01:06:01 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+01:06:01 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+01:06:01 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+01:06:01 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+01:06:01 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+01:06:01 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+01:06:01 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+01:06:11 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (14/200 hoje)): Stanley 1913 Quencher H2.0 FlowState Tumbler 1,18 L (-40% / 21.77 EUR)
+01:06:11 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Barbie Cutie Reveal Cuddly (Cordeiro Rosa), 1 unidade — Apenas 1 retalhista independente válido encontrado para o modelo exato (hipermercado.pt, €24,84). As restantes referências são variantes diferentes da linha Cutie Reveal. Com menos de 2 fontes independentes, não é possível confirmar o desconto real nem o preço promocional de €18,29 — rejeitado por falta de evidência suficiente.
