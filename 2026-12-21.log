@@ -3250,3 +3250,27 @@
 12:32:47 | INFO | [Descontos AINANAS] Sem novas publicações.
 12:32:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:32:48 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-21 12:35:41 WET (#50801871818) =====
+12:35:41 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:35:41 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290308 (ASIN=B0GN3GMWCC, modelo=gemini-3.5-flash-lite)...
+12:35:47 | INFO | Pesquisa web [tinysearch] 'L'OR Espresso Café Sontuoso 50 cápsulas de café x 2 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [391 hoje, 7928 mês]
+12:35:53 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (23.47 EUR vs mediana 32.31 EUR, -27%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:35:54 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:35:54 | INFO | [PortugalGeek] Sem novas publicações.
+12:35:54 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:35:54 | INFO | [Descontos AINANAS] Sem novas publicações.
+12:35:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:35:55 | INFO | [Chollometro] Sem novas publicações.
+12:35:57 | INFO | Pesquisa reviews [tinysearch] 'L'OR Espresso Café Sontuoso review pros cons problemas' -> 9 resultado(s) [392 hoje, 7929 mês]
+12:35:57 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:35:57 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+12:36:42 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+12:36:42 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:36:48 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:36:48 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:37:04 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:37:04 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+12:37:05 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+12:37:05 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+12:37:36 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): L'OR Espresso Café Sontuoso, 2x packs de 50 cápsulas (total 100 cápsulas) — Preço de 23,47€ para 100 cápsulas (0,23€/cápsula) representa 31% de desconto face à mediana de 34,04€ (Alcampo). Não atinge o limiar de 35%, mas o valor por cápsula é imbatível para uma marca premium com reviews excelentes e 1.º lugar em teste comparativo, justificando aprovação. [Bloqueado Python (2.ª auditoria): mediana real 34.04 EUR -> -31%]
