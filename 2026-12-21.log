@@ -5253,3 +5253,26 @@
 18:56:51 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 43.6s) na Etapa 1 — failover imediato no pool.
 18:57:36 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.4s) na Etapa 1 — failover imediato no pool.
 18:57:36 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-21 19:01:31 WET (#50875547440) =====
+19:01:31 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:01:32 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290423 (ASIN=B08HQPX4X6, modelo=gemini-3.1-flash-lite)...
+19:01:43 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [307/900 hoje, 3500 mês]
+19:01:43 | INFO | Pesquisa web [tinysearch] 'Hazet 1979-11 Lanterna LED tipo caneta recarregável por USB-C 180 preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [625 hoje, 8162 mês]
+19:01:49 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (19.11 EUR vs mediana 32.49 EUR, -41%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:01:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290424 (ASIN=B0FPNH326D, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:01:54 | INFO | Pesquisa web [tinysearch] 'Beats Powerbeats Fit Auriculares desportivos sem fios preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [626 hoje, 8163 mês]
+19:02:03 | WARNING | API Gemini indisponível (503 em 4.1s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+19:02:12 | WARNING | Modelo gemini-3.1-flash-lite indisponível (503 após 0.5s) na Etapa 1 — failover imediato no pool.
+19:02:56 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 44.3s) na Etapa 1 — failover imediato no pool.
+19:03:41 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.5s) na Etapa 1 — failover imediato no pool.
+19:03:41 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+19:03:43 | INFO | Pesquisa reviews [tinysearch] 'Hazet 1979-11 Lanterna LED tipo caneta recarregável USB-C review pros cons problemas' -> 5 resultado(s) [627 hoje, 8164 mês]
+19:03:43 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:03:43 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:03:43 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:03:43 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:03:43 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+19:03:44 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+19:03:44 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+19:04:02 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (57/200 hoje)): Hazet 1979-11 Lanterna LED tipo caneta recarregável USB-C (1 unidade) (-41% / 13.38 EUR)
