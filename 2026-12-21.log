@@ -3987,3 +3987,23 @@
 14:41:08 | INFO | [Descontos AINANAS] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306490): descontosAinanas/183820
 14:41:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:41:09 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-21 14:45:49 WET (#50825681905) =====
+14:45:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:45:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290358 (ASIN=B0BNQCPHZ2, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:46:00 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [225/900 hoje, 3418 mês]
+14:46:00 | INFO | Pesquisa web [tinysearch] 'Cofan Yuca Utensílio para cuidados da pele preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [488 hoje, 8025 mês]
+14:46:00 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+14:46:00 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:46:14 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [227/900 hoje, 3420 mês]
+14:46:14 | INFO | Pesquisa web [ddgs] 'Cofan Yuca Utensílio para cuidados da pele preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [58 hoje, 1185 mês]
+14:46:18 | WARNING | Erro na pesquisa ddgs (Cofan Yuca Utensílio para cuidados preço): No results found.
+14:46:18 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+14:46:20 | WARNING | API Gemini indisponível (503 em 1.9s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+14:46:30 | WARNING | Modelo gemini-3.5-flash-lite indisponível (503 após 1.6s) na Etapa 1 — failover imediato no pool.
+14:46:35 | WARNING | API Gemini indisponível (503 em 5.0s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+14:46:50 | WARNING | Modelo gemini-3.1-flash-lite indisponível (503 após 7.0s) na Etapa 1 — failover imediato no pool.
+14:46:53 | WARNING | API Gemini indisponível (503 em 3.2s) em gemma-4-31b-it. Nova tentativa em 8s...
+14:47:02 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 0.9s) na Etapa 1 — failover imediato no pool.
+14:47:12 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 10.0s) na Etapa 1 — failover imediato no pool.
+14:47:12 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
