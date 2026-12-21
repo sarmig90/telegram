@@ -4730,3 +4730,42 @@
 17:06:13 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 17:06:30 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Spin Master, Dora e Botas Best Friends, Pack 1 un. (figuras de ação) — O texto do post refere um jogo de cartas enquanto a Etapa 1 identificou figuras de ação Spin Master — divergência grave no produto. Não há retalhistas independentes com preço verificável para o mesmo modelo/variante, impossibilitando validar qualquer desconto. Rejeitado por falta de fontes e inconsistência de identificação.
 17:06:30 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Huggies Little Movers Tamanho 3, Pack 168 un. (3x56) — O desconto de 32% face a 32,41€ não pode ser validado: não existem retalhistas independentes PT/ES com preço para o mesmo pack de 168 un. Tam. 3 na evidência. As referências encontradas são de mercados estrangeiros (Bélgica/Espanha) com preços e IVA diferentes, não sendo comparáveis diretamente. Rejeitado por falta de fontes de mercado válidas.
+
+===== RUN 2026-12-21 17:10:48 WET (#50854669228) =====
+17:10:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:10:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290394 (ASIN=B0FB3XFSTF, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:10:52 | INFO | Pesquisa web [tinysearch] 'OUTIGO Aparador de relva sem fios com 4 acessórios de preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [569 hoje, 8106 mês]
+17:10:59 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (18.56 EUR vs mediana 45.0 EUR, -59%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:10:59 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290395 (ASIN=B0FF9QYLVW, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:11:04 | INFO | Pesquisa web [tinysearch] 'Thermaltake View 290 TG ARGB Caixa ATX mid tower preta preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [570 hoje, 8107 mês]
+17:11:33 | WARNING | Erro temporário na comparação Amazon EU [B0FF9QYLVW] (The read operation timed out).
+17:11:33 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Thermaltake View 290 TG ARGB Caixa ATX mid tower preta 1x — O preço promocional de 65,73 € é inferior ao praticado pelos restantes retalhistas de mercado (a partir de 72,76 € e com mediana de 86,90 €), garantindo um excelente desconto e um mínimo histórico real. [Bloqueado Python: mediana real 79.83 EUR -> -18%]
+17:11:36 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:11:36 | INFO | [PortugalGeek] Sem novas publicações.
+17:11:38 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:11:38 | INFO | [Descontos AINANAS] Cooldown avaliação levantado por baixa de preço (asin:B0CRHLN7JT: 14.95 -> 0.79 EUR): descontosAinanas/183866
+17:11:38 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183866 (ASIN=B0CRHLN7JT, modelo=gemini-3.5-flash-lite)...
+17:11:42 | INFO | Pesquisa web [tinysearch] 'Pack de 2 champôs 2 em 1 anticaspa Head Shoulders preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [571 hoje, 8108 mês]
+17:11:50 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Head & Shoulders Champô Anticaspa 2 em 1 Classic, Pack de 2x 1L — A oferta apresenta um desconto de 26% face ao preço base da Amazon, mas não existem fontes independentes suficientes na evidência web para confirmar o preço de mercado de forma rigorosa.
+17:11:50 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0CLRRWWN5): descontosAinanas/183867
+17:11:50 | INFO | [Descontos AINANAS] Cooldown avaliação levantado por baixa de preço (asin:B0009OAI8G: 18.03 -> 0.95 EUR): descontosAinanas/183868
+17:11:50 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183868 (ASIN=B0009OAI8G, modelo=gemini-3.5-flash-lite)...
+17:12:15 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+17:12:15 | INFO | Pesquisa web [tinysearch] 'Perfume Elizabeth Taylor White Diamonds para mulher com aroma floral preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [572 hoje, 8109 mês]
+17:12:15 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+17:12:15 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+17:12:19 | WARNING | Erro na pesquisa ddgs (Perfume Elizabeth Taylor White Diamonds para mulher com aroma floral preço Portugal Espanha): No results found.
+17:12:24 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0009OAI8G camelcamelcamel keepa savemoney historico precio amazon.es' -> 5 resultados (0 histórico, 0 retalhistas) [573 hoje, 8110 mês]
+17:12:27 | WARNING | Erro na pesquisa ddgs (B0009OAI8G camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+17:12:36 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Elizabeth Taylor White Diamonds Eau de Toilette 50ml — A evidência web não apresenta preços suficientes em retalhistas independentes para o formato de 50ml, impedindo a validação rigorosa do desconto real perante o mercado.
+17:12:37 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:12:37 | INFO | [Chollometro] Sem novas publicações.
+17:12:40 | INFO | Pesquisa reviews [tinysearch] 'OUTIGO Aparador de relva sem fios com 4 review pros cons problemas' -> 10 resultado(s) [574 hoje, 8111 mês]
+17:12:40 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+17:12:40 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:12:40 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:12:40 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:12:40 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+17:12:41 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+17:12:41 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+17:12:46 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): OUTIGO Aparador de relva sem fios com 4 acessórios de corte e 2 baterias de 21V — Sem qualquer preço de retalhista independente para o mesmo modelo OUTIGO na evidência, é impossível verificar o desconto real nem o preço mínimo histórico alegado. A marca OUTIGO é genérica/desconhecida e não há reviews conclusivas sobre o produto. Rejeitado por falta de fontes de referência válidas.
