@@ -2710,3 +2710,34 @@
 10:55:37 | INFO | [Descontos AINANAS] Sem novas publicações.
 10:55:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 10:55:38 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-21 11:01:14 WET (#50785874161) =====
+11:01:14 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:01:15 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290278 (ASIN=B0HJF5K37H, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:01:33 | INFO | TinyFetch: 2/3 URL(s) lidos -> 2 preço(s) extraído(s) [129/900 hoje, 3322 mês]
+11:01:33 | INFO | Pesquisa web [tinysearch] 'BaByliss Super-X Máquina de barbear de lâmina única para homem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [317 hoje, 7854 mês]
+11:01:36 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (50.73 EUR vs mediana 82.1 EUR, -38%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:01:36 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:01:36 | INFO | [PortugalGeek] Sem novas publicações.
+11:01:37 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:01:37 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183779 (ASIN=B0893RDKXG, modelo=gemini-3.5-flash-lite)...
+11:01:47 | INFO | Pesquisa web [tinysearch] 'Máquina de lavar loiça Samsung de 45 cm para 10 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [318 hoje, 7855 mês]
+11:02:01 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (336.39 EUR vs mediana 577.17 EUR, -42%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:02:01 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0D4VV6KZG): descontosAinanas/183780
+11:02:02 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:02:02 | INFO | [Chollometro] Sem novas publicações.
+11:02:05 | INFO | Pesquisa reviews [tinysearch] 'BaByliss Super-X Metal Machine de Barbear FS996SE review pros cons problemas' -> 10 resultado(s) [319 hoje, 7856 mês]
+11:02:07 | INFO | Pesquisa reviews [tinysearch] 'Samsung Máquina de lavar loiça 45 cm 10 review pros cons problemas' -> 10 resultado(s) [320 hoje, 7857 mês]
+11:02:07 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:02:07 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:02:52 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+11:02:52 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:02:56 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:02:56 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:02:58 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:02:58 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+11:02:59 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+11:02:59 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+11:03:20 | INFO | Amazon EU [B0HJF5K37H]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 50.73 € [132/900 hoje, 3325 mês]
+11:03:23 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (33/200 hoje)): BaByliss Super-X Metal Machine de Barbear FS996SE, 1 un. (-30% / 22.26 EUR)
+11:03:23 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Samsung DW50R4070FS Máquina de Lavar Loiça 45 cm 10 Serviços, 1 un. — A evidência de pesquisa não contém preços de retalhistas independentes para o modelo específico DW50R4070FS; os resultados referem-se a outros modelos Samsung (DW80H73YAFFU1, DW60M6040FS) e lava-loiças de outras marcas. Sem fontes externas válidas, não é possível validar o desconto nem o preço de mercado — rejeitado por falta de evidência.
