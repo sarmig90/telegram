@@ -4418,3 +4418,33 @@
 15:56:08 | INFO | [Descontos AINANAS] Sem novas publicações.
 15:56:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 15:56:09 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-21 16:01:11 WET (#50840712450) =====
+16:01:11 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:01:11 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290378 (ASIN=B0GQ3HSWS5, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:01:14 | INFO | Pesquisa web [tinysearch] 'TREKURE TK60 Arrancador de emergência para automóvel de 7000 A preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [536 hoje, 8073 mês]
+16:01:14 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+16:01:14 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+16:01:18 | INFO | Pesquisa web [ddgs] 'TREKURE TK60 Arrancador de emergência para automóvel de 7000 A preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [80 hoje, 1207 mês]
+16:01:21 | WARNING | Erro na pesquisa ddgs (TREKURE TK60 Arrancador de emergência preço): No results found.
+16:01:21 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+16:01:25 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0GQ3HSWS5 camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (1 histórico, 0 retalhistas) [537 hoje, 8074 mês]
+16:01:27 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (36.58 EUR vs mediana 59.95 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:01:28 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:01:28 | INFO | [PortugalGeek] Sem novas publicações.
+16:01:29 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+16:01:29 | INFO | [Descontos AINANAS] Sem novas publicações.
+16:01:30 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:01:30 | INFO | [Chollometro] Sem novas publicações.
+16:01:35 | INFO | Reforço 2.ª auditoria [tinysearch] 'TREKURE TK60 Arrancador de emergência para automóvel 7000 A preço Portugal Espanha' -> 3 resultado(s) (1 com preço, 0 indep., 0 hist.) [538 hoje, 8075 mês]
+16:01:40 | INFO | Pesquisa reviews [tinysearch] 'TREKURE TK60 Arrancador de emergência para automóvel 7000 review pros cons problemas' -> 7 resultado(s) [539 hoje, 8076 mês]
+16:01:40 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+16:01:40 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+16:01:40 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:01:40 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:01:40 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+16:01:40 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+16:01:40 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+16:02:15 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+16:02:15 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+16:02:17 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): TREKURE TK60 Arrancador de emergência 7000 A (1 unidade) — Rejeitado por falta de fontes independentes suficientes: a evidência contém apenas preços de lojas Amazon (es e nl) e um agregador de promoções (Chollometro), sem retalhistas independentes válidos para validar o desconto de 39% contra o preço de mercado real.
