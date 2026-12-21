@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183273",
     "descontosAinanas/183274",
     "bilbiamtengarsada/289541",
     "chollometro/90885",
@@ -2005,7 +2004,8 @@
     "chollometro/90962",
     "descontosAinanas/183741",
     "descontosAinanas/183742",
-    "descontosAinanas/183743"
+    "descontosAinanas/183743",
+    "chollometro/90963"
   ],
   "alerted_items": {
     "asin:B09BD6XQTV": {
@@ -2689,14 +2689,6 @@
     "asin:B000NRVG26": {
       "ts": 1797778546,
       "price": 12.73
-    },
-    "asin:B08P279Z6R": {
-      "ts": 1797753691,
-      "price": 27.52
-    },
-    "asin:B0D8V4K6TD": {
-      "ts": 1797753703,
-      "price": 45.67
     },
     "asin:B09BD6XQTV": {
       "ts": 1797754269,
@@ -5281,33 +5273,13 @@
     "asin:B07ZQL34DH": {
       "ts": 1797839447,
       "price": 10.91
+    },
+    "asin:B000WCFZN8": {
+      "ts": 1797840366,
+      "price": 30.33
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "samsung",
-        "odyssey",
-        "g3",
-        "ecra",
-        "pc",
-        "27",
-        "polegadas",
-        "165",
-        "hz",
-        "ms",
-        "mprt",
-        "painel"
-      ],
-      "codes": [
-        "165"
-      ],
-      "strong_codes": [],
-      "price": 147.06,
-      "ts": 1797761554.8984854,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306285"
-    },
     {
       "tokens": [
         "marvel",
@@ -15111,6 +15083,25 @@
       "ts": 1797839447.1544151,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183742"
+    },
+    {
+      "tokens": [
+        "barra",
+        "demolicion",
+        "stanley",
+        "fatmax",
+        "1-55-119"
+      ],
+      "codes": [
+        "1-55-119"
+      ],
+      "strong_codes": [
+        "1-55-119"
+      ],
+      "price": 30.33,
+      "ts": 1797840366.279613,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90963"
     }
   ],
   "pending_verify": {},
@@ -18550,7 +18541,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 93
+      "2026-12-21": 94
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -29397,24 +29388,18 @@
         "p": 10.91,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B000WCFZN8": [
+      {
+        "ts": 1797840366,
+        "p": 30.33,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797814292,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290179",
-      "produto": "JSVER Extensão elétrica com 6 tomadas e 4 portas USB (cabo 4m)",
-      "promo": 18.13,
-      "market": 18.29,
-      "disc": 1,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço promocional de 18,13 € é praticamente idêntico ao valor de mercado de 18,29 € encontrado em retalhistas independentes, não representando um desconto re…",
-      "url": "https://www.amazon.es/dp/B0GSVNGVT3"
-    },
     {
       "ts": 1797814567,
       "channel": "Dezcontos.pt",
@@ -29596,10 +29581,25 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "Trata-se de um produto genérico de marca branca sem presença comercial consolidada, pelo que a comparação com produtos similares de outras marcas é meramente i…",
       "url": "https://www.amazon.es/dp/B07ZQL34DH"
+    },
+    {
+      "ts": 1797840366,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90963",
+      "produto": "Stanley FatMax Fubar II Barra de Demolição 380mm (1-55-119), 1 unidade",
+      "promo": 30.33,
+      "market": 40.54,
+      "disc": 25,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 30.33€ compara favoravelmente com a mediana de mercado de 47.98€, representando um desconto real de 37% face aos retalhistas independent…",
+      "url": "https://www.amazon.es/dp/B000WCFZN8"
     }
   ],
   "stage1_usage": {
-    "gemini-3.5-flash-lite": [],
+    "gemini-3.5-flash-lite": [
+      1797840366.2795727
+    ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": []
   },
@@ -29720,8 +29720,8 @@
         "published": 6
       },
       "2026-12-21": {
-        "seen": 3,
-        "evaluated": 1
+        "seen": 4,
+        "evaluated": 2
       }
     },
     "portugalgeek": {
