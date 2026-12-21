@@ -170,43 +170,61 @@
       "apify_cu_start": 0.0,
       "scripts": {
         "vinted_deals": {
-          "runs": 1,
+          "runs": 2,
           "direct_ok": 4,
           "direct_fail": 0,
           "direct_items": 192,
-          "proxy_ok": 0,
+          "proxy_ok": 2,
           "proxy_fail": 0,
-          "proxy_items": 0,
+          "proxy_items": 96,
           "apify_calls": 0,
           "apify_items": 0,
-          "ai_calls": 13,
+          "ai_calls": 25,
           "ai_429": 0
         }
       },
       "providers": {
         "gemini": {
-          "calls": 13,
-          "ok": 12,
+          "calls": 25,
+          "ok": 20,
           "err_429": 0,
-          "err_other": 1,
-          "tokens": 73805,
+          "err_other": 5,
+          "tokens": 120748,
           "models": {
             "gemini-3.5-flash-lite": {
-              "calls": 12,
-              "ok": 11,
+              "calls": 20,
+              "ok": 17,
               "err_429": 0,
-              "tokens": 67438
+              "tokens": 103844
             },
             "gemini-3.1-flash-lite": {
+              "calls": 3,
+              "ok": 2,
+              "err_429": 0,
+              "tokens": 10554
+            },
+            "gemini-2.5-flash-lite": {
+              "calls": 1,
+              "ok": 0,
+              "err_429": 0,
+              "tokens": 0
+            },
+            "gemini-3.1-flash-lite-preview": {
               "calls": 1,
               "ok": 1,
               "err_429": 0,
-              "tokens": 6367
+              "tokens": 6350
             }
           }
         }
       },
-      "scrapers": {}
+      "scrapers": {
+        "zenrows": {
+          "ok": 2,
+          "fail": 0,
+          "items": 96
+        }
+      }
     }
   }
 }
