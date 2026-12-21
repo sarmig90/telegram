@@ -6539,3 +6539,25 @@
 22:35:38 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FVXQ89VG): descontosAinanas/183946
 22:35:39 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:35:39 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-21 22:40:45 WET (#50916814859) =====
+22:40:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:40:45 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:40:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:40:45 | INFO | [PortugalGeek] A avaliar portugalgeek/306581 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+22:40:52 | INFO | Pesquisa web [tinysearch] 'Magcubic Projetor portátil WiFi 6 BT5.4 260ANSI foco elétrico preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [794 hoje, 8331 mês]
+22:40:54 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (56.91 EUR vs mediana 81.32 EUR, -30%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:40:54 | INFO | [PortugalGeek] Ignorado (já avaliado url:portugalgeek.com/Dblu2M): portugalgeek/306582
+22:40:55 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:40:55 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B08HQPX4X6): descontosAinanas/183947
+22:40:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:40:55 | INFO | [Chollometro] Sem novas publicações.
+22:40:58 | INFO | Pesquisa reviews [tinysearch] 'Projetor portátil Magcubic 260 ANSI (modelo base HY310/equivalente review pros cons problemas' -> 3 resultado(s) [795 hoje, 8332 mês]
+22:40:58 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:40:58 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:40:58 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:40:58 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:40:58 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+22:40:58 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+22:40:58 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+22:41:07 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): Magcubic HY310 Projetor portátil WiFi 6 BT5.4 260 ANSI (1 unidade) — Com apenas 1 fonte independente válida (81,32 €), o desconto real é ~30%, abaixo do limiar de 35% exigido. A alegação de 'mínimo histórico' não é verificável sem histórico de preço nos canais nem registos anteriores. Falta massa crítica de retalhistas independentes para o mesmo modelo; rejeitado por insuficiência de fontes e desconto abaixo do limiar.
