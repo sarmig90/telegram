@@ -5343,3 +5343,36 @@
 19:22:40 | WARNING | API Gemini indisponível (503 em 0.4s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 19:23:32 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.4s) na Etapa 1 — failover imediato no pool.
 19:23:32 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-21 19:25:38 WET (#50880162413) =====
+19:25:38 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:25:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290427 (ASIN=B0156XHE90, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:26:01 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+19:26:01 | INFO | Pesquisa web [tinysearch] 'Dremel 3000 Mult ferramenta de 130 W com eixo flexível preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [636 hoje, 8173 mês]
+19:26:01 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:26:01 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:26:04 | INFO | Pesquisa web [ddgs] 'Dremel 3000 Mult ferramenta de 130 W com eixo flexível preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [98 hoje, 1225 mês]
+19:26:06 | INFO | Pesquisa web [ddgs] 'Dremel 3000 Mult ferramenta de preço' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [99 hoje, 1226 mês]
+19:26:06 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+19:26:10 | WARNING | API Gemini indisponível (503 em 3.2s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+19:26:28 | INFO | Amazon EU [B0156XHE90]: 3/3 lidas (ok=1, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 59.97 € [312/900 hoje, 3505 mês]
+19:26:28 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Dremel 3000, 130W com eixo flexível e 25 acessórios — O preço promocional de 59,97€ representa um desconto marginal de apenas 3% face ao preço de mercado verificado em retalhistas nacionais, não constituindo uma oportunidade imperdível. [Bloqueado Python: mediana real 61.89 EUR -> -3%]
+19:26:28 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290428 (ASIN=B00HQXEYKQ, modelo=gemini-3.1-flash-lite)...
+19:26:31 | INFO | Pesquisa web [tinysearch] 'Simba Boneca de pano preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [637 hoje, 8174 mês]
+19:26:41 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Simba Boneca Laura Hungry (43 cm) — A oferta não cumpre os critérios de validação por falta de fontes independentes externas para o modelo específico 'Laura Hungry'. O desconto calculado baseia-se apenas no preço riscado da Amazon, não sendo possível confirmar a sua veracidade no mercado.
+19:26:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290429 (ASIN=B0HJ6HXDL3, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:26:44 | INFO | Pesquisa web [tinysearch] 'MASTER U-POWER Carregador portátil de 10 000 mAh com carregamento preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [638 hoje, 8175 mês]
+19:26:52 | INFO | Pesquisa web [ddgs] 'MASTER U-POWER Carregador portátil de 10 000 mAh com carregamento preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [100 hoje, 1227 mês]
+19:26:56 | INFO | Pesquisa web [ddgs] 'MASTER U-POWER Carregador portátil de preço' -> 5 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [101 hoje, 1228 mês]
+19:26:56 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+19:27:04 | WARNING | API Gemini indisponível (503 em 2.5s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+19:27:13 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): MASTER U-POWER Carregador portátil 10 000 mAh — Embora o desconto seja de 35% face a alternativas de mercado, trata-se de uma marca genérica sem histórico de preço fiável, não sendo uma oportunidade imperdível face à oferta de powerbanks de marcas estabelecidas nesta gama de preços.
+19:27:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290430 (ASIN=B0HD7R8F16, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:27:23 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [313/900 hoje, 3506 mês]
+19:27:23 | INFO | Pesquisa web [tinysearch] 'Yowin Conjunto de luzes solares de Natal para exterior com preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [639 hoje, 8176 mês]
+19:27:27 | INFO | Pesquisa web [tinysearch] 'Yowin Conjunto de luzes solares de Natal para preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [640 hoje, 8177 mês]
+19:28:17 | WARNING | Modelo gemini-3.1-flash-lite indisponível (504 após 44.7s) na Etapa 1 — failover imediato no pool.
+19:29:01 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 44.6s) na Etapa 1 — failover imediato no pool.
+19:29:02 | WARNING | API Gemini indisponível (503 em 0.9s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+19:29:55 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.6s) na Etapa 1 — failover imediato no pool.
+19:29:55 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
