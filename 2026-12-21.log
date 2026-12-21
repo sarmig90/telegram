@@ -58,3 +58,31 @@
 00:06:36 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 00:07:02 | WARNING | Erro temporário na comparação Amazon EU [B0D37X9NB4] (The read operation timed out).
 00:07:04 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (2/200 hoje)): Bollé Avio Pure MIPS, 1 unidade (-70% / 111.85 EUR)
+
+===== RUN 2026-12-21 00:10:42 WET (#50699062058) =====
+00:10:42 | INFO | [Manual] Log diário enviado no privado: 2026-12-21-erros.log (1 KB)
+00:10:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:10:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290159 (ASIN=B0G2QPW6CC, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:10:47 | INFO | Pesquisa web [tinysearch] 'Umatoll Bicicleta de equilíbrio sem pedais cor-de-rosa para crianças a preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [8 hoje, 7545 mês]
+00:10:50 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (36.69 EUR vs mediana 55.2 EUR, -34%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:10:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290160 (ASIN=B00XAGLZWI, modelo=gemini-3.1-flash-lite)...
+00:10:57 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [8/900 hoje, 3201 mês]
+00:10:57 | INFO | Pesquisa web [tinysearch] 'Mega Chilly Delicado Gel de higiene íntima fórmula suave 250 preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [9 hoje, 7546 mês]
+00:11:04 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Chilly Delicado Gel de higiene íntima 250 ml — O preço de 2,88€ representa uma poupança de cerca de 26% face à média de mercado de 3,89€. Embora não atinja o limiar de 30% para 'imperdível' absoluto, é uma oferta sólida para um produto de consumo corrente. [Bloqueado Python: mediana real 3.89 EUR -> -26%]
+00:11:04 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:11:04 | INFO | [PortugalGeek] Sem novas publicações.
+00:11:05 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:11:05 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:11:05 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:11:05 | INFO | [Chollometro] Sem novas publicações.
+00:11:07 | INFO | Pesquisa reviews [tinysearch] 'Umatoll Bicicleta de equilíbrio sem pedais cor-de-rosa review pros cons problemas' -> 10 resultado(s) [10 hoje, 7547 mês]
+00:11:07 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+00:11:07 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:11:07 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:11:07 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:11:07 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+00:11:08 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+00:11:08 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+00:11:08 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+00:11:08 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+00:11:12 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Umatoll Bicicleta de equilíbrio sem pedais cor-de-rosa (1 unidade) — Sem qualquer preço de mercado verificável para o mesmo produto/modelo Umatoll, é impossível confirmar o desconto alegado nem o preço mínimo histórico. A alegação de 'preço mínimo histórico' não é sustentada por evidência. Rejeitado por falta de fontes independentes.
