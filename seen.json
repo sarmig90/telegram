@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/305831",
     "portugalgeek/305832",
     "portugalgeek/305833",
     "portugalgeek/305834",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/290354",
     "bilbiamtengarsada/290355",
     "descontosAinanas/183818",
-    "descontosAinanas/183819"
+    "descontosAinanas/183819",
+    "bilbiamtengarsada/290356"
   ],
   "alerted_items": {
     "asin:B0F3NPFNDJ": {
@@ -5103,23 +5103,13 @@
     "asin:B0DNJJW1H2": {
       "ts": 1797863524,
       "price": 33.54
+    },
+    "asin:B09YV35V3P": {
+      "ts": 1797863773,
+      "price": 8.71
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "bey",
-        "bbx",
-        "sting",
-        "unicorn"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 17.74,
-      "ts": 1797784582.9336793,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306390"
-    },
     {
       "tokens": [
         "hero",
@@ -14995,6 +14985,23 @@
       "ts": 1797863524.2007477,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183819"
+    },
+    {
+      "tokens": [
+        "snorso",
+        "brincos",
+        "prata",
+        "zirconias",
+        "cubicas",
+        "pedras",
+        "coloridas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 8.71,
+      "ts": 1797863773.3749783,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290356"
     }
   ],
   "pending_verify": {},
@@ -18112,7 +18119,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 485
+      "2026-12-21": 486
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -28905,24 +28912,18 @@
         "p": 33.54,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09YV35V3P": [
+      {
+        "ts": 1797863773,
+        "p": 8.71,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797861967,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290344",
-      "produto": "Thule Chasm Bolsa de viagem 30L (1 unidade)",
-      "promo": 63.98,
-      "market": 79.95,
-      "disc": 20,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 63,98 € bate o mínimo encontrado no mercado (67,50 €) e representa um desconto de 20% face ao PVP oficial de 79,95 €, mas não atinge os…",
-      "url": "https://www.amazon.es/dp/B0DTQMCVPQ"
-    },
     {
       "ts": 1797862261,
       "channel": "Dezcontos.pt",
@@ -29104,6 +29105,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por incompatibilidade de modelo: as evidências de preço (Vein Store, Deporvillage, Spartoo) referem-se a casacos Champion Legacy para adultos ou vari…",
       "url": "https://www.amazon.es/dp/B0DNJJW1H2"
+    },
+    {
+      "ts": 1797863773,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290356",
+      "produto": "SNORSO Brincos de prata com zircónias cúbicas e pedras coloridas (1 par)",
+      "promo": 8.71,
+      "market": 13.79,
+      "disc": 37,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do desconto anunciado de 37%, a falta de dados suficientes de preços de mercado externos ou histórico verificado obriga a uma classificação de confiança…",
+      "url": "https://www.amazon.es/dp/B09YV35V3P"
     }
   ],
   "stage1_usage": {
@@ -29327,7 +29341,8 @@
       1797863217.0978281,
       1797863486.294654,
       1797863507.4739761,
-      1797863524.2007055
+      1797863524.2007055,
+      1797863773.3749294
     ],
     "gemini-3.1-flash-lite": [
       1797846688.0649397,
@@ -29394,8 +29409,8 @@
         "published": 51
       },
       "2026-12-21": {
-        "seen": 203,
-        "evaluated": 175,
+        "seen": 204,
+        "evaluated": 176,
         "published": 67
       }
     },
