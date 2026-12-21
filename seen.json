@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289641",
-    "bilbiamtengarsada/289642",
     "bilbiamtengarsada/289643",
     "bilbiamtengarsada/289644",
     "descontosAinanas/183373",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/183870",
     "bilbiamtengarsada/290408",
     "descontosAinanas/183871",
-    "chollometro/90987"
+    "chollometro/90987",
+    "bilbiamtengarsada/290409",
+    "descontosAinanas/183872"
   ],
   "alerted_items": {
     "asin:B0DB1B7WG6": {
@@ -4808,31 +4808,13 @@
     "asin:B08XZJDPT6": {
       "ts": 1797875199,
       "price": 13.49
+    },
+    "asin:B09KNP6P7B": {
+      "ts": 1797875480,
+      "price": 21.35
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "zovimax",
-        "auscultadores",
-        "desportivos",
-        "bluetooth",
-        "6.0",
-        "ouvido",
-        "aberto",
-        "conducao",
-        "aerea",
-        "pretos"
-      ],
-      "codes": [
-        "6.0"
-      ],
-      "strong_codes": [],
-      "price": 37.6,
-      "ts": 1797792803.0304441,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290066"
-    },
     {
       "tokens": [
         "homcom",
@@ -14701,6 +14683,26 @@
       "ts": 1797875184.2030256,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290408"
+    },
+    {
+      "tokens": [
+        "chocolate",
+        "amatller",
+        "sortido",
+        "caixa",
+        "100",
+        "mini",
+        "chocolates",
+        "variedades"
+      ],
+      "codes": [
+        "100"
+      ],
+      "strong_codes": [],
+      "price": 21.35,
+      "ts": 1797875480.7894442,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290409"
     }
   ],
   "pending_verify": {},
@@ -17579,7 +17581,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 589
+      "2026-12-21": 590
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17628,20 +17630,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/5Av3hv": [
-      {
-        "ts": 1797670263,
-        "p": 10.42,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/264jo3": [
-      {
-        "ts": 1797670287,
-        "p": 36.15,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/llGqK2": [
       {
         "ts": 1797670297,
@@ -28406,24 +28394,18 @@
         "p": 13.49,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B09KNP6P7B": [
+      {
+        "ts": 1797875480,
+        "p": 21.35,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797873156,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183868",
-      "produto": "Elizabeth Taylor White Diamonds Eau de Toilette 50ml",
-      "promo": 18.03,
-      "market": 18.03,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A evidência web não apresenta preços suficientes em retalhistas independentes para o formato de 50ml, impedindo a validação rigorosa do desconto real perante o…",
-      "url": "https://www.amazon.es/dp/B0009OAI8G"
-    },
     {
       "ts": 1797873166,
       "channel": "Dezcontos.pt",
@@ -28605,6 +28587,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O desconto real face ao mercado é de cerca de 17%, ficando abaixo do limiar de 35% necessário para classificar a oferta como imperdível.",
       "url": "https://www.amazon.es/dp/B08XZJDPT6"
+    },
+    {
+      "ts": 1797875480,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290409",
+      "produto": "Chocolate Amatller Sortido | Caixa com 100 mini chocolates de 5 g (500g), 4 variedades",
+      "promo": 21.35,
+      "market": 23.95,
+      "disc": 11,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 21,35 € apresenta um desconto real de apenas 11% face aos retalhistas de referência, ficando abaixo do limiar de 35% necessário para ser…",
+      "url": "https://www.amazon.es/dp/B09KNP6P7B"
     }
   ],
   "stage1_usage": {
@@ -28888,7 +28883,8 @@
       1797874859.4790277,
       1797874870.0003922,
       1797875184.2029667,
-      1797875199.83727
+      1797875199.83727,
+      1797875480.7893913
     ],
     "gemini-3.1-flash-lite": [
       1797846688.0649397,
@@ -28955,8 +28951,8 @@
         "published": 51
       },
       "2026-12-21": {
-        "seen": 256,
-        "evaluated": 222,
+        "seen": 257,
+        "evaluated": 223,
         "published": 74
       }
     },
@@ -28992,7 +28988,7 @@
         "published": 33
       },
       "2026-12-21": {
-        "seen": 135,
+        "seen": 136,
         "evaluated": 39,
         "published": 1
       }
