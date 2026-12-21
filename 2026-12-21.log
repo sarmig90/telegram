@@ -6581,3 +6581,24 @@
 22:50:46 | INFO | [Descontos AINANAS] Sem novas publicações.
 22:50:46 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:50:46 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90999
+
+===== RUN 2026-12-21 22:55:37 WET (#50919471685) =====
+22:55:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:55:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290493 (ASIN=B0HLQ4XX6Q, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+22:55:46 | INFO | Pesquisa web [tinysearch] 'Alpro Caramel Barista Bebida de aveia com caramelo 8 x preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [796 hoje, 8333 mês]
+22:55:48 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (14.57 EUR vs mediana 21.52 EUR, -32%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:55:49 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:55:49 | INFO | [PortugalGeek] Sem novas publicações.
+22:55:49 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:55:49 | INFO | [Descontos AINANAS] Sem novas publicações.
+22:55:50 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:55:50 | INFO | [Chollometro] Sem novas publicações.
+22:55:52 | INFO | Pesquisa reviews [tinysearch] 'Alpro Barista Bebida de aveia e soja com review pros cons problemas' -> 10 resultado(s) [797 hoje, 8334 mês]
+22:55:52 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:55:52 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:55:52 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:55:52 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:55:52 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+22:55:52 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+22:55:52 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+22:55:58 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Alpro Barista Bebida de Aveia e Soja com Caramelo, Pack 8 x 1 L — Preço de 14,57€ para 8×1L representa 32% de desconto face à mediana de retalhistas PT/ES (21,52€). Desconto abaixo do limiar de 35% e sem comprovação de mínimo histórico, mas preço unitário de 1,82€/L é claramente competitivo para esta marca e formato pack. Aprovado como boa oferta, não imperdível. [Bloqueado Python (2.ª auditoria): mediana real 21.52 EUR -> -32%]
