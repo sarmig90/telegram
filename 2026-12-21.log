@@ -5105,3 +5105,33 @@
 18:27:23 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
 18:27:23 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 18:27:42 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (baixa): Corsair SKIFF 100 PLUS RGB (1 unidade) — O desconto real face ao preço habitual de 69,99 € é de 28,6%, abaixo do limiar de 35%. Embora 49,99 € seja o mínimo histórico comprovado (2 anos), o desconto não atinge os 35% exigidos para aprovação automática. Adicionalmente, a Amazon.it já vende a 40,98 €, o que torna o preço promocional de 49,99 € pouco competitivo face ao mercado europeu. Não é uma oferta imperdível. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
+
+===== RUN 2026-12-21 18:31:00 WET (#50869931909) =====
+18:31:00 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:31:01 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290416 (ASIN=B0FLPJ16MC, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+18:31:05 | INFO | Pesquisa web [tinysearch] 'LEGO Coroa de Halloween 40825 Conjunto de construção decorativo preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [610 hoje, 8147 mês]
+18:31:08 | WARNING | API Gemini indisponível (503 em 2.9s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+18:31:19 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (28.81 EUR vs mediana 39.99 EUR, -28%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+18:31:20 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:31:20 | INFO | [PortugalGeek] Sem novas publicações.
+18:31:20 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:31:21 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183885 (ASIN=B0D6BDQBF9, modelo=gemini-3.1-flash-lite)...
+18:31:30 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [294/900 hoje, 3487 mês]
+18:31:30 | INFO | Pesquisa web [tinysearch] 'Relógio mecânico automático Citizen lemma preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 1/2 lojas indep. relevantes) [611 hoje, 8148 mês]
+18:31:30 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:31:30 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:31:34 | INFO | Pesquisa web [ddgs] 'Relógio mecânico automático Citizen lemma preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [95 hoje, 1222 mês]
+18:31:43 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Relógio Citizen Automático (modelo específico não confirmado) — Não foi possível identificar o modelo exato B0D6BDQBF9 nas fontes oficiais. O desconto real face a modelos mecânicos comparáveis da marca é de apenas 10%, muito abaixo dos 35% necessários para classificação de imperdível.
+18:31:43 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0D1XZ57VR): descontosAinanas/183886
+18:31:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:31:47 | INFO | [Chollometro] Sem novas publicações.
+18:31:49 | INFO | Pesquisa reviews [tinysearch] 'LEGO Coroa de Halloween 40825 review pros cons problemas' -> 9 resultado(s) [612 hoje, 8149 mês]
+18:31:49 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:31:49 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:31:49 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:31:49 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:31:49 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+18:31:50 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+18:31:50 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+18:32:07 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://continente.pt/produto/lego---coroa-de-halloween---40825-8799775.html -> https://www.continente.pt/
+18:32:08 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (55/200 hoje)): LEGO Coroa de Halloween 40825 (617 peças) (-28% / 11.18 EUR)
