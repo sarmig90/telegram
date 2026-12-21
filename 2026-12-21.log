@@ -6442,3 +6442,34 @@
 22:15:45 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0HHHXZFVJ): descontosAinanas/183941
 22:15:45 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:15:45 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-21 22:20:45 WET (#50913134096) =====
+22:20:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:20:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290488 (ASIN=B0FRG18TLS, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+22:20:48 | INFO | Pesquisa web [tinysearch] 'Garmin Venu 4 Relógio inteligente com GPS 45 mm preto preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [786 hoje, 8323 mês]
+22:20:57 | INFO | Amazon EU [B0FRG18TLS]: 3/3 lidas (ok=1, captcha=0, indisp=0, nao_fba=2) -> melhor Amazon.fr 333.32 € (~351.15 € PT) vs 382.84 € (-31.69 €) [390/900 hoje, 3583 mês]
+22:20:57 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Garmin Venu 4, 45 mm, Preto — O preço de 382,84€ situa-se abaixo da mediana de mercado (aprox. 412€), representando um desconto real superior a 20% face ao preço habitual de retalho, validando a oferta como um mínimo histórico competitivo. [Bloqueado Python: mediana real 412.90 EUR -> -7%]
+22:20:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290489 (ASIN=B0FKBJCGC4, modelo=gemini-3.1-flash-lite)...
+22:21:11 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [392/900 hoje, 3585 mês]
+22:21:11 | INFO | Pesquisa web [tinysearch] 'Ninja Prestige Cafeteira 2 em 1 de filtro e cápsulas preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [787 hoje, 8324 mês]
+22:21:12 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+22:21:12 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+22:21:15 | WARNING | Erro na pesquisa ddgs (Ninja Prestige Cafeteira 2 em 1 de filtro e cápsulas preço Portugal Espanha): No results found.
+22:21:23 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Ninja Prestige Cafeteira 2 em 1 (CFN802EU) — O preço promocional de 208,35€ representa um desconto de cerca de 20% face ao preço de mercado de 259,00€. Como não existem duas fontes independentes de retalho para validação, a confiança é baixa e não cumpre os critérios de 'imperdível' por margem percentual.
+22:21:24 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:21:24 | INFO | [PortugalGeek] Sem novas publicações.
+22:21:24 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:21:24 | INFO | [Descontos AINANAS] Sem novas publicações.
+22:21:25 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:21:26 | INFO | [Chollometro] A avaliar chollometro/90998 (ASIN=B0001IW5A4, modelo=gemini-3.1-flash-lite)...
+22:21:31 | INFO | Pesquisa web [tinysearch] 'UN Cúter Stanley FATMAX preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [788 hoje, 8325 mês]
+22:21:39 | INFO | [Chollometro] Candidato aprovado no crivo Python (6.59 EUR vs mediana 16.53 EUR, -60%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:21:41 | INFO | Pesquisa reviews [tinysearch] 'Stanley FATMAX Cúter 18mm review pros cons problemas' -> 10 resultado(s) [789 hoje, 8326 mês]
+22:21:41 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:21:41 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:21:41 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:21:41 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:21:41 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+22:21:42 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+22:21:42 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+22:21:46 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (baixa): Stanley FATMAX Cúter 18mm (1 unidade) — O desconto face ao único retalhista independente encontrado (22,56 EUR) seria de 71%, o que é suspeito para um produto Stanley FATMAX de marca premium — sugere que o PVPR de 9,59 EUR pode ser o preço real habitual e o desconto real muito menor. Com apenas 1 fonte externa válida e sem histórico Amazon, a confiança é insuficiente para aprovação.
