@@ -4089,3 +4089,53 @@
 14:57:51 | WARNING | API Gemini indisponível (503 em 2.1s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 14:58:41 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 42.4s) na Etapa 1 — failover imediato no pool.
 14:58:41 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-21 15:01:20 WET (#50828652203) =====
+15:01:20 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:01:21 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290362 (ASIN=B0HJ2S51C8, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+15:01:22 | INFO | Pesquisa web [tinysearch] 'Baseus BC2s Auriculares de clip de ouvido aberto em dourado preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [501 hoje, 8038 mês]
+15:01:22 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+15:01:22 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+15:01:28 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [232/900 hoje, 3425 mês]
+15:01:28 | INFO | Pesquisa web [ddgs] 'Baseus BC2s Auriculares de clip de ouvido aberto em dourado preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [64 hoje, 1191 mês]
+15:01:51 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+15:01:51 | INFO | Pesquisa web [ddgs] 'Baseus BC2s Auriculares de clip preço' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [65 hoje, 1192 mês]
+15:01:51 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+15:01:53 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0HJ2S51C8 camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [502 hoje, 8039 mês]
+15:01:56 | WARNING | Erro na pesquisa ddgs (B0HJ2S51C8 camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+15:01:58 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Baseus BC2s Auriculares de clip de ouvido aberto em dourado rosado (1 unidade) — A oferta apresenta um preço promocional de 40,65€ face aos 59,99€ indicados, mas a ausência de histórico de preços verificado na evidência impede uma validação rigorosa.
+15:01:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290363 (ASIN=B09TW1MWH9, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+15:02:00 | INFO | Pesquisa web [tinysearch] 'Rowenta Pro Expert CV8825 Secador de cabelo de 2100 W preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [503 hoje, 8040 mês]
+15:02:03 | INFO | Pesquisa web [ddgs] 'Rowenta Pro Expert CV8825 Secador de cabelo de 2100 W preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [66 hoje, 1193 mês]
+15:02:06 | INFO | Pesquisa web [ddgs] 'Rowenta Pro Expert CV8825 Secador preço' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [67 hoje, 1194 mês]
+15:02:06 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+15:02:13 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Rowenta Pro Expert CV8825 Secador de Cabelo 2100W — O secador atinge um novo mínimo histórico real de 29,93€ face ao preço habitual de referência de 38,99€, traduzindo-se num desconto de 23%. [Bloqueado Python: mediana real 34.99 EUR -> -14%]
+15:02:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290364 (ASIN=B07P6RQD7J, modelo=gemini-3.5-flash-lite)...
+15:02:15 | INFO | Pesquisa web [tinysearch] 'Make It Real Pom Pom Characters Kit de trabalhos manuais preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [504 hoje, 8041 mês]
+15:02:18 | INFO | Pesquisa web [ddgs] 'Make It Real Pom Pom Characters Kit de trabalhos manuais preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [68 hoje, 1195 mês]
+15:02:21 | INFO | Pesquisa web [ddgs] 'Make It Real Pom Pom preço' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [69 hoje, 1196 mês]
+15:02:23 | INFO | Pesquisa histórico Amazon [tinysearch] 'B07P6RQD7J camelcamelcamel keepa savemoney historico precio amazon.es' -> 5 resultados (0 histórico, 0 retalhistas) [505 hoje, 8042 mês]
+15:02:26 | INFO | Pesquisa histórico Amazon [ddgs] 'B07P6RQD7J camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [70 hoje, 1197 mês]
+15:02:39 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Make It Real Pom Pom Characters / Cuddle Mob (36 peças) — O desconto real face ao preço anterior da Amazon é de apenas 15%, não existindo fontes de retalhistas independentes suficientes na evidência para validar um preço de mercado alternativo.
+15:02:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290365 (ASIN=B00D3I0INA, modelo=gemini-3.5-flash-lite)...
+15:02:47 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [233/900 hoje, 3426 mês]
+15:02:47 | INFO | Pesquisa web [tinysearch] 'TESMED Max 830 Electroestimulador muscular recarregável de 4 canais com preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [506 hoje, 8043 mês]
+15:02:49 | INFO | Pesquisa web [tinysearch] 'TESMED Max 830 Electroestimulador muscular recarregável de 4 preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [507 hoje, 8044 mês]
+15:02:53 | INFO | Pesquisa web [ddgs] 'TESMED Max 830 Electroestimulador muscular recarregável de 4 canais com preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 0/2 lojas indep. relevantes) [71 hoje, 1198 mês]
+15:02:55 | WARNING | Erro na pesquisa ddgs (TESMED Max 830 Electroestimulador muscular recarregável de 4 preço Portugal Espanha): No results found.
+15:02:59 | INFO | Pesquisa histórico Amazon [tinysearch] 'B00D3I0INA camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [508 hoje, 8045 mês]
+15:03:02 | INFO | Pesquisa histórico Amazon [ddgs] 'B00D3I0INA camelcamelcamel keepa savemoney historico precio amazon.es' -> 3 resultados (0 histórico, 0 retalhistas) [72 hoje, 1199 mês]
+15:03:09 | WARNING | API Gemini indisponível (503 em 1.9s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+15:03:19 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Tesmed, Max 830 Eletroestimulador Muscular (1 unidade com 20 elétrodos) — O preço promocional de 100,43 EUR apresenta um desconto aparente de 34% face a 151,46 EUR, mas a falta de histórico verificado e de retalhistas independentes impede a validação rigorosa.
+15:03:19 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290366 (ASIN=B08PDPK4B1, modelo=gemini-3.5-flash-lite)...
+15:03:28 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [234/900 hoje, 3427 mês]
+15:03:28 | INFO | Pesquisa web [tinysearch] 'Rimmel London Scandal'eyes Exaggerate Delineador de olhos automático preto preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [509 hoje, 8046 mês]
+15:03:46 | INFO | TinyFetch: 2/3 URL(s) lidos -> 1 preço(s) extraído(s) [236/900 hoje, 3429 mês]
+15:03:46 | INFO | Pesquisa web [ddgs] 'Rimmel London Scandal'eyes Exaggerate Delineador de olhos automático preto preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [73 hoje, 1200 mês]
+15:04:36 | WARNING | Modelo gemini-3.5-flash-lite indisponível (504 após 44.8s) na Etapa 1 — failover imediato no pool.
+15:04:37 | WARNING | API Gemini indisponível (503 em 0.9s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+15:04:46 | WARNING | Modelo gemini-3.1-flash-lite indisponível (503 após 0.9s) na Etapa 1 — failover imediato no pool.
+15:04:47 | WARNING | API Gemini indisponível (503 em 1.5s) em gemma-4-31b-it. Nova tentativa em 8s...
+15:05:40 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 45.0s) na Etapa 1 — failover imediato no pool.
+15:06:25 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.5s) na Etapa 1 — failover imediato no pool.
+15:06:25 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
