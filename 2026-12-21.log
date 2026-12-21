@@ -2147,3 +2147,45 @@
 09:47:01 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
 09:47:13 | INFO | Amazon EU [B0CKXS32WT]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 40.59 € [87/900 hoje, 3280 mês]
 09:47:15 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (7/16 hoje)): Adidas Terrex Anylander Sapatilhas de caminhada para mulher (1 par) (-40% / 26.88 EUR)
+
+===== RUN 2026-12-21 09:50:46 WET (#50773959129) =====
+09:50:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:50:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290255 (ASIN=B07N2V1JC4, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:50:53 | INFO | Pesquisa web [tinysearch] 'Cellucor C4 Sport Suplemento pré-treino em pó com cafeína beta-alanina preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [218 hoje, 7755 mês]
+09:50:57 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.56 EUR vs mediana 26.07 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:50:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290256 (ASIN=B0D4VV6KZG, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:51:06 | INFO | Pesquisa web [tinysearch] 'PIRATIX Adventure World Secret Skull Cave Conjunto de aventura com preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [219 hoje, 7756 mês]
+09:51:22 | WARNING | Modelo gemini-3.5-flash-lite indisponível (503 após 10.6s) na Etapa 1 — failover imediato no pool.
+09:51:28 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.08 EUR vs mediana 17.15 EUR, -70%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+09:51:28 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290257 (ASIN=B098XSQC9H, modelo=gemini-3.1-flash-lite)...
+09:51:31 | INFO | Pesquisa web [tinysearch] 'BaByliss Italian Air Pro 6719DE Secador de cabelo profissional iónico preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [220 hoje, 7757 mês]
+09:51:38 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): BaByliss Italian Air Pro 6719DE, 1 unidade — O preço promocional de 38,52€ representa um desconto real de cerca de 21% face à média de mercado de 48,95€. Embora não atinja os 35%, a oferta é sólida e competitiva para este modelo profissional. [Bloqueado Python: mediana real 48.95 EUR -> -21%]
+09:51:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290258 (ASIN=B0F1X82LBX, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+09:51:46 | INFO | Pesquisa web [tinysearch] 'Tamanho 38 adidas Tensaur Sport 3.0 CF K Sapatilhas casuais preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [221 hoje, 7758 mês]
+09:51:54 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (14.42 EUR vs mediana 41.34 EUR, -65%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+09:51:55 | INFO | [PortugalGeek] Encontradas 19 publicações na pré-visualização.
+09:51:55 | INFO | [PortugalGeek] Sem novas publicações.
+09:51:55 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:51:56 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0DL6GWJXH): descontosAinanas/183764
+09:51:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:51:56 | INFO | [Chollometro] Sem novas publicações.
+09:51:59 | INFO | Pesquisa reviews [tinysearch] 'Cellucor C4 Sport Pré-Treino Sabor Framboesa Azul review pros cons problemas' -> 10 resultado(s) [222 hoje, 7759 mês]
+09:52:01 | INFO | Pesquisa reviews [tinysearch] 'Magic Box, Piratix Adventure World Secret Skull Cave review pros cons problemas' -> 10 resultado(s) [223 hoje, 7760 mês]
+09:52:03 | INFO | Pesquisa reviews [tinysearch] 'Adidas Tensaur Sport 3.0 CF K (1 par review pros cons problemas' -> 9 resultado(s) [224 hoje, 7761 mês]
+09:52:03 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:52:08 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+09:52:08 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:52:53 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+09:52:53 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:53:04 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:53:04 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+09:53:05 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:53:05 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+09:53:05 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+09:53:05 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+09:53:41 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+09:53:41 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+09:53:49 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (1/95 hoje)): Cellucor C4 Sport Pré-Treino Sabor Framboesa Azul 270g (30 doses) (-42% / 11.17 EUR)
+09:53:49 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://game.es/piratix-secret-skull-cave/238693 -> https://game.es/piratix-secret-skull-cave/238693
+09:53:52 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (1/95 hoje)): Magic Box, Piratix Adventure World Secret Skull Cave, 1 unidade (-69% / 11.3 EUR)
+09:53:53 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (1/95 hoje)): Adidas Tensaur Sport 3.0 CF K (1 par) (-68% / 30.27 EUR)
