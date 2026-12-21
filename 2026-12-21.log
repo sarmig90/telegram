@@ -5376,3 +5376,23 @@
 19:29:02 | WARNING | API Gemini indisponível (503 em 0.9s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 19:29:55 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.6s) na Etapa 1 — failover imediato no pool.
 19:29:55 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-21 19:30:57 WET (#50881147125) =====
+19:30:57 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:30:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290430 (ASIN=B0HD7R8F16, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:31:02 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [314/900 hoje, 3507 mês]
+19:31:02 | INFO | Pesquisa web [tinysearch] 'Yowin Conjunto de luzes solares de Natal para exterior com preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [641 hoje, 8178 mês]
+19:31:03 | INFO | Pesquisa web [tinysearch] 'Yowin Conjunto de luzes solares de Natal para preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [642 hoje, 8179 mês]
+19:31:07 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Yowin, conjunto de luzes solares de Natal (225 LEDs, formato estrela) — O preço promocional de 22,86€ não apresenta uma vantagem competitiva real, situando-se ao nível ou acima de alternativas de mercado encontradas. Não existem evidências de que este valor constitua um mínimo histórico ou um desconto significativo face a produtos equivalentes.
+19:31:07 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290431 (ASIN=B0HSVDVCXY, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:31:33 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+19:31:33 | INFO | Pesquisa web [tinysearch] 'RAYKONG Tapete de banho em diatomite de secagem rápida e preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [643 hoje, 8180 mês]
+19:31:33 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:31:33 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:31:55 | INFO | TinyFetch: 2/3 URL(s) lidos -> 1 preço(s) extraído(s) [316/900 hoje, 3509 mês]
+19:31:55 | INFO | Pesquisa web [ddgs] 'RAYKONG Tapete de banho em diatomite de secagem rápida e preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [102 hoje, 1229 mês]
+19:32:07 | WARNING | API Gemini indisponível (503 em 7.3s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+19:32:17 | WARNING | Modelo gemini-3.1-flash-lite indisponível (503 após 1.8s) na Etapa 1 — failover imediato no pool.
+19:33:01 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 44.5s) na Etapa 1 — failover imediato no pool.
+19:33:46 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.6s) na Etapa 1 — failover imediato no pool.
+19:33:46 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
