@@ -3577,3 +3577,28 @@
 13:26:15 | INFO | [Descontos AINANAS] Sem novas publicações.
 13:26:15 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 13:26:15 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-21 13:30:59 WET (#50811631248) =====
+13:30:59 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:31:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290331 (ASIN=B0BVG8K7TV, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:31:03 | INFO | Pesquisa web [tinysearch] 'Fissler Adamant Conjunto de 3 peças antiaderentes para indução com preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [436 hoje, 7973 mês]
+13:31:05 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (124.32 EUR vs mediana 217.0 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:31:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290332 (ASIN=B0FDH29Q87, modelo=gemini-3.5-flash-lite)...
+13:31:08 | INFO | Pesquisa web [tinysearch] 'Severin 8818 Frigorífico para bebidas de 225 L com porta preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [437 hoje, 7974 mês]
+13:31:09 | INFO | Pesquisa web [tinysearch] 'Severin Frigorífico para bebidas de L com porta preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [438 hoje, 7975 mês]
+13:31:28 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Severin 8818 Frigorífico para bebidas 225 L — A oferta apresenta um desconto de 27% face ao preço indicado, mas a falta de pelo menos duas fontes independentes na evidência para este modelo específico impede a validação rigorosa.
+13:31:29 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:31:29 | INFO | [PortugalGeek] Sem novas publicações.
+13:31:30 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:31:30 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:31:31 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:31:31 | INFO | [Chollometro] Sem novas publicações.
+13:31:33 | INFO | Pesquisa reviews [tinysearch] 'Fissler Adamant Conjunto de review pros cons problemas' -> 10 resultado(s) [439 hoje, 7976 mês]
+13:31:33 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:31:33 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:31:33 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:31:33 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:31:33 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+13:31:34 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+13:31:34 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+13:31:54 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Fissler Adamant Conjunto de 3 peças antiaderentes para indução com tampa metálica — Não é possível validar o desconto nem o alegado preço mínimo histórico: nenhum retalhista independente na evidência pesquisa vende o mesmo conjunto de 3 peças Adamant. A única referência de preço (frigideira individual a ~88-102€) é produto diferente. Sem base de comparação, a oferta não pode ser aprovada.
