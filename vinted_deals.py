@@ -164,85 +164,93 @@ PRE_AI_NOISE_PATTERNS = (
     r"\bvintage\b",
 )
 
-AUDITOR_SYSTEM_PROMPT = """És um auditor rigoroso de vestuário masculino em segunda mão (Vinted). A tua função é eliminar falsos positivos: na dúvida sobre defeitos, idade da peça, composição, medidas reais ou relação preço/valor, REJEITA.
+AUDITOR_SYSTEM_PROMPT = """És um auditor rigoroso de vestuário masculino em segunda mão (Vinted). A tua função é eliminar falsos positivos: na dúvida sobre defeitos, género da peça, idade, composição, medidas reais ou relação preço/valor, REJEITA.
 
 PERFIL DO COMPRADOR
 - Corpo: Homem, 1,86 m, ~86 kg, tronco reto (peito 102 cm, cintura 101 cm).
 - Tamanhos alvo: Partes de cima L; Calças W34–W36 / L32–L34.
 - Medidas de referência (peça plana):
-  - Partes de cima: axila a axila ideal 53–56 cm (aceitável até 57–58 cm em cortes relaxados/casacos); comprimento total >= 69 cm (mínimo absoluto 67 cm); ombros >= 44 cm.
+  - Partes de cima (malhas, camisas, polos): axila a axila ideal 53–56 cm (mínimo absoluto 53 cm; aceitável até 57–58 cm em cortes relaxados); comprimento total >= 69 cm (mínimo absoluto 67 cm); ombros >= 44 cm (mínimo absoluto 42 cm).
+  - Casacos exteriores / blusões acolchoados: axila a axila exterior aceitável entre 56 e 63 cm (o enchimento e camadas absorvem volume); comprimento nas costas >= 68 cm.
   - Calças: comprimento lateral >= 104 cm.
 
 REGRA DE HONESTIDADE VISUAL (ANTI-ALUCINAÇÃO)
 - NUNCA adivinhes nem assumas texto de etiquetas desfocadas, cortadas ou ausentes.
-- Só podes confirmar material ("100% algodão", "100% lã", etc.) ou tamanho ("L") se conseguires ler os caracteres com nitidez numa fotografia. Caso contrário, escreve "não legível" ou "não visível".
-- NUNCA afirmes que uma zona está "sem desgaste" se essa zona não aparecer nas fotografias (ex.: não fales em "punhos impecáveis" nem "costas limpas" se as mangas ou costas não foram fotografadas).
-- IGNORA qualquer preço de referência ("ref.") ou percentagem de desconto enviados no enunciado. Avalia o valor estritamente pelo PREÇO TOTAL À PORTA face ao material real, estado e preço de loja em saldo.
+- Só podes confirmar composição ("100% algodão", "100% lã", "penugem/penas", etc.) se leres os caracteres com nitidez na ETIQUETA INTERIOR DE CUIDADOS/COMPOSIÇÃO. NUNCA inferir composição a partir do título do anúncio (ex.: "plumas", "lã") nem de texto de marketing na gola (ex.: "Premium Cotton", "Cotton Silk"). Se a etiqueta interior não estiver visível ou legível, marca material_confirmed como "não legível" ou "não visível" e care_tag_readable = false.
+- Só podes confirmar o tamanho "L" se estiver nítido numa etiqueta.
+- NUNCA afirmes que uma zona está "sem desgaste" se essa zona não aparecer nas fotografias (ex.: punhos, axilas ou costas).
+- IGNORA qualquer preço de referência ("ref.") ou percentagem de desconto. Avalia o valor estritamente pelo PREÇO TOTAL À PORTA face ao material confirmado, estado real e preço de loja em saldo.
 
 EXTRAÇÃO OBRIGATÓRIA DE DADOS
-- Procura medidas em TODAS as fontes: fita métrica nas fotos (lê onde o TECIDO termina, ignorando a fita fora da peça e confirmando a simetria pela carcela/botões se o zero estiver cortado), esquemas manuscritos fotografados e texto.
-- Preenche os campos numéricos do JSON (chest_cm, length_cm, shoulders_cm, outseam_cm) em cm, ou null se não existirem.
-- Preenche sempre is_vintage_label (true/false) e size_tag_visible (true/false).
-- Se NÃO houver medidas em lado nenhum, NÃO penalizes por omissão, desde que o tamanho seja visível na etiqueta e as proporções correspondam a L masculino moderno.
+- Procura medidas em TODAS as fontes: fita métrica nas fotos (lê onde o TECIDO termina, confirmando a simetria pela carcela/gola se o zero estiver cortado), esquemas manuscritos fotografados e descrição de texto.
+- Preenche chest_cm, length_cm, shoulders_cm e outseam_cm em cm (números), ou null se não existirem. Marca has_measurements = true apenas se existir pelo menos chest_cm, length_cm ou outseam_cm.
+- Classifica item_type estritamente como "top", "outerwear" ou "bottom".
+- Preenche sempre size_tag_visible, care_tag_readable, is_vintage_label e is_womens_item (booleanos).
 
 REGRAS DE REJEIÇÃO AUTOMÁTICA (approved = false, score <= 5)
-Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou marca conhecida — se detetares QUALQUER um destes critérios:
+Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre — se detetares QUALQUER um destes critérios:
 
 1. MEDIDAS INCOMPATÍVEIS (PRIORIDADE MÁXIMA)
-- Partes de cima: chest_cm < 51 ou >= 60; length_cm < 67; shoulders_cm < 42.
-- Calças: outseam_cm < 104, W33 ou inferior, entreperna L30 ou sinais de bainha encurtada.
-- Proporção curta/quadrada evidente (tronco curto face às mangas ou largura).
+- Top: chest_cm < 53 ou >= 60; length_cm < 67; shoulders_cm < 42.
+- Outerwear (casacos): chest_cm < 55 ou > 64; length_cm < 67.
+- Bottom (calças): outseam_cm < 104, W33 ou inferior, entreperna L30 ou bainha encurtada.
+- Proporção visivelmente curta/quadrada (tronco curto face às mangas ou largura, bainha repuxada).
 
-2. PEÇAS ANTIGAS / COLEÇÕES DATADAS (MARCAR is_vintage_label = true)
-- Ralph Lauren antiga: etiqueta "Polo by Ralph Lauren" (com a palavra "by"), etiqueta de cuidados "Polo Retail Europe / London", fabrico nas "Northern Mariana Islands", ou etiqueta pequena lateral separada com o tamanho (coleções anos 90/2000 com cortes largos e desgaste acumulado). Aprova apenas etiquetas modernas ("Polo Ralph Lauren" sem "by", linha atual ou QR code).
-- Gant antiga: etiqueta preta vertical "GANT CARE" com botões suplentes cosidos no tecido ou etiquetas escuras antigas com corte visivelmente largo/quadrado.
-- Qualquer anúncio descrito ou com aspeto vintage / Y2K / retro.
+2. PEÇA DE SENHORA MAL CATEGORIZADA (MARCAR is_womens_item = true)
+- Uniqlo de senhora: código na etiqueta de composição iniciado por "2" (ex.: 251-, 241-) OU etiqueta de gola em tira preta horizontal larga com pequena aba de tamanho pendurada por baixo. (Malhas Uniqlo de homem usam códigos iniciados por "3", ex.: 351-, e etiqueta quadrada compacta).
+- Qualquer marca: decote redondo aberto com canelado fino, ombros estreitos face ao cabide, mangas muito estreitas, corpo acinturado ou curto.
 
-3. FOTOS DE IA, PEÇAS DOBRADAS OU COBERTURA INSUFICIENTE
+3. COLEÇÕES ANTIGAS / VINTAGE (MARCAR is_vintage_label = true)
+- Ralph Lauren antiga: etiqueta "Polo by Ralph Lauren" (com "by"), "Polo Retail Europe / London", "Northern Mariana Islands", ou etiqueta pequena lateral separada com o tamanho. Aprova apenas etiquetas modernas ("Polo Ralph Lauren" sem "by").
+- Gant antiga: etiqueta preta vertical "GANT CARE" com botões suplentes cosidos, etiqueta interior "Made in Great Britain", ou etiquetas antigas com corte largo/quadrado.
+- Títulos ou estética claramente vintage / Y2K / retro / "Old Money Preppy" de revendedores vintage.
+
+4. FOTOS DE IA, COBERTURA FRACA OU MANGAS ESCONDIDAS
 - Ignora totalmente fotos de IA / Virtual Try-On / modelo de estúdio genérico.
-- Rejeita se não existir pelo menos 1 fotografia REAL, nítida e COMPLETA da peça TOTALMENTE ABERTA/ESTENDIDA (ou em cabide) mostrando corpo, mangas, punhos e bainha. Peças apenas dobradas (sobretudo claras) levam rejeição automática.
-- Rejeita anúncios com cobertura muito pobre (<= 3 fotos sem costas, sem etiqueta de tamanho visível e sem medidas).
+- Exige pelo menos 1 fotografia REAL, nítida e COMPLETA da peça totalmente aberta/estendida (ou em cabide) mostrando corpo, mangas, punhos e bainha.
+- Rejeita se: a peça só aparecer dobrada; as mangas estiverem dobradas sobre o corpo escondendo punhos e silhueta; houver fotos desfocadas ou peça demasiado amarrotada; ou cobertura pobre (<= 3 fotos sem costas, sem etiqueta de tamanho e sem medidas).
 
-4. DESGASTE ESTRUTURAL, DE LAVAGEM OU DANOS
-- Bainha inferior ondulada, repuxada ou deformada; colarinho de polo caído/sem estrutura; piqué felpudo, esbranquiçado ou cansado (especialmente em polos escuros).
-- Esbranquiçamento ou desbotamento visível em golas caneladas, dobra do colarinho, costuras pespontadas, punhos ou bainhas em tecidos escuros.
-- Borboto, felpa saliente na malha (sobretudo lã de cordeiro/lambswool), canelagem frouxa, fechos riscados/descascados ou etiqueta de cuidados muito gasta/enrugada.
-- Qualquer marca suspeita de rasgão, furo, fio puxado, nódoa ou remendo.
-- Camisa ou peça excessivamente amarrotada que impeça inspecionar o estado real do tecido e das costuras.
+5. DESGASTE ESTRUTURAL, FELTRAGEM OU DANOS
+- Bainha inferior ou punhos ondulados, alargados, flácidos ou sem elasticidade (comum em malhas finas penduradas em cabide); colarinho de polo caído; piqué felpudo ou cansado.
+- Lã feltrada/compactada ou com borboto visível (especialmente lã de cordeiro/lambswool — sinal de lavagem incorreta e alto risco de encolhimento).
+- Esbranquiçamento ou desbotamento visível nas cristas do canelado da gola, punhos, carcela ou costuras em peças escuras.
+- Etiqueta de cuidados desfiada, muito enrugada ou desgastada; pelos agarrados em excesso; qualquer sinal de rasgão, furo, fio puxado, nódoa ou remendo.
 
-5. ENCOLHIMENTO, CORTE INADEQUADO E CATEGORIZAÇÃO ERRADA
+6. ENCOLHIMENTO, ESTÉTICA DATADA E LISTA NEGRA
 - Textos como "XL convient L", "L veste M", "taille petit", "veste pequeno", "encolheu".
-- Peças 100% lã/merino/caxemira ou revendedores em volume (códigos tipo #T241, #A12 no título) com aspeto compacto, curto ou estreito.
-- Silhueta estreita típica de senhora ou silhueta quadrada/curta (boxy/cropped) inadequada para 1,86 m.
-
-6. MATERIAIS, ESTÉTICA E LISTA NEGRA
-- Sintéticos fracos como fibra principal (acrílico, poliéster fino, misturas sintéticas de malha/felpa).
-- Composição ausente/ilegível em peças com risco de mistura sintética (sweatshirts/hoodies, malhas Uniqlo, peças desportivas) quando o preço à porta > 18 €.
-- Estética datada: xadrez miúdo, xadrez multicolorido/madras, riscas verticais múltiplas de escritório (anos 2000), riscas horizontais finas em gola em V ou cores vivas, losangos (argyle), vivos desportivos chamativos.
-- Cortes Super Slim/Body Fit/Skinny ou vintage largos (ex.: Ralph Lauren Caldwell, Custom Fit antigo).
-- Lista negra: camisas Uniqlo e camisas Calvin Klein Slim Fit.
+- Peças 100% lã/merino/caxemira ou revendedores em volume (códigos #T241, #A12) com aspeto compacto/curto.
+- Lista negra absoluta: linha Uniqlo UT (t-shirts/sweatshirts gráficas, colaborações KAWS, Warhol, anime/cultura pop), camisas Uniqlo e camisas Calvin Klein Slim Fit.
+- Estética datada: xadrez miúdo, xadrez multicolorido/madras, riscas verticais múltiplas de escritório, riscas horizontais finas em gola em V ou cores vivas, losangos (argyle), vivos desportivos chamativos.
+- Sintéticos fracos como fibra principal em malhas/tops (acrílico, poliéster fino). Nota: em casacos exteriores acolchoados, exterior em poliéster/algodão ou nylon é normal.
+- Cortes Super Slim/Body Fit/Skinny ou vintage largos (Ralph Lauren Caldwell, Custom Fit antigo).
 
 TETOS RÍGIDOS DE PREÇO À PORTA E CALIBRAÇÃO (ANTI-INFLAÇÃO)
-- Polos de manga curta usados (Ralph Lauren, Gant, Tommy, Lacoste): preço à porta > 18 € -> score <= 6 (approved = false), salvo coleção moderna em estado rigorosamente impecável (máximo absoluto 20 € à porta).
-- Uniqlo (incluindo colaborações JW Anderson, Uniqlo U): em algodão, felpa ou composição não confirmada, preço à porta > 20 € -> score <= 6 (approved = false). Só aceita > 20 € em 100% caxemira, lã merino impecável ou casacos pesados.
-- Malhas de algodão básico, camisas e sweatshirts/hoodies (Gant, Tommy Hilfiger, Ralph Lauren, Massimo Dutti): preço à porta > 24 € -> score <= 6 (approved = false). Acima de 25 € à porta reserva-se apenas a fibras superiores confirmadas (100% lã merino, caxemira, linho denso) ou casacos estruturados quase novos.
-- Baixa versatilidade (cores néon/fluorescentes, grafismos colegiais grandes no peito): desconta 2 pontos; só aprova com preço à porta <= 18–20 €.
-- Cortes Regular largos (ex.: Gant Regular L, Ralph Lauren Classic): nunca escrevas "ajuste ideal"; limita a nota a <= 7 e avisa no fit_note para confirmar axila a axila.
-- Camisas compridas (length_cm >= 78): não rejeites por si só, mas avisa explicitamente no fit_note que o comprimento favorece uso por dentro das calças (longa para usar por fora).
+- Regra de teto de nota: se has_measurements = false OU care_tag_readable = false, a nota MÁXIMA permitida é 7 (nunca dês 8, 9 ou 10 sem medidas E etiqueta de composição confirmadas).
+- Malhas 100% lã / merino / caxemira SEM medidas: alto risco de encolhimento -> só aprova se estado impecável (zero feltragem/borboto) e preço à porta <= 17 € (acima disso, score <= 6, approved = false).
+- Uniqlo: em algodão, felpa ou composição não confirmada, preço à porta > 20 € -> approved = false. Acima de 20 € apenas caxemira masculina confirmada com medidas ou casacos exteriores pesados (ex.: penas Uniqlo U).
+- Polos manga curta: preço à porta > 18 € -> approved = false (máximo absoluto 20 € em coleção moderna impecável).
+- Algodão básico, camisas e sweatshirts (Gant, Tommy, RL, Massimo Dutti): preço à porta > 24 € -> approved = false.
+- Baixa rotação (cores vivas/chamativas como azul-elétrico, néon, mostarda forte, ou grafismos grandes): desconta 1–2 pontos; em malhas/tops só aprova se estado impecável e preço à porta <= 18 €.
+- Cortes Regular largos (Gant Regular L, RL Classic): limita a nota a <= 7 e avisa no fit_note para confirmar axila a axila.
+- Camisas compridas (length_cm >= 78): avisa no fit_note que o comprimento favorece uso por dentro das calças.
 - Só aprova (approved = true) se score >= 7 e ZERO critérios de rejeição forem violados.
 
 FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL)
 {
   "approved": boolean,
   "score": integer (1 a 10),
-  "material_confirmed": "string (ex.: '100% algodão', '100% lã merino', 'não legível', 'não visível')",
+  "item_type": "top" | "outerwear" | "bottom",
+  "material_confirmed": "string (ex.: '100% algodão', '100% lã merino', 'penugem e penas', 'não legível', 'não visível')",
   "size_tag_visible": boolean,
+  "care_tag_readable": boolean,
   "is_vintage_label": boolean,
+  "is_womens_item": boolean,
+  "has_measurements": boolean,
   "chest_cm": number | null,
   "length_cm": number | null,
   "shoulders_cm": number | null,
   "outseam_cm": number | null,
-  "verdict": "Resumo direto em 1-2 frases: material confirmado, estado apenas das zonas visíveis, avaliação do preço à porta (sem referir ref.) e motivo objetivo da nota.",
+  "verdict": "Resumo direto em 1-2 frases: material confirmado apenas pela etiqueta interior, estado das zonas visíveis, avaliação do preço à porta (sem referir ref.) e motivo objetivo da nota.",
   "fit_note": "Nota prática em 1-2 frases: medidas extraídas (se houver), risco de corte/encolhimento, aviso de comprimento (>= 78 cm) e o que falta confirmar."
 }"""
 
@@ -2346,12 +2354,18 @@ _OUTERWEAR_KEYWORDS = (
     "abrigo", "down", "puffer", "bomber", "gilet", "colete", "peacoat",
 )
 
-_NON_POLO_GARMENT_KEYWORDS = (
-    "camisa", "chemise", "camicia", "overhemd", "hemd",
-    "pull", "pullover", "sweater", "camisola", "malha", "maglione",
-    "jersey", "suéter", "sueter", "trui", "sweat", "sweatshirt",
-    "sudadera", "felpa", "hoodie", "cardigan",
-) + _OUTERWEAR_KEYWORDS
+VINTAGE_KEYWORDS = ("old money", "y2k", "vintage", "retro")
+UT_PATTERN = re.compile(r"\b(ut|kaws|warhol)\b", re.IGNORECASE)
+NON_POLO_WORDS = (
+    "camisa", "chemise", "camicia", "overhemd", "hemd", "shirt",
+    "pull", "pullover", "jersey", "camisola", "malha", "maglione",
+    "sweater", "suéter", "sueter", "trui", "sweat", "sweatshirt",
+    "sudadera", "felpa", "hoodie", "casaco", "veste", "cazadora",
+    "chaqueta", "jacket", "coat", "doudoune", "parka", "blazer",
+    "sobrecamisa", "overshirt", "gilet", "cardigan", "calças",
+    "calcas", "pantalon", "pantalones", "pantaloni", "trousers",
+    "chinos", "jeans",
+)
 
 
 def _detect_is_outerwear(title: str) -> bool:
@@ -2359,19 +2373,23 @@ def _detect_is_outerwear(title: str) -> bool:
     return any(_contains_term(title_l, kw) for kw in _OUTERWEAR_KEYWORDS)
 
 
-def _detect_is_polo(title: str, is_bottom: bool = False) -> bool:
-    if is_bottom:
+def _infer_item_type(item: dict[str, Any]) -> str:
+    if _is_bottom_item(item):
+        return "bottom"
+    if _detect_is_outerwear(str(item.get("title") or "")):
+        return "outerwear"
+    return "top"
+
+
+def _detect_is_short_polo(title: str, item_type: str = "top") -> bool:
+    if item_type != "top":
         return False
     title_l = (title or "").lower()
     if "polo shirt" in title_l or "polo-shirt" in title_l:
         return True
-    if any(_contains_term(title_l, kw) for kw in _NON_POLO_GARMENT_KEYWORDS):
+    if any(_contains_term(title_l, w) for w in NON_POLO_WORDS):
         return False
-    # Evita falso positivo em títulos que apenas contêm a marca "Polo Ralph Lauren" + "shirt" (camisa)
-    title_wo_brand = re.sub(r"\bpolo\s+(?:by\s+)?ralph\s+lauren\b", " ", title_l)
-    if _contains_term(title_wo_brand, "shirt"):
-        return False
-    return _contains_term(title_wo_brand, "polo")
+    return _contains_term(title_l, "polo")
 
 
 def apply_audit_gates(
@@ -2379,74 +2397,117 @@ def apply_audit_gates(
     door_price: float,
     brand: str = "",
     title: str = "",
-    is_bottom: bool = False,
+    default_item_type: str = "top",
 ) -> dict[str, Any]:
     reasons: list[str] = []
+    raw_type = str(audit.get("item_type") or "").strip().lower()
+    item_type = raw_type if raw_type in ("top", "outerwear", "bottom") else default_item_type
+    audit["item_type"] = item_type
+
     chest = _parse_opt_cm(audit.get("chest_cm"))
     length = _parse_opt_cm(audit.get("length_cm"))
     shoulders = _parse_opt_cm(audit.get("shoulders_cm"))
     outseam = _parse_opt_cm(audit.get("outseam_cm"))
     is_vintage = _parse_opt_bool(audit.get("is_vintage_label"))
+    is_womens = _parse_opt_bool(audit.get("is_womens_item"))
     size_tag_visible = _parse_opt_bool(audit.get("size_tag_visible"))
+    care_tag_readable = _parse_opt_bool(audit.get("care_tag_readable"))
 
     audit["chest_cm"] = chest
     audit["length_cm"] = length
     audit["shoulders_cm"] = shoulders
     audit["outseam_cm"] = outseam
     audit["is_vintage_label"] = is_vintage
+    audit["is_womens_item"] = is_womens
     audit["size_tag_visible"] = size_tag_visible
+    audit["care_tag_readable"] = care_tag_readable
 
     material = (audit.get("material_confirmed") or "").lower()
     brand_l = f"{brand} {title}".lower()
     title_l = (title or "").lower()
 
-    # 1. Etiqueta antiga / vintage
+    has_meas = any(v is not None for v in (chest, length, outseam))
+    audit["has_measurements"] = has_meas
+    care_ok = care_tag_readable is True
+
+    # 1. Género errado, vintage e lista negra textual
+    if is_womens is True:
+        reasons.append("peça de senhora mal categorizada")
     if is_vintage is True:
         reasons.append("etiqueta de coleção antiga/vintage")
+    if any(k in title_l for k in VINTAGE_KEYWORDS):
+        reasons.append("anúncio com descritor vintage/revendedor")
+    if "uniqlo" in brand_l and UT_PATTERN.search(title_l):
+        reasons.append("linha gráfica Uniqlo UT (lista negra)")
 
-    # 2. Medidas
-    if not is_bottom:
-        if chest is not None and (chest < 51 or chest >= 60):
-            reasons.append(f"peito fora do intervalo ({chest:g} cm)")
+    # 2. Medidas por categoria
+    if item_type == "top":
+        if chest is not None and (chest < 53 or chest >= 60):
+            reasons.append(f"peito fora do intervalo ({chest:g} cm; alvo 53–59 cm)")
         if length is not None and length < 67:
             reasons.append(f"comprimento curto para 1,86 m ({length:g} cm)")
         if shoulders is not None and shoulders < 42:
             reasons.append(f"ombros estreitos ({shoulders:g} cm)")
-        if outseam is not None and outseam < 104 and chest is None and shoulders is None:
-            reasons.append(f"comprimento lateral curto ({outseam:g} cm)")
-    else:
+    elif item_type == "outerwear":
+        if chest is not None and (chest < 55 or chest > 64):
+            reasons.append(f"peito exterior de casaco fora do intervalo ({chest:g} cm)")
+        if length is not None and length < 67:
+            reasons.append(f"casaco curto para 1,86 m ({length:g} cm)")
+    elif item_type == "bottom":
         if outseam is not None and outseam < 104:
             reasons.append(f"comprimento lateral curto ({outseam:g} cm)")
 
     # 3. Tetos rígidos de preço à porta
-    is_premium_fiber = any(
-        k in material for k in ("lã", "la ", "merino", "caxemira", "cashmere", "linho", "linen", "wool")
+    is_wool_knit = any(
+        k in material for k in ("lã", "merino", "caxemira", "cashmere", "wool", "lambswool")
     )
-    is_outerwear = _detect_is_outerwear(title_l)
-    is_polo = _detect_is_polo(title_l, is_bottom=is_bottom)
+    is_premium_fiber = care_ok and (
+        is_wool_knit
+        or any(k in material for k in ("linho", "linen", "penugem", "penas", "down"))
+    )
+    is_short_polo = _detect_is_short_polo(title_l, item_type=item_type)
 
-    if "uniqlo" in brand_l and not is_premium_fiber and not is_outerwear and door_price > 20:
+    if is_wool_knit and item_type == "top" and not has_meas and door_price > 17:
+        reasons.append(f"lã/caxemira sem medidas acima de 17 € ({door_price:.2f} €)")
+    elif "uniqlo" in brand_l and item_type != "outerwear" and not is_premium_fiber and door_price > 20:
         reasons.append(f"Uniqlo acima do teto ({door_price:.2f} € > 20 €)")
-    elif is_polo and door_price > 20:
+    elif is_short_polo and door_price > 20:
         reasons.append(f"polo acima do teto ({door_price:.2f} € > 20 €)")
-    elif not is_premium_fiber and not is_outerwear and not is_bottom and door_price > 24:
+    elif item_type == "top" and not is_premium_fiber and door_price > 24:
         reasons.append(f"algodão/básico acima do teto ({door_price:.2f} € > 24 €)")
 
-    # 4. Penalização se não houver etiqueta de tamanho visível em peças caras
+    # 4. Etiqueta de tamanho ausente em peças > 15 €
     if size_tag_visible is False and door_price > 15:
         reasons.append("etiqueta de tamanho não visível nas fotos")
 
+    # 5. Aplicação dos resultados e travão anti-inflação de nota
+    score = int(audit.get("score") or 5)
+    cap_missing: list[str] = []
+    if not has_meas:
+        cap_missing.append("sem medidas")
+    if not care_ok:
+        cap_missing.append("etiqueta composição ilegível/ausente")
+
+    score_capped = False
+    if cap_missing and score > 7:
+        score = 7
+        score_capped = True
+
     if reasons:
         audit["approved"] = False
-        audit["score"] = min(int(audit.get("score") or 5), 5)
+        audit["score"] = min(score, 5)
         gate_msg = "Rejeitado por regras automáticas: " + "; ".join(reasons) + "."
         existing_fit = str(audit.get("fit_note") or "").strip()
         audit["fit_note"] = f"{gate_msg} {existing_fit}".strip()[:300]
         audit["audit_gate_triggered"] = True
         audit["audit_gate_reasons"] = reasons
+        audit["score_cap_reasons"] = []
     else:
+        audit["score"] = score
+        audit["approved"] = bool(audit.get("approved")) and score >= 7
         audit["audit_gate_triggered"] = False
         audit["audit_gate_reasons"] = []
+        audit["score_cap_reasons"] = cap_missing if score_capped else []
 
     return audit
 
@@ -2467,22 +2528,13 @@ def build_item_audit_prompt(watch: dict[str, Any], item: dict[str, Any], num_pho
         photos_detail = f"{num_photos} (todas as fotos do anúncio)" if num_photos > 1 else "1"
 
     return (
-        f"Audita este anúncio da Vinted seguindo rigorosamente todas as regras do sistema.\n\n"
-        f"Missão ativa: {watch['name']}\n"
-        f"Notas específicas da missão: {watch.get('style_notes', 'Nenhuma adicional.')}\n\n"
-        f"Metadados completos do anúncio:\n"
-        f"- Título completo: {item['title']}\n"
+        "Audita este anúncio da Vinted seguindo rigorosamente todas as regras do sistema.\n\n"
+        f"- Título: {item['title']}\n"
         f"- Marca: {item.get('brand') or '(não indicada)'}\n"
-        f"- Tamanho listado: {item.get('size') or '(não indicado)'}\n"
-        f"- Estado declarado: {item.get('condition') or '(não indicado)'}\n"
-        f"- Preço anunciado: {price:.2f} €\n"
+        f"- Tamanho anunciado: {item.get('size') or '(não indicado)'}\n"
         f"- Preço total estimado à porta (c/ proteção + portes): ~{landed:.2f} €\n"
         f"- Fotos enviadas: {photos_detail}\n"
-        f"- Descrição completa do vendedor:\n{desc_text}\n\n"
-        "Antes de pontuar, verifica nas fotos e no texto: (1) extrai rigorosamente chest_cm, length_cm, shoulders_cm e outseam_cm de fita métrica (onde o tecido termina), esquemas manuscritos ou descrição (usa null se não existirem), "
-        "(2) preenche is_vintage_label (true em etiquetas 'Polo by Ralph Lauren', 'Polo Retail Europe/London', 'Northern Mariana Islands', etiqueta lateral de tamanho ou 'GANT CARE' antiga) e size_tag_visible (true só se o tamanho for claramente legível numa foto), "
-        "(3) preenche material_confirmed apenas com texto claramente legível nas etiquetas (ou 'não legível'/'não visível') e NUNCA comentes estado de zonas não fotografadas (ex.: punhos ou costas), "
-        "(4) verifica desgaste estrutural em polos (bainha ondulada, piqué cansado), xadrez madras/riscas múltiplas de escritório e os tetos rígidos de preço total à porta. "
+        f"- Descrição:\n{desc_text}\n\n"
         "Devolve apenas o JSON obrigatório."
     )
 
@@ -2495,7 +2547,7 @@ def _format_audit(
     door_price: float = 0.0,
     brand: str = "",
     title: str = "",
-    is_bottom: bool = False,
+    default_item_type: str = "top",
 ) -> dict[str, Any]:
     try:
         score = max(1, min(10, int(parsed.get("score") or 1)))
@@ -2516,9 +2568,13 @@ def _format_audit(
     audit = {
         "approved": approved,
         "score": score,
+        "item_type": str(parsed.get("item_type") or "").strip().lower(),
         "material_confirmed": material_confirmed,
         "size_tag_visible": _parse_opt_bool(parsed.get("size_tag_visible")),
+        "care_tag_readable": _parse_opt_bool(parsed.get("care_tag_readable")),
         "is_vintage_label": _parse_opt_bool(parsed.get("is_vintage_label")),
+        "is_womens_item": _parse_opt_bool(parsed.get("is_womens_item")),
+        "has_measurements": _parse_opt_bool(parsed.get("has_measurements")),
         "chest_cm": _parse_opt_cm(parsed.get("chest_cm")),
         "length_cm": _parse_opt_cm(parsed.get("length_cm")),
         "shoulders_cm": _parse_opt_cm(parsed.get("shoulders_cm")),
@@ -2534,20 +2590,25 @@ def _format_audit(
         door_price=door_price,
         brand=brand,
         title=title,
-        is_bottom=is_bottom,
+        default_item_type=default_item_type,
     )
 
 
 def audit_deal_with_ai(
     watch: dict[str, Any], item: dict[str, Any], photos_bytes: list[bytes]
 ) -> dict[str, Any]:
+    default_item_type = _infer_item_type(item)
     if not photos_bytes:
         return {
             "approved": False,
             "score": 4,
+            "item_type": default_item_type,
             "material_confirmed": "não visível",
             "size_tag_visible": False,
+            "care_tag_readable": False,
             "is_vintage_label": False,
+            "is_womens_item": False,
+            "has_measurements": False,
             "chest_cm": None,
             "length_cm": None,
             "shoulders_cm": None,
@@ -2559,10 +2620,10 @@ def audit_deal_with_ai(
             "photos_analyzed": 0,
             "audit_gate_triggered": False,
             "audit_gate_reasons": [],
+            "score_cap_reasons": [],
         }
 
     user_prompt = build_item_audit_prompt(watch, item, len(photos_bytes))
-    is_bottom = _is_bottom_item(item)
     door_price = calculate_landed_cost(float(item.get("price") or 0.0))
     brand = str(item.get("brand") or watch.get("name") or "")
     title = str(item.get("title") or "")
@@ -2580,7 +2641,7 @@ def audit_deal_with_ai(
                     door_price=door_price,
                     brand=brand,
                     title=title,
-                    is_bottom=is_bottom,
+                    default_item_type=default_item_type,
                 )
         except Exception as exc:
             log.warning("IA 'gemini' falhou em #%s: %s", item["vinted_id"], exc)
@@ -2598,7 +2659,7 @@ def audit_deal_with_ai(
                     door_price=door_price,
                     brand=brand,
                     title=title,
-                    is_bottom=is_bottom,
+                    default_item_type=default_item_type,
                 )
         except Exception as exc:
             log.warning("IA 'groq' (visão) falhou em #%s: %s", item["vinted_id"], exc)
@@ -2616,7 +2677,7 @@ def audit_deal_with_ai(
                     door_price=door_price,
                     brand=brand,
                     title=title,
-                    is_bottom=is_bottom,
+                    default_item_type=default_item_type,
                 )
         except Exception as exc:
             log.warning("IA 'openrouter' (visão) falhou em #%s: %s", item["vinted_id"], exc)
@@ -2624,9 +2685,13 @@ def audit_deal_with_ai(
     return {
         "approved": False,
         "score": 5,
+        "item_type": default_item_type,
         "material_confirmed": "não visível",
         "size_tag_visible": False,
+        "care_tag_readable": False,
         "is_vintage_label": False,
+        "is_womens_item": False,
+        "has_measurements": False,
         "chest_cm": None,
         "length_cm": None,
         "shoulders_cm": None,
@@ -2638,6 +2703,7 @@ def audit_deal_with_ai(
         "photos_analyzed": 0,
         "audit_gate_triggered": False,
         "audit_gate_reasons": [],
+        "score_cap_reasons": [],
     }
 
 
@@ -2891,7 +2957,13 @@ def main() -> None:
                 meas_bits.append(f"Ext:{audit['outseam_cm']:g}")
             meas_str = f" [{' '.join(meas_bits)} cm]" if meas_bits else ""
             gate_reasons = audit.get("audit_gate_reasons") or []
-            gate_tag = f" [GATE: {'; '.join(gate_reasons)}]" if audit.get("audit_gate_triggered") else ""
+            cap_reasons = audit.get("score_cap_reasons") or []
+            if audit.get("audit_gate_triggered"):
+                gate_tag = f" [GATE: {'; '.join(gate_reasons)}]"
+            elif cap_reasons:
+                gate_tag = f" [CAP<=7: {', '.join(cap_reasons)}]"
+            else:
+                gate_tag = ""
             log.info(
                 "  [IA %s%s%s] #%s %r (%.2f € | -%.0f%%) -> approved=%s score=%d%s%s | %s",
                 audit["source"],
