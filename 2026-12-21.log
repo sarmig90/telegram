@@ -4448,3 +4448,30 @@
 16:02:15 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
 16:02:15 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 16:02:17 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): TREKURE TK60 Arrancador de emergência 7000 A (1 unidade) — Rejeitado por falta de fontes independentes suficientes: a evidência contém apenas preços de lojas Amazon (es e nl) e um agregador de promoções (Chollometro), sem retalhistas independentes válidos para validar o desconto de 39% contra o preço de mercado real.
+
+===== RUN 2026-12-21 16:05:37 WET (#50841617192) =====
+16:05:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:05:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290379 (ASIN=B0FFZT2483, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:05:41 | INFO | Pesquisa web [tinysearch] 'Tamanho L Tommy Hilfiger UM0UM03379 T-shirt preta para homem preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [540 hoje, 8077 mês]
+16:05:45 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (27.04 EUR vs mediana 36.41 EUR, -26%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:05:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:05:46 | INFO | [PortugalGeek] Sem novas publicações.
+16:05:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+16:05:47 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183852 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+16:05:50 | INFO | Pesquisa web [tinysearch] '21 DEZ 51 ofertas escolhidas a dedo com descontos até preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [541 hoje, 8078 mês]
+16:05:51 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+16:05:51 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+16:05:54 | INFO | Pesquisa web [ddgs] '21 DEZ 51 ofertas escolhidas a dedo com descontos até preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [81 hoje, 1208 mês]
+16:05:57 | INFO | Pesquisa web [ddgs] '21 DEZ 51 ofertas escolhidas preço' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [82 hoje, 1209 mês]
+16:06:03 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Lista agregada de 51 ofertas diversas do canal Descontos AINANAS — A publicação refere-se a uma lista agregada de 51 ofertas distintas e não a um produto específico, impossibilitando a auditoria de preços e o cálculo de desconto.
+16:06:06 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:06:06 | INFO | [Chollometro] Ignorado (já avaliado asin:B0BD2HFX2V): chollometro/90983
+16:06:08 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger 3-Pack Signature Embroidery T-Shirts UM0UM03379 review pros cons problemas' -> 9 resultado(s) [542 hoje, 8079 mês]
+16:06:08 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+16:06:08 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+16:06:08 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:06:08 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:06:08 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+16:06:09 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+16:06:09 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+16:06:42 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (47/200 hoje)): Tommy Hilfiger 3-Pack Signature Embroidery T-Shirts UM0UM03379 (pack de 3 t-shirts pretas tamanho L) (-46% / 22.86 EUR)
