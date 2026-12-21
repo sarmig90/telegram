@@ -6088,3 +6088,33 @@
 21:06:12 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 21:06:51 | INFO | Amazon EU [B0H5Q9G51M]: 3/3 lidas (ok=1, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 60.95 € [360/900 hoje, 3553 mês]
 21:06:53 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (65/200 hoje)): Corsair iCUE LINK LX360 RGB, Kit de 3 ventoinhas PWM (-47% / 53.95 EUR)
+
+===== RUN 2026-12-21 21:10:46 WET (#50899884336) =====
+21:10:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:10:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290467 (ASIN=B0DZCMWXRG, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+21:10:52 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://sportsdirect.pt/timex-mens-water-resistant-analogue-quartz-watch-750636 -> https://www.sportsdirect.pt/timex
+21:10:52 | INFO | Pesquisa web [tinysearch] 'Timex Legacy Black Relógio analógico de quartzo para homem com preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [744 hoje, 8281 mês]
+21:10:54 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (36.22 EUR vs mediana 94.95 EUR, -62%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:10:55 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:10:55 | INFO | [PortugalGeek] Sem novas publicações.
+21:10:55 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:10:56 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0HNPHXF1G): descontosAinanas/183917
+21:10:56 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183918 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+21:11:03 | INFO | Pesquisa web [tinysearch] 'Tanga Prozis SkinFlow para mulher e preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [745 hoje, 8282 mês]
+21:11:03 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:11:03 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:11:07 | WARNING | Erro na pesquisa ddgs (Tanga Prozis SkinFlow para mulher e preço Portugal Espanha): No results found.
+21:11:16 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Tanga Prozis SkinFlow (1 unidade) — A oferta apresenta um preço de 8,99€, enquanto o produto está disponível no site da Prozis por 6,99€. Trata-se de um aumento de preço face ao valor de mercado habitual, não sendo uma promoção real. [Bloqueado Python: mediana real 6.99 EUR -> +29%]
+21:11:17 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:11:17 | INFO | [Chollometro] Sem novas publicações.
+21:11:19 | INFO | Pesquisa reviews [tinysearch] 'Timex Legacy Ocean (TW2Y46700 review pros cons problemas' -> 10 resultado(s) [746 hoje, 8283 mês]
+21:11:19 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:11:19 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:11:19 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:11:19 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:11:19 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+21:11:20 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+21:11:20 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+21:11:56 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+21:11:56 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+21:11:58 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Timex Legacy Ocean (TW2Y46700) — Rejeitado por falta de fontes independentes suficientes (regra 3: exige >= 2 retalhistas independentes para dispensar histórico Amazon, e não há histórico Amazon na evidência). Além disso, há uma inconsistência crítica: o texto do post descreve 'bracelete preta em plástico' e o link aponta para B01wK3WA6 (Legacy Black, aço/plástico preto), mas a Etapa 1 e a evidência de reviews focam-se no TW2Y46700 (Legacy Ocean, plástico oceânico azul/verde). Sem confirmação de que o preço de 36.22 EUR se aplica ao modelo TW2Y46700 ou se o link correto foi usado, a auditoria não pode validar a oferta com confiança alta.
