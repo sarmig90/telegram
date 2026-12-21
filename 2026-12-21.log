@@ -86,3 +86,29 @@
 00:11:08 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
 00:11:08 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 00:11:12 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Umatoll Bicicleta de equilíbrio sem pedais cor-de-rosa (1 unidade) — Sem qualquer preço de mercado verificável para o mesmo produto/modelo Umatoll, é impossível confirmar o desconto alegado nem o preço mínimo histórico. A alegação de 'preço mínimo histórico' não é sustentada por evidência. Rejeitado por falta de fontes independentes.
+
+===== RUN 2026-12-21 00:15:56 WET (#50699630149) =====
+00:15:56 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:15:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290161 (ASIN=B0CL284K3K, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:16:08 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [9/900 hoje, 3202 mês]
+00:16:08 | INFO | Pesquisa web [tinysearch] 'Vilico Luvas de ciclismo de inverno para mulher quentes e preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [11 hoje, 7548 mês]
+00:16:08 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:16:09 | INFO | Pesquisa web [exa] 'Vilico Luvas de ciclismo de inverno para mulher quentes e preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [2/45 hoje, 541 mês]
+00:16:11 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (10.98 EUR vs mediana 19.0 EUR, -42%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:16:12 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:16:12 | INFO | [PortugalGeek] Sem novas publicações.
+00:16:12 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:16:12 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:16:13 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:16:13 | INFO | [Chollometro] Sem novas publicações.
+00:16:15 | INFO | Pesquisa reviews [tinysearch] 'Vilico Luvas de ciclismo de inverno para mulher review pros cons problemas' -> 7 resultado(s) [12 hoje, 7549 mês]
+00:16:15 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+00:16:15 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:16:15 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:16:15 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:16:15 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+00:16:15 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+00:16:15 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+00:16:15 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+00:16:15 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+00:16:19 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Vilico Luvas de ciclismo de inverno para mulher (1 par) — Apenas 1 retalhista independente válido (viamotor.pt, 19 EUR) na evidência de pesquisa; a regra exige ≥2 para aprovar ofertas Amazon sem histórico CamelCamelCamel. O desconto face a essa única referência é ~42%, mas a base de comparação é insuficiente para confirmar o preço de mercado habitual com confiança. Rejeição por falta de fontes independentes suficientes, não por qualidade do produto.
