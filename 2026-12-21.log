@@ -4007,3 +4007,63 @@
 14:47:02 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 0.9s) na Etapa 1 — failover imediato no pool.
 14:47:12 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 10.0s) na Etapa 1 — failover imediato no pool.
 14:47:12 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-21 14:50:44 WET (#50826646717) =====
+14:50:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:50:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290358 (ASIN=B0BNQCPHZ2, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:50:54 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [230/900 hoje, 3423 mês]
+14:50:54 | INFO | Pesquisa web [tinysearch] 'Cofan Yuca Utensílio para cuidados da pele preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [489 hoje, 8026 mês]
+14:50:54 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+14:50:54 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:50:57 | INFO | Pesquisa web [ddgs] 'Cofan Yuca Utensílio para cuidados da pele preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [59 hoje, 1186 mês]
+14:51:00 | INFO | Pesquisa web [ddgs] 'Cofan Yuca Utensílio para cuidados preço' -> 6 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [60 hoje, 1187 mês]
+14:51:00 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+14:51:03 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0BNQCPHZ2 camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (1 histórico, 0 retalhistas) [490 hoje, 8027 mês]
+14:51:05 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Cofan Yuca | Fritadeira sem óleo (Air Fryer) — O preço promocional de 52.35 EUR representa um desconto real de apenas 13% face ao histórico recente na Amazon.es (59.95 EUR), não atingindo o patamar mínimo de 20% necessário para ser considerado imperdível.
+14:51:05 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290359 (ASIN=B0F1CPDMTM, modelo=gemini-3.5-flash-lite)...
+14:51:09 | INFO | Pesquisa web [tinysearch] 'd Alba Piedmont First Spray Serum Bruma facial hidratante e preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [491 hoje, 8028 mês]
+14:51:45 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (28.45 EUR vs mediana 52.49 EUR, -46%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+14:51:45 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0GYRWJXFF): bilbiamtengarsada/290360
+14:51:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290361 (ASIN=B0CX4T8KM6, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:51:48 | INFO | Pesquisa web [tinysearch] 'ODK Secretária branca com 3 gavetas de tecido 100 x preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [492 hoje, 8029 mês]
+14:52:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (67.59 EUR vs mediana 119.0 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:52:08 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:52:08 | INFO | [PortugalGeek] Sem novas publicações.
+14:52:09 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:52:09 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FBMDZY83): descontosAinanas/183821
+14:52:09 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0F6749CNK): descontosAinanas/183822
+14:52:09 | INFO | [Descontos AINANAS] Cooldown alerta levantado por baixa de preço (asin:B07XMD6L7B: 5.44 -> 0.79 EUR): descontosAinanas/183823
+14:52:09 | INFO | [Descontos AINANAS] Cooldown avaliação levantado por baixa de preço (asin:B07XMD6L7B: 5.44 -> 0.79 EUR): descontosAinanas/183823
+14:52:09 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183823 (ASIN=B07XMD6L7B, modelo=gemini-3.5-flash-lite)...
+14:52:14 | INFO | Pesquisa web [tinysearch] 'Máscara de coloração Wella Professionals Color Fresh Mask hidratante deposita preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [493 hoje, 8030 mês]
+14:52:25 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (6.99 EUR vs mediana 20.04 EUR, -65%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:52:25 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FVXVKGCD): descontosAinanas/183824
+14:52:27 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:52:29 | INFO | [Chollometro] A avaliar chollometro/90979 (ASIN=B0G6CZ9MFT, modelo=gemini-3.5-flash-lite)...
+14:52:32 | INFO | Pesquisa web [tinysearch] 'UN Cargador UGREEN Nexode Mini 45W preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [494 hoje, 8031 mês]
+14:52:39 | WARNING | API Gemini indisponível (503 em 2.0s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+14:52:49 | INFO | [Chollometro] Candidato aprovado no crivo Python (15.99 EUR vs mediana 28.25 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:52:51 | INFO | Pesquisa reviews [tinysearch] 'd'Alba Piedmont White Truffle First Spray Serum review pros cons problemas' -> 10 resultado(s) [495 hoje, 8032 mês]
+14:52:53 | INFO | Pesquisa reviews [tinysearch] 'ODK Secretária branca com 3 gavetas de tecido review pros cons problemas' -> 8 resultado(s) [496 hoje, 8033 mês]
+14:52:55 | INFO | Pesquisa reviews [tinysearch] 'Wella Professionals Color Fresh Mask Máscara Pigmentante review pros cons problemas' -> 10 resultado(s) [497 hoje, 8034 mês]
+14:52:55 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:52:55 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:52:55 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:52:55 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:52:55 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+14:52:57 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+14:52:57 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+14:53:32 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+14:53:32 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+14:53:35 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): d'Alba Piedmont White Truffle First Spray Serum, Pack de 2 x 100 ml — A evidência de mercado apenas cobre a unidade de 100ml (26,99 €), não o pack de 2x100ml. O preço promocional de 28,45 € para 200ml implica ~14,23 €/100ml, o que é inferior ao preço unitário de mercado, mas a falta de confirmação direta do pack de 2 unidades em retalhistas independentes impede a validação robusta do desconto real face ao preço habitual do pack específico.
+14:53:35 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): ODK Secretária branca com 3 gavetas de tecido, 100 x 48 cm, 1 unidade — As evidências de pesquisa referem-se a modelos diferentes (Moviflor, HOMCOM, Conforama) ou dimensões distintas, não permitindo validar o preço de mercado do modelo ODK específico. Sem referência de preço externa válida, não é possível confirmar o desconto real.
+14:53:35 | INFO | [Descontos AINANAS] Ignorado antes do Telegram (duplicado de chave asin:B07XMD6L7B): Wella Professionals Color Fresh Mask Máscara Pigmentante 150ml
+14:53:40 | INFO | Pesquisa reviews [tinysearch] 'Ugreen Nexode Mini 45W Carregador review pros cons problemas' -> 10 resultado(s) [498 hoje, 8035 mês]
+14:53:40 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:53:40 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:53:40 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:53:40 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:53:40 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+14:53:40 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Used 929, Requested 109. Please try again in 2.28s. Need more tokens?…
+14:53:40 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+14:53:58 | INFO | [Chollometro] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (9/200 hoje)): Ugreen Nexode Mini 45W Carregador 1x (-43% / 12.0 EUR)
