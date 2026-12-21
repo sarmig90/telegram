@@ -5190,3 +5190,31 @@
 18:41:08 | INFO | [Descontos AINANAS] Sem novas publicações.
 18:41:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:41:09 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-21 18:45:16 WET (#50872604091) =====
+18:45:16 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:45:17 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290421 (ASIN=B0F38Q6MTW, modelo=gemini-3.1-flash-lite)...
+18:45:24 | INFO | Pesquisa web [tinysearch] 'THOMPSON THVC32NPFR Aspirador vertical de 130 W com depósito de preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [619 hoje, 8156 mês]
+18:45:30 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Aspirador vertical THOMPSON THVC32NPFR — Não foi possível validar o preço de mercado através de retalhistas independentes, uma vez que o modelo THOMPSON THVC32NPFR não apresenta concorrência direta verificável nas fontes fornecidas. A ausência de dados de mercado impede a classificação como imperdível.
+18:45:30 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290422 (ASIN=B08ZNSWVV4, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+18:45:33 | INFO | Pesquisa web [tinysearch] 'Dreams Drapes Emily Conjunto de capa de edredão fácil de preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [620 hoje, 8157 mês]
+18:45:39 | WARNING | API Gemini indisponível (503 em 0.9s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+18:45:51 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Dreams & Drapes Emily, Conjunto de capa de edredão King — O desconto real face à média de mercado (22,50€) é de apenas 19%, não atingindo o limiar de 35% necessário para ser considerado imperdível. [Bloqueado Python: mediana real 22.50 EUR -> -19%]
+18:45:52 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:45:52 | INFO | [PortugalGeek] Sem novas publicações.
+18:45:53 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:45:53 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FK1FS7X4): descontosAinanas/183888
+18:45:54 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183889 (ASIN=B0CD3197RV, modelo=gemini-3.1-flash-lite)...
+18:45:56 | INFO | Pesquisa web [tinysearch] 'Jogo de cartas Mattel Games UNO The Amazing Spider-Man com preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [621 hoje, 8158 mês]
+18:46:08 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (5.07 EUR vs mediana 11.29 EUR, -55%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+18:46:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:46:10 | INFO | [Chollometro] Ignorado (já avaliado asin:B0DPHFYNY4): chollometro/90990
+18:46:12 | INFO | Pesquisa reviews [tinysearch] 'Mattel Games UNO The Amazing Spider-Man review pros cons problemas' -> 8 resultado(s) [622 hoje, 8159 mês]
+18:46:12 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:46:12 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:46:12 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:46:12 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:46:12 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+18:46:13 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+18:46:13 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+18:46:22 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (56/200 hoje)): Mattel Games UNO The Amazing Spider-Man (1 unidade) (-55% / 6.22 EUR)
