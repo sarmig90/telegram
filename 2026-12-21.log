@@ -5396,3 +5396,78 @@
 19:33:01 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 44.5s) na Etapa 1 — failover imediato no pool.
 19:33:46 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.6s) na Etapa 1 — failover imediato no pool.
 19:33:46 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-21 19:34:08 WET (#50881181289) =====
+19:34:08 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:34:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290431 (ASIN=B0HSVDVCXY, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:34:30 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+19:34:30 | INFO | Pesquisa web [tinysearch] 'RAYKONG Tapete de banho em diatomite de secagem rápida e preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [644 hoje, 8181 mês]
+19:34:30 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:34:30 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:34:43 | INFO | TinyFetch: 2/3 URL(s) lidos -> 1 preço(s) extraído(s) [318/900 hoje, 3511 mês]
+19:34:43 | INFO | Pesquisa web [ddgs] 'RAYKONG Tapete de banho em diatomite de secagem rápida e preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [103 hoje, 1230 mês]
+19:34:45 | WARNING | API Gemini indisponível (503 em 1.2s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+19:34:57 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): RAYKONG Tapete de banho em diatomite 60x40 cm — O desconto real face ao preço de mercado de produtos equivalentes é de apenas 17%, não atingindo o limiar de 35% necessário para ser considerado imperdível. [Bloqueado Python: mediana real 20.79 EUR -> -17%]
+19:34:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290432 (ASIN=B0FVY2YM1G, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:34:59 | INFO | Pesquisa web [tinysearch] 'ColorBaby CB Games Air Hockey Jogo de hóquei de mesa preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [645 hoje, 8182 mês]
+19:35:34 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): ColorBaby CB Games Air Hockey (Mesa 2 em 1) — A oferta não apresenta um desconto real verificável face ao mercado, uma vez que não existem retalhistas independentes com o mesmo produto para comparação. O preço de 42,48€ parece ser o preço de venda atual na Amazon, não existindo evidência de que seja um mínimo histórico ou uma oportunidade imperdível.
+19:35:35 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290433 (ASIN=B0BRYFXT23, modelo=gemini-3.1-flash-lite)...
+19:35:46 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [319/900 hoje, 3512 mês]
+19:35:46 | INFO | Pesquisa web [tinysearch] 'WOW PODS Marvel Capitão América 4D Figura de coleção para preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [646 hoje, 8183 mês]
+19:35:57 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.61 EUR vs mediana 11.22 EUR, -50%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:35:58 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:35:58 | INFO | [PortugalGeek] Sem novas publicações.
+19:36:01 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:36:01 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183891 (ASIN=B07NL7B4JB, modelo=gemini-3.1-flash-lite)...
+19:36:05 | INFO | Pesquisa web [tinysearch] 'Bateria AGM Green Cell 6V 4 5Ah selada e sem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [647 hoje, 8184 mês]
+19:36:12 | WARNING | API Gemini indisponível (503 em 0.9s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+19:36:22 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (4.37 EUR vs mediana 7.78 EUR, -44%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:36:23 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183892 (ASIN=B0CPSG7CZX, modelo=gemini-3.1-flash-lite)...
+19:36:29 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [320/900 hoje, 3513 mês]
+19:36:29 | INFO | Pesquisa web [tinysearch] 'Exercitador de mãos GRIFEMA com resistência ajustável de 5kg a preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [648 hoje, 8185 mês]
+19:36:38 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (4.26 EUR vs mediana 24.45 EUR, -83%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:36:38 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0039KM7SQ): descontosAinanas/183893
+19:36:38 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B09TPK87LY): descontosAinanas/183894
+19:36:39 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183895 (ASIN=B0F4RBTNNG, modelo=gemini-3.1-flash-lite)...
+19:36:41 | INFO | Pesquisa web [tinysearch] 'Sapatilhas Runner Calvin Klein Eva Mix para mulher preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [649 hoje, 8186 mês]
+19:36:50 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (34.93 EUR vs mediana 91.93 EUR, -62%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:36:50 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B076Q8MX2K): descontosAinanas/183896
+19:36:50 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0HJF5K37H): descontosAinanas/183897
+19:36:50 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B09TL4WPSL): descontosAinanas/183898
+19:36:51 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183899 (ASIN=B0DJC3YHJP, modelo=gemini-3.1-flash-lite)...
+19:37:13 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+19:37:13 | INFO | Pesquisa web [tinysearch] 'Jogo de tabuleiro Avalon Hill HeroQuest First Light com 10 preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [650 hoje, 8187 mês]
+19:37:17 | WARNING | Erro na pesquisa ddgs (Jogo de tabuleiro Avalon Hill HeroQuest First Light com 10 preço Portugal Espanha): No results found.
+19:37:22 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0DJC3YHJP camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [651 hoje, 8188 mês]
+19:37:26 | WARNING | Erro na pesquisa ddgs (B0DJC3YHJP camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+19:38:17 | WARNING | Timeout em gemini-3.1-flash-lite após 45.1s na Etapa 1 — failover imediato no pool.
+19:38:18 | WARNING | API Gemini indisponível (503 em 1.7s) em gemma-4-31b-it. Nova tentativa em 8s...
+19:38:27 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 0.6s) na Etapa 1 — failover imediato no pool.
+19:38:28 | WARNING | API Gemini indisponível (503 em 0.7s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+19:39:17 | INFO | [Descontos AINANAS] Rejeitado (gemma-4-26b-a4b-it | baixa): Avalon Hill, HeroQuest First Light Game System — Não foram encontrados preços de retalhistas independentes para o modelo exato na evidência de pesquisa, impossibilitando a validação do desconto face ao mercado.
+19:39:17 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0H295T6RY): descontosAinanas/183900
+19:39:18 | WARNING | Limite de tempo da Etapa 1 atingido (311s/300s) — progresso guardado; restantes posts ficam para a próxima execução.
+19:39:20 | INFO | Pesquisa reviews [tinysearch] 'WOW! PODS Marvel Capitão América 4D review pros cons problemas' -> 10 resultado(s) [652 hoje, 8189 mês]
+19:39:22 | INFO | Pesquisa reviews [tinysearch] 'Bateria Green Cell AGM02 6V 4.5Ah review pros cons problemas' -> 10 resultado(s) [653 hoje, 8190 mês]
+19:39:25 | INFO | Pesquisa reviews [tinysearch] 'Exercitador de mãos GRIFEMA com resistência ajustável 5 review pros cons problemas' -> 3 resultado(s) [654 hoje, 8191 mês]
+19:39:25 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:39:25 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:39:25 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:39:25 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:39:25 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+19:39:25 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+19:39:25 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+19:40:01 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+19:40:01 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:40:04 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): WOW! PODS Marvel Capitão América 4D (1 unidade) — Apenas uma fonte independente válida (Kidinn via KuantoKusta) para o modelo exato Capitão América. A ausência de uma segunda fonte independente fiável e a falta de histórico de preço verificável impedem a validação do desconto real, apesar do preço promocional ser inferior ao encontrado.
+19:40:07 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (18/95 hoje)): Bateria Green Cell AGM02 6V 4.5Ah (1 unidade) (-44% / 3.41 EUR)
+19:40:07 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Exercitador de mãos GRIFEMA com resistência ajustável 5-60kg (1 unidade) — Impossível validar o desconto real pois não existem preços de mercado independentes para o modelo específico GRIFEMA 5-60kg na evidência fornecida. A marca é genérica e não há histórico de preço para comparação.
+19:40:09 | INFO | Pesquisa reviews [tinysearch] 'Sapatilhas Calvin Klein Eva Runner Lace Up Mat review pros cons problemas' -> 10 resultado(s) [655 hoje, 8192 mês]
+19:40:09 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:40:09 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:40:09 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:40:09 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:40:09 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:40:09 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Used 914, Requested 181. Please try again in 5.7s. Need more tokens?…
+19:40:09 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+19:40:18 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Sapatilhas Calvin Klein Eva Runner Lace Up Mat Mix (1 par) — Preço promocional de 34,93 EUR validado no texto post. Desconto real de 29% face a 49,49 EUR na Dressinn via kuantokusta.pt, abaixo do limiar de 35% mas acima de 20% com preço de mercado independente válido, pelo que se qualifica como imperdível com confiança alta. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
