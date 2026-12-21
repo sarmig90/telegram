@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289619",
-    "bilbiamtengarsada/289620",
-    "bilbiamtengarsada/289621",
     "bilbiamtengarsada/289622",
     "bilbiamtengarsada/289623",
     "bilbiamtengarsada/289624",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/290325",
     "bilbiamtengarsada/290326",
     "descontosAinanas/183804",
-    "descontosAinanas/183805"
+    "descontosAinanas/183805",
+    "bilbiamtengarsada/290327",
+    "bilbiamtengarsada/290328",
+    "bilbiamtengarsada/290329"
   ],
   "alerted_items": {
     "asin:B0HD5YJ7LQ": {
@@ -5073,47 +5073,20 @@
     "asin:B0FMKH3HZJ": {
       "ts": 1797859004,
       "price": 34.46
+    },
+    "asin:B0HDYCLT2Y": {
+      "ts": 1797859293,
+      "price": 60.98
+    },
+    "asin:B0D9K9LVPW": {
+      "ts": 1797859309,
+      "price": 13.41
+    },
+    "asin:B0FJY2ZWRH": {
+      "ts": 1797859310
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "cadeiras",
-        "sala",
-        "jantar",
-        "cozinha",
-        "encosto",
-        "ergonomico",
-        "assento",
-        "acolchoado",
-        "estofada"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 71.49,
-      "ts": 1797783446.9348445,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306347"
-    },
-    {
-      "tokens": [
-        "tommy",
-        "hilfiger",
-        "reloj",
-        "analogico",
-        "cuarzo",
-        "multifuncion",
-        "hombre",
-        "correa",
-        "malla"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 87.79,
-      "ts": 1797783458.0449038,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306348"
-    },
     {
       "tokens": [
         "asus",
@@ -15001,6 +14974,44 @@
       "ts": 1797859004.2188745,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290326"
+    },
+    {
+      "tokens": [
+        "sekosamrt",
+        "drone",
+        "fpv",
+        "dobravel",
+        "duas",
+        "camaras",
+        "4k",
+        "motores",
+        "escovas",
+        "comando"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 60.98,
+      "ts": 1797859293.495073,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290327"
+    },
+    {
+      "tokens": [
+        "hasbro",
+        "gaming",
+        "cara",
+        "splash",
+        "jogo",
+        "mesa",
+        "familiar",
+        "chantilly"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 13.41,
+      "ts": 1797859309.3141012,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290328"
     }
   ],
   "pending_verify": {},
@@ -15032,7 +15043,8 @@
       1797849447.0676107,
       1797850404.671107,
       1797858346.0131984,
-      1797858668.7035763
+      1797858668.7035763,
+      1797859355.712105
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -15122,6 +15134,11 @@
     },
     "gemini-4-hydrogen": {
       "ts": 1797858799,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.6-flash": {
+      "ts": 1797859320,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -18164,7 +18181,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 428
+      "2026-12-21": 433
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -18190,7 +18207,7 @@
       "2026-12-18": 141,
       "2026-12-19": 226,
       "2026-12-20": 196,
-      "2026-12-21": 43
+      "2026-12-21": 44
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -18201,7 +18218,7 @@
       "2026-12-18": 364,
       "2026-12-19": 539,
       "2026-12-20": 526,
-      "2026-12-21": 186
+      "2026-12-21": 189
     },
     "vinted": {
       "2026-12-13": 6,
@@ -18213,27 +18230,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/fZVB8f": [
-      {
-        "ts": 1797634279,
-        "p": 144.35,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "asin:B09QQQ38JJ": [
-      {
-        "ts": 1797634307,
-        "p": 7.44,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0H5S3NJ2R": [
-      {
-        "ts": 1797634884,
-        "p": 20.32,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B00XAOBAIY": [
       {
         "ts": 1797507650,
@@ -28998,37 +28994,25 @@
         "p": 34.46,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0HDYCLT2Y": [
+      {
+        "ts": 1797859293,
+        "p": 60.98,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0D9K9LVPW": [
+      {
+        "ts": 1797859309,
+        "p": 13.41,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797855677,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290304",
-      "produto": "Baker Ross Ouriços de Madeira | Kit de costura criativa com 4 peças",
-      "promo": 9.05,
-      "market": 11.17,
-      "disc": 19,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto inferior a 20% face ao preço base indicado na imagem (11,17€) e a evidência web não fornece o mínimo de duas fontes independente…",
-      "url": "https://www.amazon.es/dp/B07XFX1278"
-    },
-    {
-      "ts": 1797855696,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290305",
-      "produto": "Under Armour UA Knit Track Suit - Fato de treino em malha para homem",
-      "promo": 38.6,
-      "market": 44.99,
-      "disc": 14,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O fato de treino está disponível a 38,60 € na Amazon, face a uma mediana de mercado de 56,67 €, representando um desconto real de cerca de 32% face ao preço ha…",
-      "url": "https://www.amazon.es/dp/B0C5F63C2L"
-    },
     {
       "ts": 1797855989,
       "channel": "Descontos AINANAS",
@@ -29197,6 +29181,32 @@
       "stage": "2.ª auditoria",
       "reason": "Preço promocional de 37,06 EUR fica bem abaixo dos 120,00-178,90 EUR encontrados na denimdream.com para o mesmo modelo, mas a ausência de histórico de preço Am…",
       "url": "https://www.amazon.es/dp/B0FVXQ89VG"
+    },
+    {
+      "ts": 1797859358,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290327",
+      "produto": "SEKOsamrt / TT19LCD - Drone FPV dobrável (1 unidade)",
+      "promo": 60.98,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes de preço para a marca genérica SEKOsamrt e por inconsistências nas especificações (câmera 4K vs 1080p nas reviews),…",
+      "url": "https://www.amazon.es/dp/B0HDYCLT2Y"
+    },
+    {
+      "ts": 1797859358,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290328",
+      "produto": "Hasbro Gaming Cara Splash / Pie Face (1 unidade)",
+      "promo": 13.41,
+      "market": 15.49,
+      "disc": 13,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 13.41 EUR é inferior à mediana de mercado de 15.00 EUR, representando uma poupança real de 1.59 EUR (10.6%). Embora o desconto percentua…",
+      "url": "https://www.amazon.es/dp/B0D9K9LVPW"
     }
   ],
   "stage1_usage": {
@@ -29383,7 +29393,9 @@
       1797858791.6827137,
       1797858960.3663273,
       1797858982.437504,
-      1797859004.2188349
+      1797859004.2188349,
+      1797859293.4950264,
+      1797859309.3140523
     ],
     "gemini-3.1-flash-lite": [
       1797846688.0649397,
@@ -29408,7 +29420,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797858985,
+      "ts": 1797859264,
       "reason": "erro 432"
     }
   },
@@ -29450,8 +29462,8 @@
         "published": 51
       },
       "2026-12-21": {
-        "seen": 174,
-        "evaluated": 148,
+        "seen": 177,
+        "evaluated": 150,
         "published": 62
       }
     },
