@@ -1,0 +1,24 @@
+===== RUN 2026-12-21 00:01:09 WET (#50698034449) =====
+00:01:09 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:01:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290153 (ASIN=B0DH595MYF, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:01:28 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [3/900 hoje, 3196 mês]
+00:01:28 | INFO | Pesquisa web [tinysearch] 'NIVEA Body Milk Loção hidratante corporal 625 ml preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [1 hoje, 7538 mês]
+00:01:30 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (4.33 EUR vs mediana 8.84 EUR, -51%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:01:30 | INFO | [Dezcontos.pt] Ignorado (cooldown alerta asin:B08TJ1Z1NP): bilbiamtengarsada/290154
+00:01:31 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:01:31 | INFO | [PortugalGeek] Sem novas publicações.
+00:01:31 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:01:31 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:01:32 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:01:32 | INFO | [Chollometro] Sem novas publicações.
+00:01:33 | INFO | Pesquisa reviews [tinysearch] 'NIVEA Body Milk Nutritivo review pros cons problemas' -> 10 resultado(s) [2 hoje, 7539 mês]
+00:01:33 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+00:01:33 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:01:33 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:01:33 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:01:33 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3-flash (thinking=LOW)...
+00:01:33 | WARNING | Modelo gemini-3-flash rejeitado (404) — a saltar no pool (verifica o nome em filters.json).
+00:01:33 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+00:01:34 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+00:01:34 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+00:01:41 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (1/200 hoje)): NIVEA Body Milk Nutritivo, 625 ml (-51% / 4.51 EUR)
