@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289597",
-    "bilbiamtengarsada/289598",
-    "bilbiamtengarsada/289599",
     "descontosAinanas/183340",
     "bilbiamtengarsada/289600",
     "bilbiamtengarsada/289601",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/183799",
     "bilbiamtengarsada/290310",
     "descontosAinanas/183800",
-    "chollometro/90976"
+    "chollometro/90976",
+    "bilbiamtengarsada/290311",
+    "bilbiamtengarsada/290312",
+    "descontosAinanas/183801"
   ],
   "alerted_items": {
     "asin:B0HD5YJ7LQ": {
@@ -4978,32 +4978,16 @@
     },
     "asin:B0F4K4RCJK": {
       "ts": 1797857145
+    },
+    "asin:B0F4K9JW6Q": {
+      "ts": 1797857446
+    },
+    "asin:B0DP4YBD8H": {
+      "ts": 1797857468,
+      "price": 28.89
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "meezaa",
-        "telescopio",
-        "astronomico",
-        "adultos",
-        "profissional",
-        "80",
-        "mm",
-        "abertura",
-        "600",
-        "portatil",
-        "telescopios"
-      ],
-      "codes": [
-        "600"
-      ],
-      "strong_codes": [],
-      "price": 91.48,
-      "ts": 1797782767.82521,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306330"
-    },
     {
       "tokens": [
         "fonte",
@@ -14873,6 +14857,27 @@
       "ts": 1797856852.8978295,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290309"
+    },
+    {
+      "tokens": [
+        "l'or",
+        "espresso",
+        "ristretto",
+        "pack",
+        "120",
+        "capsulas",
+        "cafe",
+        "compativeis",
+        "nespresso"
+      ],
+      "codes": [
+        "120"
+      ],
+      "strong_codes": [],
+      "price": 28.89,
+      "ts": 1797857468.9502938,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290312"
     }
   ],
   "pending_verify": {},
@@ -17854,7 +17859,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 393
+      "2026-12-21": 394
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17891,7 +17896,7 @@
       "2026-12-18": 364,
       "2026-12-19": 539,
       "2026-12-20": 526,
-      "2026-12-21": 161
+      "2026-12-21": 162
     },
     "vinted": {
       "2026-12-13": 6,
@@ -28667,24 +28672,18 @@
         "p": 354.77,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DP4YBD8H": [
+      {
+        "ts": 1797857468,
+        "p": 28.89,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797852943,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290289",
-      "produto": "Beberolen Conjunto de frutas e legumes de madeira para brincar",
-      "promo": 22.0,
-      "market": 30.49,
-      "disc": 28,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 22,00€ apresenta um desconto face ao valor indicado na imagem (30,49€), mas a ausência de preços concorrentes independentes em Portugal…",
-      "url": "https://www.amazon.es/dp/B0B5R72SZR"
-    },
     {
       "ts": 1797852968,
       "channel": "Dezcontos.pt",
@@ -28866,6 +28865,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto indicado na imagem face ao preço de referência da Amazon, a evidência web não apresenta preços de retalhistas independentes comparáveis para…",
       "url": "https://www.amazon.es/dp/B0H9SGL2D6"
+    },
+    {
+      "ts": 1797857468,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290312",
+      "produto": "L'Or Espresso Ristretto, Pack de 120 cápsulas (3x 40 un.)",
+      "promo": 28.89,
+      "market": 41.97,
+      "disc": 31,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O pack de 120 cápsulas fica a 28,89€ (0,24€/cápsula), resultando num desconto de 31% face ao preço de referência de 41,97€ no Continente. Como apenas existe um…",
+      "url": "https://www.amazon.es/dp/B0DP4YBD8H"
     }
   ],
   "stage1_usage": {
@@ -29038,7 +29050,8 @@
       1797855989.5379205,
       1797856366.6543605,
       1797856553.0353856,
-      1797856852.897785
+      1797856852.897785,
+      1797857468.9502187
     ],
     "gemini-3.1-flash-lite": [
       1797846688.0649397,
@@ -29101,8 +29114,8 @@
         "published": 51
       },
       "2026-12-21": {
-        "seen": 158,
-        "evaluated": 134,
+        "seen": 160,
+        "evaluated": 135,
         "published": 54
       }
     },
@@ -29138,7 +29151,7 @@
         "published": 33
       },
       "2026-12-21": {
-        "seen": 65,
+        "seen": 66,
         "evaluated": 17,
         "published": 1
       }
