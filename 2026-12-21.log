@@ -2124,3 +2124,26 @@
 09:41:09 | INFO | [Descontos AINANAS] Sem novas publicações.
 09:41:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 09:41:09 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-21 09:45:58 WET (#50773091416) =====
+09:45:58 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:45:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290253 (ASIN=B09QMBFV83, modelo=gemini-3.5-flash-lite)...
+09:46:01 | INFO | Pesquisa web [tinysearch] 'BOSS T-Shirt RN 3P Classic Pack de 3 t-shirts em preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [214 hoje, 7751 mês]
+09:46:08 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): BOSS T-Shirt RN 3P Classic | Pack de 3 t-shirts em algodão para homem — O pack de 3 t-shirts BOSS encontra-se a 26,53 € na Amazon.es, abaixo do preço praticado por retalhistas como a Boozt (35,96 €), representando um desconto real de 26%. [Bloqueado Python: mediana real 38.98 EUR -> -32%]
+09:46:08 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290254 (ASIN=B0CKXS32WT, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:46:12 | INFO | Pesquisa web [tinysearch] 'Adidas Terrex Anylander Sapatilhas de caminhada para mulher preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [215 hoje, 7752 mês]
+09:46:20 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (40.59 EUR vs mediana 67.47 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:46:21 | INFO | [PortugalGeek] Encontradas 19 publicações na pré-visualização.
+09:46:21 | INFO | [PortugalGeek] Sem novas publicações.
+09:46:21 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:46:21 | INFO | [Descontos AINANAS] Sem novas publicações.
+09:46:22 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:46:22 | INFO | [Chollometro] A avaliar chollometro/90968 (ASIN=B08691HXQ1, modelo=gemini-3.5-flash-lite)...
+09:46:29 | INFO | Pesquisa web [tinysearch] 'Pienso Taste Of The Wild Pacific Stream 12 2 kg preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [216 hoje, 7753 mês]
+09:46:37 | WARNING | API Gemini indisponível (503 em 2.1s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+09:46:58 | INFO | Amazon EU [B08691HXQ1]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 42.85 € [84/900 hoje, 3277 mês]
+09:46:58 | INFO | [Chollometro] Rejeitado (gemini-3.5-flash-lite | alta): Taste of the Wild Pacific Stream Canine com Salmão 12,2 kg — O preço promocional de 42,85€ representa um desconto real de 34% face à mediana de mercado (67,82€), ficando ligeiramente abaixo do limiar de 35% necessário para o estatuto imperdível.
+09:47:01 | INFO | Pesquisa reviews [tinysearch] 'Adidas Terrex Anylander Sapatilhas de caminhada para mulher review pros cons problemas' -> 4 resultado(s) [217 hoje, 7754 mês]
+09:47:01 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:47:13 | INFO | Amazon EU [B0CKXS32WT]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 40.59 € [87/900 hoje, 3280 mês]
+09:47:15 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (7/16 hoje)): Adidas Terrex Anylander Sapatilhas de caminhada para mulher (1 par) (-40% / 26.88 EUR)
