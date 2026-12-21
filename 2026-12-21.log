@@ -1740,3 +1740,34 @@
 08:44:57 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 08:45:08 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): L'Oréal Paris Men Expert Barber Club 5 em 1 gel para corpo, cabelo e barba, 400 ml — Sem nenhum retalhista independente na evidência que venda o mesmo produto (5-em-1, 400 ml), é impossível validar o PVPR de 8,31€ nem calcular desconto real. O PVPR não pode ser confirmado nem refutado; rejeição por falta de fontes comparáveis.
 08:45:08 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (alta): LEGO Botanicals Ramos de Magnólia 11510 (1 unidade) — Preço promocional 29,48€ representa 34% de desconto sobre a mediana de 44,99€ (3 fontes independentes). Desconto está 1 ponto percentual abaixo do limiar de 35%, mas o preço é claramente o mais baixo de todo o mercado disponível, superando em 10,51€ o próximo preço mais baixo (Idealo 39,99€). A relação qualidade/preço é excelente para um set LEGO Botanicals de qualidade comprovada. [Bloqueado Python (2.ª auditoria): mediana real 44.99 EUR -> -34%]
+
+===== RUN 2026-12-21 08:45:26 WET (#50762240682) =====
+08:45:26 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:45:27 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290223 (ASIN=B09TL4WPSL, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:45:35 | INFO | Pesquisa web [tinysearch] 'Nostalgia Retro Micro-ondas de bancada de 25 L 800 W preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [154 hoje, 7691 mês]
+08:45:38 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Nostalgia Retro | Micro-ondas de bancada 25 L 800 W — Apesar do preço promocional atrativo de 52,21 EUR face a alternativas equivalentes no mercado nacional, a ausência de histórico de preços verificável ou de retalhistas independentes diretos limita a confiança da auditoria.
+08:45:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290224 (ASIN=B0FCMFCVL4, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:45:59 | INFO | Pesquisa web [tinysearch] 'Vretti TP2-Y Mini impressora térmica portátil Bluetooth para Android e preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [155 hoje, 7692 mês]
+08:45:59 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+08:45:59 | INFO | Pesquisa web [exa] 'Vretti TP2-Y Mini impressora térmica portátil Bluetooth para Android e preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [23/45 hoje, 562 mês]
+08:46:03 | INFO | Pesquisa web [ddgs] 'Vretti TP2-Y Mini impressora térmica portátil Bluetooth para Android e preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [4 hoje, 1131 mês]
+08:46:11 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.49 EUR vs mediana 16.6 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:46:11 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:46:11 | INFO | [PortugalGeek] Sem novas publicações.
+08:46:12 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:46:12 | INFO | [Descontos AINANAS] Sem novas publicações.
+08:46:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:46:13 | INFO | [Chollometro] A avaliar chollometro/90965 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+08:46:16 | INFO | Pesquisa web [tinysearch] 'UN Battlefield 6 Standard Edition PS5 preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [156 hoje, 7693 mês]
+08:46:23 | INFO | [Chollometro] Candidato aprovado no crivo Python (14.99 EUR vs mediana 29.99 EUR, -50%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:46:25 | INFO | Pesquisa reviews [tinysearch] 'Vretti TP2-Y Mini Impressora Térmica Portátil Bluetooth (com review pros cons problemas' -> 10 resultado(s) [157 hoje, 7694 mês]
+08:46:29 | INFO | Pesquisa reviews [tinysearch] 'EA, Battlefield 6 Standard Edition PS5 review pros cons problemas' -> 1 resultado(s) [158 hoje, 7695 mês]
+08:46:29 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:46:32 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+08:46:32 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:46:43 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+08:46:43 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+08:46:45 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:46:45 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+08:47:08 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Vretti TP2-Y Mini Impressora Térmica Portátil Bluetooth (com 2 rolos) — O preço promocional de 9.49 EUR é muito próximo do valor habitual de mercado praticado em lojas independentes (9.64 EUR em dibbs.pt), resultando num desconto real irrelevante de cerca de 2%.
+08:47:12 | INFO | [Chollometro] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (2/16 hoje)): EA, Battlefield 6 Standard Edition PS5 (1 unidade) (-38% / 9.31 EUR)
