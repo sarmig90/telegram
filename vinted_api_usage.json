@@ -162,6 +162,51 @@
           "items": 318
         }
       }
+    },
+    "2026-12-21": {
+      "summary_sent": false,
+      "summary_sent_at": null,
+      "apify_usd_start": 1.8947016744574239,
+      "apify_cu_start": 0.0,
+      "scripts": {
+        "vinted_deals": {
+          "runs": 1,
+          "direct_ok": 4,
+          "direct_fail": 0,
+          "direct_items": 192,
+          "proxy_ok": 0,
+          "proxy_fail": 0,
+          "proxy_items": 0,
+          "apify_calls": 0,
+          "apify_items": 0,
+          "ai_calls": 13,
+          "ai_429": 0
+        }
+      },
+      "providers": {
+        "gemini": {
+          "calls": 13,
+          "ok": 12,
+          "err_429": 0,
+          "err_other": 1,
+          "tokens": 73805,
+          "models": {
+            "gemini-3.5-flash-lite": {
+              "calls": 12,
+              "ok": 11,
+              "err_429": 0,
+              "tokens": 67438
+            },
+            "gemini-3.1-flash-lite": {
+              "calls": 1,
+              "ok": 1,
+              "err_429": 0,
+              "tokens": 6367
+            }
+          }
+        }
+      },
+      "scrapers": {}
     }
   }
 }
