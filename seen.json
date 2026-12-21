@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183270",
     "bilbiamtengarsada/289540",
     "descontosAinanas/183271",
     "descontosAinanas/183272",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/183739",
     "chollometro/90960",
     "descontosAinanas/183740",
-    "chollometro/90961"
+    "chollometro/90961",
+    "chollometro/90962"
   ],
   "alerted_items": {
     "asin:B0DFWDWX7M": {
@@ -5289,29 +5289,13 @@
     "asin:B0H9SRVM1S": {
       "ts": 1797835552,
       "price": 23.28
+    },
+    "asin:8402422705": {
+      "ts": 1797839159,
+      "price": 19.9
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "beurer",
-        "mg",
-        "79",
-        "massage",
-        "gun",
-        "sensitive",
-        "pistola",
-        "massagem",
-        "muscular",
-        "compacta"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 30.44,
-      "ts": 1797761528.8914356,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306283"
-    },
     {
       "tokens": [
         "rockdove",
@@ -15117,6 +15101,23 @@
       "ts": 1797835552.263282,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183738"
+    },
+    {
+      "tokens": [
+        "13",
+        "rue",
+        "percebe",
+        "edicion",
+        "integral",
+        "bruguera",
+        "clasica"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 19.9,
+      "ts": 1797839159.5619676,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90962"
     }
   ],
   "pending_verify": {},
@@ -18659,7 +18660,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 91
+      "2026-12-21": 92
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -29506,24 +29507,18 @@
         "p": 23.28,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:8402422705": [
+      {
+        "ts": 1797839159,
+        "p": 19.9,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797813986,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290176",
-      "produto": "Mattel Disney Pixar Toy Story 5, Conjunto Jessie e Equipa Double A (JLR69)",
-      "promo": 41.46,
-      "market": 41.49,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o preço da Amazon seja inferior ao praticado na Disney Store, existe um retalhista em Portugal a vender o mesmo produto por 27.99€, tornando a oferta da…",
-      "url": "https://www.amazon.es/dp/B0FG9161NJ"
-    },
     {
       "ts": 1797813994,
       "channel": "Dezcontos.pt",
@@ -29705,6 +29700,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço promocional na Amazon (23,28€) é superior ao preço de venda habitual no site oficial da marca (22,90€), não existindo qualquer desconto real face ao me…",
       "url": "https://www.amazon.es/dp/B0H9SRVM1S"
+    },
+    {
+      "ts": 1797839159,
+      "channel": "Chollometro",
+      "post_id": "chollometro/90962",
+      "produto": "13, Rúe del Percebe (edición integral) Bruguera Clásica",
+      "promo": 19.9,
+      "market": 20.42,
+      "disc": 3,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 19,90€ está alinhado com o mercado, apresentando um desconto residual de apenas 5% face ao preço habitual de 20,95€, não cumprindo os cr…",
+      "url": "https://www.amazon.es/dp/8402422705"
     }
   ],
   "stage1_usage": {
@@ -30304,7 +30312,8 @@
       1797816698.8303788,
       1797817258.0078065,
       1797817269.713561,
-      1797835552.2632284
+      1797835552.2632284,
+      1797839159.5619245
     ],
     "gemma-4-31b-it": []
   },
@@ -30425,7 +30434,8 @@
         "published": 6
       },
       "2026-12-21": {
-        "seen": 2
+        "seen": 3,
+        "evaluated": 1
       }
     },
     "portugalgeek": {
