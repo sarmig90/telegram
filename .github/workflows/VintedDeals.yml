@@ -34,6 +34,11 @@ on:
         required: false
         default: false
         type: boolean
+      send_today_log:
+        description: "Enviar já o ficheiro de log de hoje no Telegram (equivalente a /log)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -52,6 +57,16 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Mount logs branch (git worktree)
+        run: |
+          git fetch origin logs || true
+          if git show-ref --verify --quiet refs/remotes/origin/logs; then
+            git worktree add -B logs _logs_wt origin/logs
+          else
+            git worktree add --orphan -b logs _logs_wt
+          fi
+          mkdir -p _logs_wt/vinted_deals
+
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
@@ -66,6 +81,7 @@ jobs:
         env:
           VINTED_BOT_TOKEN: ${{ secrets.VINTED_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_USER_ID }}
+          LOG_ALLOWED_CHAT_IDS: ${{ vars.VINTED_LOG_CHAT_IDS }}
           ZENROWS_API_KEY: ${{ secrets.ZENROWS_API_KEY }}
           SCRAPINGANT_API_KEY: ${{ secrets.SCRAPINGANT_API_KEY }}
           SCRAPEDO_API_KEY: ${{ secrets.SCRAPEDO_API_KEY }}
@@ -76,6 +92,8 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           APIFY_ACTOR_ID: ${{ vars.APIFY_ACTOR_ID }}
+          VINTED_LOGS_DIR: "_logs_wt/vinted_deals"
+          LOG_RETENTION_DAYS: "30"
           MAX_WATCHES_PER_RUN: "2"
           MAX_FREE_PROXY_CALLS_PER_RUN: "2"
           MAX_FREE_PROXY_CALLS_PER_DAY: "10"
@@ -84,7 +102,32 @@ jobs:
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           IGNORE_SEEN: ${{ github.event.inputs.ignore_seen || 'false' }}
           SEND_QUOTA_SUMMARY: ${{ github.event.inputs.send_quota_summary || 'false' }}
+          SEND_TODAY_LOG: ${{ github.event.inputs.send_today_log || 'false' }}
         run: python vinted_deals.py
+
+      - name: Commit and push daily logs to logs branch
+        if: ${{ always() && github.event.inputs.dry_run != 'true' }}
+        run: |
+          if [ -d "_logs_wt" ]; then
+            cd _logs_wt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            if [ -n "$(git status --porcelain vinted_deals)" ]; then
+              git add -A vinted_deals
+              git commit -m "chore(vinted-deals): append daily log [skip ci]"
+              for attempt in 1 2 3; do
+                git pull --rebase --autostash origin logs || true
+                if git push origin logs; then
+                  break
+                fi
+                sleep 2
+              done
+            else
+              echo "Sem alterações em _logs_wt/vinted_deals."
+            fi
+            cd ..
+            git worktree remove --force _logs_wt || true
+          fi
 
       - name: Commit and push seen deals and API usage
         if: ${{ github.event.inputs.dry_run != 'true' }}
