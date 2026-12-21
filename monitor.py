@@ -216,7 +216,7 @@ INFO_NOTICE_LINE_RE = re.compile(
     re.IGNORECASE,
 )
 BOT_ALERT_PREFIX_RE = re.compile(
-    r"^\s*(?:✅|❌|⚠️?|🎯)?\s*(?:COMPENSA|NÃO\s+COMPENSA|NAO\s+COMPENSA|SEM\s+EVID[ÊE]NCIA\s+SUFICIENTE|WATCHLIST(?:\s*\([^)]*\))?)\s*[—–\-:]\s*",
+    r"^\s*(?:🔥|✅|❌|⚠️?|🎯)?\s*(?:IMPERD[ÍI]VEL|COMPENSA|NÃO\s+COMPENSA|NAO\s+COMPENSA|SEM\s+EVID[ÊE]NCIA\s+SUFICIENTE|WATCHLIST(?:\s*\([^)]*\))?)\s*[—–\-:]\s*",
     re.IGNORECASE,
 )
 BOT_META_LINE_RE = re.compile(
@@ -2696,7 +2696,7 @@ def _extract_store_links_from_bot_msg(msg: dict) -> list[dict]:
 
 
 def parse_own_approved_channel_alert(msg: dict, raw_text: str) -> dict | None:
-    """Deteta e extrai dados de um alerta '✅ COMPENSA' já auditado pelo próprio canal."""
+    """Deteta e extrai dados de um alerta '✅ COMPENSA' ou '🔥 IMPERDÍVEL' já auditado pelo próprio canal."""
     if not raw_text:
         return None
     lines = [ln.strip() for ln in raw_text.splitlines()]
@@ -2705,8 +2705,9 @@ def parse_own_approved_channel_alert(msg: dict, raw_text: str) -> dict | None:
         return None
 
     first = non_empty[0]
-    if not re.match(r"^\s*✅?\s*COMPENSA\s*[—–\-:]\s*", first, re.IGNORECASE):
+    if not re.match(r"^\s*(?:✅|🔥)?\s*(?:COMPENSA|IMPERD[ÍI]VEL)\s*[—–\-:]\s*", first, re.IGNORECASE):
         return None
+    is_super_header = bool(re.match(r"^\s*🔥?\s*IMPERD[ÍI]VEL\s*[—–\-:]\s*", first, re.IGNORECASE))
 
     origin = msg.get("forward_origin")
     fwd_chat = (
@@ -2775,12 +2776,13 @@ def parse_own_approved_channel_alert(msg: dict, raw_text: str) -> dict | None:
             if m_s1:
                 orig_stage1 = m_s1.group(1).strip()
             if m_au:
-                orig_audit = m_au.group(1).strip()
+                orig_audit = re.sub(r"\s*#imperd[íi]vel\b", "", m_au.group(1), flags=re.IGNORECASE).strip()
         else:
             just_parts.append(ln)
 
     verdict = {
         "imperdivel": True,
+        "super_deal": is_super_header,
         "confianca": "alta",
         "minimo_historico_real": min_hist,
         "produto": produto,
@@ -6148,6 +6150,59 @@ def should_notify(verdict: dict, cfg: dict) -> bool:
     return (real_disc_pct >= min_disc) or (is_hist_low and real_disc_pct >= hist_low_min_disc)
 
 
+def is_super_deal(
+    verdict: dict | None,
+    cfg: dict | None = None,
+    search_meta: dict | None = None,
+) -> bool:
+    """Classificação determinística Python do nível topo (🔥 IMPERDÍVEL) sobre ofertas já aprovadas."""
+    if not isinstance(verdict, dict):
+        return False
+    if str(verdict.get("confianca", "")).strip().lower() != "alta":
+        return False
+    if normalize_quality_rating(verdict.get("valor_compra")) == "baixo":
+        return False
+
+    promo = to_float(verdict.get("preco_promo_eur"), 0.0)
+    market = to_float(verdict.get("preco_mercado_habitual_eur"), 0.0)
+    if promo <= 0 or market <= promo:
+        return False
+
+    cfg_d = cfg if isinstance(cfg, dict) else {}
+    savings = round(market - promo, 2)
+    real_disc_pct = round((savings / market) * 100)
+
+    min_savings = max(0.0, to_float(cfg_d.get("super_deal_min_savings_eur", 0), 0.0))
+    if min_savings > 0 and savings < min_savings:
+        return False
+
+    min_sources = max(1, int(cfg_d.get("super_deal_min_market_sources", 2) or 2))
+    med_fontes = verdict.get("mediana_fontes")
+    raw_prices = verdict.get("precos_mercado_encontrados")
+    if isinstance(med_fontes, list) and med_fontes:
+        sources_cnt = len(med_fontes)
+    elif isinstance(raw_prices, list) and raw_prices:
+        valid_stores = {
+            normalize_store_name(str(it.get("loja", "")))
+            for it in raw_prices
+            if isinstance(it, dict)
+            and not is_invalid_market_store_name(str(it.get("loja", "")))
+            and 0 < to_float(it.get("preco_eur"), -1.0) < 50000
+        }
+        sources_cnt = len(valid_stores)
+    else:
+        sources_cnt = int((search_meta or {}).get("independent_priced_domains", 0) or 0)
+
+    if sources_cnt < min_sources:
+        return False
+
+    min_disc = to_float(cfg_d.get("super_deal_min_discount_pct", 50), 50.0)
+    hist_low_min_disc = to_float(cfg_d.get("super_deal_hist_low_min_discount_pct", 35), 35.0)
+    is_hist_low = bool(verdict.get("minimo_historico_real"))
+
+    return (real_disc_pct >= min_disc) or (is_hist_low and real_disc_pct >= hist_low_min_disc)
+
+
 def is_amazon_history_store_name(store: str) -> bool:
     return any(w in store for w in AMAZON_HISTORY_STORE_WORDS)
 
@@ -7565,9 +7620,13 @@ def format_deal_telegram_html(
     tg_url: str = "",
     channel_history_summary: str = "",
     amazon_eu_alt: dict | None = None,
+    cfg: dict | None = None,
 ) -> str:
     esc = html.escape
     max_units = 1015 if has_photo else 3900
+    super_deal = is_super_deal(verdict, cfg=cfg, search_meta=search_meta)
+    badge_plain = "🔥 IMPERDÍVEL" if super_deal else "✅ COMPENSA"
+    badge_html = "🔥 <b>IMPERDÍVEL</b>" if super_deal else "✅ <b>COMPENSA</b>"
 
     produto = truncate_smart_utf16(
         str(verdict.get("produto") or "Oferta").strip(),
@@ -7619,11 +7678,13 @@ def format_deal_telegram_html(
     s1_label = (stage1_model or "-").strip()
     if has_photo:
         audit_label = truncate_utf16(format_compact_audit_status(audit_status), 75)
-        footer_plain = f"Pesquisa: {sources_used} | E1: {s1_label} | Aud: {audit_label}"
+        footer_core = f"Pesquisa: {sources_used} | E1: {s1_label} | Aud: {audit_label}"
     else:
         audit_label = truncate_utf16((audit_status or "-").strip(), 110)
-        footer_plain = f"Pesquisa: {sources_used} | Etapa 1: {s1_label} | Auditoria: {audit_label}"
-    footer_html = f"<i>{esc(footer_plain)}</i>"
+        footer_core = f"Pesquisa: {sources_used} | Etapa 1: {s1_label} | Auditoria: {audit_label}"
+    hashtag_suffix = " #imperdivel" if super_deal else ""
+    footer_plain = f"{footer_core}{hashtag_suffix}"
+    footer_html = f"<i>{esc(footer_core)}</i>{hashtag_suffix}"
 
     eu_alt_plain, eu_alt_html = format_amazon_eu_alt_parts(amazon_eu_alt)
     norm_tg_url = normalize_http_url(tg_url)
@@ -7633,7 +7694,7 @@ def format_deal_telegram_html(
 
     def _build_plain(p: str, c: str, f: str, links: list[dict], eu_p: str, h: str, q: str, j: str) -> str:
         pl = [
-            f"✅ COMPENSA — {p}",
+            f"{badge_plain} — {p}",
             price_plain,
             f"Origem: {ch_name} | Confiança: {conf} | Condições: {c}",
         ]
@@ -7678,7 +7739,7 @@ def format_deal_telegram_html(
         fontes = truncate_smart_utf16(fontes, max(0, utf16_len(fontes) - _overflow()))
 
     lines = [
-        f"✅ <b>COMPENSA</b> — <b>{esc(produto)}</b>",
+        f"{badge_html} — <b>{esc(produto)}</b>",
         price_html,
         f"<b>Origem:</b> {esc(ch_name)} | <b>Confiança:</b> {esc(conf)} | <b>Condições:</b> {esc(cond)}",
     ]
@@ -7714,6 +7775,7 @@ def send_deal_alert(
     stage1_model: str,
     run_url: str,
     image_cache: dict[str, bytes],
+    cfg: dict | None = None,
 ) -> None:
     ch_name = cand["channel_name"]
     rescued_offer = cand.get("amazon_eu_offer") if cand.get("amazon_eu_rescued") else None
@@ -7733,6 +7795,7 @@ def send_deal_alert(
 
     s_meta = cand.get("search_meta") or {}
     verify_store_links_before_send(http, s_meta, verdict=verdict, max_links=5)
+    tier_label = "IMPERDÍVEL" if is_super_deal(verdict, cfg=cfg, search_meta=s_meta) else "COMPENSA"
 
     html_msg = format_deal_telegram_html(
         ch_name=display_ch_name,
@@ -7744,6 +7807,7 @@ def send_deal_alert(
         tg_url=post.get("tg_url", ""),
         channel_history_summary=str(cand.get("channel_history_summary") or ""),
         amazon_eu_alt=eu_alt,
+        cfg=cfg,
     )
     send_telegram(
         http,
@@ -7754,8 +7818,9 @@ def send_deal_alert(
         run_url=run_url,
     )
     log.info(
-        "[%s] PUBLICADO NO TELEGRAM (%s | %s): %s (-%s%% / %s EUR)",
+        "[%s] PUBLICADO NO TELEGRAM [%s] (%s | %s): %s (-%s%% / %s EUR)",
         ch_name,
+        tier_label,
         stage1_model,
         audit_status,
         verdict.get("produto", "Oferta"),
@@ -8609,7 +8674,7 @@ def process_verify_group(
                             if eu_alt:
                                 cand["amazon_eu_alt"] = eu_alt
                         send_deal_alert(
-                            http, cand, audited, audit_status, used_stage1, run_url, image_cache
+                            http, cand, audited, audit_status, used_stage1, run_url, image_cache, cfg=cfg
                         )
                         ch_slug_pub = _resolve_cand_channel_slug(cand, cfg)
                         if ch_slug_pub:
@@ -10536,6 +10601,7 @@ def format_manual_verdict_html(
     search_meta: dict,
     channel_history_summary: str = "",
     alternatives: dict | None = None,
+    cfg: dict | None = None,
 ) -> str:
     esc = html.escape
     produto = str(verdict.get("produto") or "Produto não identificado").strip()
@@ -10549,7 +10615,10 @@ def format_manual_verdict_html(
     hist_tag = " | Mínimo histórico" if verdict.get("minimo_historico_real") else ""
 
     if approved:
-        badge = "✅ <b>COMPENSA</b>"
+        is_super = bool(verdict.get("super_deal")) or is_super_deal(
+            verdict, cfg=cfg, search_meta=search_meta
+        )
+        badge = "🔥 <b>IMPERDÍVEL</b>" if is_super else "✅ <b>COMPENSA</b>"
     elif conf != "alta":
         badge = "⚠️ <b>SEM EVIDÊNCIA SUFICIENTE</b>"
     else:
@@ -10744,6 +10813,7 @@ def process_manual_messages(
                 search_meta=own_search_meta,
                 channel_history_summary=channel_hist_summary,
                 alternatives=own_alts,
+                cfg=cfg,
             )
             send_telegram(
                 http,
@@ -11151,6 +11221,7 @@ def process_manual_messages(
             search_meta=search_meta,
             channel_history_summary=channel_hist_summary,
             alternatives=manual_alternatives,
+            cfg=cfg,
         )
         send_telegram(
             http,
@@ -11829,7 +11900,7 @@ def _run_main(
                                                 if eu_alt:
                                                     cand["amazon_eu_alt"] = eu_alt
                                             send_deal_alert(
-                                                http, cand, verdict, f"Etapa 1 ({used_model})", used_model, run_url, image_cache
+                                                http, cand, verdict, f"Etapa 1 ({used_model})", used_model, run_url, image_cache, cfg=cfg
                                             )
                                             increment_channel_activity(state, slug, cfg=cfg, published=1)
                                         if wl_match and should_notify_watchlist(verdict, wl_match, cfg):
