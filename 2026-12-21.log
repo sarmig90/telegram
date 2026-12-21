@@ -1823,3 +1823,28 @@
 08:51:42 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0G2QPW6CC): descontosAinanas/183751
 08:51:42 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:51:42 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-21 08:55:38 WET (#50764574553) =====
+08:55:38 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:55:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290232 (ASIN=B0DVCFRTC3, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:55:43 | INFO | Pesquisa web [tinysearch] 'O 42 CORREEE preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 0/2 lojas indep. relevantes) [166 hoje, 7703 mês]
+08:55:43 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+08:55:43 | INFO | Pesquisa web [exa] 'O 42 CORREEE preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 0/2 lojas indep. relevantes) [24/45 hoje, 563 mês]
+08:55:46 | INFO | Pesquisa web [ddgs] 'O 42 CORREEE preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [5 hoje, 1132 mês]
+08:56:06 | WARNING | Erro temporário na SerpApi (The read operation timed out) — a continuar sem Google Shopping.
+08:56:09 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Munich Arquero 30 Sapatilhas de andebol para homem (Tamanho 42) — Apesar de o desconto aparente face ao preço exibido ser de 40%, a evidência web não contém retalhistas independentes suficientes para verificar o preço de mercado habitual, resultando numa confiança baixa.
+08:56:09 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:56:09 | INFO | [PortugalGeek] Sem novas publicações.
+08:56:10 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:56:10 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183752 (ASIN=B0BN5WKTHF, modelo=gemini-3.5-flash-lite)...
+08:56:12 | INFO | Pesquisa web [tinysearch] 'Creme de Contorno de Olhos Remescar Bolsas e Olheiras 8ml preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [167 hoje, 7704 mês]
+08:56:19 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (20.04 EUR vs mediana 34.95 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:56:19 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183753 (ASIN=B01MSANUTT, modelo=gemini-3.5-flash-lite)...
+08:56:21 | INFO | Pesquisa web [tinysearch] 'Calças chino Dockers Easy Khaki Slim para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [168 hoje, 7705 mês]
+08:56:36 | INFO | Amazon EU [B01MSANUTT]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 57.25 € [51/900 hoje, 3244 mês]
+08:56:36 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Dockers Calças Chino Easy Khaki Slim Fit para homem (1 unidade) — O preço promocional de 57,25 € fica ligeiramente abaixo do PVP oficial de 69,00 €, mas existem referências de mercado inferiores (desde 32,49 €), não justificando o estatuto de imperdível. [Bloqueado Python: mediana real 50.75 EUR -> +13%]
+08:56:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:56:36 | INFO | [Chollometro] Sem novas publicações.
+08:56:39 | INFO | Pesquisa reviews [tinysearch] 'Remescar Creme de Contorno de Olhos Bolsas e review pros cons problemas' -> 3 resultado(s) [169 hoje, 7706 mês]
+08:56:39 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:56:56 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (2/16 hoje)): Remescar Creme de Contorno de Olhos Bolsas e Olheiras 8ml (-40% / 13.17 EUR)
