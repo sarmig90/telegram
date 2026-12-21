@@ -6145,3 +6145,29 @@
 21:16:41 | INFO | [Descontos AINANAS] Ignorado (URL resolvido excluído): descontosAinanas/183925
 21:16:41 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:16:41 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-21 21:21:03 WET (#50901824944) =====
+21:21:03 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:21:04 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290469 (ASIN=B098P1LZVN, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+21:21:07 | INFO | Pesquisa web [tinysearch] 'KREUL Mucki 2305 Conjunto de 8 tintas de dedos à preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [750 hoje, 8287 mês]
+21:21:09 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (13.16 EUR vs mediana 36.0 EUR, -63%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:21:10 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:21:10 | INFO | [PortugalGeek] Sem novas publicações.
+21:21:10 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:21:11 | INFO | [Descontos AINANAS] Ignorado (URL resolvido excluído): descontosAinanas/183926
+21:21:11 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183927 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+21:21:19 | INFO | Pesquisa web [tinysearch] 'Proteína Whey Isolada e Nativa Prozis Ultimate Series 1814g uma preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [751 hoje, 8288 mês]
+21:21:28 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Prozis Xtreme Whey / Hydro Isolate PRO 1814g — O preço promocional de 52,00€ representa um desconto real superior a 40% face ao valor de mercado habitual para este formato de proteína de alta gama, tornando a oferta genuinamente atrativa. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+21:21:28 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0HJ6HXDL3): descontosAinanas/183928
+21:21:28 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0BRYFXT23): descontosAinanas/183929
+21:21:29 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:21:29 | INFO | [Chollometro] Sem novas publicações.
+21:21:31 | INFO | Pesquisa reviews [tinysearch] 'KREUL Mucki 2305, Conjunto de 8 tintas de review pros cons problemas' -> 10 resultado(s) [752 hoje, 8289 mês]
+21:21:31 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:21:31 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:21:31 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:21:31 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:21:31 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+21:21:32 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+21:21:32 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+21:21:39 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): KREUL Mucki 2305, Conjunto de 8 tintas de dedos Premium wildChild, 8x 150 ml — Sem qualquer retalhista independente na evidência para o mesmo modelo e quantidade (8x150ml), é impossível validar o desconto nem o alegado preço mínimo histórico. Rejeitado por falta de fontes de comparação.
