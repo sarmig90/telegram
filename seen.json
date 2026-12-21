@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/305882",
-    "portugalgeek/305883",
     "portugalgeek/305884",
     "portugalgeek/305885",
     "portugalgeek/305886",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/290374",
     "descontosAinanas/183851",
     "chollometro/90982",
-    "bilbiamtengarsada/290375"
+    "bilbiamtengarsada/290375",
+    "bilbiamtengarsada/290376",
+    "bilbiamtengarsada/290377"
   ],
   "alerted_items": {
     "url:portugalgeek.com/zPjzKV": {
@@ -5088,29 +5088,16 @@
     "asin:B0D1C4XQSQ": {
       "ts": 1797868276,
       "price": 4.1
+    },
+    "asin:B0GC6MPDLY": {
+      "ts": 1797868550,
+      "price": 68.5
+    },
+    "asin:B0FX46FK79": {
+      "ts": 1797868567
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "altifalante",
-        "bluetooth",
-        "portatil",
-        "soundcore",
-        "select",
-        "go",
-        "20h",
-        "autonomia"
-      ],
-      "codes": [
-        "20h"
-      ],
-      "strong_codes": [],
-      "price": 20.32,
-      "ts": 1797789443.7305825,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/183668"
-    },
     {
       "tokens": [
         "bateria",
@@ -14965,6 +14952,28 @@
       "ts": 1797868276.3652453,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290375"
+    },
+    {
+      "tokens": [
+        "karcher",
+        "wd",
+        "17/4/20",
+        "aspirador",
+        "solidos",
+        "liquidos",
+        "deposito",
+        "17"
+      ],
+      "codes": [
+        "17/4/20"
+      ],
+      "strong_codes": [
+        "17/4/20"
+      ],
+      "price": 68.5,
+      "ts": 1797868550.7906137,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290376"
     }
   ],
   "pending_verify": {},
@@ -18054,7 +18063,7 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 534
+      "2026-12-21": 535
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -18091,7 +18100,7 @@
       "2026-12-18": 364,
       "2026-12-19": 539,
       "2026-12-20": 526,
-      "2026-12-21": 255
+      "2026-12-21": 258
     },
     "vinted": {
       "2026-12-13": 6,
@@ -18103,13 +18112,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/vD01ED": [
-      {
-        "ts": 1797668938,
-        "p": 83.71,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/cWtp99": [
       {
         "ts": 1797668951,
@@ -28859,24 +28861,18 @@
         "p": 4.1,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GC6MPDLY": [
+      {
+        "ts": 1797868550,
+        "p": 68.5,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797864815,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290361",
-      "produto": "ODK Secretária branca com 3 gavetas de tecido, 100 x 48 cm, 1 unidade",
-      "promo": 67.59,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "As evidências de pesquisa referem-se a modelos diferentes (Moviflor, HOMCOM, Conforama) ou dimensões distintas, não permitindo validar o preço de mercado do mo…",
-      "url": "https://www.amazon.es/dp/B0CX4T8KM6"
-    },
     {
       "ts": 1797865318,
       "channel": "Dezcontos.pt",
@@ -29058,6 +29054,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do preço promocional muito baixo de 4,10€ face aos 30,49€ indicados, não existem fontes externas independentes suficientes na evidência para validar o p…",
       "url": "https://www.amazon.es/dp/B0D1C4XQSQ"
+    },
+    {
+      "ts": 1797868566,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290376",
+      "produto": "Kärcher WD 3 V 17/4/20 Aspirador de sólidos e líquidos",
+      "promo": 68.5,
+      "market": 82.25,
+      "disc": 17,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 68,50 € bate o mínimo de mercado atual de 77,90 €, traduzindo-se num desconto real de cerca de 12% face às alternativas em Portugal. [Bl…",
+      "url": "https://www.amazon.es/dp/B0GC6MPDLY"
     }
   ],
   "stage1_usage": {
@@ -29306,7 +29315,8 @@
       1797867361.2687666,
       1797867666.7058082,
       1797867957.517477,
-      1797868276.365189
+      1797868276.365189,
+      1797868550.7905676
     ],
     "gemini-3.1-flash-lite": [
       1797846688.0649397,
@@ -29373,8 +29383,8 @@
         "published": 51
       },
       "2026-12-21": {
-        "seen": 223,
-        "evaluated": 193,
+        "seen": 225,
+        "evaluated": 194,
         "published": 70
       }
     },
