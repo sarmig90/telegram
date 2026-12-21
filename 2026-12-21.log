@@ -4067,3 +4067,25 @@
 14:53:40 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Used 929, Requested 109. Please try again in 2.28s. Need more tokens?…
 14:53:40 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 14:53:58 | INFO | [Chollometro] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (9/200 hoje)): Ugreen Nexode Mini 45W Carregador 1x (-43% / 12.0 EUR)
+
+===== RUN 2026-12-21 14:55:41 WET (#50827582397) =====
+14:55:41 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:55:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290362 (ASIN=B0HJ2S51C8, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:55:44 | INFO | Pesquisa web [tinysearch] 'Baseus BC2s Auriculares de clip de ouvido aberto em dourado preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [499 hoje, 8036 mês]
+14:55:44 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+14:55:44 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:55:49 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [231/900 hoje, 3424 mês]
+14:55:49 | INFO | Pesquisa web [ddgs] 'Baseus BC2s Auriculares de clip de ouvido aberto em dourado preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [61 hoje, 1188 mês]
+14:56:13 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+14:56:13 | INFO | Pesquisa web [ddgs] 'Baseus BC2s Auriculares de clip preço' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [62 hoje, 1189 mês]
+14:56:13 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+14:56:19 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0HJ2S51C8 camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [500 hoje, 8037 mês]
+14:56:23 | INFO | Pesquisa histórico Amazon [ddgs] 'B0HJ2S51C8 camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [63 hoje, 1190 mês]
+14:56:26 | WARNING | API Gemini indisponível (503 em 3.2s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+14:56:37 | WARNING | Modelo gemini-3.5-flash-lite indisponível (503 após 2.8s) na Etapa 1 — failover imediato no pool.
+14:56:47 | WARNING | API Gemini indisponível (503 em 9.4s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+14:57:04 | WARNING | Modelo gemini-3.1-flash-lite indisponível (503 após 9.0s) na Etapa 1 — failover imediato no pool.
+14:57:49 | WARNING | Timeout em gemma-4-31b-it após 45.0s na Etapa 1 — failover imediato no pool.
+14:57:51 | WARNING | API Gemini indisponível (503 em 2.1s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+14:58:41 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 42.4s) na Etapa 1 — failover imediato no pool.
+14:58:41 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
