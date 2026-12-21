@@ -2260,3 +2260,40 @@
 10:02:25 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
 10:02:25 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 10:02:34 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (2/95 hoje)): Spin Master, Boneca Dora a Exploradora Canta e Explora 30 cm (-52% / 22.22 EUR)
+
+===== RUN 2026-12-21 10:05:36 WET (#50776494986) =====
+10:05:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:05:36 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290264 (ASIN=B0D8TYZS8W, modelo=gemini-3.5-flash-lite)...
+10:05:40 | INFO | Pesquisa web [tinysearch] 'Asmodee Monkey Palace Jogo de tabuleiro de construção com peças preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [233 hoje, 7770 mês]
+10:05:42 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Asmodee Jogo de Tabuleiro Monkey Palace com peças LEGO — O preço promocional de 28,45€ na Amazon.es compara favoravelmente com a média de mercado de 35,90€ registada no KuantoKusta e Continente, traduzindo-se num desconto real de 21%. [Bloqueado Python: mediana real 35.90 EUR -> -21%]
+10:05:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290265 (ASIN=B0DHSD9VPK, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:05:44 | INFO | Pesquisa web [tinysearch] 'LEGO Speed Champions Williams Racing FW46 F1 Carro de Fórmula preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [234 hoje, 7771 mês]
+10:05:52 | WARNING | API Gemini indisponível (503 em 2.7s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+10:06:02 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (16.37 EUR vs mediana 25.92 EUR, -37%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:06:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290266 (ASIN=B0HLG5662R, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:06:09 | INFO | Pesquisa web [tinysearch] 'WESEARY Auriculares gaming sem fios com microfone compatíveis com PS5 preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [235 hoje, 7772 mês]
+10:06:09 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+10:06:10 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.centa.es/producto/auriculares-gaming-inalambricos-weseary-wg2/ -> https://www.centa.es/producto/auriculares-gaming-inalambricos-weseary-wg2/
+10:06:10 | INFO | Pesquisa web [exa] 'WESEARY Auriculares gaming sem fios com microfone compatíveis com PS5 preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [35/45 hoje, 574 mês]
+10:06:17 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): WESEARY Auriculares gaming sem fios com microfone (PS5/PS4/PC) 1 unidade — O preço promocional de 38,52€ apresenta apenas uma poupança residual de cerca de 3% face ao preço habitual na própria Amazon.es (39,89€), não existindo retalhistas independentes válidos na evidência para comprovar um desconto real significativo.
+10:06:18 | INFO | [PortugalGeek] Encontradas 19 publicações na pré-visualização.
+10:06:18 | INFO | [PortugalGeek] Sem novas publicações.
+10:06:18 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:06:18 | INFO | [Descontos AINANAS] Sem novas publicações.
+10:06:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:06:19 | INFO | [Chollometro] Ignorado (filtro local): chollometro/90969
+10:06:21 | INFO | Pesquisa reviews [tinysearch] 'LEGO Speed Champions Williams Racing FW46 F1 (77249 review pros cons problemas' -> 10 resultado(s) [236 hoje, 7773 mês]
+10:06:21 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+10:06:22 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+10:06:22 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:06:24 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+10:06:24 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+10:06:29 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+10:06:29 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+10:06:33 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+10:06:33 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+10:06:33 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+10:06:33 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+10:07:08 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+10:07:08 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+10:07:15 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (3/95 hoje)): LEGO Speed Champions Williams Racing FW46 F1 (77249) - 1 unidade (-38% / 10.02 EUR)
