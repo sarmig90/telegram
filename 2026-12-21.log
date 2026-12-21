@@ -5769,3 +5769,28 @@
 20:17:47 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 44.6s) na Etapa 1 — failover imediato no pool.
 20:18:32 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.3s) na Etapa 1 — failover imediato no pool.
 20:18:32 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-21 20:18:53 WET (#50889495025) =====
+20:18:53 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:18:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290447 (ASIN=B001419S9S, modelo=gemini-3.1-flash-lite)...
+20:18:54 | INFO | Pesquisa web [tinysearch] 'Bosch X-Line Conjunto de 43 pontas de aparafusar e brocas preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [703 hoje, 8240 mês]
+20:18:54 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+20:18:54 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+20:18:57 | INFO | Pesquisa web [ddgs] 'Bosch X-Line Conjunto de 43 pontas de aparafusar e brocas preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [115 hoje, 1242 mês]
+20:19:00 | WARNING | Erro na pesquisa ddgs (Bosch X-Line Conjunto de 43 preço): No results found.
+20:19:04 | INFO | Pesquisa histórico Amazon [tinysearch] 'B001419S9S camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [704 hoje, 8241 mês]
+20:19:07 | INFO | Pesquisa histórico Amazon [ddgs] 'B001419S9S camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [116 hoje, 1243 mês]
+20:19:12 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Bosch X-Line, conjunto de 43 pontas de aparafusar e brocas (Ref: 2607017510) — A evidência fornecida contém apenas preços de lojas brasileiras, o que impede a validação do preço de mercado em Portugal. Sem fontes independentes europeias ou histórico de preços (Keepa/CamelCamelCamel), a confiança é baixa e não é possível confirmar a existência de um desconto real.
+20:19:12 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290448 (ASIN=B003H1CWPU, modelo=gemini-3.1-flash-lite)...
+20:19:19 | INFO | Pesquisa web [tinysearch] 'Minky Plus Estendal de roupa de 3 níveis preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [705 hoje, 8242 mês]
+20:19:28 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Minky Plus Estendal de roupa de 3 níveis — A oferta não é imperdível pois não existem fontes independentes que validem o preço de mercado do modelo específico Minky Plus, sendo os resultados encontrados apenas estendais genéricos de 3 níveis com preços inferiores (17,99€ a 19,95€).
+20:19:28 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290449 (ASIN=B0FVFYJ8ZJ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:19:32 | INFO | Pesquisa web [tinysearch] 'Fujifilm X-T30 III Câmara mirrorless sem objetiva corpo em cinzento-carvão preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [706 hoje, 8243 mês]
+20:19:53 | INFO | Amazon EU [B0FVFYJ8ZJ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 814.24 € [340/900 hoje, 3533 mês]
+20:19:53 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Fujifilm X-T30 III, corpo (sem objetiva) — O preço de 814,24€ situa-se significativamente abaixo da média de mercado para o corpo da câmara (aprox. 938€), representando um excelente valor para este modelo. [Bloqueado Python: mediana real 938.26 EUR -> -13%]
+20:19:54 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:19:54 | INFO | [PortugalGeek] Sem novas publicações.
+20:19:54 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:19:54 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:19:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:19:55 | INFO | [Chollometro] Sem novas publicações.
