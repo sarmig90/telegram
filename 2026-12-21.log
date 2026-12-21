@@ -5883,3 +5883,31 @@
 20:32:27 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Beats Solo Buds, Auriculares True Wireless, Cinzento Tempestade (1 unidade) — O desconto de 45% face ao preço da Apple é real, mas o produto é a versão mais básica da gama Beats (sem ANC), o que limita o valor percebido face a concorrentes com ANC por preços similares. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
 20:32:27 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Qingning Elevador e conjunto de 4 rodas para deslocar móveis — Rejeitado por falta de fontes independentes fiáveis para validar o preço de mercado e a autenticidade do desconto. A evidência apresentada não confirma o preço habitual deste modelo específico.
 20:32:27 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Tefal Ice Force Faca de cozinha 20 cm (K23207PT) — O preço promocional de 9.68 € representa um desconto de ~28% face à mediana de mercado (13.47 €) e ~31% face ao preço mais baixo encontrado. Embora o desconto percentual não atinja os 35% exigidos para 'imperdivel' automático, o preço absoluto é muito baixo para uma faca de marca reconhecida, tornando-o uma compra sólida. [Bloqueado Python (2.ª auditoria): mediana real 13.47 EUR -> -28%]
+
+===== RUN 2026-12-21 20:35:53 WET (#50893218245) =====
+20:35:53 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:35:53 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290456 (ASIN=B0FW55HDHL, modelo=gemini-3.1-flash-lite)...
+20:35:57 | INFO | Pesquisa web [tinysearch] 'adidas VL Court 3.0 Sapatilhas para crianças com fecho aderente preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [719 hoje, 8256 mês]
+20:36:00 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.59 EUR vs mediana 42.5 EUR, -52%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:36:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290457 (ASIN=B0D44Y34KX, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:36:06 | INFO | Pesquisa web [tinysearch] 'EIGFOH Conjunto de halteres ajustáveis 3 em 1 até 40 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [720 hoje, 8257 mês]
+20:36:13 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (59.56 EUR vs mediana 87.56 EUR, -32%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:36:14 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:36:14 | INFO | [PortugalGeek] Sem novas publicações.
+20:36:14 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:36:14 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:36:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:36:14 | INFO | [Chollometro] Sem novas publicações.
+20:36:17 | INFO | Pesquisa reviews [tinysearch] 'Adidas VL Court 3.0 (Criança review pros cons problemas' -> 10 resultado(s) [721 hoje, 8258 mês]
+20:36:19 | INFO | Pesquisa reviews [tinysearch] 'EIGFOH Conjunto de halteres ajustáveis 3 em 1 review pros cons problemas' -> 10 resultado(s) [722 hoje, 8259 mês]
+20:36:19 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:36:19 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:36:19 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:36:19 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:36:19 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+20:36:20 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+20:36:20 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+20:36:55 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+20:36:55 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+20:37:01 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (21/95 hoje)): Adidas VL Court 3.0 (Criança) (-49% / 19.4 EUR)
+20:37:01 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): EIGFOH Conjunto de halteres ajustáveis 3 em 1 até 40 kg — Rejeitado por falta de evidência de preço de mercado para o modelo específico EIGFOH. As fontes apresentadas referem-se a outras marcas (ION, Modernhome, HOMCOM), o que impede a validação do desconto real e da relação qualidade/preço.
