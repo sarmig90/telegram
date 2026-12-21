@@ -291,3 +291,39 @@
 00:46:29 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
 00:46:29 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 00:46:34 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Crifeton Conjunto de construção magnética, 36 peças (12 figuras articuladas e 24 cubos) — Sem qualquer retalhista independente que venda o mesmo produto Crifeton, é impossível validar o desconto nem o preço de mercado habitual. A alegação de "preço mínimo histórico" não é verificável. Marca genérica sem reputação estabelecida na categoria e sem reviews documentadas — rejeitado por falta de fontes.
+
+===== RUN 2026-12-21 00:50:57 WET (#50703494108) =====
+00:50:57 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:50:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290177 (ASIN=B0G43V51TJ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:51:03 | INFO | Pesquisa web [tinysearch] 'Barbie Deluxe Style n.o 13 Boneca com top rosa de preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [39 hoje, 7576 mês]
+00:51:15 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (12.19 EUR vs mediana 21.99 EUR, -45%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:51:16 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306365): bilbiamtengarsada/290178
+00:51:17 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290179 (ASIN=B0GSVNGVT3, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:51:20 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: http://www.jsver.com/productinfo_185.html -> http://www.jsver.com/productinfo_185.html
+00:51:25 | INFO | TinyFetch: 1/2 URL(s) lidos -> 1 preço(s) extraído(s) [16/900 hoje, 3209 mês]
+00:51:25 | INFO | Pesquisa web [tinysearch] 'JSVER Extensão elétrica com 6 tomadas 4 portas USB proteção preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [40 hoje, 7577 mês]
+00:51:32 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): JSVER Extensão elétrica com 6 tomadas e 4 portas USB (cabo 4m) — O preço promocional de 18,13 € é praticamente idêntico ao valor de mercado de 18,29 € encontrado em retalhistas independentes, não representando um desconto real significativo. [Bloqueado Python: mediana real 18.29 EUR -> -1%]
+00:51:33 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290180 (ASIN=B01BMW645O, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:51:44 | INFO | Pesquisa web [tinysearch] 'Praticamente ao Hot Wheels Pack de 20 carros de brincar preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [41 hoje, 7578 mês]
+00:52:00 | INFO | TinyFetch: 3/3 URL(s) lidos -> 1 preço(s) extraído(s) [19/900 hoje, 3212 mês]
+00:52:00 | INFO | Pesquisa web [tinysearch] 'Praticamente ao Hot Wheels de 20 carros de preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [42 hoje, 7579 mês]
+00:52:00 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:52:00 | INFO | Pesquisa web [exa] 'Praticamente ao Hot Wheels Pack de 20 carros de brincar preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [6/45 hoje, 545 mês]
+00:52:28 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (18.19 EUR vs mediana 35.21 EUR, -48%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:52:29 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:52:29 | INFO | [PortugalGeek] Sem novas publicações.
+00:52:29 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:52:29 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:52:30 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:52:30 | INFO | [Chollometro] Sem novas publicações.
+00:52:32 | INFO | Pesquisa reviews [tinysearch] 'Barbie Deluxe Style n.º 13 (Boneca com top review pros cons problemas' -> 10 resultado(s) [43 hoje, 7580 mês]
+00:52:34 | INFO | Pesquisa reviews [tinysearch] 'Mattel Hot Wheels review pros cons problemas' -> 10 resultado(s) [44 hoje, 7581 mês]
+00:52:34 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+00:52:34 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:52:34 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:52:34 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:52:34 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+00:52:34 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+00:52:34 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+00:52:50 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (11/200 hoje)): Barbie Deluxe Style n.º 13 (Boneca com top rosa de mangas abalonadas e acessórios) (-42% / 8.8 EUR)
+00:52:52 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (11/200 hoje)): Mattel Hot Wheels Pack de 20 veículos sortidos (DXY59) (-42% / 13.26 EUR)
