@@ -170,59 +170,74 @@
       "apify_cu_start": 0.0,
       "scripts": {
         "vinted_deals": {
-          "runs": 5,
+          "runs": 6,
           "direct_ok": 4,
           "direct_fail": 0,
           "direct_items": 192,
-          "proxy_ok": 8,
+          "proxy_ok": 10,
           "proxy_fail": 0,
-          "proxy_items": 384,
+          "proxy_items": 480,
           "apify_calls": 0,
           "apify_items": 0,
-          "ai_calls": 58,
+          "ai_calls": 70,
           "ai_429": 0
         }
       },
       "providers": {
         "gemini": {
-          "calls": 58,
-          "ok": 44,
+          "calls": 69,
+          "ok": 50,
           "err_429": 0,
-          "err_other": 14,
-          "tokens": 306428,
+          "err_other": 19,
+          "tokens": 351971,
           "models": {
             "gemini-3.5-flash-lite": {
-              "calls": 44,
-              "ok": 32,
+              "calls": 51,
+              "ok": 37,
               "err_429": 0,
-              "tokens": 230936
+              "tokens": 268736
             },
             "gemini-3.1-flash-lite": {
-              "calls": 12,
-              "ok": 11,
+              "calls": 14,
+              "ok": 12,
               "err_429": 0,
-              "tokens": 69142
+              "tokens": 76885
             },
             "gemini-2.5-flash-lite": {
-              "calls": 1,
+              "calls": 2,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
             },
             "gemini-3.1-flash-lite-preview": {
-              "calls": 1,
+              "calls": 2,
               "ok": 1,
               "err_429": 0,
               "tokens": 6350
+            }
+          }
+        },
+        "openrouter": {
+          "calls": 1,
+          "ok": 0,
+          "err_429": 0,
+          "err_other": 1,
+          "tokens": 0,
+          "models": {
+            "openrouter/free": {
+              "calls": 1,
+              "ok": 0,
+              "err_429": 0,
+              "tokens": 0
             }
           }
         }
       },
       "scrapers": {
         "zenrows": {
-          "ok": 8,
+          "ok": 10,
           "fail": 0,
-          "items": 384
+          "items": 480
         }
       }
     }
