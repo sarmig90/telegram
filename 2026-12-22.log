@@ -1925,3 +1925,36 @@
 09:41:26 | INFO | [Descontos AINANAS] Ignorado (marca exclusiva Amazon sem sinal forte): descontosAinanas/183996
 09:41:27 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 09:41:27 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-22 09:45:44 WET (#51025708724) =====
+09:45:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:45:44 | INFO | [Dezcontos.pt] Sem novas publicações.
+09:45:44 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:45:44 | INFO | [PortugalGeek] A avaliar portugalgeek/306583 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+09:45:49 | INFO | Pesquisa web [tinysearch] 'JATA HOGAR HMAQ4506 Moedor manual com cordão de 900 ml preço Portugal Espanha' -> 3 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [142 hoje, 8478 mês]
+09:45:54 | INFO | Pesquisa web [tinysearch] 'JATA HOGAR HMAQ4506 Moedor manual com cordão de preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [143 hoje, 8479 mês]
+09:45:54 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:45:54 | INFO | Pesquisa web [exa] 'JATA HOGAR HMAQ4506 Moedor manual com cordão de 900 ml preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [28/45 hoje, 612 mês]
+09:45:57 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (8.6 EUR vs mediana 13.95 EUR, -38%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+09:45:57 | INFO | [PortugalGeek] A avaliar portugalgeek/306584 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:46:00 | INFO | Pesquisa web [tinysearch] 'LEGO Fortnite Caverna Descontrolo 77082 preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [144 hoje, 8480 mês]
+09:46:00 | INFO | Pesquisa web [exa] 'LEGO Fortnite Caverna Descontrolo 77082 preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 6/2 lojas indep. relevantes) [29/45 hoje, 613 mês]
+09:46:08 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): LEGO Fortnite Caverna Descontrolo 77082 (1963 peças) — O preço promocional de 140,27€ está em linha com o mínimo de mercado de 139,99€ praticado em Portugal (Continente), representando um desconto real de 30% face ao PVP recomendado de 199,99€. [Bloqueado Python: mediana real 155.90 EUR -> -10%]
+09:46:08 | INFO | [PortugalGeek] A avaliar portugalgeek/306585 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:46:23 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [130/900 hoje, 3715 mês]
+09:46:23 | INFO | Pesquisa web [tinysearch] 'LEGO City Experiência de pizza domicílio com veículos carro mota preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [145 hoje, 8481 mês]
+09:46:32 | WARNING | API Gemini indisponível (503 em 2.9s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+09:46:42 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): LEGO City Experiência de pizza domicílio 60496 — O preço promocional de 34,55€ fica abaixo do habitual de mercado de 39,99€ praticado no retalho nacional (Continente), traduzindo-se num bom desconto para um set recente. [Bloqueado Python: teto média 90d 39.99 EUR (lojas 44.99 EUR) -> -14%]
+09:46:42 | INFO | [PortugalGeek] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/290572): portugalgeek/306586
+09:46:42 | INFO | [PortugalGeek] A avaliar portugalgeek/306587 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:46:46 | INFO | Pesquisa web [tinysearch] 'LEGO Art Vincent Van Gogh Os girassóis 31215 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [146 hoje, 8482 mês]
+09:46:53 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (146.37 EUR vs mediana 199.99 EUR, -27%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:46:54 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:46:55 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0G5Z4BZ53): descontosAinanas/183997
+09:46:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:46:57 | INFO | [Chollometro] Ignorado (já avaliado asin:B00HHIEQM6): chollometro/91008
+09:46:59 | INFO | Pesquisa reviews [tinysearch] 'Jata Hogar Picadora Manual com Cordão review pros cons problemas' -> 7 resultado(s) [147 hoje, 8483 mês]
+09:47:01 | INFO | Pesquisa reviews [tinysearch] 'LEGO Art Vincent Van Gogh: Os girassóis 31215 review pros cons problemas' -> 10 resultado(s) [148 hoje, 8484 mês]
+09:47:01 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:47:10 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (alta): Jata Hogar Picadora Manual com Cordão 900 ml HMAQ4506 — O desconto real face à mediana de mercado (10,99€) é de apenas 22% (2,39€) e não é mínimo histórico, pois existem listagens a 8,54€ no idealo.es.
+09:47:15 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (7/16 hoje)): LEGO Art Vincent Van Gogh: Os girassóis 31215 (-27% / 53.62 EUR)
