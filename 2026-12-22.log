@@ -4383,3 +4383,29 @@
 16:42:21 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Canal Toys Photo Creator CLK115 Câmara instantânea a cores (1 unidade) — O preço promocional de 60,98€ representa um desconto real de ~36% face à mediana de mercado de 95,23€. A oferta é válida e o produto é uma câmara instantânea de entrada com qualidade aceitável para o preço. [Bloqueado Python (2.ª auditoria): mediana real 92.56 EUR -> -34%]
 16:42:27 | INFO | Amazon EU [B083YDB5QK]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 74.21 € [281/900 hoje, 3866 mês]
 16:42:29 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (18/95 hoje)): Kipling Superworker S Mala a tiracolo para portátil (1 unidade) (-45% / 60.69 EUR)
+
+===== RUN 2026-12-22 16:45:48 WET (#51113619568) =====
+16:45:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:45:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290676 (ASIN=B091J3B31V, modelo=gemini-3.5-flash-lite)...
+16:45:51 | INFO | Pesquisa web [tinysearch] 'Jack Jones Polo Plain Polo azul para homem preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [469 hoje, 8805 mês]
+16:45:56 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (12.69 EUR vs mediana 23.74 EUR, -47%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:45:56 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/290616): bilbiamtengarsada/290677
+16:45:57 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:45:57 | INFO | [PortugalGeek] Sem novas publicações.
+16:45:57 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+16:45:57 | INFO | [Descontos AINANAS] Sem novas publicações.
+16:45:57 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:45:59 | INFO | [Chollometro] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306688): chollometro/91025
+16:46:02 | INFO | Pesquisa reviews [tinysearch] 'Jack & Jones Polo Plain JJEpaulos (Polo azul review pros cons problemas' -> 10 resultado(s) [470 hoje, 8806 mês]
+16:46:02 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+16:46:02 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+16:46:02 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:46:02 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:46:02 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+16:46:03 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+16:46:03 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+16:46:03 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+16:46:03 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+16:46:48 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+16:46:48 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+16:46:51 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (19/95 hoje)): Jack & Jones Polo Plain JJEpaulos (Polo azul para homem, manga curta) (-45% / 10.55 EUR)
