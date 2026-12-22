@@ -4877,3 +4877,33 @@
 18:11:04 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GYX7TSZY): descontosAinanas/184090
 18:11:04 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:11:04 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-22 18:15:48 WET (#51133490289) =====
+18:15:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:15:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290704 (ASIN=B0CQRSLT4H, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:15:52 | INFO | Pesquisa web [tinysearch] 'Wilson NFL Team Tailgate Bola de futebol americano júnior em preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [523 hoje, 8859 mês]
+18:15:54 | INFO | Pesquisa web [tinysearch] 'Wilson NFL Team Tailgate Bola de futebol americano preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [524 hoje, 8860 mês]
+18:16:05 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.12 EUR vs mediana 17.92 EUR, -60%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:16:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290705 (ASIN=B0FRV3NJNY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:16:12 | INFO | Pesquisa web [tinysearch] 'Turtle Beach Afterglow Wave Comando para Nintendo Switch 2 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [525 hoje, 8861 mês]
+18:16:24 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (21.34 EUR vs mediana 45.36 EUR, -53%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:16:27 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:16:27 | INFO | [PortugalGeek] Sem novas publicações.
+18:16:28 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:16:38 | WARNING | Falha ao resolver URL https://sh.ort.pt/bgd/?p=2059032-CZ: The read operation timed out
+18:16:38 | INFO | [Descontos AINANAS] Ignorado (já avaliado url:sh.ort.pt/bgd?p=2059032-CZ): descontosAinanas/184091
+18:16:39 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:16:39 | INFO | [Chollometro] Sem novas publicações.
+18:16:41 | INFO | Pesquisa reviews [tinysearch] 'Wilson NFL Team Tailgate | Bola de futebol review pros cons problemas' -> 10 resultado(s) [526 hoje, 8862 mês]
+18:16:44 | INFO | Pesquisa reviews [tinysearch] 'Turtle Beach Afterglow Wave Comando para Nintendo Switch review pros cons problemas' -> 10 resultado(s) [527 hoje, 8863 mês]
+18:16:44 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+18:16:44 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:16:44 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:16:44 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:16:44 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+18:16:44 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+18:16:44 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+18:16:45 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+18:16:45 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+18:17:29 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (29/200 hoje)): Wilson NFL Team Tailgate Bola de futebol americano júnior (1 unidade) (-60% / 10.8 EUR)
+18:17:29 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Turtle Beach Afterglow Wave Wireless Controller para Nintendo Switch 2 (1 unidade) — Desconto real de 23% face ao melhor preço independente (KuantoKusta 27,66 €). Não comprova mínimo histórico nem atinge 35%, mas o desconto face ao PVPR oficial (64,99 €) é de 67%. Reviews indicam produto funcional com limitações (sem vibração, botões ruidosos); valor de compra médio pelo preço promocional. [Bloqueado Python (2.ª auditoria): mediana real 27.66 EUR -> -23%]
