@@ -3171,3 +3171,41 @@
 13:20:47 | INFO | [Descontos AINANAS] Sem novas publicações.
 13:20:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 13:20:48 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-22 13:25:41 WET (#51068918978) =====
+13:25:41 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:25:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290609 (ASIN=B00LUIIY4A, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:25:52 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [210/900 hoje, 3795 mês]
+13:25:52 | INFO | Pesquisa web [tinysearch] 'Ritz Bolachas salgadas tipo cracker 200 g preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [326 hoje, 8662 mês]
+13:25:58 | INFO | Pesquisa web [tinysearch] 'Ritz Bolachas salgadas tipo cracker g preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [327 hoje, 8663 mês]
+13:25:58 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+13:25:58 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+13:26:02 | INFO | Pesquisa web [ddgs] 'Ritz Bolachas salgadas tipo cracker 200 g preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [23 hoje, 1281 mês]
+13:26:05 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (1.68 EUR vs mediana 3.45 EUR, -51%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+13:26:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290610 (ASIN=B0FTP1N3H4, modelo=gemini-3.5-flash-lite)...
+13:26:12 | INFO | Pesquisa web [tinysearch] 'PUMA ST Miler Sapatilhas de ténis para homem preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [328 hoje, 8664 mês]
+13:26:21 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (26.96 EUR vs mediana 37.75 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:26:22 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:26:22 | INFO | [PortugalGeek] Sem novas publicações.
+13:26:23 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:26:23 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:26:24 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:26:24 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91018
+13:26:26 | INFO | Pesquisa reviews [tinysearch] 'Ritz Bolachas salgadas tipo cracker review pros cons problemas' -> 10 resultado(s) [329 hoje, 8665 mês]
+13:26:29 | INFO | Pesquisa reviews [tinysearch] 'Puma ST Miler Sapatilhas para homem (1 par review pros cons problemas' -> 10 resultado(s) [330 hoje, 8666 mês]
+13:26:29 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+13:26:29 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+13:26:37 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+13:26:37 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+13:26:40 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+13:26:40 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+13:26:41 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+13:26:41 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+13:26:42 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+13:26:42 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+13:26:43 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+13:26:43 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+13:27:28 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+13:27:28 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+13:27:30 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Ritz Bolachas salgadas tipo cracker, 200 g — O desconto real de 38% face à mediana de mercado (2.83 EUR) é válido, mas o preço final de 1.68 EUR não representa uma oportunidade excecional para um produto de consumo básico com disponibilidade constante.
+13:27:30 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Puma ST Miler Sapatilhas para homem (1 par) — O preço de 26.96 EUR está abaixo do preço mais baixo encontrado em retalhistas independentes (30.00 EUR), representando uma poupança real de 10% face ao melhor preço de mercado e 21% face à mediana. Marca reconhecida e produto sem defeitos crónicos documentados. [Bloqueado Python (2.ª auditoria): mediana real 34.17 EUR -> -21%]
