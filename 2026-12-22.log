@@ -4178,3 +4178,55 @@
 16:08:12 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
 16:08:12 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 16:08:12 | WARNING | [PortugalGeek] Descartado sem alerta após falha do pool: Blue Ocean, Display Battle Bouncers Monster Madness (41 saquetas) — Sem modelos disponíveis no pool
+
+===== RUN 2026-12-22 16:08:34 WET (#51104436282) =====
+16:08:34 | INFO | Recuperados 3 candidato(s) adiado(s) para 2.ª auditoria.
+16:08:35 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:08:36 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290668 (ASIN=B09GG7VD4N, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:08:39 | INFO | Pesquisa web [tinysearch] 'DESCEU MAIS Di4 Steamclean Multi 10 Max Limpeza a vapor preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [454 hoje, 8790 mês]
+16:08:40 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+16:08:40 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+16:08:46 | INFO | Pesquisa web [ddgs] 'DESCEU MAIS Di4 Steamclean Multi 10 Max Limpeza a vapor preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 3/2 lojas indep. relevantes) [49 hoje, 1307 mês]
+16:08:49 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (34.03 EUR vs mediana 52.0 EUR, -35%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:08:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290669 (ASIN=B004SBLR4U, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:08:52 | INFO | Pesquisa web [tinysearch] 'dos últimos anos preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [455 hoje, 8791 mês]
+16:08:55 | WARNING | Erro na pesquisa ddgs (dos últimos anos preço Portugal Espanha): No results found.
+16:08:55 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+16:09:07 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Vichy Dercos Energy+ Champô estimulante antiqueda com Aminexil, 390 ml — Apesar do desconto anunciado de 61% via Subscreva e Poupe, a confiança é baixa por falta de retalhistas independentes verificados na evidência.
+16:09:08 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:09:09 | INFO | [PortugalGeek] A avaliar portugalgeek/306689 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:09:10 | INFO | Pesquisa web [tinysearch] 'Braun Silk épil 9 Depiladora elétrica para mulher 9-130 branco/flamingo preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [456 hoje, 8792 mês]
+16:09:24 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (106.35 EUR vs mediana 132.82 EUR, -20%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:09:24 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+16:09:24 | INFO | [Descontos AINANAS] Sem novas publicações.
+16:09:25 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:09:25 | INFO | [Chollometro] Sem novas publicações.
+16:09:25 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+16:09:25 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+16:09:25 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:09:25 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:09:26 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (3 imagem(ns))...
+16:09:27 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+16:09:27 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+16:09:27 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+16:09:27 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+16:10:12 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+16:10:12 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+16:10:13 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1008. The request's expected output tokens exceed the enforc…
+16:10:13 | INFO | A executar pedido via NVIDIA NIM com moonshotai/kimi-k3.1-pro...
+16:10:58 | WARNING | Timeout/erro em NVIDIA NIM (moonshotai/kimi-k3.1-pro: The read operation timed out) — failover imediato.
+16:10:58 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemma-4-31b-it (thinking=default)...
+16:11:43 | WARNING | Modelo gemma-4-31b-it indisponível (504) — failover imediato (sem descontar quota local).
+16:11:43 | INFO | A executar pedido via OpenRouter com openrouter/free...
+16:12:51 | WARNING | OpenRouter devolveu conteúdo vazio em openrouter/free — failover imediato.
+16:12:51 | WARNING | [PortugalGeek] Adiado sem alerta (tentativa 2/3): Microids, Totally Spies Cyber Mission para Nintendo Switch (1 unidade) — Conteúdo vazio (openrouter:openrouter/free)
+16:12:51 | WARNING | [PortugalGeek] Adiado sem alerta (tentativa 2/3): Mandarina Duck Hunter Hobo, Mala de Senhora — Conteúdo vazio (openrouter:openrouter/free)
+16:12:51 | WARNING | [PortugalGeek] Adiado sem alerta (tentativa 2/3): Braun Silk-épil 9 Depiladora elétrica 9-041 — Conteúdo vazio (openrouter:openrouter/free)
+16:12:54 | INFO | Pesquisa reviews [tinysearch] 'Di4 Steamclean Multi 10 Max | Limpeza a review pros cons problemas' -> 9 resultado(s) [457 hoje, 8793 mês]
+16:12:55 | INFO | Pesquisa reviews [tinysearch] 'Braun Silk-épil 9 Depiladora elétrica 9-130 branco/flamingo review pros cons problemas' -> 10 resultado(s) [458 hoje, 8794 mês]
+16:12:55 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+16:12:55 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+16:12:55 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:12:55 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:12:55 | WARNING | [Dezcontos.pt] Descartado sem alerta após falha do pool: Di4 Steamclean Multi 10 Max | Limpeza a vapor multifunções 10 em 1, 1500 W — Sem modelos disponíveis no pool
+16:12:55 | WARNING | [PortugalGeek] Descartado sem alerta após falha do pool: Braun Silk-épil 9 Depiladora elétrica 9-130 branco/flamingo — Sem modelos disponíveis no pool
