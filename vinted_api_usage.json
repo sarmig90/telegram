@@ -248,47 +248,47 @@
       "apify_cu_start": 0.0,
       "scripts": {
         "vinted_deals": {
-          "runs": 9,
-          "direct_ok": 44,
+          "runs": 10,
+          "direct_ok": 52,
           "direct_fail": 0,
-          "direct_items": 2112,
+          "direct_items": 2496,
           "proxy_ok": 4,
           "proxy_fail": 0,
           "proxy_items": 192,
           "apify_calls": 0,
           "apify_items": 0,
-          "ai_calls": 149,
+          "ai_calls": 175,
           "ai_429": 0
         }
       },
       "providers": {
         "gemini": {
-          "calls": 148,
-          "ok": 114,
+          "calls": 172,
+          "ok": 128,
           "err_429": 0,
-          "err_other": 34,
-          "tokens": 1001491,
+          "err_other": 44,
+          "tokens": 1125770,
           "models": {
             "gemini-3.5-flash-lite": {
-              "calls": 77,
-              "ok": 55,
+              "calls": 91,
+              "ok": 66,
               "err_429": 0,
-              "tokens": 497825
+              "tokens": 593913
             },
             "gemini-3.1-flash-lite": {
-              "calls": 58,
-              "ok": 52,
+              "calls": 64,
+              "ok": 55,
               "err_429": 0,
-              "tokens": 435196
+              "tokens": 463387
             },
             "gemini-2.5-flash-lite": {
-              "calls": 4,
+              "calls": 5,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
             },
             "gemini-3.1-flash-lite-preview": {
-              "calls": 9,
+              "calls": 12,
               "ok": 7,
               "err_429": 0,
               "tokens": 68470
@@ -296,14 +296,14 @@
           }
         },
         "openrouter": {
-          "calls": 1,
+          "calls": 3,
           "ok": 0,
           "err_429": 0,
-          "err_other": 1,
+          "err_other": 3,
           "tokens": 0,
           "models": {
             "openrouter/free": {
-              "calls": 1,
+              "calls": 3,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
