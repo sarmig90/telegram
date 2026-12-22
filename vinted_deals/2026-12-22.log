@@ -122,3 +122,36 @@
 2026-12-22 10:56:20 [WARNING] Gemini (gemini-2.5-flash-lite) falhou: 404 Client Error: Not Found for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent
 2026-12-22 10:56:23 [INFO]   [IA gemini+visão · 7 fotos] #11290158407 'Pull gant' (27.00 € | -41%) -> approved=False score=5 [GATE: algodão/básico acima do teto (32.55 € > 24 €)] | A peça apresenta-se em bom estado visual, mas não foram fornecidas medidas físicas, sendo impossível garantir a compatibilidade com o perfil do comprador. O preço total à porta de 32,55 € excede o teto de 24,00 € estabelecido para malhas de algodão, resultando na rejeição automática.
 2026-12-22 10:56:23 [INFO] Ciclo concluído: 4/4 pesquisas | 192 artigos lidos | 11 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
+2026-12-22 11:38:19 [INFO] ========== RUN 2026-12-22 11:38:19 (WET) ==========
+2026-12-22 11:38:19 [INFO] Modo: free_proxies_only | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 3/8
+2026-12-22 11:38:19 [INFO] A pesquisar [3/8]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-22 11:38:40 [INFO]   [zenrows] 48 anúncios recolhidos.
+2026-12-22 11:38:41 [INFO]   [Detalhe #11293976029] fotos encontradas: 4 -> selecionadas: 4 | descrição: 495 chars
+2026-12-22 11:38:42 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.1-flash-lite-preview']
+2026-12-22 11:38:44 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 11:38:46 [INFO]   [IA gemini+visão · 4 fotos] #11293976029 "Polo Tommy Hilfiger 40's Two Ply Cotton " (12.00 € | -68%) -> approved=True score=7 | Polo em bom estado visual, sem sinais de desgaste ou danos estruturais. O preço está dentro do teto estabelecido, mas a ausência de medidas e de etiqueta de composição legível limita a nota a 7.
+2026-12-22 11:38:49 [INFO]   [Detalhe #11294015825] fotos encontradas: 5 -> selecionadas: 5 | descrição: 114 chars
+2026-12-22 11:38:52 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 11:38:52 [WARNING] Gemini (gemini-3.5-flash-lite) despromovido para o fim da fila nesta execução (2 falhas HTTP 503).
+2026-12-22 11:38:54 [INFO]   [IA gemini+visão · 5 fotos] #11294015825 'Tommy Hilfiger trui. Bordeaux rood van k' (12.50 € | -67%) -> approved=True score=7 | A peça apresenta bom estado visual e design moderno, sem sinais de desgaste estrutural ou feltragem. O preço à porta está dentro do teto estabelecido, mas a ausência de medidas e de etiqueta de composição legível limita a pontuação.
+2026-12-22 11:38:57 [INFO]   [Detalhe #11293966154] fotos encontradas: 10 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 233 chars
+2026-12-22 11:39:03 [INFO]   [IA gemini+visão · 8 fotos] #11293966154 'Pull Tommy Hilfiger manches longues mail' (13.00 € | -66%) -> approved=False score=3 [P:59.5 C:60 cm] [GATE: peça de senhora mal categorizada; comprimento curto para 1,86 m (60 cm); etiqueta de tamanho não visível nas fotos] | A peça é rejeitada por ser um artigo de senhora, evidenciado pelo corte, decote redondo largo e comprimento total insuficiente (60 cm) para um homem de 1,86 m. Além disso, a etiqueta de cuidados indica claramente 'remove before wearing or cleaning', um aviso típico de peças de senhora com aplicações ou acabamentos deli
+2026-12-22 11:39:07 [INFO]   [Detalhe #11294064429] fotos encontradas: 13 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 415 chars
+2026-12-22 11:39:11 [INFO]   [IA gemini+visão · 8 fotos] #11294064429 'Pull coton Tommy Hilfiger rayé marron ca' (14.25 € | -63%) -> approved=False score=5 [P:56 C:68 cm] [GATE: etiqueta de tamanho não visível nas fotos] | Peça em estado visualmente conservado, sem sinais de desgaste ou feltragem. O preço à porta está dentro do teto estabelecido, mas a ausência de etiqueta de composição legível e de medida de ombros limita a nota máxima.
+2026-12-22 11:39:11 [INFO] A pesquisar [4/8]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-22 11:39:24 [INFO]   [zenrows] 48 anúncios recolhidos.
+2026-12-22 11:39:24 [INFO] Queda relevante de preço em #11280714284: 12.00 € -> 10.00 €
+2026-12-22 11:39:27 [INFO]   [Detalhe #11280714284] fotos encontradas: 5 -> selecionadas: 5 | descrição: 86 chars
+2026-12-22 11:39:33 [INFO]   [IA gemini+visão · 5 fotos] #11280714284 'Camisola cor de tijolo Uniqlo' (10.00 € | -67%) -> approved=False score=4 [GATE: peça de senhora mal categorizada] | A peça é de senhora (código de etiqueta 251-), o que explica o corte e o tamanho S anunciado. A composição é maioritariamente sintética (poliamida/acrílico), não cumprindo os padrões de qualidade exigidos.
+2026-12-22 11:39:36 [INFO]   [Detalhe #10956534703] fotos encontradas: 3 -> selecionadas: 3 | descrição: 39 chars
+2026-12-22 11:39:40 [INFO]   [IA gemini+visão · 3 fotos] #10956534703 'Uniqlo polo Size L' (10.00 € | -67%) -> approved=True score=7 | Peça em estado visual impecável, sem sinais de desgaste ou uso. O preço está dentro do teto estabelecido para a marca, mas a ausência de medidas e de etiqueta de composição legível limita a nota a 7.
+2026-12-22 11:39:43 [INFO]   [Detalhe #11090256069] fotos encontradas: 7 -> selecionadas: 7 | descrição: 4 chars
+2026-12-22 11:39:49 [INFO]   [IA gemini+visão · 7 fotos] #11090256069 'Calças chino Uniqlo homem Tam. 33 - 84 c' (11.50 € | -64%) -> approved=False score=4 [Ext:103 cm] [GATE: comprimento lateral curto (103 cm)] | As calças apresentam um comprimento lateral de 103 cm, o que é inferior ao requisito mínimo de 104 cm para o perfil do comprador. Embora o estado pareça bom e o preço seja adequado, a medida de comprimento é insuficiente.
+2026-12-22 11:39:52 [INFO]   [Detalhe #10942291810] fotos encontradas: 4 -> selecionadas: 4 | descrição: 7 chars
+2026-12-22 11:39:57 [INFO]   [IA gemini+visão · 4 fotos] #10942291810 'Uniqlo Hike Shorts (Blue size 33)' (12.00 € | -63%) -> approved=True score=7 | Calções Uniqlo em excelente estado, com composição confirmada na etiqueta interior. O preço à porta é competitivo e não apresenta sinais de desgaste ou red flags.
+2026-12-22 11:39:57 [INFO] A pesquisar [5/8]: Lion of Porches — Geral (Homem · L)
+2026-12-22 11:39:57 [INFO]   Limite de marcas por corrida atingido (2/2) — restantes marcas rodam na próxima corrida.
+2026-12-22 11:39:58 [INFO]   [DESCARTADO #2] #10956534703 'Uniqlo polo Size L' (10.00 € | IA 7/10 | -67%) — fora dos critérios de envio (teto 2; extras >= 8/10).
+2026-12-22 11:39:58 [INFO]   [DESCARTADO #3] #11294015825 'Tommy Hilfiger trui. Bordeaux rood van k' (12.50 € | IA 7/10 | -67%) — fora dos critérios de envio (teto 2; extras >= 8/10).
+2026-12-22 11:39:58 [INFO]   [DESCARTADO #4] #10942291810 'Uniqlo Hike Shorts (Blue size 33)' (12.00 € | IA 7/10 | -63%) — fora dos critérios de envio (teto 2; extras >= 8/10).
+2026-12-22 11:39:58 [INFO] Ciclo concluído: 2/8 pesquisas | 96 artigos lidos | 8 auditados por IA | 4 aprovados | 1 enviado(s) (dry_run=False).
