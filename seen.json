@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306213",
-    "portugalgeek/306214",
-    "portugalgeek/306215",
     "portugalgeek/306216",
     "portugalgeek/306217",
     "portugalgeek/306218",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/184120",
     "descontosAinanas/184121",
     "descontosAinanas/184122",
-    "descontosAinanas/184123"
+    "descontosAinanas/184123",
+    "descontosAinanas/184124",
+    "descontosAinanas/184125",
+    "descontosAinanas/184126"
   ],
   "alerted_items": {
     "asin:B0H5Q9G51M": {
@@ -2413,10 +2413,6 @@
     "asin:B0HMJ367RL": {
       "ts": 1797890135,
       "price": 10.16
-    },
-    "asin:B0BBV7TV4J": {
-      "ts": 1797886555,
-      "price": 9.16
     },
     "asin:B0DKFGG92S": {
       "ts": 1797886869,
@@ -4420,27 +4416,13 @@
     "asin:B0DT91MPXF": {
       "ts": 1797972775,
       "price": 107.75
+    },
+    "asin:B0FF1F7GSS": {
+      "ts": 1797973275,
+      "price": 212.45
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "eduman",
-        "kit",
-        "escavacao",
-        "12",
-        "pedras",
-        "preciosas",
-        "autenticas",
-        "criancas"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 9.16,
-      "ts": 1797886555.648088,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290461"
-    },
     {
       "tokens": [
         "iniu",
@@ -13656,6 +13638,31 @@
       "ts": 1797972775.4607255,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184117"
+    },
+    {
+      "tokens": [
+        "ultra",
+        "resistente",
+        "smartphone",
+        "blackview",
+        "fort",
+        "robusto",
+        "256gb",
+        "18gb",
+        "ram",
+        "bateria",
+        "10000mah"
+      ],
+      "codes": [
+        "256gb",
+        "18gb",
+        "10000mah"
+      ],
+      "strong_codes": [],
+      "price": 212.45,
+      "ts": 1797973275.9678297,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184125"
     }
   ],
   "pending_verify": {},
@@ -15849,7 +15856,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 690
+      "2026-12-22": 691
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15889,7 +15896,7 @@
       "2026-12-19": 539,
       "2026-12-20": 526,
       "2026-12-21": 392,
-      "2026-12-22": 417
+      "2026-12-22": 420
     },
     "vinted": {
       "2026-12-13": 6,
@@ -26651,24 +26658,18 @@
         "p": 107.75,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FF1F7GSS": [
+      {
+        "ts": 1797973275,
+        "p": 212.45,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797971324,
-      "channel": "Chollometro",
-      "post_id": "chollometro/91035",
-      "produto": "TUBBZ Mini Metal Gear Solid Genome Soldier (1 unidade)",
-      "promo": 5.95,
-      "market": 11.95,
-      "disc": 50,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 5,95€ é ligeiramente inferior ao menor preço de mercado independente encontrado (5,99€ na proshop.at), resultando num desconto real de a…",
-      "url": "https://www.amazon.es/dp/B0D95ZGQR5"
-    },
     {
       "ts": 1797971522,
       "channel": "Dezcontos.pt",
@@ -26850,6 +26851,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço de 107,75 EUR é muito inferior ao preço de mercado independente de 606,28 EUR, mas a evidência refere um modelo diferente (BIM320G41X) e não existem re…",
       "url": "https://www.amazon.es/dp/B0DT91MPXF"
+    },
+    {
+      "ts": 1797973297,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184125",
+      "produto": "Smartphone Blackview FORT 1 (ou variante base da série FORT)",
+      "promo": 212.45,
+      "market": 151.23,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço na Amazon é significativamente superior ao praticado por retalhistas especializados em Espanha e Portugal, que vendem o modelo por cerca de 150€-160€.…",
+      "url": "https://www.amazon.es/dp/B0FF1F7GSS"
     }
   ],
   "stage1_usage": {
@@ -27232,7 +27246,8 @@
       1797972726.630641,
       1797972738.291676,
       1797972759.2682707,
-      1797972775.460689
+      1797972775.460689,
+      1797973275.967795
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -27329,8 +27344,8 @@
         "published": 9
       },
       "2026-12-22": {
-        "seen": 172,
-        "evaluated": 66,
+        "seen": 175,
+        "evaluated": 67,
         "published": 9,
         "super_published": 3
       }
@@ -27424,12 +27439,12 @@
       "e2_rejected": 105,
       "e2_batches": 113,
       "e2_batches_vision": 27,
-      "rej_low_disc": 167,
+      "rej_low_disc": 168,
       "rej_no_sources": 149,
       "rej_low_qual": 6,
-      "rej_dup": 176,
+      "rej_dup": 178,
       "rej_local": 29,
-      "amz_eu_checked": 59,
+      "amz_eu_checked": 60,
       "amz_eu_cheaper": 3,
       "amz_eu_rescued": 1,
       "model_errors": {
