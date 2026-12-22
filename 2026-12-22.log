@@ -5282,3 +5282,32 @@
 19:10:51 | INFO | [Descontos AINANAS] Sem novas publicações.
 19:10:52 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 19:10:52 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-22 19:15:51 WET (#51146458528) =====
+19:15:51 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:15:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290724 (ASIN=B07T98XV91, modelo=gemini-3.1-flash-lite)...
+19:15:57 | INFO | Pesquisa web [tinysearch] 'STIGA Prestige 5-Star Raquete de ténis de mesa com borracha preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [573 hoje, 8909 mês]
+19:15:57 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:15:57 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:16:00 | INFO | Pesquisa web [ddgs] 'STIGA Prestige 5-Star Raquete de ténis de mesa com borracha preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [79 hoje, 1337 mês]
+19:16:03 | INFO | Pesquisa web [ddgs] 'STIGA Prestige 5-Star Raquete de preço' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [80 hoje, 1338 mês]
+19:16:05 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): STIGA Prestige 5-Star, 1 unidade — Embora o desconto face ao preço de referência seja atrativo, a falta de múltiplos retalhistas independentes em Portugal impede a classificação como 'imperdível'. O preço de mercado é volátil e a confiança na oferta é baixa devido à ausência de histórico verificado.
+19:16:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290725 (ASIN=B0BBW45MT7, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:16:28 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+19:16:28 | INFO | Pesquisa web [tinysearch] 'Adler AD 7742 Termoventilador cerâmico de 1500 W com termóstato preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [574 hoje, 8910 mês]
+19:16:49 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [348/900 hoje, 3933 mês]
+19:16:49 | INFO | Pesquisa web [ddgs] 'Adler AD 7742 Termoventilador cerâmico de 1500 W com termóstato preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 5/2 lojas indep. relevantes) [81 hoje, 1339 mês]
+19:16:56 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (23.46 EUR vs mediana 34.9 EUR, -33%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:16:58 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:16:58 | INFO | [PortugalGeek] Sem novas publicações.
+19:16:59 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:16:59 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:17:00 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:17:00 | INFO | [Chollometro] Sem novas publicações.
+19:17:03 | INFO | Pesquisa reviews [tinysearch] 'Adler AD 7742 Termoventilador cerâmico 1500 W review pros cons problemas' -> 3 resultado(s) [575 hoje, 8911 mês]
+19:17:03 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+19:17:03 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:17:03 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:17:03 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:17:03 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+19:17:13 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Adler AD 7742 Termoventilador cerâmico 1500 W, 1 unidade — Mediana de 5 retalhistas independentes é 34,90€, dando um desconto real de ~33% sobre 23,46€ — abaixo do limiar de 35% e sem mínimo histórico verificado (a alegação de 'preço mínimo histórico' não tem CamelCamelCamel/Keepa na evidência). Preço competitivo face ao mercado, mas não cumpre os critérios de imperdível.
