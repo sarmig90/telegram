@@ -227,3 +227,27 @@
 00:41:50 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (7/200 hoje)): LEGO Disney Stitch e Scrump (43296), 713 peças, 1 unidade (-36% / 25.27 EUR)
 00:41:50 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): LEGO Fortnite Battle Bus 77073, 1 unidade — Único retalhista independente válido (Continente Online) a 69,99€. Desconto real de 21% face a essa referência. Post afirma 'praticamente ao mínimo histórico' (não 'mínimo histórico'), e média 90d de 84,99€ reforça que 67,59€ é abaixo do habitual. Vias (a) e (b) não cumpridas estritamente; imperdivel mantido por desconto face à média 90d e coerência com valor de mercado. [Bloqueado Python (2.ª auditoria): mediana real 69.99 EUR -> -3%]
 00:41:53 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (7/200 hoje)): LEGO Bluey Escola com Rusty e Bluey 11221, 1 unidade (-27% / 6.7 EUR)
+
+===== RUN 2026-12-22 00:45:47 WET (#50938116809) =====
+00:45:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:45:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290512 (ASIN=B0CFVZ74KT, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:45:52 | INFO | Pesquisa web [tinysearch] 'LEGO Technic Mercedes-AMG F1 W14 E Performance Carro de Fórmula preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [29 hoje, 8365 mês]
+00:45:54 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (148.4 EUR vs mediana 219.99 EUR, -33%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:45:54 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/290367): bilbiamtengarsada/290513
+00:45:55 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:45:55 | INFO | [PortugalGeek] Sem novas publicações.
+00:45:55 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:45:55 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:45:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:45:55 | INFO | [Chollometro] Sem novas publicações.
+00:45:58 | INFO | Pesquisa reviews [tinysearch] 'LEGO Technic Mercedes-AMG F1 W14 E Performance (42171 review pros cons problemas' -> 10 resultado(s) [30 hoje, 8366 mês]
+00:45:58 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:45:58 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:45:58 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:45:58 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:45:58 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+00:45:59 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+00:45:59 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+00:46:00 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+00:46:00 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+00:46:05 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): LEGO Technic Mercedes-AMG F1 W14 E Performance (42171) — Mediana dos 3 retalhistas independentes: 219,99€. Desconto real de 32,5% face à mediana, abaixo do limiar de 35%. O texto afirma 'preço mínimo histórico' mas a média 90 dias (223,63€) é superior aos preços atuais das lojas (~220€), o que sugere que o preço habitual está mais perto de 220€ e o desconto real é ~33%, não sendo mínimo histórico comprovado. Ainda assim, LEGO Technic é marca premium com reviews muito positivas e 148,40€ é um preço competitivo para este set, pelo que se aprova como boa relação qualidade/preço (valor_compra alto), embora o desconto não atinja o limiar de 35% exigido para imperdivel. [Bloqueado Python (2.ª auditoria): mediana real 219.99 EUR -> -33%]
