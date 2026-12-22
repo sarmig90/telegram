@@ -193,7 +193,7 @@ jobs:
                   r_row = r_days.get(day_k) if isinstance(r_days.get(day_k), dict) else {}
                   l_row = l_days.get(day_k) if isinstance(l_days.get(day_k), dict) else {}
                   row_m = {}
-                  for mk in ("seen", "evaluated", "published"):
+                  for mk in ("seen", "evaluated", "published", "super_published"):
                       v = max(int(r_row.get(mk, 0) or 0), int(l_row.get(mk, 0) or 0))
                       if v > 0:
                           row_m[mk] = v
@@ -202,6 +202,42 @@ jobs:
               if d_merged:
                   c_act[slug_k] = dict(sorted(d_merged.items())[-35:])
           merged["channel_activity"] = c_act
+
+          d_met = {}
+          rem_dm = rem.get("daily_metrics") if isinstance(rem.get("daily_metrics"), dict) else {}
+          loc_dm = loc.get("daily_metrics") if isinstance(loc.get("daily_metrics"), dict) else {}
+          for day_k in set(rem_dm) | set(loc_dm):
+              r_row = rem_dm.get(day_k) if isinstance(rem_dm.get(day_k), dict) else {}
+              l_row = loc_dm.get(day_k) if isinstance(loc_dm.get(day_k), dict) else {}
+              row_m = {}
+              for mk in (set(r_row) | set(l_row)) - {"model_errors"}:
+                  try:
+                      v = max(int(r_row.get(mk, 0) or 0), int(l_row.get(mk, 0) or 0))
+                  except (TypeError, ValueError):
+                      v = 0
+                  if v > 0:
+                      row_m[mk] = v
+              r_me = r_row.get("model_errors") if isinstance(r_row.get("model_errors"), dict) else {}
+              l_me = l_row.get("model_errors") if isinstance(l_row.get("model_errors"), dict) else {}
+              me_m = {}
+              for m_k in set(r_me) | set(l_me):
+                  rb = r_me.get(m_k) if isinstance(r_me.get(m_k), dict) else {}
+                  lb = l_me.get(m_k) if isinstance(l_me.get(m_k), dict) else {}
+                  bm = {}
+                  for bk in set(rb) | set(lb):
+                      try:
+                          bv = max(int(rb.get(bk, 0) or 0), int(lb.get(bk, 0) or 0))
+                      except (TypeError, ValueError):
+                          bv = 0
+                      if bv > 0:
+                          bm[bk] = bv
+                  if bm:
+                      me_m[m_k] = bm
+              if me_m:
+                  row_m["model_errors"] = me_m
+              if row_m:
+                  d_met[day_k] = row_m
+          merged["daily_metrics"] = dict(sorted(d_met.items())[-35:])
 
           c_hist = {}
           rem_ch = rem.get("channel_price_history") if isinstance(rem.get("channel_price_history"), dict) else {}
