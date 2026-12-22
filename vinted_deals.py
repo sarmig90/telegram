@@ -185,7 +185,7 @@ PERFIL DO COMPRADOR
 - Corpo: Homem, 1,86 m, ~86 kg, tronco reto (peito 102 cm, cintura 101 cm).
 - Tamanhos alvo: Partes de cima L (Lacoste T5 / 5); Calças W34–W36 / L32–L34.
 - Medidas de referência (peça plana):
-  - Partes de cima (malhas, camisas, polos): axila a axila ideal 53–56 cm (mínimo absoluto 53 cm; aceitável até 57–58 cm em cortes relaxados); comprimento total >= 69 cm (mínimo absoluto 67 cm); ombros >= 44 cm (mínimo absoluto 42 cm).
+  - Partes de cima (malhas, camisas, sweatshirts): axila a axila ideal 53–56 cm (mínimo absoluto 53 cm; aceitável até 57–58 cm em cortes relaxados); comprimento total >= 69 cm (mínimo absoluto 67 cm); ombros >= 44 cm (mínimo absoluto 42 cm).
   - Casacos exteriores / blusões acolchoados: axila a axila exterior aceitável entre 56 e 63 cm (o enchimento e camadas absorvem volume); comprimento nas costas >= 68 cm.
   - Calças: comprimento lateral >= 104 cm.
 
@@ -200,7 +200,7 @@ EXTRAÇÃO OBRIGATÓRIA DE DADOS
 - Procura medidas em TODAS as fontes: fita métrica nas fotos (lê onde o TECIDO termina, confirmando a simetria pela carcela/gola se o zero estiver cortado), esquemas manuscritos fotografados e descrição de texto.
 - Preenche chest_cm, length_cm, shoulders_cm e outseam_cm em cm (números), ou null se não existirem. Marca has_measurements = true apenas se existir pelo menos chest_cm, length_cm ou outseam_cm.
 - Classifica item_type estritamente como "top", "outerwear" ou "bottom".
-- Preenche sempre size_tag_visible, care_tag_readable, is_vintage_label e is_womens_item (booleanos).
+- Preenche sempre size_tag_visible, care_tag_readable, is_vintage_label, is_womens_item e is_polo (booleanos).
 - IMPORTANTE: Se NÃO existirem medidas nem etiqueta de composição legível, mas a peça estiver limpa nas fotos reais completas, tiver etiqueta de tamanho visível, proporções normais de L masculino e zero red flags (sem desgaste, sem vintage, sem senhora, e preço dentro do teto), NÃO rejeites apenas pela omissão — aprova com score máximo 7 (approved = true, score = 7) e indica no fit_note o que falta confirmar.
 
 REGRAS DE REJEIÇÃO AUTOMÁTICA (approved = false, score <= 5)
@@ -227,7 +227,7 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 - Rejeita se: a peça só aparecer dobrada; as mangas estiverem dobradas sobre o corpo escondendo punhos e silhueta; houver fotos desfocadas ou peça demasiado amarrotada; ou cobertura pobre (<= 3 fotos sem costas, sem etiqueta de tamanho e sem medidas).
 
 5. DESGASTE ESTRUTURAL, FELTRAGEM OU DANOS
-- Bainha inferior ou punhos ondulados, alargados, flácidos ou sem elasticidade (comum em malhas finas penduradas em cabide); colarinho de polo caído; piqué felpudo ou cansado.
+- Bainha inferior ou punhos ondulados, alargados, flácidos ou sem elasticidade (comum em malhas finas penduradas em cabide); colarinho deformado ou tecido cansado.
 - Lã feltrada/compactada ou com borboto visível (especialmente lã de cordeiro/lambswool — sinal de lavagem incorreta e alto risco de encolhimento).
 - Esbranquiçamento ou desbotamento visível nas cristas do canelado da gola, punhos, carcela ou costuras em peças escuras.
 - Etiqueta de cuidados desfiada, muito enrugada ou desgastada; pelos agarrados em excesso; qualquer sinal de rasgão, furo, fio puxado, nódoa ou remendo.
@@ -235,7 +235,7 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 6. ENCOLHIMENTO, ESTÉTICA DATADA E LISTA NEGRA
 - Textos como "XL convient L", "L veste M", "taille petit", "veste pequeno", "encolheu".
 - Peças 100% lã/merino/caxemira ou revendedores em volume (códigos #T241, #A12) com aspeto compacto/curto.
-- Lista negra absoluta: linha Uniqlo UT (t-shirts/sweatshirts gráficas, colaborações KAWS, Warhol, anime/cultura pop), Lacoste Sport, Lacoste Live, crocodilos/brasões gigantes (Lacoste/Lion of Porches), camisas Uniqlo e camisas Calvin Klein Slim Fit.
+- Lista negra absoluta: QUALQUER polo (manga curta ou comprida, piqué ou malha com gola de polo e carcela curta de 2–3 botões — marcar is_polo = true), linha Uniqlo UT (t-shirts/sweatshirts gráficas, colaborações KAWS, Warhol, anime/cultura pop), Lacoste Sport, Lacoste Live, crocodilos/brasões gigantes (Lacoste/Lion of Porches), camisas Uniqlo e camisas Calvin Klein Slim Fit.
 - Lacoste: tamanho alvo T5 (= L); rejeita T3, T4, T6 ou T7 salvo fita métrica a provar peito 53–58 cm.
 - Sacoor Brothers e Massimo Dutti: atenção redobrada a cortes Slim Fit estreitos no peito/cintura — rejeita Slim Fit justo e confirma proporções retas.
 - Estética datada: xadrez miúdo, xadrez multicolorido/madras, riscas verticais múltiplas de escritório, riscas horizontais finas em gola em V ou cores vivas, losangos (argyle), vivos desportivos chamativos.
@@ -247,7 +247,6 @@ TETOS RÍGIDOS DE PREÇO À PORTA E CALIBRAÇÃO (ANTI-INFLAÇÃO)
 - Comparação aritmética rigorosa de preços: verifica sempre o número exato do preço total à porta antes de invocar um teto (ex.: 22,57 € ou 22,91 € são MENORES ou iguais a 24,00 €, logo estão DENTRO do teto de 24 €; só rejeites por teto de 24 € se o preço à porta for estritamente > 24,00 €).
 - Malhas 100% lã / merino / caxemira SEM medidas: alto risco de encolhimento -> só aprova se estado impecável (zero feltragem/borboto) e preço à porta <= 17 € (acima disso, score <= 6, approved = false).
 - Uniqlo: em algodão, felpa ou composição não confirmada, preço à porta > 20 € -> approved = false. Acima de 20 € apenas caxemira masculina confirmada com medidas ou casacos exteriores pesados (ex.: penas Uniqlo U).
-- Polos manga curta: preço à porta > 18 € -> approved = false (máximo absoluto 20 € em coleção moderna impecável).
 - Algodão básico, camisas e sweatshirts (Gant, Tommy, RL, Massimo Dutti, Lion of Porches, Sacoor Brothers, Lacoste): preço à porta estritamente > 24,00 € -> approved = false (valores <= 24,00 € cumprem o teto).
 - Baixa rotação (cores vivas/chamativas como azul-elétrico, néon, mostarda forte, ou grafismos grandes): desconta 1–2 pontos; em malhas/tops só aprova se estado impecável e preço à porta <= 18 €.
 - Cortes Regular largos (Gant Regular L, RL Classic): limita a nota a <= 7 e avisa no fit_note para confirmar axila a axila.
@@ -264,6 +263,7 @@ FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL)
   "care_tag_readable": boolean,
   "is_vintage_label": boolean,
   "is_womens_item": boolean,
+  "is_polo": boolean,
   "has_measurements": boolean,
   "chest_cm": number | null,
   "length_cm": number | null,
@@ -1999,6 +1999,50 @@ def _contains_term(text: str, term: str) -> bool:
     return re.search(pattern, text) is not None
 
 
+_POLO_BRAND_PHRASES_RE = re.compile(
+    r"\b(?:polo\s+(?:by\s+)?ralph\s+lauren|u\.?\s*s\.?\s*polo(?:\s+assn\.?)?|polo\s+jeans(?:\s+co\.?)?)\b",
+    re.IGNORECASE,
+)
+_POLO_NECK_RE = re.compile(r"\bpolo[\s-]+neck\b", re.IGNORECASE)
+_EXPLICIT_POLO_PHRASES = (
+    "polo shirt",
+    "polo-shirt",
+    "poloshirt",
+    "polo manga curta",
+    "polo manga comprida",
+    "polo manches courtes",
+    "polo manches longues",
+    "polo piqué",
+    "polo pique",
+    "camisa polo",
+    "camiseta polo",
+    "chemise polo",
+)
+
+
+def _is_polo_listing(title: str, description: str = "") -> bool:
+    """
+    Deteta anúncios de polos sem gerar falsos positivos na marca 'Polo Ralph Lauren'
+    (ex.: 'Camisa Polo Ralph Lauren' ou 'Pull Polo Ralph Lauren' continuam a passar).
+    """
+    title_l = (title or "").lower()
+    desc_l = (description or "").lower()
+
+    if any(p in title_l for p in _EXPLICIT_POLO_PHRASES):
+        return True
+
+    title_clean = _POLO_BRAND_PHRASES_RE.sub(" ", title_l)
+    title_clean = _POLO_NECK_RE.sub(" ", title_clean)
+    if re.search(r"(?<![0-9a-zà-ÿ])polos?(?![0-9a-zà-ÿ])", title_clean):
+        return True
+
+    if desc_l and any(p in desc_l for p in _EXPLICIT_POLO_PHRASES):
+        if not any(_contains_term(title_clean, w) for w in NON_POLO_WORDS):
+            return True
+
+    return False
+
+
 def passes_deterministic_filters(
     watch: dict[str, Any], item: dict[str, Any], strict_metadata: bool = False
 ) -> tuple[bool, str]:
@@ -2034,6 +2078,8 @@ def passes_deterministic_filters(
     for bad in GLOBAL_BLACKLIST_WORDS:
         if _contains_term(haystack, bad):
             return False, f"blacklist global ({bad})"
+    if _is_polo_listing(title_low, item.get("description", "")):
+        return False, "tipo de peça excluído (polo)"
     for pat in PRE_AI_NOISE_PATTERNS:
         if re.search(pat, haystack, re.IGNORECASE):
             return False, f"pré-filtro ruído ({pat})"
@@ -2853,17 +2899,6 @@ def _infer_item_type(item: dict[str, Any]) -> str:
     return "top"
 
 
-def _detect_is_short_polo(title: str, item_type: str = "top") -> bool:
-    if item_type != "top":
-        return False
-    title_l = (title or "").lower()
-    if "polo shirt" in title_l or "polo-shirt" in title_l:
-        return True
-    if any(_contains_term(title_l, w) for w in NON_POLO_WORDS):
-        return False
-    return _contains_term(title_l, "polo")
-
-
 def apply_audit_gates(
     audit: dict[str, Any],
     door_price: float,
@@ -2882,6 +2917,7 @@ def apply_audit_gates(
     outseam = _parse_opt_cm(audit.get("outseam_cm"))
     is_vintage = _parse_opt_bool(audit.get("is_vintage_label"))
     is_womens = _parse_opt_bool(audit.get("is_womens_item"))
+    is_polo = _parse_opt_bool(audit.get("is_polo"))
     size_tag_visible = _parse_opt_bool(audit.get("size_tag_visible"))
     care_tag_readable = _parse_opt_bool(audit.get("care_tag_readable"))
 
@@ -2891,6 +2927,7 @@ def apply_audit_gates(
     audit["outseam_cm"] = outseam
     audit["is_vintage_label"] = is_vintage
     audit["is_womens_item"] = is_womens
+    audit["is_polo"] = is_polo
     audit["size_tag_visible"] = size_tag_visible
     audit["care_tag_readable"] = care_tag_readable
 
@@ -2902,7 +2939,9 @@ def apply_audit_gates(
     audit["has_measurements"] = has_meas
     care_ok = care_tag_readable is True
 
-    # 1. Género errado, vintage e lista negra textual
+    # 1. Género errado, polos, vintage e lista negra textual
+    if is_polo is True or _is_polo_listing(title_l):
+        reasons.append("polo (lista negra)")
     if is_womens is True:
         reasons.append("peça de senhora mal categorizada")
     if is_vintage is True:
@@ -2937,14 +2976,10 @@ def apply_audit_gates(
         is_wool_knit
         or any(k in material for k in ("linho", "linen", "penugem", "penas", "down"))
     )
-    is_short_polo = _detect_is_short_polo(title_l, item_type=item_type)
-
     if is_wool_knit and item_type == "top" and not has_meas and door_price > 17:
         reasons.append(f"lã/caxemira sem medidas acima de 17 € ({door_price:.2f} €)")
     elif "uniqlo" in brand_l and item_type != "outerwear" and not is_premium_fiber and door_price > 20:
         reasons.append(f"Uniqlo acima do teto ({door_price:.2f} € > 20 €)")
-    elif is_short_polo and door_price > 20:
-        reasons.append(f"polo acima do teto ({door_price:.2f} € > 20 €)")
     elif item_type == "top" and not is_premium_fiber and door_price > 24:
         reasons.append(f"algodão/básico acima do teto ({door_price:.2f} € > 24 €)")
 
@@ -3046,6 +3081,7 @@ def _format_audit(
         "care_tag_readable": _parse_opt_bool(parsed.get("care_tag_readable")),
         "is_vintage_label": _parse_opt_bool(parsed.get("is_vintage_label")),
         "is_womens_item": _parse_opt_bool(parsed.get("is_womens_item")),
+        "is_polo": _parse_opt_bool(parsed.get("is_polo")),
         "has_measurements": _parse_opt_bool(parsed.get("has_measurements")),
         "chest_cm": _parse_opt_cm(parsed.get("chest_cm")),
         "length_cm": _parse_opt_cm(parsed.get("length_cm")),
@@ -3080,6 +3116,7 @@ def audit_deal_with_ai(
             "care_tag_readable": False,
             "is_vintage_label": False,
             "is_womens_item": False,
+            "is_polo": False,
             "has_measurements": False,
             "chest_cm": None,
             "length_cm": None,
@@ -3163,6 +3200,7 @@ def audit_deal_with_ai(
         "care_tag_readable": False,
         "is_vintage_label": False,
         "is_womens_item": False,
+        "is_polo": False,
         "has_measurements": False,
         "chest_cm": None,
         "length_cm": None,
