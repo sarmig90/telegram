@@ -448,3 +448,75 @@
 2026-12-22 15:00:30 [INFO]   [DESCARTADO #3] #11280674706 'Camisa Lion of Porches às riscas verdes ' (17.00 € | IA 7/10 | -60%) — fora dos critérios de envio (teto 2; extras >= 8/10).
 2026-12-22 15:00:30 [INFO] Ciclo concluído: 8/8 pesquisas | 384 artigos lidos | 16 auditados por IA | 3 aprovados | 1 enviado(s) (dry_run=False).
 2026-12-22 15:00:35 [WARNING] Telegram getUpdates falhou por rede (('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))); a tentar novamente...
+2026-12-22 15:55:08 [INFO] ========== RUN 2026-12-22 15:55:08 (WET) ==========
+2026-12-22 15:55:08 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 4) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/8
+2026-12-22 15:55:08 [INFO] A pesquisar [7/8]: Lacoste — Geral (Homem · L / T5)
+2026-12-22 15:55:09 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 15:55:09 [INFO]   [Detalhe #11295880371] fotos encontradas: 5 -> selecionadas: 5 | descrição: 284 chars
+2026-12-22 15:55:10 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.1-flash-lite-preview']
+2026-12-22 15:55:14 [INFO]   [IA gemini+visão · 5 fotos] #11295880371 'Lacoste sweater' (14.00 € | -68%) -> approved=False score=3 [GATE: tamanho na etiqueta incompatível com L masculino] | Peça rejeitada devido à etiqueta de tamanho indicar 'S' (Lacoste Live), que viola o requisito de tamanho L masculino, além de pertencer à linha Lacoste Live listada na regra negra.
+2026-12-22 15:55:17 [INFO]   [Detalhe #11296225286] fotos encontradas: 6 -> selecionadas: 6 | descrição: 100 chars
+2026-12-22 15:55:21 [INFO]   [IA gemini+visão · 6 fotos] #11296225286 'Caixas de fato treino Lacoste Cinzentas' (15.00 € | -67%) -> approved=False score=5 [Ext:104 cm] [GATE: etiqueta de tamanho não visível nas fotos] | Calças de treino Lacoste cinzentas com comprimento lateral de 104 cm, dentro do limite aceitável para o perfil. Preço à porta de ~19.95 € atrativo, mas apresentam pequenos danos nos cordões conforme indicado na descrição e ausência de etiqueta de composição legível.
+2026-12-22 15:55:21 [INFO] A pesquisar [8/8]: Massimo Dutti — Geral (Homem · L)
+2026-12-22 15:55:22 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 15:55:25 [INFO]   [Detalhe #11295918636] fotos encontradas: 6 -> selecionadas: 6 | descrição: 29 chars
+2026-12-22 15:55:30 [INFO]   [IA gemini+visão · 6 fotos] #11295918636 'Tapered jeans van Massimo Dutti' (15.00 € | -64%) -> approved=False score=3 [GATE: tamanho na etiqueta incompatível com L masculino] | As calças indicam EUR 40 na etiqueta de tamanho, o que equivale a W31, ficando abaixo do tamanho alvo W34-W36 do comprador. Rejeitado de imediato por incompatibilidade de tamanho.
+2026-12-22 15:55:34 [INFO]   [Detalhe #11294372455] fotos encontradas: 4 -> selecionadas: 4 | descrição: 26 chars
+2026-12-22 15:55:43 [INFO]   [IA gemini+visão · 4 fotos] #11294372455 'Massimo Dutti Cardigan' (15.00 € | -64%) -> approved=False score=4 | A etiqueta interior de composição está desfocada e ilegível, impedindo confirmar a fibra exata da malha (risco de feltragem). Adicionalmente, as fotografias revelam sinais visíveis de borboto e desgaste estrutural no tecido e punhos.
+2026-12-22 15:55:43 [INFO] A pesquisar [1/8]: Ralph Lauren — Geral (Homem · L)
+2026-12-22 15:55:44 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 15:55:47 [INFO]   [Detalhe #11296187202] fotos encontradas: 3 -> selecionadas: 3 | descrição: 125 chars
+2026-12-22 15:55:50 [INFO]   [IA gemini+visão · 3 fotos] #11296187202 'Polo Ralph Lauren blanc Custom Fit' (12.00 € | -73%) -> approved=False score=1 [GATE: polo (lista negra)] | Peça rejeitada automaticamente por pertencer à lista negra absoluta de polos, violando a regra de exclusão desta categoria independentemente do preço ou estado.
+2026-12-22 15:55:53 [INFO]   [Detalhe #11296165754] fotos encontradas: 4 -> selecionadas: 4 | descrição: 13 chars
+2026-12-22 15:56:03 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 15:56:10 [WARNING] Gemini (gemini-3.1-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 15:56:11 [WARNING] Gemini (gemini-2.5-flash-lite) devolveu HTTP 404 — retirado da rotação nesta execução.
+2026-12-22 15:56:12 [WARNING] Gemini (gemini-3.1-flash-lite-preview) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 15:56:12 [WARNING] IA 'gemini' falhou em #11296165754: Gemini falhou: HTTP 503 (Service Unavailable)
+2026-12-22 15:56:12 [WARNING] IA 'groq' (visão) falhou em #11296165754: Sem modelo de visão ativo na Groq.
+2026-12-22 15:56:14 [WARNING] IA 'openrouter' (visão) falhou em #11296165754: 503 Server Error: Service Unavailable for url: https://openrouter.ai/api/v1/chat/completions
+2026-12-22 15:56:14 [INFO]   [IA fallback] #11296165754 'Chemise Ralph Lauren' (12.00 € | -73%) -> approved=False score=5 | Sem auditoria visual disponível (todos os modelos de visão falharam nesta tentativa).
+2026-12-22 15:56:14 [INFO] A pesquisar [2/8]: Gant — Geral (Homem · L)
+2026-12-22 15:56:15 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 15:56:18 [INFO]   [Detalhe #11296082854] fotos encontradas: 2 -> selecionadas: 2 | descrição: 31 chars
+2026-12-22 15:56:22 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 15:56:22 [WARNING] Gemini (gemini-3.5-flash-lite) despromovido para o fim da fila nesta execução (2 falhas HTTP 503).
+2026-12-22 15:56:24 [INFO]   [IA gemini+visão · 2 fotos] #11296082854 'Felpa gant' (15.00 € | -64%) -> approved=True score=7 | Peça com etiqueta de tamanho L visível e aspeto geral conservado. O preço está dentro do teto estabelecido, mas a ausência de medidas e de etiqueta de composição limita a nota a 7.
+2026-12-22 15:56:27 [INFO]   [Detalhe #11296109607] fotos encontradas: 14 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 4 chars
+2026-12-22 15:56:43 [INFO]   [IA gemini+visão · 8 fotos] #11296109607 'Chaqueta punto ochos cremallera GANT azu' (18.50 € | -57%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino] | A peça apresenta uma etiqueta de tamanho '175/96A', que corresponde a um tamanho M (peito 96 cm), sendo incompatível com o requisito de L masculino (peito 102 cm). O preço está dentro do teto, mas o tamanho real é insuficiente para o perfil do comprador.
+2026-12-22 15:56:43 [INFO] A pesquisar [3/8]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-22 15:56:44 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 15:56:47 [INFO]   [Detalhe #11296232950] fotos encontradas: 6 -> selecionadas: 6 | descrição: 257 chars
+2026-12-22 15:56:51 [INFO]   [IA gemini+visão · 6 fotos] #11296232950 'Pull rouge grosse maille - Taille L Tomm' (13.00 € | -66%) -> approved=False score=4 [P:50 C:66 cm] [GATE: tamanho na etiqueta incompatível com L masculino; peito fora do intervalo (50 cm; alvo 53–59 cm); comprimento curto para 1,86 m (66 cm)] | A peça foi rejeitada por incompatibilidade de medidas: a largura de 50 cm e o comprimento de 66 cm estão abaixo dos mínimos exigidos para o perfil L masculino (53 cm e 67 cm, respetivamente). Além disso, a etiqueta de tamanho indica XL, o que confirma um desajuste com o tamanho pretendido.
+2026-12-22 15:56:54 [INFO]   [Detalhe #11296122121] fotos encontradas: 7 -> selecionadas: 7 | descrição: 353 chars
+2026-12-22 15:57:06 [WARNING] Gemini (gemini-3.1-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 15:57:10 [WARNING] Gemini (gemini-3.1-flash-lite-preview) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 15:57:10 [WARNING] Gemini (gemini-3.1-flash-lite-preview) despromovido para o fim da fila nesta execução (2 falhas HTTP 503).
+2026-12-22 15:57:12 [INFO]   [IA gemini+visão · 7 fotos] #11296122121 'Gilet zippé Tommy Hilfiger' (15.00 € | -62%) -> approved=False score=4 [P:51 C:65 cm] [GATE: padrão proibido/datado; peito fora do intervalo (51 cm; alvo 53–59 cm); comprimento curto para 1,86 m (65 cm)] | Peça rejeitada devido a medidas inferiores ao mínimo exigido (chest 51 cm e length 65 cm), padrão jacquard em riscas densas indesejado e etiqueta de composição ilegível nas fotografias.
+2026-12-22 15:57:12 [INFO] A pesquisar [4/8]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-22 15:57:13 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 15:57:13 [INFO] Queda relevante de preço em #11294300460: 15.00 € -> 10.00 €
+2026-12-22 15:57:16 [INFO]   [Detalhe #11295881225] fotos encontradas: 3 -> selecionadas: 3 | descrição: 261 chars
+2026-12-22 15:57:19 [INFO]   [IA gemini+visão · 3 fotos] #11295881225 'Pantalon jogging large Uniqlo noir unise' (15.00 € | -56%) -> approved=False score=3 [GATE: peça de senhora mal categorizada; tamanho na etiqueta incompatível com L masculino] | Peça rejeitada por se tratar de um artigo de senhora (etiqueta indica explicitamente 'Women Sweat Wide Trousers' e código Uniqlo iniciado por 241), além de o tamanho L corresponder a uma cintura W29-32, incompatível com o perfil do comprador. O preço à porta de ~19.95 € fica sem efeito devido à incorreção de género.
+2026-12-22 15:57:22 [INFO]   [Detalhe #11295172801] fotos encontradas: 4 -> selecionadas: 4 | descrição: 61 chars
+2026-12-22 15:57:25 [INFO]   [IA gemini+visão · 4 fotos] #11295172801 'Jersey Uniqlo' (15.00 € | -56%) -> approved=False score=5 [GATE: lã/caxemira sem medidas acima de 17 € (19.95 €)] | Peça aprovada com base na etiqueta interior legível (100% lã) e etiqueta de tamanho L visível e correta para homem (código Uniqlo iniciado por 3). O preço à porta cumpre o teto limite para malhas de lã sem medidas confirmadas.
+2026-12-22 15:57:25 [INFO] A pesquisar [5/8]: Lion of Porches — Geral (Homem · L)
+2026-12-22 15:57:26 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 15:57:29 [INFO]   [Detalhe #11269296034] fotos encontradas: 5 -> selecionadas: 5 | descrição: 143 chars
+2026-12-22 15:57:38 [INFO]   [IA gemini+visão · 5 fotos] #11269296034 'Camisola de gola Alta Lion of Porches' (18.00 € | -58%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino] | Peça rejeitada por incompatibilidade de tamanho: a etiqueta interior exibe claramente o tamanho XL, que fica fora do alvo de L masculino, excedendo os limites definidos.
+2026-12-22 15:57:41 [INFO]   [Detalhe #11252539889] fotos encontradas: 5 -> selecionadas: 5 | descrição: 589 chars
+2026-12-22 15:57:45 [INFO]   [IA gemini+visão · 5 fotos] #11252539889 'Camisa Lion of Porches micro-xadrez verd' (18.00 € | -58%) -> approved=False score=4 [GATE: padrão proibido/datado] | A peça exibe um padrão de micro-xadrez vichy/gingham, explicitamente proibido pelas regras de padrões datados. Apesar da composição em 100% algodão confirmada por etiqueta legível e do tamanho L visível, o padrão acionou a rejeição automática.
+2026-12-22 15:57:45 [INFO] A pesquisar [6/8]: Sacoor Brothers — Geral (Homem · L)
+2026-12-22 15:57:46 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 15:57:49 [INFO]   [Detalhe #11233618214] fotos encontradas: 2 -> selecionadas: 2 | descrição: 192 chars
+2026-12-22 15:57:51 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 15:57:52 [WARNING] Gemini (gemini-3.1-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 15:57:52 [WARNING] Gemini (gemini-3.1-flash-lite) despromovido para o fim da fila nesta execução (2 falhas HTTP 503).
+2026-12-22 15:58:03 [WARNING] Gemini (gemini-3.1-flash-lite-preview) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 15:58:03 [WARNING] IA 'gemini' falhou em #11233618214: Gemini falhou: HTTP 503 (Service Unavailable)
+2026-12-22 15:58:03 [WARNING] IA 'groq' (visão) falhou em #11233618214: Sem modelo de visão ativo na Groq.
+2026-12-22 15:58:05 [WARNING] IA 'openrouter' (visão) falhou em #11233618214: 503 Server Error: Service Unavailable for url: https://openrouter.ai/api/v1/chat/completions
+2026-12-22 15:58:05 [INFO]   [IA fallback] #11233618214 'Pullover Sacoor azul-escuro às bolinhas' (15.00 € | -64%) -> approved=False score=5 | Sem auditoria visual disponível (todos os modelos de visão falharam nesta tentativa).
+2026-12-22 15:58:08 [INFO]   [Detalhe #11219507986] fotos encontradas: 4 -> selecionadas: 4 | descrição: 13 chars
+2026-12-22 15:58:12 [INFO]   [IA gemini+visão · 4 fotos] #11219507986 'Camisa Sacoor' (15.00 € | -64%) -> approved=False score=4 [GATE: padrão proibido/datado] | Camisa Sacoor Brothers Slim Fit em tamanho L, mas apresenta padrões de riscas verticais múltiplas de escritório e claros sinais de amarelecimento e desgaste no interior e rebordo do colarinho.
+2026-12-22 15:58:13 [INFO] Ciclo concluído: 8/8 pesquisas | 384 artigos lidos | 16 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
