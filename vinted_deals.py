@@ -96,6 +96,7 @@ AI_TEMPERATURE = max(0.1, min(0.2, float(os.getenv("AI_TEMPERATURE") or "0.15"))
 ENRICH_ITEM_DETAILS = (os.getenv("ENRICH_ITEM_DETAILS") or "true").lower() == "true"
 ENRICH_ITEM_VIA_PROXY = (os.getenv("ENRICH_ITEM_VIA_PROXY") or "false").lower() == "true"
 AI_PACE_SECONDS = float(os.getenv("AI_PACE_SECONDS") or "2.5")
+GEMINI_DEMOTE_AFTER_5XX = max(1, int(os.getenv("GEMINI_DEMOTE_AFTER_5XX") or "2"))
 RE_ALERT_PRICE_DROP_RATIO = 0.15
 QUOTA_SUMMARY_UTC_HOUR = int(os.getenv("QUOTA_SUMMARY_UTC_HOUR") or "22")
 
@@ -178,7 +179,7 @@ PRE_AI_NOISE_PATTERNS = (
     r"\bvintage\b",
 )
 
-AUDITOR_SYSTEM_PROMPT = """És um auditor rigoroso de vestuário masculino em segunda mão (Vinted). A tua função é eliminar falsos positivos: na dúvida sobre defeitos, género da peça, idade, composição, medidas reais ou relação preço/valor, REJEITA.
+AUDITOR_SYSTEM_PROMPT = """És um auditor rigoroso de vestuário masculino em segunda mão (Vinted). A tua função é eliminar falsos positivos: na dúvida sobre defeitos visíveis, género da peça, coleção antiga/vintage, encolhimento ou medidas incompatíveis, REJEITA.
 
 PERFIL DO COMPRADOR
 - Corpo: Homem, 1,86 m, ~86 kg, tronco reto (peito 102 cm, cintura 101 cm).
@@ -200,6 +201,7 @@ EXTRAÇÃO OBRIGATÓRIA DE DADOS
 - Preenche chest_cm, length_cm, shoulders_cm e outseam_cm em cm (números), ou null se não existirem. Marca has_measurements = true apenas se existir pelo menos chest_cm, length_cm ou outseam_cm.
 - Classifica item_type estritamente como "top", "outerwear" ou "bottom".
 - Preenche sempre size_tag_visible, care_tag_readable, is_vintage_label e is_womens_item (booleanos).
+- IMPORTANTE: Se NÃO existirem medidas nem etiqueta de composição legível, mas a peça estiver limpa nas fotos reais completas, tiver etiqueta de tamanho visível, proporções normais de L masculino e zero red flags (sem desgaste, sem vintage, sem senhora, e preço dentro do teto), NÃO rejeites apenas pela omissão — aprova com score máximo 7 (approved = true, score = 7) e indica no fit_note o que falta confirmar.
 
 REGRAS DE REJEIÇÃO AUTOMÁTICA (approved = false, score <= 5)
 Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre — se detetares QUALQUER um destes critérios:
@@ -239,11 +241,12 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 - Cortes Super Slim/Body Fit/Skinny ou vintage largos (Ralph Lauren Caldwell, Custom Fit antigo).
 
 TETOS RÍGIDOS DE PREÇO À PORTA E CALIBRAÇÃO (ANTI-INFLAÇÃO)
-- Regra de teto de nota: se has_measurements = false OU care_tag_readable = false, a nota MÁXIMA permitida é 7 (nunca dês 8, 9 ou 10 sem medidas E etiqueta de composição confirmadas).
+- Regra de teto de nota (NÃO é rejeição): se has_measurements = false OU care_tag_readable = false, a nota MÁXIMA permitida é 7 (nunca dês 8, 9 ou 10 sem medidas E etiqueta de composição confirmadas), MAS se a peça estiver limpa e sem red flags dentro dos tetos de preço, deves aprovar com score = 7 (approved = true) em vez de rejeitar com 4–6.
+- Comparação aritmética rigorosa de preços: verifica sempre o número exato do preço total à porta antes de invocar um teto (ex.: 22,57 € ou 22,91 € são MENORES ou iguais a 24,00 €, logo estão DENTRO do teto de 24 €; só rejeites por teto de 24 € se o preço à porta for estritamente > 24,00 €).
 - Malhas 100% lã / merino / caxemira SEM medidas: alto risco de encolhimento -> só aprova se estado impecável (zero feltragem/borboto) e preço à porta <= 17 € (acima disso, score <= 6, approved = false).
 - Uniqlo: em algodão, felpa ou composição não confirmada, preço à porta > 20 € -> approved = false. Acima de 20 € apenas caxemira masculina confirmada com medidas ou casacos exteriores pesados (ex.: penas Uniqlo U).
 - Polos manga curta: preço à porta > 18 € -> approved = false (máximo absoluto 20 € em coleção moderna impecável).
-- Algodão básico, camisas e sweatshirts (Gant, Tommy, RL, Massimo Dutti): preço à porta > 24 € -> approved = false.
+- Algodão básico, camisas e sweatshirts (Gant, Tommy, RL, Massimo Dutti): preço à porta estritamente > 24,00 € -> approved = false (valores <= 24,00 € cumprem o teto).
 - Baixa rotação (cores vivas/chamativas como azul-elétrico, néon, mostarda forte, ou grafismos grandes): desconta 1–2 pontos; em malhas/tops só aprova se estado impecável e preço à porta <= 18 €.
 - Cortes Regular largos (Gant Regular L, RL Classic): limita a nota a <= 7 e avisa no fit_note para confirmar axila a axila.
 - Camisas compridas (length_cm >= 78): avisa no fit_note que o comprimento favorece uso por dentro das calças.
@@ -270,7 +273,60 @@ FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL)
 
 _GEMINI_MODELS_CACHE: list[str] | None = None
 _EXHAUSTED_GEMINI_MODELS: set[str] = set()
+_GEMINI_TRANSIENT_FAILS: dict[str, int] = {}
+_DEGRADED_GEMINI_MODELS: set[str] = set()
 _GROQ_MODELS_CACHE: list[str] | None = None
+
+_SENSITIVE_QUERY_RE = re.compile(
+    r"([?&](?:key|apikey|api_key|x-api-key|token|access_token)=)[^&\s\x27\x22\)\]]+",
+    re.IGNORECASE,
+)
+_TG_BOT_URL_RE = re.compile(r"(/bot)\d+:[A-Za-z0-9_-]+(/)")
+
+
+def _active_secret_values() -> list[str]:
+    vals = [
+        BOT_TOKEN,
+        GEMINI_API_KEY,
+        GROQ_API_KEY,
+        OPENROUTER_API_KEY,
+        ZENROWS_API_KEY,
+        SCRAPINGANT_API_KEY,
+        SCRAPEDO_API_KEY,
+        *APIFY_TOKENS,
+    ]
+    return [v for v in vals if v and len(v) >= 8]
+
+
+def sanitize_log_text(text: Any) -> str:
+    s = str(text)
+    s = _SENSITIVE_QUERY_RE.sub(r"\1***", s)
+    s = _TG_BOT_URL_RE.sub(r"\1***\2", s)
+    for secret in _active_secret_values():
+        if secret in s:
+            s = s.replace(secret, "***")
+    return s
+
+
+class _SecretMaskingFilter(logging.Filter):
+    def filter(self, record: logging.LogRecord) -> bool:
+        try:
+            rendered = record.getMessage()
+            masked = sanitize_log_text(rendered)
+            if masked != rendered:
+                record.msg = masked
+                record.args = ()
+        except Exception:
+            pass
+        if record.exc_text:
+            record.exc_text = sanitize_log_text(record.exc_text)
+        return True
+
+
+_SECRET_LOG_FILTER = _SecretMaskingFilter()
+log.addFilter(_SECRET_LOG_FILTER)
+for _h in logging.getLogger().handlers:
+    _h.addFilter(_SECRET_LOG_FILTER)
 
 _DIRECT_SESSION: Any = None
 _DIRECT_BLOCKED = False
@@ -539,6 +595,7 @@ def setup_daily_file_logger() -> logging.FileHandler | None:
             tz=_get_log_tz(),
         )
     )
+    handler.addFilter(_SECRET_LOG_FILTER)
     log.addHandler(handler)
     log.info("========== RUN %s (%s) ==========", now.strftime("%Y-%m-%d %H:%M:%S"), now.tzname() or "LOCAL")
     return handler
@@ -655,7 +712,7 @@ def send_daily_log_to_chat(
         )
         return
 
-    raw_text = log_path.read_text(encoding="utf-8", errors="replace").strip()
+    raw_text = sanitize_log_text(log_path.read_text(encoding="utf-8", errors="replace")).strip()
     if not raw_text:
         send_text_message(
             f"📄 O ficheiro de log de <b>{day_pt}</b> está vazio.",
@@ -2442,7 +2499,7 @@ def discover_gemini_models() -> list[str]:
 
     resp = requests.get(
         "https://generativelanguage.googleapis.com/v1beta/models",
-        params={"key": GEMINI_API_KEY},
+        headers={"x-goog-api-key": GEMINI_API_KEY},
         timeout=20,
     )
     resp.raise_for_status()
@@ -2472,8 +2529,28 @@ def discover_gemini_models() -> list[str]:
     return _GEMINI_MODELS_CACHE
 
 
+def _ordered_available_gemini_models() -> list[str]:
+    pool = [m for m in discover_gemini_models() if m not in _EXHAUSTED_GEMINI_MODELS]
+    healthy = [m for m in pool if m not in _DEGRADED_GEMINI_MODELS]
+    degraded = [m for m in pool if m in _DEGRADED_GEMINI_MODELS]
+    return healthy + degraded
+
+
+def _record_gemini_transient_failure(model: str, reason: str) -> None:
+    count = _GEMINI_TRANSIENT_FAILS.get(model, 0) + 1
+    _GEMINI_TRANSIENT_FAILS[model] = count
+    if count >= GEMINI_DEMOTE_AFTER_5XX and model not in _DEGRADED_GEMINI_MODELS:
+        _DEGRADED_GEMINI_MODELS.add(model)
+        log.warning(
+            "Gemini (%s) despromovido para o fim da fila nesta execução (%d falhas %s).",
+            model,
+            count,
+            reason,
+        )
+
+
 def call_gemini(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool, int]:
-    available = [m for m in discover_gemini_models() if m not in _EXHAUSTED_GEMINI_MODELS]
+    available = _ordered_available_gemini_models()
     if not available:
         raise RuntimeError("Todos os modelos Gemini atingiram quota (429) nesta execução.")
 
@@ -2495,7 +2572,10 @@ def call_gemini(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool,
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
             resp = requests.post(
                 url,
-                params={"key": GEMINI_API_KEY},
+                headers={
+                    "x-goog-api-key": GEMINI_API_KEY,
+                    "Content-Type": "application/json",
+                },
                 json={
                     "systemInstruction": {"parts": [{"text": AUDITOR_SYSTEM_PROMPT}]},
                     "contents": [{"parts": parts}],
@@ -2512,19 +2592,35 @@ def call_gemini(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool,
                     QUOTA.record_ai("gemini", model, ok=False, is_429=True)
                 log.warning("Gemini (%s) em 429 — retirado da rotação nesta execução.", model)
                 continue
+            if resp.status_code in (500, 502, 503, 504):
+                err_msg = f"HTTP {resp.status_code} ({resp.reason or 'Server Error'})"
+                last_exc = RuntimeError(err_msg)
+                if QUOTA:
+                    QUOTA.record_ai("gemini", model, ok=False, is_429=False)
+                log.warning("Gemini (%s) falhou: %s", model, err_msg)
+                _record_gemini_transient_failure(model, f"HTTP {resp.status_code}")
+                continue
             resp.raise_for_status()
             body = resp.json()
             tokens = int((body.get("usageMetadata") or {}).get("totalTokenCount") or 0)
             if QUOTA:
                 QUOTA.record_ai("gemini", model, ok=True, tokens=tokens)
+            _GEMINI_TRANSIENT_FAILS[model] = 0
+            _DEGRADED_GEMINI_MODELS.discard(model)
             text = "".join(p.get("text", "") for p in body["candidates"][0]["content"]["parts"])
             return text, bool(selected_photos), len(selected_photos)
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as exc:
+            last_exc = exc
+            if QUOTA:
+                QUOTA.record_ai("gemini", model, ok=False, is_429=False)
+            log.warning("Gemini (%s) falhou por rede/timeout: %s", model, sanitize_log_text(exc))
+            _record_gemini_transient_failure(model, "rede/timeout")
         except Exception as exc:
             last_exc = exc
             if QUOTA:
                 QUOTA.record_ai("gemini", model, ok=False, is_429=("429" in str(exc)))
-            log.warning("Gemini (%s) falhou: %s", model, exc)
-    raise RuntimeError(f"Gemini falhou: {last_exc}")
+            log.warning("Gemini (%s) falhou: %s", model, sanitize_log_text(exc))
+    raise RuntimeError(f"Gemini falhou: {sanitize_log_text(last_exc)}")
 
 
 def get_groq_models() -> list[str]:
@@ -3012,7 +3108,7 @@ def audit_deal_with_ai(
                     default_item_type=default_item_type,
                 )
         except Exception as exc:
-            log.warning("IA 'gemini' falhou em #%s: %s", item["vinted_id"], exc)
+            log.warning("IA 'gemini' falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
 
     if GROQ_API_KEY:
         try:
@@ -3030,7 +3126,7 @@ def audit_deal_with_ai(
                     default_item_type=default_item_type,
                 )
         except Exception as exc:
-            log.warning("IA 'groq' (visão) falhou em #%s: %s", item["vinted_id"], exc)
+            log.warning("IA 'groq' (visão) falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
 
     if OPENROUTER_API_KEY:
         try:
@@ -3048,7 +3144,7 @@ def audit_deal_with_ai(
                     default_item_type=default_item_type,
                 )
         except Exception as exc:
-            log.warning("IA 'openrouter' (visão) falhou em #%s: %s", item["vinted_id"], exc)
+            log.warning("IA 'openrouter' (visão) falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
 
     return {
         "approved": False,
