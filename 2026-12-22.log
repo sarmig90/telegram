@@ -2957,3 +2957,35 @@
 12:45:46 | INFO | [Descontos AINANAS] Sem novas publicações.
 12:45:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:45:48 | INFO | [Chollometro] Ignorado (já avaliado asin:B09JC78P3W): chollometro/91017
+
+===== RUN 2026-12-22 12:48:23 WET (#51061399085) =====
+12:48:23 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:48:24 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290603 (ASIN=B0FCMWQ4VC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:48:31 | INFO | Pesquisa web [tinysearch] 'Mistura de Frutos Secos e Passas Embalagem de 200 g preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [295 hoje, 8631 mês]
+12:48:47 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (1.95 EUR vs mediana 2.84 EUR, -31%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:48:48 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:48:48 | INFO | [PortugalGeek] Sem novas publicações.
+12:48:48 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:48:48 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184044 (ASIN=B082BQGL8Y, modelo=gemini-3.5-flash-lite)...
+12:48:51 | INFO | Pesquisa web [tinysearch] 'Gel para máquina de lavar loiça Finish Power Gel pack preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [296 hoje, 8632 mês]
+12:49:00 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (11.09 EUR vs mediana 19.98 EUR, -44%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:49:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:49:01 | INFO | [Chollometro] Sem novas publicações.
+12:49:03 | INFO | Pesquisa reviews [tinysearch] 'Amazon by Amazon, Mistura de Frutos Secos e review pros cons problemas' -> 10 resultado(s) [297 hoje, 8633 mês]
+12:49:05 | INFO | Pesquisa reviews [tinysearch] 'Finish Power Gel 0% review pros cons problemas' -> 8 resultado(s) [298 hoje, 8634 mês]
+12:49:05 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+12:49:05 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+12:49:06 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+12:49:06 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:49:49 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+12:49:49 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:50:34 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+12:50:34 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+12:50:34 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+12:50:34 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+12:50:35 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+12:50:35 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+12:51:20 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+12:51:20 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+12:51:22 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Amazon by Amazon, Mistura de Frutos Secos e Passas, 200 g — Rejeitado por ser marca própria da Amazon (by Amazon) com apenas 1 retalhista independente válido na evidência (meditts.com), não cumprindo o requisito de >= 2 fontes independentes fiáveis para marcas genéricas/Amazon quando sinal_forte é true.
+12:51:25 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (2/95 hoje)): Finish Power Gel 0% Pack de 2 (120 doses) (-44% / 8.89 EUR)
