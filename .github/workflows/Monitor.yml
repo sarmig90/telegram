@@ -53,7 +53,7 @@ jobs:
         run: |
           rm -rf /tmp/logs_branch /tmp/logs_delta
           mkdir -p /tmp/logs_delta
-          if git fetch --depth 1 origin logs:refs/remotes/origin/logs 2>/dev/null; then
+          if git fetch --depth 1 origin +refs/heads/logs:refs/remotes/origin/logs 2>/dev/null; then
             git worktree add --detach /tmp/logs_branch origin/logs
           else
             mkdir -p /tmp/logs_branch
@@ -357,14 +357,28 @@ jobs:
             RETENTION_DAYS=$(.venv/bin/python -c 'import json; print(max(1, int(json.load(open("filters.json", encoding="utf-8")).get("daily_log_retention_days", 7) or 7)))' 2>/dev/null || echo 7)
           fi
 
+          logs_pushed=false
           for attempt in 1 2 3; do
             git worktree remove --force /tmp/logs_branch 2>/dev/null || true
+            git worktree prune 2>/dev/null || true
             rm -rf /tmp/logs_branch
+            git branch -D logs 2>/dev/null || true
 
-            if git fetch --depth 1 origin logs:refs/remotes/origin/logs 2>/dev/null; then
-              git worktree add -B logs /tmp/logs_branch origin/logs
-            else
+            ls_rc=0
+            git ls-remote --exit-code --heads origin logs >/dev/null 2>&1 || ls_rc=$?
+            if [ "$ls_rc" -eq 0 ]; then
+              if ! git fetch --depth 1 origin +refs/heads/logs:refs/remotes/origin/logs; then
+                echo "Fetch da branch logs falhou na tentativa $attempt — a repetir..."
+                sleep 2
+                continue
+              fi
+              git worktree add --detach /tmp/logs_branch origin/logs
+            elif [ "$ls_rc" -eq 2 ]; then
               git worktree add --orphan -b logs /tmp/logs_branch
+            else
+              echo "Erro ao consultar branch logs remota (rc=$ls_rc) na tentativa $attempt — a repetir..."
+              sleep 2
+              continue
             fi
 
             for f in /tmp/logs_delta/*.log; do
@@ -397,7 +411,8 @@ jobs:
               fi
             )
 
-            if git -C /tmp/logs_branch push origin HEAD:logs; then
+            if git -C /tmp/logs_branch push origin HEAD:refs/heads/logs; then
+              logs_pushed=true
               break
             fi
             echo "Push para branch logs falhou na tentativa $attempt — a repetir..."
@@ -405,3 +420,8 @@ jobs:
           done
 
           git worktree remove --force /tmp/logs_branch 2>/dev/null || rm -rf /tmp/logs_branch
+          git branch -D logs 2>/dev/null || true
+          if [ "$logs_pushed" != "true" ]; then
+            echo "Falha ao fazer push para a branch logs após 3 tentativas." >&2
+            exit 1
+          fi
