@@ -151,3 +151,32 @@
 00:27:58 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
 00:27:58 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 00:28:03 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): LEGO Icons Botanicals Plantas em Miniatura (10329), 1 unidade — Mediana dos 4 retalhistas/comparadores independentes é 42,44€; o desconto real face a essa mediana é apenas 13,8%, muito abaixo do limiar de 35%. O preço de 36,58€ é competitivo mas não constitui uma oferta imperdível; o PVPR de 49,99€ não deve ser usado como referência de desconto.
+
+===== RUN 2026-12-22 00:31:13 WET (#50935686908) =====
+00:31:13 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:31:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290504 (ASIN=B0FPXLJJSK, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:31:18 | INFO | Pesquisa web [tinysearch] 'LEGO Ideas Foguetão Lunar do Tintin 21367 Set de construção preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [18 hoje, 8354 mês]
+00:31:20 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (106.73 EUR vs mediana 144.56 EUR, -26%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:31:21 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290505 (ASIN=B0GGSCN1Q1, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:31:23 | INFO | Pesquisa web [tinysearch] 'LEGO Super Mario Máquina recreativa de Donkey Kong Set de preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [19 hoje, 8355 mês]
+00:31:31 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (121.98 EUR vs mediana 169.94 EUR, -28%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:31:32 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:31:32 | INFO | [PortugalGeek] Sem novas publicações.
+00:31:32 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:31:32 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:31:33 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:31:33 | INFO | [Chollometro] Sem novas publicações.
+00:31:35 | INFO | Pesquisa reviews [tinysearch] 'LEGO Ideas Foguetão Lunar do Tintin 21367 review pros cons problemas' -> 10 resultado(s) [20 hoje, 8356 mês]
+00:31:38 | INFO | Pesquisa reviews [tinysearch] 'LEGO Super Mario Máquina de arcada do Donkey review pros cons problemas' -> 10 resultado(s) [21 hoje, 8357 mês]
+00:31:38 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:31:38 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:31:38 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:31:38 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:31:38 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+00:31:39 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+00:31:39 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+00:31:39 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+00:31:39 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+00:31:53 | INFO | Amazon EU [B0FPXLJJSK]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 106.73 € [17/900 hoje, 3602 mês]
+00:31:55 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (6/200 hoje)): LEGO Ideas Foguetão Lunar do Tintin 21367 (1283 peças), 1 unidade (-26% / 37.83 EUR)
+00:31:55 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): LEGO Super Mario Máquina de arcada do Donkey Kong 72051 (1371 peças), 1 unidade — Etapa 1 indicou 720 peças mas o set 72051 tem 1371 peças (erro factual). Desconto real vs. mediana retalhistas PT é 28%, abaixo do limiar de 35%. Sem comprovação de mínimo histórico (idealo.es regista preço desde 147€, inferior ao promo de 121,98€ apenas se considerar comparador). Desconto insuficiente para aprovação automática.
