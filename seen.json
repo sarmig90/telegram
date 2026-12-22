@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306007",
     "portugalgeek/306008",
     "portugalgeek/306009",
     "portugalgeek/306010",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/183955",
     "descontosAinanas/183956",
     "descontosAinanas/183957",
-    "descontosAinanas/183958"
+    "descontosAinanas/183958",
+    "descontosAinanas/183959"
   ],
   "alerted_items": {
     "asin:B0FVX6HTVM": {
@@ -4332,6 +4332,10 @@
     "asin:B0FJ2KH4M6": {
       "ts": 1797906352,
       "price": 16.97
+    },
+    "asin:B0BXSPC1HH": {
+      "ts": 1797921070,
+      "price": 203.3
     }
   },
   "evaluated_fingerprints": [
@@ -13255,6 +13259,32 @@
       "ts": 1797906352.8395808,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183958"
+    },
+    {
+      "tokens": [
+        "aspirador",
+        "vertical",
+        "rowenta",
+        "xforce",
+        "flex",
+        "9.60",
+        "aqua",
+        "fios",
+        "aspira",
+        "lava",
+        "250w"
+      ],
+      "codes": [
+        "9.60",
+        "250w"
+      ],
+      "strong_codes": [
+        "9.60"
+      ],
+      "price": 203.3,
+      "ts": 1797921070.8331573,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183959"
     }
   ],
   "pending_verify": {},
@@ -15713,7 +15743,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 66
+      "2026-12-22": 67
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15752,7 +15782,7 @@
       "2026-12-19": 539,
       "2026-12-20": 526,
       "2026-12-21": 392,
-      "2026-12-22": 49
+      "2026-12-22": 52
     },
     "vinted": {
       "2026-12-13": 6,
@@ -26493,24 +26523,18 @@
         "p": 16.97,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0BXSPC1HH": [
+      {
+        "ts": 1797921070,
+        "p": 203.3,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797900983,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290518",
-      "produto": "Hzitcigm Kit de Pulseiras da Amizade (1 unidade)",
-      "promo": 21.99,
-      "market": 9.47,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço promocional de 21,99€ é significativamente superior aos preços de mercado para produtos equivalentes em retalhistas como Action e Centroxogo, que ronda…",
-      "url": "https://www.amazon.es/dp/B0H8CYWWN4"
-    },
     {
       "ts": 1797900999,
       "channel": "Dezcontos.pt",
@@ -26692,6 +26716,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "A marca Utopia Bedding é uma marca própria da Amazon, não existindo retalhistas independentes para comparação de preços. O desconto anunciado de 27% não pode s…",
       "url": "https://www.amazon.es/dp/B0FJ2KH4M6"
+    },
+    {
+      "ts": 1797921075,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183959",
+      "produto": "Aspirador vertical Rowenta X-Force Flex 9.60 Aqua (RH20C0WO)",
+      "promo": 203.3,
+      "market": 220.0,
+      "disc": 8,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 203,30€ é competitivo, mas não representa um desconto de 20% face ao mercado, situando-se apenas ligeiramente abaixo da alternativa mais…",
+      "url": "https://www.amazon.es/dp/B0BXSPC1HH"
     }
   ],
   "stage1_usage": {
@@ -27141,7 +27178,8 @@
       1797902492.661861,
       1797902748.0475368,
       1797904554.2702708,
-      1797906352.8395367
+      1797906352.8395367,
+      1797921070.833114
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -27243,8 +27281,8 @@
         "published": 9
       },
       "2026-12-22": {
-        "seen": 8,
-        "evaluated": 3,
+        "seen": 9,
+        "evaluated": 4,
         "published": 1
       }
     },
@@ -27326,11 +27364,11 @@
       "e2_approved": 11,
       "e2_rejected": 11,
       "e2_batches": 13,
-      "rej_low_disc": 18,
+      "rej_low_disc": 19,
       "rej_no_sources": 5,
       "rej_low_qual": 2,
       "rej_dup": 7,
-      "amz_eu_checked": 11,
+      "amz_eu_checked": 12,
       "amz_eu_cheaper": 1,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
