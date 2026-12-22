@@ -3351,3 +3351,32 @@
 13:52:09 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FPXFJHZW): descontosAinanas/184046
 13:52:10 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 13:52:10 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-22 13:55:41 WET (#51075199638) =====
+13:55:41 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:55:41 | INFO | [Dezcontos.pt] Sem novas publicações.
+13:55:41 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:55:41 | INFO | [PortugalGeek] Sem novas publicações.
+13:55:42 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:55:42 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184047 (ASIN=B09MWF7VR6, modelo=gemini-3.5-flash-lite)...
+13:55:45 | INFO | Pesquisa web [tinysearch] 'T-shirt Hummel Hmlcore para adulto preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [344 hoje, 8680 mês]
+13:55:48 | WARNING | API Gemini indisponível (503 em 2.5s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+13:55:59 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (11.66 EUR vs mediana 22.95 EUR, -49%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:56:00 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:56:00 | INFO | [Chollometro] Sem novas publicações.
+13:56:01 | INFO | Pesquisa reviews [tinysearch] 'Hummel T-shirt Hmlcore XK Core Poly S/S para review pros cons problemas' -> 10 resultado(s) [345 hoje, 8681 mês]
+13:56:01 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+13:56:02 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+13:56:09 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+13:56:09 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+13:56:13 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+13:56:13 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+13:56:13 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+13:56:13 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+13:56:14 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+13:56:14 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+13:56:14 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+13:56:14 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+13:56:59 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+13:56:59 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+13:57:07 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (7/95 hoje)): Hummel T-shirt Hmlcore XK Core Poly S/S para adulto, 1 unidade (-49% / 11.29 EUR)
