@@ -81,3 +81,44 @@
 2026-12-22 09:57:29 [INFO]   [Detalhe #11290236631] fotos encontradas: 9 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 36 chars
 2026-12-22 09:57:35 [INFO]   [IA gemini+visão · 8 fotos] #11290236631 'Maglione Gant L' (23.00 € | -48%) -> approved=False score=5 [GATE: lã/caxemira sem medidas acima de 17 € (28.35 €)] | Peça com composição mista confirmada por etiqueta interior e em bom estado aparente, mas o preço total à porta de ~28.35 € excede largamente o teto máximo permitido de 24.00 € para malhas básicas de algodão e lã.
 2026-12-22 09:57:35 [INFO] Ciclo concluído: 4/4 pesquisas | 192 artigos lidos | 12 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
+2026-12-22 10:54:39 [INFO] ========== RUN 2026-12-22 10:54:39 (WET) ==========
+2026-12-22 10:54:39 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 3/4
+2026-12-22 10:54:39 [INFO] A pesquisar [3/4]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-22 10:54:40 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 10:54:41 [INFO]   [Detalhe #11293812602] fotos encontradas: 4 -> selecionadas: 4 | descrição: 622 chars
+2026-12-22 10:54:42 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.1-flash-lite-preview']
+2026-12-22 10:54:45 [INFO]   [IA gemini+visão · 4 fotos] #11293812602 'Tommy Hilfiger gestreepte trui – donkerb' (12.00 € | -68%) -> approved=False score=4 [P:54 C:69 O:46 cm] | A malha apresenta sinais evidentes de desgaste estrutural e borboto na zona do colarinho e etiquetas, indicando uso prolongado e perda de qualidade. O preço à porta de 16,80 € não compensa o estado cansado do tecido e o risco de encolhimento.
+2026-12-22 10:54:48 [INFO]   [Detalhe #11293861329] fotos encontradas: 9 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 84 chars
+2026-12-22 10:54:48 [INFO]   [SKIP pós-detalhe] #11293861329 (casaco de velo Tommy Hilfiger | Tam): palavra excluída (defeito)
+2026-12-22 10:54:51 [INFO]   [Detalhe #11293814906] fotos encontradas: 5 -> selecionadas: 5 | descrição: 887 chars
+2026-12-22 10:54:55 [INFO]   [IA gemini+visão · 5 fotos] #11293814906 'Pull polaire sherpa Tommy Hilfiger bleu ' (12.00 € | -68%) -> approved=True score=7 | Polar sherpa Tommy Hilfiger limpo e sem red flags visíveis, com etiqueta de tamanho L visível e preço de 16,80 € dentro do teto. Aprovado com score máximo 7 devido à ausência de medidas e de leitura da etiqueta interior de composição.
+2026-12-22 10:54:59 [INFO]   [Detalhe #11293702796] fotos encontradas: 9 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 4 chars
+2026-12-22 10:55:05 [INFO]   [IA gemini+visão · 8 fotos] #11293702796 'Polo Tommy Hilfiger unis vert foncé logo' (12.20 € | -67%) -> approved=False score=4 [P:58 C:70 cm] | Polo rejeitado devido a desbotamento visível e sujidade acumulada na gola interior, além da etiqueta de composição não estar legível para confirmar o material.
+2026-12-22 10:55:05 [INFO] A pesquisar [4/4]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-22 10:55:06 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 10:55:09 [INFO]   [Detalhe #11293643785] fotos encontradas: 7 -> selecionadas: 7 | descrição: 31 chars
+2026-12-22 10:55:14 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 10:55:15 [INFO]   [IA gemini+visão · 7 fotos] #11293643785 'Broek heren Uniqlo' (15.00 € | -56%) -> approved=False score=4 | Rejeitado por ausência total de medidas físicas (comprimento lateral) e falta de clareza sobre o estado da bainha e entrepernas. Embora o material seja confirmado, a falta de dados métricos impede a validação para o perfil do comprador.
+2026-12-22 10:55:19 [INFO]   [Detalhe #11293631669] fotos encontradas: 2 -> selecionadas: 2 | descrição: 45 chars
+2026-12-22 10:55:21 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 10:55:21 [WARNING] Gemini (gemini-3.5-flash-lite) despromovido para o fim da fila nesta execução (2 falhas HTTP 503).
+2026-12-22 10:55:22 [INFO]   [IA gemini+visão · 2 fotos] #11293631669 'Pull Col roulé Uniqlo' (15.00 € | -56%) -> approved=False score=4 | A peça não apresenta medidas nem etiqueta de composição legível, impossibilitando a verificação de conformidade com o perfil. A ausência de dados estruturais e a falta de fotos detalhadas das zonas de desgaste impedem a aprovação.
+2026-12-22 10:55:26 [INFO]   [Detalhe #11293605084] fotos encontradas: 2 -> selecionadas: 2 | descrição: 60 chars
+2026-12-22 10:55:28 [INFO]   [IA gemini+visão · 2 fotos] #11293605084 'Pull en Laine fine Uniqlo' (15.00 € | -56%) -> approved=False score=5 | A peça não apresenta medidas nem a etiqueta de composição legível, o que, tratando-se de uma malha fina, representa um risco elevado de encolhimento. O preço à porta de 19,95 € excede o limite de 17 € definido para malhas sem confirmação de medidas e composição.
+2026-12-22 10:55:28 [INFO] A pesquisar [1/4]: Ralph Lauren — Geral (Homem · L)
+2026-12-22 10:55:29 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 10:55:32 [INFO]   [Detalhe #11293748948] fotos encontradas: 2 -> selecionadas: 2 | descrição: 25 chars
+2026-12-22 10:55:36 [INFO]   [IA gemini+visão · 2 fotos] #11293748948 'Polo de Ralph Lauren' (12.00 € | -73%) -> approved=False score=3 [GATE: etiqueta de coleção antiga/vintage] | Peça rejeitada por ser uma etiqueta antiga ('Polo by Ralph Lauren') e tratar-se de um tamanho de criança/adolescente (L 14-16), o que é incompatível com as medidas de um adulto. A ausência de medidas e de etiqueta de composição legível reforça a decisão.
+2026-12-22 10:55:40 [INFO]   [Detalhe #11293737783] fotos encontradas: 7 -> selecionadas: 7 | descrição: 62 chars
+2026-12-22 10:55:43 [INFO]   [IA gemini+visão · 7 fotos] #11293737783 'Pull sans manches beige taille L Ralph L' (12.00 € | -73%) -> approved=False score=4 [P:56 cm] [GATE: etiqueta de coleção antiga/vintage] | A peça pertence à linha 'Polo Jeans Co.', uma submarca descontinuada da Ralph Lauren, o que a classifica como vintage/datada. Além disso, não foram fornecidas medidas de comprimento, essenciais para garantir que a peça não é demasiado curta.
+2026-12-22 10:55:46 [INFO]   [Detalhe #11293849876] fotos encontradas: 4 -> selecionadas: 4 | descrição: 26 chars
+2026-12-22 10:55:51 [INFO]   [IA gemini+visão · 4 fotos] #11293849876 'Chemise blanche  Polo Ralph Lauren Taill' (14.00 € | -70%) -> approved=False score=3 [GATE: etiqueta de coleção antiga/vintage] | Peça rejeitada por ser uma coleção antiga (etiqueta 'Polo by Ralph Lauren' com 'by'), o que contraria as normas de qualidade e corte atuais. A ausência de medidas e o estado amarrotado da peça impedem uma avaliação positiva.
+2026-12-22 10:55:51 [INFO] A pesquisar [2/4]: Gant — Geral (Homem · L)
+2026-12-22 10:55:52 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 10:55:55 [INFO]   [Detalhe #11293593793] fotos encontradas: 2 -> selecionadas: 2 | descrição: 290 chars
+2026-12-22 10:56:04 [INFO]   [IA gemini+visão · 2 fotos] #11293593793 'Gant blauwe katoenen trui, maat L' (20.00 € | -54%) -> approved=False score=3 [GATE: etiqueta de coleção antiga/vintage; algodão/básico acima do teto (25.20 € > 24 €)] | Peça rejeitada por ser uma coleção vintage ('Salty Dog Washed' com fabrico nos EUA), que apresenta um corte historicamente largo e quadrado, incompatível com o perfil moderno. Além disso, o preço excede o teto estabelecido para peças sem medidas e de estética datada.
+2026-12-22 10:56:07 [INFO]   [Detalhe #11290158407] fotos encontradas: 7 -> selecionadas: 7 | descrição: 56 chars
+2026-12-22 10:56:20 [WARNING] Gemini (gemini-3.1-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 10:56:20 [WARNING] Gemini (gemini-2.5-flash-lite) falhou: 404 Client Error: Not Found for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent
+2026-12-22 10:56:23 [INFO]   [IA gemini+visão · 7 fotos] #11290158407 'Pull gant' (27.00 € | -41%) -> approved=False score=5 [GATE: algodão/básico acima do teto (32.55 € > 24 €)] | A peça apresenta-se em bom estado visual, mas não foram fornecidas medidas físicas, sendo impossível garantir a compatibilidade com o perfil do comprador. O preço total à porta de 32,55 € excede o teto de 24,00 € estabelecido para malhas de algodão, resultando na rejeição automática.
+2026-12-22 10:56:23 [INFO] Ciclo concluído: 4/4 pesquisas | 192 artigos lidos | 11 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
