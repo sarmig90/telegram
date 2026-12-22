@@ -4055,3 +4055,33 @@
 15:50:52 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FQ5VKV59): descontosAinanas/184079
 15:50:53 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 15:50:53 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-22 15:55:40 WET (#51102160715) =====
+15:55:40 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:55:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290667 (ASIN=B0D15YKPCQ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+15:55:46 | INFO | Pesquisa web [tinysearch] 'Tamanho M Under Armour Rival Woven Jacket Casaco desportivo para preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [433 hoje, 8769 mês]
+15:55:49 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (25.39 EUR vs mediana 50.82 EUR, -50%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:55:50 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:55:50 | INFO | [PortugalGeek] Sem novas publicações.
+15:55:51 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+15:55:51 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184080 (ASIN=B0DHSF7W4X, modelo=gemini-3.5-flash-lite)...
+15:55:56 | INFO | Pesquisa web [tinysearch] 'Quadro LEGO Art Vincent van Gogh Os Girassóis modelo 3D preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [434 hoje, 8770 mês]
+15:56:10 | WARNING | API Gemini indisponível (503 em 8.5s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+15:56:20 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (146.37 EUR vs mediana 199.99 EUR, -27%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:56:21 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:56:21 | INFO | [Chollometro] Sem novas publicações.
+15:56:24 | INFO | Pesquisa reviews [tinysearch] 'Under Armour Rival Woven Jacket, Tamanho M review pros cons problemas' -> 10 resultado(s) [435 hoje, 8771 mês]
+15:56:26 | INFO | Pesquisa reviews [tinysearch] 'LEGO Art Vincent van Gogh Os Girassóis 31215 review pros cons problemas' -> 10 resultado(s) [436 hoje, 8772 mês]
+15:56:26 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+15:56:26 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+15:56:26 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+15:56:26 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:56:26 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+15:56:27 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+15:56:27 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+15:56:27 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+15:56:27 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+15:57:12 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+15:57:12 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+15:57:22 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (14/95 hoje)): Under Armour Rival Woven Jacket, Tamanho M (-50% / 25.43 EUR)
+15:57:22 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): LEGO Art Vincent van Gogh Os Girassóis 31215 (2615 peças) — O desconto real é de ~27% face à mediana de mercado (199,99€), abaixo do limiar de 35% para ser considerado imperdível sem histórico de mínimo comprovado.
