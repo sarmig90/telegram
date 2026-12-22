@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289831",
-    "descontosAinanas/183479",
     "descontosAinanas/183480",
     "bilbiamtengarsada/289832",
     "bilbiamtengarsada/289833",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/290599",
     "bilbiamtengarsada/290600",
     "descontosAinanas/184042",
-    "bilbiamtengarsada/290601"
+    "bilbiamtengarsada/290601",
+    "bilbiamtengarsada/290602",
+    "descontosAinanas/184043"
   ],
   "alerted_items": {
     "asin:B0H7K5SHSB": {
@@ -2385,10 +2385,6 @@
     "asin:B0H4VW14WS": {
       "ts": 1797876703,
       "price": 11.58
-    },
-    "asin:B0GN3GMWCC": {
-      "ts": 1797856553,
-      "price": 23.47
     },
     "asin:B0H9SGL2D6": {
       "ts": 1797856852,
@@ -4131,25 +4127,17 @@
     "asin:B0GTQ2VFHV": {
       "ts": 1797942958,
       "price": 12.0
+    },
+    "asin:B07KJKGK7L": {
+      "ts": 1797943257,
+      "price": 7.08
+    },
+    "asin:B0BPYTWFHL": {
+      "ts": 1797943272,
+      "price": 60.89
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "l'or",
-        "espresso",
-        "cafe",
-        "sontuoso",
-        "50",
-        "capsulas"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 23.47,
-      "ts": 1797856553.0354307,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290308"
-    },
     {
       "tokens": [
         "panasonic",
@@ -12498,6 +12486,49 @@
       "ts": 1797942958.7160757,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290601"
+    },
+    {
+      "tokens": [
+        "lindt",
+        "excellence",
+        "tablete",
+        "chocolate",
+        "negro",
+        "pedacos",
+        "figo",
+        "100"
+      ],
+      "codes": [
+        "100"
+      ],
+      "strong_codes": [],
+      "price": 7.08,
+      "ts": 1797943257.7264016,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290602"
+    },
+    {
+      "tokens": [
+        "aspirador",
+        "saco",
+        "cecotec",
+        "conga",
+        "rockstar",
+        "multicyclonic",
+        "xxl",
+        "animal",
+        "multiciclonico",
+        "800w",
+        "succao"
+      ],
+      "codes": [
+        "800w"
+      ],
+      "strong_codes": [],
+      "price": 60.89,
+      "ts": 1797943272.8461502,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184043"
     }
   ],
   "pending_verify": {},
@@ -14414,7 +14445,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 292
+      "2026-12-22": 294
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14454,7 +14485,7 @@
       "2026-12-19": 539,
       "2026-12-20": 526,
       "2026-12-21": 392,
-      "2026-12-22": 190
+      "2026-12-22": 193
     },
     "vinted": {
       "2026-12-13": 6,
@@ -14466,13 +14497,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0D1CQGFDR": [
-      {
-        "ts": 1797691665,
-        "p": 284.57,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B09V3C8NQM": [
       {
         "ts": 1797691684,
@@ -25197,37 +25221,25 @@
         "p": 12.0,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B07KJKGK7L": [
+      {
+        "ts": 1797943257,
+        "p": 7.08,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0BPYTWFHL": [
+      {
+        "ts": 1797943272,
+        "p": 60.89,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797942070,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306655",
-      "produto": "Panasonic ER-GN30-K503 Aparador de cabelo facial para nariz e orelhas",
-      "promo": 12.19,
-      "market": 16.78,
-      "disc": 27,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto encontra-se a 12,19€ na Amazon.es face aos 37,00€ praticados na Worten, mas existe apenas uma fonte independente válida na evidência, impedindo a alt…",
-      "url": "https://portugalgeek.com/RSaFIN"
-    },
-    {
-      "ts": 1797942102,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306657",
-      "produto": "Relógio inteligente militar genérico com chamadas, lanterna LED e bateria 960 mAh (1 unid…",
-      "promo": 19.99,
-      "market": 19.99,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto é um smartwatch militar genérico sem marca conhecida identificada e sem histórico ou preços de retalhistas independentes equivalentes na evidência we…",
-      "url": "https://portugalgeek.com/le6TiU"
-    },
     {
       "ts": 1797942118,
       "channel": "PortugalGeek",
@@ -25396,6 +25408,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 12,00€ (0,15€/pastilha) fica ligeiramente abaixo da média de mercado para 80 unidades (~14,22€), representando um desconto real de 16%,…",
       "url": "https://www.amazon.es/dp/B0GTQ2VFHV"
+    },
+    {
+      "ts": 1797943257,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290602",
+      "produto": "Lindt Excellence | Tablete de chocolate negro com pedaços de figo, 100 g x 2",
+      "promo": 7.08,
+      "market": 9.44,
+      "disc": 25,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 25% para o pack de 2 tabletes (7,08€), mas a falta de pelo menos duas fontes externas independentes impede a atribuição de co…",
+      "url": "https://www.amazon.es/dp/B07KJKGK7L"
+    },
+    {
+      "ts": 1797943286,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184043",
+      "produto": "Cecotec Aspirador sem saco Conga Rockstar Multicyclonic XXL Animal (1 unidade)",
+      "promo": 60.89,
+      "market": 64.9,
+      "disc": 6,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 60,89€ apresenta um desconto real de apenas 6% face ao valor praticado no site oficial e retalhistas nacionais (64,90€), ficando longe d…",
+      "url": "https://www.amazon.es/dp/B0BPYTWFHL"
     }
   ],
   "stage1_usage": {
@@ -25546,7 +25584,9 @@
       1797942687.8211842,
       1797942701.9727447,
       1797942746.2072463,
-      1797942958.7160408
+      1797942958.7160408,
+      1797943257.7263649,
+      1797943272.8461092
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25554,7 +25594,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797941954,
+      "ts": 1797943251,
       "reason": "erro 432"
     }
   },
@@ -25601,8 +25641,8 @@
         "published": 92
       },
       "2026-12-22": {
-        "seen": 105,
-        "evaluated": 95,
+        "seen": 106,
+        "evaluated": 96,
         "published": 27,
         "super_published": 8
       }
@@ -25644,8 +25684,8 @@
         "published": 9
       },
       "2026-12-22": {
-        "seen": 91,
-        "evaluated": 27,
+        "seen": 92,
+        "evaluated": 28,
         "published": 2,
         "super_published": 1
       }
@@ -25739,12 +25779,12 @@
       "e2_rejected": 42,
       "e2_batches": 47,
       "e2_batches_vision": 21,
-      "rej_low_disc": 90,
-      "rej_no_sources": 55,
+      "rej_low_disc": 91,
+      "rej_no_sources": 56,
       "rej_low_qual": 4,
       "rej_dup": 92,
       "rej_local": 14,
-      "amz_eu_checked": 28,
+      "amz_eu_checked": 29,
       "amz_eu_cheaper": 1,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
