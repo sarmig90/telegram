@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306118",
-    "portugalgeek/306119",
     "portugalgeek/306120",
     "portugalgeek/306121",
     "portugalgeek/306122",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/290665",
     "bilbiamtengarsada/290666",
     "chollometro/91023",
-    "descontosAinanas/184079"
+    "descontosAinanas/184079",
+    "bilbiamtengarsada/290667",
+    "descontosAinanas/184080"
   ],
   "alerted_items": {
     "asin:B0H7K5SHSB": {
@@ -2335,6 +2335,10 @@
     "asin:B0BG3BXR5N": {
       "ts": 1797954114,
       "price": 39.63
+    },
+    "asin:B0D15YKPCQ": {
+      "ts": 1797955042,
+      "price": 25.39
     }
   },
   "evaluated_items": {
@@ -2353,10 +2357,6 @@
     "asin:B07BPYWX2H": {
       "ts": 1797872766,
       "price": 22.08
-    },
-    "asin:B0D1C4XQSQ": {
-      "ts": 1797868276,
-      "price": 4.1
     },
     "asin:B0GC6MPDLY": {
       "ts": 1797868550,
@@ -4138,22 +4138,17 @@
     "asin:B0BG3BXR5N": {
       "ts": 1797954074,
       "price": 39.63
+    },
+    "asin:B0D15YKPCQ": {
+      "ts": 1797954949,
+      "price": 25.39
+    },
+    "asin:B0DHSF7W4X": {
+      "ts": 1797954980,
+      "price": 146.37
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "esta",
-        "dado",
-        "xl"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 4.1,
-      "ts": 1797868276.3652453,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290375"
-    },
     {
       "tokens": [
         "karcher",
@@ -12525,6 +12520,51 @@
       "ts": 1797954074.3298316,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290665"
+    },
+    {
+      "tokens": [
+        "tamanho",
+        "under",
+        "armour",
+        "rival",
+        "woven",
+        "jacket",
+        "casaco",
+        "desportivo",
+        "criancas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 25.39,
+      "ts": 1797954949.8231647,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290667"
+    },
+    {
+      "tokens": [
+        "quadro",
+        "lego",
+        "art",
+        "vincent",
+        "van",
+        "gogh",
+        "os",
+        "girassois",
+        "modelo",
+        "3d",
+        "2615",
+        "pecas"
+      ],
+      "codes": [
+        "2615"
+      ],
+      "strong_codes": [
+        "2615"
+      ],
+      "price": 146.37,
+      "ts": 1797954980.8511536,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184080"
     }
   ],
   "pending_verify": {},
@@ -12566,7 +12606,8 @@
       1797951822.1743214,
       1797952425.6158576,
       1797952921.8165076,
-      1797953280.1214635
+      1797953280.1214635,
+      1797955032.8916233
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -14321,6 +14362,23 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290665",
       "produto": "GANT Slim Shield Polo de manga curta em piqué para homem (1 unidade)"
+    },
+    {
+      "tokens": [
+        "under",
+        "armour",
+        "rival",
+        "woven",
+        "jacket",
+        "tamanho"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 25.39,
+      "ts": 1797955042.6736562,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290667",
+      "produto": "Under Armour Rival Woven Jacket, Tamanho M"
     }
   ],
   "tg_update_offset": 162590780,
@@ -14363,7 +14421,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 432
+      "2026-12-22": 436
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25135,24 +25193,25 @@
         "p": 39.63,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0D15YKPCQ": [
+      {
+        "ts": 1797954949,
+        "p": 25.39,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0DHSF7W4X": [
+      {
+        "ts": 1797954980,
+        "p": 146.37,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797951972,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290645",
-      "produto": "Massa Fusilli Integral 500 g",
-      "promo": 0.83,
-      "market": 1.09,
-      "disc": 24,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 0,83€ via Subscreva e Poupe representa uma pequena poupança face à alternativa de marca branca no mercado nacional (1,09€), mas o descon…",
-      "url": "https://www.amazon.es/dp/B0CT3PBCLJ"
-    },
     {
       "ts": 1797952264,
       "channel": "Dezcontos.pt",
@@ -25334,6 +25393,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O pack de 3 garrafas de 1L fica a 24,44 € com subscrição. Apesar de representar um desconto face à média indicada, não existem suficientes retalhistas independ…",
       "url": "https://www.amazon.es/dp/B0HFL5MN5X"
+    },
+    {
+      "ts": 1797955042,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184080",
+      "produto": "LEGO Art Vincent van Gogh Os Girassóis 31215 (2615 peças)",
+      "promo": 146.37,
+      "market": 199.99,
+      "disc": 27,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real é de ~27% face à mediana de mercado (199,99€), abaixo do limiar de 35% para ser considerado imperdível sem histórico de mínimo comprovado.",
+      "url": "https://www.amazon.es/dp/B0DHSF7W4X"
     }
   ],
   "stage1_usage": {
@@ -25567,7 +25639,9 @@
       1797953384.194593,
       1797953495.461064,
       1797953753.5382965,
-      1797954074.3297994
+      1797954074.3297994,
+      1797954949.8231237,
+      1797954980.8511112
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25622,10 +25696,10 @@
         "published": 92
       },
       "2026-12-22": {
-        "seen": 170,
-        "evaluated": 142,
-        "published": 34,
-        "super_published": 10
+        "seen": 171,
+        "evaluated": 143,
+        "published": 35,
+        "super_published": 11
       }
     },
     "descontosainanas": {
@@ -25665,8 +25739,8 @@
         "published": 9
       },
       "2026-12-22": {
-        "seen": 128,
-        "evaluated": 48,
+        "seen": 129,
+        "evaluated": 49,
         "published": 6,
         "super_published": 2
       }
@@ -25754,14 +25828,14 @@
   "last_daily_status_date": "2026-12-21",
   "daily_metrics": {
     "2026-12-22": {
-      "e1_candidates": 115,
-      "e2_audited": 115,
-      "e2_approved": 51,
-      "e2_rejected": 64,
-      "e2_batches": 68,
+      "e1_candidates": 117,
+      "e2_audited": 117,
+      "e2_approved": 52,
+      "e2_rejected": 65,
+      "e2_batches": 69,
       "e2_batches_vision": 27,
       "rej_low_disc": 120,
-      "rej_no_sources": 93,
+      "rej_no_sources": 94,
       "rej_low_qual": 5,
       "rej_dup": 128,
       "rej_local": 19,
@@ -25769,10 +25843,10 @@
       "amz_eu_cheaper": 1,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
-          "429": 35
+          "429": 36
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "5xx": 34
+          "5xx": 35
         },
         "gemini-3.1-flash-lite": {
           "5xx": 2
@@ -25803,7 +25877,7 @@
           "5xx": 1
         },
         "nvidia:qwen/qwen4-35b-a3b": {
-          "to": 14
+          "to": 15
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 1
