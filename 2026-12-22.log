@@ -1668,3 +1668,58 @@
 09:01:25 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
 09:01:25 | INFO | Pesquisa web [exa] 'Pepe Jeans Original Stretch N L T-shirt azul-marinho para homem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [20/45 hoje, 604 mês]
 09:01:31 | ERROR | Erro autenticação API Gemini (403): 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+
+===== RUN 2026-12-22 09:05:40 WET (#51017825081) =====
+09:05:40 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:05:41 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290557 (ASIN=B09YXYJV78, modelo=gemini-3.5-flash-lite)...
+09:05:42 | INFO | Pesquisa web [tinysearch] 'Puma Smash 3.0 L Sapatilhas casuais para homem preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [106 hoje, 8442 mês]
+09:05:47 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (26.85 EUR vs mediana 34.56 EUR, -22%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:05:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290558 (ASIN=B00BN5NHII, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:06:05 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [97/900 hoje, 3682 mês]
+09:06:05 | INFO | Pesquisa web [tinysearch] 'Pepe Jeans Original Stretch N L T-shirt azul-marinho para homem preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [107 hoje, 8443 mês]
+09:06:05 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:06:05 | INFO | Pesquisa web [exa] 'Pepe Jeans Original Stretch N L T-shirt azul-marinho para homem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [20/45 hoje, 604 mês]
+09:06:12 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.73 EUR vs mediana 18.27 EUR, -36%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:06:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290559 (ASIN=B0CFW29DZX, modelo=gemini-3.5-flash-lite)...
+09:06:16 | INFO | Pesquisa web [tinysearch] 'LEGO Star Wars Millennium Falcon 75375 Modelo de construção para preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [108 hoje, 8444 mês]
+09:06:38 | INFO | Amazon EU [B0CFW29DZX]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 64.75 € [100/900 hoje, 3685 mês]
+09:06:38 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): LEGO Star Wars Millennium Falcon 75375 (921 peças) — O set LEGO 75375 está disponível na Amazon por 64,75 €, significativamente abaixo da média de mercado registada no KuantoKusta (79,28 €) e do preço da Powerplanetonline (91,44 €), representando uma poupança de cerca de 25% face à referência de 86,40 €. [Bloqueado Python: mediana real 85.36 EUR -> -24%]
+09:06:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290560 (ASIN=B0CFWMZQ3Y, modelo=gemini-3.5-flash-lite)...
+09:06:43 | INFO | Pesquisa web [tinysearch] 'LEGO City 60414 Quartel de bombeiros com camião set de preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [109 hoje, 8445 mês]
+09:07:06 | INFO | Amazon EU [B0CFWMZQ3Y]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 60.98 € [103/900 hoje, 3688 mês]
+09:07:06 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): LEGO City 60414 Quartel de bombeiros com camião — O preço promocional de 60,98€ fica abaixo dos 79,99€ habituais no mercado, traduzindo-se num desconto real de cerca de 24% face ao PVP oficial. [Bloqueado Python: mediana real 74.39 EUR -> -18%]
+09:07:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290561 (ASIN=B0C6KZCY6Z, modelo=gemini-3.5-flash-lite)...
+09:07:12 | INFO | Pesquisa web [tinysearch] 'Chicco Unico EVO i-Size Classic Cadeira auto ISOFIX giratória para preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [110 hoje, 8446 mês]
+09:07:24 | INFO | Amazon EU [B0C6KZCY6Z]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 179.21 € [106/900 hoje, 3691 mês]
+09:07:24 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Chicco Cadeira Auto Unico EVO i-Size Classic (40-150 cm) — O preço promocional de 179,21€ compara favoravelmente com a mediana de mercado de 261,99€, traduzindo-se num desconto real de cerca de 32%. [Bloqueado Python: teto média 90d 235.65 EUR (lojas 262.00 EUR) -> -24%]
+09:07:24 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290562 (ASIN=B08HFKDWHP, modelo=gemini-3.5-flash-lite)...
+09:07:31 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://continente.pt/produto/barbie---boneca-dream-besties-malibu-e-acessorios-barbie-8721784.html -> https://www.continente.pt/
+09:07:31 | INFO | Pesquisa web [tinysearch] 'Barbie Boneca loira de 29 cm com conjunto de loja preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [111 hoje, 8447 mês]
+09:07:38 | WARNING | API Gemini indisponível (503 em 2.0s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+09:07:47 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Mattel Barbie Boneca loira de 29 cm com conjunto de loja de animais — A oferta apresenta um preço promocional de 25,36 € face ao valor de referência de 44,03 €, mas faltam fontes de retalhistas independentes suficientes na evidência para validar o mercado.
+09:07:48 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:07:48 | INFO | [PortugalGeek] Sem novas publicações.
+09:07:48 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:07:48 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0HHN8SJPF): descontosAinanas/183976
+09:07:49 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FPXJ7MGT): descontosAinanas/183977
+09:07:49 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:07:49 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91006
+09:07:54 | INFO | Pesquisa reviews [tinysearch] 'Puma Smash 3.0 L Sapatilhas casuais para homem review pros cons problemas' -> 3 resultado(s) [112 hoje, 8448 mês]
+09:07:57 | INFO | Pesquisa reviews [tinysearch] 'Pepe Jeans Original Stretch N L - T-shirt review pros cons problemas' -> 10 resultado(s) [113 hoje, 8449 mês]
+09:07:57 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:07:58 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+09:07:58 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:08:00 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+09:08:00 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:08:43 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+09:08:43 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+09:08:44 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:08:44 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+09:08:45 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+09:08:45 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+09:08:45 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+09:08:45 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+09:09:30 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+09:09:30 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+09:09:33 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Puma Smash 3.0 L Sapatilhas casuais para homem (1 unidade) — O desconto real face à mediana de mercado (38,49 €) é de 30%, abaixo do limiar de 35% exigido para aprovação automática. Não há evidência de mínimo histórico comprovado.
+09:09:35 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (1/95 hoje)): Pepe Jeans Original Stretch N L - T-shirt azul-marinho para homem (1 unidade) (-31% / 5.25 EUR)
