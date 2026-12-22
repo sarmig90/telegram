@@ -1613,3 +1613,46 @@
 08:52:00 | INFO | Pesquisa reviews [tinysearch] 'LEGO Botanicals Ramo de Rosas 10328 review pros cons problemas' -> 10 resultado(s) [97 hoje, 8433 mês]
 08:52:00 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
 08:52:06 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): LEGO Botanicals Ramo de Rosas 10328 (1 unidade) — A imagem mostra apenas 60,98 € riscado (sem gráfico ou média de 90 dias). Face à mediana dos retalhistas independentes (56,91 €), o desconto real é de 25% (poupança de 14,23 €), insuficiente para atingir os 35% exigidos sem mínimo histórico comprovado.
+
+===== RUN 2026-12-22 08:55:54 WET (#51015914846) =====
+08:55:54 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:55:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290552 (ASIN=B07JMHHWMR, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:55:59 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [87/900 hoje, 3672 mês]
+08:55:59 | INFO | Pesquisa web [tinysearch] 'Skechers Sapatilhas casuais para mulher preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [98 hoje, 8434 mês]
+08:55:59 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+08:55:59 | INFO | Pesquisa web [exa] 'Skechers Sapatilhas casuais para mulher preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [18/45 hoje, 602 mês]
+08:56:03 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Skechers | Sapatilhas casuais para mulher (modelo Graceful ou equivalente) — O preço promocional de 35,78€ apresenta um desconto de 35% face à média recente de 44,54€ e de cerca de 35% face aos modelos base da marca em Portugal (55,00€). [Bloqueado Python: teto média 90d 44.54 EUR (lojas 55.00 EUR) -> -20%]
+08:56:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290553 (ASIN=B09JC78P3W, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:56:17 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [90/900 hoje, 3675 mês]
+08:56:17 | INFO | Pesquisa web [tinysearch] 'InnovaGoods Mini Picadora Elétrica Recarregável e portátil com capacidade de preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [99 hoje, 8435 mês]
+08:56:29 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): InnovaGoods Mini Picadora Elétrica Echoppie (200 ml, 40 W) — O preço promocional de 7,47€ fica significativamente abaixo do valor habitual de mercado (19,21€), traduzindo-se num desconto real de 61%. [Bloqueado Python: Amazon é a única fonte sem histórico de preço verificado (CamelCamelCamel/Keepa/Savemoney)]
+08:56:30 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290554 (ASIN=B0G5Z4BZ53, modelo=gemini-3.5-flash-lite)...
+08:56:42 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [93/900 hoje, 3678 mês]
+08:56:42 | INFO | Pesquisa web [tinysearch] 'Mattel Games Deep Sea Diamond Dive Jogo de cartas de preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [100 hoje, 8436 mês]
+08:56:53 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.17 EUR vs mediana 16.48 EUR, -32%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:56:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290555 (ASIN=B0GF9XYS5N, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:56:58 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger 1985 Terry Crew Sweatshirt de gola redonda em preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [101 hoje, 8437 mês]
+08:57:14 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (42.64 EUR vs mediana 99.93 EUR, -57%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:57:15 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290556 (ASIN=B0DPKZVHDJ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:57:20 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.kikocosmetics.com/pt-pt/p/glossy-lip-set-49225/ -> https://www.kikocosmetics.com/pt-pt/c/make-up/palettes/conjuntos-e-kits/
+08:57:21 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://kikocosmetics.com/pt-pt/p/glossy-lip-set-03-54956 -> https://www.kikocosmetics.com/pt-pt/c/make-up/palettes/conjuntos-e-kits/
+08:57:21 | INFO | Pesquisa web [tinysearch] 'KIKO Milano Glossy Lip Set Conjunto de glosses labiais preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [102 hoje, 8438 mês]
+08:57:21 | INFO | Pesquisa web [exa] 'KIKO Milano Glossy Lip Set Conjunto de glosses labiais preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [19/45 hoje, 603 mês]
+08:57:29 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (18.61 EUR vs mediana 29.08 EUR, -36%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:57:30 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:57:30 | INFO | [PortugalGeek] Sem novas publicações.
+08:57:30 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:57:30 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FMKH3HZJ): descontosAinanas/183975
+08:57:31 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:57:31 | INFO | [Chollometro] Sem novas publicações.
+08:57:33 | INFO | Pesquisa reviews [tinysearch] 'Mattel Games Deep Sea Diamond Dive Jogo de review pros cons problemas' -> 10 resultado(s) [103 hoje, 8439 mês]
+08:57:35 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger 1985 Terry Crew Sweatshirt review pros cons problemas' -> 10 resultado(s) [104 hoje, 8440 mês]
+08:57:38 | INFO | Pesquisa reviews [tinysearch] 'KIKO Milano Glossy Lip Set | Conjunto de review pros cons problemas' -> 10 resultado(s) [105 hoje, 8441 mês]
+08:57:38 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:57:49 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+08:57:49 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:57:58 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Mattel Games Deep Sea Diamond Dive (1 unidade) — O desconto real face à mediana de mercado (16,48 €) é de 32%, ficando abaixo do mínimo de 35% exigido sem mínimo histórico comprovado.
+08:58:12 | INFO | Amazon EU [B0GF9XYS5N]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 42.64 € [96/900 hoje, 3681 mês]
+08:58:21 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (1/16 hoje)): Tommy Hilfiger 1985 Terry Crew Sweatshirt (1 unidade) (-43% / 32.31 EUR)
+08:58:21 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (3 lojas indep., -37%): KIKO Milano Glossy Lip Set (Pack 3 un.)
+08:58:23 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (1/16 hoje)): KIKO Milano Glossy Lip Set (Pack 3 un.) (-37% / 10.86 EUR)
