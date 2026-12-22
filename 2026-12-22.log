@@ -3209,3 +3209,33 @@
 13:27:28 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 13:27:30 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Ritz Bolachas salgadas tipo cracker, 200 g — O desconto real de 38% face à mediana de mercado (2.83 EUR) é válido, mas o preço final de 1.68 EUR não representa uma oportunidade excecional para um produto de consumo básico com disponibilidade constante.
 13:27:30 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Puma ST Miler Sapatilhas para homem (1 par) — O preço de 26.96 EUR está abaixo do preço mais baixo encontrado em retalhistas independentes (30.00 EUR), representando uma poupança real de 10% face ao melhor preço de mercado e 21% face à mediana. Marca reconhecida e produto sem defeitos crónicos documentados. [Bloqueado Python (2.ª auditoria): mediana real 34.17 EUR -> -21%]
+
+===== RUN 2026-12-22 13:31:24 WET (#51070029993) =====
+13:31:24 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:31:25 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290611 (ASIN=B0HCT2R9PV, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:31:33 | INFO | Pesquisa web [tinysearch] 'Subtail 69 Peças Conjunto de construção magnética portátil para crianças preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [331 hoje, 8667 mês]
+13:31:37 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Subtail 69 Peças | Conjunto de construção magnética portátil para crianças — Ainda que a imagem mostre uma descida para 21,42€ face a 29,99€, faltam preços comparáveis em retalhistas independentes na evidência para garantir rigor na poupança.
+13:31:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290612 (ASIN=B0G4CNSZ35, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:31:40 | INFO | Pesquisa web [tinysearch] 'Braun Silk expert Pro 5 PL5321 Depiladora de luz pulsada preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [332 hoje, 8668 mês]
+13:31:50 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (355.78 EUR vs mediana 448.8 EUR, -21%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:31:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290613 (ASIN=B0DSJRFL27, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:32:04 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [211/900 hoje, 3796 mês]
+13:32:04 | INFO | Pesquisa web [tinysearch] 'MILAN Nata 624 Recipiente hermético retangular em Tritan 1 2 preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [333 hoje, 8669 mês]
+13:32:04 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+13:32:04 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+13:32:30 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+13:32:30 | INFO | Pesquisa web [ddgs] 'MILAN Nata 624 Recipiente hermético retangular em Tritan 1 2 preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [24 hoje, 1282 mês]
+13:32:38 | WARNING | API Gemini indisponível (503 em 2.7s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+13:32:48 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (4.96 EUR vs mediana 16.25 EUR, -69%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:32:50 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:32:50 | INFO | [PortugalGeek] Sem novas publicações.
+13:32:51 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:32:51 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:32:51 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:32:51 | INFO | [Chollometro] Sem novas publicações.
+13:32:53 | INFO | Pesquisa reviews [tinysearch] 'Braun Silk·expert Pro 5 PL5321 | Depiladora de review pros cons problemas' -> 10 resultado(s) [334 hoje, 8670 mês]
+13:32:56 | INFO | Pesquisa reviews [tinysearch] 'MILAN Recipiente hermético retangular em Tritan Nata 624, review pros cons problemas' -> 10 resultado(s) [335 hoje, 8671 mês]
+13:32:56 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+13:32:56 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+13:33:20 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Braun Silk·expert Pro 5 PL5321 | Depiladora de luz pulsada com 4 acessórios — Rejeitado por falta de retalhistas independentes válidos para o modelo exato PL5321 e ausência de histórico de preço Amazon na evidência.
+13:33:22 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (8/16 hoje)): MILAN Recipiente hermético retangular em Tritan Nata 624, 1,2 L (1 unidade) (-61% / 7.68 EUR)
