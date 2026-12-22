@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289896",
-    "bilbiamtengarsada/289897",
     "bilbiamtengarsada/289898",
     "bilbiamtengarsada/289899",
     "bilbiamtengarsada/289900",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/290719",
     "descontosAinanas/184107",
     "descontosAinanas/184108",
-    "bilbiamtengarsada/290720"
+    "bilbiamtengarsada/290720",
+    "descontosAinanas/184109",
+    "descontosAinanas/184110"
   ],
   "alerted_items": {
     "asin:B0H7K5SHSB": {
@@ -2367,6 +2367,10 @@
     "asin:B0HGGDHMTQ": {
       "ts": 1797964900,
       "price": 89.9
+    },
+    "asin:B01GH5GSLG": {
+      "ts": 1797966152,
+      "price": 23.35
     }
   },
   "evaluated_items": {
@@ -4297,6 +4301,14 @@
     "asin:B0FFTGYZFL": {
       "ts": 1797965865,
       "price": 22.88
+    },
+    "asin:B01GH5GSLG": {
+      "ts": 1797966084,
+      "price": 23.35
+    },
+    "asin:B0FLD11BBZ": {
+      "ts": 1797966095,
+      "price": 19.2
     }
   },
   "evaluated_fingerprints": [
@@ -13188,6 +13200,36 @@
       "ts": 1797965865.4512312,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290720"
+    },
+    {
+      "tokens": [
+        "polo",
+        "under",
+        "armour",
+        "tech"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 23.35,
+      "ts": 1797966084.4861515,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184109"
+    },
+    {
+      "tokens": [
+        "pantufas",
+        "plataforma",
+        "rockdove",
+        "tipo",
+        "mocassim",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 19.2,
+      "ts": 1797966095.8485692,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184110"
     }
   ],
   "pending_verify": {},
@@ -13248,7 +13290,8 @@
       1797964389.2990935,
       1797964605.3921387,
       1797965079.2407203,
-      1797965554.1058578
+      1797965554.1058578,
+      1797966145.3528538
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -13335,6 +13378,11 @@
     },
     "gemini-3.6-flash": {
       "ts": 1797953233,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.5-flash-lite": {
+      "ts": 1797966082,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -15151,6 +15199,21 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290714",
       "produto": "BaByliss Air Power Pro Secador de Cabelo D6555DE (1 unidade)"
+    },
+    {
+      "tokens": [
+        "polo",
+        "under",
+        "armour",
+        "tech"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 23.35,
+      "ts": 1797966152.1574328,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184109",
+      "produto": "Polo Under Armour Tech (1 unidade)"
     }
   ],
   "tg_update_offset": 162590782,
@@ -15193,7 +15256,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 567
+      "2026-12-22": 570
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15246,13 +15309,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0C1CTMZBS": [
-      {
-        "ts": 1797711067,
-        "p": 23.84,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0GSVB7B5C": [
       {
         "ts": 1797711087,
@@ -25992,24 +26048,25 @@
         "p": 22.88,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B01GH5GSLG": [
+      {
+        "ts": 1797966084,
+        "p": 23.35,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0FLD11BBZ": [
+      {
+        "ts": 1797966095,
+        "p": 19.2,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797964301,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290711",
-      "produto": "LustLocke Calendário do Advento 2026 com 12 pares de meias felpudas para adulto",
-      "promo": 12.19,
-      "market": 17.27,
-      "disc": 29,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um preço de 12,19 EUR face à referência de 17,27 EUR, mas a falta de fontes externas independentes ou histórico verificado impede uma valida…",
-      "url": "https://www.amazon.es/dp/B0H9S5HBHY"
-    },
     {
       "ts": 1797964391,
       "channel": "Dezcontos.pt",
@@ -26191,6 +26248,19 @@
       "stage": "2.ª auditoria",
       "reason": "Desconto de 36% face ao único retalhista independente válido (51,27€), mas apenas 1 fonte externa confirmada para o modelo exato Mini Open 03 — não cumpre o mí…",
       "url": "https://www.amazon.es/dp/B0FFTGYZFL"
+    },
+    {
+      "ts": 1797966095,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184110",
+      "produto": "Pantufas de plataforma RockDove tipo mocassim para mulher",
+      "promo": 19.2,
+      "market": 29.99,
+      "disc": 36,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "Não existem retalhistas independentes suficientes para validar o preço de mercado, sendo a única referência externa um agregador de ofertas da própria Amazon.…",
+      "url": "https://www.amazon.es/dp/B0FLD11BBZ"
     }
   ],
   "stage1_usage": {
@@ -26506,7 +26576,10 @@
       1797965794.8096342,
       1797965865.4511895
     ],
-    "gemini-3.1-flash-lite": [],
+    "gemini-3.1-flash-lite": [
+      1797966084.486107,
+      1797966095.848525
+    ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
@@ -26602,9 +26675,9 @@
         "published": 9
       },
       "2026-12-22": {
-        "seen": 157,
-        "evaluated": 60,
-        "published": 8,
+        "seen": 159,
+        "evaluated": 62,
+        "published": 9,
         "super_published": 3
       }
     },
@@ -26691,14 +26764,14 @@
   "last_daily_status_date": "2026-12-21",
   "daily_metrics": {
     "2026-12-22": {
-      "e1_candidates": 156,
-      "e2_audited": 152,
-      "e2_approved": 67,
+      "e1_candidates": 157,
+      "e2_audited": 153,
+      "e2_approved": 68,
       "e2_rejected": 85,
-      "e2_batches": 91,
+      "e2_batches": 92,
       "e2_batches_vision": 27,
       "rej_low_disc": 143,
-      "rej_no_sources": 130,
+      "rej_no_sources": 131,
       "rej_low_qual": 5,
       "rej_dup": 158,
       "rej_local": 23,
@@ -26707,7 +26780,7 @@
       "amz_eu_rescued": 1,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
-          "429": 60
+          "429": 61
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
           "5xx": 57
@@ -26738,10 +26811,11 @@
           "to": 1
         },
         "gemini-3.5-flash-lite": {
-          "5xx": 2
+          "5xx": 2,
+          "429": 1
         },
         "nvidia:qwen/qwen4-35b-a3b": {
-          "to": 34
+          "to": 35
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 4
