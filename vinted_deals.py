@@ -86,7 +86,7 @@ MIN_AI_SCORE = int(os.getenv("MIN_AI_SCORE") or "7")
 # 1.º alerta aceita >= MIN_AI_SCORE (7/10); 2.º alerta na mesma corrida exige nota forte (>= 8/10)
 EXTRA_ALERT_MIN_SCORE = int(os.getenv("EXTRA_ALERT_MIN_SCORE") or "8")
 MAX_AI_AUDITS_PER_WATCH = int(os.getenv("MAX_AI_AUDITS_PER_WATCH") or "4")
-MAX_AI_AUDITS_PER_RUN = int(os.getenv("MAX_AI_AUDITS_PER_RUN") or "16")
+MAX_AI_AUDITS_PER_RUN = int(os.getenv("MAX_AI_AUDITS_PER_RUN") or "18")
 MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN") or "2")
 MAX_AUDIT_PHOTOS = max(1, min(10, int(os.getenv("MAX_AUDIT_PHOTOS") or "8")))
 MAX_ALERT_PHOTOS = max(1, min(10, int(os.getenv("MAX_ALERT_PHOTOS") or "10")))
@@ -248,7 +248,7 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 - Padrões proibidos (MARCAR disallowed_pattern = true): xadrez miúdo / vichy / gingham / "quadretti" / "petits carreaux" (mesmo em marcas como Lacoste, Ralph Lauren ou Gant), xadrez multicolorido/madras, riscas verticais múltiplas de escritório (anos 2000), riscas horizontais finas em gola em V ou cores vivas, losangos (argyle), vivos desportivos chamativos.
 - Textos de encolhimento/desajuste: "XL convient L", "L veste M", "taille petit", "veste pequeno", "encolheu".
 - Peças 100% lã/merino/caxemira ou revendedores em volume (códigos #T241, #A12) com aspeto compacto/curto.
-- Lista negra absoluta: QUALQUER polo (manga curta ou comprida, piqué ou malha com gola de polo e carcela curta de 2–3 botões — marcar is_polo = true), linha Uniqlo UT (t-shirts/sweatshirts gráficas, colaborações KAWS, Warhol, anime/cultura pop), Lacoste Sport, Lacoste Live, crocodilos/brasões gigantes (Lacoste/Lion of Porches), camisas Uniqlo e camisas Calvin Klein Slim Fit.
+- Lista negra absoluta: QUALQUER polo (manga curta ou comprida, piqué ou malha com gola de polo e carcela curta de 2–3 botões — marcar is_polo = true), linha Uniqlo UT (t-shirts/sweatshirts gráficas, colaborações KAWS, Warhol, anime/cultura pop), Lacoste Sport, Lacoste Live, crocodilos/brasões/estampados gigantes (Lacoste/Lion of Porches/Mike Davis), camisas Uniqlo e camisas Calvin Klein Slim Fit.
 - Sacoor Brothers e Massimo Dutti: atenção redobrada a cortes Slim Fit estreitos no peito/cintura — rejeita Slim Fit justo e confirma proporções retas.
 - Sintéticos fracos como fibra principal em malhas/tops (acrílico, poliéster fino) ou chinos/calças com >= 30% poliéster. Nota: em casacos exteriores acolchoados, exterior em poliéster/algodão ou nylon é normal.
 - Cortes Super Slim/Body Fit/Skinny ou vintage largos (Ralph Lauren Caldwell, Custom Fit antigo).
@@ -258,7 +258,7 @@ TETOS RÍGIDOS DE PREÇO À PORTA E CALIBRAÇÃO (ANTI-INFLAÇÃO)
 - Comparação aritmética rigorosa de preços: verifica sempre o número exato do preço total à porta antes de invocar um teto (ex.: 22,57 € ou 22,91 € são MENORES ou iguais a 24,00 €, logo estão DENTRO do teto de 24 €; só rejeites por teto de 24 € se o preço à porta for estritamente > 24,00 €).
 - Malhas 100% lã / merino / caxemira SEM medidas: alto risco de encolhimento -> só aprova se estado impecável (zero feltragem/borboto) e preço à porta <= 17 € (acima disso, score <= 6, approved = false).
 - Uniqlo: em algodão, felpa ou composição não confirmada, preço à porta > 20 € -> approved = false. Acima de 20 € apenas caxemira masculina confirmada com medidas ou casacos exteriores pesados (ex.: penas Uniqlo U).
-- Algodão básico, camisas e sweatshirts (Gant, Tommy, RL, Lacoste, Massimo Dutti, Lion of Porches, Sacoor Brothers): preço à porta estritamente > 24,00 € -> approved = false (valores <= 24,00 € cumprem o teto).
+- Algodão básico, camisas e sweatshirts (Gant, Tommy, RL, Lacoste, Massimo Dutti, Lion of Porches, Sacoor Brothers, Mike Davis): preço à porta estritamente > 24,00 € -> approved = false (valores <= 24,00 € cumprem o teto).
 - Baixa rotação (cores vivas/chamativas como azul-elétrico, néon, mostarda forte, ou grafismos grandes): desconta 1–2 pontos; em malhas/tops só aprova se estado impecável e preço à porta <= 18 €.
 - Cortes Regular largos (Gant Regular L, RL Classic): limita a nota a <= 7 e avisa no fit_note para confirmar axila a axila.
 - Camisas compridas (length_cm >= 78): avisa no fit_note que o comprimento favorece uso por dentro das calças.
