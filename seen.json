@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306144",
-    "portugalgeek/306145",
     "portugalgeek/306146",
     "descontosAinanas/183519",
     "bilbiamtengarsada/289880",
@@ -2005,7 +2003,9 @@
     "portugalgeek/306691",
     "portugalgeek/306692",
     "portugalgeek/306693",
-    "portugalgeek/306694"
+    "portugalgeek/306694",
+    "bilbiamtengarsada/290685",
+    "bilbiamtengarsada/290686"
   ],
   "alerted_items": {
     "asin:B0H7K5SHSB": {
@@ -4202,6 +4202,14 @@
     "url:portugalgeek.com/40AuhK": {
       "ts": 1797959754,
       "price": 13.19
+    },
+    "asin:B00XAPFTOO": {
+      "ts": 1797960064,
+      "price": 2.4
+    },
+    "asin:B0H83R9GWR": {
+      "ts": 1797960084,
+      "price": 34.99
     }
   },
   "evaluated_fingerprints": [
@@ -12768,6 +12776,51 @@
       "ts": 1797959754.9811897,
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/306694"
+    },
+    {
+      "tokens": [
+        "lu",
+        "tuc",
+        "bolachas",
+        "salgadas",
+        "crocantes",
+        "sabor",
+        "queijo",
+        "100"
+      ],
+      "codes": [
+        "100"
+      ],
+      "strong_codes": [],
+      "price": 2.4,
+      "ts": 1797960064.9115636,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290685"
+    },
+    {
+      "tokens": [
+        "tronsmart",
+        "mirtune",
+        "c3",
+        "plus",
+        "coluna",
+        "portatil",
+        "bluetooth",
+        "50",
+        "resistente",
+        "agua",
+        "ipx7"
+      ],
+      "codes": [
+        "ipx7"
+      ],
+      "strong_codes": [
+        "ipx7"
+      ],
+      "price": 34.99,
+      "ts": 1797960084.2696607,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290686"
     }
   ],
   "pending_verify": {},
@@ -12818,7 +12871,8 @@
       1797958008.63447,
       1797958347.7257318,
       1797958657.4972374,
-      1797959621.244239
+      1797959621.244239,
+      1797960135.4365566
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -14701,7 +14755,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 489
+      "2026-12-22": 492
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25473,37 +25527,25 @@
         "p": 13.19,
         "ch": "PortugalGeek"
       }
+    ],
+    "asin:B00XAPFTOO": [
+      {
+        "ts": 1797960064,
+        "p": 2.4,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0H83R9GWR": [
+      {
+        "ts": 1797960084,
+        "p": 34.99,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797956073,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306684",
-      "produto": "Mandarina Duck Hunter Hobo, Mala de Senhora (1 unidade)",
-      "promo": 37.07,
-      "market": 41.6,
-      "disc": 11,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O desconto real face à mediana de mercado (41,60€) é de apenas 11%, não cumprindo o limiar de 35%. A falta de múltiplas fontes independentes e a natureza volát…",
-      "url": "https://portugalgeek.com/pfP3WO"
-    },
-    {
-      "ts": 1797956073,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306686",
-      "produto": "Braun Silk-épil 9 Depiladora elétrica 9-041 (1 unidade)",
-      "promo": 101.65,
-      "market": 134.98,
-      "disc": 25,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço de 101,65€ representa um desconto de 25% face ao preço de mercado real (134,98€ na Darty). Embora não atinja os 35% face à mediana bruta (distorcida),…",
-      "url": "https://portugalgeek.com/V80WUF"
-    },
     {
       "ts": 1797957683,
       "channel": "Dezcontos.pt",
@@ -25672,6 +25714,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O boné Under Armour Blitzing encontra-se a 13,19€, apresentando um desconto real de cerca de 45% face ao preço de referência habitual de 24,00€ na Decathlon. […",
       "url": "https://portugalgeek.com/40AuhK"
+    },
+    {
+      "ts": 1797960064,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290685",
+      "produto": "LU TUC Bolachas salgadas crocantes com sabor a queijo, Pack 2x 100g",
+      "promo": 2.4,
+      "market": 2.88,
+      "disc": 17,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O pack de duas unidades custa 2,40€ na Amazon, enquanto o preço de mercado habitual em superfícies como Continente e Pingo Doce é de 2,88€, resultando num desc…",
+      "url": "https://www.amazon.es/dp/B00XAPFTOO"
+    },
+    {
+      "ts": 1797960136,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290686",
+      "produto": "Tronsmart Mirtune C3 Plus Coluna portátil Bluetooth 1 unidade",
+      "promo": 34.99,
+      "market": 67.0,
+      "disc": 48,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes suficientes (apenas 1 retalhista válido encontrado, exigem-se >= 2) e ausência de histórico de preço verificado (Ca…",
+      "url": "https://www.amazon.es/dp/B0H83R9GWR"
     }
   ],
   "stage1_usage": {
@@ -25939,7 +26007,9 @@
       1797959531.07529,
       1797959555.473246,
       1797959570.8437774,
-      1797959754.9811466
+      1797959754.9811466,
+      1797960064.9115155,
+      1797960084.269608
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25994,8 +26064,8 @@
         "published": 92
       },
       "2026-12-22": {
-        "seen": 188,
-        "evaluated": 159,
+        "seen": 190,
+        "evaluated": 161,
         "published": 40,
         "super_published": 11
       }
@@ -26126,14 +26196,14 @@
   "last_daily_status_date": "2026-12-21",
   "daily_metrics": {
     "2026-12-22": {
-      "e1_candidates": 135,
-      "e2_audited": 132,
+      "e1_candidates": 136,
+      "e2_audited": 133,
       "e2_approved": 60,
-      "e2_rejected": 72,
-      "e2_batches": 79,
+      "e2_rejected": 73,
+      "e2_batches": 80,
       "e2_batches_vision": 27,
-      "rej_low_disc": 126,
-      "rej_no_sources": 109,
+      "rej_low_disc": 127,
+      "rej_no_sources": 110,
       "rej_low_qual": 5,
       "rej_dup": 131,
       "rej_local": 20,
@@ -26142,10 +26212,10 @@
       "amz_eu_rescued": 1,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
-          "429": 47
+          "429": 48
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "5xx": 46
+          "5xx": 47
         },
         "gemini-3.1-flash-lite": {
           "5xx": 3
@@ -26176,7 +26246,7 @@
           "5xx": 2
         },
         "nvidia:qwen/qwen4-35b-a3b": {
-          "to": 24
+          "to": 25
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 3
