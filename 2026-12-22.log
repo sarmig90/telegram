@@ -3411,3 +3411,50 @@
 14:02:59 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DWF4GPYK): descontosAinanas/184050
 14:02:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:02:59 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91020
+
+===== RUN 2026-12-22 14:05:38 WET (#51077310970) =====
+14:05:38 | INFO | [Manual] A avaliar mensagem 111 (Encaminhado (Descontos Bilbicos 🇵🇹🔥), ASIN=B0H82W6PZ3)...
+14:05:56 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [221/900 hoje, 3806 mês]
+14:05:56 | INFO | Pesquisa web [tinysearch] 'ZVORBH Conjunto de 2 protetores solares magnéticos para janelas de preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/3 lojas indep. relevantes) [350 hoje, 8686 mês]
+14:06:00 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [222/900 hoje, 3807 mês]
+14:06:00 | INFO | Pesquisa web [tinysearch] 'ZVORBH Conjunto de 2 protetores solares magnéticos para preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/3 lojas indep. relevantes) [351 hoje, 8687 mês]
+14:06:06 | INFO | Pesquisa reviews [tinysearch] 'ZVORBH | Conjunto de 2 protetores solares magnéticos review pros cons problemas' -> 10 resultado(s) [352 hoje, 8688 mês]
+14:06:06 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+14:06:06 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+14:06:20 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+14:06:27 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'EzyShade Protetor Solar Janela Carro preço Portugal' -> 10 resultado(s) (1 PDP com preço, 1 PDP sem preço) [353 hoje, 8689 mês]
+14:06:29 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Luvion Protetor Solar Janela Automóvel preço Portugal' -> 1 resultado(s) (0 PDP com preço, 0 PDP sem preço) [354 hoje, 8690 mês]
+14:06:31 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Luvion Protetor Solar Janela Automóvel amazon.es' -> 3 resultado(s) (0 PDP com preço, 0 PDP sem preço) [355 hoje, 8691 mês]
+14:06:37 | INFO | [Manual] Vinted 'ZVORBH protetor solar janela survetement | ZVORBH protetor solar janela chandal' -> 0 resultados [1/10 hoje, 17 mês]
+14:06:38 | INFO | [Manual] Resposta enviada (aprovado=False | gemini-3.5-flash-lite): ZVORBH Conjunto de 2 protetores solares magnéticos para janelas de automóvel
+14:06:39 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:06:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290623 (ASIN=B0FC2DWLY5, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:06:42 | INFO | Pesquisa web [tinysearch] 'Ariel Brisa Limpa Detergente líquido para máquina de lavar roupa preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [356 hoje, 8692 mês]
+14:06:50 | WARNING | API Gemini indisponível (503 em 2.8s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+14:07:00 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (28.27 EUR vs mediana 48.84 EUR, -42%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:07:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290624 (ASIN=B0H755LJ8W, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:07:05 | INFO | Pesquisa web [tinysearch] 'CiAIplw Adesivos reparadores para unhas preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [357 hoje, 8693 mês]
+14:07:05 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+14:07:05 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:07:12 | INFO | Pesquisa web [ddgs] 'CiAIplw Adesivos reparadores para unhas preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [30 hoje, 1288 mês]
+14:07:20 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.53 EUR vs mediana 8.12 EUR, -20%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+14:07:21 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290625 (ASIN=B0FTZPYFSQ, modelo=gemini-3.5-flash-lite)...
+14:07:23 | INFO | Pesquisa web [tinysearch] 'Di4 Aspiroclean 600W Aspirador de tapetes e estofos para líquidos preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [358 hoje, 8694 mês]
+14:07:47 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+14:07:47 | INFO | Pesquisa web [ddgs] 'Di4 Aspiroclean 600W Aspirador de tapetes e estofos para líquidos preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [31 hoje, 1289 mês]
+14:07:54 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (55.4 EUR vs mediana 97.15 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:07:55 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:07:55 | INFO | [PortugalGeek] Sem novas publicações.
+14:07:55 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:07:56 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0G3B93ZNW): descontosAinanas/184051
+14:07:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:07:59 | INFO | [Chollometro] Sem novas publicações.
+14:08:03 | INFO | Pesquisa reviews [tinysearch] 'Ariel Brisa Limpa | Detergente líquido para máquina review pros cons problemas' -> 8 resultado(s) [359 hoje, 8695 mês]
+14:08:05 | INFO | Pesquisa reviews [tinysearch] 'Tivlon Adesivos reparadores para unhas review pros cons problemas' -> 10 resultado(s) [360 hoje, 8696 mês]
+14:08:06 | INFO | Pesquisa reviews [tinysearch] 'Di4 Aspiroclean 600W Aspirador de tapetes e estofos review pros cons problemas' -> 10 resultado(s) [361 hoje, 8697 mês]
+14:08:06 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+14:08:06 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+14:08:16 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Ariel Brisa Limpa Detergente líquido (6 x 840 ml, 150 lavagens) — Faltam retalhistas independentes para o pack de 6x840 ml Brisa Limpa na evidência, não sendo possível validar o preço habitual nem o desconto.
+14:08:16 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Tivlon Adesivos reparadores para unhas (32 unidades) — Não existem fontes independentes na evidência para este produto específico, impossibilitando a verificação do preço habitual.
+14:08:35 | INFO | Amazon EU [B0FTZPYFSQ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 55.40 € [225/900 hoje, 3810 mês]
+14:08:36 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (10/16 hoje)): Di4 Aspiroclean 600W Aspirador de tapetes e estofos (-43% / 41.75 EUR)
