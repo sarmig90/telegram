@@ -3239,3 +3239,32 @@
 13:32:56 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
 13:33:20 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Braun Silk·expert Pro 5 PL5321 | Depiladora de luz pulsada com 4 acessórios — Rejeitado por falta de retalhistas independentes válidos para o modelo exato PL5321 e ausência de histórico de preço Amazon na evidência.
 13:33:22 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (8/16 hoje)): MILAN Recipiente hermético retangular em Tritan Nata 624, 1,2 L (1 unidade) (-61% / 7.68 EUR)
+
+===== RUN 2026-12-22 13:35:38 WET (#51071002921) =====
+13:35:38 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:35:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290614 (ASIN=B0CQ4FMF5N, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:35:43 | INFO | Pesquisa web [tinysearch] 'NVXNMSD Tiras de silicone para cicatrizes 4 x 152 cm preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [336 hoje, 8672 mês]
+13:35:48 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.33 EUR vs mediana 13.21 EUR, -45%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:35:49 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306667): bilbiamtengarsada/290615
+13:35:49 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:35:49 | INFO | [PortugalGeek] Sem novas publicações.
+13:35:50 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:35:50 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:35:51 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:35:51 | INFO | [Chollometro] Sem novas publicações.
+13:35:53 | INFO | Pesquisa reviews [tinysearch] 'NVXNMSD | Tiras de silicone para cicatrizes review pros cons problemas' -> 10 resultado(s) [337 hoje, 8673 mês]
+13:35:53 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+13:35:53 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+13:35:54 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+13:35:54 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+13:36:06 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+13:36:06 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+13:36:51 | WARNING | Timeout/erro em gemini-3.6-flash (The read operation timed out) — failover imediato.
+13:36:51 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+13:36:52 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+13:36:52 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+13:36:52 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+13:36:52 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+13:37:37 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+13:37:37 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+13:37:39 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): NVXNMSD | Tiras de silicone para cicatrizes, 4 x 152 cm — A pesquisa de mercado não identificou o produto exato (NVXNMSD 4x152cm) em retalhistas independentes, apenas marcas diferentes ou variantes não confirmadas. Sem referência de preço de mercado válida, é impossível validar o desconto de 44% alegado face à média de 13,21€, pelo que se rejeita por falta de evidência factual.
