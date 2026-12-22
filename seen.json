@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306086",
-    "portugalgeek/306087",
-    "portugalgeek/306088",
     "portugalgeek/306089",
     "portugalgeek/306090",
     "portugalgeek/306091",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/184059",
     "descontosAinanas/184060",
     "descontosAinanas/184061",
-    "bilbiamtengarsada/290630"
+    "bilbiamtengarsada/290630",
+    "bilbiamtengarsada/290631",
+    "descontosAinanas/184062",
+    "descontosAinanas/184063"
   ],
   "alerted_items": {
     "asin:B0H7K5SHSB": {
@@ -2361,10 +2361,6 @@
     "asin:B0DP4YBD8H": {
       "ts": 1797874022,
       "price": 29.07
-    },
-    "asin:B09YV35V3P": {
-      "ts": 1797863773,
-      "price": 8.71
     },
     "asin:B0GPXHSCPH": {
       "ts": 1797864063,
@@ -4086,26 +4082,16 @@
     "asin:B0FQ5VKV59": {
       "ts": 1797950167,
       "price": 111.81
+    },
+    "asin:B0CV1DT8NF": {
+      "ts": 1797950244
+    },
+    "asin:B007WVICK0": {
+      "ts": 1797950272,
+      "price": 13.7
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "snorso",
-        "brincos",
-        "prata",
-        "zirconias",
-        "cubicas",
-        "pedras",
-        "coloridas"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 8.71,
-      "ts": 1797863773.3749783,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290356"
-    },
     {
       "tokens": [
         "motorola",
@@ -12274,6 +12260,25 @@
       "ts": 1797950167.8637557,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290630"
+    },
+    {
+      "tokens": [
+        "extensao",
+        "eletrica",
+        "brennenstuhl",
+        "super-solid",
+        "tomadas",
+        "cabo",
+        "5m",
+        "interruptor",
+        "iluminado"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 13.7,
+      "ts": 1797950272.3068762,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184062"
     }
   ],
   "pending_verify": {},
@@ -14098,7 +14103,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 376
+      "2026-12-22": 378
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14138,7 +14143,7 @@
       "2026-12-19": 539,
       "2026-12-20": 526,
       "2026-12-21": 392,
-      "2026-12-22": 233
+      "2026-12-22": 234
     },
     "vinted": {
       "2026-12-13": 6,
@@ -14151,13 +14156,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/Dhy57X": [
-      {
-        "ts": 1797694934,
-        "p": 25.4,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/qsxkbK": [
       {
         "ts": 1797695150,
@@ -17310,6 +17308,11 @@
         "ts": 1797763465,
         "p": 13.96,
         "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1797950272,
+        "p": 13.7,
+        "ch": "Descontos AINANAS"
       }
     ],
     "asin:B0HN215WLV": [
@@ -24873,19 +24876,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1797947527,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290620",
-      "produto": "Brennenstuhl Super-Solid Extensão com 8 tomadas e proteção contra sobretensões 2,5 m",
-      "promo": 23.33,
-      "market": 40.65,
-      "disc": 43,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 23,33€ apresenta um desconto atrativo face ao valor de mercado e à média recente, mas falta uma segunda fonte independente estritamente…",
-      "url": "https://www.amazon.es/dp/B007WVIBK6"
-    },
-    {
       "ts": 1797948118,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290621",
@@ -25066,6 +25056,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real de ~25% face à mediana de mercado (149.60 EUR) não atinge o limiar de 35% nem o de 20% com mínimo histórico comprovado (a média de 203.29 EUR d…",
       "url": "https://www.amazon.es/dp/B0FQ5VKV59"
+    },
+    {
+      "ts": 1797950272,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184062",
+      "produto": "Brennenstuhl Extensão elétrica Super-Solid com 8 tomadas, 2,5m",
+      "promo": 13.7,
+      "market": 40.9,
+      "disc": 67,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apenas foi encontrada uma fonte independente de mercado (MegaPC a 40,90€) e falta histórico de preço verificado na evidência, pelo que a confiança é baixa e nã…",
+      "url": "https://www.amazon.es/dp/B007WVICK0"
     }
   ],
   "stage1_usage": {
@@ -25264,7 +25267,8 @@
       1797949658.9886274,
       1797949871.679712,
       1797949888.55894,
-      1797950167.8637116
+      1797950167.8637116,
+      1797950272.3068411
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25272,7 +25276,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797950155,
+      "ts": 1797950256,
       "reason": "erro 432"
     }
   },
@@ -25319,7 +25323,7 @@
         "published": 92
       },
       "2026-12-22": {
-        "seen": 134,
+        "seen": 135,
         "evaluated": 118,
         "published": 31,
         "super_published": 9
@@ -25362,8 +25366,8 @@
         "published": 9
       },
       "2026-12-22": {
-        "seen": 110,
-        "evaluated": 37,
+        "seen": 112,
+        "evaluated": 38,
         "published": 4,
         "super_published": 1
       }
@@ -25458,9 +25462,9 @@
       "e2_batches": 60,
       "e2_batches_vision": 27,
       "rej_low_disc": 107,
-      "rej_no_sources": 75,
+      "rej_no_sources": 76,
       "rej_low_qual": 5,
-      "rej_dup": 110,
+      "rej_dup": 112,
       "rej_local": 16,
       "amz_eu_checked": 34,
       "amz_eu_cheaper": 1,
