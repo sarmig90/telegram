@@ -6299,3 +6299,27 @@
 22:12:20 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0HFWNNHN1): descontosAinanas/184155
 22:12:21 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:12:21 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-22 22:15:45 WET (#51184008821) =====
+22:15:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:15:45 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:15:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:15:45 | INFO | [PortugalGeek] Sem novas publicações.
+22:15:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:15:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184156 (ASIN=B0FX5LN2KJ, modelo=gemini-3.1-flash-lite)...
+22:15:49 | INFO | Pesquisa web [tinysearch] 'T-shirt Vans Stacked Hi SS preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [718 hoje, 9054 mês]
+22:15:51 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (16.01 EUR vs mediana 21.0 EUR, -24%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:15:52 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184157 (ASIN=B0FV35GJ27, modelo=gemini-3.1-flash-lite)...
+22:15:55 | INFO | Pesquisa web [tinysearch] 'Pack de 2 peças Mr Wonderful Hello Kitty com diário preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [719 hoje, 9055 mês]
+22:16:03 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (10.95 EUR vs mediana 17.95 EUR, -39%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:16:04 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:16:04 | INFO | [Chollometro] Sem novas publicações.
+22:16:08 | INFO | Pesquisa reviews [tinysearch] 'T-shirt Vans Stacked Hi SS review pros cons problemas' -> 9 resultado(s) [720 hoje, 9056 mês]
+22:16:10 | INFO | Pesquisa reviews [tinysearch] 'Mr. Wonderful Pack Diário Pessoal + Caneta Hello review pros cons problemas' -> 10 resultado(s) [721 hoje, 9057 mês]
+22:16:10 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+22:16:10 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:16:10 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:16:10 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:16:10 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+22:16:25 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Vans Stacked Hi SS, t-shirt, 1 unidade — Mediana de mercado validada em 4 retalhistas independentes é 25,50€; a 16,01€ o desconto real é ~37% (≥35%), e o preço fica abaixo do melhor preço independente (17,50€). Desconto factual sólido, sem sinais de PVPR inflacionado. [Bloqueado Python (2.ª auditoria): mediana real 21.00 EUR -> -24%]
+22:16:27 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por openrouter:z-ai/glm-5.3:free (13/45 hoje)): Mr. Wonderful Pack Diário Pessoal + Caneta Hello Kitty (tinta normal e invisível), 1 conjunto (-39% / 7.0 EUR)
