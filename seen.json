@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183508",
     "descontosAinanas/183509",
     "portugalgeek/306114",
     "portugalgeek/306115",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184077",
     "bilbiamtengarsada/290661",
     "bilbiamtengarsada/290662",
-    "bilbiamtengarsada/290663"
+    "bilbiamtengarsada/290663",
+    "descontosAinanas/184078"
   ],
   "alerted_items": {
     "asin:B0H7K5SHSB": {
@@ -4146,6 +4146,10 @@
     "asin:B0CL6ZMTCG": {
       "ts": 1797953384,
       "price": 67.59
+    },
+    "asin:B0FN4JHZBZ": {
+      "ts": 1797953495,
+      "price": 6.11
     }
   },
   "evaluated_fingerprints": [
@@ -12559,6 +12563,24 @@
       "ts": 1797953384.1946359,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290662"
+    },
+    {
+      "tokens": [
+        "oleo",
+        "oregaos",
+        "semente",
+        "preta",
+        "pack",
+        "120"
+      ],
+      "codes": [
+        "120"
+      ],
+      "strong_codes": [],
+      "price": 6.11,
+      "ts": 1797953495.4611106,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184078"
     }
   ],
   "pending_verify": {},
@@ -14443,7 +14465,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 427
+      "2026-12-22": 429
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14496,13 +14518,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B014QWI9BE": [
-      {
-        "ts": 1797704170,
-        "p": 395.42,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0D3623RJV": [
       {
         "ts": 1797704181,
@@ -17468,18 +17483,6 @@
         "ts": 1797763550,
         "p": 43.44,
         "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0DFCCCGPW": [
-      {
-        "ts": 1797763615,
-        "p": 6.27,
-        "ch": "Descontos AINANAS"
-      },
-      {
-        "ts": 1797953335,
-        "p": 5.84,
-        "ch": "Dezcontos.pt"
       }
     ],
     "asin:B0G39QX9B4": [
@@ -25216,30 +25219,36 @@
         "ch": "Descontos AINANAS"
       }
     ],
+    "asin:B0DFCCCGPW": [
+      {
+        "ts": 1797763615,
+        "p": 6.27,
+        "ch": "Descontos AINANAS"
+      },
+      {
+        "ts": 1797953335,
+        "p": 5.84,
+        "ch": "Dezcontos.pt"
+      }
+    ],
     "asin:B0CL6ZMTCG": [
       {
         "ts": 1797953384,
         "p": 67.59,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FN4JHZBZ": [
+      {
+        "ts": 1797953495,
+        "p": 6.11,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797951825,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290642",
-      "produto": "Levi's Essential SS Tee | Pack de 2 t-shirts brancas para mulher",
-      "promo": 19.11,
-      "market": 24.34,
-      "disc": 21,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 19,11€ representa um desconto real de ~38,75% face à mediana de mercado de 31,92€. Embora o desconto exceda o limiar de 35%, a ausência…",
-      "url": "https://www.amazon.es/dp/B0DPB8LYWZ"
-    },
     {
       "ts": 1797951952,
       "channel": "Dezcontos.pt",
@@ -25421,6 +25430,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 67,59€ representa um desconto de 43% face ao preço de referência no KuantoKusta (117,91€) e bate mesmo a média recente de 81,32€ visível…",
       "url": "https://www.amazon.es/dp/B0CL6ZMTCG"
+    },
+    {
+      "ts": 1797953495,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184078",
+      "produto": "Acentialabs Wild Oregano Oil with Black Seed Oil, 120 softgels",
+      "promo": 6.11,
+      "market": 8.93,
+      "disc": 32,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um preço promocional de 6,11€ para um suplemento de marca desconhecida no retalho independente, impossibilitando a verificação rigorosa por…",
+      "url": "https://www.amazon.es/dp/B0FN4JHZBZ"
     }
   ],
   "stage1_usage": {
@@ -25651,7 +25673,8 @@
       1797953212.5774174,
       1797953224.7815764,
       1797953335.6387265,
-      1797953384.194593
+      1797953384.194593,
+      1797953495.461064
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25749,8 +25772,8 @@
         "published": 9
       },
       "2026-12-22": {
-        "seen": 126,
-        "evaluated": 47,
+        "seen": 127,
+        "evaluated": 48,
         "published": 6,
         "super_published": 2
       }
@@ -25845,7 +25868,7 @@
       "e2_batches": 67,
       "e2_batches_vision": 27,
       "rej_low_disc": 120,
-      "rej_no_sources": 91,
+      "rej_no_sources": 92,
       "rej_low_qual": 5,
       "rej_dup": 126,
       "rej_local": 18,
