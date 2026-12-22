@@ -1319,3 +1319,21 @@
 07:31:07 | INFO | [Descontos AINANAS] Sem novas publicações.
 07:31:07 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 07:31:07 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-22 07:35:07 WET (#51001501302) =====
+07:35:07 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+07:35:07 | INFO | [Dezcontos.pt] Sem novas publicações.
+07:35:08 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+07:35:08 | INFO | [PortugalGeek] Sem novas publicações.
+07:35:08 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+07:35:08 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/183963 (ASIN=B07CBNNRJY, modelo=gemini-3.1-flash-lite)...
+07:35:17 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [58/900 hoje, 3643 mês]
+07:35:17 | INFO | Pesquisa web [tinysearch] 'Secador de cabelo iónico ProfiCare profissional com 2200W 2 velocidades preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [71 hoje, 8407 mês]
+07:35:18 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+07:35:18 | INFO | Pesquisa web [exa] 'Secador de cabelo iónico ProfiCare profissional com 2200W 2 velocidades preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [11/45 hoje, 595 mês]
+07:35:23 | WARNING | API Gemini indisponível (503 em 4.4s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+07:35:34 | WARNING | Modelo gemini-3.1-flash-lite indisponível (503 após 3.4s) na Etapa 1 — failover imediato no pool.
+07:36:19 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 44.6s) na Etapa 1 — failover imediato no pool.
+07:36:20 | WARNING | API Gemini indisponível (503 em 0.7s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+07:36:28 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.6s) na Etapa 1 — failover imediato no pool.
+07:36:28 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
