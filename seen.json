@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306006",
     "portugalgeek/306007",
     "portugalgeek/306008",
     "portugalgeek/306009",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/183954",
     "descontosAinanas/183955",
     "descontosAinanas/183956",
-    "descontosAinanas/183957"
+    "descontosAinanas/183957",
+    "descontosAinanas/183958"
   ],
   "alerted_items": {
     "asin:B0FVX6HTVM": {
@@ -4328,6 +4328,10 @@
     "asin:B09B7FJXQX": {
       "ts": 1797904554,
       "price": 10.01
+    },
+    "asin:B0FJ2KH4M6": {
+      "ts": 1797906352,
+      "price": 16.97
     }
   },
   "evaluated_fingerprints": [
@@ -13230,6 +13234,27 @@
       "ts": 1797904554.2703173,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183957"
+    },
+    {
+      "tokens": [
+        "protetor",
+        "colchao",
+        "utopia",
+        "bedding",
+        "fecho",
+        "impermeavel",
+        "certificado",
+        "oeko-tex",
+        "protege",
+        "contra",
+        "acaros"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.97,
+      "ts": 1797906352.8395808,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183958"
     }
   ],
   "pending_verify": {},
@@ -15673,7 +15698,7 @@
       "2026-12-19": 45,
       "2026-12-20": 45,
       "2026-12-21": 45,
-      "2026-12-22": 9
+      "2026-12-22": 10
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -15688,7 +15713,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 65
+      "2026-12-22": 66
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15714,7 +15739,8 @@
       "2026-12-18": 141,
       "2026-12-19": 226,
       "2026-12-20": 196,
-      "2026-12-21": 131
+      "2026-12-21": 131,
+      "2026-12-22": 2
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -15726,7 +15752,7 @@
       "2026-12-19": 539,
       "2026-12-20": 526,
       "2026-12-21": 392,
-      "2026-12-22": 48
+      "2026-12-22": 49
     },
     "vinted": {
       "2026-12-13": 6,
@@ -26467,24 +26493,18 @@
         "p": 10.01,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FJ2KH4M6": [
+      {
+        "ts": 1797906352,
+        "p": 16.97,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797900960,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290516",
-      "produto": "Gofunly Câmara Fotográfica Infantil Instantânea (1 unidade)",
-      "promo": 23.49,
-      "market": 33.53,
-      "disc": 30,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Não existem fontes independentes para validar o preço de mercado desta marca genérica, pelo que a confiança na oferta é baixa e não é possível confirmar se o d…",
-      "url": "https://www.amazon.es/dp/B0F8NY642L"
-    },
     {
       "ts": 1797900983,
       "channel": "Dezcontos.pt",
@@ -26666,6 +26686,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "Embora o desconto face ao preço de mercado mais baixo (14,95€) seja de 33%, a marca é genérica e não possui histórico de preços verificado, não cumprindo os cr…",
       "url": "https://www.amazon.es/dp/B09B7FJXQX"
+    },
+    {
+      "ts": 1797906352,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183958",
+      "produto": "Utopia Bedding Protetor de colchão com fecho 90 x 190 x 20 cm",
+      "promo": 16.97,
+      "market": 23.37,
+      "disc": 27,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "A marca Utopia Bedding é uma marca própria da Amazon, não existindo retalhistas independentes para comparação de preços. O desconto anunciado de 27% não pode s…",
+      "url": "https://www.amazon.es/dp/B0FJ2KH4M6"
     }
   ],
   "stage1_usage": {
@@ -27114,7 +27147,8 @@
       1797902483.1046016,
       1797902492.661861,
       1797902748.0475368,
-      1797904554.2702708
+      1797904554.2702708,
+      1797906352.8395367
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -27126,7 +27160,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797904545,
+      "ts": 1797906342,
       "reason": "erro 432"
     }
   },
@@ -27216,8 +27250,8 @@
         "published": 9
       },
       "2026-12-22": {
-        "seen": 7,
-        "evaluated": 2,
+        "seen": 8,
+        "evaluated": 3,
         "published": 1
       }
     },
@@ -27300,7 +27334,7 @@
       "e2_rejected": 11,
       "e2_batches": 13,
       "rej_low_disc": 18,
-      "rej_no_sources": 4,
+      "rej_no_sources": 5,
       "rej_low_qual": 2,
       "rej_dup": 7,
       "amz_eu_checked": 11,
