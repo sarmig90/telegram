@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306243",
     "portugalgeek/306244",
     "descontosAinanas/183562",
     "descontosAinanas/183563",
@@ -2005,7 +2004,8 @@
     "chollometro/91039",
     "descontosAinanas/184158",
     "descontosAinanas/184159",
-    "descontosAinanas/184160"
+    "descontosAinanas/184160",
+    "chollometro/91040"
   ],
   "alerted_items": {
     "asin:B0BZSBKG25": {
@@ -4304,6 +4304,10 @@
     "asin:B0DJDQ57X3": {
       "ts": 1797978366,
       "price": 10.23
+    },
+    "asin:B0D9P9M1B7": {
+      "ts": 1797978966,
+      "price": 13.95
     }
   },
   "evaluated_fingerprints": [
@@ -13139,6 +13143,24 @@
       "ts": 1797978366.8519552,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184158"
+    },
+    {
+      "tokens": [
+        "pato",
+        "tubbz",
+        "doc",
+        "brown",
+        "2015",
+        "caja"
+      ],
+      "codes": [
+        "2015"
+      ],
+      "strong_codes": [],
+      "price": 13.95,
+      "ts": 1797978966.3823411,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91040"
     }
   ],
   "pending_verify": {},
@@ -13239,7 +13261,8 @@
       1797976581.8798454,
       1797976899.2063413,
       1797977770.2312434,
-      1797978370.5145674
+      1797978370.5145674,
+      1797978971.4574988
     ],
     "nvidia:moonshotai/kimi-k3.1-pro": [],
     "nvidia:qwen/qwen4-35b-a3b": [
@@ -15271,7 +15294,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 723
+      "2026-12-22": 725
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26073,24 +26096,18 @@
         "p": 10.23,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0D9P9M1B7": [
+      {
+        "ts": 1797978966,
+        "p": 13.95,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797972864,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184117",
-      "produto": "Micro-ondas encastrável Hisense BIM320G52BG 20L",
-      "promo": 107.75,
-      "market": 606.28,
-      "disc": 82,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço de 107,75 EUR é muito inferior ao preço de mercado independente de 606,28 EUR, mas a evidência refere um modelo diferente (BIM320G41X) e não existem re…",
-      "url": "https://www.amazon.es/dp/B0DT91MPXF"
-    },
     {
       "ts": 1797973297,
       "channel": "Descontos AINANAS",
@@ -26272,6 +26289,19 @@
       "stage": "2.ª auditoria",
       "reason": "Mediana de mercado validada em 4 retalhistas independentes é 25,50€; a 16,01€ o desconto real é ~37% (≥35%), e o preço fica abaixo do melhor preço independente…",
       "url": "https://www.amazon.es/dp/B0FX5LN2KJ"
+    },
+    {
+      "ts": 1797978981,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91040",
+      "produto": "TUBBZ Doc Brown 2015 (Back to the Future), Boxed Edition, 1 unidade",
+      "promo": 13.95,
+      "market": 17.62,
+      "disc": 21,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "A mediana real validada (17,62€) dá apenas ~21% de desconto face aos 13,95€ da oferta, abaixo do limiar de 35%, e não há mínimo histórico comprovado. O preço d…",
+      "url": "https://www.amazon.es/dp/B0D9P9M1B7"
     }
   ],
   "stage1_usage": {
@@ -26672,7 +26702,8 @@
       1797977540.1410606,
       1797977751.857734,
       1797977763.9827015,
-      1797978366.8519197
+      1797978366.8519197,
+      1797978966.3823009
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26812,8 +26843,8 @@
         "published": 3
       },
       "2026-12-22": {
-        "seen": 40,
-        "evaluated": 5
+        "seen": 41,
+        "evaluated": 6
       }
     },
     "portugalgeek": {
@@ -26858,13 +26889,13 @@
   "last_daily_status_date": "2026-12-21",
   "daily_metrics": {
     "2026-12-22": {
-      "e1_candidates": 209,
-      "e2_audited": 205,
+      "e1_candidates": 210,
+      "e2_audited": 206,
       "e2_approved": 94,
-      "e2_rejected": 111,
-      "e2_batches": 120,
+      "e2_rejected": 112,
+      "e2_batches": 121,
       "e2_batches_vision": 27,
-      "rej_low_disc": 175,
+      "rej_low_disc": 176,
       "rej_no_sources": 156,
       "rej_low_qual": 6,
       "rej_dup": 194,
