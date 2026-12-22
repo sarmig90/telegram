@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183517",
     "portugalgeek/306135",
     "portugalgeek/306136",
     "portugalgeek/306137",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/290675",
     "bilbiamtengarsada/290676",
     "bilbiamtengarsada/290677",
-    "chollometro/91025"
+    "chollometro/91025",
+    "bilbiamtengarsada/290678"
   ],
   "alerted_items": {
     "asin:B0H7K5SHSB": {
@@ -4196,6 +4196,10 @@
     "url:chollometro.com/ofertas/display-battle-bouncers-monster-madness-2127178": {
       "ts": 1797957959,
       "price": 1.0
+    },
+    "asin:B0FFTDC2P5": {
+      "ts": 1797958294,
+      "price": 20.33
     }
   },
   "evaluated_fingerprints": [
@@ -12779,6 +12783,23 @@
       "ts": 1797957956.1835117,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290676"
+    },
+    {
+      "tokens": [
+        "munich",
+        "fun",
+        "kid",
+        "10",
+        "sapatilhas",
+        "desportivas",
+        "criancas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 20.33,
+      "ts": 1797958294.8788896,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290678"
     }
   ],
   "pending_verify": {},
@@ -12826,7 +12847,8 @@
       1797956066.8264565,
       1797956512.2237377,
       1797957738.4705374,
-      1797958008.63447
+      1797958008.63447,
+      1797958347.7257318
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -14686,7 +14708,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 470
+      "2026-12-22": 472
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14714,7 +14736,7 @@
       "2026-12-19": 226,
       "2026-12-20": 196,
       "2026-12-21": 131,
-      "2026-12-22": 49
+      "2026-12-22": 50
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -14726,7 +14748,7 @@
       "2026-12-19": 539,
       "2026-12-20": 526,
       "2026-12-21": 392,
-      "2026-12-22": 281
+      "2026-12-22": 282
     },
     "vinted": {
       "2026-12-13": 6,
@@ -14739,13 +14761,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GJTB5TR6": [
-      {
-        "ts": 1797705458,
-        "p": 101.65,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B071RYNTWG": [
       {
         "ts": 1797705470,
@@ -25465,24 +25480,18 @@
         "p": 12.69,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FFTDC2P5": [
+      {
+        "ts": 1797958294,
+        "p": 20.33,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797953335,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290661",
-      "produto": "REVER GH50 | Bolsas para dejetos de cão, 300 unidades",
-      "promo": 5.84,
-      "market": 8.12,
-      "disc": 28,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A evidência web não dispõe de histórico de preço dedicado para a marca REVER, existindo apenas alternativas de marcas concorrentes como a Earth Rated a 8,99€ p…",
-      "url": "https://www.amazon.es/dp/B0DFCCCGPW"
-    },
     {
       "ts": 1797953389,
       "channel": "Dezcontos.pt",
@@ -25664,6 +25673,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional de 60,98€ representa um desconto real de ~36% face à mediana de mercado de 95,23€. A oferta é válida e o produto é uma câmara instantânea d…",
       "url": "https://www.amazon.es/dp/B0H8D7Y5C2"
+    },
+    {
+      "ts": 1797958349,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290678",
+      "produto": "Munich Sapatilhas desportivas para crianças Fun Kid 10 (1 par)",
+      "promo": 20.33,
+      "market": 24.7,
+      "disc": 18,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real face à mediana de mercado (24.70 EUR) é de apenas 17.7%, abaixo do limiar de 20% exigido para mínimo histórico ou 35% para desconto direto. Alé…",
+      "url": "https://www.amazon.es/dp/B0FFTDC2P5"
     }
   ],
   "stage1_usage": {
@@ -25919,7 +25941,8 @@
       1797957655.497158,
       1797957671.6894982,
       1797957683.6804798,
-      1797957956.183476
+      1797957956.183476,
+      1797958294.8788552
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25927,7 +25950,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797955720,
+      "ts": 1797958257,
       "reason": "erro 432"
     }
   },
@@ -25974,8 +25997,8 @@
         "published": 92
       },
       "2026-12-22": {
-        "seen": 181,
-        "evaluated": 152,
+        "seen": 182,
+        "evaluated": 153,
         "published": 39,
         "super_published": 11
       }
@@ -26106,14 +26129,14 @@
   "last_daily_status_date": "2026-12-21",
   "daily_metrics": {
     "2026-12-22": {
-      "e1_candidates": 131,
-      "e2_audited": 128,
+      "e1_candidates": 132,
+      "e2_audited": 129,
       "e2_approved": 59,
-      "e2_rejected": 69,
-      "e2_batches": 75,
+      "e2_rejected": 70,
+      "e2_batches": 76,
       "e2_batches_vision": 27,
       "rej_low_disc": 123,
-      "rej_no_sources": 101,
+      "rej_no_sources": 102,
       "rej_low_qual": 5,
       "rej_dup": 130,
       "rej_local": 20,
@@ -26122,10 +26145,10 @@
       "amz_eu_rescued": 1,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
-          "429": 43
+          "429": 44
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "5xx": 42
+          "5xx": 43
         },
         "gemini-3.1-flash-lite": {
           "5xx": 2
@@ -26156,7 +26179,7 @@
           "5xx": 1
         },
         "nvidia:qwen/qwen4-35b-a3b": {
-          "to": 21
+          "to": 22
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 3
