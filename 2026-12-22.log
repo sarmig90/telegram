@@ -2989,3 +2989,24 @@
 12:51:20 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 12:51:22 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Amazon by Amazon, Mistura de Frutos Secos e Passas, 200 g — Rejeitado por ser marca própria da Amazon (by Amazon) com apenas 1 retalhista independente válido na evidência (meditts.com), não cumprindo o requisito de >= 2 fontes independentes fiáveis para marcas genéricas/Amazon quando sinal_forte é true.
 12:51:25 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (2/95 hoje)): Finish Power Gel 0% Pack de 2 (120 doses) (-44% / 8.89 EUR)
+
+===== RUN 2026-12-22 12:51:43 WET (#51061858720) =====
+12:51:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:51:43 | INFO | [Dezcontos.pt] Sem novas publicações.
+12:51:44 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:51:44 | INFO | [PortugalGeek] A avaliar portugalgeek/306665 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:51:49 | INFO | Pesquisa web [tinysearch] 'INIU 45W Tablet Power Bank de carregamento rápido bateria externa preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [299 hoje, 8635 mês]
+12:51:50 | WARNING | API Gemini indisponível (503 em 0.8s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+12:52:02 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (19.16 EUR vs mediana 32.16 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:52:02 | INFO | [PortugalGeek] A avaliar portugalgeek/306666 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:52:17 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [196/900 hoje, 3781 mês]
+12:52:17 | INFO | Pesquisa web [tinysearch] 'Oral-B iO 9 Escova de dentes elétrica com 1 cabeça preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [300 hoje, 8636 mês]
+12:52:30 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): Oral-B iO 9 Escova de dentes elétrica com 1 cabeça, preta — O preço promocional de 203,26€ fica significativamente abaixo da média de mercado (cerca de 314,83€), traduzindo-se num desconto real de 35% face ao valor habitual. [Bloqueado Python: mediana real 232.73 EUR -> -13%]
+12:52:30 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:52:30 | INFO | [Descontos AINANAS] Sem novas publicações.
+12:52:31 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:52:31 | INFO | [Chollometro] Sem novas publicações.
+12:52:34 | INFO | Pesquisa reviews [tinysearch] 'INIU 45W Pocket Pro Power Bank 10000mAh review pros cons problemas' -> 10 resultado(s) [301 hoje, 8637 mês]
+12:52:34 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+12:52:34 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+12:52:40 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): INIU 45W Pocket Pro Power Bank 10000mAh — Rejeitado por falta de evidência de mercado fiável: a loja oficial encontrada refere-se à variante de 20000mAh e a outra referência é um artigo noticioso, sem histórico de preços verificado.
