@@ -2557,3 +2557,36 @@
 11:41:51 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): IMC Toys Lummiville Casa Interativa com Mascote Holográfico (1 unidade) — O preço promocional de 30,49€ fica abaixo dos valores praticados em retalhistas independentes (entre 34,99€ e 49,99€), traduzindo-se num desconto real de cerca de 39% face ao valor de referência de mercado. [Bloqueado Python: mediana real 42.49 EUR -> -28%]
 11:41:51 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:41:51 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-22 11:45:44 WET (#51049171401) =====
+11:45:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:45:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290585 (ASIN=B0FGY397Y6, modelo=gemini-3.5-flash-lite)...
+11:45:47 | INFO | Pesquisa web [tinysearch] 'Desigual Mochila pequena verde-clara para mulher preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [240 hoje, 8576 mês]
+11:45:47 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+11:45:47 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+11:45:51 | WARNING | Erro na pesquisa ddgs (Desigual Mochila pequena verde-clara para mulher preço Portugal Espanha): No results found.
+11:45:56 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Desigual Mochila pequena verde-clara para mulher — A oferta apresenta um preço de 19,11 €, mas não existem retalhistas independentes suficientes na evidência para confirmar o preço de mercado de forma rigorosa.
+11:45:56 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:45:56 | INFO | [PortugalGeek] Sem novas publicações.
+11:45:57 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:45:57 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FPXFBL13): descontosAinanas/184023
+11:45:57 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184024 (ASIN=B0FTFTDTGR, modelo=gemini-3.5-flash-lite)...
+11:46:01 | INFO | Pesquisa web [tinysearch] 'Quadro LEGO Editions Lionel Messi Celebração maquete 3D de 1427 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [241 hoje, 8577 mês]
+11:46:09 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (73.75 EUR vs mediana 179.99 EUR, -59%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:46:09 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B08LNYTHNK): descontosAinanas/184025
+11:46:10 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:46:10 | INFO | [Chollometro] A avaliar chollometro/91014 (ASIN=B08154YTP5, modelo=gemini-3.5-flash-lite)...
+11:46:13 | INFO | Pesquisa web [tinysearch] 'UN Difusor Air Wick Essential Mist lavanda preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [242 hoje, 8578 mês]
+11:46:19 | WARNING | API Gemini indisponível (503 em 0.9s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+11:46:29 | INFO | [Chollometro] Candidato aprovado no crivo Python (8.23 EUR vs mediana 11.54 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:46:34 | INFO | Pesquisa reviews [tinysearch] 'LEGO Editions Lionel Messi Celebração 43018 review pros cons problemas' -> 1 resultado(s) [243 hoje, 8579 mês]
+11:46:36 | INFO | Pesquisa reviews [tinysearch] 'Air Wick Difusor Essential Mist Lavanda review pros cons problemas' -> 10 resultado(s) [244 hoje, 8580 mês]
+11:46:36 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+11:46:36 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:46:38 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+11:46:38 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:47:21 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+11:47:21 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:47:33 | INFO | Amazon EU [B0FTFTDTGR]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 73.75 € [176/900 hoje, 3761 mês]
+11:47:36 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (1/16 hoje)): LEGO Editions Lionel Messi Celebração 43018 (1427 peças) (-59% / 106.24 EUR)
+11:47:36 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (alta): Air Wick Difusor Essential Mist Lavanda (1 un. com recarrega de 20 ml) — Apesar do código de desconto, o valor de 8,23€ resulta num desconto real de 29% face à média de 90 dias (11,54€), não atingindo o patamar mínimo de 35% para ser imperdível.
