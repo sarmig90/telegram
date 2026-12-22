@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306237",
-    "descontosAinanas/183559",
-    "chollometro/90934",
-    "portugalgeek/306238",
     "descontosAinanas/183560",
     "descontosAinanas/183561",
     "portugalgeek/306239",
@@ -2005,7 +2001,11 @@
     "descontosAinanas/184148",
     "descontosAinanas/184149",
     "descontosAinanas/184150",
-    "descontosAinanas/184151"
+    "descontosAinanas/184151",
+    "descontosAinanas/184152",
+    "descontosAinanas/184153",
+    "descontosAinanas/184154",
+    "descontosAinanas/184155"
   ],
   "alerted_items": {
     "asin:B0BZSBKG25": {
@@ -4300,6 +4300,14 @@
     "asin:B00WWPEJNU": {
       "ts": 1797976896,
       "price": 15.12
+    },
+    "asin:B0FKT15NZ1": {
+      "ts": 1797977472,
+      "price": 131.12
+    },
+    "asin:B0F2FPSR1H": {
+      "ts": 1797977540,
+      "price": 18.98
     }
   },
   "evaluated_fingerprints": [
@@ -13154,6 +13162,50 @@
       "ts": 1797976896.3079548,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184151"
+    },
+    {
+      "tokens": [
+        "cafeteira",
+        "expresso",
+        "cecotec",
+        "power",
+        "espresso",
+        "20",
+        "grind",
+        "1350w",
+        "bares",
+        "moinho",
+        "150g"
+      ],
+      "codes": [
+        "1350w",
+        "150g"
+      ],
+      "strong_codes": [],
+      "price": 131.12,
+      "ts": 1797977472.8767357,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184153"
+    },
+    {
+      "tokens": [
+        "cama",
+        "cao",
+        "nobleza",
+        "suporte",
+        "firme",
+        "superficie",
+        "macia",
+        "base",
+        "antiderrapante",
+        "facil"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 18.98,
+      "ts": 1797977540.1410992,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184154"
     }
   ],
   "pending_verify": {},
@@ -15244,7 +15296,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 715
+      "2026-12-22": 717
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15272,7 +15324,7 @@
       "2026-12-19": 226,
       "2026-12-20": 196,
       "2026-12-21": 131,
-      "2026-12-22": 116
+      "2026-12-22": 118
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -26046,37 +26098,25 @@
         "p": 15.12,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FKT15NZ1": [
+      {
+        "ts": 1797977472,
+        "p": 131.12,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0F2FPSR1H": [
+      {
+        "ts": 1797977540,
+        "p": 18.98,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797972844,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306710",
-      "produto": "Lionelo Sammy Bicicleta de Equilíbrio 4 Rodas LED (Amarelo Girafa, 1 unidade)",
-      "promo": 28.36,
-      "market": 39.99,
-      "disc": 29,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço de 28,36 EUR confirmado no texto. Desconto real de 29% face a 39,99 EUR em dois retalhistas independentes; acima de 20% com fontes válidas, relação quali…",
-      "url": "https://portugalgeek.com/upKXOT"
-    },
-    {
-      "ts": 1797972864,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306711",
-      "produto": "STAEDTLER Textsurfer Classic 364, Pack 20 unidades",
-      "promo": 14.13,
-      "market": 10.71,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 14,13 EUR é superior ao preço de mercado independente de 10,71 EUR para 20 unidades, pelo que não há desconto real face ao mercado; no e…",
-      "url": "https://portugalgeek.com/vKZWoB"
-    },
     {
       "ts": 1797972864,
       "channel": "PortugalGeek",
@@ -26245,6 +26285,32 @@
       "stage": "2.ª auditoria",
       "reason": "Mediana real de 23,77 EUR dá apenas ~32% de desconto, abaixo do limiar de 35%, e sem mínimo histórico comprovado. Além disso, é marca genérica sem fontes indep…",
       "url": "https://www.amazon.es/dp/B0FDWBRQH4"
+    },
+    {
+      "ts": 1797977494,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184153",
+      "produto": "Cecotec Power Espresso 20 Grind, 1 unidade",
+      "promo": 131.12,
+      "market": 132.5,
+      "disc": 1,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional é praticamente idêntico ao praticado habitualmente no mercado português, não representando um desconto real face à concorrência. [Bloqueado…",
+      "url": "https://www.amazon.es/dp/B0FKT15NZ1"
+    },
+    {
+      "ts": 1797977540,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184154",
+      "produto": "Cama para cão Nobleza (modelo genérico de peluche/antiderrapante)",
+      "promo": 18.98,
+      "market": 20.01,
+      "disc": 5,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 18,98€ está alinhado com o mercado, sendo inclusive superior ao preço encontrado na Dibbs (18,12€), não representando uma oportunidade i…",
+      "url": "https://www.amazon.es/dp/B0F2FPSR1H"
     }
   ],
   "stage1_usage": {
@@ -26640,14 +26706,16 @@
       1797975107.8532145,
       1797976545.791851,
       1797976570.788114,
-      1797976896.307913
+      1797976896.307913,
+      1797977472.8767,
+      1797977540.1410606
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797976555,
+      "ts": 1797977502,
       "reason": "erro 432"
     }
   },
@@ -26737,8 +26805,8 @@
         "published": 9
       },
       "2026-12-22": {
-        "seen": 199,
-        "evaluated": 77,
+        "seen": 203,
+        "evaluated": 79,
         "published": 11,
         "super_published": 3
       }
@@ -26832,10 +26900,10 @@
       "e2_rejected": 110,
       "e2_batches": 118,
       "e2_batches_vision": 27,
-      "rej_low_disc": 172,
+      "rej_low_disc": 174,
       "rej_no_sources": 156,
       "rej_low_qual": 6,
-      "rej_dup": 190,
+      "rej_dup": 192,
       "rej_local": 31,
       "amz_eu_checked": 60,
       "amz_eu_cheaper": 3,
