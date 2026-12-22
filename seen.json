@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289832",
-    "bilbiamtengarsada/289833",
     "bilbiamtengarsada/289834",
     "bilbiamtengarsada/289835",
     "bilbiamtengarsada/289836",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/290601",
     "bilbiamtengarsada/290602",
     "descontosAinanas/184043",
-    "chollometro/91017"
+    "chollometro/91017",
+    "bilbiamtengarsada/290603",
+    "descontosAinanas/184044"
   ],
   "alerted_items": {
     "asin:B0H7K5SHSB": {
@@ -2355,6 +2355,10 @@
     "url:portugalgeek.com/6hc1UQ": {
       "ts": 1797942289,
       "price": 6.37
+    },
+    "asin:B082BQGL8Y": {
+      "ts": 1797943885,
+      "price": 11.09
     }
   },
   "evaluated_items": {
@@ -2385,9 +2389,6 @@
     "asin:B0H4VW14WS": {
       "ts": 1797876703,
       "price": 11.58
-    },
-    "asin:B0F4K4RCJK": {
-      "ts": 1797857145
     },
     "asin:B0F4K9JW6Q": {
       "ts": 1797857446
@@ -4131,6 +4132,14 @@
     "asin:B0BPYTWFHL": {
       "ts": 1797943272,
       "price": 60.89
+    },
+    "asin:B0FCMWQ4VC": {
+      "ts": 1797943727,
+      "price": 1.95
+    },
+    "asin:B082BQGL8Y": {
+      "ts": 1797943740,
+      "price": 11.09
     }
   },
   "evaluated_fingerprints": [
@@ -12501,6 +12510,44 @@
       "ts": 1797943272.8461502,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184043"
+    },
+    {
+      "tokens": [
+        "mistura",
+        "frutos",
+        "secos",
+        "passas",
+        "embalagem",
+        "200"
+      ],
+      "codes": [
+        "200"
+      ],
+      "strong_codes": [],
+      "price": 1.95,
+      "ts": 1797943727.2984617,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290603"
+    },
+    {
+      "tokens": [
+        "gel",
+        "maquina",
+        "lavar",
+        "loica",
+        "finish",
+        "power",
+        "pack",
+        "120"
+      ],
+      "codes": [
+        "120"
+      ],
+      "strong_codes": [],
+      "price": 11.09,
+      "ts": 1797943740.769421,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184044"
     }
   ],
   "pending_verify": {},
@@ -12523,7 +12570,8 @@
     "groq:openai/gpt-oss-120b": [],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
-      1797930570.8067024
+      1797930570.8067024,
+      1797943880.075389
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -14375,6 +14423,25 @@
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/306654",
       "produto": "JBL Tune 110 Auriculares intra-auriculares com microfone, Preto, 1 unidade"
+    },
+    {
+      "tokens": [
+        "finish",
+        "power",
+        "gel",
+        "pack",
+        "120",
+        "doses"
+      ],
+      "codes": [
+        "120"
+      ],
+      "strong_codes": [],
+      "price": 11.09,
+      "ts": 1797943885.54524,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184044",
+      "produto": "Finish Power Gel 0% Pack de 2 (120 doses)"
     }
   ],
   "tg_update_offset": 162590778,
@@ -14417,7 +14484,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 294
+      "2026-12-22": 298
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25193,24 +25260,25 @@
         "p": 60.89,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FCMWQ4VC": [
+      {
+        "ts": 1797943727,
+        "p": 1.95,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B082BQGL8Y": [
+      {
+        "ts": 1797943740,
+        "p": 11.09,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797942118,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306658",
-      "produto": "Bayer, Supradyn Energy 60 comprimidos",
-      "promo": 14.0,
-      "market": 28.0,
-      "disc": 50,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta de 14,00€ para a embalagem de 60 comprimidos apresenta um bom desconto face ao PVP, mas não existem preços de referência suficientes em farmácias port…",
-      "url": "https://portugalgeek.com/EH2dBg"
-    },
     {
       "ts": 1797942140,
       "channel": "PortugalGeek",
@@ -25392,6 +25460,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 60,89€ apresenta um desconto real de apenas 6% face ao valor praticado no site oficial e retalhistas nacionais (64,90€), ficando longe d…",
       "url": "https://www.amazon.es/dp/B0BPYTWFHL"
+    },
+    {
+      "ts": 1797943882,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290603",
+      "produto": "Amazon by Amazon, Mistura de Frutos Secos e Passas, 200 g",
+      "promo": 1.95,
+      "market": 2.84,
+      "disc": 31,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por ser marca própria da Amazon (by Amazon) com apenas 1 retalhista independente válido na evidência (meditts.com), não cumprindo o requisito de >= 2…",
+      "url": "https://www.amazon.es/dp/B0FCMWQ4VC"
     }
   ],
   "stage1_usage": {
@@ -25544,7 +25625,9 @@
       1797942746.2072463,
       1797942958.7160408,
       1797943257.7263649,
-      1797943272.8461092
+      1797943272.8461092,
+      1797943727.2984254,
+      1797943740.7693806
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25599,8 +25682,8 @@
         "published": 92
       },
       "2026-12-22": {
-        "seen": 106,
-        "evaluated": 96,
+        "seen": 107,
+        "evaluated": 97,
         "published": 27,
         "super_published": 8
       }
@@ -25642,9 +25725,9 @@
         "published": 9
       },
       "2026-12-22": {
-        "seen": 92,
-        "evaluated": 28,
-        "published": 2,
+        "seen": 93,
+        "evaluated": 29,
+        "published": 3,
         "super_published": 1
       }
     },
@@ -25731,14 +25814,14 @@
   "last_daily_status_date": "2026-12-21",
   "daily_metrics": {
     "2026-12-22": {
-      "e1_candidates": 80,
-      "e2_audited": 80,
-      "e2_approved": 38,
-      "e2_rejected": 42,
-      "e2_batches": 47,
+      "e1_candidates": 82,
+      "e2_audited": 82,
+      "e2_approved": 39,
+      "e2_rejected": 43,
+      "e2_batches": 48,
       "e2_batches_vision": 21,
       "rej_low_disc": 91,
-      "rej_no_sources": 56,
+      "rej_no_sources": 57,
       "rej_low_qual": 4,
       "rej_dup": 93,
       "rej_local": 14,
@@ -25746,10 +25829,10 @@
       "amz_eu_cheaper": 1,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
-          "429": 20
+          "429": 21
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "5xx": 19
+          "5xx": 20
         },
         "gemini-3.1-flash-lite": {
           "5xx": 2
@@ -25764,19 +25847,19 @@
           "5xx": 9
         },
         "gemini-4-hydrogen": {
-          "5xx": 10
+          "5xx": 11
         },
         "gemini-3.8-flash": {
-          "5xx": 10
+          "5xx": 11
         },
         "gemini-3.6-flash": {
-          "5xx": 9
+          "5xx": 10
         },
         "gemini-3.5-flash-lite": {
           "5xx": 1
         },
         "nvidia:qwen/qwen4-35b-a3b": {
-          "to": 2
+          "to": 3
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 1
