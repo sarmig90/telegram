@@ -1,3 +1,4 @@
+import base64
 import html
 import json
 import logging
@@ -1622,6 +1623,7 @@ def classify_rejection_reason(verdict: dict | None) -> str:
         tok in just_norm
         for tok in (
             "mediana real",
+            "teto media 90d",
             "abaixo do limiar",
             "em linha com o mercado",
             "preco normal",
@@ -2078,6 +2080,49 @@ def is_nvidia_model(model_name: str) -> bool:
 
 def is_openrouter_model(model_name: str) -> bool:
     return get_external_llm_provider(model_name) == "openrouter"
+
+
+EXTERNAL_VISION_MODEL_RE = re.compile(
+    r"(?:[-_/]vl(?:[-_/\d]|$)|vision|pixtral|llava|internvl|gpt-4o|"
+    r"llama-4-(?:scout|maverick)|qwen[\d.]*-vl|nemotron[^/]*-vl)",
+    re.IGNORECASE,
+)
+MEDIA_90D_TEXT_RE = re.compile(
+    r"(?:media\s*(?:de\s*)?(?:90|30|60|180)\s*(?:d|dias?)|preco\s+medio|precio\s+medio|"
+    r"keepa|camelcamelcamel|historico\s+de\s+pre)",
+    re.IGNORECASE,
+)
+
+
+def is_external_vision_model(model_name: str, cfg: dict | None = None) -> bool:
+    if not is_external_llm_model(model_name):
+        return False
+    raw_list = (cfg or {}).get("external_vision_models")
+    if isinstance(raw_list, list):
+        norm_target = str(model_name or "").strip().lower()
+        if any(str(x).strip().lower() == norm_target for x in raw_list):
+            return True
+    raw_model = strip_external_llm_prefix(model_name)
+    return bool(EXTERNAL_VISION_MODEL_RE.search(raw_model))
+
+
+def _detect_image_mime(img_bytes: bytes) -> str:
+    if img_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if img_bytes.startswith(b"RIFF") and img_bytes[8:12] == b"WEBP":
+        return "image/webp"
+    if img_bytes.startswith(b"GIF8"):
+        return "image/gif"
+    return "image/jpeg"
+
+
+def _extract_valid_media_90d(raw_val, promo_eur: float = 0.0) -> float:
+    val = round(to_float(raw_val, 0.0), 2)
+    if not (0 < val < 50000):
+        return 0.0
+    if promo_eur > 0 and val < promo_eur * 0.50:
+        return 0.0
+    return val
 
 
 def strip_groq_prefix(model_name: str) -> str:
@@ -4210,6 +4255,10 @@ def try_rescue_with_amazon_eu(
         return False, None, False
 
     median_market = round(statistics.median(by_store.values()), 2)
+    if cfg.get("media_90d_cap_enabled", True):
+        m90_res = _extract_valid_media_90d(verdict.get("media_90d_eur"), s1_promo)
+        if m90_res > 0 and m90_res < median_market:
+            median_market = m90_res
     if median_market < min_price:
         return False, None, False
 
@@ -6692,13 +6741,25 @@ def apply_median_gate(
         return False
 
     median_market = round(statistics.median(by_store.values()), 2)
-    verdict["preco_mercado_habitual_eur"] = median_market
-    verdict["mediana_fontes"] = [f"{k}: {v:.2f} EUR" for k, v in by_store.items()]
     promo = to_float(verdict.get("preco_promo_eur"))
     max_price = to_float(cfg.get("max_price_eur", 1500))
-    if promo > 0 and median_market > promo:
-        verdict["poupanca_eur"] = round(median_market - promo, 2)
-        verdict["desconto_real_pct"] = round(((median_market - promo) / median_market) * 100)
+    media_90d = _extract_valid_media_90d(verdict.get("media_90d_eur"), promo)
+    effective_market = median_market
+    capped_by_90d = False
+    if cfg.get("media_90d_cap_enabled", True) and media_90d > 0 and media_90d < median_market:
+        effective_market = media_90d
+        capped_by_90d = True
+        verdict["media_90d_eur"] = media_90d
+        verdict["media_90d_cap_applied"] = True
+        verdict["mediana_lojas_eur"] = median_market
+    else:
+        verdict.pop("media_90d_cap_applied", None)
+
+    verdict["preco_mercado_habitual_eur"] = effective_market
+    verdict["mediana_fontes"] = [f"{k}: {v:.2f} EUR" for k, v in by_store.items()]
+    if promo > 0 and effective_market > promo:
+        verdict["poupanca_eur"] = round(effective_market - promo, 2)
+        verdict["desconto_real_pct"] = round(((effective_market - promo) / effective_market) * 100)
     else:
         verdict["poupanca_eur"] = 0.0
         verdict["desconto_real_pct"] = 0
@@ -6706,14 +6767,16 @@ def apply_median_gate(
     def _median_block_reason() -> str:
         if promo > max_price:
             return f"[Bloqueado Python: preço {promo:.2f} EUR acima do máximo {max_price:.0f} EUR]"
-        disc = round(((median_market - promo) / median_market) * 100) if median_market > 0 else 0
+        disc = round(((effective_market - promo) / effective_market) * 100) if effective_market > 0 else 0
         disc_txt = f"-{disc}%" if disc >= 0 else f"+{abs(disc)}%"
+        if capped_by_90d:
+            return f"[Bloqueado Python: teto média 90d {media_90d:.2f} EUR (lojas {median_market:.2f} EUR) -> {disc_txt}]"
         return f"[Bloqueado Python: mediana real {median_market:.2f} EUR -> {disc_txt}]"
 
     if not originally_imperdivel:
         probe = dict(verdict)
         probe["imperdivel"] = True
-        probe["preco_mercado_habitual_eur"] = median_market
+        probe["preco_mercado_habitual_eur"] = effective_market
         if not should_notify(probe, cfg):
             verdict["imperdivel"] = False
             just = str(verdict.get("justificacao", "")).strip()
@@ -6812,16 +6875,41 @@ def apply_stage2_median_gate(
         return False
 
     median_market = round(statistics.median(by_store.values()), 2)
-    audited["preco_mercado_habitual_eur"] = median_market
+    promo = to_float(audited.get("preco_promo_eur"), 0.0)
+    max_price = to_float(cfg.get("max_price_eur", 1500))
+
+    s2_used_vision = bool(audited.pop("_stage2_used_vision", False))
+    s2_has_m90_key = "media_90d_eur" in audited and audited.get("media_90d_eur") is not None
+    s2_m90 = _extract_valid_media_90d(audited.get("media_90d_eur"), promo)
+    s1_m90 = _extract_valid_media_90d((cand.get("stage1_verdict") or {}).get("media_90d_eur"), promo)
+    if s2_m90 > 0:
+        media_90d = s2_m90
+    elif s2_used_vision and s2_has_m90_key:
+        media_90d = 0.0
+    else:
+        media_90d = s1_m90
+
+    effective_market = median_market
+    capped_by_90d = False
+    if cfg.get("media_90d_cap_enabled", True) and media_90d > 0 and media_90d < median_market:
+        effective_market = media_90d
+        capped_by_90d = True
+        audited["media_90d_eur"] = media_90d
+        audited["media_90d_cap_applied"] = True
+        audited["mediana_lojas_eur"] = median_market
+    else:
+        audited.pop("media_90d_cap_applied", None)
+
+    audited["preco_mercado_habitual_eur"] = effective_market
     audited["mediana_fontes"] = [f"{k}: {v:.2f} EUR" for k, v in by_store.items()]
     if not str(audited.get("fontes") or "").strip():
         audited["fontes"] = "; ".join(audited["mediana_fontes"])
+    if capped_by_90d and "90d" not in normalize_text(str(audited.get("fontes") or "")) and "90 dias" not in normalize_text(str(audited.get("fontes") or "")):
+        audited["fontes"] = f"{str(audited.get('fontes') or '').strip()} (teto média 90d: {media_90d:.2f} €)".strip()
 
-    promo = to_float(audited.get("preco_promo_eur"), 0.0)
-    max_price = to_float(cfg.get("max_price_eur", 1500))
-    if promo > 0 and median_market > promo:
-        audited["poupanca_eur"] = round(median_market - promo, 2)
-        audited["desconto_real_pct"] = round(((median_market - promo) / median_market) * 100)
+    if promo > 0 and effective_market > promo:
+        audited["poupanca_eur"] = round(effective_market - promo, 2)
+        audited["desconto_real_pct"] = round(((effective_market - promo) / effective_market) * 100)
     else:
         audited["poupanca_eur"] = 0.0
         audited["desconto_real_pct"] = 0
@@ -6832,9 +6920,12 @@ def apply_stage2_median_gate(
         if promo > max_price:
             reason = f"[Bloqueado Python (2.ª auditoria): preço {promo:.2f} EUR acima do máximo {max_price:.0f} EUR]"
         else:
-            disc = round(((median_market - promo) / median_market) * 100) if median_market > 0 else 0
+            disc = round(((effective_market - promo) / effective_market) * 100) if effective_market > 0 else 0
             disc_txt = f"-{disc}%" if disc >= 0 else f"+{abs(disc)}%"
-            reason = f"[Bloqueado Python (2.ª auditoria): mediana real {median_market:.2f} EUR -> {disc_txt}]"
+            if capped_by_90d:
+                reason = f"[Bloqueado Python (2.ª auditoria): teto média 90d {media_90d:.2f} EUR (lojas {median_market:.2f} EUR) -> {disc_txt}]"
+            else:
+                reason = f"[Bloqueado Python (2.ª auditoria): mediana real {median_market:.2f} EUR -> {disc_txt}]"
         if "[bloqueado python" not in just.lower():
             audited["justificacao"] = f"{just} {reason}".strip()
         return False
@@ -6947,7 +7038,8 @@ Protocolo obrigatório de auditoria:
 2. Validação da marca e dos preços externos (`precos_mercado_encontrados`):
 {brand_rule}
    - É PROIBIDO usar o PVPR/PVP/preço riscado do post, blogs/agregadores de promoções (Portugal Geek, Dezcontos, Chollometro, Ainanas, Boacena, Cupões Tá Fixe / sites de cupões) ou sites de reviews (DECO Proteste) como referência de mercado.
-   - Se a imagem ou o texto do post mostrar uma "Média 90 dias" ou preço médio recente inferior às lojas externas, NUNCA a ignores para inflacionar o desconto (usa-a como teto máximo do preço habitual real, mas nunca como fonte única para aprovar sem evidência externa).
+   - Se a imagem ou o texto do post mostrar uma "Média 90 dias" ou preço médio recente (ex.: gráfico do canal/Keepa/Camel), extrai esse valor normalizado para a mesma quantidade total em `media_90d_eur` (ou `0.0` se não existir — NUNCA coloques o PVPR riscado neste campo). Se for inferior às lojas externas, usa-o como teto máximo do preço habitual real (mas nunca como fonte única para aprovar sem evidência externa).
+   - Se existir imagem anexada, resume em `notas_imagem` (1 frase curta e factual, máx. 160 car.) apenas detalhes visuais relevantes que complementem o texto (ex.: valor do gráfico de média 90 dias, quantidade/pack ou variante exata visível na foto); caso contrário deixa `""`.
    - REGRA AMAZON OBRIGATÓRIA: em ofertas da Amazon, é PROIBIDO usar o preço atual/base/habitual da própria Amazon (ex.: "Amazon.es") como referência em `precos_mercado_encontrados`. Se existirem >= {min_sources} retalhistas independentes válidos na evidência para o mesmo produto, aprova normalmente com base nesses retalhistas (NÃO exijas histórico Amazon nem reduzas `confianca` para `"baixa"` nesse caso). SÓ exijas histórico de preço verificado na evidência (CamelCamelCamel, Keepa, Savemoney ou Hagglezon) quando NÃO existirem retalhistas independentes suficientes — se faltarem ambos, define obrigatoriamente `confianca`: "baixa" e `imperdivel`: false.
    - Normalização obrigatória de quantidade: cada `preco_eur` em `precos_mercado_encontrados` TEM de corresponder exatamente à MESMA quantidade/volume total usada em `preco_promo_eur` (ex.: se a oferta obriga a comprar 2 unidades e a loja externa vende 1 unidade a 18 EUR, regista 36.0 EUR e indica "2x 18 EUR" em `fontes`).
    - Em consumíveis/perfumes/alimentação, valida o preço por unidade/litro/kg/dose face a formatos normais em Portugal.
@@ -6972,6 +7064,8 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
   ],
   "poupanca_eur": 0.0,
   "desconto_real_pct": 0,
+  "media_90d_eur": 0.0,
+  "notas_imagem": "",
   "condicoes": "Nenhuma",
   "fontes": "Lojas/comparadores verificados e respetivos preços (indicar se multiplicados para igualar quantidade)",
   "justificacao": "1 a 2 frases diretas e objetivas com os números encontrados."
@@ -6992,6 +7086,16 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
             verdict = parse_json_response((response.text or "").strip())
             if not verdict:
                 return {"imperdivel": False}, "ok"
+            s1_promo_v = to_float(verdict.get("preco_promo_eur"), 0.0)
+            if not image_bytes and not MEDIA_90D_TEXT_RE.search(normalize_text(post.get("text", ""))):
+                verdict["media_90d_eur"] = 0.0
+            else:
+                verdict["media_90d_eur"] = _extract_valid_media_90d(verdict.get("media_90d_eur"), s1_promo_v)
+            if not image_bytes:
+                verdict["notas_imagem"] = ""
+            else:
+                raw_img_note = " ".join(str(verdict.get("notas_imagem") or "").split()).strip()
+                verdict["notas_imagem"] = truncate_utf16(raw_img_note, 160)
             return verdict, "ok"
         except genai_errors.APIError as exc:
             elapsed = time.monotonic() - call_start
@@ -7268,6 +7372,8 @@ def _call_openai_compat_verifier_text(
     state: dict | None = None,
     cfg: dict | None = None,
     deadline: float | None = None,
+    images: list[tuple[str, bytes]] | None = None,
+    vision_meta: dict | None = None,
 ) -> tuple[str, str, str]:
     prov = get_external_llm_provider(verifier_model)
     if not prov or prov not in EXTERNAL_LLM_PROVIDERS:
@@ -7295,20 +7401,40 @@ def _call_openai_compat_verifier_text(
         headers["HTTP-Referer"] = "https://github.com/monitor-ofertas"
         headers["X-Title"] = "Monitor Ofertas"
 
-    base_payload: dict = {
+    sys_msg = {
+        "role": "system",
+        "content": (
+            "Atuas como auditor de preços cético para Portugal. "
+            "Responde exclusivamente com JSON válido, sem markdown nem texto fora do JSON."
+        ),
+    }
+    valid_images = [
+        (pid, img_b)
+        for pid, img_b in (images or [])
+        if isinstance(img_b, (bytes, bytearray)) and 0 < len(img_b) <= 4 * 1024 * 1024
+    ]
+    used_vision = bool(valid_images)
+
+    text_base_payload: dict = {
         "model": raw_model,
-        "messages": [
-            {
-                "role": "system",
-                "content": (
-                    "Atuas como auditor de preços cético para Portugal. "
-                    "Responde exclusivamente com JSON válido, sem markdown nem texto fora do JSON."
-                ),
-            },
-            {"role": "user", "content": prompt},
-        ],
+        "messages": [sys_msg, {"role": "user", "content": prompt}],
         "temperature": 0.1,
     }
+    if used_vision:
+        mm_parts: list[dict] = [{"type": "text", "text": prompt}]
+        for pid, img_b in valid_images:
+            mime = _detect_image_mime(bytes(img_b))
+            b64_data = base64.b64encode(bytes(img_b)).decode("ascii")
+            mm_parts.append({"type": "text", "text": f"Imagem da publicação do candidato id='{pid}':"})
+            mm_parts.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64_data}"}})
+        base_payload: dict = {
+            "model": raw_model,
+            "messages": [sys_msg, {"role": "user", "content": mm_parts}],
+            "temperature": 0.1,
+        }
+    else:
+        base_payload = text_base_payload
+
     payload = dict(base_payload)
     payload["response_format"] = {"type": "json_object"}
     raw_low = raw_model.lower()
@@ -7326,11 +7452,19 @@ def _call_openai_compat_verifier_text(
     endpoint = meta["endpoint"]
 
     try:
-        log.info(
-            "A executar pedido via %s com %s...",
-            prov_label,
-            raw_model,
-        )
+        if used_vision:
+            log.info(
+                "A executar pedido via %s com %s (%d imagem(ns))...",
+                prov_label,
+                raw_model,
+                len(valid_images),
+            )
+        else:
+            log.info(
+                "A executar pedido via %s com %s...",
+                prov_label,
+                raw_model,
+            )
         status_code, resp_headers, resp_text = _post_json_with_wall_timeout(
             http,
             endpoint,
@@ -7338,26 +7472,75 @@ def _call_openai_compat_verifier_text(
             payload=payload,
             total_timeout_s=timeout_s,
         )
-        if status_code == 400:
-            retry_to = timeout_s
-            if deadline is not None:
-                rem_retry = deadline - time.monotonic()
-                if rem_retry < 8.0:
-                    return "", f"Limite de tempo da execução atingido ({verifier_model})", "time_budget"
-                retry_to = min(timeout_s, max(8.0, rem_retry - 2.0))
-            log.warning(
-                "%s devolveu 400 em %s (%s) — a repetir sem response_format/reasoning_effort.",
-                prov_label,
-                raw_model,
-                resp_text[:160],
+        if status_code in (400, 413, 422):
+            resp_low = resp_text.lower()
+            vision_err_tokens = (
+                "image",
+                "vision",
+                "multimodal",
+                "media",
+                "base64",
+                "too large",
+                "payload",
+                "content must be a string",
+                "expected string",
             )
-            status_code, resp_headers, resp_text = _post_json_with_wall_timeout(
-                http,
-                endpoint,
-                headers=headers,
-                payload=base_payload,
-                total_timeout_s=retry_to,
+            vision_rejected = used_vision and (
+                status_code in (413, 422) or any(tok in resp_low for tok in vision_err_tokens)
             )
+            if used_vision and not vision_rejected and status_code == 400:
+                retry_to = timeout_s
+                if deadline is not None:
+                    rem_retry = deadline - time.monotonic()
+                    if rem_retry < 8.0:
+                        return "", f"Limite de tempo da execução atingido ({verifier_model})", "time_budget"
+                    retry_to = min(timeout_s, max(8.0, rem_retry - 2.0))
+                log.warning(
+                    "%s devolveu 400 em %s (%s) — a repetir com imagem sem response_format/kwargs extra.",
+                    prov_label,
+                    raw_model,
+                    resp_text[:160],
+                )
+                status_code, resp_headers, resp_text = _post_json_with_wall_timeout(
+                    http,
+                    endpoint,
+                    headers=headers,
+                    payload=base_payload,
+                    total_timeout_s=retry_to,
+                )
+                if status_code in (400, 413, 422):
+                    vision_rejected = True
+
+            if vision_rejected or (not used_vision and status_code == 400):
+                retry_to = timeout_s
+                if deadline is not None:
+                    rem_retry = deadline - time.monotonic()
+                    if rem_retry < 8.0:
+                        return "", f"Limite de tempo da execução atingido ({verifier_model})", "time_budget"
+                    retry_to = min(timeout_s, max(8.0, rem_retry - 2.0))
+                if used_vision:
+                    log.warning(
+                        "%s rejeitou pedido multimodal (%d) em %s (%s) — a repetir apenas em texto.",
+                        prov_label,
+                        status_code,
+                        raw_model,
+                        resp_text[:160],
+                    )
+                    used_vision = False
+                else:
+                    log.warning(
+                        "%s devolveu 400 em %s (%s) — a repetir sem response_format/reasoning_effort.",
+                        prov_label,
+                        raw_model,
+                        resp_text[:160],
+                    )
+                status_code, resp_headers, resp_text = _post_json_with_wall_timeout(
+                    http,
+                    endpoint,
+                    headers=headers,
+                    payload=text_base_payload,
+                    total_timeout_s=retry_to,
+                )
 
         if status_code in (401, 403):
             log.warning(
@@ -7464,6 +7647,8 @@ def _call_openai_compat_verifier_text(
         if not content:
             log.warning("%s devolveu conteúdo vazio em %s — failover imediato.", prov_label, raw_model)
             return "", f"Conteúdo vazio ({verifier_model})", "invalid_output"
+        if isinstance(vision_meta, dict):
+            vision_meta["used_vision"] = used_vision
         return content, "", "ok"
     except Exception as exc:
         log.warning("Timeout/erro em %s (%s: %s) — failover imediato.", prov_label, raw_model, exc)
@@ -7521,6 +7706,16 @@ def verify_deals_batch_single(
                 "produto": s1.get("produto"),
                 "preco_promo_eur": s1.get("preco_promo_eur"),
                 "condicoes": s1.get("condicoes"),
+                **(
+                    {"media_90d_eur": _extract_valid_media_90d(s1.get("media_90d_eur"), to_float(s1.get("preco_promo_eur"), 0.0))}
+                    if _extract_valid_media_90d(s1.get("media_90d_eur"), to_float(s1.get("preco_promo_eur"), 0.0)) > 0
+                    else {}
+                ),
+                **(
+                    {"notas_imagem": truncate_utf16(str(s1.get("notas_imagem") or "").strip(), 160)}
+                    if str(s1.get("notas_imagem") or "").strip()
+                    else {}
+                ),
             },
             "evidencia_pesquisa": cand["compact_evidence"][:3800],
             "evidencia_reviews": str(cand.get("review_evidence") or "Sem reviews externas encontradas.")[:900],
@@ -7538,7 +7733,7 @@ Candidatos a auditar (JSON):
 {json.dumps(payload_items, ensure_ascii=False, indent=2)}
 
 Regras obrigatórias para CADA candidato (critério estritamente percentual, sem mínimo em euros):
-1. Preço promocional real e imagem: confirma `preco_promo_eur` em `texto_post` e nas imagens anexadas (quando existirem) para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). Se a imagem mostrar "Média 90 dias" inferior às lojas externas, usa-a como teto de ceticismo (nunca uses o PVPR riscado como referência). EXCEÇÃO AMAZON EU: se existir `amazon_eu_resgatada` no JSON do candidato, valida `preco_promo_eur` contra `est_total_eur` dessa oferta verificada noutra loja Amazon europeia (já com acerto IVA 23% e portes) em vez do preço de `texto_post`, mantendo essa condição explícita em `condicoes`. Nos restantes casos, assume envio gratuito em Amazon Prime e retalhistas PT; SÓ soma portes se o texto indicar explicitamente um custo de envio.
+1. Preço promocional real e imagem: confirma `preco_promo_eur` em `texto_post`, nas imagens anexadas (quando existirem) e em `etapa_1.notas_imagem` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). Se as imagens anexadas ou `etapa_1.media_90d_eur` mostrarem uma "Média 90 dias" inferior às lojas externas, regista esse valor normalizado em `media_90d_eur` (ou `0.0` se não houver gráfico/média ou se a imagem anexada desmentir a Etapa 1 — nunca uses PVPR riscado) e usa-o como teto máximo do preço habitual real. EXCEÇÃO AMAZON EU: se existir `amazon_eu_resgatada` no JSON do candidato, valida `preco_promo_eur` contra `est_total_eur` dessa oferta verificada noutra loja Amazon europeia (já com acerto IVA 23% e portes) em vez do preço de `texto_post`, mantendo essa condição explícita em `condicoes`. Nos restantes casos, assume envio gratuito em Amazon Prime e retalhistas PT; SÓ soma portes se o texto indicar explicitamente um custo de envio.
 2. Extração independente de `precos_mercado_encontrados` (obrigatório — o Python vai recalcular a mediana a partir desta lista): preenche `precos_mercado_encontrados` APENAS com preços reais efetivamente presentes em `evidencia_pesquisa` de RETALHISTAS ou COMPARADORES INDEPENDENTES para o MESMO produto/modelo/variante (REJEITA imediatamente referências de PVPR, blogs/agregadores de promoções como Portugal Geek, Dezcontos, Chollometro, Ainanas, Boacena, Cupões Tá Fixe ou sites de cupões, ou sites de reviews como DECO Proteste). Normaliza obrigatoriamente cada `preco_eur` para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se a oferta é para 2 unidades e a loja vende 1 unidade a 18 EUR, regista 36.0 EUR e indica "2x 18 EUR" em `fontes`; rejeita se a evidência for de versão superior, variante diferente ou outra marca). Nunca incluas o preço promocional da oferta nesta lista.
 3. REGRA AMAZON E MARCAS: se `oferta_amazon` for true, é PROIBIDO incluir o preço atual/base da própria Amazon (ex.: "Amazon.es") em `precos_mercado_encontrados` ou aprovar usando apenas a Amazon como referência. Contudo, se existirem >= {min_mkt_sources} retalhistas independentes válidos na `evidencia_pesquisa` para o mesmo produto/modelo, o histórico de preço Amazon é DISPENSÁVEL — NÃO reduzas `confianca` para `"baixa"` pela ausência de CamelCamelCamel/Keepa. SÓ exijas histórico de preço verificado na evidência (`historico_amazon_na_evidencia: true`) quando não existirem retalhistas independentes suficientes; se faltarem ambos, rejeita com `confianca: "baixa"`. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= {min_mkt_sources} fontes independentes fiáveis; se `sinal_forte` for true, exige máximo ceticismo contra PVPR inflacionado, cupões falsos ou preços normais de mercado. Nota: `historico_canais_90d` serve apenas como contexto de recorrência promocional nos canais (NUNCA o uses como preço habitual de mercado nem em substituição de retalhistas independentes ou histórico Amazon).
 4. Relação qualidade/preço (objetiva, sem preferências pessoais — não rejeites por ser nicho ou produto infantil): avalia a marca e o modelo ao `preco_promo_eur` final com base em `evidencia_reviews` e conhecimento técnico verificado, segundo 4 critérios:
@@ -7568,6 +7763,7 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
       "produto": "Marca, modelo exato e quantidade total",
       "preco_promo_eur": 0.0,
       "preco_mercado_habitual_eur": 0.0,
+      "media_90d_eur": 0.0,
       "precos_mercado_encontrados": [
         {{"loja": "Nome da loja ou comparador", "preco_eur": 0.0}}
       ],
@@ -7581,8 +7777,31 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
 }}"""
 
     if is_external_llm_model(verifier_model):
+        ext_images: list[tuple[str, bytes]] = []
+        if is_external_vision_model(verifier_model, cfg):
+            for cand in batch:
+                pid = str((cand.get("post") or {}).get("id") or "").strip()
+                img_bytes = image_cache.get(pid) if isinstance(image_cache, dict) and pid else None
+                if img_bytes is None:
+                    img_url = (cand.get("post") or {}).get("image_url")
+                    if img_url:
+                        img_bytes = fetch_image_bytes(http, img_url)
+                        if img_bytes and isinstance(image_cache, dict) and pid:
+                            image_cache[pid] = img_bytes
+                if img_bytes:
+                    ext_images.append((pid, img_bytes))
+
+        v_meta: dict = {"used_vision": False}
         raw_text, ext_status, ext_err = _call_openai_compat_verifier_text(
-            http, prompt, verifier_model, raw_thinking, state=state, cfg=cfg, deadline=deadline
+            http,
+            prompt,
+            verifier_model,
+            raw_thinking,
+            state=state,
+            cfg=cfg,
+            deadline=deadline,
+            images=ext_images,
+            vision_meta=v_meta,
         )
         if ext_err != "ok":
             return {}, ext_status, ext_err
@@ -7595,6 +7814,7 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
                 items = [parsed]
             else:
                 return {}, f"Sem lista 'avaliacoes' ({verifier_model})", "invalid_output"
+        used_ext_vision = bool(v_meta.get("used_vision"))
         results_by_id: dict[str, dict] = {}
         for item in items:
             if not isinstance(item, dict):
@@ -7603,11 +7823,14 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
             if not item_id and len(batch) == 1:
                 item_id = batch[0]["post"]["id"]
             if item_id:
+                item["_stage2_used_vision"] = used_ext_vision
                 results_by_id[item_id] = item
         if not results_by_id:
             return {}, f"Sem avaliações mapeáveis ({verifier_model})", "invalid_output"
         if track_metrics:
             increment_daily_metric(state, "e2_batches", cfg=cfg)
+            if used_ext_vision:
+                increment_daily_metric(state, "e2_batches_vision", cfg=cfg)
         return results_by_id, f"Validado em lote por {verifier_model}", "ok"
 
     contents: list = [prompt]
@@ -7676,6 +7899,7 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
             if not item_id and len(batch) == 1:
                 item_id = batch[0]["post"]["id"]
             if item_id:
+                item["_stage2_used_vision"] = used_vision
                 results_by_id[item_id] = item
 
         if not results_by_id:
