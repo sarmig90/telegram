@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306129",
     "portugalgeek/306130",
     "portugalgeek/306131",
     "descontosAinanas/183515",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/290668",
     "bilbiamtengarsada/290669",
     "portugalgeek/306689",
-    "bilbiamtengarsada/290670"
+    "bilbiamtengarsada/290670",
+    "bilbiamtengarsada/290671"
   ],
   "alerted_items": {
     "asin:B0H7K5SHSB": {
@@ -2347,6 +2347,10 @@
     "url:portugalgeek.com/9URKwh": {
       "ts": 1797956073,
       "price": 20.21
+    },
+    "asin:B00N8XTX1S": {
+      "ts": 1797956514,
+      "price": 4.22
     }
   },
   "evaluated_items": {
@@ -4188,6 +4192,10 @@
     "asin:B0D9QDKM59": {
       "ts": 1797956017,
       "price": 36.58
+    },
+    "asin:B00N8XTX1S": {
+      "ts": 1797956460,
+      "price": 4.22
     }
   },
   "evaluated_fingerprints": [
@@ -12776,6 +12784,28 @@
       "ts": 1797956017.6046677,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290670"
+    },
+    {
+      "tokens": [
+        "metylan",
+        "1697386",
+        "removedor",
+        "papel",
+        "parede",
+        "500",
+        "ml"
+      ],
+      "codes": [
+        "1697386",
+        "500"
+      ],
+      "strong_codes": [
+        "1697386"
+      ],
+      "price": 4.22,
+      "ts": 1797956460.7410648,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290671"
     }
   ],
   "pending_verify": {},
@@ -12820,7 +12850,8 @@
       1797953280.1214635,
       1797955032.8916233,
       1797955527.8908453,
-      1797956066.8264565
+      1797956066.8264565,
+      1797956512.2237377
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -14627,6 +14658,26 @@
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/306683",
       "produto": "Microids, Totally Spies Cyber Mission para Nintendo Switch (1 unidade)"
+    },
+    {
+      "tokens": [
+        "metylan",
+        "defix",
+        "removedor",
+        "papel",
+        "parede",
+        "500",
+        "ml"
+      ],
+      "codes": [
+        "500"
+      ],
+      "strong_codes": [],
+      "price": 4.22,
+      "ts": 1797956514.6077244,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290671",
+      "produto": "Metylan Defix Removedor de Papel de Parede, 500 ml"
     }
   ],
   "tg_update_offset": 162590780,
@@ -14669,7 +14720,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 459
+      "2026-12-22": 461
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25441,6 +25492,13 @@
         "p": 36.58,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B00N8XTX1S": [
+      {
+        "ts": 1797956460,
+        "p": 4.22,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -25889,7 +25947,8 @@
       1797955729.5283697,
       1797955747.8614426,
       1797955764.0312407,
-      1797956017.6046252
+      1797956017.6046252,
+      1797956460.7410262
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25944,9 +26003,9 @@
         "published": 92
       },
       "2026-12-22": {
-        "seen": 174,
-        "evaluated": 146,
-        "published": 35,
+        "seen": 175,
+        "evaluated": 147,
+        "published": 36,
         "super_published": 11
       }
     },
@@ -26076,11 +26135,11 @@
   "last_daily_status_date": "2026-12-21",
   "daily_metrics": {
     "2026-12-22": {
-      "e1_candidates": 126,
-      "e2_audited": 123,
-      "e2_approved": 55,
+      "e1_candidates": 127,
+      "e2_audited": 124,
+      "e2_approved": 56,
       "e2_rejected": 68,
-      "e2_batches": 71,
+      "e2_batches": 72,
       "e2_batches_vision": 27,
       "rej_low_disc": 122,
       "rej_no_sources": 100,
@@ -26091,10 +26150,10 @@
       "amz_eu_cheaper": 1,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
-          "429": 39
+          "429": 40
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "5xx": 38
+          "5xx": 39
         },
         "gemini-3.1-flash-lite": {
           "5xx": 2
@@ -26125,7 +26184,7 @@
           "5xx": 1
         },
         "nvidia:qwen/qwen4-35b-a3b": {
-          "to": 18
+          "to": 19
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 3
