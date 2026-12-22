@@ -3268,3 +3268,36 @@
 13:37:37 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
 13:37:37 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 13:37:39 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): NVXNMSD | Tiras de silicone para cicatrizes, 4 x 152 cm — A pesquisa de mercado não identificou o produto exato (NVXNMSD 4x152cm) em retalhistas independentes, apenas marcas diferentes ou variantes não confirmadas. Sem referência de preço de mercado válida, é impossível validar o desconto de 44% alegado face à média de 13,21€, pelo que se rejeita por falta de evidência factual.
+
+===== RUN 2026-12-22 13:40:48 WET (#51072075628) =====
+13:40:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:40:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290616 (ASIN=B0DPKTBL6S, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:40:51 | INFO | Pesquisa web [tinysearch] 'Reebok Event Sapatilhas casuais para homem preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [338 hoje, 8674 mês]
+13:40:51 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+13:40:51 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+13:40:54 | WARNING | Erro na pesquisa ddgs (Reebok Event Sapatilhas casuais para homem preço Portugal Espanha): No results found.
+13:40:54 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+13:40:57 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (30.49 EUR vs mediana 50.82 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:40:58 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:40:58 | INFO | [PortugalGeek] Sem novas publicações.
+13:40:58 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:40:58 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:40:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:40:59 | INFO | [Chollometro] Sem novas publicações.
+13:41:01 | INFO | Reforço 2.ª auditoria [tinysearch] 'Reebok Event Sapatilhas casuais para homem 1 par preço Portugal Espanha' -> 3 resultado(s) (2 com preço, 2 indep., 0 hist.) [339 hoje, 8675 mês]
+13:41:04 | INFO | Pesquisa reviews [tinysearch] 'Reebok Prime Event Sapatilhas casuais para homem (1 review pros cons problemas' -> 7 resultado(s) [340 hoje, 8676 mês]
+13:41:04 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+13:41:04 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+13:41:04 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+13:41:04 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+13:41:05 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+13:41:05 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+13:41:50 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+13:41:50 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+13:41:51 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+13:41:51 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+13:41:51 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+13:41:51 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+13:42:36 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+13:42:36 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+13:42:38 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Reebok Prime Event Sapatilhas casuais para homem (1 par) — A evidência de pesquisa não contém preços para o modelo específico 'Reebok Prime Event', apenas para modelos distintos (Glide e Classic). Sem referência de mercado válida para o mesmo produto, não é possível validar o desconto real nem a relação qualidade/preço face ao mercado, pelo que a oferta é rejeitada por falta de fontes fiáveis.
