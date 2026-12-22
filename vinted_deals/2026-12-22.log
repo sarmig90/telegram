@@ -835,3 +835,60 @@
 2026-12-22 20:54:05 [INFO]   [Detalhe #11222970046] fotos encontradas: 5 -> selecionadas: 5 | descrição: 20 chars
 2026-12-22 20:54:11 [INFO]   [IA gemini+visão · 5 fotos] #11222970046 'Camisa Sacoor' (20.00 € | -54%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino; algodão/básico acima do teto (25.20 € > 24 €); etiqueta de composição ausente/ilegível acima de 18 € (25.20 €)] | A peça é um modelo 'Slim Fit' da Sacoor, o que é uma red flag para o perfil de comprador solicitado. Além disso, não existem medidas, a etiqueta de composição não é visível e o preço à porta excede o limite estabelecido para peças sem confirmação de material.
 2026-12-22 20:54:12 [INFO] Ciclo concluído: 8/8 pesquisas | 384 artigos lidos | 15 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
+2026-12-22 21:45:29 [INFO] ========== RUN 2026-12-22 21:45:29 (WET) ==========
+2026-12-22 21:45:29 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 4) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/8
+2026-12-22 21:45:29 [INFO] A pesquisar [7/8]: Lacoste — Geral (Homem · L / T5)
+2026-12-22 21:45:30 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 21:45:30 [INFO]   [Detalhe #11299126707] fotos encontradas: 3 -> selecionadas: 3 | descrição: 733 chars
+2026-12-22 21:45:31 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.1-flash-lite-preview']
+2026-12-22 21:45:34 [INFO]   [IA gemini+visão · 3 fotos] #11299126707 'Claquettes / Sandales Lacoste' (15.00 € | -67%) -> approved=False score=1 [GATE: tamanho na etiqueta incompatível com L masculino; etiqueta de composição ausente/ilegível acima de 18 € (19.95 €)] | Artigo rejeitado por se tratar de calçado (chinelos/sandálias), categoria fora do âmbito de vestuário de homem estipulado (partes de cima, casacos e calças).
+2026-12-22 21:45:35 [INFO]   [Detalhe #11298935964] fotos encontradas: 3 -> selecionadas: 3 | descrição: 693 chars
+2026-12-22 21:45:40 [INFO]   [IA gemini+visão · 3 fotos] #11298935964 'Chemise homme Lacoste bleu-gris texturé ' (18.00 € | -62%) -> approved=False score=3 [GATE: camisa de manga curta; etiqueta de composição ausente/ilegível acima de 18 € (23.10 €)] | Peça rejeitada por se tratar estritamente de uma camisa de botões de manga curta, violando a regra de exclusão absoluta para este tipo de artigo.
+2026-12-22 21:45:40 [INFO] A pesquisar [8/8]: Massimo Dutti — Geral (Homem · L)
+2026-12-22 21:45:40 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 21:45:41 [INFO]   [Detalhe #11297309772] fotos encontradas: 6 -> selecionadas: 6 | descrição: 7 chars
+2026-12-22 21:45:49 [INFO]   [IA gemini+visão · 6 fotos] #11297309772 'Camisa manga larga massimo dutti' (12.00 € | -69%) -> approved=False score=4 [GATE: etiqueta de tamanho não visível nas fotos] | Peça rejeitada por falta absoluta de medidas nas fotografias e ausência de etiqueta de composição legível (a gola apenas indica marketing 'Cotton Silk' sem percentagens). Apesar do preço de 16,80 € à porta ser atrativo, o risco de ajuste e a ausência de dados vitais violam os critérios de rigor.
+2026-12-22 21:45:50 [INFO]   [Detalhe #11297318652] fotos encontradas: 5 -> selecionadas: 5 | descrição: 7 chars
+2026-12-22 21:45:59 [INFO]   [IA gemini+visão · 5 fotos] #11297318652 'Jersey marrón massimo dutti' (15.00 € | -64%) -> approved=False score=4 [GATE: etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 18 € (19.95 €)] | Cardigan Massimo Dutti em tom castanho com fecho de correr, sem etiqueta de tamanho visível nas fotos e com a etiqueta interior de composição ilegível (apenas texto comercial de gola). O preço total à porta cumpre o teto, mas a ausência absoluta de medidas e de confirmação de composição obriga à rejeição por rigor.
+2026-12-22 21:45:59 [INFO] A pesquisar [1/8]: Ralph Lauren — Geral (Homem · L)
+2026-12-22 21:46:00 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 21:46:01 [INFO]   [Detalhe #11299151192] fotos encontradas: 3 -> selecionadas: 3 | descrição: 75 chars
+2026-12-22 21:46:06 [INFO]   [IA gemini+visão · 3 fotos] #11299151192 'polo ralph lauren' (15.00 € | -68%) -> approved=False score=3 [GATE: polo (lista negra); etiqueta de composição ausente/ilegível acima de 18 € (19.95 €)] | Peça rejeitada por se tratar de um polo (regra de lista negra absoluta) e por apresentar corte 'Slim Golf Fit', que contraria o perfil de ajuste reto exigido. O preço à porta cumpre o teto, mas a categoria e o ajuste inviabilizam a compra.
+2026-12-22 21:46:07 [INFO]   [Detalhe #11299051072] fotos encontradas: 4 -> selecionadas: 4 | descrição: 111 chars
+2026-12-22 21:46:12 [INFO]   [IA gemini+visão · 4 fotos] #11299051072 'Polo Ralph Lauren azul marino' (15.00 € | -68%) -> approved=False score=1 [GATE: polo (lista negra); etiqueta de composição ausente/ilegível acima de 18 € (19.95 €)] | Peça rejeitada de imediato por pertencer à lista negra absoluta de artigos proibidos (trata-se de um polo), violando diretamente as regras de auditoria.
+2026-12-22 21:46:12 [INFO] A pesquisar [2/8]: Gant — Geral (Homem · L)
+2026-12-22 21:46:12 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 21:46:12 [INFO] Queda relevante de preço em #11296680266: 22.50 € -> 17.50 €
+2026-12-22 21:46:13 [INFO]   [Detalhe #11288181445] fotos encontradas: 4 -> selecionadas: 4 | descrição: 13 chars
+2026-12-22 21:46:22 [INFO]   [IA gemini+visão · 4 fotos] #11288181445 'Chemise rose pale uni brodée - Gant - Ta' (12.00 € | -69%) -> approved=False score=1 [GATE: camisa de manga curta; tamanho na etiqueta incompatível com L ('XL'); tamanho na etiqueta incompatível com L masculino] | Peça rejeitada de imediato por se tratar de uma camisa de manga curta e exibir o tamanho XL na etiqueta, incompatível com o perfil alvo (L / colarinho 41-42).
+2026-12-22 21:46:22 [INFO]   [Detalhe #11296680266] fotos encontradas: 7 -> selecionadas: 7 | descrição: 266 chars
+2026-12-22 21:46:28 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 21:46:29 [INFO]   [IA gemini+visão · 7 fotos] #11296680266 'Chaqueta Gant First avenue jacket' (17.50 € | -59%) -> approved=False score=5 [GATE: etiqueta de composição ausente/ilegível acima de 18 € (22.57 €)] | A peça apresenta-se em bom estado visual, mas a ausência de medidas objetivas e de etiqueta de composição legível impede a validação rigorosa do ajuste e do material. O preço está dentro do teto, mas a falta de dados técnicos críticos obriga à rejeição.
+2026-12-22 21:46:29 [INFO] A pesquisar [3/8]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-22 21:46:30 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 21:46:31 [INFO]   [Detalhe #11299053569] fotos encontradas: 15 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 576 chars
+2026-12-22 21:46:40 [INFO]   [IA gemini+visão · 8 fotos] #11299053569 'Chemise Tommy Hilfiger Homme L Rose Rayé' (14.00 € | -64%) -> approved=False score=4 [P:56 C:79 cm] [GATE: padrão proibido/datado; etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 18 € (18.90 €)] | Peça rejeitada devido à presença de padrão proibido (riscas finas verticais estilo escritório/camisa de dress code formal datado) e à ausência de fotografia legível da etiqueta interior de composição e tamanho exato.
+2026-12-22 21:46:40 [INFO]   [Detalhe #11298822660] fotos encontradas: 5 -> selecionadas: 5 | descrição: 200 chars
+2026-12-22 21:46:40 [INFO]   [SKIP pós-detalhe] #11298822660 (Sudadera Tommy Hilfiger): palavra excluída (hilfiger denim)
+2026-12-22 21:46:41 [INFO]   [Detalhe #11298665180] fotos encontradas: 4 -> selecionadas: 4 | descrição: 669 chars
+2026-12-22 21:46:45 [WARNING] Gemini (gemini-3.5-flash-lite) em 429 — retirado da rotação nesta execução.
+2026-12-22 21:46:47 [INFO]   [IA gemini+visão · 4 fotos] #11298665180 'Pull Tommy Hilfiger Col Rond Bleu Marine' (18.00 € | -56%) -> approved=True score=7 | Peça em bom estado visual, com composição confirmada em 100% algodão e etiqueta de tamanho L/G visível. O preço à porta está dentro do teto estabelecido, sendo uma compra segura apesar da ausência de medidas.
+2026-12-22 21:46:47 [INFO] A pesquisar [4/8]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-22 21:46:48 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 21:46:49 [INFO]   [Detalhe #11297272514] fotos encontradas: 5 -> selecionadas: 5 | descrição: 72 chars
+2026-12-22 21:46:55 [INFO]   [IA gemini+visão · 5 fotos] #11297272514 'Polar Uniqlo' (15.00 € | -56%) -> approved=True score=7 | Peça em bom estado, com etiqueta de composição legível confirmando 100% poliéster e etiqueta de tamanho 'L' visível. O preço à porta está dentro do limite para um polar Uniqlo, sendo uma peça básica sem red flags visíveis.
+2026-12-22 21:46:55 [INFO]   [Detalhe #11296511024] fotos encontradas: 3 -> selecionadas: 3 | descrição: 22 chars
+2026-12-22 21:47:01 [INFO]   [IA gemini+visão · 3 fotos] #11296511024 'Pull Uniqlo' (15.00 € | -56%) -> approved=False score=5 [GATE: etiqueta de composição ausente/ilegível acima de 18 € (19.95 €)] | Sweatshirt Uniqlo em estado aparente bom, com tamanho L confirmado na etiqueta de gola. O preço está dentro do limite estabelecido para peças sem composição confirmada.
+2026-12-22 21:47:01 [INFO] A pesquisar [5/8]: Lion of Porches — Geral (Homem · L)
+2026-12-22 21:47:02 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 21:47:02 [INFO] Queda relevante de preço em #11245982506: 15.00 € -> 12.00 €
+2026-12-22 21:47:02 [INFO]   [Detalhe #11298834739] fotos encontradas: 4 -> selecionadas: 4 | descrição: 124 chars
+2026-12-22 21:47:09 [INFO]   [IA gemini+visão · 4 fotos] #11298834739 'Camisola Lion of Porches' (19.00 € | -56%) -> approved=False score=5 [GATE: algodão/básico acima do teto (24.15 € > 24 €)] | A peça apresenta-se como nova com etiqueta, mas não foram fornecidas medidas físicas, o que é obrigatório para garantir o ajuste ao perfil do comprador. O preço total à porta de 24,15 € excede o teto de 24,00 € estabelecido para peças sem medidas confirmadas.
+2026-12-22 21:47:09 [INFO] A pesquisar [6/8]: Sacoor Brothers — Geral (Homem · L)
+2026-12-22 21:47:09 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 21:47:10 [INFO]   [Detalhe #11240504384] fotos encontradas: 8 -> selecionadas: 8 | descrição: 215 chars
+2026-12-22 21:47:18 [INFO]   [IA gemini+visão · 8 fotos] #11240504384 'Camisola Sacoor Brothers' (20.00 € | -54%) -> approved=False score=5 [GATE: lã/caxemira sem medidas acima de 17 € (25.20 €)] | A peça apresenta etiqueta de composição legível e tamanho L visível, mas não foram fornecidas medidas físicas. O preço total à porta de 25,20 € excede o teto de 24,00 € estabelecido para malhas desta categoria sem medidas confirmadas.
+2026-12-22 21:47:18 [INFO]   [Detalhe #11240596413] fotos encontradas: 3 -> selecionadas: 3 | descrição: 77 chars
+2026-12-22 21:47:23 [INFO]   [IA gemini+visão · 3 fotos] #11240596413 'Camisa Sacoor Brothers' (20.00 € | -54%) -> approved=False score=5 [GATE: tamanho na etiqueta incompatível com L masculino; algodão/básico acima do teto (25.20 € > 24 €); etiqueta de composição ausente/ilegível acima de 18 € (25.20 €)] | A peça foi rejeitada por falta de medidas e por não cumprir o critério de colarinho para camisas (tamanho L genérico sem confirmação de colarinho 41/42). O preço à porta de 25,20 € excede o teto de 24,00 € para camisas sem medidas confirmadas.
+2026-12-22 21:47:24 [INFO]   [DESCARTADO #2] #11298665180 'Pull Tommy Hilfiger Col Rond Bleu Marine' (18.00 € | IA 7/10 | -56%) — fora dos critérios de envio (teto 2; extras >= 8/10).
+2026-12-22 21:47:24 [INFO] Ciclo concluído: 8/8 pesquisas | 384 artigos lidos | 15 auditados por IA | 2 aprovados | 1 enviado(s) (dry_run=False).
