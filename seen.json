@@ -6,12 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306091",
-    "descontosAinanas/183487",
-    "descontosAinanas/183488",
-    "descontosAinanas/183489",
-    "chollometro/90923",
-    "descontosAinanas/183490",
     "descontosAinanas/183491",
     "descontosAinanas/183492",
     "descontosAinanas/183493",
@@ -2005,7 +1999,13 @@
     "descontosAinanas/184062",
     "descontosAinanas/184063",
     "bilbiamtengarsada/290632",
-    "bilbiamtengarsada/290633"
+    "bilbiamtengarsada/290633",
+    "bilbiamtengarsada/290634",
+    "bilbiamtengarsada/290635",
+    "descontosAinanas/184064",
+    "descontosAinanas/184065",
+    "descontosAinanas/184066",
+    "chollometro/91021"
   ],
   "alerted_items": {
     "asin:B0H7K5SHSB": {
@@ -2335,6 +2335,10 @@
     "asin:B0CV1CHKF4": {
       "ts": 1797949907,
       "price": 129.35
+    },
+    "asin:B07NSKWRGV": {
+      "ts": 1797950987,
+      "price": 3.58
     }
   },
   "evaluated_items": {
@@ -2361,14 +2365,6 @@
     "asin:B0DP4YBD8H": {
       "ts": 1797874022,
       "price": 29.07
-    },
-    "asin:B0GPXHSCPH": {
-      "ts": 1797864063,
-      "price": 222.62
-    },
-    "asin:B08755G1W6": {
-      "ts": 1797864068,
-      "price": 21.14
     },
     "asin:B0BNQCPHZ2": {
       "ts": 1797864665,
@@ -4096,32 +4092,25 @@
     },
     "asin:B0G27G6CQ8": {
       "ts": 1797950474
+    },
+    "asin:B0GYDRVBXR": {
+      "ts": 1797950774,
+      "price": 13.59
+    },
+    "asin:B0GKBNBVBV": {
+      "ts": 1797950793,
+      "price": 730.88
+    },
+    "asin:B0B2SCSDSP": {
+      "ts": 1797950829,
+      "price": 36.68
+    },
+    "asin:B07NSKWRGV": {
+      "ts": 1797950845,
+      "price": 3.58
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "motorola",
-        "moto",
-        "g86",
-        "5g",
-        "smartphone",
-        "256",
-        "gb",
-        "ram",
-        "ecra",
-        "super"
-      ],
-      "codes": [
-        "g86",
-        "256"
-      ],
-      "strong_codes": [],
-      "price": 222.62,
-      "ts": 1797864063.3014045,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290357"
-    },
     {
       "tokens": [
         "cofan",
@@ -12325,6 +12314,95 @@
       "ts": 1797950474.1405392,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290633"
+    },
+    {
+      "tokens": [
+        "hapikids",
+        "kit",
+        "aqua",
+        "perolas",
+        "agua",
+        "criar",
+        "animais",
+        "criancas",
+        "partir"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 13.59,
+      "ts": 1797950774.4065719,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290634"
+    },
+    {
+      "tokens": [
+        "samsung",
+        "tv",
+        "oled",
+        "s83h",
+        "48",
+        "4k",
+        "smart",
+        "ia",
+        "ecra",
+        "reflexos"
+      ],
+      "codes": [
+        "s83h"
+      ],
+      "strong_codes": [
+        "s83h"
+      ],
+      "price": 730.88,
+      "ts": 1797950793.8633451,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290635"
+    },
+    {
+      "tokens": [
+        "camara",
+        "instantanea",
+        "infantil",
+        "himont",
+        "20mp",
+        "lentes",
+        "duplas",
+        "video",
+        "1080p",
+        "impressao",
+        "preto"
+      ],
+      "codes": [
+        "20mp",
+        "1080p"
+      ],
+      "strong_codes": [
+        "20mp",
+        "1080p"
+      ],
+      "price": 36.68,
+      "ts": 1797950829.009272,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184065"
+    },
+    {
+      "tokens": [
+        "mascara",
+        "pestanas",
+        "rimmel",
+        "london",
+        "wonder'luxe",
+        "volume",
+        "definido",
+        "oleos",
+        "nutritivos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 3.58,
+      "ts": 1797950845.8892756,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184066"
     }
   ],
   "pending_verify": {},
@@ -12361,7 +12439,8 @@
       1797946657.9102535,
       1797946956.7112253,
       1797947819.9757934,
-      1797950224.762598
+      1797950224.762598,
+      1797950984.174102
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -12424,7 +12503,13 @@
       1797939251.6556516
     ]
   },
-  "exhausted_models": {},
+  "exhausted_models": {
+    "gemini-4-hydrogen": {
+      "ts": 1797950849,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    }
+  },
   "alerted_fingerprints": [
     {
       "tokens": [
@@ -14107,6 +14192,23 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290629",
       "produto": "Fjällräven Expedition X-Lätt Hoodie M (XXL)"
+    },
+    {
+      "tokens": [
+        "rimmel",
+        "london",
+        "mascara",
+        "pestanas",
+        "wonder'luxe",
+        "volume"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 3.58,
+      "ts": 1797950987.527503,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184066",
+      "produto": "Rimmel London Máscara de Pestanas Wonder'Luxe Volume, 1 unidade"
     }
   ],
   "tg_update_offset": 162590780,
@@ -14149,7 +14251,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 381
+      "2026-12-22": 388
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14177,7 +14279,7 @@
       "2026-12-19": 226,
       "2026-12-20": 196,
       "2026-12-21": 131,
-      "2026-12-22": 33
+      "2026-12-22": 36
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -14189,7 +14291,7 @@
       "2026-12-19": 539,
       "2026-12-20": 526,
       "2026-12-21": 392,
-      "2026-12-22": 234
+      "2026-12-22": 238
     },
     "vinted": {
       "2026-12-13": 6,
@@ -14202,13 +14304,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/qsxkbK": [
-      {
-        "ts": 1797695150,
-        "p": 11.62,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/iRRtYC": [
       {
         "ts": 1797695169,
@@ -17347,18 +17442,6 @@
         "ts": 1797763453,
         "p": 8.17,
         "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B007WVICK0": [
-      {
-        "ts": 1797763465,
-        "p": 13.96,
-        "ch": "Dezcontos.pt"
-      },
-      {
-        "ts": 1797950272,
-        "p": 13.7,
-        "ch": "Descontos AINANAS"
       }
     ],
     "asin:B0HN215WLV": [
@@ -24917,56 +25000,57 @@
         "ch": "Dezcontos.pt"
       }
     ],
+    "asin:B007WVICK0": [
+      {
+        "ts": 1797763465,
+        "p": 13.96,
+        "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1797950272,
+        "p": 13.7,
+        "ch": "Descontos AINANAS"
+      }
+    ],
     "asin:B0748MM3ZM": [
       {
         "ts": 1797950460,
         "p": 111.82,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GYDRVBXR": [
+      {
+        "ts": 1797950774,
+        "p": 13.59,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0GKBNBVBV": [
+      {
+        "ts": 1797950793,
+        "p": 730.88,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0B2SCSDSP": [
+      {
+        "ts": 1797950829,
+        "p": 36.68,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B07NSKWRGV": [
+      {
+        "ts": 1797950845,
+        "p": 3.58,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797948147,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290622",
-      "produto": "Sharpie, conjunto de 12 rotuladores permanentes de ponta fina, cores sortidas",
-      "promo": 9.01,
-      "market": 12.2,
-      "disc": 26,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 9,01€ representa um desconto real de 56% face ao valor habitual de mercado nas lojas independentes (cerca de 20,50€ a 22,25€), superando…",
-      "url": "https://www.amazon.es/dp/B07F221L6P"
-    },
-    {
-      "ts": 1797948178,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184048",
-      "produto": "Televisão Hisense Hi-QLED 4K de 75 polegadas",
-      "promo": 591.62,
-      "market": 863.03,
-      "disc": 31,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado de 31%, a oferta carece de pelo menos 2 preços de mercado independentes verificados para o mesmo modelo exato, impossibilitando a…",
-      "url": "https://www.amazon.es/dp/B0GNDJ3WZT"
-    },
-    {
-      "ts": 1797948496,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290623",
-      "produto": "Ariel Brisa Limpa Detergente líquido (6 x 840 ml, 150 lavagens)",
-      "promo": 28.27,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Faltam retalhistas independentes para o pack de 6x840 ml Brisa Limpa na evidência, não sendo possível validar o preço habitual nem o desconto.",
-      "url": "https://www.amazon.es/dp/B0FC2DWLY5"
-    },
     {
       "ts": 1797948496,
       "channel": "Dezcontos.pt",
@@ -25122,6 +25206,45 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 111,82€ fica abaixo da média de 143,22€ e da concorrência (178,43€), traduzindo-se num desconto real de cerca de 22% face à média recent…",
       "url": "https://www.amazon.es/dp/B0748MM3ZM"
+    },
+    {
+      "ts": 1797950774,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290634",
+      "produto": "Hapikids Kit Aqua / Glow Magical Gel Kit | Pérolas/gel de água para criar animais",
+      "promo": 13.59,
+      "market": 18.99,
+      "disc": 28,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o post indicar um desconto de cerca de 28% face ao preço anterior de referência da Amazon, a ausência de preços de mercado verificados em retalhistas…",
+      "url": "https://www.amazon.es/dp/B0GYDRVBXR"
+    },
+    {
+      "ts": 1797950795,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290635",
+      "produto": "Samsung | TV OLED S83H 48\" 4K Smart TV",
+      "promo": 730.88,
+      "market": 802.05,
+      "disc": 9,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 730,88 € apresenta um desconto real de 12% face ao mercado (831,54 €), batendo o mínimo atual de outras lojas mas sem atingir o limiar d…",
+      "url": "https://www.amazon.es/dp/B0GKBNBVBV"
+    },
+    {
+      "ts": 1797950829,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184065",
+      "produto": "Câmara instantânea infantil HiMont 20MP com impressão a preto e branco e acessórios",
+      "promo": 36.68,
+      "market": 50.82,
+      "disc": 28,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional é de 36,68€ face ao valor anterior de 50,82€, apresentando um desconto de 28%, mas sem histórico de preço ou retalhistas independentes sufi…",
+      "url": "https://www.amazon.es/dp/B0B2SCSDSP"
     }
   ],
   "stage1_usage": {
@@ -25322,7 +25445,11 @@
       1797949888.55894,
       1797950167.8637116,
       1797950272.3068411,
-      1797950460.1747742
+      1797950460.1747742,
+      1797950774.406523,
+      1797950793.8632975,
+      1797950829.0092158,
+      1797950845.889194
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25330,7 +25457,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797950462,
+      "ts": 1797950800,
       "reason": "erro 432"
     }
   },
@@ -25377,8 +25504,8 @@
         "published": 92
       },
       "2026-12-22": {
-        "seen": 137,
-        "evaluated": 119,
+        "seen": 139,
+        "evaluated": 121,
         "published": 31,
         "super_published": 9
       }
@@ -25420,9 +25547,9 @@
         "published": 9
       },
       "2026-12-22": {
-        "seen": 112,
-        "evaluated": 38,
-        "published": 4,
+        "seen": 115,
+        "evaluated": 40,
+        "published": 5,
         "super_published": 1
       }
     },
@@ -25463,7 +25590,7 @@
         "published": 3
       },
       "2026-12-22": {
-        "seen": 21,
+        "seen": 22,
         "evaluated": 2
       }
     },
@@ -25509,25 +25636,25 @@
   "last_daily_status_date": "2026-12-21",
   "daily_metrics": {
     "2026-12-22": {
-      "e1_candidates": 102,
-      "e2_audited": 102,
-      "e2_approved": 46,
+      "e1_candidates": 103,
+      "e2_audited": 103,
+      "e2_approved": 47,
       "e2_rejected": 56,
-      "e2_batches": 60,
+      "e2_batches": 61,
       "e2_batches_vision": 27,
-      "rej_low_disc": 107,
-      "rej_no_sources": 78,
+      "rej_low_disc": 108,
+      "rej_no_sources": 80,
       "rej_low_qual": 5,
-      "rej_dup": 112,
+      "rej_dup": 114,
       "rej_local": 16,
-      "amz_eu_checked": 34,
+      "amz_eu_checked": 35,
       "amz_eu_cheaper": 1,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
-          "429": 27
+          "429": 28
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "5xx": 26
+          "5xx": 27
         },
         "gemini-3.1-flash-lite": {
           "5xx": 2
@@ -25542,20 +25669,21 @@
           "5xx": 9
         },
         "gemini-4-hydrogen": {
-          "5xx": 17
+          "5xx": 17,
+          "429": 1
         },
         "gemini-3.8-flash": {
-          "5xx": 17
+          "5xx": 18
         },
         "gemini-3.6-flash": {
-          "5xx": 15,
+          "5xx": 16,
           "to": 1
         },
         "gemini-3.5-flash-lite": {
           "5xx": 1
         },
         "nvidia:qwen/qwen4-35b-a3b": {
-          "to": 9
+          "to": 10
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 1
