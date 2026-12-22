@@ -5941,3 +5941,40 @@
 20:42:52 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (42/95 hoje)): Adidas Grand Court 3.0, 1 par (-62% / 40.33 EUR)
 20:42:52 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Calvin Klein Camisa de manga curta Bleachout 205 (1 unidade) — A evidência de pesquisa não contém preços de retalhistas independentes para o modelo específico 'Bleachout 205', apenas para outras camisas CK ou marcas genéricas. Não é possível validar o desconto real face ao mercado.
 20:42:58 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (42/95 hoje)): Tommy Hilfiger Vestido casual acampanado com botões dourados (Ref: WW0WW49628), 1 unidade (-77% / 117.22 EUR)
+
+===== RUN 2026-12-22 20:45:48 WET (#51165515097) =====
+20:45:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:45:48 | INFO | [Dezcontos.pt] Ignorado (já avaliado url:dezcontos.pt/promocoes/top-vendas): bilbiamtengarsada/290778
+20:45:49 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:45:49 | INFO | [PortugalGeek] A avaliar portugalgeek/306705 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:45:52 | INFO | Pesquisa web [tinysearch] 'SteelSeries Aerox 9 Wireless Rato gaming RGB Ultraleve resistente à preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [672 hoje, 9008 mês]
+20:45:56 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (76.65 EUR vs mediana 113.45 EUR, -32%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:45:56 | INFO | [PortugalGeek] A avaliar portugalgeek/306706 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+20:45:59 | INFO | Pesquisa web [tinysearch] 'Diesel Pulsera de hombre de acero inoxidable en tono plateado preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [673 hoje, 9009 mês]
+20:46:07 | INFO | [PortugalGeek] Rejeitado (gemini-3.1-flash-lite | alta): Diesel Pulsera de hombre de acero inoxidable (modelo genérico) — O preço promocional de 50,33€ está alinhado com o mercado, apresentando um desconto real de apenas 7% face à média dos modelos Diesel similares encontrados (aprox. 54€). Não cumpre os critérios de imperdibilidade.
+20:46:07 | INFO | [PortugalGeek] A avaliar portugalgeek/306707 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+20:46:16 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [413/900 hoje, 3998 mês]
+20:46:16 | INFO | Pesquisa web [tinysearch] 'PESQUISA POR CATEGORIAS preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [674 hoje, 9010 mês]
+20:46:16 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+20:46:16 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+20:46:28 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [414/900 hoje, 3999 mês]
+20:46:28 | INFO | Pesquisa web [ddgs] 'PESQUISA POR CATEGORIAS preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [107 hoje, 1365 mês]
+20:46:37 | INFO | [PortugalGeek] Rejeitado (gemini-3.1-flash-lite | baixa): Colar Diesel (modelo com pendente de anéis) — Não existem dados de mercado externos suficientes para validar o preço habitual ou confirmar o desconto anunciado, resultando numa confiança baixa.
+20:46:38 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:46:38 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DGLN5J2H): descontosAinanas/184116
+20:46:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:46:38 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91036
+20:46:40 | INFO | Pesquisa reviews [tinysearch] 'SteelSeries Aerox 9 Wireless review pros cons problemas' -> 10 resultado(s) [675 hoje, 9011 mês]
+20:46:40 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+20:46:40 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:46:40 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:46:41 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:46:41 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+20:46:41 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+20:46:41 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+20:47:26 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+20:47:26 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+20:47:26 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1104. The request's expected output tokens exceed the enforc…
+20:47:26 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+20:47:32 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://imperiomultimedia.pt/produto/rato-gaming-steelseries-aerox-9-wireless -> https://imperiomultimedia.pt/produto/rato-gaming-steelseries-aerox-9-wireless
+20:47:33 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (5/200 hoje)): SteelSeries Aerox 9 Wireless, 1 unidade (-32% / 36.8 EUR)
