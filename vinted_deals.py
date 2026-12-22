@@ -1986,6 +1986,10 @@ BAD_LACOSTE_SIZE_PATTERN = re.compile(
     r"\b(?:t|fr|taille|taglia|talla|tamanho|size)\s*\.?\s*(?:[1-4]|[6-9])\b",
     re.IGNORECASE,
 )
+AMBIGUOUS_SIZE_PATTERN = re.compile(
+    r"\b(?:s/m|s-m|m/l|m-l)\b",
+    re.IGNORECASE,
+)
 CHECK_SHIRT_PATTERN = re.compile(
     r"\b(quadretti|cuadritos|vichy|gingham|carreaux|xadrez\s+mi[úu]do)\b",
     re.IGNORECASE,
@@ -2102,6 +2106,34 @@ def _is_polo_listing(title: str, description: str = "") -> bool:
     return False
 
 
+def should_skip_before_ai(
+    title: str,
+    brand: str = "",
+    photo_count: int | None = None,
+) -> str | None:
+    """Pré-filtro barato antes de chamar a API do Gemini. Devolve o motivo ou None."""
+    title_l = (title or "").lower()
+    brand_l = (brand or "").lower()
+    brand_hay = f"{brand_l} {title_l}"
+    is_shirt = _is_shirt_title(title_l)
+
+    if photo_count is not None and photo_count <= 2:
+        return f"cobertura fotográfica insuficiente ({photo_count} fotos)"
+    if AMBIGUOUS_SIZE_PATTERN.search(title_l):
+        return "tamanho ambíguo no título (S/M ou M/L)"
+    if any(k in title_l for k in VINTAGE_KEYWORDS):
+        return "descritor vintage/revendedor no título"
+    if "uniqlo" in brand_hay and UT_PATTERN.search(title_l):
+        return "linha gráfica Uniqlo UT"
+    if is_shirt and BAD_COLLAR_PATTERN.search(title_l):
+        return "colarinho fora do intervalo L (41–42)"
+    if is_shirt and CHECK_SHIRT_PATTERN.search(title_l):
+        return "camisa em xadrez miúdo/vichy"
+    if ("lacoste" in brand_l or "lacoste" in title_l) and BAD_LACOSTE_SIZE_PATTERN.search(title_l):
+        return "numeração Lacoste fora de T5"
+    return None
+
+
 def passes_deterministic_filters(
     watch: dict[str, Any], item: dict[str, Any], strict_metadata: bool = False
 ) -> tuple[bool, str]:
@@ -2146,14 +2178,9 @@ def passes_deterministic_filters(
     is_shirt = (not is_bottom) and _is_shirt_title(title_low)
 
     # Pré-filtros determinísticos a $0 (poupam chamadas à API Gemini)
-    if is_shirt and BAD_COLLAR_PATTERN.search(title_low):
-        return False, "colarinho fora do intervalo L (aceite apenas 41–42)"
-    if "lacoste" in brand_hay and BAD_LACOSTE_SIZE_PATTERN.search(title_low):
-        return False, "numeração Lacoste fora de T5"
-    if is_shirt and CHECK_SHIRT_PATTERN.search(title_low):
-        return False, "camisa em xadrez miúdo/vichy"
-    if "uniqlo" in brand_hay and UT_PATTERN.search(title_low):
-        return False, "linha gráfica Uniqlo UT (lista negra)"
+    skip_reason = should_skip_before_ai(title=title_low, brand=brand_low, photo_count=None)
+    if skip_reason:
+        return False, skip_reason
 
     for pat in PRE_AI_NOISE_PATTERNS:
         if re.search(pat, haystack, re.IGNORECASE):
@@ -2969,6 +2996,7 @@ def apply_audit_gates(
     brand: str = "",
     title: str = "",
     default_item_type: str = "top",
+    photo_count: int | None = None,
 ) -> dict[str, Any]:
     reasons: list[str] = []
     raw_type = str(audit.get("item_type") or "").strip().lower()
@@ -3008,13 +3036,17 @@ def apply_audit_gates(
     care_ok = care_tag_readable is True
     is_shirt = (item_type != "bottom") and _is_shirt_title(title_l)
 
-    # 1. Género errado, polos, tamanho incompatível na etiqueta/título, vintage e padrões proibidos
+    # 1. Cobertura fotográfica, género errado, polos, tamanho incompatível/ambíguo, vintage e padrões
+    if photo_count is not None and photo_count <= 2:
+        reasons.append(f"cobertura fotográfica insuficiente ({photo_count} fotos)")
     if is_polo is True or _is_polo_listing(title_l):
         reasons.append("polo (lista negra)")
     if is_womens is True:
         reasons.append("peça de senhora mal categorizada")
     if label_size_mismatch is True:
         reasons.append("tamanho na etiqueta incompatível com L masculino")
+    if AMBIGUOUS_SIZE_PATTERN.search(title_l):
+        reasons.append("tamanho ambíguo no título (S/M ou M/L)")
     if is_shirt and BAD_COLLAR_PATTERN.search(title_l):
         reasons.append("colarinho fora do intervalo L (aceite apenas 41–42)")
     if ("lacoste" in brand_l or "lacoste" in title_l) and BAD_LACOSTE_SIZE_PATTERN.search(title_l):
@@ -3062,9 +3094,11 @@ def apply_audit_gates(
     elif item_type == "top" and not is_premium_fiber and door_price > 24:
         reasons.append(f"algodão/básico acima do teto ({door_price:.2f} € > 24 €)")
 
-    # 4. Etiqueta de tamanho ausente em peças > 15 €
+    # 4. Etiquetas obrigatórias conforme faixa de preço
     if size_tag_visible is False and door_price > 15:
         reasons.append("etiqueta de tamanho não visível nas fotos")
+    if not care_ok and door_price > 18:
+        reasons.append(f"etiqueta de composição ausente/ilegível acima de 18 € ({door_price:.2f} €)")
 
     # 5. Aplicação dos resultados e travão anti-inflação de nota
     score = int(audit.get("score") or 5)
@@ -3134,6 +3168,7 @@ def _format_audit(
     brand: str = "",
     title: str = "",
     default_item_type: str = "top",
+    photo_count: int | None = None,
 ) -> dict[str, Any]:
     try:
         score = max(1, min(10, int(parsed.get("score") or 1)))
@@ -3180,6 +3215,7 @@ def _format_audit(
         brand=brand,
         title=title,
         default_item_type=default_item_type,
+        photo_count=(photo_count if photo_count is not None else photos_analyzed),
     )
 
 
@@ -3234,6 +3270,7 @@ def audit_deal_with_ai(
                     brand=brand,
                     title=title,
                     default_item_type=default_item_type,
+                    photo_count=len(photos_bytes),
                 )
         except Exception as exc:
             log.warning("IA 'gemini' falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
@@ -3252,6 +3289,7 @@ def audit_deal_with_ai(
                     brand=brand,
                     title=title,
                     default_item_type=default_item_type,
+                    photo_count=len(photos_bytes),
                 )
         except Exception as exc:
             log.warning("IA 'groq' (visão) falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
@@ -3270,6 +3308,7 @@ def audit_deal_with_ai(
                     brand=brand,
                     title=title,
                     default_item_type=default_item_type,
+                    photo_count=len(photos_bytes),
                 )
         except Exception as exc:
             log.warning("IA 'openrouter' (visão) falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
@@ -3513,9 +3552,6 @@ def main() -> None:
             price = float(item["price"])
             seen[vid] = {"ts": iso_now(), "price": price, "watch": watch.get("id", "")}
 
-            if ai_audits_used > 0 and AI_PACE_SECONDS > 0:
-                time.sleep(AI_PACE_SECONDS)
-
             prev_size = (item.get("size") or "").strip()
             item = enrich_item_details(item)
             if not _is_valid_size_value(item.get("size") or "") and _is_valid_size_value(prev_size):
@@ -3533,8 +3569,41 @@ def main() -> None:
                 )
                 continue
 
+            item_brand_for_skip = str(item.get("brand") or watch.get("name") or "")
+            found_photos_count = int(item.get("total_photos_found") or len(item.get("photo_urls") or []))
+            skip_pre_ai = should_skip_before_ai(
+                title=item.get("title") or "",
+                brand=item_brand_for_skip,
+                photo_count=found_photos_count,
+            )
+            if skip_pre_ai:
+                log.info(
+                    "  [SKIP pré-IA] #%s (%s): %s",
+                    vid,
+                    item["title"][:35],
+                    skip_pre_ai,
+                )
+                continue
+
             photo_cache: dict[str, bytes] = {}
             photos_bytes = download_item_photos(item, cache_by_url=photo_cache)
+            skip_after_dl = should_skip_before_ai(
+                title=item.get("title") or "",
+                brand=item_brand_for_skip,
+                photo_count=len(photos_bytes),
+            )
+            if skip_after_dl:
+                log.info(
+                    "  [SKIP pré-IA] #%s (%s): %s",
+                    vid,
+                    item["title"][:35],
+                    skip_after_dl,
+                )
+                continue
+
+            if ai_audits_used > 0 and AI_PACE_SECONDS > 0:
+                time.sleep(AI_PACE_SECONDS)
+
             audit = audit_deal_with_ai(watch, item, photos_bytes)
             ai_audits_used += 1
             watch_audits += 1
