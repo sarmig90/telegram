@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289786",
     "descontosAinanas/183464",
     "bilbiamtengarsada/289787",
     "bilbiamtengarsada/289788",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184023",
     "descontosAinanas/184024",
     "descontosAinanas/184025",
-    "chollometro/91014"
+    "chollometro/91014",
+    "bilbiamtengarsada/290586"
   ],
   "alerted_items": {
     "asin:B0H7K5SHSB": {
@@ -4014,6 +4014,10 @@
     "asin:B08154YTP5": {
       "ts": 1797939989,
       "price": 8.23
+    },
+    "asin:B0H82W6PZ3": {
+      "ts": 1797940268,
+      "price": 5.07
     }
   },
   "evaluated_fingerprints": [
@@ -11956,6 +11960,25 @@
       "ts": 1797939989.3359444,
       "channel": "Chollometro",
       "post_id": "chollometro/91014"
+    },
+    {
+      "tokens": [
+        "zvorbh",
+        "conjunto",
+        "protetores",
+        "solares",
+        "magneticos",
+        "janelas",
+        "automovel",
+        "protecao",
+        "uv"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 5.07,
+      "ts": 1797940268.3161113,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290586"
     }
   ],
   "pending_verify": {},
@@ -12009,7 +12032,8 @@
       1797928355.831671,
       1797936462.416336,
       1797936485.3917327,
-      1797938908.4841375
+      1797938908.4841375,
+      1797940321.7677395
     ],
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": [],
@@ -13839,7 +13863,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 244
+      "2026-12-22": 247
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13879,7 +13903,7 @@
       "2026-12-19": 539,
       "2026-12-20": 526,
       "2026-12-21": 392,
-      "2026-12-22": 176
+      "2026-12-22": 178
     },
     "vinted": {
       "2026-12-13": 6,
@@ -13891,27 +13915,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/tRvPyN": [
-      {
-        "ts": 1797689527,
-        "p": 66.83,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/Ii0ICg": [
-      {
-        "ts": 1797689540,
-        "p": 2.61,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/k8kknu": [
-      {
-        "ts": 1797689581,
-        "p": 43.2,
-        "ch": "PortugalGeek"
-      }
-    ],
     "asin:B0BVR7BD59": [
       {
         "ts": 1797689594,
@@ -24646,24 +24649,18 @@
         "p": 8.23,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0H82W6PZ3": [
+      {
+        "ts": 1797940268,
+        "p": 5.07,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797938469,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184012",
-      "produto": "Pack de 3 meias de sapatilha PUMA unissexo para criança",
-      "promo": 6.51,
-      "market": 9.14,
-      "disc": 29,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 6,51€ compara com os 7,95€ praticados na Decathlon para o mesmo tipo de pack de 3 meias Puma, resultando num desconto real de cerca de 1…",
-      "url": "https://www.amazon.es/dp/B089QPYCYS"
-    },
     {
       "ts": 1797938778,
       "channel": "PortugalGeek",
@@ -24845,6 +24842,19 @@
       "stage": "2.ª auditoria",
       "reason": "Apesar do código de desconto, o valor de 8,23€ resulta num desconto real de 29% face à média de 90 dias (11,54€), não atingindo o patamar mínimo de 35% para se…",
       "url": "https://www.amazon.es/dp/B08154YTP5"
+    },
+    {
+      "ts": 1797940335,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290586",
+      "produto": "ZVORBH Conjunto de 2 protetores solares magnéticos para janelas de automóvel",
+      "promo": 5.07,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Não é possível validar o desconto nem o preço habitual: a marca ZVORBH não aparece em nenhum retalhista independente na evidência de pesquisa, todos os resulta…",
+      "url": "https://www.amazon.es/dp/B0H82W6PZ3"
     }
   ],
   "stage1_usage": {
@@ -24959,7 +24969,8 @@
       1797939711.2585027,
       1797939956.186688,
       1797939969.35768,
-      1797939989.3359115
+      1797939989.3359115,
+      1797940268.3160715
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25014,8 +25025,8 @@
         "published": 92
       },
       "2026-12-22": {
-        "seen": 89,
-        "evaluated": 83,
+        "seen": 90,
+        "evaluated": 84,
         "published": 25,
         "super_published": 7
       }
@@ -25146,14 +25157,14 @@
   "last_daily_status_date": "2026-12-21",
   "daily_metrics": {
     "2026-12-22": {
-      "e1_candidates": 70,
-      "e2_audited": 70,
+      "e1_candidates": 71,
+      "e2_audited": 71,
       "e2_approved": 33,
-      "e2_rejected": 37,
-      "e2_batches": 41,
+      "e2_rejected": 38,
+      "e2_batches": 42,
       "e2_batches_vision": 21,
       "rej_low_disc": 76,
-      "rej_no_sources": 39,
+      "rej_no_sources": 40,
       "rej_low_qual": 3,
       "rej_dup": 70,
       "rej_local": 10,
@@ -25161,10 +25172,10 @@
       "amz_eu_cheaper": 1,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
-          "429": 17
+          "429": 18
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "5xx": 15
+          "5xx": 16
         },
         "gemini-3.1-flash-lite": {
           "5xx": 2
@@ -25179,13 +25190,13 @@
           "5xx": 9
         },
         "gemini-4-hydrogen": {
-          "5xx": 6
+          "5xx": 7
         },
         "gemini-3.8-flash": {
-          "5xx": 6
+          "5xx": 7
         },
         "gemini-3.6-flash": {
-          "5xx": 5
+          "5xx": 6
         },
         "gemini-3.5-flash-lite": {
           "5xx": 1
