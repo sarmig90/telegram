@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306170",
     "portugalgeek/306171",
     "portugalgeek/306172",
     "portugalgeek/306173",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184088",
     "bilbiamtengarsada/290697",
     "bilbiamtengarsada/290698",
-    "bilbiamtengarsada/290699"
+    "bilbiamtengarsada/290699",
+    "bilbiamtengarsada/290700"
   ],
   "alerted_items": {
     "asin:B0H7K5SHSB": {
@@ -2385,10 +2385,6 @@
     "asin:B0HMJ367RL": {
       "ts": 1797890135,
       "price": 10.16
-    },
-    "asin:B08M19SLDM": {
-      "ts": 1797875751,
-      "price": 10.91
     },
     "asin:B0HQNN6FDF": {
       "ts": 1797876384,
@@ -4280,26 +4276,13 @@
     },
     "asin:B0D15YXBJ7": {
       "ts": 1797962138
+    },
+    "asin:B08PD22M1T": {
+      "ts": 1797962493,
+      "price": 11.17
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "l'angelica",
-        "balsamo",
-        "labial",
-        "cacau",
-        "vitamina",
-        "pack",
-        "12"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 10.91,
-      "ts": 1797875751.1471648,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290410"
-    },
     {
       "tokens": [
         "waitbird",
@@ -13028,6 +13011,27 @@
       "ts": 1797961878.2307332,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184087"
+    },
+    {
+      "tokens": [
+        "mafiti",
+        "md700",
+        "saca-rolhas",
+        "eletrico",
+        "portatil",
+        "garrafas",
+        "vinho"
+      ],
+      "codes": [
+        "md700"
+      ],
+      "strong_codes": [
+        "md700"
+      ],
+      "price": 11.17,
+      "ts": 1797962493.6173217,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290700"
     }
   ],
   "pending_verify": {},
@@ -15019,7 +15023,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 520
+      "2026-12-22": 521
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25796,24 +25800,18 @@
         "p": 61.0,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B08PD22M1T": [
+      {
+        "ts": 1797962493,
+        "p": 11.17,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797960351,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306695",
-      "produto": "Kärcher, Aspirador em seco e húmido WD 3 V 17/4/20 (1 unidade)",
-      "promo": 68.5,
-      "market": 77.9,
-      "disc": 12,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O aspirador encontra-se a 68,50€, apresentando um desconto real de cerca de 18% face ao preço de mercado de referência de 83,13€, não atingindo os limiares exi…",
-      "url": "https://portugalgeek.com/CYNIzK"
-    },
     {
       "ts": 1797960381,
       "channel": "Descontos AINANAS",
@@ -25995,6 +25993,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um desconto aparente de 40%, mas não existem fontes de retalhistas independentes suficientes na evidência para confirmar o preço de mercado…",
       "url": "https://www.amazon.es/dp/B0HCHBHJ68"
+    },
+    {
+      "ts": 1797962493,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290700",
+      "produto": "Mafiti MD700 Saca-rolhas elétrico portátil para garrafas de vinho",
+      "promo": 11.17,
+      "market": 14.22,
+      "disc": 21,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 11,17€ representa um desconto de cerca de 21% face à média recente de 14,22€ mostrada na imagem, mas faltam retalhistas independentes su…",
+      "url": "https://www.amazon.es/dp/B08PD22M1T"
     }
   ],
   "stage1_usage": {
@@ -26282,7 +26293,8 @@
       1797961357.1107,
       1797961560.803017,
       1797961573.8960416,
-      1797961878.2306936
+      1797961878.2306936,
+      1797962493.617267
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -26337,8 +26349,8 @@
         "published": 92
       },
       "2026-12-22": {
-        "seen": 203,
-        "evaluated": 168,
+        "seen": 204,
+        "evaluated": 169,
         "published": 41,
         "super_published": 12
       }
@@ -26476,7 +26488,7 @@
       "e2_batches": 84,
       "e2_batches_vision": 27,
       "rej_low_disc": 136,
-      "rej_no_sources": 116,
+      "rej_no_sources": 117,
       "rej_low_qual": 5,
       "rej_dup": 143,
       "rej_local": 21,
