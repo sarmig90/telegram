@@ -6672,3 +6672,48 @@
 23:45:54 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
 23:45:54 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 23:46:13 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Helly Hansen HP 1/2 Zip Pullover 2.0, tamanho L, 1 unidade — Preço promocional de 33,53€ representa 33% de desconto face à mediana de 49,99€ (abaixo do limiar de 35%). Sem histórico nos canais nem gráfico de média 90 dias, não é possível comprovar mínimo histórico. No entanto, Helly Hansen é marca técnica consolidada em sailing, o modelo tem reviews positivas (half-zip prático, tecido stretch, S.Café®) e a 33,53€ o valor é claramente competitivo, justificando aprovação como compra de qualidade. [Bloqueado Python (2.ª auditoria): mediana real 49.99 EUR -> -33%]
+
+===== RUN 2026-12-22 23:50:45 WET (#51201754427) =====
+23:50:45 | INFO | [Manual] A avaliar mensagem 119 (Encaminhado (Descontos Bilbicos 🇵🇹🔥), ASIN=B0B4NWRDLD)...
+23:50:49 | INFO | Pesquisa web [tinysearch] 'Quiksilver Monkey Wrench Core Chinelos de dedo para homem preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/3 lojas indep. relevantes) [752 hoje, 9088 mês]
+23:50:49 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+23:50:49 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+23:50:53 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.quiksilver.pt/monkey-wrench-core-chinelos-preto-para-homem/AQYL101324-KVJ1.html -> https://www.quiksilver.pt/
+23:50:55 | INFO | Pesquisa web [ddgs] 'Quiksilver Monkey Wrench Core Chinelos de dedo para homem preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/3 lojas indep. relevantes) [123 hoje, 1381 mês]
+23:50:59 | INFO | Pesquisa reviews [tinysearch] 'Quiksilver Monkey Wrench Core, 1 par review pros cons problemas' -> 10 resultado(s) [753 hoje, 9089 mês]
+23:50:59 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+23:50:59 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:50:59 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:50:59 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:50:59 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+23:51:00 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+23:51:00 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+23:51:08 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+23:51:16 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Havaianas Top preço Portugal' -> 10 resultado(s) (6 PDP com preço, 0 PDP sem preço) [754 hoje, 9090 mês]
+23:51:19 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'O'Neill Hyperfreak Flip preço Portugal' -> 10 resultado(s) (2 PDP com preço, 1 PDP sem preço) [755 hoje, 9091 mês]
+23:51:25 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+23:51:26 | INFO | [Manual] Validação semântica Vinted (nvidia:qwen/qwen4-35b-a3b): 0/8 candidato(s) confirmado(s).
+23:51:26 | INFO | [Manual] Vinted 'Quiksilver Monkey Wrench | Quiksilver tong' (tipo=shoes) -> 12 anúncio(s) bruto(s), 8 pré-filtrado(s), 0 válido(s) [4/10 hoje, 20 mês]
+23:51:27 | INFO | [Manual] Resposta enviada (aprovado=True | gemini-3.1-flash-lite): Quiksilver Monkey Wrench Core, chinelos de dedo homem, 1 par
+23:51:28 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:51:28 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290794 (ASIN=B0B4NWRDLD, modelo=gemini-3.1-flash-lite)...
+23:51:28 | INFO | Pesquisa web [tinysearch] 'Quiksilver Monkey Wrench Core Chinelos de dedo para homem preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [756 hoje, 9092 mês]
+23:51:35 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.25 EUR vs mediana 30.49 EUR, -50%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:51:35 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290795 (ASIN=B0GF9WQNV4, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:51:43 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger Tommy Logo T-shirt amarela com logótipo para homem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [757 hoje, 9093 mês]
+23:51:51 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (18.95 EUR vs mediana 27.93 EUR, -32%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:51:51 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:51:51 | INFO | [PortugalGeek] Sem novas publicações.
+23:51:51 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:51:51 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:51:52 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:51:52 | INFO | [Chollometro] Sem novas publicações.
+23:51:52 | INFO | Pesquisa reviews [tinysearch] 'Quiksilver Monkey Wrench Core, 1 par review pros cons problemas' -> 10 resultado(s) [758 hoje, 9094 mês]
+23:51:54 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger, T-shirt Tommy Logo amarela review pros cons problemas' -> 10 resultado(s) [759 hoje, 9095 mês]
+23:51:54 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+23:51:54 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:51:54 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:51:54 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:51:54 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+23:52:19 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Quiksilver Monkey Wrench Core, chinelos de dedo para homem, 1 par — Preço de 15,25€ confirmado no post e na imagem; média 90 dias de 30,49€ (teto do habitual real) dá desconto real de 50%, e o único retalhista independente (Decathlon, 49,27€) confirma preço de mercado muito superior. Desconto sólido com valor de compra razoável. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
+23:52:19 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Tommy Hilfiger, T-shirt Tommy Logo amarela para homem, 1 unidade — A média de 90 dias de 31,55€ da imagem é superior aos preços reais externos, pelo que o teto do habitual é 19,95€ (Zalando, mesmo modelo), dando apenas ~5% de desconto real. O desconto alegado de 40% não se sustenta face ao mercado independente; não é imperdível.
