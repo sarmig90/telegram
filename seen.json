@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183485",
     "descontosAinanas/183486",
     "chollometro/90921",
     "portugalgeek/306080",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/290612",
     "bilbiamtengarsada/290613",
     "bilbiamtengarsada/290614",
-    "bilbiamtengarsada/290615"
+    "bilbiamtengarsada/290615",
+    "bilbiamtengarsada/290616"
   ],
   "alerted_items": {
     "asin:B0H7K5SHSB": {
@@ -2377,14 +2377,6 @@
     "asin:B0DP4YBD8H": {
       "ts": 1797874022,
       "price": 29.07
-    },
-    "asin:B0BZ55G28D": {
-      "ts": 1797860148,
-      "price": 10.61
-    },
-    "asin:B00AKFFXUW": {
-      "ts": 1797860158,
-      "price": 19.31
     },
     "asin:B0FRV2D8QG": {
       "ts": 1797860497,
@@ -4139,46 +4131,13 @@
     },
     "asin:B08RG1C1TT": {
       "ts": 1797946549
+    },
+    "asin:B0DPKTBL6S": {
+      "ts": 1797946857,
+      "price": 30.49
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "old",
-        "spice",
-        "captain",
-        "gel",
-        "duche",
-        "champo",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 10.61,
-      "ts": 1797860148.2597594,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290333"
-    },
-    {
-      "tokens": [
-        "roberto",
-        "cavalli",
-        "just",
-        "eau",
-        "toilette",
-        "feminina",
-        "fragrancia",
-        "fresca",
-        "exotica",
-        "30"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 19.31,
-      "ts": 1797860158.9545515,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290334"
-    },
     {
       "tokens": [
         "turtle",
@@ -12548,6 +12507,21 @@
       "ts": 1797946548.5919883,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290614"
+    },
+    {
+      "tokens": [
+        "reebok",
+        "event",
+        "sapatilhas",
+        "casuais",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 30.49,
+      "ts": 1797946857.8424838,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290616"
     }
   ],
   "pending_verify": {},
@@ -12578,7 +12552,8 @@
       1797943880.075389,
       1797944591.627378,
       1797946048.205093,
-      1797946657.9102535
+      1797946657.9102535,
+      1797946956.7112253
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -14404,7 +14379,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 337
+      "2026-12-22": 340
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14456,13 +14431,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FZBCYX7F": [
-      {
-        "ts": 1797694276,
-        "p": 57.91,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "url:portugalgeek.com/U2YJj6": [
       {
         "ts": 1797694290,
@@ -25172,24 +25140,18 @@
         "p": 7.33,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DPKTBL6S": [
+      {
+        "ts": 1797946857,
+        "p": 30.49,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797944202,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306668",
-      "produto": "Brennenstuhl Super-Solid Régua de Corrente 8 Tomadas Proteção 13.500 A",
-      "promo": 23.33,
-      "market": 27.44,
-      "disc": 15,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto encontra-se a 23,33€ na Amazon.es, consideravelmente abaixo do preço praticado por retalhistas independentes como a PcComponentes (média de 45,16€),…",
-      "url": "https://portugalgeek.com/1kyN5q"
-    },
     {
       "ts": 1797944217,
       "channel": "PortugalGeek",
@@ -25371,6 +25333,19 @@
       "stage": "2.ª auditoria",
       "reason": "A pesquisa de mercado não identificou o produto exato (NVXNMSD 4x152cm) em retalhistas independentes, apenas marcas diferentes ou variantes não confirmadas. Se…",
       "url": "https://www.amazon.es/dp/B0CQ4FMF5N"
+    },
+    {
+      "ts": 1797946958,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290616",
+      "produto": "Reebok Prime Event Sapatilhas casuais para homem (1 par)",
+      "promo": 30.49,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "A evidência de pesquisa não contém preços para o modelo específico 'Reebok Prime Event', apenas para modelos distintos (Glide e Classic). Sem referência de mer…",
+      "url": "https://www.amazon.es/dp/B0DPKTBL6S"
     }
   ],
   "stage1_usage": {
@@ -25547,7 +25522,8 @@
       1797946297.0543926,
       1797946310.069202,
       1797946368.373502,
-      1797946548.5919447
+      1797946548.5919447,
+      1797946857.8424423
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25555,7 +25531,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797946324,
+      "ts": 1797946851,
       "reason": "erro 432"
     }
   },
@@ -25602,8 +25578,8 @@
         "published": 92
       },
       "2026-12-22": {
-        "seen": 119,
-        "evaluated": 106,
+        "seen": 120,
+        "evaluated": 107,
         "published": 29,
         "super_published": 9
       }
@@ -25734,14 +25710,14 @@
   "last_daily_status_date": "2026-12-21",
   "daily_metrics": {
     "2026-12-22": {
-      "e1_candidates": 95,
-      "e2_audited": 95,
+      "e1_candidates": 96,
+      "e2_audited": 96,
       "e2_approved": 43,
-      "e2_rejected": 52,
-      "e2_batches": 55,
+      "e2_rejected": 53,
+      "e2_batches": 56,
       "e2_batches_vision": 25,
       "rej_low_disc": 101,
-      "rej_no_sources": 65,
+      "rej_no_sources": 66,
       "rej_low_qual": 4,
       "rej_dup": 98,
       "rej_local": 15,
@@ -25749,10 +25725,10 @@
       "amz_eu_cheaper": 1,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
-          "429": 24
+          "429": 25
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "5xx": 23
+          "5xx": 24
         },
         "gemini-3.1-flash-lite": {
           "5xx": 2
@@ -25767,20 +25743,20 @@
           "5xx": 9
         },
         "gemini-4-hydrogen": {
-          "5xx": 14
+          "5xx": 15
         },
         "gemini-3.8-flash": {
-          "5xx": 14
+          "5xx": 15
         },
         "gemini-3.6-flash": {
-          "5xx": 12,
+          "5xx": 13,
           "to": 1
         },
         "gemini-3.5-flash-lite": {
           "5xx": 1
         },
         "nvidia:qwen/qwen4-35b-a3b": {
-          "to": 6
+          "to": 7
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 1
