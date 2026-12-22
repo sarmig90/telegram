@@ -3917,3 +3917,48 @@
 15:22:01 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
 15:22:01 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 15:22:03 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): ByteCintia Impressora térmica de etiquetas Bluetooth para envios (1 unidade) — Rejeitado por falta de fontes independentes: a evidência de pesquisa contém apenas marcas diferentes (Inateck, Iggual, Brother, Cuich) ou preços genéricos de categoria, não permitindo validar o preço de mercado real nem o desconto de 53% alegado.
+
+===== RUN 2026-12-22 15:25:41 WET (#51095313765) =====
+15:25:41 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:25:42 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0FC291JFV): bilbiamtengarsada/290655
+15:25:43 | INFO | [Dezcontos.pt] Ignorado (cooldown alerta asin:B07NSKWRGV): bilbiamtengarsada/290656
+15:25:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290657 (ASIN=B0CG1L8PSF, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+15:26:06 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [262/900 hoje, 3847 mês]
+15:26:06 | INFO | Pesquisa web [tinysearch] 'HOLFENRY Oxímetro de pulso pediátrico com ecrã OLED para crianças preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [420 hoje, 8756 mês]
+15:26:11 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (18.29 EUR vs mediana 25.99 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:26:12 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306635): bilbiamtengarsada/290658
+15:26:12 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0CRDPZM3B): bilbiamtengarsada/290659
+15:26:12 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/290643): bilbiamtengarsada/290660
+15:26:13 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:26:13 | INFO | [PortugalGeek] Sem novas publicações.
+15:26:14 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+15:26:14 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184076 (ASIN=B075VFBFNY, modelo=gemini-3.5-flash-lite)...
+15:26:18 | INFO | Pesquisa web [tinysearch] 'Jeans slim fit Jack Jones GLENN preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [421 hoje, 8757 mês]
+15:26:18 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+15:26:18 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+15:26:40 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [265/900 hoje, 3850 mês]
+15:26:40 | INFO | Pesquisa web [ddgs] 'Jeans slim fit Jack Jones GLENN preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [43 hoje, 1301 mês]
+15:26:52 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (24.39 EUR vs mediana 37.1 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:26:53 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184077 (ASIN=B0FPXDXXYR, modelo=gemini-3.5-flash-lite)...
+15:26:56 | INFO | Pesquisa web [tinysearch] 'Carro LEGO Speed Champions Máquina do Tempo de Regresso ao preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [422 hoje, 8758 mês]
+15:27:04 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (19.3 EUR vs mediana 27.99 EUR, -31%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:27:05 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:27:05 | INFO | [Chollometro] Sem novas publicações.
+15:27:08 | INFO | Pesquisa reviews [tinysearch] 'HOLFENRY Oxímetro de pulso pediátrico com ecrã OLED review pros cons problemas' -> 10 resultado(s) [423 hoje, 8759 mês]
+15:27:10 | INFO | Pesquisa reviews [tinysearch] 'Jack & Jones Jeans Glenn Slim Azul review pros cons problemas' -> 9 resultado(s) [424 hoje, 8760 mês]
+15:27:13 | INFO | Pesquisa reviews [tinysearch] 'LEGO Speed Champions Máquina do Tempo de Regresso review pros cons problemas' -> 9 resultado(s) [425 hoje, 8761 mês]
+15:27:13 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+15:27:13 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+15:27:13 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+15:27:13 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+15:27:13 | WARNING | Quota diária (RPD) esgotada em gemini-3.6-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+15:27:13 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (3 imagem(ns))...
+15:27:14 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+15:27:14 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+15:27:15 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+15:27:15 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+15:28:00 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+15:28:00 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+15:28:04 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): HOLFENRY Oxímetro de pulso pediátrico com ecrã OLED (1 unidade) — O desconto real de 41% face à mediana de mercado (30.95 EUR) é significativo, mas a marca HOLFENRY é genérica e a evidência de reviews é mista/escassa para garantir 'alta confiança' num dispositivo médico. A ausência de histórico de preço verificado na Amazon e a natureza da marca impedem a classificação de 'imperdivel' com confiança alta.
+15:28:04 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Jack & Jones Jeans Glenn Slim Azul (1 unidade) — O preço promocional de 24.39 EUR corresponde ao preço mais baixo encontrado em comparadores independentes (KuantoKusta) e está abaixo do preço de retalho habitual (29.99 EUR no El Corte Inglés). Embora o desconto percentual face à mediana (34.25 EUR) seja de ~29%, o preço absoluto é o mínimo de mercado verificado, garantindo a melhor relação qualidade/preço para este modelo específico. [Bloqueado Python (2.ª auditoria): mediana real 27.19 EUR -> -10%]
+15:28:04 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): LEGO Speed Champions Máquina do Tempo de Regresso ao Futuro (77256) (1 unidade) — O desconto real de 31% face à mediana de mercado (27.99 EUR) é sólido, mas não atinge o limiar de 35% exigido para 'imperdivel' com confiança alta na ausência de um mínimo histórico comprovado inferior ao preço promocional. O preço é bom, mas não excepcional.
