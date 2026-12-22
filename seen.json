@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306255",
     "portugalgeek/306256",
     "portugalgeek/306257",
     "portugalgeek/306258",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/290779",
     "descontosAinanas/184169",
     "bilbiamtengarsada/290780",
-    "bilbiamtengarsada/290781"
+    "bilbiamtengarsada/290781",
+    "bilbiamtengarsada/290782"
   ],
   "alerted_items": {
     "asin:B0BZSBKG25": {
@@ -4320,6 +4320,10 @@
     "asin:B0DGTDBSJ2": {
       "ts": 1797981388,
       "price": 10.16
+    },
+    "asin:B0F4KRYP8L": {
+      "ts": 1797981458,
+      "price": 783.67
     }
   },
   "evaluated_fingerprints": [
@@ -13217,6 +13221,30 @@
       "ts": 1797981388.860904,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290781"
+    },
+    {
+      "tokens": [
+        "sony",
+        "k75s32bp",
+        "smart",
+        "tv",
+        "75",
+        "polegadas",
+        "bravia",
+        "google",
+        "coluna",
+        "x-balanced"
+      ],
+      "codes": [
+        "k75s32bp"
+      ],
+      "strong_codes": [
+        "k75s32bp"
+      ],
+      "price": 783.67,
+      "ts": 1797981458.6628098,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290782"
     }
   ],
   "pending_verify": {},
@@ -15372,7 +15400,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 734
+      "2026-12-22": 735
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15412,7 +15440,7 @@
       "2026-12-19": 539,
       "2026-12-20": 526,
       "2026-12-21": 392,
-      "2026-12-22": 427
+      "2026-12-22": 430
     },
     "vinted": {
       "2026-12-13": 6,
@@ -15425,20 +15453,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/tPp6Rq": [
-      {
-        "ts": 1797720090,
-        "p": 13.68,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/oGui0T": [
-      {
-        "ts": 1797720115,
-        "p": 18.04,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/tFwqbv": [
       {
         "ts": 1797720126,
@@ -26188,24 +26202,18 @@
         "p": 10.16,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0F4KRYP8L": [
+      {
+        "ts": 1797981458,
+        "p": 783.67,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797974129,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184129",
-      "produto": "Restivoil Fisiológico Sebonormalizante 250ml",
-      "promo": 9.05,
-      "market": 12.43,
-      "disc": 27,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Não existem retalhistas independentes suficientes para validar o preço de mercado de forma robusta. O desconto calculado face ao preço de referência de mercado…",
-      "url": "https://www.amazon.es/dp/B00S18VH8M"
-    },
     {
       "ts": 1797974212,
       "channel": "Descontos AINANAS",
@@ -26387,6 +26395,19 @@
       "stage": "2.ª auditoria",
       "reason": "Desconto real de 34% face à mediana de 27,99€ (25,99€ e 29,99€), ligeiramente abaixo do limiar de 35%. Sem histórico nos canais nem gráfico de 90 dias que comp…",
       "url": "https://www.amazon.es/dp/B07WPSKT6L"
+    },
+    {
+      "ts": 1797981464,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290782",
+      "produto": "Sony K75S32BP (BRAVIA 3) 75 polegadas",
+      "promo": 783.67,
+      "market": 949.44,
+      "disc": 17,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 783,67€ é apenas marginalmente inferior ao preço de mercado atual em Portugal (799,99€), não atingindo o limiar de desconto necessário p…",
+      "url": "https://www.amazon.es/dp/B0F4KRYP8L"
     }
   ],
   "stage1_usage": {
@@ -26792,7 +26813,8 @@
       1797981054.0841203,
       1797981071.0373259,
       1797981358.801057,
-      1797981388.8608673
+      1797981388.8608673,
+      1797981458.6627707
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26846,8 +26868,8 @@
         "published": 92
       },
       "2026-12-22": {
-        "seen": 284,
-        "evaluated": 236,
+        "seen": 285,
+        "evaluated": 237,
         "published": 66,
         "super_published": 24
       }
@@ -26984,12 +27006,12 @@
       "e2_rejected": 114,
       "e2_batches": 123,
       "e2_batches_vision": 27,
-      "rej_low_disc": 177,
+      "rej_low_disc": 178,
       "rej_no_sources": 157,
       "rej_low_qual": 7,
       "rej_dup": 202,
       "rej_local": 33,
-      "amz_eu_checked": 60,
+      "amz_eu_checked": 61,
       "amz_eu_cheaper": 3,
       "amz_eu_rescued": 1,
       "model_errors": {
