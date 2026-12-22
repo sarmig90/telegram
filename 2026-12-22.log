@@ -4588,3 +4588,31 @@
 17:18:55 | INFO | [Descontos AINANAS] Sem novas publicações.
 17:18:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 17:18:55 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-22 17:20:48 WET (#51121468725) =====
+17:20:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:20:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290685 (ASIN=B00XAPFTOO, modelo=gemini-3.5-flash-lite)...
+17:20:56 | INFO | Pesquisa web [tinysearch] 'LU TUC Bolachas salgadas crocantes com sabor a queijo 100 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [490 hoje, 8826 mês]
+17:21:04 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): LU TUC Bolachas salgadas crocantes com sabor a queijo, Pack 2x 100g — O pack de duas unidades custa 2,40€ na Amazon, enquanto o preço de mercado habitual em superfícies como Continente e Pingo Doce é de 2,88€, resultando num desconto real de apenas 17%. [Bloqueado Python: mediana real 2.88 EUR -> -17%]
+17:21:07 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290686 (ASIN=B0H83R9GWR, modelo=gemini-3.5-flash-lite)...
+17:21:10 | INFO | Pesquisa web [tinysearch] 'Tronsmart Mirtune C3 Plus Coluna portátil Bluetooth de 50 W preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [491 hoje, 8827 mês]
+17:21:24 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (34.99 EUR vs mediana 78.76 EUR, -56%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:21:24 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:21:24 | INFO | [PortugalGeek] Sem novas publicações.
+17:21:26 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:21:26 | INFO | [Descontos AINANAS] Sem novas publicações.
+17:21:26 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:21:26 | INFO | [Chollometro] Sem novas publicações.
+17:21:29 | INFO | Pesquisa reviews [tinysearch] 'Tronsmart Mirtune C3 Plus Coluna portátil Bluetooth review pros cons problemas' -> 10 resultado(s) [492 hoje, 8828 mês]
+17:21:29 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+17:21:29 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:21:29 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:21:29 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:21:29 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+17:21:29 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+17:21:29 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+17:21:30 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+17:21:30 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+17:22:15 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+17:22:15 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+17:22:16 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Tronsmart Mirtune C3 Plus Coluna portátil Bluetooth 1 unidade — Rejeitado por falta de fontes independentes suficientes (apenas 1 retalhista válido encontrado, exigem-se >= 2) e ausência de histórico de preço verificado (CamelCamelCamel/Keepa) para validar a média de 90 dias de 90.52 EUR, que parece inflacionada face ao preço de mercado real de ~67 EUR.
