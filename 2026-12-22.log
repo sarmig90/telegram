@@ -1989,3 +1989,21 @@
 09:51:40 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
 09:51:40 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
 09:51:51 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): HoneyHolly Garrafa de água 1L com marcador de tempo — Faltam retalhistas independentes válidos na evidência para o produto novo (liquidazon.es é agregador e bidoro.pt está esgotado em estado 'Como novo'), impedindo a validação independente do desconto.
+
+===== RUN 2026-12-22 09:55:37 WET (#51027626019) =====
+09:55:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:55:37 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290574 (ASIN=B0FH97HQYS, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:55:39 | INFO | Pesquisa web [tinysearch] 'Redkey W15 Aspirador vertical sem fios para sólidos e líquidos preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [155 hoje, 8491 mês]
+09:55:40 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:55:40 | INFO | Pesquisa web [exa] 'Redkey W15 Aspirador vertical sem fios para sólidos e líquidos preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [31/45 hoje, 615 mês]
+09:55:42 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (106.22 EUR vs mediana 158.66 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:55:42 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:55:42 | INFO | [PortugalGeek] Sem novas publicações.
+09:55:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:55:46 | INFO | [Descontos AINANAS] Sem novas publicações.
+09:55:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:55:47 | INFO | [Chollometro] Sem novas publicações.
+09:55:49 | INFO | Pesquisa reviews [tinysearch] 'Redkey W15 Aspirador vertical sem fios para sólidos review pros cons problemas' -> 9 resultado(s) [156 hoje, 8492 mês]
+09:55:49 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:56:06 | INFO | Amazon EU [B0FH97HQYS]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 106.22 € [135/900 hoje, 3720 mês]
+09:56:07 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (8/16 hoje)): Redkey W15 Aspirador vertical sem fios para sólidos e líquidos (1 unidade) (-33% / 52.44 EUR)
