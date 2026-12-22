@@ -4483,3 +4483,37 @@
 17:03:05 | WARNING | API Gemini indisponível (503 em 0.5s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 17:03:14 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.7s) na Etapa 1 — failover imediato no pool.
 17:03:14 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-22 17:05:57 WET (#51118072316) =====
+17:05:57 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:05:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290680 (ASIN=B0FXN1T51G, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:06:04 | INFO | TinyFetch: 3/3 URL(s) lidos -> 1 preço(s) extraído(s) [288/900 hoje, 3873 mês]
+17:06:04 | INFO | Pesquisa web [tinysearch] 'Under Armour UA W Surge 5 Sapatilhas casuais para mulher preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [477 hoje, 8813 mês]
+17:06:16 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (33.52 EUR vs mediana 66.08 EUR, -49%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:06:16 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290681 (ASIN=B0GCKDYQW4, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:06:20 | INFO | Pesquisa web [tinysearch] 'no L Xinlong Manta Sherpa Panda Manta vestível com mangas preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [478 hoje, 8814 mês]
+17:06:27 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Xinlong Manta Sherpa Panda | Manta vestível com mangas e capuz (1 unidade) — O preço promocional de 23,27 EUR apresenta um desconto real de 24% face ao valor habitual de 30,49 EUR, mas não atinge o limiar de 35% necessário para o estatuto imperdível.
+17:06:29 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:06:29 | INFO | [PortugalGeek] A avaliar portugalgeek/306690 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+17:06:32 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://kleinanzeigen.de/s-anzeige/chix-girls-club-18er-pack/3487583730-23-3163 -> https://www.kleinanzeigen.de/s-spielzeug/mitte/c23l3191
+17:06:34 | INFO | Pesquisa web [tinysearch] 'DISPLAY CHIX GIRLS CLUB GLITTER preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [479 hoje, 8815 mês]
+17:06:34 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+17:06:34 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+17:06:43 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [290/900 hoje, 3875 mês]
+17:06:43 | INFO | Pesquisa web [ddgs] 'DISPLAY CHIX GIRLS CLUB GLITTER preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [52 hoje, 1310 mês]
+17:06:57 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | baixa): Blue Ocean, Chix Girls Club Glitter Display (1 unidade) — O produto apresenta um desconto real de 49% face ao preço de referência habitual de 9,99€, situando-se abaixo da mediana de mercado para unidades avulsas. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+17:06:57 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:06:58 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0H8D7Y5C2): descontosAinanas/184081
+17:06:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:06:59 | INFO | [Chollometro] Sem novas publicações.
+17:07:02 | INFO | Pesquisa reviews [tinysearch] 'Under Armour UA W Surge 5 Sapatilhas casuais review pros cons problemas' -> 9 resultado(s) [480 hoje, 8816 mês]
+17:07:02 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+17:07:02 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:07:02 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:07:02 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:07:02 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+17:07:03 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+17:07:03 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+17:07:03 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+17:07:03 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+17:07:27 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Under Armour UA W Surge 5 Sapatilhas casuais para mulher (1 par) — Desconto de 49% face ao único retalhista independente (86,45 EUR) cumpre o limiar de 35%, mas apenas 1 fonte externa válida foi encontrada na evidência de pesquisa (Runnea.pt), o que não satisfaz o mínimo de 2 retalhistas independentes exigido para aprovação com confiança alta. A média de 90 dias (66,08 EUR) não pôde ser verificada independentemente. Rejeição por insuficiência de fontes, não por falta de desconto.
