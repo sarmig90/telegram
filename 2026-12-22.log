@@ -6086,3 +6086,28 @@
 21:20:46 | INFO | [Descontos AINANAS] Sem novas publicações.
 21:20:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:20:47 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-22 21:25:39 WET (#51173853978) =====
+21:25:39 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:25:39 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:25:39 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:25:39 | INFO | [PortugalGeek] Sem novas publicações.
+21:25:40 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:25:41 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184131 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+21:25:48 | INFO | Pesquisa web [tinysearch] 'Conjunto Tempest Calamity 3 em 1 com teclado PT-PT preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [699 hoje, 9035 mês]
+21:25:48 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:25:48 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:25:51 | INFO | Pesquisa web [ddgs] 'Conjunto Tempest Calamity 3 em 1 com teclado PT-PT preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [111 hoje, 1369 mês]
+21:25:54 | WARNING | Erro na pesquisa ddgs (Conjunto Tempest Calamity 3 em preço): No results found.
+21:25:58 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Conjunto Tempest Calamity 3 em 1 (Teclado PT-PT, Rato e Tapete) — O preço de 16,25€ representa um desconto real de 32% face ao valor de mercado habitual de 23,99€, situando-se abaixo da média recente de 19,99€. [Bloqueado Python: apenas 0 fonte(s) externa(s) válida(s), mínimo 2]
+21:25:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:26:00 | INFO | [Chollometro] A avaliar chollometro/91038 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+21:26:05 | INFO | Pesquisa web [tinysearch] 'Diario secreto de Stitch preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [700 hoje, 9036 mês]
+21:26:15 | INFO | [Chollometro] Candidato aprovado no crivo Python (5.46 EUR vs mediana 18.99 EUR, -71%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:26:18 | INFO | Pesquisa reviews [tinysearch] 'Diário Secreto Stitch (Undercover review pros cons problemas' -> 10 resultado(s) [701 hoje, 9037 mês]
+21:26:18 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+21:26:18 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:26:18 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:26:18 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:26:18 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+21:26:36 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (baixa): Diário Secreto Stitch (Undercover), tapa dura com cadeado, 1 unidade — Não existem >= 2 retalhistas independentes com o mesmo produto (as referências encontradas são variantes diferentes ou diários eletrónicos de outra marca), pelo que o desconto de 54% sobre um PVP de 11,99€ não é verificável. Sem fontes válidas nem histórico Amazon na evidência, rejeita-se com confiança baixa.
