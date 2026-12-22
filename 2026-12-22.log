@@ -1766,3 +1766,36 @@
 09:16:01 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
 09:16:01 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
 09:16:09 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): LEGO Star Wars Juggernaut da República 75413 (813 peças) — O preço promocional de 106,73 EUR representa um desconto real de apenas 16% face à mediana de mercado (126,80 EUR) e não é mínimo histórico, existindo registo no comparador a 103,60 EUR.
+
+===== RUN 2026-12-22 09:21:07 WET (#51020810951) =====
+09:21:07 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:21:07 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290567 (ASIN=B08D98N8V5, modelo=gemini-3.5-flash-lite)...
+09:21:11 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://pt.shein.com/Women-s-Fashion-Wide-Calf-High-Boots-Holiday-Vacation-Vibe-Foldable-Shaft-Chunky-Heel-Black-High-Heels-Sexy-Outdoor-Knee-High-Boots-Wide-Calf-High-Heel-Boots-p-514754614.html -> https://pt.shein.com/risk/challenge?captcha_type=903&redirection=https%3A%2F%2Fpt.shein.com%2FWomen-s-Fashion-Wide-Calf-High-Boots-Holiday-Vacation-Vibe-Foldable-Shaft-Chunky-Heel-Black-High-Heels-Sexy-Outdoor-Knee-High-Boots-Wide-Calf-High-Heel-Boots-p-514754614.html&risk-id=E4980396129481401860
+09:21:11 | INFO | Pesquisa web [tinysearch] 'Gaatpot Botins de inverno para mulher com salto em cunha preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [121 hoje, 8457 mês]
+09:21:11 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:21:11 | INFO | Pesquisa web [exa] 'Gaatpot Botins de inverno para mulher com salto em cunha preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [21/45 hoje, 605 mês]
+09:21:14 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Gaatpot, botins de inverno para mulher com salto em cunha (1 unidade) — O produto apresenta um preço promocional de 38,31€ face a uma média de mercado de 56,00€, traduzindo-se num desconto real de cerca de 32% com base na evidência recolhida. [Bloqueado Python: Amazon é a única fonte sem histórico de preço verificado (CamelCamelCamel/Keepa/Savemoney)]
+09:21:14 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290568 (ASIN=B0FRSMF77X, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:21:24 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [113/900 hoje, 3698 mês]
+09:21:24 | INFO | Pesquisa web [tinysearch] 'LEGO Marvel Spider-Man 76349 Set de construção Perseguição ao Furgão preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [122 hoje, 8458 mês]
+09:21:24 | INFO | Pesquisa web [exa] 'LEGO Marvel Spider-Man 76349 Set de construção Perseguição ao Furgão preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [22/45 hoje, 606 mês]
+09:21:31 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (32.52 EUR vs mediana 44.99 EUR, -28%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:21:32 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:21:32 | INFO | [PortugalGeek] Sem novas publicações.
+09:21:32 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:21:32 | INFO | [Descontos AINANAS] Sem novas publicações.
+09:21:33 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:21:33 | INFO | [Chollometro] Sem novas publicações.
+09:21:34 | INFO | Pesquisa reviews [tinysearch] 'LEGO Marvel Spider-Man 76349 Set de construção Perseguição review pros cons problemas' -> 5 resultado(s) [123 hoje, 8459 mês]
+09:21:34 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:21:35 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+09:21:35 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:21:36 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+09:21:36 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:21:37 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:21:37 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+09:21:38 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:21:38 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+09:21:39 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+09:21:39 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+09:21:53 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por openrouter:z-ai/glm-5.3:free (1/45 hoje)): LEGO Marvel Spider-Man 76349 Perseguição ao Furgão Prisional, 367 peças, 1 unidade (-35% / 17.47 EUR)
