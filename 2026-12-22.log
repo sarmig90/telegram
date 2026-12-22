@@ -4438,3 +4438,36 @@
 16:52:27 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
 16:52:27 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 16:52:29 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Munich Sapatilhas desportivas para crianças Fun Kid 10 (1 par) — O desconto real face à mediana de mercado (24.70 EUR) é de apenas 17.7%, abaixo do limiar de 20% exigido para mínimo histórico ou 35% para desconto direto. Além disso, o El Corte Inglés vende o mesmo modelo por 20.00 EUR, tornando a oferta da Amazon menos competitiva e sem vantagem clara.
+
+===== RUN 2026-12-22 16:55:39 WET (#51115812310) =====
+16:55:39 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:55:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290679 (ASIN=B0HDYLVK1N, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:56:06 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+16:56:06 | INFO | Pesquisa web [tinysearch] 'VIWAVE Manta elétrica de flanela e sherpa 180 x 130 preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [473 hoje, 8809 mês]
+16:56:06 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+16:56:06 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+16:56:09 | INFO | Pesquisa web [ddgs] 'VIWAVE Manta elétrica de flanela e sherpa 180 x 130 preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [51 hoje, 1309 mês]
+16:56:12 | WARNING | Erro na pesquisa ddgs (VIWAVE Manta elétrica de flanela preço): No results found.
+16:56:12 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+16:56:23 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (37.74 EUR vs mediana 54.99 EUR, -31%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:56:23 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:56:23 | INFO | [PortugalGeek] Sem novas publicações.
+16:56:24 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+16:56:24 | INFO | [Descontos AINANAS] Sem novas publicações.
+16:56:24 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:56:24 | INFO | [Chollometro] Sem novas publicações.
+16:56:48 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+16:56:48 | INFO | Reforço 2.ª auditoria [tinysearch] 'VIWAVE Manta elétrica de flanela e sherpa 180 x preço Portugal Espanha' -> 5 resultado(s) (1 com preço, 1 indep., 0 hist.) [474 hoje, 8810 mês]
+16:56:50 | INFO | Pesquisa reviews [tinysearch] 'VIWAVE Manta elétrica de flanela e sherpa review pros cons problemas' -> 7 resultado(s) [475 hoje, 8811 mês]
+16:56:50 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+16:56:50 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+16:56:50 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:56:50 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:56:50 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+16:56:51 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+16:56:51 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+16:56:52 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+16:56:52 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+16:57:37 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+16:57:37 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+16:57:38 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): VIWAVE Manta elétrica de flanela e sherpa 180 x 130 cm — Rejeitado por falta de histórico de preço verificado e insuficiência de retalhistas independentes (apenas 1 fonte válida encontrada, deubaxxl.pt, com preço significativamente superior). O desconto real face ao preço de mercado mais baixo identificado (43.19 EUR) é de apenas 13%, abaixo do limiar de 20% exigido para mínimo histórico ou 35% para desconto direto.
