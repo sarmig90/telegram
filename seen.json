@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90910",
     "portugalgeek/306006",
     "portugalgeek/306007",
     "portugalgeek/306008",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/290534",
     "descontosAinanas/183954",
     "descontosAinanas/183955",
-    "descontosAinanas/183956"
+    "descontosAinanas/183956",
+    "descontosAinanas/183957"
   ],
   "alerted_items": {
     "asin:B0FVX6HTVM": {
@@ -4324,6 +4324,10 @@
     "asin:B0DWF3CTHV": {
       "ts": 1797902748,
       "price": 19.3
+    },
+    "asin:B09B7FJXQX": {
+      "ts": 1797904554,
+      "price": 10.01
     }
   },
   "evaluated_fingerprints": [
@@ -13210,6 +13214,22 @@
       "ts": 1797902748.0475812,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290533"
+    },
+    {
+      "tokens": [
+        "conjunto",
+        "gorros",
+        "natal",
+        "winmany",
+        "adulto",
+        "crianca"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.01,
+      "ts": 1797904554.2703173,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183957"
     }
   ],
   "pending_verify": {},
@@ -15653,7 +15673,7 @@
       "2026-12-19": 45,
       "2026-12-20": 45,
       "2026-12-21": 45,
-      "2026-12-22": 8
+      "2026-12-22": 9
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -15668,7 +15688,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 64
+      "2026-12-22": 65
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26447,24 +26467,18 @@
         "p": 19.3,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B09B7FJXQX": [
+      {
+        "ts": 1797904554,
+        "p": 10.01,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797900699,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290514",
-      "produto": "Whraills Relógio Inteligente 4G para crianças (1 unidade)",
-      "promo": 47.49,
-      "market": 67.28,
-      "disc": 29,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O desconto de 41% face à mediana de 79,99€ cumpre o limiar de 35%, mas o produto é rejeitado por qualidade: a marca Whraills é genérica sem reputação técnica,…",
-      "url": "https://www.amazon.es/dp/B0HJR787ST"
-    },
     {
       "ts": 1797900960,
       "channel": "Dezcontos.pt",
@@ -26646,6 +26660,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço de 19,30€ é inferior ao praticado pelos retalhistas nacionais e situa-se abaixo da média de mercado, representando um excelente valor para este set. [B…",
       "url": "https://www.amazon.es/dp/B0DWF3CTHV"
+    },
+    {
+      "ts": 1797904554,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183957",
+      "produto": "Winmany Conjunto de gorros de Natal (2 unidades)",
+      "promo": 10.01,
+      "market": 14.95,
+      "disc": 33,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "Embora o desconto face ao preço de mercado mais baixo (14,95€) seja de 33%, a marca é genérica e não possui histórico de preços verificado, não cumprindo os cr…",
+      "url": "https://www.amazon.es/dp/B09B7FJXQX"
     }
   ],
   "stage1_usage": {
@@ -27093,7 +27120,8 @@
       1797902454.3280654,
       1797902483.1046016,
       1797902492.661861,
-      1797902748.0475368
+      1797902748.0475368,
+      1797904554.2702708
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -27105,7 +27133,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797902155,
+      "ts": 1797904545,
       "reason": "erro 432"
     }
   },
@@ -27195,8 +27223,8 @@
         "published": 9
       },
       "2026-12-22": {
-        "seen": 6,
-        "evaluated": 1,
+        "seen": 7,
+        "evaluated": 2,
         "published": 1
       }
     },
@@ -27279,7 +27307,7 @@
       "e2_rejected": 11,
       "e2_batches": 13,
       "rej_low_disc": 18,
-      "rej_no_sources": 3,
+      "rej_no_sources": 4,
       "rej_low_qual": 2,
       "rej_dup": 7,
       "amz_eu_checked": 11,
