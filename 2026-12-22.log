@@ -67,3 +67,32 @@
 00:16:02 | INFO | [Descontos AINANAS] Sem novas publicações.
 00:16:02 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 00:16:02 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-22 00:20:43 WET (#50934001480) =====
+00:20:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:20:44 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290497 (ASIN=B00ZUUEBOQ, modelo=gemini-3.1-flash-lite)...
+00:20:47 | INFO | Pesquisa web [tinysearch] 'De'Longhi Radia S Radiador a óleo portátil de 9 elementos preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [7 hoje, 8343 mês]
+00:20:54 | INFO | Amazon EU [B00ZUUEBOQ]: 3/3 lidas (ok=2, captcha=0, indisp=0, nao_fba=0) -> melhor Amazon.it 59.83 € (~69.82 € PT) vs 90.47 € (-20.65 €) [8/900 hoje, 3593 mês]
+00:20:54 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): De'Longhi Radia S TRRS0920 (9 elementos) — O preço promocional de 90,47€ é competitivo, mas não atinge o limiar de 35% de desconto necessário para ser considerado imperdível, situando-se apenas ligeiramente abaixo da média de mercado atual.
+00:20:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290498 (ASIN=B0HHNY9HR9, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:20:57 | INFO | Pesquisa web [tinysearch] 'Cecotec DryWave Nebula Olive Secador com difusor e 2 acessórios preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [8 hoje, 8344 mês]
+00:21:05 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Cecotec DryWave Nebula Olive, Secador com difusor e 2 acessórios — O preço promocional de 30,39€ é superior ao preço de venda direta no site oficial da marca (29,90€), não constituindo um mínimo histórico nem um desconto relevante. [Bloqueado Python: mediana real 34.90 EUR -> -13%]
+00:21:05 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290499 (ASIN=B0GN9H2SDS, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:21:09 | INFO | Pesquisa web [tinysearch] 'Atari Rayman 30th Anniversary Edition Jogo para PlayStation 5 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [9 hoje, 8345 mês]
+00:21:15 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (16.73 EUR vs mediana 24.95 EUR, -33%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:21:16 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:21:16 | INFO | [PortugalGeek] Sem novas publicações.
+00:21:16 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:21:16 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:21:17 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:21:17 | INFO | [Chollometro] Sem novas publicações.
+00:21:19 | INFO | Pesquisa reviews [tinysearch] 'Atari, Rayman 30th Anniversary Edition para PlayStation 5 review pros cons problemas' -> 10 resultado(s) [10 hoje, 8346 mês]
+00:21:19 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:21:19 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:21:19 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:21:19 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:21:19 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+00:21:20 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+00:21:20 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+00:21:27 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://precioreal.com/comparador/productos/rayman-30th-anniversary-edition-644ae768 -> https://precioreal.com/comparador/productos/rayman-30th-anniversary-edition-439a7d22/ps5
+00:21:28 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (3/200 hoje)): Atari, Rayman 30th Anniversary Edition para PlayStation 5 (1 unidade) (-33% / 8.17 EUR)
