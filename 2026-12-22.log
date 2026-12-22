@@ -3095,3 +3095,39 @@
 13:03:24 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (alta): Jack & Jones Jjestar JJ Sweat Hood Noos camisola com capuz — A mediana de mercado é 21,17€. O preço de 20,33€ representa um desconto de ~4%, insuficiente para a via (a). No entanto, o post indica 'MÍNIMO HISTÓRICO'. Se assumirmos que o mínimo histórico é válido e o desconto face ao PVP (40,65€) é alto, mas a regra exige desconto face à mediana real. 20.33 vs 21.17 é < 20%. Reavaliando: A regra 5b exige 'mínimo histórico comprovado E desconto real >= 20%'. O desconto real face à mediana (21.17) é apenas 4%. Portanto, não cumpre a via b. Cumpre a via a? Não (4% < 35%). Logo, imperdivel deve ser false? Espera, a regra 5 diz: 'Define imperdivel: true ... sempre que ... cumprir uma destas vias'. Se não cumprir, define imperdivel: false. Mas a confiança é alta porque as fontes são sólidas. O desconto é fraco face ao mercado atual. Vou marcar imperdivel: false. [Bloqueado Python (2.ª auditoria): teto média 90d 20.33 EUR (lojas 29.27 EUR) -> -0%]
 13:03:24 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (alta): Polti Vaporetto SV460 Duplo — A mediana de mercado é 103,99€. O preço de 91,48€ representa um desconto de ~12%. Não cumpre a via (a) (>=35%) nem a via (b) (mínimo histórico + >=20%). No entanto, o preço está abaixo do preço mais baixo encontrado em comparadores (99,99€). A regra 5 é estrita: se não cumprir as vias, imperdivel é false. Mas espera, a regra 5 diz 'sempre que ... cumprir uma destas vias'. Se não cumprir, 'Caso contrário, define imperdivel: false'. Vou seguir a regra estritamente. Imperdivel: false. [Bloqueado Python (2.ª auditoria): mediana real 103.99 EUR -> -12%]
 13:03:24 | WARNING | Limite global de tempo da 2.ª auditoria atingido — 3 candidato(s) guardados na fila para a próxima execução.
+
+===== RUN 2026-12-22 13:03:47 WET (#51063901460) =====
+13:03:47 | INFO | Recuperados 3 candidato(s) adiado(s) para 2.ª auditoria.
+13:03:50 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:03:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290605 (ASIN=B0DX88JGM6, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:04:00 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [205/900 hoje, 3790 mês]
+13:04:00 | INFO | Pesquisa web [tinysearch] 'Ring Outdoor Camera Plus 2K PoE Câmara exterior branca com preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [319 hoje, 8655 mês]
+13:04:05 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://ring.com/products/outdoor-cam-plus -> https://ring.com/products/outdoor-cam-plus
+13:04:05 | INFO | Pesquisa web [tinysearch] 'Ring Outdoor Camera Plus 2K PoE Câmara exterior preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [320 hoje, 8656 mês]
+13:04:05 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+13:04:05 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+13:04:09 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://ring.com/products/outdoor-cam-plus -> https://ring.com/products/outdoor-cam-plus
+13:04:11 | INFO | Pesquisa web [ddgs] 'Ring Outdoor Camera Plus 2K PoE Câmara exterior branca com preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [22 hoje, 1280 mês]
+13:04:21 | INFO | Amazon EU [B0DX88JGM6]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 66.06 € [208/900 hoje, 3793 mês]
+13:04:21 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Ring Outdoor Camera Plus 2K PoE — A câmara Ring Outdoor Camera Plus 2K PoE é encontrada na Ring Portugal por 52,00€ (embora a versão PoE tenha especificações técnicas ligeiramente distintas na oferta global), mas face ao preço habitual de referência na imagem (172,80€), a promoção atual na Amazon a 66,06€ apresenta um desconto real superior a 60%. [Bloqueado Python: mediana real 52.00 EUR -> +27%]
+13:04:22 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290606 (ASIN=B0CZ9LGZ29, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:04:23 | INFO | Pesquisa web [tinysearch] 'adidas Squadra 25 T-shirt de futebol de manga comprida para preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [321 hoje, 8657 mês]
+13:04:32 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (14.23 EUR vs mediana 28.46 EUR, -50%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:04:32 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:04:32 | INFO | [PortugalGeek] Sem novas publicações.
+13:04:33 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:04:33 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:04:33 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:04:33 | INFO | [Chollometro] Sem novas publicações.
+13:04:35 | INFO | Pesquisa reviews [tinysearch] 'LEGO Minecraft O esqueleto 21594 review pros cons problemas' -> 10 resultado(s) [322 hoje, 8658 mês]
+13:04:38 | INFO | Pesquisa reviews [tinysearch] 'adidas Homem SQUADRA25 Camisola de Guarda-redes de Manga review pros cons problemas' -> 10 resultado(s) [323 hoje, 8659 mês]
+13:04:40 | INFO | Pesquisa reviews [tinysearch] 'adidas Conjunto de 3 pares de meias clássicas, review pros cons problemas' -> 10 resultado(s) [324 hoje, 8660 mês]
+13:04:40 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+13:04:42 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+13:05:05 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (6/16 hoje)): LEGO Minecraft O Esqueleto 21594 (502 peças) (-36% / 17.68 EUR)
+13:05:07 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (6/16 hoje)): adidas Homem SQUADRA25 Camisola de Guarda-redes de Manga Comprida (1 unidade) (-50% / 14.18 EUR)
+13:05:07 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (alta): adidas Conjunto unissexo de 3 pares de meias clássicas, 3 bandas com amortecimento (Pack de 3 pares) — Não é mínimo histórico nem tem desconto real: a própria loja oficial adidas.pt vende por 7,00€ e há vários tamanhos no KuantoKusta abaixo de 9,10€.
+13:05:09 | INFO | Pesquisa reviews [tinysearch] 'Adidas T-shirt de futebol de manga comprida Squadra review pros cons problemas' -> 10 resultado(s) [325 hoje, 8661 mês]
+13:05:09 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+13:05:09 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+13:05:17 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Adidas T-shirt de futebol de manga comprida Squadra 25 homem, 1 unidade — Os preços do KuantoKusta na evidência referem-se à própria Amazon.es, restando apenas a adidas.pt (17,50 EUR numa variante de guarda-redes, ~19% de diferença) e sem histórico de preço Amazon verificado.
