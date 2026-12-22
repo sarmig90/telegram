@@ -4730,3 +4730,54 @@
 17:38:03 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): FOREO UFO 3 - Dispositivo de spa facial 5 em 1 — O preço promocional de 90,47€ representa um desconto real de ~51% face à mediana de mercado (184,29€). A presença de um preço de 50€ no El Corte Inglés sugere possível erro de preço ou variante específica, mas a maioria das fontes independentes valida o preço habitual em torno dos 180-190€, confirmando a oportunidade. [Bloqueado Python (2.ª auditoria): mediana real 77.02 EUR -> +17%]
 17:38:03 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): LIEBESKIND L Small Pebble, Mala shopper para mulher, cor creme — O desconto real face à mediana de mercado (129.80€) é de apenas 19%, abaixo do limiar de 35% para aprovação automática. A evidência de preços muito mais baixos (54-65€) refere-se a modelos diferentes (Linn/Zena), não ao modelo 'L Small Pebble' anunciado, o que invalida a comparação direta e a alegação de mínimo histórico.
 17:38:03 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Under Armour | Boné de basebol preto para criança — Embora o desconto face à mediana (18.49€) seja de ~40%, a presença de um preço de 5.00€ na JD Sports (possivelmente erro de preço ou variante específica) e a falta de confirmação de que o modelo exato (B09WCVZZJN) corresponde às referências encontradas (que misturam adultos e crianças, e diferentes modelos) geram dúvida. A confiança é baixa devido à ambiguidade do modelo e à variabilidade extrema dos preços de mercado.
+
+===== RUN 2026-12-22 17:40:49 WET (#51125875633) =====
+17:40:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:40:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290694 (ASIN=B0FKNCHSHC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:40:52 | INFO | Pesquisa web [tinysearch] 'TOM TAILOR Denim Mariska Mala a tiracolo compacta para mulher preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [509 hoje, 8845 mês]
+17:40:52 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+17:40:52 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+17:40:57 | INFO | Pesquisa web [ddgs] 'TOM TAILOR Denim Mariska Mala a tiracolo compacta para mulher preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [58 hoje, 1316 mês]
+17:41:00 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (17.66 EUR vs mediana 37.36 EUR, -53%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:41:00 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:41:01 | INFO | [PortugalGeek] A avaliar portugalgeek/306699 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+17:41:09 | INFO | Pesquisa web [tinysearch] 'Clementoni 35056 Puzzle de 500 peças Veneza iluminada preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [510 hoje, 8846 mês]
+17:41:14 | INFO | Pesquisa web [tinysearch] 'Clementoni Puzzle de Veneza iluminada preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [511 hoje, 8847 mês]
+17:41:22 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): Clementoni Puzzle 500 peças - Veneza Iluminada (35056) — O preço promocional de 10,16€ fica ligeiramente abaixo da mediana de mercado de 12,12€, representando um desconto real de cerca de 19%, insuficiente para a classificação de imperdível. [Bloqueado Python: mediana real 12.12 EUR -> -16%]
+17:41:22 | INFO | [PortugalGeek] A avaliar portugalgeek/306700 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:41:35 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [308/900 hoje, 3893 mês]
+17:41:35 | INFO | Pesquisa web [tinysearch] 'Wilson NFL Team Tailgate American Football Goma preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [512 hoje, 8848 mês]
+17:41:41 | INFO | TinyFetch: 1/2 URL(s) lidos -> 1 preço(s) extraído(s) [309/900 hoje, 3894 mês]
+17:41:41 | INFO | Pesquisa web [ddgs] 'Wilson NFL Team Tailgate American Football Goma preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [59 hoje, 1317 mês]
+17:41:49 | WARNING | API Gemini indisponível (503 em 2.3s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+17:41:58 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (7.12 EUR vs mediana 16.49 EUR, -57%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:41:58 | INFO | [PortugalGeek] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306693): portugalgeek/306701
+17:41:59 | INFO | [PortugalGeek] A avaliar portugalgeek/306702 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:42:01 | INFO | Pesquisa web [tinysearch] 'Montana West Mochilas unissexo para crianças 800-s013 preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [513 hoje, 8849 mês]
+17:42:04 | INFO | Pesquisa web [ddgs] 'Montana West Mochilas unissexo para crianças 800-s013 preço Portugal Espanha' -> 3 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [60 hoje, 1318 mês]
+17:42:08 | INFO | Pesquisa web [ddgs] 'Montana West Mochilas unissexo para preço' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [61 hoje, 1319 mês]
+17:42:08 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+17:42:17 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | baixa): Montana West Mochilas unissexo para crianças 800-s013, 1 unidade — O preço promocional de 24,38€ não pode ser validado por falta de fontes de mercado externas fiáveis, resultando numa confiança baixa.
+17:42:17 | INFO | [PortugalGeek] A avaliar portugalgeek/306703 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+17:42:21 | INFO | Pesquisa web [tinysearch] 'PUMA Mochila Phase pequena preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [514 hoje, 8850 mês]
+17:42:37 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | baixa): PUMA Mochila Phase pequena — A evidência web apresenta apenas uma fonte externa com preço de 18,00€, não atingindo o mínimo de duas fontes independentes exigido para alta confiança.
+17:42:37 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:42:38 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GCKDYQW4): descontosAinanas/184085
+17:42:38 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FPXG724G): descontosAinanas/184086
+17:42:41 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:42:41 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91027
+17:42:44 | INFO | Pesquisa reviews [tinysearch] 'TOM TAILOR Denim Mariska Mala a tiracolo compacta review pros cons problemas' -> 10 resultado(s) [515 hoje, 8851 mês]
+17:42:46 | INFO | Pesquisa reviews [tinysearch] 'Wilson NFL Team Tailgate American Football, Goma review pros cons problemas' -> 10 resultado(s) [516 hoje, 8852 mês]
+17:42:46 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+17:42:46 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:42:46 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:42:46 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:42:46 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+17:42:47 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+17:42:47 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+17:42:48 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+17:42:48 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+17:43:33 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+17:43:33 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+17:43:41 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (27/95 hoje)): TOM TAILOR Denim Mariska Mala a tiracolo compacta para mulher, 1 unidade (-53% / 19.7 EUR)
+17:43:44 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (27/95 hoje)): Wilson NFL Team Tailgate American Football, Goma (1 unidade) (-57% / 9.37 EUR)
