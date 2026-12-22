@@ -6463,3 +6463,27 @@
 23:05:36 | INFO | [Descontos AINANAS] Sem novas publicações.
 23:05:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 23:05:36 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-22 23:10:46 WET (#51194509215) =====
+23:10:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:10:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290779 (ASIN=B09MFQWG1S, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:10:51 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://conforama.pt/tapete-antiderrapante-drmadkatxl -> https://conforama.pt/tapete-antiderrapante-drmadkatxl
+23:10:51 | INFO | Pesquisa web [tinysearch] 'Cherry MP 2000 Tapete de rato XXL em tecido com preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [726 hoje, 9062 mês]
+23:10:54 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Cherry MP 2000 Tapete de rato XXL (800 x 350 mm) — O preço de 12,80€ é competitivo face a alternativas de mercado, mas não atinge o limiar de 35% de desconto real necessário para ser considerado imperdível, existindo opções mais baratas no retalho nacional.
+23:10:54 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:10:54 | INFO | [PortugalGeek] Sem novas publicações.
+23:10:55 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:10:55 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184169 (ASIN=B0D7MMHP13, modelo=gemini-3.1-flash-lite)...
+23:11:03 | INFO | Pesquisa web [tinysearch] 'Auriculares Apple EarPods com ficha de 3 5mm confortáveis e preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [727 hoje, 9063 mês]
+23:11:11 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (13.04 EUR vs mediana 18.99 EUR, -31%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:11:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:11:11 | INFO | [Chollometro] Sem novas publicações.
+23:11:14 | INFO | Pesquisa reviews [tinysearch] 'Apple EarPods com ficha de 3,5mm review pros cons problemas' -> 10 resultado(s) [728 hoje, 9064 mês]
+23:11:14 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+23:11:14 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:11:14 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:11:14 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:11:14 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+23:11:15 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+23:11:15 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+23:11:38 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Apple EarPods com ficha de 3,5mm (1 unidade) — O desconto real face à mediana (19,00€) é de apenas 31%, abaixo do limiar de 35%. Além disso, o próprio PowerPlanetOnline vende o mesmo produto a 12,15€, inferior ao preço promocional de 13,04€. O modelo EarPods 3,5mm está descontinuado pela Apple, tem cabo frágil documentado em reviews e sem isolamento acústico; alternativas como EarPods USB-C ou fones TWS básicos estão disponíveis por preços similares ou inferiores. Valor de compra baixo: imperdivel. [Bloqueado Python: relação qualidade/preço baixa — EarPods 3,5mm são produto descontinuado com cabo frágil e sem isolamento; a 13€ não justificam a compra face a alternativas atuais.]
