@@ -1454,3 +1454,42 @@
 08:25:41 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DLKJY314): descontosAinanas/183969
 08:25:41 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:25:41 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91004
+
+===== RUN 2026-12-22 08:30:59 WET (#51011304415) =====
+08:30:59 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:31:00 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0DLKJY314): bilbiamtengarsada/290536
+08:31:01 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290537 (ASIN=B074JFWBVZ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:31:07 | INFO | Pesquisa web [tinysearch] 'Asmodee Cortex2 Challenge Kids Jogo de tabuleiro de desafios mentais preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [73 hoje, 8409 mês]
+08:31:09 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (10.76 EUR vs mediana 15.32 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:31:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290538 (ASIN=B0H3C1N5TN, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:31:18 | INFO | Pesquisa web [tinysearch] 'Severin Frigorífico Combinado Retro Frigorífico e congelador de 206 L preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [74 hoje, 8410 mês]
+08:31:25 | INFO | Pesquisa web [tinysearch] 'Severin Frigorífico Combinado Retro Frigorífico e congelador de preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [75 hoje, 8411 mês]
+08:31:25 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+08:31:25 | INFO | Pesquisa web [exa] 'Severin Frigorífico Combinado Retro Frigorífico e congelador de 206 L preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [13/45 hoje, 597 mês]
+08:31:33 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (431.93 EUR vs mediana 561.47 EUR, -23%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:31:34 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:31:34 | INFO | [PortugalGeek] Sem novas publicações.
+08:31:34 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:31:35 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0F93B4XZH): descontosAinanas/183970
+08:31:35 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0DWDY9WHQ): descontosAinanas/183971
+08:31:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:31:36 | INFO | [Chollometro] Sem novas publicações.
+08:31:38 | INFO | Pesquisa reviews [tinysearch] 'Asmodee Cortex² Challenge Kids review pros cons problemas' -> 9 resultado(s) [76 hoje, 8412 mês]
+08:31:41 | INFO | Pesquisa reviews [tinysearch] 'Severin Frigorífico Combinado Retro RKG8930 review pros cons problemas' -> 10 resultado(s) [77 hoje, 8413 mês]
+08:31:41 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:31:46 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+08:31:46 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:31:49 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+08:31:49 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+08:32:32 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+08:32:32 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+08:32:34 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:32:34 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+08:32:35 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+08:32:35 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+08:32:35 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+08:32:35 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+08:32:56 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Asmodee Cortex² Challenge Kids (1 unidade) — Mediana dos 4 retalhistas independentes válidos: 16.24€. Desconto real de 33,7% face à mediana, abaixo do limiar de 35% exigido para aprovação automática. Sem histórico Amazon na evidência e apenas 3 fontes inequivocamente idênticas, a confiança é baixa.
+08:33:10 | INFO | Amazon EU [B0H3C1N5TN]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=1) -> nenhuma mais barata que 431.93 € [64/900 hoje, 3649 mês]
+08:33:11 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://www.castroelectronica.pt/en/product/frigorifico-c-congelador-rkg-8930-206l-vermelho--severin -> https://www.castroelectronica.pt/en/product/frigorifico-c-congelador-rkg-8930-206l-vermelho--severin
+08:33:12 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (17/200 hoje)): Severin RKG8930 Frigorífico Combinado Retro 206 L (Vermelho) (-22% / 121.07 EUR)
