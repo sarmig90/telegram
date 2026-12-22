@@ -4981,3 +4981,42 @@
 18:26:28 | INFO | [Descontos AINANAS] Sem novas publicações.
 18:26:30 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:26:31 | INFO | [Chollometro] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306688): chollometro/91029
+
+===== RUN 2026-12-22 18:31:11 WET (#51136827553) =====
+18:31:11 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:31:12 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290710 (ASIN=B0DR35G7P3, modelo=gemini-3.5-flash-lite)...
+18:31:16 | INFO | Pesquisa web [tinysearch] 'Dreame A1 Pro Robot corta-relva sem cabos perimetrais com LiDAR preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [538 hoje, 8874 mês]
+18:31:19 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (479.6 EUR vs mediana 654.77 EUR, -27%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:31:19 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290711 (ASIN=B0H9S5HBHY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:31:29 | INFO | Pesquisa web [tinysearch] 'LustLocke Calendário do Advento 2026 Calendário com 12 pares de preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [539 hoje, 8875 mês]
+18:31:41 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): LustLocke Calendário do Advento 2026 com 12 pares de meias felpudas para adulto — A oferta apresenta um preço de 12,19 EUR face à referência de 17,27 EUR, mas a falta de fontes externas independentes ou histórico verificado impede uma validação rigorosa de mercado.
+18:31:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290712 (ASIN=B08JXHC6HY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:31:49 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [318/900 hoje, 3903 mês]
+18:31:49 | INFO | Pesquisa web [tinysearch] 'RED DRAGON Peter Wright Snakebite Conjunto de dardos de aço preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [540 hoje, 8876 mês]
+18:31:49 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:31:49 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:32:04 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [320/900 hoje, 3905 mês]
+18:32:04 | INFO | Pesquisa web [ddgs] 'RED DRAGON Peter Wright Snakebite Conjunto de dardos de aço preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [69 hoje, 1327 mês]
+18:32:15 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.14 EUR vs mediana 20.23 EUR, -55%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:32:16 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:32:16 | INFO | [PortugalGeek] Sem novas publicações.
+18:32:16 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:32:16 | INFO | [Descontos AINANAS] Sem novas publicações.
+18:32:17 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:32:17 | INFO | [Chollometro] Sem novas publicações.
+18:32:20 | INFO | Pesquisa reviews [tinysearch] 'Dreame A1 Pro Robot corta-relva sem cabos perimetrais review pros cons problemas' -> 10 resultado(s) [541 hoje, 8877 mês]
+18:32:23 | INFO | Pesquisa reviews [tinysearch] 'Red Dragon Peter Wright Snakebite Ultimate Set (1 review pros cons problemas' -> 10 resultado(s) [542 hoje, 8878 mês]
+18:32:23 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+18:32:23 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:32:23 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:32:23 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:32:23 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+18:32:23 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+18:32:23 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+18:32:24 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+18:32:24 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+18:33:09 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+18:33:09 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+18:33:11 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Dreame A1 Pro Robot corta-relva sem cabos perimetrais — Faltam 2 retalhistas independentes válidos na evidência para validar o preço de mercado; os resultados são de blogs de análise e comparadores que não confirmam um preço de venda estável superior ao promocional de forma inequívoca para aprovar o desconto.
+18:33:11 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (2 lojas indep., -55%): Red Dragon Peter Wright Snakebite Ultimate Set (1 set)
+18:33:14 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (29/95 hoje)): Red Dragon Peter Wright Snakebite Ultimate Set (1 set) (-55% / 11.09 EUR)
