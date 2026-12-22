@@ -155,3 +155,35 @@
 2026-12-22 11:39:58 [INFO]   [DESCARTADO #3] #11294015825 'Tommy Hilfiger trui. Bordeaux rood van k' (12.50 € | IA 7/10 | -67%) — fora dos critérios de envio (teto 2; extras >= 8/10).
 2026-12-22 11:39:58 [INFO]   [DESCARTADO #4] #10942291810 'Uniqlo Hike Shorts (Blue size 33)' (12.00 € | IA 7/10 | -63%) — fora dos critérios de envio (teto 2; extras >= 8/10).
 2026-12-22 11:39:58 [INFO] Ciclo concluído: 2/8 pesquisas | 96 artigos lidos | 8 auditados por IA | 4 aprovados | 1 enviado(s) (dry_run=False).
+2026-12-22 11:43:46 [INFO] ========== RUN 2026-12-22 11:43:46 (WET) ==========
+2026-12-22 11:43:46 [INFO] Modo: free_proxies_only | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 2) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 5/8
+2026-12-22 11:43:46 [INFO] A pesquisar [5/8]: Lion of Porches — Geral (Homem · L)
+2026-12-22 11:44:05 [INFO]   [zenrows] 48 anúncios recolhidos.
+2026-12-22 11:44:06 [INFO]   [Detalhe #11245955446] fotos encontradas: 8 -> selecionadas: 8 | descrição: 51 chars
+2026-12-22 11:44:09 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.1-flash-lite-preview']
+2026-12-22 11:44:13 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 11:44:15 [WARNING] Gemini (gemini-3.1-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 11:44:15 [WARNING] Gemini (gemini-2.5-flash-lite) devolveu HTTP 404 — retirado da rotação nesta execução.
+2026-12-22 11:44:17 [INFO]   [IA gemini+visão · 8 fotos] #11245955446 'Polo Lion of Porches' (12.00 € | -69%) -> approved=True score=7 | Polo em bom estado visual, com composição confirmada em 100% algodão e etiqueta de tamanho L visível. O preço à porta está dentro do teto estabelecido para a marca.
+2026-12-22 11:44:21 [INFO]   [Detalhe #11217024296] fotos encontradas: 8 -> selecionadas: 8 | descrição: 171 chars
+2026-12-22 11:44:26 [INFO]   [IA gemini+visão · 8 fotos] #11217024296 'Cardigan de malha em tom mostarda Lion o' (12.00 € | -69%) -> approved=False score=4 | Apesar da composição misturada com caxemira e lã, a cor mostarda forte (baixa rotação) e a ausência total de medidas tornam a compra arriscada. Rejeitado por falta de métricas essenciais e tom desafiante.
+2026-12-22 11:44:29 [INFO]   [Detalhe #11207753867] fotos encontradas: 7 -> selecionadas: 7 | descrição: 213 chars
+2026-12-22 11:44:29 [INFO]   [SKIP pós-detalhe] #11207753867 (Polo riscas vermelho homem Lion of ): palavra excluída (defeito)
+2026-12-22 11:44:32 [INFO]   [Detalhe #11250468808] fotos encontradas: 6 -> selecionadas: 6 | descrição: 52 chars
+2026-12-22 11:44:38 [INFO]   [IA gemini+visão · 6 fotos] #11250468808 'Camisa Lion of Porches' (12.60 € | -68%) -> approved=False score=4 | A camisa exibe etiqueta de tamanho XL e corte Tailored Fit, mas a etiqueta de composição interior não é legível nas fotografias e o preço total de 17,43 € não compensa a ausência de medidas e o risco de corte desadequado.
+2026-12-22 11:44:41 [INFO]   [Detalhe #11036091809] fotos encontradas: 10 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 223 chars
+2026-12-22 11:44:48 [INFO]   [IA gemini+visão · 8 fotos] #11036091809 'Lion of Porches | Camisola vermelha de m' (13.00 € | -68%) -> approved=False score=5 [C:64 cm] [GATE: comprimento curto para 1,86 m (64 cm)] | Composição confirmada por etiqueta interior legível (95% algodão, 5% caxemira) e preço à porta competitivo. No entanto, o comprimento total medido de 64 cm fica abaixo do ideal de referência, obtendo nota limitada a 7.
+2026-12-22 11:44:48 [INFO] A pesquisar [6/8]: Sacoor Brothers — Geral (Homem · L)
+2026-12-22 11:45:07 [INFO]   [zenrows] 48 anúncios recolhidos.
+2026-12-22 11:45:10 [INFO]   [Detalhe #11280453819] fotos encontradas: 5 -> selecionadas: 5 | descrição: 10 chars
+2026-12-22 11:45:14 [INFO]   [IA gemini+visão · 5 fotos] #11280453819 'Polo Sacoor laranja size L' (12.00 € | -69%) -> approved=False score=4 | Peça marcada como Slim Fit da Sacoor Brothers sem etiqueta de composição legível e sem medidas nas fotografias. Tratando-se de um corte ajustado que frequentemente apresenta dimensões reduzidas face ao alvo, a ausência de dados métricos obriga à rejeição por prudência.
+2026-12-22 11:45:17 [INFO]   [Detalhe #11266659403] fotos encontradas: 12 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 157 chars
+2026-12-22 11:45:22 [INFO]   [IA gemini+visão · 8 fotos] #11266659403 'Cardigan liso - Sacoor Brothers - L' (12.00 € | -69%) -> approved=False score=4 [P:52 C:68 O:44 cm] [GATE: peito fora do intervalo (52 cm; alvo 53–59 cm)] | Rejeitado por medidas incompatíveis: a largura do peito (chest_cm de 52 cm) está abaixo do mínimo absoluto exigido de 53 cm para o perfil.
+2026-12-22 11:45:25 [INFO]   [Detalhe #11228183423] fotos encontradas: 3 -> selecionadas: 3 | descrição: 25 chars
+2026-12-22 11:45:30 [INFO]   [IA gemini+visão · 3 fotos] #11228183423 'Camisa sacoor' (12.00 € | -69%) -> approved=True score=7 | Camisa Sacoor Brothers em bom estado visível e tamanho L visível na gola, com preço competitivo à porta abaixo do teto limite. Composição não confirmada por falta de foto da etiqueta interior, mas sem red flags estruturais.
+2026-12-22 11:45:33 [INFO]   [Detalhe #11225316271] fotos encontradas: 3 -> selecionadas: 3 | descrição: 16 chars
+2026-12-22 11:45:35 [INFO]   [IA gemini+visão · 3 fotos] #11225316271 'Camisa Homem Sacoor lisa, tamanho L' (12.00 € | -69%) -> approved=False score=4 | Peça rejeitada por se tratar de um modelo Slim Fit de uma marca com corte estreito (Sacoor Brothers), combinado com a ausência total de medidas planas e de etiqueta de composição legível.
+2026-12-22 11:45:35 [INFO] A pesquisar [7/8]: Lacoste — Geral (Homem · L / T5)
+2026-12-22 11:45:35 [INFO]   Limite de marcas por corrida atingido (2/2) — restantes marcas rodam na próxima corrida.
+2026-12-22 11:45:37 [INFO]   [DESCARTADO #2] #11228183423 'Camisa sacoor' (12.00 € | IA 7/10 | -69%) — fora dos critérios de envio (teto 2; extras >= 8/10).
+2026-12-22 11:45:37 [INFO] Ciclo concluído: 2/8 pesquisas | 96 artigos lidos | 8 auditados por IA | 2 aprovados | 1 enviado(s) (dry_run=False).
