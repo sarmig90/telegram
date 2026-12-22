@@ -4517,3 +4517,52 @@
 17:07:03 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
 17:07:03 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 17:07:27 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Under Armour UA W Surge 5 Sapatilhas casuais para mulher (1 par) — Desconto de 49% face ao único retalhista independente (86,45 EUR) cumpre o limiar de 35%, mas apenas 1 fonte externa válida foi encontrada na evidência de pesquisa (Runnea.pt), o que não satisfaz o mínimo de 2 retalhistas independentes exigido para aprovação com confiança alta. A média de 90 dias (66,08 EUR) não pôde ser verificada independentemente. Rejeição por insuficiência de fontes, não por falta de desconto.
+
+===== RUN 2026-12-22 17:10:51 WET (#51119236406) =====
+17:10:51 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:10:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290682 (ASIN=B0GHRDJX5N, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:10:56 | INFO | Pesquisa web [tinysearch] 'Ufesa Easy Care Escova a vapor vertical de 1700 W preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [481 hoje, 8817 mês]
+17:10:59 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.02 EUR vs mediana 30.0 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:11:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290683 (ASIN=B0HRVHM7S3, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:11:02 | INFO | Pesquisa web [tinysearch] 'HP OMEN Portátil gaming de 15 3 polegadas com Ryzen preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [482 hoje, 8818 mês]
+17:11:11 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): HP HyperX OMEN 15,3" (Ryzen 7, 16 GB RAM, 512 GB SSD) — O preço promocional de 1462,79 € é superior aos preços de referência encontrados para configurações equivalentes ou superiores no mercado, não configurando um desconto real válido.
+17:11:11 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290684 (ASIN=B0HRT8PBJW, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:11:12 | INFO | Pesquisa web [tinysearch] 'Banaone Pack de 2 sabres de luz telescópicos com 8 preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [483 hoje, 8819 mês]
+17:11:17 | INFO | Pesquisa web [tinysearch] 'Banaone de 2 sabres de luz telescópicos com preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [484 hoje, 8820 mês]
+17:11:17 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+17:11:17 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+17:11:23 | INFO | Pesquisa web [ddgs] 'Banaone Pack de 2 sabres de luz telescópicos com 8 preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [53 hoje, 1311 mês]
+17:11:26 | INFO | Pesquisa web [ddgs] 'Banaone de 2 sabres de luz telescópicos com preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [54 hoje, 1312 mês]
+17:11:31 | WARNING | Erro na pesquisa ddgs (Banaone Pack de 2 sabres preço): No results found.
+17:11:31 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+17:11:38 | WARNING | API Gemini indisponível (503 em 1.8s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+17:11:47 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Banaone Pack de 2 sabres de luz telescópicos com luzes e sons — Apesar do desconto indicado de 33% face à média recente, a ausência de histórico de preço verificado ou lojas independentes na evidência impede a confirmação de um verdadeiro mínimo histórico.
+17:11:50 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:11:50 | INFO | [PortugalGeek] A avaliar portugalgeek/306691 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+17:11:55 | INFO | Pesquisa web [tinysearch] 'DISPLAY ZOMBIACS GOLDEN WARRIORZ preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [485 hoje, 8821 mês]
+17:12:11 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): Blue Ocean Entertainment Zombiacs Golden Warriorz Display / Saqueta — O produto encontra-se a 4,07€ na promoção flash, abaixo do preço de mercado habitual de 4,99€ verificado em retalhistas internacionais. [Bloqueado Python: mediana real 4.99 EUR -> -18%]
+17:12:11 | INFO | [PortugalGeek] A avaliar portugalgeek/306692 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+17:12:15 | INFO | Pesquisa web [tinysearch] 'Blue Ocean Entertainment AG mymochi Figuras colecionáveis Display preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [486 hoje, 8822 mês]
+17:12:22 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [291/900 hoje, 3876 mês]
+17:12:22 | INFO | Pesquisa web [ddgs] 'Blue Ocean Entertainment AG mymochi Figuras colecionáveis Display preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [55 hoje, 1313 mês]
+17:12:35 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | baixa): Blue Ocean Entertainment AG mymochi Figuras colecionáveis - Display — A oferta apresenta um preço de 5,07€ face ao PVP de 9,99€, mas a falta de fontes de mercado independentes suficientes impede uma validação rigorosa.
+17:12:35 | INFO | [PortugalGeek] A avaliar portugalgeek/306693 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:12:42 | INFO | Pesquisa web [tinysearch] 'TOCOL Capa para iPhone 18 Pro compatível com MagSafe bordô preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [487 hoje, 8823 mês]
+17:12:50 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | baixa): TOCOL Capa para iPhone 18 Pro, compatível com MagSafe, bordô (1 unidade) — A oferta apresenta um desconto de 18% face ao PVP habitual indicado, mas a ausência de histórico de preços verificável ou retalhistas externos comparáveis impede a validação rigorosa de um mínimo histórico real.
+17:12:51 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:12:51 | INFO | [Descontos AINANAS] Sem novas publicações.
+17:12:52 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:12:52 | INFO | [Chollometro] Sem novas publicações.
+17:12:54 | INFO | Pesquisa reviews [tinysearch] 'Ufesa Easy Care Escova a vapor vertical 1700W review pros cons problemas' -> 9 resultado(s) [488 hoje, 8824 mês]
+17:12:54 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+17:12:54 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:12:54 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:12:54 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:12:54 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+17:12:55 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+17:12:55 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+17:12:56 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+17:12:56 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+17:13:41 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+17:13:41 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+17:13:46 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (22/95 hoje)): Ufesa Easy Care Escova a vapor vertical 1700W 300ml (-20% / 4.98 EUR)
