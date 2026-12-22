@@ -5149,3 +5149,38 @@
 18:46:05 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Prozis, Proteína Whey (Seleção livre no carrinho) — A publicação refere-se a uma campanha geral de cupões acumuláveis na Prozis sem especificar um produto único, impedindo a validação rigorosa e a comparação de preços de mercado.
 18:46:06 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:46:06 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-22 18:50:47 WET (#51141017708) =====
+18:50:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:50:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290717 (ASIN=B0C3483Z6H, modelo=gemini-3.5-flash-lite)...
+18:50:50 | INFO | Pesquisa web [tinysearch] 'MSTJRY DeeBee dB-Pulse Auriculares de estúdio Bluetooth com cancelamento ativo preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [559 hoje, 8895 mês]
+18:50:50 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:50:50 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:50:54 | INFO | Pesquisa web [ddgs] 'MSTJRY DeeBee dB-Pulse Auriculares de estúdio Bluetooth com cancelamento ativo preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [75 hoje, 1333 mês]
+18:51:02 | INFO | TinyFetch: 1/2 URL(s) lidos -> 0 preço(s) extraído(s) [329/900 hoje, 3914 mês]
+18:51:02 | INFO | Pesquisa web [ddgs] 'MSTJRY DeeBee dB-Pulse Auriculares de preço' -> 6 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [76 hoje, 1334 mês]
+18:51:09 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (111.93 EUR vs mediana 186.45 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:51:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290718 (ASIN=B07MDLN91Z, modelo=gemini-3.5-flash-lite)...
+18:51:17 | INFO | Pesquisa web [tinysearch] 'Lenco LBT-188 Gira-discos Bluetooth com saídas RCA e USB 2 preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [560 hoje, 8896 mês]
+18:51:31 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [332/900 hoje, 3917 mês]
+18:51:31 | INFO | Pesquisa web [ddgs] 'Lenco LBT-188 Gira-discos Bluetooth com saídas RCA e USB 2 preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [77 hoje, 1335 mês]
+18:51:39 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (154.36 EUR vs mediana 233.79 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:51:43 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:51:43 | INFO | [PortugalGeek] Sem novas publicações.
+18:51:43 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:51:43 | INFO | [Descontos AINANAS] Sem novas publicações.
+18:51:44 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:51:44 | INFO | [Chollometro] Sem novas publicações.
+18:51:46 | INFO | Pesquisa reviews [tinysearch] 'MSTJRY DeeBee dB-Pulse Auriculares Bluetooth ANC review pros cons problemas' -> 10 resultado(s) [561 hoje, 8897 mês]
+18:51:48 | INFO | Pesquisa reviews [tinysearch] 'Lenco LBT-188 Gira-discos Bluetooth (Nogueira review pros cons problemas' -> 10 resultado(s) [562 hoje, 8898 mês]
+18:51:48 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+18:51:48 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:51:48 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:51:48 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:51:48 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+18:51:48 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+18:51:48 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+18:52:34 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+18:52:34 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+18:52:37 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): MSTJRY DeeBee dB-Pulse Auriculares Bluetooth ANC (1 unidade) — Embora o desconto face ao preço de lançamento (279€) seja elevado, a mediana de mercado atual é ~250€ e a média de 90 dias é 186€. O preço de 111€ é baixo, mas a falta de histórico de preço verificado (CamelCamelCamel) e a natureza de marca de nicho sem forte presença em retalhistas PT independentes (apenas 2 referências vagas) geram dúvida sobre a sustentabilidade do preço e a autenticidade do desconto face ao 'preço anterior' inflacionado.
+18:52:37 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Lenco LBT-188 Gira-discos Bluetooth (Nogueira) — O preço promocional de 154.36€ representa um desconto real de ~39% face à mediana de mercado (~253€) e está significativamente abaixo da média de 90 dias (233.79€). Existem 3 retalhistas independentes em Portugal/Espanha que confirmam o preço habitual, validando a oportunidade. [Bloqueado Python (2.ª auditoria): teto média 90d 233.79 EUR (lojas 253.90 EUR) -> -34%]
