@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/305963",
     "portugalgeek/305964",
     "portugalgeek/305965",
     "portugalgeek/305966",
@@ -2005,13 +2004,10 @@
     "descontosAinanas/183948",
     "bilbiamtengarsada/290494",
     "descontosAinanas/183949",
-    "descontosAinanas/183950"
+    "descontosAinanas/183950",
+    "descontosAinanas/183951"
   ],
   "alerted_items": {
-    "asin:B0DH595MYF": {
-      "ts": 1797811301,
-      "price": 4.33
-    },
     "asin:B0D37X9NB4": {
       "ts": 1797811624,
       "price": 48.15
@@ -2499,6 +2495,10 @@
     "asin:B0DTJ7W1Z8": {
       "ts": 1797890556,
       "price": 11.9
+    },
+    "asin:B0BZSBKG25": {
+      "ts": 1797897967,
+      "price": 6.17
     }
   },
   "evaluated_items": {
@@ -2517,13 +2517,6 @@
     "asin:B07XMD6L7B": {
       "ts": 1797864745,
       "price": 6.99
-    },
-    "asin:B0DH595MYF": {
-      "ts": 1797811290,
-      "price": 4.33
-    },
-    "asin:B09WHDS8LB": {
-      "ts": 1797811534
     },
     "asin:B0D37X9NB4": {
       "ts": 1797811551,
@@ -4411,29 +4404,13 @@
     "asin:B0D53K7HK9": {
       "ts": 1797895569,
       "price": 16.25
+    },
+    "asin:B0BZSBKG25": {
+      "ts": 1797897957,
+      "price": 6.17
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "nivea",
-        "body",
-        "milk",
-        "locao",
-        "hidratante",
-        "corporal",
-        "625",
-        "ml"
-      ],
-      "codes": [
-        "625"
-      ],
-      "strong_codes": [],
-      "price": 4.33,
-      "ts": 1797811290.2395656,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290153"
-    },
     {
       "tokens": [
         "bolle",
@@ -13437,6 +13414,26 @@
       "ts": 1797895569.1646867,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183950"
+    },
+    {
+      "tokens": [
+        "pack",
+        "cabecas",
+        "substituicao",
+        "oral-b",
+        "classic",
+        "precision",
+        "clean",
+        "compativeis",
+        "as",
+        "series"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 6.17,
+      "ts": 1797897957.439407,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183951"
     }
   ],
   "pending_verify": {},
@@ -13469,7 +13466,9 @@
     "nvidia:z-ai/glm-5.3-flash": [],
     "openrouter:z-ai/glm-5.3:free": [],
     "nvidia:moonshotai/kimi-k3.1-pro": [],
-    "nvidia:qwen/qwen4-35b-a3b": [],
+    "nvidia:qwen/qwen4-35b-a3b": [
+      1797897960.6400626
+    ],
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": [],
     "gemini-helium": [
@@ -13515,25 +13514,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "nivea",
-        "body",
-        "milk",
-        "nutritivo",
-        "625",
-        "ml"
-      ],
-      "codes": [
-        "625"
-      ],
-      "strong_codes": [],
-      "price": 4.33,
-      "ts": 1797811301.3101418,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290153",
-      "produto": "NIVEA Body Milk Nutritivo, 625 ml"
-    },
     {
       "tokens": [
         "bolle",
@@ -16039,6 +16019,24 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/183935",
       "produto": "Spin Master, Gabby's Dollhouse Orelhas Mágicas Musicais (1 unidade)"
+    },
+    {
+      "tokens": [
+        "oral-b",
+        "classic",
+        "precision",
+        "clean",
+        "pack",
+        "cabecas",
+        "substituicao"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 6.17,
+      "ts": 1797897967.2152638,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/183951",
+      "produto": "Oral-B Classic Precision Clean, Pack 8 cabeças de substituição"
     }
   ],
   "tg_update_offset": 162590778,
@@ -16070,7 +16068,8 @@
       "2026-12-18": 782,
       "2026-12-19": 1126,
       "2026-12-20": 935,
-      "2026-12-21": 799
+      "2026-12-21": 799,
+      "2026-12-22": 2
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26853,6 +26852,13 @@
         "p": 16.25,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0BZSBKG25": [
+      {
+        "ts": 1797897957,
+        "p": 6.17,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -27462,7 +27468,8 @@
       1797892001.00581,
       1797892854.76043,
       1797893748.9779227,
-      1797895569.1646426
+      1797895569.1646426,
+      1797897957.4393632
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -27551,6 +27558,11 @@
         "seen": 213,
         "evaluated": 65,
         "published": 9
+      },
+      "2026-12-22": {
+        "seen": 1,
+        "evaluated": 1,
+        "published": 1
       }
     },
     "chollometro": {
