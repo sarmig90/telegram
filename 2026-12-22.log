@@ -4649,3 +4649,42 @@
 17:27:31 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
 17:27:31 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 17:27:33 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (alta): Zapatilhas Reebok Viva Speed (1 unidade) — O preço promocional de 24€ representa um desconto real de ~41% face à mediana de mercado validada (41.00€), cumprindo o critério de >=35%. A oferta é sólida e a marca é reconhecida na categoria. [Bloqueado Python (2.ª auditoria): mediana real 32.55 EUR -> -26%]
+
+===== RUN 2026-12-22 17:31:01 WET (#51123712589) =====
+17:31:01 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:31:02 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306684): bilbiamtengarsada/290688
+17:31:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290689 (ASIN=B08HSMV16Q, modelo=gemini-3.5-flash-lite)...
+17:31:22 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [296/900 hoje, 3881 mês]
+17:31:22 | INFO | Pesquisa web [tinysearch] 'Ryobi R18WDV-0 Aspirador de líquidos e sólidos 18 V ONE preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [497 hoje, 8833 mês]
+17:31:28 | INFO | Amazon EU [B08HSMV16Q]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 77.72 € [299/900 hoje, 3884 mês]
+17:31:28 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Ryobi R18WDV-0 Aspirador de líquidos e sólidos 18 V ONE+ (sem bateria) — O preço promocional de 77,72 € representa um desconto de 48% face ao valor mais baixo encontrado no mercado (148,50 €), sendo uma excelente oportunidade. [Bloqueado Python: teto média 90d 109.95 EUR (lojas 123.75 EUR) -> -29%]
+17:31:29 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306680): bilbiamtengarsada/290690
+17:31:30 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:31:30 | INFO | [PortugalGeek] A avaliar portugalgeek/306697 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:31:38 | INFO | Pesquisa web [tinysearch] 'VIWAVE Manta elétrica 180 x 130 cm tapete elétrico com preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [498 hoje, 8834 mês]
+17:31:54 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): VIWAVE Manta elétrica 180 x 130 cm — O preço promocional de 37,74€ fica abaixo dos concorrentes equivalentes no mercado (cerca de 49,99€), representando um desconto real de 25%, insuficiente para o limiar de imperdível por falta de histórico de preço próprio verificável.
+17:31:54 | INFO | [PortugalGeek] A avaliar portugalgeek/306698 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+17:31:57 | INFO | Pesquisa web [tinysearch] 'BaByliss Curl Secret Lite Modelador Automático Tubo Cerâmica 19 mm preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [499 hoje, 8835 mês]
+17:32:11 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (65.31 EUR vs mediana 97.15 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:32:12 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:32:13 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184083 (ASIN=B0D96KZWT6, modelo=gemini-3.5-flash-lite)...
+17:32:17 | INFO | Pesquisa web [tinysearch] 'Calções Quiksilver Taxer Cord para homem preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [500 hoje, 8836 mês]
+17:32:24 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (27.95 EUR vs mediana 75.0 EUR, -63%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:32:24 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DFCCCGPW): descontosAinanas/184084
+17:32:25 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:32:25 | INFO | [Chollometro] Sem novas publicações.
+17:32:28 | INFO | Pesquisa reviews [tinysearch] 'BaByliss Curl Secret Lite Modelador Automático, Tubo Cerâmica review pros cons problemas' -> 1 resultado(s) [501 hoje, 8837 mês]
+17:32:29 | INFO | Pesquisa reviews [tinysearch] 'Quiksilver Calções Taxer Cord para homem review pros cons problemas' -> 7 resultado(s) [502 hoje, 8838 mês]
+17:32:29 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+17:32:29 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:32:29 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:32:29 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:32:29 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+17:32:30 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+17:32:30 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+17:32:31 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+17:32:31 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+17:33:16 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+17:33:16 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+17:33:18 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): BaByliss Curl Secret Lite Modelador Automático, Tubo Cerâmica 19 mm (C1031E) — O preço promocional de 65,31€ representa um desconto real de ~35% face ao preço de referência da marca (99,90€). A oferta é válida e a relação qualidade/preço é aceitável para a categoria. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
+17:33:23 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (25/95 hoje)): Quiksilver Calções Taxer Cord para homem (-63% / 47.04 EUR)
