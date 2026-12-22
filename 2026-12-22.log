@@ -251,3 +251,34 @@
 00:46:00 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
 00:46:00 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 00:46:05 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): LEGO Technic Mercedes-AMG F1 W14 E Performance (42171) — Mediana dos 3 retalhistas independentes: 219,99€. Desconto real de 32,5% face à mediana, abaixo do limiar de 35%. O texto afirma 'preço mínimo histórico' mas a média 90 dias (223,63€) é superior aos preços atuais das lojas (~220€), o que sugere que o preço habitual está mais perto de 220€ e o desconto real é ~33%, não sendo mínimo histórico comprovado. Ainda assim, LEGO Technic é marca premium com reviews muito positivas e 148,40€ é um preço competitivo para este set, pelo que se aprova como boa relação qualidade/preço (valor_compra alto), embora o desconto não atinja o limiar de 35% exigido para imperdivel. [Bloqueado Python (2.ª auditoria): mediana real 219.99 EUR -> -33%]
+
+===== RUN 2026-12-22 00:50:47 WET (#50938908751) =====
+00:50:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:50:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290514 (ASIN=B0HJR787ST, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:50:52 | INFO | Pesquisa web [tinysearch] 'Whraills Relógio Inteligente 4G Com GPS chamadas de vídeo e preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [31 hoje, 8367 mês]
+00:50:57 | INFO | Pesquisa web [tinysearch] 'Whraills Relógio Inteligente Com GPS chamadas de vídeo preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [32 hoje, 8368 mês]
+00:50:58 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:50:58 | INFO | Pesquisa web [exa] 'Whraills Relógio Inteligente 4G Com GPS chamadas de vídeo e preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [3/45 hoje, 587 mês]
+00:51:01 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (47.49 EUR vs mediana 67.28 EUR, -29%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:51:01 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290515 (ASIN=B0FZT4VS2Q, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:51:08 | INFO | Pesquisa web [tinysearch] 'Trigowalt Conjunto de 2 walkie-talkies recarregáveis com videochamada e alcance preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [33 hoje, 8369 mês]
+00:51:16 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (18.18 EUR vs mediana 26.64 EUR, -32%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:51:17 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:51:17 | INFO | [PortugalGeek] Sem novas publicações.
+00:51:17 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:51:17 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:51:18 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:51:18 | INFO | [Chollometro] Sem novas publicações.
+00:51:20 | INFO | Pesquisa reviews [tinysearch] 'Whraills Relógio Inteligente review pros cons problemas' -> 10 resultado(s) [34 hoje, 8370 mês]
+00:51:23 | INFO | Pesquisa reviews [tinysearch] 'Trigowalt Conjunto de 2 walkie-talkies recarregáveis com videochamada review pros cons problemas' -> 9 resultado(s) [35 hoje, 8371 mês]
+00:51:23 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:51:23 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:51:23 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:51:23 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:51:23 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+00:51:23 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+00:51:23 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+00:51:24 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+00:51:24 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+00:51:39 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Whraills Relógio Inteligente 4G para crianças (1 unidade) — O desconto de 41% face à mediana de 79,99€ cumpre o limiar de 35%, mas o produto é rejeitado por qualidade: a marca Whraills é genérica sem reputação técnica, a avaliação na Amazon.es é de 2.6/5 com queixas recorrentes de leitura de SIM intermitente, e alternativas estabelecidas (TCL MoveTime 145€, SaveFamily 89€, Garett Kids Nice Pro 76€) oferecem fiabilidade comprovada por preços próximos ou inferiores. Valor de compra baixo. [Bloqueado Python: relação qualidade/preço baixa — Marca genérica Whraills sem reputação; reviews Amazon.es 2.6/5 com falhas de SIM intermitentes documentadas.]
+00:51:42 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (9/200 hoje)): Trigowalt Conjunto de 2 walkie-talkies recarregáveis com videochamada (2 unidades) (-32% / 8.46 EUR)
