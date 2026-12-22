@@ -1326,7 +1326,7 @@ def prune_channel_activity(
             if not isinstance(metrics, dict):
                 continue
             row: dict[str, int] = {}
-            for m_key in ("seen", "evaluated", "published"):
+            for m_key in ("seen", "evaluated", "published", "super_published"):
                 try:
                     val = int(metrics.get(m_key, 0) or 0)
                 except (TypeError, ValueError):
@@ -1347,6 +1347,7 @@ def increment_channel_activity(
     seen: int = 0,
     evaluated: int = 0,
     published: int = 0,
+    super_published: int = 0,
     ref_dt: datetime | None = None,
 ) -> None:
     if not isinstance(state, dict):
@@ -1354,7 +1355,7 @@ def increment_channel_activity(
     s_key = str(channel_slug or "").strip().lstrip("@").lower()
     if not s_key:
         return
-    if int(seen) <= 0 and int(evaluated) <= 0 and int(published) <= 0:
+    if int(seen) <= 0 and int(evaluated) <= 0 and int(published) <= 0 and int(super_published) <= 0:
         return
     act = state.setdefault("channel_activity", {})
     if not isinstance(act, dict):
@@ -1375,6 +1376,49 @@ def increment_channel_activity(
         row["evaluated"] = int(row.get("evaluated", 0) or 0) + int(evaluated)
     if int(published) > 0:
         row["published"] = int(row.get("published", 0) or 0) + int(published)
+    if int(super_published) > 0:
+        row["super_published"] = int(row.get("super_published", 0) or 0) + int(super_published)
+
+
+def get_channel_activity_extended(
+    state: dict | None,
+    channel_slug: str,
+    cfg: dict | None = None,
+    ref_dt: datetime | None = None,
+) -> tuple[int, int, int, int, int, int, int]:
+    """Devolve (analisadas_hoje, lidas_hoje, pub_hoje, super_hoje, analisadas_mes, pub_mes, super_mes)."""
+    if not isinstance(state, dict):
+        return 0, 0, 0, 0, 0, 0, 0
+    s_key = str(channel_slug or "").strip().lstrip("@").lower()
+    if not s_key:
+        return 0, 0, 0, 0, 0, 0, 0
+    act = state.get("channel_activity")
+    if not isinstance(act, dict):
+        return 0, 0, 0, 0, 0, 0, 0
+    days_map = act.get(s_key)
+    if not isinstance(days_map, dict):
+        return 0, 0, 0, 0, 0, 0, 0
+    today_str = get_local_date_str(cfg, ref_dt=ref_dt)
+    month_prefix = today_str[:8]
+    today_row = days_map.get(today_str)
+    if not isinstance(today_row, dict):
+        today_row = {}
+    eval_today = int(today_row.get("evaluated", 0) or 0)
+    seen_today = int(today_row.get("seen", 0) or 0)
+    pub_today = int(today_row.get("published", 0) or 0)
+    super_today = min(pub_today, int(today_row.get("super_published", 0) or 0))
+    eval_month = 0
+    pub_month = 0
+    super_month = 0
+    for day_k, row in days_map.items():
+        if not isinstance(day_k, str) or not isinstance(row, dict):
+            continue
+        if day_k.startswith(month_prefix) and (ref_dt is None or day_k <= today_str):
+            eval_month += int(row.get("evaluated", 0) or 0)
+            p_day = int(row.get("published", 0) or 0)
+            pub_month += p_day
+            super_month += min(p_day, int(row.get("super_published", 0) or 0))
+    return eval_today, seen_today, pub_today, super_today, eval_month, pub_month, super_month
 
 
 def get_channel_activity_counts(
@@ -1384,32 +1428,246 @@ def get_channel_activity_counts(
     ref_dt: datetime | None = None,
 ) -> tuple[int, int, int, int]:
     """Devolve (analisadas_hoje, lidas_hoje, publicadas_hoje, analisadas_mes)."""
-    if not isinstance(state, dict):
-        return 0, 0, 0, 0
-    s_key = str(channel_slug or "").strip().lstrip("@").lower()
-    if not s_key:
-        return 0, 0, 0, 0
-    act = state.get("channel_activity")
-    if not isinstance(act, dict):
-        return 0, 0, 0, 0
-    days_map = act.get(s_key)
-    if not isinstance(days_map, dict):
-        return 0, 0, 0, 0
-    today_str = get_local_date_str(cfg, ref_dt=ref_dt)
-    month_prefix = today_str[:8]
-    today_row = days_map.get(today_str)
-    if not isinstance(today_row, dict):
-        today_row = {}
-    eval_today = int(today_row.get("evaluated", 0) or 0)
-    seen_today = int(today_row.get("seen", 0) or 0)
-    pub_today = int(today_row.get("published", 0) or 0)
-    eval_month = 0
-    for day_k, row in days_map.items():
-        if not isinstance(day_k, str) or not isinstance(row, dict):
+    e_t, s_t, p_t, _sp_t, e_m, _p_m, _sp_m = get_channel_activity_extended(
+        state, channel_slug, cfg=cfg, ref_dt=ref_dt
+    )
+    return e_t, s_t, p_t, e_m
+
+
+DAILY_METRIC_KEYS = (
+    "e1_candidates",
+    "e2_audited",
+    "e2_approved",
+    "e2_rejected",
+    "e2_batches",
+    "e2_batches_vision",
+    "rej_low_disc",
+    "rej_no_sources",
+    "rej_low_qual",
+    "rej_dup",
+    "rej_local",
+    "rej_other",
+    "amz_eu_checked",
+    "amz_eu_cheaper",
+    "amz_eu_rescued",
+)
+MODEL_ERROR_BUCKETS = ("429", "5xx", "404", "to", "json", "err")
+MODEL_ERROR_LABELS = {
+    "429": "429",
+    "5xx": "5xx",
+    "404": "404",
+    "to": "timeout",
+    "json": "JSON",
+    "err": "erro",
+}
+REJECTION_BUCKET_LABELS = {
+    "rej_low_disc": "desc. baixo",
+    "rej_no_sources": "sem fontes",
+    "rej_local": "filtro",
+    "rej_dup": "dup.",
+    "rej_low_qual": "qual. baixa",
+    "rej_other": "outros",
+}
+
+
+def prune_daily_metrics(
+    raw_metrics: dict | None,
+    cfg: dict | None = None,
+) -> dict[str, dict]:
+    if not isinstance(raw_metrics, dict):
+        return {}
+    tz = _get_daily_status_tz(cfg if isinstance(cfg, dict) else {})
+    now_local = datetime.now(timezone.utc).astimezone(tz)
+    cutoff_str = (now_local - timedelta(days=35)).strftime("%Y-%m-%d")
+    month_prefix = now_local.strftime("%Y-%m-")
+    cleaned: dict[str, dict] = {}
+
+    for day_k, row in raw_metrics.items():
+        day_s = str(day_k).strip()
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", day_s):
             continue
-        if day_k.startswith(month_prefix) and (ref_dt is None or day_k <= today_str):
-            eval_month += int(row.get("evaluated", 0) or 0)
-    return eval_today, seen_today, pub_today, eval_month
+        if day_s < cutoff_str and not day_s.startswith(month_prefix):
+            continue
+        if not isinstance(row, dict):
+            continue
+        clean_row: dict = {}
+        for mk in DAILY_METRIC_KEYS:
+            try:
+                val = int(row.get(mk, 0) or 0)
+            except (TypeError, ValueError):
+                val = 0
+            if val > 0:
+                clean_row[mk] = val
+        raw_me = row.get("model_errors")
+        if isinstance(raw_me, dict):
+            clean_me: dict[str, dict[str, int]] = {}
+            for m_name, b_map in raw_me.items():
+                m_key = str(m_name or "").strip()
+                if not m_key or not isinstance(b_map, dict):
+                    continue
+                clean_b: dict[str, int] = {}
+                for bk in MODEL_ERROR_BUCKETS:
+                    try:
+                        bv = int(b_map.get(bk, 0) or 0)
+                    except (TypeError, ValueError):
+                        bv = 0
+                    if bv > 0:
+                        clean_b[bk] = bv
+                if clean_b:
+                    clean_me[m_key] = clean_b
+            if clean_me:
+                clean_row["model_errors"] = clean_me
+        if clean_row:
+            cleaned[day_s] = clean_row
+
+    return dict(sorted(cleaned.items())[-35:])
+
+
+def increment_daily_metric(
+    state: dict | None,
+    metric_key: str,
+    cfg: dict | None = None,
+    amount: int = 1,
+    ref_dt: datetime | None = None,
+) -> None:
+    if not isinstance(state, dict) or metric_key not in DAILY_METRIC_KEYS or int(amount) <= 0:
+        return
+    dm = state.setdefault("daily_metrics", {})
+    if not isinstance(dm, dict):
+        dm = {}
+        state["daily_metrics"] = dm
+    day_s = get_local_date_str(cfg, ref_dt=ref_dt)
+    row = dm.setdefault(day_s, {})
+    if not isinstance(row, dict):
+        row = {}
+        dm[day_s] = row
+    row[metric_key] = int(row.get(metric_key, 0) or 0) + int(amount)
+
+
+def record_model_error(
+    state: dict | None,
+    model_name: str,
+    err_bucket: str,
+    cfg: dict | None = None,
+    ref_dt: datetime | None = None,
+) -> None:
+    if not isinstance(state, dict):
+        return
+    m_key = str(model_name or "").strip()
+    if not m_key:
+        return
+    bucket = err_bucket if err_bucket in MODEL_ERROR_BUCKETS else "err"
+    dm = state.setdefault("daily_metrics", {})
+    if not isinstance(dm, dict):
+        dm = {}
+        state["daily_metrics"] = dm
+    day_s = get_local_date_str(cfg, ref_dt=ref_dt)
+    row = dm.setdefault(day_s, {})
+    if not isinstance(row, dict):
+        row = {}
+        dm[day_s] = row
+    me = row.setdefault("model_errors", {})
+    if not isinstance(me, dict):
+        me = {}
+        row["model_errors"] = me
+    m_map = me.setdefault(m_key, {})
+    if not isinstance(m_map, dict):
+        m_map = {}
+        me[m_key] = m_map
+    m_map[bucket] = int(m_map.get(bucket, 0) or 0) + 1
+
+
+def classify_model_error_bucket(err_kind: str, status_text: str = "") -> str:
+    st = str(status_text or "")
+    st_low = st.lower()
+    if "429" in st or err_kind in ("rate_limited", "quota_blocked", "daily_exhausted"):
+        return "429"
+    if "timeout" in st_low or "timed out" in st_low or err_kind == "time_budget":
+        return "to"
+    if any(code in st for code in ("500", "502", "503", "504")) or err_kind == "server_unavailable":
+        return "5xx"
+    if "404" in st:
+        return "404"
+    if err_kind == "invalid_output":
+        return "json"
+    return "err"
+
+
+def classify_rejection_reason(verdict: dict | None) -> str:
+    if not isinstance(verdict, dict):
+        return "rej_other"
+    if normalize_quality_rating(verdict.get("valor_compra")) == "baixo":
+        return "rej_low_qual"
+    just_norm = normalize_text(str(verdict.get("justificacao") or ""))
+    if "qualidade/preco baixa" in just_norm or "qualidade preco baixa" in just_norm:
+        return "rej_low_qual"
+    conf = str(verdict.get("confianca") or "").strip().lower()
+    if conf != "alta" or any(
+        tok in just_norm
+        for tok in (
+            "fonte(s) externa(s)",
+            "unica fonte",
+            "sem historico",
+            "tracker verificado",
+            "agregador de descontos",
+            "evidencia insuficiente",
+            "sem referencia",
+            "falta de evidencia",
+            "faltam fontes",
+            "ausencia de pelo menos",
+        )
+    ):
+        return "rej_no_sources"
+    if any(
+        tok in just_norm
+        for tok in (
+            "mediana real",
+            "abaixo do limiar",
+            "em linha com o mercado",
+            "preco normal",
+            "acima do maximo",
+            "desconto real",
+            "sem desconto",
+            "abaixo do minimo",
+            "desconto insuficiente",
+        )
+    ):
+        return "rej_low_disc"
+    promo = to_float(verdict.get("preco_promo_eur"), 0.0)
+    mkt = to_float(verdict.get("preco_mercado_habitual_eur"), 0.0)
+    if promo > 0 and mkt > 0:
+        return "rej_low_disc"
+    return "rej_other"
+
+
+def format_model_errors_badge(err_map: dict | None) -> str:
+    if not isinstance(err_map, dict) or not err_map:
+        return ""
+    items = []
+    for bk in MODEL_ERROR_BUCKETS:
+        cnt = int(err_map.get(bk, 0) or 0)
+        if cnt > 0:
+            items.append((cnt, MODEL_ERROR_LABELS.get(bk, bk)))
+    if not items:
+        return ""
+    items.sort(key=lambda x: -x[0])
+    parts = [f"{cnt}× {lbl}" for cnt, lbl in items[:2]]
+    return f" ({', '.join(parts)})"
+
+
+def get_daily_metrics_row(
+    state: dict | None,
+    cfg: dict | None = None,
+    ref_dt: datetime | None = None,
+) -> dict:
+    if not isinstance(state, dict):
+        return {}
+    dm = state.get("daily_metrics")
+    if not isinstance(dm, dict):
+        return {}
+    day_s = get_local_date_str(cfg, ref_dt=ref_dt)
+    row = dm.get(day_s)
+    return row if isinstance(row, dict) else {}
 
 
 def _resolve_cand_channel_slug(cand: dict | None, cfg: dict | None = None) -> str:
@@ -3826,6 +4084,7 @@ def check_amazon_eu_cheaper(
         if succeeded_urls > 0:
             t_cnt, m_cnt = increment_search_usage(state, "tinyfetch", count=succeeded_urls)
             badge = format_provider_usage_badge("tinyfetch", t_cnt, m_cnt, cap)
+            increment_daily_metric(state, "amz_eu_checked", cfg=cfg_d)
 
         better = [
             c
@@ -3835,6 +4094,8 @@ def check_amazon_eu_cheaper(
         ]
         better.sort(key=lambda c: c["est_total_eur"])
         best = better[0] if better else None
+        if best:
+            increment_daily_metric(state, "amz_eu_cheaper", cfg=cfg_d)
 
         if best and isinstance(search_meta, dict):
             if "tinyfetch" not in search_meta.setdefault("sources", []):
@@ -4001,6 +4262,7 @@ def try_rescue_with_amazon_eu(
         f"(~{eu_offer['est_total_eur']:.2f} € em PT c/ IVA 23% e portes) vs {s1_promo:.2f} € na {eu_offer['orig_store']} "
         f"e mediana externa de {median_market:.2f} € (-{probe['desconto_real_pct']}%)."
     )
+    increment_daily_metric(state, "amz_eu_rescued", cfg=cfg)
     return True, eu_offer, True
 
 
@@ -6741,7 +7003,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                     model_name,
                     exc.code,
                 )
-                return {}, "bad_model"
+                return {"err_bucket": "404" if exc.code == 404 else "err"}, "bad_model"
             if exc.code == 429 or "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc):
                 q_kind, q_wait_s, q_detail = classify_gemini_429(exc, cfg)
                 if q_kind in ("rpd", "tpd"):
@@ -6794,7 +7056,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                     exc.code,
                     elapsed,
                 )
-                return {}, "server_unavailable"
+                return {"err_bucket": "5xx"}, "server_unavailable"
             log.error("Erro API Gemini (%s) em %s: %s", exc.code, model_name, exc)
             return {"imperdivel": False}, "other_error"
         except Exception as exc:
@@ -6813,7 +7075,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
                     model_name,
                     elapsed,
                 )
-                return {}, "server_unavailable"
+                return {"err_bucket": "to"}, "server_unavailable"
             log.error("Erro inesperado na avaliação (%s): %s", model_name, exc)
             return {"imperdivel": False}, "other_error"
 
@@ -6873,6 +7135,13 @@ def evaluate_deal_with_pool(
                 s1_usage[model_name] = ts_list
             return verdict, model_name
 
+        err_bucket_hint = str(verdict.get("err_bucket") or "") if isinstance(verdict, dict) else ""
+        record_model_error(
+            state,
+            model_name,
+            err_bucket_hint or classify_model_error_bucket(err_kind),
+            cfg=cfg,
+        )
         if err_kind in ("daily_exhausted", "quota_blocked"):
             if isinstance(verdict, dict) and verdict.get("quota_kind"):
                 record_model_quota_block(
@@ -7223,6 +7492,7 @@ def verify_deals_batch_single(
     state: dict | None = None,
     deadline: float | None = None,
     image_cache: dict[str, bytes] | None = None,
+    track_metrics: bool = True,
 ) -> tuple[dict[str, dict], str, str]:
     min_disc = cfg.get("min_real_discount_pct", 30)
     hist_low_min_disc = cfg.get("hist_low_min_discount_pct", 20)
@@ -7336,6 +7606,8 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
                 results_by_id[item_id] = item
         if not results_by_id:
             return {}, f"Sem avaliações mapeáveis ({verifier_model})", "invalid_output"
+        if track_metrics:
+            increment_daily_metric(state, "e2_batches", cfg=cfg)
         return results_by_id, f"Validado em lote por {verifier_model}", "ok"
 
     contents: list = [prompt]
@@ -7363,6 +7635,7 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
             verifier_model,
             thinking_level or "default",
         )
+        used_vision = attached_images > 0
         try:
             response = client.models.generate_content(
                 model=verifier_model,
@@ -7375,6 +7648,7 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
                     "Modelo %s rejeitou pedido multimodal/thinking (400) — a tentar apenas texto sem thinking_config.",
                     verifier_model,
                 )
+                used_vision = False
                 response = client.models.generate_content(
                     model=verifier_model,
                     contents=prompt,
@@ -7406,6 +7680,10 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
 
         if not results_by_id:
             return {}, f"Sem avaliações mapeáveis ({verifier_model})", "invalid_output"
+        if track_metrics:
+            increment_daily_metric(state, "e2_batches", cfg=cfg)
+            if used_vision:
+                increment_daily_metric(state, "e2_batches_vision", cfg=cfg)
         return results_by_id, f"Validado em lote por {verifier_model}", "ok"
     except genai_errors.APIError as exc:
         if exc.code in (400, 401, 403, 404):
@@ -7468,6 +7746,7 @@ def verify_deals_with_pool(
     disabled_verifiers: set[str],
     deadline: float | None = None,
     image_cache: dict[str, bytes] | None = None,
+    track_metrics: bool = True,
 ) -> tuple[dict[str, dict], str, bool]:
     usage = state.setdefault("verifier_usage", {})
     exhausted = state.setdefault("exhausted_models", {})
@@ -7549,11 +7828,14 @@ def verify_deals_with_pool(
             state=state,
             deadline=deadline,
             image_cache=image_cache,
+            track_metrics=track_metrics,
         )
         if err_kind == "ok":
             return results_by_id, f"{status} ({len(ts_list)}/{cap} hoje)", False
 
         last_status = status
+        if err_kind != "time_budget":
+            record_model_error(state, model_name, classify_model_error_bucket(err_kind, status), cfg=cfg)
         if err_kind == "time_budget":
             ts_list.pop()
             return {}, "Limite de tempo da 2.ª auditoria atingido", True
@@ -7776,7 +8058,7 @@ def send_deal_alert(
     run_url: str,
     image_cache: dict[str, bytes],
     cfg: dict | None = None,
-) -> None:
+) -> bool:
     ch_name = cand["channel_name"]
     rescued_offer = cand.get("amazon_eu_offer") if cand.get("amazon_eu_rescued") else None
     display_ch_name = (
@@ -7795,7 +8077,8 @@ def send_deal_alert(
 
     s_meta = cand.get("search_meta") or {}
     verify_store_links_before_send(http, s_meta, verdict=verdict, max_links=5)
-    tier_label = "IMPERDÍVEL" if is_super_deal(verdict, cfg=cfg, search_meta=s_meta) else "COMPENSA"
+    is_super = is_super_deal(verdict, cfg=cfg, search_meta=s_meta)
+    tier_label = "IMPERDÍVEL" if is_super else "COMPENSA"
 
     html_msg = format_deal_telegram_html(
         ch_name=display_ch_name,
@@ -7827,6 +8110,7 @@ def send_deal_alert(
         verdict.get("desconto_real_pct", "?"),
         verdict.get("poupanca_eur", "?"),
     )
+    return is_super
 
 
 def find_alerted_duplicate(
@@ -8073,14 +8357,18 @@ def format_status_telegram_html(
 
         lines.append(f"• <code>{esc(prov)}</code>: {today_str} hoje | {m_cnt} mês{status_tag}")
 
+    dm_row = get_daily_metrics_row(state, cfg=cfg, ref_dt=ref_dt)
+    model_errs_today = dm_row.get("model_errors") if isinstance(dm_row.get("model_errors"), dict) else {}
+
     exhausted = state.get("exhausted_models") or {}
     s1_usage = state.get("stage1_usage") or {}
     lines.extend(["", "<b>Etapa 1 (hoje):</b>"])
     for m in get_stage1_models(cfg):
         m_start = get_model_day_start_ts(m, ref_dt=ref_dt)
         used_s1 = len([t for t in s1_usage.get(m, []) if _in_window(t, m_start)])
+        s1_err_badge = format_model_errors_badge(model_errs_today.get(m))
         s1_tag = format_model_block_tag(get_model_exhaustion_info(exhausted, m, ref_dt=ref_dt))
-        lines.append(f"• <code>{esc(m)}</code>: {used_s1} hoje{s1_tag}")
+        lines.append(f"• <code>{esc(m)}</code>: {used_s1} hoje{esc(s1_err_badge)}{s1_tag}")
 
     priority_v, standard_v, fallback_v = get_verifier_pools(cfg)
     all_v = list(dict.fromkeys(priority_v + standard_v + fallback_v))
@@ -8095,6 +8383,7 @@ def format_status_telegram_html(
         cap = get_verifier_model_cap(m, fallback_set, cfg)
         ext_prov = get_external_llm_provider(m)
         block_info = get_model_exhaustion_info(exhausted, m, ref_dt=ref_dt)
+        v_err_badge = format_model_errors_badge(model_errs_today.get(m))
         if ext_prov and not has_external_llm_key(m):
             tag = " ⚠️ sem chave"
         elif block_info is not None:
@@ -8105,35 +8394,96 @@ def format_status_telegram_html(
             tag = " ⛔ teto"
         else:
             tag = ""
-        lines.append(f"• <code>{esc(m)}</code>: {used}/{cap}{tag}")
+        lines.append(f"• <code>{esc(m)}</code>: {used}/{cap}{esc(v_err_badge)}{tag}")
+
+    def _format_pub_detail(e_cnt: int, p_cnt: int, sp_cnt: int) -> str:
+        parts: list[str] = []
+        if e_cnt > 0:
+            parts.append(f"{round((p_cnt / e_cnt) * 100)}%")
+        if p_cnt > 0:
+            comp_cnt = max(0, p_cnt - sp_cnt)
+            if sp_cnt > 0:
+                parts.append(f"{comp_cnt}✅ {sp_cnt}🔥")
+            else:
+                parts.append(f"{comp_cnt}✅")
+        return f" ({' · '.join(parts)})" if parts else ""
 
     channels_list = get_channels(cfg)
+    tot_eval = 0
+    tot_seen = 0
+    tot_pub = 0
+    tot_super = 0
+    tot_eval_m = 0
+    tot_pub_m = 0
+    tot_super_m = 0
     if channels_list:
         lines.extend(["", "<b>Publicações por canal (hoje | mês):</b>"])
-        tot_eval = 0
-        tot_seen = 0
-        tot_pub = 0
-        tot_eval_m = 0
         for ch_item in channels_list:
             ch_slug = str(ch_item.get("slug") or "").strip().lstrip("@")
             ch_label = str(ch_item.get("name") or ch_slug).strip()
             if not ch_slug:
                 continue
-            e_t, s_t, p_t, e_m = get_channel_activity_counts(state, ch_slug, cfg=cfg, ref_dt=ref_dt)
+            e_t, s_t, p_t, sp_t, e_m, p_m, sp_m = get_channel_activity_extended(
+                state, ch_slug, cfg=cfg, ref_dt=ref_dt
+            )
             tot_eval += e_t
             tot_seen += s_t
             tot_pub += p_t
+            tot_super += sp_t
             tot_eval_m += e_m
+            tot_pub_m += p_m
+            tot_super_m += sp_m
+            detail_t = _format_pub_detail(e_t, p_t, sp_t)
             lines.append(
-                f"• <code>{esc(ch_label)}</code>: {e_t} analisadas ({s_t} lidas, {p_t} pub.) | {e_m} mês"
+                f"• <code>{esc(ch_label)}</code>: {e_t} an. · {p_t} pub.{detail_t} | {e_m} mês"
             )
         if len(channels_list) > 1:
+            detail_tot = _format_pub_detail(tot_eval, tot_pub, tot_super)
+            if tot_pub_m > 0:
+                super_m_part = f" · {tot_super_m}🔥" if tot_super_m > 0 else ""
+                month_tot = f"{tot_eval_m} mês ({tot_pub_m} pub.{super_m_part})"
+            else:
+                month_tot = f"{tot_eval_m} mês"
             lines.append(
-                f"• <b>Total</b>: {tot_eval} analisadas ({tot_seen} lidas, {tot_pub} pub.) | {tot_eval_m} mês"
+                f"• <b>Total</b>: {tot_eval} an. ({tot_seen} lidas) · {tot_pub} pub.{detail_tot} | {month_tot}"
             )
+
+    e1_cand = int(dm_row.get("e1_candidates", 0) or 0)
+    e2_aud = int(dm_row.get("e2_audited", 0) or 0)
+    e2_rej = int(dm_row.get("e2_rejected", 0) or 0)
+    e2_batches = int(dm_row.get("e2_batches", 0) or 0)
+    e2_vis = int(dm_row.get("e2_batches_vision", 0) or 0)
+    amz_chk = int(dm_row.get("amz_eu_checked", 0) or 0)
+    amz_chp = int(dm_row.get("amz_eu_cheaper", 0) or 0)
+    amz_res = int(dm_row.get("amz_eu_rescued", 0) or 0)
+
+    e2_block_txt = f" (E2 travou {round((e2_rej / e2_aud) * 100)}%)" if e2_aud > 0 else ""
+    vis_txt = (
+        f"{e2_vis}/{e2_batches} lotes ({round((e2_vis / e2_batches) * 100)}%)"
+        if e2_batches > 0
+        else "0 lotes"
+    )
+    rej_pairs = []
+    for rk, rlbl in REJECTION_BUCKET_LABELS.items():
+        rv = int(dm_row.get(rk, 0) or 0)
+        if rv > 0:
+            rej_pairs.append((rv, rlbl))
+    rej_pairs.sort(key=lambda x: -x[0])
+    rej_txt = " · ".join(f"{cnt} {lbl}" for cnt, lbl in rej_pairs) if rej_pairs else "sem rejeições"
+    amz_txt = (
+        f"{amz_chk} verif. · {amz_chp} mais baratas · {amz_res} resgates"
+        if amz_chk > 0 or amz_chp > 0 or amz_res > 0
+        else "0 verif."
+    )
 
     lines.extend(
         [
+            "",
+            "<b>Funil e auditoria (hoje):</b>",
+            f"• E1 → E2: {tot_eval} an. → {e1_cand} cand. → {tot_pub} pub.{e2_block_txt}",
+            f"• Auditoria c/ imagem: {vis_txt}",
+            f"• Rejeições: {rej_txt}",
+            f"• Amazon EU: {amz_txt}",
             "",
             f"<b>Fila 2.ª auditoria:</b> {len(state.get('pending_verify') or {})}",
             f"<b>Histórico canais (90d):</b> {len(state.get('channel_price_history') or {})} artigos",
@@ -8625,6 +8975,7 @@ def process_verify_group(
 
             if pid in results_by_id:
                 pending_verify.pop(pid, None)
+                increment_daily_metric(state, "e2_audited", cfg=cfg)
                 audited = results_by_id[pid]
                 qual_ok = passes_quality_gate(audited, cfg)
                 median_ok = apply_stage2_median_gate(audited, cand, cfg)
@@ -8646,8 +8997,10 @@ def process_verify_group(
                 )
 
                 if channel_ok or wl_ok:
+                    increment_daily_metric(state, "e2_approved", cfg=cfg)
                     dup_reason = find_alerted_duplicate(cand, audited, state, cfg)
                     if dup_reason:
+                        increment_daily_metric(state, "rej_dup", cfg=cfg)
                         log.info(
                             "[%s] Ignorado antes do Telegram (duplicado de %s): %s",
                             ch_name,
@@ -8673,18 +9026,26 @@ def process_verify_group(
                             cand["amazon_eu_checked"] = True
                             if eu_alt:
                                 cand["amazon_eu_alt"] = eu_alt
-                        send_deal_alert(
+                        was_super = send_deal_alert(
                             http, cand, audited, audit_status, used_stage1, run_url, image_cache, cfg=cfg
                         )
                         ch_slug_pub = _resolve_cand_channel_slug(cand, cfg)
                         if ch_slug_pub:
-                            increment_channel_activity(state, ch_slug_pub, cfg=cfg, published=1)
+                            increment_channel_activity(
+                                state,
+                                ch_slug_pub,
+                                cfg=cfg,
+                                published=1,
+                                super_published=(1 if was_super else 0),
+                            )
                     if wl_ok and wl_match:
                         send_watchlist_alert(
                             http, cand, audited, wl_match, audit_status, used_stage1, run_url, cfg
                         )
                     record_alerted(cand, audited, state)
                 else:
+                    increment_daily_metric(state, "e2_rejected", cfg=cfg)
+                    increment_daily_metric(state, classify_rejection_reason(audited), cfg=cfg)
                     record_recent_rejection(
                         state,
                         ch_name,
@@ -11158,6 +11519,7 @@ def process_manual_messages(
                 cfg,
                 disabled_verifiers,
                 image_cache=manual_img_cache,
+                track_metrics=False,
             )
             if pseudo_post["id"] in res_by_id:
                 audited = res_by_id[pseudo_post["id"]]
@@ -11310,6 +11672,7 @@ def _run_main(
                 "search_usage": {},
                 "search_provider_errors": {},
                 "channel_activity": {},
+                "daily_metrics": {},
                 "channel_price_history": {},
                 "dynamic_excludes": [],
                 "watchlist": [],
@@ -11430,6 +11793,7 @@ def _run_main(
         history_days = int(cfg.get("channel_history_days", DEFAULT_CHANNEL_HISTORY_DAYS) or DEFAULT_CHANNEL_HISTORY_DAYS)
         state["search_usage"] = prune_search_usage(state.get("search_usage"))
         state["channel_activity"] = prune_channel_activity(state.get("channel_activity"), cfg=cfg)
+        state["daily_metrics"] = prune_daily_metrics(state.get("daily_metrics"), cfg=cfg)
         state["search_provider_errors"] = prune_search_provider_errors(
             state.get("search_provider_errors"),
             day_start_ts=utc_day_start,
@@ -11557,6 +11921,7 @@ def _run_main(
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
                                 increment_channel_activity(state, slug, cfg=cfg, seen=1)
+                                increment_daily_metric(state, "rej_local", cfg=cfg)
                                 log.info("[%s] Ignorado (filtro local): %s", ch_name, post["id"])
                                 continue
 
@@ -11567,6 +11932,7 @@ def _run_main(
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
                                 increment_channel_activity(state, slug, cfg=cfg, seen=1)
+                                increment_daily_metric(state, "rej_local", cfg=cfg)
                                 log.info(
                                     "[%s] Ignorado (marca exclusiva Amazon sem sinal forte): %s",
                                     ch_name,
@@ -11578,6 +11944,7 @@ def _run_main(
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
                                 increment_channel_activity(state, slug, cfg=cfg, seen=1)
+                                increment_daily_metric(state, "rej_local", cfg=cfg)
                                 log.info("[%s] Ignorado (URL excluído): %s", ch_name, post["id"])
                                 continue
 
@@ -11586,6 +11953,7 @@ def _run_main(
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
                                 increment_channel_activity(state, slug, cfg=cfg, seen=1)
+                                increment_daily_metric(state, "rej_local", cfg=cfg)
                                 log.info("[%s] Ignorado (URL resolvido excluído): %s", ch_name, post["id"])
                                 continue
 
@@ -11599,6 +11967,7 @@ def _run_main(
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
                                 increment_channel_activity(state, slug, cfg=cfg, seen=1)
+                                increment_daily_metric(state, "rej_dup", cfg=cfg)
                                 log.info("[%s] Ignorado (cooldown alerta %s): %s", ch_name, cooldown_key, post["id"])
                                 continue
                             if cooldown_key and cooldown_key in alerted_items and prev_alert_p and post_price:
@@ -11618,6 +11987,7 @@ def _run_main(
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
                                 increment_channel_activity(state, slug, cfg=cfg, seen=1)
+                                increment_daily_metric(state, "rej_dup", cfg=cfg)
                                 log.info("[%s] Ignorado (já avaliado %s): %s", ch_name, cooldown_key, post["id"])
                                 continue
                             if cooldown_key and cooldown_key in evaluated_items and prev_eval_p and post_price:
@@ -11639,6 +12009,7 @@ def _run_main(
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
                                 increment_channel_activity(state, slug, cfg=cfg, seen=1)
+                                increment_daily_metric(state, "rej_dup", cfg=cfg)
                                 if cooldown_key:
                                     state["evaluated_items"][cooldown_key] = make_cooldown_entry(time.time(), post_price)
                                 log.info(
@@ -11713,6 +12084,7 @@ def _run_main(
                                 state["seen_ids"].append(post["id"])
                                 seen_set.add(post["id"])
                                 increment_channel_activity(state, slug, cfg=cfg, seen=1)
+                                increment_daily_metric(state, "rej_no_sources", cfg=cfg)
                                 if cooldown_key:
                                     state["evaluated_items"][cooldown_key] = make_cooldown_entry(time.time(), post_price)
                                 if len(fp.get("tokens", [])) >= 3:
@@ -11827,6 +12199,7 @@ def _run_main(
                                     )[:3800]
 
                             if stage1_ok:
+                                increment_daily_metric(state, "e1_candidates", cfg=cfg)
                                 cand = {
                                     "channel_name": ch_name,
                                     "channel_slug": slug,
@@ -11874,6 +12247,7 @@ def _run_main(
                                 else:
                                     dup_reason = find_alerted_duplicate(cand, verdict, state, cfg)
                                     if dup_reason:
+                                        increment_daily_metric(state, "rej_dup", cfg=cfg)
                                         log.info(
                                             "[%s] Ignorado antes do Telegram (duplicado de %s): %s",
                                             ch_name,
@@ -11899,16 +12273,23 @@ def _run_main(
                                                 cand["amazon_eu_checked"] = True
                                                 if eu_alt:
                                                     cand["amazon_eu_alt"] = eu_alt
-                                            send_deal_alert(
+                                            was_super = send_deal_alert(
                                                 http, cand, verdict, f"Etapa 1 ({used_model})", used_model, run_url, image_cache, cfg=cfg
                                             )
-                                            increment_channel_activity(state, slug, cfg=cfg, published=1)
+                                            increment_channel_activity(
+                                                state,
+                                                slug,
+                                                cfg=cfg,
+                                                published=1,
+                                                super_published=(1 if was_super else 0),
+                                            )
                                         if wl_match and should_notify_watchlist(verdict, wl_match, cfg):
                                             send_watchlist_alert(
                                                 http, cand, verdict, wl_match, f"Etapa 1 ({used_model})", used_model, run_url, cfg
                                             )
                                         record_alerted(cand, verdict, state)
                             else:
+                                increment_daily_metric(state, classify_rejection_reason(verdict), cfg=cfg)
                                 record_recent_rejection(
                                     state,
                                     ch_name,
