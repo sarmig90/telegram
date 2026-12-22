@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183564",
     "portugalgeek/306265",
     "portugalgeek/306266",
     "portugalgeek/306267",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184171",
     "bilbiamtengarsada/290787",
     "bilbiamtengarsada/290788",
-    "bilbiamtengarsada/290789"
+    "bilbiamtengarsada/290789",
+    "bilbiamtengarsada/290790"
   ],
   "alerted_items": {
     "asin:B0BZSBKG25": {
@@ -4362,6 +4362,10 @@
     },
     "asin:B09W18L7WJ": {
       "ts": 1797982313
+    },
+    "asin:B017WK9QPU": {
+      "ts": 1797982544,
+      "price": 6.56
     }
   },
   "evaluated_fingerprints": [
@@ -13364,6 +13368,26 @@
       "ts": 1797982313.6310904,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290788"
+    },
+    {
+      "tokens": [
+        "tulipan",
+        "negro",
+        "black",
+        "ginseng",
+        "gel",
+        "duche",
+        "650",
+        "ml"
+      ],
+      "codes": [
+        "650"
+      ],
+      "strong_codes": [],
+      "price": 6.56,
+      "ts": 1797982544.211642,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290790"
     }
   ],
   "pending_verify": {},
@@ -15557,7 +15581,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 744
+      "2026-12-22": 745
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15610,20 +15634,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/jVNGGl": [
-      {
-        "ts": 1797720448,
-        "p": 16.25,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/jJfcc4": [
-      {
-        "ts": 1797720479,
-        "p": 543.07,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/QPEJEC": [
       {
         "ts": 1797720507,
@@ -26373,24 +26383,18 @@
         "p": 38.62,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B017WK9QPU": [
+      {
+        "ts": 1797982544,
+        "p": 6.56,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797975162,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184132",
-      "produto": "Monitor Alurin CoreVision 120IPSLite 24\" Full HD 120Hz IPS (1 unidade)",
-      "promo": 76.23,
-      "market": 94.53,
-      "disc": 19,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 76,23€ representa um desconto real de ~19% face à mediana de mercado validada (94,53€), não atingindo o limiar de 35% para 'imperdivel'…",
-      "url": "https://www.pccomponentes.pt/monitor-alurin-corevision-120ipslite-24-fullhd-120hz-ips-freesync?utm_source=729509&utm_medium=afi&utm_campaign=ainanas.com&sv1=affiliate&sv_campaign_id=729509&awc=20983_1797975063_518b5e62f6"
-    },
     {
       "ts": 1797975162,
       "channel": "Descontos AINANAS",
@@ -26572,6 +26576,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço de 71,11€ é competitivo face à média de mercado, apresentando um desconto real superior a 40% quando comparado com a média de 90 dias indicada na image…",
       "url": "https://www.amazon.es/dp/B0HF4T91J8"
+    },
+    {
+      "ts": 1797982544,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290790",
+      "produto": "Tulipán Negro Black Ginseng Gel de duche, 4x 650 ml",
+      "promo": 6.56,
+      "market": 8.76,
+      "disc": 25,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 1,64€ por unidade é competitivo, mas não atinge o limiar de 35% de desconto necessário para ser considerado imperdível face aos preços d…",
+      "url": "https://www.amazon.es/dp/B017WK9QPU"
     }
   ],
   "stage1_usage": {
@@ -26984,7 +27001,8 @@
       1797981681.04246,
       1797981950.4374597,
       1797982293.7334156,
-      1797982313.6310403
+      1797982313.6310403,
+      1797982544.2116
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -27038,8 +27056,8 @@
         "published": 92
       },
       "2026-12-22": {
-        "seen": 292,
-        "evaluated": 242,
+        "seen": 293,
+        "evaluated": 243,
         "published": 67,
         "super_published": 24
       }
@@ -27176,7 +27194,7 @@
       "e2_rejected": 115,
       "e2_batches": 126,
       "e2_batches_vision": 27,
-      "rej_low_disc": 181,
+      "rej_low_disc": 182,
       "rej_no_sources": 158,
       "rej_low_qual": 7,
       "rej_dup": 205,
