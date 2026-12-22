@@ -4616,3 +4616,36 @@
 17:22:15 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
 17:22:15 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 17:22:16 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Tronsmart Mirtune C3 Plus Coluna portátil Bluetooth 1 unidade — Rejeitado por falta de fontes independentes suficientes (apenas 1 retalhista válido encontrado, exigem-se >= 2) e ausência de histórico de preço verificado (CamelCamelCamel/Keepa) para validar a média de 90 dias de 90.52 EUR, que parece inflacionada face ao preço de mercado real de ~67 EUR.
+
+===== RUN 2026-12-22 17:25:36 WET (#51122541791) =====
+17:25:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:25:36 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306685): bilbiamtengarsada/290687
+17:25:37 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:25:37 | INFO | [PortugalGeek] A avaliar portugalgeek/306695 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:25:42 | INFO | Pesquisa web [tinysearch] 'KÄRCHER Aspirador em seco e húmido WD 3 V 17/4/20 preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [493 hoje, 8829 mês]
+17:25:51 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): Kärcher, Aspirador em seco e húmido WD 3 V 17/4/20 (1 unidade) — O aspirador encontra-se a 68,50€, apresentando um desconto real de cerca de 18% face ao preço de mercado de referência de 83,13€, não atingindo os limiares exigidos para o estatuto de imperdível. [Bloqueado Python: mediana real 77.90 EUR -> -12%]
+17:25:51 | INFO | [PortugalGeek] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/290664): portugalgeek/306696
+17:25:51 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:25:52 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184082 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+17:26:04 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [294/900 hoje, 3879 mês]
+17:26:04 | INFO | Pesquisa web [tinysearch] 'Óculos inteligentes OHO 4K com câmara áudio Bluetooth tradução em preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [494 hoje, 8830 mês]
+17:26:11 | WARNING | API Gemini indisponível (503 em 1.2s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+17:26:21 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): OHO Óculos inteligentes OHO 4K com câmara, áudio Bluetooth, tradução e 256GB (1 unidade) — O preço promocional de 101,15€ é superior à média de mercado encontrada para óculos inteligentes equivalentes (cerca de 75,45€), representando um acréscimo de preço em vez de um desconto real. [Bloqueado Python: mediana real 78.16 EUR -> +29%]
+17:26:22 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:26:23 | INFO | [Chollometro] A avaliar chollometro/91026 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+17:26:25 | INFO | Pesquisa web [tinysearch] 'UN Zapatillas running Reebok Viva Speed preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [495 hoje, 8831 mês]
+17:26:31 | WARNING | API Gemini indisponível (503 em 1.3s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+17:26:41 | INFO | [Chollometro] Candidato aprovado no crivo Python (24.0 EUR vs mediana 42.0 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:26:43 | INFO | Pesquisa reviews [tinysearch] 'Zapatilhas Reebok Viva Speed review pros cons problemas' -> 7 resultado(s) [496 hoje, 8832 mês]
+17:26:43 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+17:26:43 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:26:43 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:26:43 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:26:43 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+17:26:45 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+17:26:45 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+17:26:46 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+17:26:46 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+17:27:31 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+17:27:31 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+17:27:33 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (alta): Zapatilhas Reebok Viva Speed (1 unidade) — O preço promocional de 24€ representa um desconto real de ~41% face à mediana de mercado validada (41.00€), cumprindo o critério de >=35%. A oferta é sólida e a marca é reconhecida na categoria. [Bloqueado Python (2.ª auditoria): mediana real 32.55 EUR -> -26%]
