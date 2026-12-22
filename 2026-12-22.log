@@ -2640,3 +2640,35 @@
 11:55:38 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0BVBPSBYM): descontosAinanas/184026
 11:55:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:55:38 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-22 12:01:10 WET (#51052085833) =====
+12:01:10 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:01:11 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306591): bilbiamtengarsada/290588
+12:01:11 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306595): bilbiamtengarsada/290589
+12:01:11 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B00HX19JMO): bilbiamtengarsada/290590
+12:01:12 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306584): bilbiamtengarsada/290591
+12:01:12 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290592 (ASIN=B0FPXJ14PQ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:01:19 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://centroxogo.pt/lego-friends-carrossel-de-flores-e-chavenas-de-cha-22242702.html -> https://centroxogo.pt/lego-friends-carrossel-de-flores-e-chavenas-de-cha-22242702.html
+12:01:19 | INFO | Pesquisa web [tinysearch] 'LEGO Friends Chávenas Giratórias Flores e Fadas 42702 Set de preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [249 hoje, 8585 mês]
+12:01:25 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (30.49 EUR vs mediana 39.99 EUR, -24%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:01:26 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:01:26 | INFO | [PortugalGeek] Sem novas publicações.
+12:01:26 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:01:27 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B01N6CH4YZ): descontosAinanas/184027
+12:01:27 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0H4PFJCMX): descontosAinanas/184028
+12:01:31 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:01:31 | INFO | [Chollometro] Sem novas publicações.
+12:01:33 | INFO | Pesquisa reviews [tinysearch] 'LEGO Friends Chávenas Giratórias: Flores e Fadas 42702 review pros cons problemas' -> 10 resultado(s) [250 hoje, 8586 mês]
+12:01:33 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+12:01:33 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+12:01:34 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+12:01:34 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:01:40 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:01:40 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:01:41 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:01:41 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+12:01:42 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+12:01:42 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+12:01:42 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+12:01:42 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+12:02:08 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (22/200 hoje)): LEGO Friends 42702 Carrossel de Flores e Chávenas de Chá de Fadas (321 peças) (-24% / 9.5 EUR)
