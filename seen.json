@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306089",
-    "portugalgeek/306090",
     "portugalgeek/306091",
     "descontosAinanas/183487",
     "descontosAinanas/183488",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/290630",
     "bilbiamtengarsada/290631",
     "descontosAinanas/184062",
-    "descontosAinanas/184063"
+    "descontosAinanas/184063",
+    "bilbiamtengarsada/290632",
+    "bilbiamtengarsada/290633"
   ],
   "alerted_items": {
     "asin:B0H7K5SHSB": {
@@ -4089,6 +4089,13 @@
     "asin:B007WVICK0": {
       "ts": 1797950272,
       "price": 13.7
+    },
+    "asin:B0748MM3ZM": {
+      "ts": 1797950460,
+      "price": 111.82
+    },
+    "asin:B0G27G6CQ8": {
+      "ts": 1797950474
     }
   },
   "evaluated_fingerprints": [
@@ -12279,6 +12286,45 @@
       "ts": 1797950272.3068762,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184062"
+    },
+    {
+      "tokens": [
+        "aeg",
+        "cx7-2-45an",
+        "aspirador",
+        "vertical",
+        "mao",
+        "fios",
+        "pelos",
+        "animais"
+      ],
+      "codes": [
+        "cx7-2-45an"
+      ],
+      "strong_codes": [
+        "cx7-2-45an"
+      ],
+      "price": 111.82,
+      "ts": 1797950460.1748173,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290632"
+    },
+    {
+      "tokens": [
+        "reebok",
+        "viva",
+        "speed",
+        "sapatilhas",
+        "corrida",
+        "asfalto",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": null,
+      "ts": 1797950474.1405392,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290633"
     }
   ],
   "pending_verify": {},
@@ -14103,7 +14149,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 378
+      "2026-12-22": 381
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14131,7 +14177,7 @@
       "2026-12-19": 226,
       "2026-12-20": 196,
       "2026-12-21": 131,
-      "2026-12-22": 32
+      "2026-12-22": 33
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -24870,24 +24916,18 @@
         "p": 111.81,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0748MM3ZM": [
+      {
+        "ts": 1797950460,
+        "p": 111.82,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797948118,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290621",
-      "produto": "ghd Helios Secador de cabelo profissional iónico 2200 W branco (1 unidade)",
-      "promo": 141.3,
-      "market": 232.79,
-      "disc": 39,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um preço de 141,30€ face ao valor de referência de 232,79€, mas a confiança é baixa por falta de retalhistas independentes e histórico verif…",
-      "url": "https://www.amazon.es/dp/B084QXX26X"
-    },
     {
       "ts": 1797948147,
       "channel": "Dezcontos.pt",
@@ -25069,6 +25109,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apenas foi encontrada uma fonte independente de mercado (MegaPC a 40,90€) e falta histórico de preço verificado na evidência, pelo que a confiança é baixa e nã…",
       "url": "https://www.amazon.es/dp/B007WVICK0"
+    },
+    {
+      "ts": 1797950460,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290632",
+      "produto": "AEG CX7-2-45AN Aspirador vertical e de mão sem fios (1 unidade)",
+      "promo": 111.82,
+      "market": 178.43,
+      "disc": 37,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 111,82€ fica abaixo da média de 143,22€ e da concorrência (178,43€), traduzindo-se num desconto real de cerca de 22% face à média recent…",
+      "url": "https://www.amazon.es/dp/B0748MM3ZM"
     }
   ],
   "stage1_usage": {
@@ -25268,7 +25321,8 @@
       1797949871.679712,
       1797949888.55894,
       1797950167.8637116,
-      1797950272.3068411
+      1797950272.3068411,
+      1797950460.1747742
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25276,7 +25330,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1797950256,
+      "ts": 1797950462,
       "reason": "erro 432"
     }
   },
@@ -25323,8 +25377,8 @@
         "published": 92
       },
       "2026-12-22": {
-        "seen": 135,
-        "evaluated": 118,
+        "seen": 137,
+        "evaluated": 119,
         "published": 31,
         "super_published": 9
       }
@@ -25462,7 +25516,7 @@
       "e2_batches": 60,
       "e2_batches_vision": 27,
       "rej_low_disc": 107,
-      "rej_no_sources": 76,
+      "rej_no_sources": 78,
       "rej_low_qual": 5,
       "rej_dup": 112,
       "rej_local": 16,
