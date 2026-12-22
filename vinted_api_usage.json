@@ -248,50 +248,65 @@
       "apify_cu_start": 0.0,
       "scripts": {
         "vinted_deals": {
-          "runs": 7,
-          "direct_ok": 28,
+          "runs": 8,
+          "direct_ok": 36,
           "direct_fail": 0,
-          "direct_items": 1344,
+          "direct_items": 1728,
           "proxy_ok": 4,
           "proxy_fail": 0,
           "proxy_items": 192,
           "apify_calls": 0,
           "apify_items": 0,
-          "ai_calls": 106,
+          "ai_calls": 130,
           "ai_429": 0
         }
       },
       "providers": {
         "gemini": {
-          "calls": 106,
-          "ok": 83,
+          "calls": 129,
+          "ok": 98,
           "err_429": 0,
-          "err_other": 23,
-          "tokens": 738810,
+          "err_other": 31,
+          "tokens": 868774,
           "models": {
             "gemini-3.5-flash-lite": {
-              "calls": 58,
-              "ok": 42,
+              "calls": 73,
+              "ok": 54,
               "err_429": 0,
-              "tokens": 391232
+              "tokens": 489901
             },
             "gemini-3.1-flash-lite": {
-              "calls": 41,
+              "calls": 43,
               "ok": 37,
               "err_429": 0,
               "tokens": 310403
             },
             "gemini-2.5-flash-lite": {
-              "calls": 3,
+              "calls": 4,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
             },
             "gemini-3.1-flash-lite-preview": {
-              "calls": 4,
-              "ok": 4,
+              "calls": 9,
+              "ok": 7,
               "err_429": 0,
-              "tokens": 37175
+              "tokens": 68470
+            }
+          }
+        },
+        "openrouter": {
+          "calls": 1,
+          "ok": 0,
+          "err_429": 0,
+          "err_other": 1,
+          "tokens": 0,
+          "models": {
+            "openrouter/free": {
+              "calls": 1,
+              "ok": 0,
+              "err_429": 0,
+              "tokens": 0
             }
           }
         }
