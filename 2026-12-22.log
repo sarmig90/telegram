@@ -5439,3 +5439,48 @@
 19:39:06 | WARNING | API Gemini indisponível (503 em 0.8s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 19:39:15 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.6s) na Etapa 1 — failover imediato no pool.
 19:39:15 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-22 19:40:54 WET (#51151806916) =====
+19:40:54 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:40:55 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290734 (ASIN=B0FWP4LTCX, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:41:05 | INFO | Pesquisa web [tinysearch] 'Pepe Jeans Ball Natural M Sapatilhas casuais para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [594 hoje, 8930 mês]
+19:41:07 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (35.84 EUR vs mediana 50.97 EUR, -30%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:41:08 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290735 (ASIN=B0FHJQS19N, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:41:11 | INFO | Pesquisa web [tinysearch] 'Mattel Jurassic World Hammond Collection Mussaurus Figura de dinossauro preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [595 hoje, 8931 mês]
+19:41:18 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (13.21 EUR vs mediana 22.45 EUR, -41%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:41:18 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/290610): bilbiamtengarsada/290736
+19:41:19 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290737 (ASIN=B086BZZHRZ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:41:24 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://store.dji.com/pt/product/osmo-pocket-4p -> https://us.store.dji.com/?entry=old_store
+19:41:24 | INFO | Pesquisa web [tinysearch] 'DJI Osmo Pocket 4P Câmara compacta para vlogging 4K preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [596 hoje, 8932 mês]
+19:41:31 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (444.5 EUR vs mediana 608.9 EUR, -27%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:41:31 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290738 (ASIN=B0CT3VBDTV, modelo=gemini-3.1-flash-lite)...
+19:41:35 | INFO | Pesquisa web [tinysearch] 'Garmin Forerunner 165 Relógio GPS para corrida sem música branco preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [597 hoje, 8933 mês]
+19:41:58 | INFO | Amazon EU [B0CT3VBDTV]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 169.57 € [369/900 hoje, 3954 mês]
+19:41:58 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Garmin Forerunner 165 (Branco), 1 unidade — Embora o preço da Amazon seja competitivo face a grandes retalhistas como a PcComponentes, é superior ao valor praticado por lojas especializadas como a Techolabs. Não cumpre os critérios de imperdível por não atingir a percentagem de desconto necessária face ao mercado real. [Bloqueado Python: mediana real 208.82 EUR -> -19%]
+19:41:58 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306606): bilbiamtengarsada/290739
+19:41:59 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290740 (ASIN=B000EZ8418, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:42:12 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [370/900 hoje, 3955 mês]
+19:42:12 | INFO | Pesquisa web [tinysearch] 'Technaxx Lifenaxx Pro LX-069 Máquina de limpeza a vapor para preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [598 hoje, 8934 mês]
+19:42:18 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Technaxx Lifenaxx Pro LX-069 Máquina de limpeza a vapor — Embora o desconto face ao PVP indicado seja de 27%, a ausência de concorrência verificável no mercado impede a validação de um mínimo histórico real ou de uma oportunidade imperdível.
+19:42:19 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:42:19 | INFO | [PortugalGeek] Sem novas publicações.
+19:42:20 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:42:20 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:42:21 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:42:21 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91033
+19:42:23 | INFO | Pesquisa reviews [tinysearch] 'Pepe Jeans Ball Natural M, 1 par review pros cons problemas' -> 10 resultado(s) [599 hoje, 8935 mês]
+19:42:25 | INFO | Pesquisa reviews [tinysearch] 'Mattel Jurassic World Hammond Collection Mussaurus (JKM89 review pros cons problemas' -> 9 resultado(s) [600 hoje, 8936 mês]
+19:42:28 | INFO | Pesquisa reviews [tinysearch] 'DJI Osmo Pocket 3 (referenciado como 4P no review pros cons problemas' -> 10 resultado(s) [601 hoje, 8937 mês]
+19:42:28 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+19:42:28 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:42:28 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:42:28 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:42:28 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+19:42:29 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+19:42:29 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+19:43:14 | WARNING | Timeout/erro em NVIDIA NIM (qwen/qwen4-35b-a3b: The read operation timed out) — failover imediato.
+19:43:14 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:43:24 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (36/95 hoje)): Pepe Jeans Ball Natural M, 1 par (-33% / 17.38 EUR)
+19:43:28 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (36/95 hoje)): Mattel Jurassic World Hammond Collection Mussaurus (JKM89), 1 unidade (-41% / 9.24 EUR)
+19:43:34 | INFO | Amazon EU [B086BZZHRZ]: 3/3 lidas (ok=2, captcha=0, indisp=0, nao_fba=0) -> nenhuma mais barata que 444.50 € [373/900 hoje, 3958 mês]
+19:43:37 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (36/95 hoje)): DJI Osmo Pocket 4P, 1 unidade (-27% / 164.4 EUR)
