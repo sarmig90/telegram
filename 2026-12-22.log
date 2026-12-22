@@ -6155,3 +6155,22 @@
 21:32:39 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 21:32:42 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Monitor Alurin CoreVision 120IPSLite 24" Full HD 120Hz IPS (1 unidade) — O preço promocional de 76,23€ representa um desconto real de ~19% face à mediana de mercado validada (94,53€), não atingindo o limiar de 35% para 'imperdivel' automático, mas o valor de compra é 'medio' e a confiança é alta devido à consistência dos preços externos. Contudo, a regra 5 exige desconto >= 35% OU mínimo histórico + 20%. Como não há mínimo histórico comprovado na evidência (apenas preços atuais), e o desconto é 19%, tecnicamente não cumpre a via (a) nem (b) estritamente. Mas, reavaliando: A regra diz 'imperdivel: true ... sempre que ... cumprir uma destas vias'. Se não cumprir, 'imperdivel: false'. Vou ajustar para false. [Bloqueado Python (2.ª auditoria): mediana real 94.53 EUR -> -19%]
 21:32:42 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Colgate Kids Bluey 0-5 Anos, 3x 50ml (Promoção Leva 3 Paga 2) — O preço promocional de 4,04€ para 3 unidades representa um desconto real de ~55% face ao preço de mercado de 3 unidades na Auchan (8,97€) e ~65% face ao Continente (11,64€). Cumpre o critério de desconto >= 35% face à mediana de mercado validada (8,97€). A confiança é alta devido às fontes independentes claras.
+
+===== RUN 2026-12-22 21:35:41 WET (#51175907087) =====
+21:35:41 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:35:41 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:35:41 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:35:41 | INFO | [PortugalGeek] Sem novas publicações.
+21:35:41 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:35:41 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184146 (ASIN=B01EOX0B6Q, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+21:35:44 | INFO | Pesquisa web [tinysearch] 'TOP 6 DEALS Oportunidades a não perder hoje preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [706 hoje, 9042 mês]
+21:35:44 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:35:44 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:35:46 | INFO | Pesquisa web [ddgs] 'TOP 6 DEALS Oportunidades a não perder hoje preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [114 hoje, 1372 mês]
+21:35:49 | WARNING | Erro na pesquisa ddgs (TOP 6 DEALS Oportunidades a preço): No results found.
+21:35:49 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+21:35:50 | INFO | Pesquisa histórico Amazon [tinysearch] 'B01EOX0B6Q camelcamelcamel keepa savemoney historico precio amazon.es' -> 0 resultados [707 hoje, 9043 mês]
+21:35:53 | INFO | Pesquisa histórico Amazon [ddgs] 'B01EOX0B6Q camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [115 hoje, 1373 mês]
+21:35:53 | INFO | [Descontos AINANAS] Ignorado (sem resultados externos na pesquisa web): descontosAinanas/184146
+21:35:54 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:35:54 | INFO | [Chollometro] Sem novas publicações.
