@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289830",
     "bilbiamtengarsada/289831",
     "descontosAinanas/183479",
     "descontosAinanas/183480",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184041",
     "bilbiamtengarsada/290599",
     "bilbiamtengarsada/290600",
-    "descontosAinanas/184042"
+    "descontosAinanas/184042",
+    "bilbiamtengarsada/290601"
   ],
   "alerted_items": {
     "asin:B0H7K5SHSB": {
@@ -2385,10 +2385,6 @@
     "asin:B0H4VW14WS": {
       "ts": 1797876703,
       "price": 11.58
-    },
-    "asin:B0CGCDP1YF": {
-      "ts": 1797856366,
-      "price": 5.89
     },
     "asin:B0GN3GMWCC": {
       "ts": 1797856553,
@@ -4131,32 +4127,13 @@
     "asin:B0FT8J6N7S": {
       "ts": 1797942746,
       "price": 16.51
+    },
+    "asin:B0GTQ2VFHV": {
+      "ts": 1797942958,
+      "price": 12.0
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "revlon",
-        "limitless",
-        "matte",
-        "002",
-        "poster",
-        "child",
-        "batom",
-        "mate",
-        "longa",
-        "duracao",
-        "ml"
-      ],
-      "codes": [
-        "002"
-      ],
-      "strong_codes": [],
-      "price": 5.89,
-      "ts": 1797856366.6544094,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290307"
-    },
     {
       "tokens": [
         "l'or",
@@ -12502,6 +12479,25 @@
       "ts": 1797942746.207284,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184042"
+    },
+    {
+      "tokens": [
+        "finish",
+        "quantum",
+        "all",
+        "in",
+        "pastilhas",
+        "maquina",
+        "lavar",
+        "loica",
+        "80"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.0,
+      "ts": 1797942958.7160757,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290601"
     }
   ],
   "pending_verify": {},
@@ -14418,7 +14414,7 @@
       "2026-12-19": 1126,
       "2026-12-20": 935,
       "2026-12-21": 799,
-      "2026-12-22": 291
+      "2026-12-22": 292
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14470,27 +14466,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0BRQN5LVN": [
-      {
-        "ts": 1797691608,
-        "p": 68.88,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0D9C251D4": [
-      {
-        "ts": 1797691624,
-        "p": 18.41,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0HC6SVPVV": [
-      {
-        "ts": 1797691652,
-        "p": 81.32,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0D1CQGFDR": [
       {
         "ts": 1797691665,
@@ -25215,24 +25190,18 @@
         "p": 16.51,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0GTQ2VFHV": [
+      {
+        "ts": 1797942958,
+        "p": 12.0,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797942026,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290596",
-      "produto": "Relaxdays Mesa de Campismo Dobrável 60 x 60 x 40 cm",
-      "promo": 23.33,
-      "market": 42.98,
-      "disc": 46,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A mesa Relaxdays de 60x60 cm apresenta-se a 23,33€ na Amazon com cupão, comparando favoravelmente com alternativas de mercado semelhantes a rondar os 43€.",
-      "url": "https://www.amazon.es/dp/B0GSH4ZWWV"
-    },
     {
       "ts": 1797942070,
       "channel": "PortugalGeek",
@@ -25414,6 +25383,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 16,51 € fica próximo da mediana de mercado (cerca de 17,65 €), representando um desconto real de apenas 6% face à média dos retalhistas…",
       "url": "https://www.amazon.es/dp/B0FT8J6N7S"
+    },
+    {
+      "ts": 1797942958,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290601",
+      "produto": "Finish Quantum All in 1 Pastilhas para máquina de lavar loiça, 80 unidades",
+      "promo": 12.0,
+      "market": 13.99,
+      "disc": 14,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 12,00€ (0,15€/pastilha) fica ligeiramente abaixo da média de mercado para 80 unidades (~14,22€), representando um desconto real de 16%,…",
+      "url": "https://www.amazon.es/dp/B0GTQ2VFHV"
     }
   ],
   "stage1_usage": {
@@ -25563,7 +25545,8 @@
       1797942395.750475,
       1797942687.8211842,
       1797942701.9727447,
-      1797942746.2072463
+      1797942746.2072463,
+      1797942958.7160408
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25618,8 +25601,8 @@
         "published": 92
       },
       "2026-12-22": {
-        "seen": 104,
-        "evaluated": 94,
+        "seen": 105,
+        "evaluated": 95,
         "published": 27,
         "super_published": 8
       }
@@ -25756,7 +25739,7 @@
       "e2_rejected": 42,
       "e2_batches": 47,
       "e2_batches_vision": 21,
-      "rej_low_disc": 89,
+      "rej_low_disc": 90,
       "rej_no_sources": 55,
       "rej_low_qual": 4,
       "rej_dup": 92,
