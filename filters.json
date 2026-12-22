@@ -12,19 +12,19 @@
     "gemini-4-hydrogen",
     "gemini-3.8-flash",
     "gemini-3.6-flash",
+    "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
     "openrouter:z-ai/glm-5.3:free",
     "nvidia:qwen/qwen4-35b-a3b"
   ],
   "fallback_verifiers": [
     "groq:qwen/qwen3.8-27b",
-    "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
     "nvidia:moonshotai/kimi-k3.1-pro",
     "gemma-4-31b-it",
     "openrouter:openrouter/free"
   ],
   "verifier_thinking_level": "LOW",
   "nvidia_enable_thinking": false,
-  "nvidia_timeout_seconds": 35,
+  "nvidia_timeout_seconds": 45,
   "openrouter_timeout_seconds": 95,
   "gemini_timeout_seconds": 45,
   "verifier_daily_cap": 16,
@@ -52,6 +52,7 @@
     "mínimo"
   ],
   "reject_low_quality_value": true,
+  "media_90d_cap_enabled": true,
   "search_providers": [
     "tinysearch",
     "tavily",
