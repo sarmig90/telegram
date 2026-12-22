@@ -187,3 +187,69 @@
 2026-12-22 11:45:35 [INFO]   Limite de marcas por corrida atingido (2/2) — restantes marcas rodam na próxima corrida.
 2026-12-22 11:45:37 [INFO]   [DESCARTADO #2] #11228183423 'Camisa sacoor' (12.00 € | IA 7/10 | -69%) — fora dos critérios de envio (teto 2; extras >= 8/10).
 2026-12-22 11:45:37 [INFO] Ciclo concluído: 2/8 pesquisas | 96 artigos lidos | 8 auditados por IA | 2 aprovados | 1 enviado(s) (dry_run=False).
+2026-12-22 11:51:24 [INFO] ========== RUN 2026-12-22 11:51:24 (WET) ==========
+2026-12-22 11:51:24 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 4) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/8
+2026-12-22 11:51:24 [INFO] A pesquisar [7/8]: Lacoste — Geral (Homem · L / T5)
+2026-12-22 11:51:26 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 11:51:26 [INFO]   [Detalhe #11294002760] fotos encontradas: 3 -> selecionadas: 3 | descrição: 71 chars
+2026-12-22 11:51:26 [INFO]   [SKIP pós-detalhe] #11294002760 (Polo Lacoste): palavra excluída (crop)
+2026-12-22 11:51:27 [INFO]   [Detalhe #11293995542] fotos encontradas: 5 -> selecionadas: 5 | descrição: 551 chars
+2026-12-22 11:51:28 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.1-flash-lite-preview']
+2026-12-22 11:51:33 [INFO]   [IA gemini+visão · 5 fotos] #11293995542 'Camicia uomo Lacoste originale a quadret' (12.00 € | -72%) -> approved=True score=7 | Composição 100% algodão e etiqueta de tamanho 44 confirmadas por fotografia. O preço de 16,80 € cumpre o teto e a peça aparenta bom estado geral, embora faltem medidas métricas explícitas.
+2026-12-22 11:51:36 [INFO]   [Detalhe #11293957050] fotos encontradas: 8 -> selecionadas: 8 | descrição: 261 chars
+2026-12-22 11:51:44 [INFO]   [IA gemini+visão · 8 fotos] #11293957050 'Polo Lacoste blanc homme – Taille L (5)' (12.00 € | -72%) -> approved=True score=7 | Polo Lacoste em 100% algodão confirmado por etiqueta legível, apresentando bom estado geral sem danos visíveis e com preço à porta atrativo abaixo do teto limite. A aprovação é atribuída com pontuação máxima de cautela (7) devido à ausência de medidas métricas nas fotografias.
+2026-12-22 11:51:44 [INFO] A pesquisar [8/8]: Massimo Dutti — Geral (Homem · L)
+2026-12-22 11:51:45 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 11:51:48 [INFO]   [Detalhe #11293992254] fotos encontradas: 6 -> selecionadas: 6 | descrição: 256 chars
+2026-12-22 11:51:48 [INFO]   [SKIP pós-detalhe] #11293992254 (Camisola de malha  Massimo Dutti - ): pré-filtro ruído (\bvintage\b)
+2026-12-22 11:51:51 [INFO]   [Detalhe #11293533727] fotos encontradas: 3 -> selecionadas: 3 | descrição: 81 chars
+2026-12-22 11:51:54 [INFO]   [IA gemini+visão · 3 fotos] #11293533727 'Camisa de Algodón  "Massimo Dutti" Talla' (12.00 € | -69%) -> approved=False score=4 [P:53 C:73 cm] [GATE: etiqueta de tamanho não visível nas fotos] | Camisa Massimo Dutti com sinais claros de desbotamento e desgaste acentuado nas cristas do colarinho e costuras, além de pelos acumulados no tecido escuro. O preço de 16,80 € é aceitável, mas o estado de conservação justifica a rejeição.
+2026-12-22 11:51:57 [INFO]   [Detalhe #11293249835] fotos encontradas: 4 -> selecionadas: 4 | descrição: 64 chars
+2026-12-22 11:52:09 [INFO]   [IA gemini+visão · 4 fotos] #11293249835 'Polo Massimo Dutti azul' (12.00 € | -69%) -> approved=True score=7 | Polo Massimo Dutti em 100% algodão confirmado por etiqueta legível, com bom aspeto geral e preço atrativo à porta. Nota limitada a 7 devido à ausência de medidas métricas nas fotografias.
+2026-12-22 11:52:09 [INFO] A pesquisar [1/8]: Ralph Lauren — Geral (Homem · L)
+2026-12-22 11:52:10 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 11:52:13 [INFO]   [Detalhe #11262175183] fotos encontradas: 3 -> selecionadas: 3 | descrição: 582 chars
+2026-12-22 11:52:16 [INFO]   [IA gemini+visão · 3 fotos] #11262175183 'polo ralph lauren blu navy con logo ross' (13.00 € | -71%) -> approved=False score=3 [P:42 C:62 O:42 cm] [GATE: etiqueta de coleção antiga/vintage; peito fora do intervalo (42 cm; alvo 53–59 cm); comprimento curto para 1,86 m (62 cm)] | Peça rejeitada devido a medidas significativamente incompatíveis (axila a axila de 42 cm e comprimento de 62 cm) e presença de etiqueta vintage com 'by'. O preço atrativo não compensa o corte demasiado estreito e curto para o perfil alvo.
+2026-12-22 11:52:19 [INFO]   [Detalhe #11294018341] fotos encontradas: 8 -> selecionadas: 8 | descrição: 564 chars
+2026-12-22 11:52:25 [INFO]   [IA gemini+visão · 8 fotos] #11294018341 'Ralph Lauren Chemise Oxford Lilas 90s Ho' (14.00 € | -70%) -> approved=False score=4 [P:67 C:81 cm] [GATE: etiqueta de coleção antiga/vintage; peito fora do intervalo (67 cm; alvo 53–59 cm)] | Peça rejeitada por etiqueta vintage antiga (Blake) e medidas excessivamente largas (peito de 67 cm, muito acima do limite máximo de 58 cm), além de apresentar pequenas nódoas visíveis no tecido.
+2026-12-22 11:52:25 [INFO] A pesquisar [2/8]: Gant — Geral (Homem · L)
+2026-12-22 11:52:26 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 11:52:29 [INFO]   [Detalhe #11294068153] fotos encontradas: 11 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 32 chars
+2026-12-22 11:52:37 [INFO]   [IA gemini+visão · 8 fotos] #11294068153 'Pull GANT kaki taille L' (14.00 € | -66%) -> approved=False score=5 [GATE: etiqueta de tamanho não visível nas fotos] | Peça Gant em 100% algodão confirmada por etiqueta interior nítida, com bom estado geral visível e preço total atrativo abaixo do teto. Atribuída nota moderada por ausência de medidas e de etiqueta de tamanho visível.
+2026-12-22 11:52:40 [INFO]   [Detalhe #11294162883] fotos encontradas: 6 -> selecionadas: 6 | descrição: 46 chars
+2026-12-22 11:52:47 [INFO]   [IA gemini+visão · 6 fotos] #11294162883 'Veste sans manches GANT noir taille L' (18.90 € | -56%) -> approved=False score=4 [P:55 C:70 cm] [GATE: etiqueta de coleção antiga/vintage] | Peça rejeitada devido a indícios claros de coleção antiga/vintage (etiqueta interior com branding gráfico datado e estética 'G.N.H.'), conjugada com a ausência de legibilidade na etiqueta de composição e preço ligeiramente acima do teto de referência.
+2026-12-22 11:52:47 [INFO] A pesquisar [3/8]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-22 11:52:48 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 11:52:51 [INFO]   [Detalhe #11294257942] fotos encontradas: 17 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 1004 chars
+2026-12-22 11:53:01 [INFO]   [IA gemini+visão · 8 fotos] #11294257942 'Polo Tommy Hilfiger coton doux - Manches' (15.00 € | -62%) -> approved=True score=7 | Polo de manga comprida Tommy Hilfiger em algodão confirmado por etiqueta, com bom estado geral visível e preço à porta competitivo dentro do teto. Atribuída nota 7 devido à ausência de medidas físicas registadas nas fotografias fornecidas.
+2026-12-22 11:53:04 [INFO]   [Detalhe #11294230714] fotos encontradas: 15 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 1006 chars
+2026-12-22 11:53:10 [INFO]   [IA gemini+visão · 8 fotos] #11294230714 'Polo Tommy Hilfiger coton piqué - L slim' (15.00 € | -62%) -> approved=False score=4 | Polo de manga comprida Tommy Hilfiger em tom escuro, mas o anúncio enquadra-se num corte Slim Fit apertado e não apresenta fotografias de medidas reais com fita métrica, violando o critério estrito de validação dimensional para o perfil.
+2026-12-22 11:53:10 [INFO] A pesquisar [4/8]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-22 11:53:10 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 11:53:14 [INFO]   [Detalhe #11294213008] fotos encontradas: 3 -> selecionadas: 3 | descrição: 93 chars
+2026-12-22 11:53:18 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 11:53:21 [INFO]   [IA gemini+visão · 3 fotos] #11294213008 'Gilet de sport Uniqlo homme taille L' (10.00 € | -67%) -> approved=True score=7 | Peça em excelente estado visual, sem sinais de desgaste. O preço está dentro do teto estabelecido para artigos Uniqlo, sendo uma boa oportunidade dado o estado aparente.
+2026-12-22 11:53:24 [INFO]   [Detalhe #11294186341] fotos encontradas: 5 -> selecionadas: 5 | descrição: 83 chars
+2026-12-22 11:53:29 [INFO]   [IA gemini+visão · 5 fotos] #11294186341 'Doudoune sans manche rouge Uniqlo homme' (10.00 € | -67%) -> approved=True score=7 | Blusão sem mangas Uniqlo de homem em excelente estado visual, com etiqueta de tamanho e composição perfeitamente legíveis (código de homem iniciado por 3). O preço à porta é altamente competitivo e justificado pelo estado impecável, embora faltem as medidas exatas.
+2026-12-22 11:53:29 [INFO] A pesquisar [5/8]: Lion of Porches — Geral (Homem · L)
+2026-12-22 11:53:30 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 11:53:33 [INFO]   [Detalhe #11264525464] fotos encontradas: 6 -> selecionadas: 6 | descrição: 48 chars
+2026-12-22 11:53:43 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 11:53:46 [INFO]   [IA gemini+visão · 6 fotos] #11264525464 'Camisola Lion of Porches original' (15.00 € | -64%) -> approved=False score=5 | A peça apresenta etiqueta de tamanho 'M', o que contradiz o requisito de tamanho 'L' para o perfil. A ausência de medidas físicas e de etiqueta de composição legível impede a validação da peça, sendo o risco de encolhimento ou corte inadequado demasiado elevado.
+2026-12-22 11:53:49 [INFO]   [Detalhe #11245982506] fotos encontradas: 9 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 31 chars
+2026-12-22 11:53:55 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-22 11:53:55 [WARNING] Gemini (gemini-3.5-flash-lite) despromovido para o fim da fila nesta execução (2 falhas HTTP 503).
+2026-12-22 11:53:59 [INFO]   [IA gemini+visão · 8 fotos] #11245982506 'Polo Lion of Porches como novo' (15.00 € | -64%) -> approved=False score=5 | A peça apresenta um corte 'Slim Fit' da marca Lion of Porches, que é historicamente incompatível com as medidas de referência do comprador (peito 102 cm). A ausência de medidas métricas nas fotografias, aliada ao corte estreito, torna o risco de incompatibilidade de tamanho demasiado elevado para aprovação.
+2026-12-22 11:53:59 [INFO] A pesquisar [6/8]: Sacoor Brothers — Geral (Homem · L)
+2026-12-22 11:54:00 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-22 11:54:03 [INFO]   [Detalhe #11238203190] fotos encontradas: 3 -> selecionadas: 3 | descrição: 103 chars
+2026-12-22 11:54:07 [INFO]   [IA gemini+visão · 3 fotos] #11238203190 'Camisola de lã Sacoor - Homem' (12.00 € | -69%) -> approved=False score=5 | A peça é de lã (lambswool), mas não apresenta medidas físicas, o que é crítico para uma peça de tamanho XL que o vendedor afirma vestir como L. O risco de encolhimento em malhas de lã sem medição e a ausência de fotos das zonas de desgaste (punhos/axilas) impedem a aprovação.
+2026-12-22 11:54:10 [INFO]   [Detalhe #11250444872] fotos encontradas: 5 -> selecionadas: 5 | descrição: 4 chars
+2026-12-22 11:54:18 [INFO]   [IA gemini+visão · 5 fotos] #11250444872 'Camisa Axadrezada - Sacoor [Premium]' (14.95 € | -64%) -> approved=True score=7 | Camisa Sacoor Brothers em 100% algodão, com etiqueta de tamanho L visível e composição confirmada. O estado parece impecável nas fotos e o preço está dentro do limite estabelecido.
+2026-12-22 11:54:20 [INFO]   [DESCARTADO #2] #11293957050 'Polo Lacoste blanc homme – Taille L (5)' (12.00 € | IA 7/10 | -72%) — fora dos critérios de envio (teto 2; extras >= 8/10).
+2026-12-22 11:54:20 [INFO]   [DESCARTADO #3] #11293249835 'Polo Massimo Dutti azul' (12.00 € | IA 7/10 | -69%) — fora dos critérios de envio (teto 2; extras >= 8/10).
+2026-12-22 11:54:20 [INFO]   [DESCARTADO #4] #11294213008 'Gilet de sport Uniqlo homme taille L' (10.00 € | IA 7/10 | -67%) — fora dos critérios de envio (teto 2; extras >= 8/10).
+2026-12-22 11:54:20 [INFO]   [DESCARTADO #5] #11294186341 'Doudoune sans manche rouge Uniqlo homme' (10.00 € | IA 7/10 | -67%) — fora dos critérios de envio (teto 2; extras >= 8/10).
+2026-12-22 11:54:20 [INFO]   [DESCARTADO #6] #11250444872 'Camisa Axadrezada - Sacoor [Premium]' (14.95 € | IA 7/10 | -64%) — fora dos critérios de envio (teto 2; extras >= 8/10).
+2026-12-22 11:54:20 [INFO]   [DESCARTADO #7] #11294257942 'Polo Tommy Hilfiger coton doux - Manches' (15.00 € | IA 7/10 | -62%) — fora dos critérios de envio (teto 2; extras >= 8/10).
+2026-12-22 11:54:20 [INFO] Ciclo concluído: 8/8 pesquisas | 384 artigos lidos | 16 auditados por IA | 7 aprovados | 1 enviado(s) (dry_run=False).
