@@ -82,11 +82,11 @@ SEEN_FILE = Path(os.getenv("SEEN_FILE") or "vinted_deals_seen.json")
 
 ESTIMATED_SHIPPING_EUR = float(os.getenv("ESTIMATED_SHIPPING_EUR") or "3.50")
 MIN_DISCOUNT_PCT = float(os.getenv("MIN_DISCOUNT_PCT") or "0.35")
-MIN_AI_SCORE = int(os.getenv("MIN_AI_SCORE") or "8")
-# Alertas na mesma corrida exigem nota forte (>= 8/10)
+MIN_AI_SCORE = int(os.getenv("MIN_AI_SCORE") or "7")
+# 1.º alerta aceita >= MIN_AI_SCORE (7/10); 2.º alerta na mesma corrida exige nota forte (>= 8/10)
 EXTRA_ALERT_MIN_SCORE = int(os.getenv("EXTRA_ALERT_MIN_SCORE") or "8")
 MAX_AI_AUDITS_PER_WATCH = int(os.getenv("MAX_AI_AUDITS_PER_WATCH") or "4")
-MAX_AI_AUDITS_PER_RUN = int(os.getenv("MAX_AI_AUDITS_PER_RUN") or "12")
+MAX_AI_AUDITS_PER_RUN = int(os.getenv("MAX_AI_AUDITS_PER_RUN") or "16")
 MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN") or "2")
 MAX_AUDIT_PHOTOS = max(1, min(10, int(os.getenv("MAX_AUDIT_PHOTOS") or "8")))
 MAX_ALERT_PHOTOS = max(1, min(10, int(os.getenv("MAX_ALERT_PHOTOS") or "10")))
@@ -183,7 +183,7 @@ AUDITOR_SYSTEM_PROMPT = """És um auditor rigoroso de vestuário masculino em se
 
 PERFIL DO COMPRADOR
 - Corpo: Homem, 1,86 m, ~86 kg, tronco reto (peito 102 cm, cintura 101 cm).
-- Tamanhos alvo: Partes de cima L; Calças W34–W36 / L32–L34.
+- Tamanhos alvo: Partes de cima L (Lacoste T5 / 5); Calças W34–W36 / L32–L34.
 - Medidas de referência (peça plana):
   - Partes de cima (malhas, camisas, polos): axila a axila ideal 53–56 cm (mínimo absoluto 53 cm; aceitável até 57–58 cm em cortes relaxados); comprimento total >= 69 cm (mínimo absoluto 67 cm); ombros >= 44 cm (mínimo absoluto 42 cm).
   - Casacos exteriores / blusões acolchoados: axila a axila exterior aceitável entre 56 e 63 cm (o enchimento e camadas absorvem volume); comprimento nas costas >= 68 cm.
@@ -235,7 +235,9 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 6. ENCOLHIMENTO, ESTÉTICA DATADA E LISTA NEGRA
 - Textos como "XL convient L", "L veste M", "taille petit", "veste pequeno", "encolheu".
 - Peças 100% lã/merino/caxemira ou revendedores em volume (códigos #T241, #A12) com aspeto compacto/curto.
-- Lista negra absoluta: linha Uniqlo UT (t-shirts/sweatshirts gráficas, colaborações KAWS, Warhol, anime/cultura pop), camisas Uniqlo e camisas Calvin Klein Slim Fit.
+- Lista negra absoluta: linha Uniqlo UT (t-shirts/sweatshirts gráficas, colaborações KAWS, Warhol, anime/cultura pop), Lacoste Sport, Lacoste Live, crocodilos/brasões gigantes (Lacoste/Lion of Porches), camisas Uniqlo e camisas Calvin Klein Slim Fit.
+- Lacoste: tamanho alvo T5 (= L); rejeita T3, T4, T6 ou T7 salvo fita métrica a provar peito 53–58 cm.
+- Sacoor Brothers e Massimo Dutti: atenção redobrada a cortes Slim Fit estreitos no peito/cintura — rejeita Slim Fit justo e confirma proporções retas.
 - Estética datada: xadrez miúdo, xadrez multicolorido/madras, riscas verticais múltiplas de escritório, riscas horizontais finas em gola em V ou cores vivas, losangos (argyle), vivos desportivos chamativos.
 - Sintéticos fracos como fibra principal em malhas/tops (acrílico, poliéster fino). Nota: em casacos exteriores acolchoados, exterior em poliéster/algodão ou nylon é normal.
 - Cortes Super Slim/Body Fit/Skinny ou vintage largos (Ralph Lauren Caldwell, Custom Fit antigo).
@@ -246,7 +248,7 @@ TETOS RÍGIDOS DE PREÇO À PORTA E CALIBRAÇÃO (ANTI-INFLAÇÃO)
 - Malhas 100% lã / merino / caxemira SEM medidas: alto risco de encolhimento -> só aprova se estado impecável (zero feltragem/borboto) e preço à porta <= 17 € (acima disso, score <= 6, approved = false).
 - Uniqlo: em algodão, felpa ou composição não confirmada, preço à porta > 20 € -> approved = false. Acima de 20 € apenas caxemira masculina confirmada com medidas ou casacos exteriores pesados (ex.: penas Uniqlo U).
 - Polos manga curta: preço à porta > 18 € -> approved = false (máximo absoluto 20 € em coleção moderna impecável).
-- Algodão básico, camisas e sweatshirts (Gant, Tommy, RL, Massimo Dutti): preço à porta estritamente > 24,00 € -> approved = false (valores <= 24,00 € cumprem o teto).
+- Algodão básico, camisas e sweatshirts (Gant, Tommy, RL, Massimo Dutti, Lion of Porches, Sacoor Brothers, Lacoste): preço à porta estritamente > 24,00 € -> approved = false (valores <= 24,00 € cumprem o teto).
 - Baixa rotação (cores vivas/chamativas como azul-elétrico, néon, mostarda forte, ou grafismos grandes): desconta 1–2 pontos; em malhas/tops só aprova se estado impecável e preço à porta <= 18 €.
 - Cortes Regular largos (Gant Regular L, RL Classic): limita a nota a <= 7 e avisa no fit_note para confirmar axila a axila.
 - Camisas compridas (length_cm >= 78): avisa no fit_note que o comprimento favorece uso por dentro das calças.
@@ -1984,7 +1986,7 @@ def size_matches_watch(
         return False
 
     tokens = re.findall(r"[a-z0-9]+", norm)
-    if any(t in ("xs", "s", "m", "xl", "xxl", "xxxl", "2xl", "3xl") and t not in allowed_lower for t in tokens):
+    if any(t in ("xs", "s", "m", "xl", "xxl", "xxxl", "2xl", "3xl", "t2", "t3", "t4", "t6", "t7", "t8") and t not in allowed_lower for t in tokens):
         return False
     return any(t in allowed_lower for t in tokens)
 
@@ -2591,6 +2593,12 @@ def call_gemini(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool,
                 if QUOTA:
                     QUOTA.record_ai("gemini", model, ok=False, is_429=True)
                 log.warning("Gemini (%s) em 429 — retirado da rotação nesta execução.", model)
+                continue
+            if resp.status_code == 404:
+                _EXHAUSTED_GEMINI_MODELS.add(model)
+                if QUOTA:
+                    QUOTA.record_ai("gemini", model, ok=False, is_429=False)
+                log.warning("Gemini (%s) devolveu HTTP 404 — retirado da rotação nesta execução.", model)
                 continue
             if resp.status_code in (500, 502, 503, 504):
                 err_msg = f"HTTP {resp.status_code} ({resp.reason or 'Server Error'})"
@@ -3445,7 +3453,7 @@ def main() -> None:
                 audit["verdict"],
             )
 
-            if audit["approved"] and audit["score"] >= max(8, MIN_AI_SCORE):
+            if audit["approved"] and audit["score"] >= MIN_AI_SCORE:
                 approved_pool.append(
                     {
                         "watch": watch,
