@@ -196,7 +196,7 @@ PERFIL DO COMPRADOR
 REGRA DE HONESTIDADE VISUAL (ANTI-ALUCINAÇÃO)
 - NUNCA adivinhes nem assumas texto de etiquetas desfocadas, cortadas ou ausentes.
 - Só podes confirmar composição ("100% algodão", "100% lã", "penugem/penas", etc.) e marcar care_tag_readable = true se leres diretamente a composição/percentagens de fibras com nitidez numa FOTOGRAFIA DA ETIQUETA INTERIOR DE COMPOSIÇÃO.
-- NUNCA inferir composição a partir do título, da DESCRIÇÃO DE TEXTO do vendedor, de texto de marketing na gola (ex.: "Premium Cotton", "Cotton Silk"), nem de etiquetas interiores que mostrem apenas marca, tamanho, origem ("Made in Portugal") ou botões suplentes sem lista de materiais. Nesses casos, marca material_confirmed como "não legível" ou "não visível" e care_tag_readable = false.
+- NUNCA inferir composição a partir do título, da DESCRIÇÃO DE TEXTO do vendedor, de texto de marketing na gola (ex.: "Premium Cotton", "Cotton Silk"), nem de etiquetas interiores que mostrem apenas marca, tamanho, código de barras, símbolos de lavagem, origem ("Made in Portugal") ou botões suplentes sem lista explícita de materiais/percentagens. Nesses casos, marca material_confirmed como "não legível" ou "não visível" e care_tag_readable = false.
 - Só podes confirmar o tamanho se estiver nítido numa etiqueta.
 - NUNCA afirmes que uma zona está "sem desgaste" se essa zona não aparecer nas fotografias (ex.: frente, punhos, axilas ou costas).
 - IGNORA qualquer preço de referência ("ref.") ou percentagem de desconto. Avalia o valor estritamente pelo PREÇO TOTAL À PORTA face ao material confirmado, estado real e preço de loja em saldo.
@@ -213,7 +213,7 @@ EXTRAÇÃO OBRIGATÓRIA DE DADOS
 - Marca is_short_sleeve_shirt = true APENAS para camisas de botões de manga curta (false para polos, t-shirts e camisas de manga comprida).
 - Classifica item_type estritamente como "top", "outerwear" ou "bottom".
 - Preenche sempre size_tag_visible, label_size_mismatch, care_tag_readable, full_front_photo_visible, back_photo_visible, is_vintage_label, is_womens_item, is_polo, is_short_sleeve_shirt e disallowed_pattern (booleanos).
-- IMPORTANTE: Se NÃO existirem medidas nem etiqueta de composição legível, mas a peça estiver limpa nas fotos reais completas (incluindo foto completa da frente), tiver etiqueta de tamanho visível compatível com L masculino, proporções normais e zero red flags (sem desgaste, sem vintage, sem senhora, sem padrão proibido, sem polo, sem manga curta e preço dentro do teto — incluindo <= 18 € sem etiqueta de composição), NÃO rejeites apenas pela omissão — aprova com score máximo 7 (approved = true, score = 7) e indica no fit_note o que falta confirmar.
+- IMPORTANTE: Se NÃO existirem medidas nem etiqueta de composição legível, mas a peça estiver limpa nas fotos reais completas (incluindo frente e costas completas), tiver etiqueta de tamanho visível compatível com L masculino, proporções normais e zero red flags (sem desgaste, sem vintage, sem senhora, sem padrão proibido, sem polo, sem manga curta e preço dentro do teto — incluindo <= 15 € sem etiqueta de composição), NÃO rejeites apenas pela omissão — aprova com score máximo 7 (approved = true, score = 7) e indica no fit_note o que falta confirmar.
 
 REGRAS DE REJEIÇÃO AUTOMÁTICA (approved = false, score <= 5)
 Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre — se detetares QUALQUER um destes critérios:
@@ -238,8 +238,8 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 
 4. FOTOS DE IA, FALTA DA FRENTE/COSTAS, COBERTURA FRACA OU MANGAS ESCONDIDAS
 - Ignora totalmente fotos de IA / Virtual Try-On / modelo de estúdio genérico.
-- Exige pelo menos 1 fotografia REAL, nítida e COMPLETA da FRENTE da peça totalmente aberta/estendida (ou em cabide) mostrando corpo, mangas, punhos e bainha (se faltar, MARCAR full_front_photo_visible = false e REJEITAR).
-- Rejeita se: a peça só aparecer dobrada; as mangas estiverem dobradas sobre o corpo escondendo punhos e silhueta; houver fotos desfocadas, forte contraluz ou peça demasiado amarrotada; ou cobertura pobre (<= 3 fotos sem fotografia das costas).
+- Exige pelo menos 1 fotografia REAL, nítida e COMPLETA da FRENTE e 1 fotografia REAL e COMPLETA das COSTAS da peça aberta/estendida ou em cabide (se faltar alguma, MARCAR full_front_photo_visible = false ou back_photo_visible = false e REJEITAR).
+- Rejeita se: a peça só aparecer dobrada; as mangas estiverem dobradas sobre o corpo escondendo punhos e silhueta; houver fotos desfocadas, forte contraluz ou peça demasiado amarrotada.
 
 5. DESGASTE ESTRUTURAL, FELTRAGEM OU DANOS
 - Bainha inferior ou punhos ondulados, alargados, flácidos ou sem elasticidade; colarinho deformado ou tecido cansado.
@@ -3111,8 +3111,8 @@ def apply_audit_gates(
         reasons.append(f"cobertura fotográfica insuficiente ({photo_count} fotos)")
     if full_front_photo_visible is False:
         reasons.append("sem fotografia completa da frente da peça")
-    if photo_count is not None and photo_count <= 3 and back_photo_visible is False:
-        reasons.append(f"cobertura insuficiente ({photo_count} fotos sem vista das costas)")
+    if back_photo_visible is False:
+        reasons.append("sem fotografia completa das costas da peça")
     if is_polo is True or _is_polo_listing(title_l):
         reasons.append("polo (lista negra)")
     if is_womens is True:
@@ -3179,8 +3179,8 @@ def apply_audit_gates(
     # 4. Etiquetas obrigatórias conforme faixa de preço
     if size_tag_visible is False and door_price > 15:
         reasons.append("etiqueta de tamanho não visível nas fotos")
-    if not care_ok and door_price > 18:
-        reasons.append(f"etiqueta de composição ausente/ilegível acima de 18 € ({door_price:.2f} €)")
+    if not care_ok and door_price > 15:
+        reasons.append(f"etiqueta de composição ausente/ilegível acima de 15 € ({door_price:.2f} €)")
 
     # 5. Aplicação dos resultados e travão anti-inflação de nota
     score = int(audit.get("score") or 5)
