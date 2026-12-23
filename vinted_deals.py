@@ -189,7 +189,7 @@ PERFIL DO COMPRADOR
   - Lacoste numérica: ESTRITAMENTE T5 / FR 5 (<= 4 é S/M; >= 6 é XL/XXL).
   - Calças: W34–W36 / L32–L34.
 - Medidas de referência (peça plana):
-  - Partes de cima (malhas, camisas, sweatshirts): axila a axila ideal 53–56 cm (mínimo absoluto 53 cm; aceitável até 57–58 cm em cortes relaxados); comprimento total >= 69 cm (mínimo absoluto 67 cm); ombros >= 44 cm (mínimo absoluto 42 cm).
+  - Partes de cima (malhas, camisas, sweatshirts): axila a axila ideal 53–56 cm (mínimo absoluto 53 cm; máximo absoluto 58 cm em cortes relaxados); comprimento total >= 69 cm (mínimo absoluto 67 cm); ombros >= 44 cm (mínimo absoluto 42 cm).
   - Casacos exteriores / blusões acolchoados: axila a axila exterior aceitável entre 56 e 63 cm; comprimento nas costas >= 68 cm.
   - Calças: comprimento lateral >= 104 cm.
 
@@ -209,9 +209,10 @@ EXTRAÇÃO OBRIGATÓRIA DE DADOS
   - collar_size_eu: número inteiro do colarinho (36 a 50) se visível na etiqueta ou título de uma camisa (ex.: 41, 42, 43, 44), ou null.
   - lacoste_size_num: número inteiro (1 a 9) se for numeração Lacoste (ex.: 4, 5, 6), ou null.
 - Marca full_front_photo_visible = true APENAS se existir pelo menos 1 fotografia REAL, nítida e COMPLETA da FRENTE da peça aberta/estendida ou em cabide (mostrando gola/colarinho, tronco completo e bainha). Se só houver costas, peça dobrada ou planos fechados (ex.: bolso/gola), marca full_front_photo_visible = false.
+- Marca back_photo_visible = true APENAS se existir uma fotografia REAL da parte de TRÁS/COSTAS da peça completa. Caso contrário, marca back_photo_visible = false.
 - Marca is_short_sleeve_shirt = true APENAS para camisas de botões de manga curta (false para polos, t-shirts e camisas de manga comprida).
 - Classifica item_type estritamente como "top", "outerwear" ou "bottom".
-- Preenche sempre size_tag_visible, label_size_mismatch, care_tag_readable, full_front_photo_visible, is_vintage_label, is_womens_item, is_polo, is_short_sleeve_shirt e disallowed_pattern (booleanos).
+- Preenche sempre size_tag_visible, label_size_mismatch, care_tag_readable, full_front_photo_visible, back_photo_visible, is_vintage_label, is_womens_item, is_polo, is_short_sleeve_shirt e disallowed_pattern (booleanos).
 - IMPORTANTE: Se NÃO existirem medidas nem etiqueta de composição legível, mas a peça estiver limpa nas fotos reais completas (incluindo foto completa da frente), tiver etiqueta de tamanho visível compatível com L masculino, proporções normais e zero red flags (sem desgaste, sem vintage, sem senhora, sem padrão proibido, sem polo, sem manga curta e preço dentro do teto — incluindo <= 18 € sem etiqueta de composição), NÃO rejeites apenas pela omissão — aprova com score máximo 7 (approved = true, score = 7) e indica no fit_note o que falta confirmar.
 
 REGRAS DE REJEIÇÃO AUTOMÁTICA (approved = false, score <= 5)
@@ -220,7 +221,7 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 1. TAMANHO REAL, MANGA CURTA OU MEDIDAS INCOMPATÍVEIS (PRIORIDADE MÁXIMA)
 - Tamanho na etiqueta ou título fora de L masculino (MARCAR label_size_mismatch = true): XS, S, M, XL, XXL, M/L, L/XL; camisas com colarinho <= 40 ou >= 43 (43, 44, 45, 46 = rejeição imediata; aceitar APENAS 41 ou 42); Lacoste numérica <= 4 ou >= 6 (aceitar APENAS 5).
 - Camisas de botões de manga curta (MARCAR is_short_sleeve_shirt = true): rejeição imediata.
-- Top: chest_cm < 53 ou >= 60; length_cm < 67; shoulders_cm < 42.
+- Top: chest_cm < 53 ou > 58; length_cm < 67; shoulders_cm < 42.
 - Outerwear (casacos): chest_cm < 55 ou > 64; length_cm < 67.
 - Bottom (calças): outseam_cm < 104, W33 ou inferior, entreperna L30 ou bainha encurtada.
 - Proporção visivelmente curta/quadrada ou exageradamente larga.
@@ -235,10 +236,10 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 - Lacoste antiga: remendo cosido na base da carcela com "Modèle déposé" / crocodilo / "Lacoste" em cursivo, ou etiqueta quadrada antiga com botões suplentes cosidos diretamente na etiqueta de composição.
 - Títulos ou estética claramente vintage / Y2K / retro / "Old Money Preppy" de revendedores vintage.
 
-4. FOTOS DE IA, FALTA DA FRENTE, COBERTURA FRACA OU MANGAS ESCONDIDAS
+4. FOTOS DE IA, FALTA DA FRENTE/COSTAS, COBERTURA FRACA OU MANGAS ESCONDIDAS
 - Ignora totalmente fotos de IA / Virtual Try-On / modelo de estúdio genérico.
 - Exige pelo menos 1 fotografia REAL, nítida e COMPLETA da FRENTE da peça totalmente aberta/estendida (ou em cabide) mostrando corpo, mangas, punhos e bainha (se faltar, MARCAR full_front_photo_visible = false e REJEITAR).
-- Rejeita se: a peça só aparecer dobrada; as mangas estiverem dobradas sobre o corpo escondendo punhos e silhueta; houver fotos desfocadas, forte contraluz ou peça demasiado amarrotada; ou cobertura pobre (<= 3 fotos sem costas, sem etiqueta de tamanho e sem medidas).
+- Rejeita se: a peça só aparecer dobrada; as mangas estiverem dobradas sobre o corpo escondendo punhos e silhueta; houver fotos desfocadas, forte contraluz ou peça demasiado amarrotada; ou cobertura pobre (<= 3 fotos sem fotografia das costas).
 
 5. DESGASTE ESTRUTURAL, FELTRAGEM OU DANOS
 - Bainha inferior ou punhos ondulados, alargados, flácidos ou sem elasticidade; colarinho deformado ou tecido cansado.
@@ -279,6 +280,7 @@ FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL)
   "label_size_mismatch": boolean,
   "care_tag_readable": boolean,
   "full_front_photo_visible": boolean,
+  "back_photo_visible": boolean,
   "is_vintage_label": boolean,
   "is_womens_item": boolean,
   "is_polo": boolean,
@@ -3053,6 +3055,7 @@ def apply_audit_gates(
     size_tag_visible = _parse_opt_bool(audit.get("size_tag_visible"))
     care_tag_readable = _parse_opt_bool(audit.get("care_tag_readable"))
     full_front_photo_visible = _parse_opt_bool(audit.get("full_front_photo_visible"))
+    back_photo_visible = _parse_opt_bool(audit.get("back_photo_visible"))
 
     raw_label_val = audit.get("label_size_raw")
     raw_label = "" if raw_label_val is None else str(raw_label_val).strip()
@@ -3101,12 +3104,15 @@ def apply_audit_gates(
     audit["size_tag_visible"] = size_tag_visible
     audit["care_tag_readable"] = care_ok
     audit["full_front_photo_visible"] = full_front_photo_visible
+    audit["back_photo_visible"] = back_photo_visible
 
-    # 1. Cobertura, foto frontal completa, género, polos, manga curta, tamanho exato, vintage e padrões
+    # 1. Cobertura, foto frontal/costas, género, polos, manga curta, tamanho exato, vintage e padrões
     if photo_count is not None and photo_count <= 2:
         reasons.append(f"cobertura fotográfica insuficiente ({photo_count} fotos)")
     if full_front_photo_visible is False:
         reasons.append("sem fotografia completa da frente da peça")
+    if photo_count is not None and photo_count <= 3 and back_photo_visible is False:
+        reasons.append(f"cobertura insuficiente ({photo_count} fotos sem vista das costas)")
     if is_polo is True or _is_polo_listing(title_l):
         reasons.append("polo (lista negra)")
     if is_womens is True:
@@ -3140,8 +3146,8 @@ def apply_audit_gates(
 
     # 2. Medidas por categoria
     if item_type == "top":
-        if chest is not None and (chest < 53 or chest >= 60):
-            reasons.append(f"peito fora do intervalo ({chest:g} cm; alvo 53–59 cm)")
+        if chest is not None and (chest < 53 or chest > 58):
+            reasons.append(f"peito fora do intervalo ({chest:g} cm; alvo 53–58 cm)")
         if length is not None and length < 67:
             reasons.append(f"comprimento curto para 1,86 m ({length:g} cm)")
         if shoulders is not None and shoulders < 42:
@@ -3279,6 +3285,7 @@ def _format_audit(
         "label_size_mismatch": _parse_opt_bool(parsed.get("label_size_mismatch")),
         "care_tag_readable": _parse_opt_bool(parsed.get("care_tag_readable")),
         "full_front_photo_visible": _parse_opt_bool(parsed.get("full_front_photo_visible")),
+        "back_photo_visible": _parse_opt_bool(parsed.get("back_photo_visible")),
         "is_vintage_label": _parse_opt_bool(parsed.get("is_vintage_label")),
         "is_womens_item": _parse_opt_bool(parsed.get("is_womens_item")),
         "is_polo": _parse_opt_bool(parsed.get("is_polo")),
@@ -3322,6 +3329,7 @@ def audit_deal_with_ai(
             "label_size_mismatch": False,
             "care_tag_readable": False,
             "full_front_photo_visible": False,
+            "back_photo_visible": False,
             "is_vintage_label": False,
             "is_womens_item": False,
             "is_polo": False,
@@ -3416,6 +3424,7 @@ def audit_deal_with_ai(
         "label_size_mismatch": False,
         "care_tag_readable": False,
         "full_front_photo_visible": False,
+        "back_photo_visible": False,
         "is_vintage_label": False,
         "is_womens_item": False,
         "is_polo": False,
