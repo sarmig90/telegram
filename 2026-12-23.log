@@ -4936,3 +4936,38 @@
 21:35:40 | INFO | [Descontos AINANAS] Sem novas publicações.
 21:35:40 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:35:40 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-23 21:40:48 WET (#51444540313) =====
+21:40:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:40:48 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:40:48 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:40:48 | INFO | [PortugalGeek] Sem novas publicações.
+21:40:49 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:40:49 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184357 (ASIN=B07B93TYZD, modelo=gemini-3.5-flash-lite)...
+21:40:54 | INFO | Pesquisa web [tinysearch] 'Sapatos Clarks Linvale Jerica para mulher preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [469 hoje, 9566 mês]
+21:40:55 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:40:55 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:40:58 | WARNING | Erro na pesquisa ddgs (Sapatos Clarks Linvale Jerica para mulher preço Portugal Espanha): No results found.
+21:41:03 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (33%)): Sapatos Clarks Linvale Jerica para mulher (1 par)
+21:41:03 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (40.25 EUR vs mediana 59.95 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:41:04 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0HH4LBPC1): descontosAinanas/184358
+21:41:04 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184359 (ASIN=B0DDCDCBBY, modelo=gemini-3.5-flash-lite)...
+21:41:12 | INFO | Pesquisa web [tinysearch] 'Alho granulado Fuchs Professional em embalagem de 1kg sem aromas preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [470 hoje, 9567 mês]
+21:41:20 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Alho granulado Fuchs Professional 1kg — Apesar da alegação de desconto de 40%, a ausência de pelo menos duas fontes independentes de retalho na evidência impede a validação rigorosa do preço habitual de mercado.
+21:41:21 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184360 (ASIN=B0D9QDKM59, modelo=gemini-3.5-flash-lite)...
+21:41:23 | INFO | Pesquisa web [tinysearch] 'TOP 6 DEALS Oportunidades a não perder hoje preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [471 hoje, 9568 mês]
+21:41:26 | INFO | Pesquisa web [ddgs] 'TOP 6 DEALS Oportunidades a não perder hoje preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [72 hoje, 1453 mês]
+21:41:29 | WARNING | Erro na pesquisa ddgs (TOP 6 DEALS Oportunidades a preço): No results found.
+21:41:32 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0D9QDKM59 camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [472 hoje, 9569 mês]
+21:41:35 | WARNING | Erro na pesquisa ddgs (B0D9QDKM59 camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+21:41:35 | INFO | [Descontos AINANAS] Ignorado (sem resultados externos na pesquisa web): descontosAinanas/184360
+21:41:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:41:36 | INFO | [Chollometro] Sem novas publicações.
+21:41:42 | INFO | Reforço 2.ª auditoria [tinysearch] 'Sapatos Clarks Linvale Jerica para mulher 1 par preço Portugal Espanha' -> 2 resultado(s) (2 com preço, 1 indep., 0 hist.) [473 hoje, 9570 mês]
+21:41:44 | INFO | Pesquisa reviews [tinysearch] 'Sapatos Clarks Linvale Jerica para mulher (1 par review pros cons problemas' -> 10 resultado(s) [474 hoje, 9571 mês]
+21:41:44 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:41:44 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+21:41:44 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:41:44 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:41:44 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+21:41:45 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Sapatos Clarks Linvale Jerica para mulher (1 par) — O preço promocional de 40,25€ representa um desconto real de ~33% face à mediana de mercado de 59,95€ (entre 55,95€ e 63,95€ na loja oficial). Embora o desconto seja ligeiramente inferior ao limiar de 35%, a relação qualidade/preço é excelente para uma marca consolidada como Clarks, justificando a aprovação. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
