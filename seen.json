@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306306",
-    "portugalgeek/306307",
     "portugalgeek/306308",
     "portugalgeek/306309",
     "descontosAinanas/183570",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184189",
     "descontosAinanas/184190",
     "chollometro/91045",
-    "descontosAinanas/184191"
+    "descontosAinanas/184191",
+    "descontosAinanas/184192",
+    "descontosAinanas/184193"
   ],
   "alerted_items": {
     "asin:B0GJDDY8FD": {
@@ -2409,14 +2409,6 @@
     "asin:B0D9K93Q3J": {
       "ts": 1797934574,
       "price": 6.95
-    },
-    "asin:B0HRG2N78M": {
-      "ts": 1797928557,
-      "price": 405.24
-    },
-    "asin:B0F5B96XNL": {
-      "ts": 1797928585,
-      "price": 20.01
     },
     "asin:B0BS1DDF6G": {
       "ts": 1797928867,
@@ -4341,54 +4333,13 @@
     "asin:B0G5ZSFNRC": {
       "ts": 1798014673,
       "price": 10.14
+    },
+    "asin:B0983L2N9G": {
+      "ts": 1798015073,
+      "price": 65.05
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "bosch",
-        "sms2itw66e",
-        "maquina",
-        "lavar",
-        "loica",
-        "instalacao",
-        "livre",
-        "60",
-        "cm",
-        "branca"
-      ],
-      "codes": [
-        "sms2itw66e"
-      ],
-      "strong_codes": [
-        "sms2itw66e"
-      ],
-      "price": 405.24,
-      "ts": 1797928557.3564517,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290540"
-    },
-    {
-      "tokens": [
-        "unid",
-        "oral-b",
-        "advanced",
-        "protecao",
-        "gengivas",
-        "pack",
-        "12",
-        "pastas",
-        "dentifricas",
-        "75",
-        "ml"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 20.01,
-      "ts": 1797928585.7590487,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290541"
-    },
     {
       "tokens": [
         "joseph",
@@ -13098,6 +13049,22 @@
       "ts": 1798014673.43813,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184191"
+    },
+    {
+      "tokens": [
+        "sapatilhas",
+        "nike",
+        "court",
+        "vision",
+        "low",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 65.05,
+      "ts": 1798015073.1308928,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184193"
     }
   ],
   "pending_verify": {},
@@ -15128,7 +15095,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 48
+      "2026-12-23": 49
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15170,7 +15137,7 @@
       "2026-12-20": 526,
       "2026-12-21": 392,
       "2026-12-22": 436,
-      "2026-12-23": 34
+      "2026-12-23": 37
     },
     "vinted": {
       "2026-12-13": 6,
@@ -25942,24 +25909,18 @@
         "p": 10.14,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0983L2N9G": [
+      {
+        "ts": 1798015073,
+        "p": 65.05,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797984375,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290800",
-      "produto": "HUGO BOSS HUGO Man Coffret (Eau de Toilette 125ml + Desodorizante 75ml + Gel de Duche 50m…",
-      "promo": 53.06,
-      "market": 48.33,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O desconto real face ao retalhista independente mais próximo (druni.pt 54,95€) é de apenas ~3%, e o preço mínimo registado no notino.pt foi 41,70€, inferior ao…",
-      "url": "https://www.amazon.es/dp/B0H96VNWF9"
-    },
     {
       "ts": 1797984701,
       "channel": "Dezcontos.pt",
@@ -26141,6 +26102,19 @@
       "stage": "2.ª auditoria",
       "reason": "Embora o preço de 29,58 EUR seja atrativo face aos 84,95 EUR na Zalando.pt, a evidência apresenta apenas 1 retalhista independente para o modelo exato sem hist…",
       "url": "https://www.amazon.es/dp/B0FDL5Q1WN"
+    },
+    {
+      "ts": 1798015076,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184193",
+      "produto": "Sapatilhas Nike Court Vision Low para mulher",
+      "promo": 65.05,
+      "market": 68.49,
+      "disc": 5,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 65,05€ na Amazon.es é apenas ligeiramente inferior ao valor praticado no site oficial da Nike (71,99 €) e equiparável ao da Sport Zone (…",
+      "url": "https://www.amazon.es/dp/B0983L2N9G"
     }
   ],
   "stage1_usage": {
@@ -26149,7 +26123,8 @@
       1798013461.3795815,
       1798014345.3316658,
       1798014368.3968074,
-      1798014673.4380856
+      1798014673.4380856,
+      1798015073.1308286
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -26259,8 +26234,8 @@
         "super_published": 4
       },
       "2026-12-23": {
-        "seen": 20,
-        "evaluated": 12,
+        "seen": 22,
+        "evaluated": 13,
         "published": 5,
         "super_published": 2
       }
@@ -26423,12 +26398,12 @@
       "e2_rejected": 5,
       "e2_batches": 11,
       "e2_batches_vision": 2,
-      "rej_low_disc": 7,
+      "rej_low_disc": 8,
       "rej_no_sources": 8,
       "rej_low_qual": 1,
-      "rej_dup": 11,
+      "rej_dup": 12,
       "rej_local": 4,
-      "amz_eu_checked": 6,
+      "amz_eu_checked": 7,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
           "429": 2
