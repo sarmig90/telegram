@@ -3028,3 +3028,35 @@
 14:26:03 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
 14:26:03 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 14:26:40 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (4/16 hoje)): Reebok, Leggings Lux Contour Tight, 1 unidade (-60% / 29.69 EUR)
+
+===== RUN 2026-12-23 14:31:02 WET (#51356671795) =====
+14:31:02 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:31:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290937 (ASIN=B0DBV7P4V5, modelo=gemini-3.5-flash-lite)...
+14:31:07 | INFO | Pesquisa web [tinysearch] 'Nestlé Extrafino Ovos de chocolate 80 g com peluche preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [268 hoje, 9365 mês]
+14:31:12 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Nestlé Extrafino, Pack de 2 unidades de ovos de chocolate 80g com peluche — O preço promocional de 8,11€ para 2 unidades representa um desconto de apenas 5% face ao preço de mercado de 8,50€, ficando abaixo do limiar de imperdibilidade.
+14:31:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290938 (ASIN=B0GQ3YNX92, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:31:23 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [177/900 hoje, 4198 mês]
+14:31:23 | INFO | Pesquisa web [tinysearch] 'Gillette Sensor3 Sensitive Máquina de barbear para homem com 9 preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [269 hoje, 9366 mês]
+14:31:34 | WARNING | API Gemini indisponível (503 em 5.0s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+14:31:43 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Gillette Sensor3 Sensitive Máquina de barbear + 9 recargas — O preço promocional de 7,82 € para o pack de 9 unidades é superior aos 7,19 € cobrados por 8 unidades na Oh Feliz, não representando um desconto real face ao mercado. [Bloqueado Python: mediana real 6.52 EUR -> +20%]
+14:31:44 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:31:44 | INFO | [PortugalGeek] Sem novas publicações.
+14:31:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:31:45 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184272 (ASIN=B0GF9VKBB6, modelo=gemini-3.5-flash-lite)...
+14:31:47 | INFO | Pesquisa web [tinysearch] 'Sobrecamisa Tommy Hilfiger Essential Cotton para homem preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [270 hoje, 9367 mês]
+14:31:59 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (45.33 EUR vs mediana 99.9 EUR, -55%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:31:59 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0002HZ22W): descontosAinanas/184273
+14:32:00 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:32:00 | INFO | [Chollometro] Sem novas publicações.
+14:32:01 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger Sobrecamisa Essential Cotton para homem review pros cons problemas' -> 9 resultado(s) [271 hoje, 9368 mês]
+14:32:01 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:32:01 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+14:32:01 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+14:32:45 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+14:32:45 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+14:32:46 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+14:32:46 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+14:32:46 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1659. The request's expected output tokens exceed the enforc…
+14:32:46 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+14:32:56 | INFO | Amazon EU [B0GF9VKBB6]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 45.33 € [180/900 hoje, 4201 mês]
+14:32:58 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (5/200 hoje)): Tommy Hilfiger Sobrecamisa Essential Cotton para homem (1 unidade) (-55% / 54.57 EUR)
