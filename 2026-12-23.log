@@ -5434,3 +5434,29 @@
 23:31:47 | INFO | [Descontos AINANAS] Sem novas publicações.
 23:31:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 23:31:48 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-23 23:35:37 WET (#51464806738) =====
+23:35:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:35:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291047 (ASIN=B0HPHZH1S2, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+23:35:43 | INFO | Pesquisa web [tinysearch] 'bokilino M2306 Aspirador portátil sem fios 4 em 1 para preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [523 hoje, 9620 mês]
+23:35:48 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): bokilino M2306 | Aspirador portátil sem fios 4 em 1 (1 un.) — O preço promocional de 18,47 € representa um desconto de cerca de 29% face ao preço de mercado de referência de 25,90 €, ficando abaixo da média recente de 24,39 € mas não atingindo os critérios estritos para ser considerado imperdível. [Bloqueado Python: teto média 90d 24.39 EUR (lojas 25.90 EUR) -> -24%]
+23:35:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291048 (ASIN=B0FVFJXF1Q, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+23:35:58 | INFO | TinyFetch: 2/3 URL(s) lidos -> 0 preço(s) extraído(s) [292/900 hoje, 4313 mês]
+23:35:58 | INFO | Pesquisa web [tinysearch] 'L'Oréal Paris Le Shadow Stick 290 Midnight Noir Sombra de preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [524 hoje, 9621 mês]
+23:36:04 | INFO | Pesquisa web [tinysearch] 'L'Oréal Paris Le Shadow Stick 290 Midnight Noir preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [525 hoje, 9622 mês]
+23:36:10 | WARNING | Quota diária (RPD) esgotada em gemini-3.5-flash-lite — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+23:36:12 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.12 EUR vs mediana 12.73 EUR, -44%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:36:12 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:36:12 | INFO | [PortugalGeek] Sem novas publicações.
+23:36:13 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:36:13 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:36:13 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:36:13 | INFO | [Chollometro] Sem novas publicações.
+23:36:15 | INFO | Pesquisa reviews [tinysearch] 'L'Oréal Paris Le Shadow Stick 290 Midnight Noir, review pros cons problemas' -> 10 resultado(s) [526 hoje, 9623 mês]
+23:36:15 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+23:36:15 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+23:36:15 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:36:15 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:36:15 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+23:36:16 | INFO | Justificação reconciliada em Python (desconto no texto (44%) difere do cabeçalho (77%)): L'Oréal Paris Le Shadow Stick 290 Midnight Noir, 1,4 g
+23:36:19 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (56/95 hoje)): L'Oréal Paris Le Shadow Stick 290 Midnight Noir, 1,4 g (-77% / 24.19 EUR)
