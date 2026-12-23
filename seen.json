@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183704",
-    "chollometro/90952",
     "bilbiamtengarsada/290083",
     "bilbiamtengarsada/290084",
     "bilbiamtengarsada/290085",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184360",
     "chollometro/91073",
     "descontosAinanas/184362",
-    "descontosAinanas/184363"
+    "descontosAinanas/184363",
+    "bilbiamtengarsada/291032",
+    "descontosAinanas/184364"
   ],
   "alerted_items": {
     "asin:B0D4DVL4GD": {
@@ -2379,6 +2379,10 @@
     "asin:B0FDGD29WY": {
       "ts": 1798055853,
       "price": 21.45
+    },
+    "asin:B0GCDMXR4P": {
+      "ts": 1798062982,
+      "price": 15.51
     }
   },
   "evaluated_items": {
@@ -3736,6 +3740,14 @@
     "asin:B0GF3HPX6B": {
       "ts": 1798062669,
       "price": 18.63
+    },
+    "asin:B0GCDMXR4P": {
+      "ts": 1798062960,
+      "price": 15.51
+    },
+    "asin:B0BG7N7BXB": {
+      "ts": 1798062975,
+      "price": 29.69
     }
   },
   "evaluated_fingerprints": [
@@ -9828,6 +9840,41 @@
       "ts": 1798062669.0571673,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184363"
+    },
+    {
+      "tokens": [
+        "boss",
+        "pack",
+        "pares",
+        "meias",
+        "desportivas",
+        "criancas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 15.51,
+      "ts": 1798062960.414842,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291032"
+    },
+    {
+      "tokens": [
+        "sapateira",
+        "hoobro",
+        "niveis",
+        "prateleiras",
+        "amoviveis",
+        "ganchos",
+        "laterais",
+        "estrutura",
+        "estreita"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 29.69,
+      "ts": 1798062975.378002,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184364"
     }
   ],
   "pending_verify": {},
@@ -9918,7 +9965,8 @@
       1798055840.6378934,
       1798061542.3342912,
       1798062104.7989485,
-      1798062672.216243
+      1798062672.216243,
+      1798062979.6942363
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -11807,6 +11855,23 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291025",
       "produto": "Calvin Klein Ssnl Mono Plaque | Cinto masculino com fivela de placa, 35 mm"
+    },
+    {
+      "tokens": [
+        "boss",
+        "pack",
+        "pares",
+        "meias",
+        "desportivas",
+        "criancas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 15.51,
+      "ts": 1798062982.231099,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291032",
+      "produto": "BOSS | Pack de 3 pares de meias desportivas para crianças"
     }
   ],
   "tg_update_offset": 162590783,
@@ -11851,7 +11916,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 478
+      "2026-12-23": 482
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11894,7 +11959,7 @@
       "2026-12-20": 526,
       "2026-12-21": 392,
       "2026-12-22": 436,
-      "2026-12-23": 275
+      "2026-12-23": 276
     },
     "vinted": {
       "2026-12-13": 6,
@@ -11907,20 +11972,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B08BX1KBVF": [
-      {
-        "ts": 1797766564,
-        "p": 14.74,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0D2Z7MWSD": [
-      {
-        "ts": 1797766577,
-        "p": 19.32,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B06XPJ5432": [
       {
         "ts": 1797766599,
@@ -22680,24 +22731,25 @@
         "p": 18.63,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0GCDMXR4P": [
+      {
+        "ts": 1798062960,
+        "p": 15.51,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0BG7N7BXB": [
+      {
+        "ts": 1798062975,
+        "p": 29.69,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798060002,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291031",
-      "produto": "SD Games Match Madness (FoxMind)",
-      "promo": 17.99,
-      "market": 20.95,
-      "disc": 14,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 17,99€ representa um desconto considerável face ao valor habitual de mercado nas lojas especializadas, que ronda os 26,95€. [Bloqueado P…",
-      "url": "https://www.amazon.es/dp/B0CYPMGCDM"
-    },
     {
       "ts": 1798060254,
       "channel": "Descontos AINANAS",
@@ -22879,6 +22931,19 @@
       "stage": "2.ª auditoria",
       "reason": "A 18.63 € face à mediana de mercado de 27.93 € em 3 referências validadas (19.99 € – 29.95 €), garantindo 33% de desconto real (poupança de 9.30 €).",
       "url": "https://www.amazon.es/dp/B0GF3HPX6B"
+    },
+    {
+      "ts": 1798062975,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184364",
+      "produto": "HOOBRO Sapateira de 8 níveis B0BG7N7BXB",
+      "promo": 29.69,
+      "market": 50.82,
+      "disc": 42,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do desconto anunciado de 42%, a oferta carece de pelo menos duas fontes independentes na evidência web para confirmar o preço de mercado habitual, imped…",
+      "url": "https://www.amazon.es/dp/B0BG7N7BXB"
     }
   ],
   "stage1_usage": {
@@ -23140,7 +23205,9 @@
       1798062080.0596523,
       1798062350.7290208,
       1798062653.644698,
-      1798062669.0571063
+      1798062669.0571063,
+      1798062960.4147995,
+      1798062975.3779607
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -23204,10 +23271,10 @@
         "super_published": 26
       },
       "2026-12-23": {
-        "seen": 230,
-        "evaluated": 191,
-        "published": 61,
-        "super_published": 37
+        "seen": 231,
+        "evaluated": 192,
+        "published": 62,
+        "super_published": 38
       }
     },
     "descontosainanas": {
@@ -23253,8 +23320,8 @@
         "super_published": 4
       },
       "2026-12-23": {
-        "seen": 188,
-        "evaluated": 84,
+        "seen": 189,
+        "evaluated": 85,
         "published": 21,
         "super_published": 10
       }
@@ -23414,14 +23481,14 @@
       }
     },
     "2026-12-23": {
-      "e1_candidates": 142,
-      "e2_audited": 142,
-      "e2_approved": 84,
+      "e1_candidates": 143,
+      "e2_audited": 143,
+      "e2_approved": 85,
       "e2_rejected": 58,
-      "e2_batches": 96,
+      "e2_batches": 97,
       "e2_batches_vision": 35,
       "rej_low_disc": 92,
-      "rej_no_sources": 107,
+      "rej_no_sources": 108,
       "rej_low_qual": 1,
       "rej_dup": 143,
       "rej_local": 24,
