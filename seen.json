@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306339",
-    "portugalgeek/306340",
-    "portugalgeek/306341",
-    "portugalgeek/306342",
     "portugalgeek/306343",
     "portugalgeek/306344",
     "portugalgeek/306345",
@@ -2005,7 +2001,11 @@
     "bilbiamtengarsada/290950",
     "bilbiamtengarsada/290951",
     "descontosAinanas/184287",
-    "descontosAinanas/184288"
+    "descontosAinanas/184288",
+    "bilbiamtengarsada/290952",
+    "bilbiamtengarsada/290953",
+    "bilbiamtengarsada/290954",
+    "bilbiamtengarsada/290955"
   ],
   "alerted_items": {
     "asin:B0FDFB1Q6G": {
@@ -2485,10 +2485,6 @@
     "asin:B0FC2DWLY5": {
       "ts": 1797965030,
       "price": 28.96
-    },
-    "asin:B0H8CRMY66": {
-      "ts": 1797951381,
-      "price": 50.81
     },
     "asin:B0DPB8LYWZ": {
       "ts": 1797951688,
@@ -4175,31 +4171,20 @@
     "asin:B0DCC8BZGQ": {
       "ts": 1798037852,
       "price": 6.32
+    },
+    "asin:B0GMGT447Q": {
+      "ts": 1798038085,
+      "price": 508.25
+    },
+    "asin:B0DPJ7MC5D": {
+      "ts": 1798038120
+    },
+    "asin:B09DPM5W6S": {
+      "ts": 1798038137,
+      "price": 11.0
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "solartred",
-        "20000",
-        "mah",
-        "carregador",
-        "portatil",
-        "solar",
-        "paineis",
-        "cabos"
-      ],
-      "codes": [
-        "20000"
-      ],
-      "strong_codes": [
-        "20000"
-      ],
-      "price": 50.81,
-      "ts": 1797951381.3754525,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290639"
-    },
     {
       "tokens": [
         "levi's",
@@ -11798,6 +11783,75 @@
       "ts": 1798037852.3633764,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184288"
+    },
+    {
+      "tokens": [
+        "roborock",
+        "qrevo",
+        "edge",
+        "robot",
+        "aspirador",
+        "succao",
+        "25",
+        "000",
+        "pa"
+      ],
+      "codes": [
+        "000"
+      ],
+      "strong_codes": [],
+      "price": 508.25,
+      "ts": 1798038085.341022,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290952"
+    },
+    {
+      "tokens": [
+        "playmobil",
+        "my",
+        "life",
+        "parque",
+        "caes",
+        "71745",
+        "conjunto",
+        "brincadeira",
+        "figuras"
+      ],
+      "codes": [
+        "71745"
+      ],
+      "strong_codes": [
+        "71745"
+      ],
+      "price": null,
+      "ts": 1798038120.0714843,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290954"
+    },
+    {
+      "tokens": [
+        "maxesla",
+        "lanterna",
+        "led",
+        "recarregavel",
+        "alta",
+        "potencia",
+        "modos",
+        "zoom",
+        "ajustavel",
+        "protecao",
+        "ip65"
+      ],
+      "codes": [
+        "ip65"
+      ],
+      "strong_codes": [
+        "ip65"
+      ],
+      "price": 11.0,
+      "ts": 1798038137.8238575,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290955"
     }
   ],
   "pending_verify": {},
@@ -11861,7 +11915,8 @@
       1798034573.1482792,
       1798035726.0112097,
       1798037523.0687766,
-      1798037861.8861036
+      1798037861.8861036,
+      1798038142.3770726
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -11903,6 +11958,11 @@
     },
     "gemini-3.6-flash": {
       "ts": 1798037523,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.8-flash": {
+      "ts": 1798038142,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -14223,7 +14283,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 299
+      "2026-12-23": 303
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14266,7 +14326,7 @@
       "2026-12-20": 526,
       "2026-12-21": 392,
       "2026-12-22": 436,
-      "2026-12-23": 195
+      "2026-12-23": 198
     },
     "vinted": {
       "2026-12-13": 6,
@@ -14279,34 +14339,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/w44BOj": [
-      {
-        "ts": 1797760874,
-        "p": 87.77,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/TNfDRY": [
-      {
-        "ts": 1797760900,
-        "p": 130.56,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/TxaGVU": [
-      {
-        "ts": 1797761149,
-        "p": 8.71,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/VJwz63": [
-      {
-        "ts": 1797761172,
-        "p": 5.73,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/SAim5Q": [
       {
         "ts": 1797761185,
@@ -25066,50 +25098,25 @@
         "p": 6.32,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0GMGT447Q": [
+      {
+        "ts": 1798038085,
+        "p": 508.25,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B09DPM5W6S": [
+      {
+        "ts": 1798038137,
+        "p": 11.0,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798035360,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290935",
-      "produto": "Xiaomi POCO X8 6 GB RAM, 128 GB",
-      "promo": 274.36,
-      "market": 289.99,
-      "disc": 5,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 274,36 € encontra-se ligeiramente abaixo da média de mercado recente de 293,16 €, mas o desconto real é inferior a 20%, não preenchendo…",
-      "url": "https://www.amazon.es/dp/B0HJX72N6B"
-    },
-    {
-      "ts": 1798035675,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184268",
-      "produto": "Robot aspirador e esfregona Lefant M210 Omni",
-      "promo": 203.3,
-      "market": 274.44,
-      "disc": 26,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Existe apenas uma fonte de mercado independente verificada na evidência (274,44€), impedindo a classificação de alta confiança.",
-      "url": "https://www.amazon.es/dp/B0HMK5RGPZ"
-    },
-    {
-      "ts": 1798036272,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290937",
-      "produto": "Nestlé Extrafino, Pack de 2 unidades de ovos de chocolate 80g com peluche",
-      "promo": 8.11,
-      "market": 8.5,
-      "disc": 5,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 8,11€ para 2 unidades representa um desconto de apenas 5% face ao preço de mercado de 8,50€, ficando abaixo do limiar de imperdibilidade.",
-      "url": "https://www.amazon.es/dp/B0DBV7P4V5"
-    },
     {
       "ts": 1798036303,
       "channel": "Dezcontos.pt",
@@ -25265,6 +25272,45 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de evidência de preço de mercado independente para o modelo específico (1500W verde). As fontes encontradas referem-se a modelos de 350W ou…",
       "url": "https://www.amazon.es/dp/B0DGWVC2X4"
+    },
+    {
+      "ts": 1798038090,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290952",
+      "produto": "Roborock Qrevo Edge 2 Robot Aspirador",
+      "promo": 508.25,
+      "market": 499.99,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 508,25€ na Amazon está alinhado com o PVP oficial da marca (499,99€), mas a imagem indica uma média de 904,70€, representando uma oportu…",
+      "url": "https://www.amazon.es/dp/B0GMGT447Q"
+    },
+    {
+      "ts": 1798038120,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290954",
+      "produto": "Produto não identificado",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "",
+      "url": "https://www.amazon.es/dp/B0DPJ7MC5D"
+    },
+    {
+      "ts": 1798038143,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290955",
+      "produto": "Maxesla Lanterna LED recarregável de alta potência com 5 modos e suporte (1 unidade)",
+      "promo": 11.0,
+      "market": 13.78,
+      "disc": 20,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real face à mediana de mercado (13.78 EUR) é de apenas 20%, não cumprindo o limiar de 35% para aprovação automática. A ausência de confirmação de mí…",
+      "url": "https://www.amazon.es/dp/B09DPM5W6S"
     }
   ],
   "stage1_usage": {
@@ -25421,7 +25467,10 @@
       1798037762.0493307,
       1798037784.7497609,
       1798037831.518174,
-      1798037852.3633385
+      1798037852.3633385,
+      1798038085.3409762,
+      1798038120.0714304,
+      1798038137.823786
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -25485,8 +25534,8 @@
         "super_published": 26
       },
       "2026-12-23": {
-        "seen": 151,
-        "evaluated": 122,
+        "seen": 155,
+        "evaluated": 125,
         "published": 46,
         "super_published": 29
       }
@@ -25695,18 +25744,18 @@
       }
     },
     "2026-12-23": {
-      "e1_candidates": 95,
-      "e2_audited": 95,
+      "e1_candidates": 96,
+      "e2_audited": 96,
       "e2_approved": 65,
-      "e2_rejected": 30,
-      "e2_batches": 63,
+      "e2_rejected": 31,
+      "e2_batches": 64,
       "e2_batches_vision": 35,
-      "rej_low_disc": 60,
-      "rej_no_sources": 52,
+      "rej_low_disc": 61,
+      "rej_no_sources": 54,
       "rej_low_qual": 1,
-      "rej_dup": 94,
+      "rej_dup": 95,
       "rej_local": 14,
-      "amz_eu_checked": 31,
+      "amz_eu_checked": 32,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
           "429": 2
@@ -25723,7 +25772,8 @@
           "5xx": 6
         },
         "gemini-3.8-flash": {
-          "5xx": 25
+          "5xx": 25,
+          "429": 1
         },
         "gemini-3.6-flash": {
           "429": 1,
