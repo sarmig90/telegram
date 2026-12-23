@@ -1420,3 +1420,44 @@
 08:57:24 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
 08:57:24 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 08:57:25 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Bola de futebol adidas Real Madrid Home Club (1 unidade) — O preço promocional de 15,12€ está significativamente abaixo da mediana de mercado de 23,00€ (desconto real de ~34%), validado por 6 retalhistas independentes. A marca adidas oferece qualidade técnica sólida para este nível de produto, tornando a oferta vantajosa. [Bloqueado Python (2.ª auditoria): mediana real 23.00 EUR -> -34%]
+
+===== RUN 2026-12-23 09:01:06 WET (#51292758873) =====
+09:01:06 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:01:07 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290820 (ASIN=B0F6VZ6DBJ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:01:09 | INFO | Pesquisa web [tinysearch] 'BOSS Polo azul-escuro para homem preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [54 hoje, 9151 mês]
+09:01:11 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (22.53 EUR vs mediana 79.95 EUR, -72%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:01:12 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290821 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:01:16 | INFO | Pesquisa web [tinysearch] 'BOSS Polo branco para homem preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [55 hoje, 9152 mês]
+09:01:25 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (23.52 EUR vs mediana 55.97 EUR, -58%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:01:26 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:01:26 | INFO | [PortugalGeek] Sem novas publicações.
+09:01:26 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:01:26 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184197 (ASIN=B0FVXDFDCN, modelo=gemini-3.5-flash-lite)...
+09:01:30 | INFO | Pesquisa web [tinysearch] 'T-shirt Tommy Hilfiger New Slim Cody de manga curta para preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 1/2 lojas indep. relevantes) [56 hoje, 9153 mês]
+09:01:33 | INFO | Pesquisa web [tinysearch] 'T-shirt Tommy Hilfiger New Slim Cody de manga preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 1/2 lojas indep. relevantes) [57 hoje, 9154 mês]
+09:01:34 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:01:34 | INFO | Pesquisa web [exa] 'T-shirt Tommy Hilfiger New Slim Cody de manga curta para preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [17/45 hoje, 646 mês]
+09:01:41 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (14.05 EUR vs mediana 27.88 EUR, -50%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:01:41 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184198 (ASIN=B08XVR5FCF, modelo=gemini-3.5-flash-lite)...
+09:01:44 | INFO | Pesquisa web [tinysearch] 'Conjunto de elevação e transporte de móveis InnovaGoods HeavEasy 5 preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [58 hoje, 9155 mês]
+09:01:51 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (6.97 EUR vs mediana 35.77 EUR, -81%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:01:52 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:01:52 | INFO | [Chollometro] Sem novas publicações.
+09:01:56 | INFO | Pesquisa reviews [tinysearch] 'BOSS Polo azul-escuro para homem, tamanho M review pros cons problemas' -> 3 resultado(s) [59 hoje, 9156 mês]
+09:01:59 | INFO | Pesquisa reviews [tinysearch] 'BOSS Polo branco para homem Tamanho L review pros cons problemas' -> 7 resultado(s) [60 hoje, 9157 mês]
+09:02:01 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger T-shirt New Slim Cody de manga review pros cons problemas' -> 8 resultado(s) [61 hoje, 9158 mês]
+09:02:01 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:02:02 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+09:02:02 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:02:30 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (2/16 hoje)): BOSS Polo azul-escuro para homem, tamanho M (1 unidade) (-61% / 35.92 EUR)
+09:02:30 | INFO | [Dezcontos.pt] Ignorado antes do Telegram (duplicado de produto 'BOSS Polo azul-escuro para homem, tamanho M (1 unidade)' (Dezcontos.pt)): BOSS Polo branco para homem, tamanho L (1 unidade)
+09:02:32 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (2/16 hoje)): Tommy Hilfiger T-shirt New Slim Cody de manga curta para mulher (1 unidade) (-44% / 11.18 EUR)
+09:02:34 | INFO | Pesquisa reviews [tinysearch] 'InnovaGoods HeavEasy, Conjunto de elevação e transporte de review pros cons problemas' -> 10 resultado(s) [62 hoje, 9159 mês]
+09:02:34 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:02:35 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+09:02:35 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:02:36 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:02:36 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+09:02:36 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:02:36 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+09:02:39 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (6/95 hoje)): InnovaGoods HeavEasy, Conjunto de elevação e transporte de móveis, 5 peças (-81% / 28.8 EUR)
