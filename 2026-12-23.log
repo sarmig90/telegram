@@ -3253,3 +3253,34 @@
 14:57:41 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 14:57:45 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Facelle Batedeira planetária multifunções 1500W verde-acinzentada (1 un.) — Rejeitado por falta de evidência de preço de mercado independente para o modelo específico (1500W verde). As fontes encontradas referem-se a modelos de 350W ou marcas diferentes, impossibilitando a validação do desconto real.
 14:57:47 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (21/95 hoje)): Mochila Eastpak Wyoming 24L (-38% / 16.65 EUR)
+
+===== RUN 2026-12-23 15:01:12 WET (#51363012545) =====
+15:01:12 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:01:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290952 (ASIN=B0GMGT447Q, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+15:01:18 | INFO | Pesquisa web [tinysearch] 'Roborock Qrevo Edge 2 Robot aspirador com sucção de 25 preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [300 hoje, 9397 mês]
+15:01:30 | INFO | Amazon EU [B0GMGT447Q]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 508.25 € [198/900 hoje, 4219 mês]
+15:01:30 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Roborock Qrevo Edge 2 Robot Aspirador — O preço promocional de 508,25€ na Amazon está alinhado com o PVP oficial da marca (499,99€), mas a imagem indica uma média de 904,70€, representando uma oportunidade excelente face ao histórico recente mais elevado. [Bloqueado Python: mediana real 499.99 EUR -> +2%]
+15:01:30 | INFO | [Dezcontos.pt] Ignorado (cooldown alerta asin:B07DNZCTQH): bilbiamtengarsada/290953
+15:01:31 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290954 (ASIN=B0DPJ7MC5D, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+15:01:33 | INFO | Pesquisa web [tinysearch] 'PLAYMOBIL My Life Parque para Cães 71745 Conjunto de brincadeira preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [301 hoje, 9398 mês]
+15:01:44 | WARNING | API Gemini indisponível (503 em 5.5s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+15:02:00 | WARNING | JSON inválido devolvido pelo modelo.
+15:02:00 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | ?): ? — 
+15:02:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290955 (ASIN=B09DPM5W6S, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+15:02:04 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://tra.fm/Maxesla-Recargable-5-Modos-Zoom-Impermeable-Y-S-per/471969 -> https://tra.fm/Maxesla-Recargable-5-Modos-Zoom-Impermeable-Y-S-per/471969
+15:02:09 | INFO | Pesquisa web [tinysearch] 'Maxesla Lanterna LED recarregável de alta potência com 5 modos preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [302 hoje, 9399 mês]
+15:02:17 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.0 EUR vs mediana 13.78 EUR, -20%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:02:18 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:02:18 | INFO | [PortugalGeek] Sem novas publicações.
+15:02:19 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+15:02:19 | INFO | [Descontos AINANAS] Sem novas publicações.
+15:02:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:02:19 | INFO | [Chollometro] Sem novas publicações.
+15:02:22 | INFO | Pesquisa reviews [tinysearch] 'Maxesla Lanterna LED recarregável de alta potência com review pros cons problemas' -> 10 resultado(s) [303 hoje, 9400 mês]
+15:02:22 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+15:02:22 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+15:02:22 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+15:02:22 | WARNING | Quota diária (RPD) esgotada em gemini-3.8-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+15:02:22 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:02:22 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+15:02:23 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Maxesla Lanterna LED recarregável de alta potência com 5 modos e suporte (1 unidade) — O desconto real face à mediana de mercado (13.78 EUR) é de apenas 20%, não cumprindo o limiar de 35% para aprovação automática. A ausência de confirmação de mínimo histórico e a natureza genérica da marca impedem a classificação como 'imperdivel' com confiança alta.
