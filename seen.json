@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183708",
     "bilbiamtengarsada/290093",
     "bilbiamtengarsada/290094",
     "bilbiamtengarsada/290095",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184372",
     "bilbiamtengarsada/291041",
     "bilbiamtengarsada/291042",
-    "bilbiamtengarsada/291043"
+    "bilbiamtengarsada/291043",
+    "bilbiamtengarsada/291044"
   ],
   "alerted_items": {
     "asin:B0BT4VRZGV": {
@@ -3752,6 +3752,10 @@
     "asin:B0CGLRR95S": {
       "ts": 1798068264,
       "price": 28.97
+    },
+    "asin:B08P3CH7P8": {
+      "ts": 1798068350,
+      "price": 5.32
     }
   },
   "evaluated_fingerprints": [
@@ -9935,6 +9939,25 @@
       "ts": 1798068264.7955315,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291043"
+    },
+    {
+      "tokens": [
+        "rimmel",
+        "london",
+        "wonder",
+        "last",
+        "brow",
+        "tint",
+        "tinta",
+        "sobrancelhas",
+        "tom"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 5.32,
+      "ts": 1798068350.5706353,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291044"
     }
   ],
   "pending_verify": {},
@@ -11919,7 +11942,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 518
+      "2026-12-23": 519
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11975,13 +11998,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B005FN12BS": [
-      {
-        "ts": 1797768678,
-        "p": 59.63,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B00WS63GZK": [
       {
         "ts": 1797768704,
@@ -22736,24 +22752,18 @@
         "p": 28.97,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B08P3CH7P8": [
+      {
+        "ts": 1798068350,
+        "p": 5.32,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798063362,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291034",
-      "produto": "Head & Shoulders Citrus Fresh Champô anticaspa 1 L",
-      "promo": 7.97,
-      "market": 9.18,
-      "disc": 13,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço promocional de 7.97 EUR está abaixo da mediana de mercado (9.18 EUR), representando uma poupança real de ~13% face à mediana e ~20% face ao preço mais ba…",
-      "url": "https://www.amazon.es/dp/B0CRHJ6C63"
-    },
     {
       "ts": 1798063362,
       "channel": "Dezcontos.pt",
@@ -22935,6 +22945,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um desconto de 29% face ao preço anterior na Amazon, mas a ausência de pelo menos dois retalhistas independentes válidos na evidência impede…",
       "url": "https://www.amazon.es/dp/B0CGLRR95S"
+    },
+    {
+      "ts": 1798068350,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291044",
+      "produto": "Rimmel London Wonder Last Brow Tint, tom 4 (1 unidade)",
+      "promo": 5.32,
+      "market": 6.22,
+      "disc": 14,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 5,32€ apresenta um desconto de cerca de 23% face à mediana de mercado encontrada (6,225€), não atingindo o patamar mínimo de 35% necessá…",
+      "url": "https://www.amazon.es/dp/B08P3CH7P8"
     }
   ],
   "stage1_usage": {
@@ -23219,7 +23242,8 @@
       1798066886.145993,
       1798068066.0004065,
       1798068076.4691756,
-      1798068264.7954812
+      1798068264.7954812,
+      1798068350.5705943
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -23283,8 +23307,8 @@
         "super_published": 26
       },
       "2026-12-23": {
-        "seen": 242,
-        "evaluated": 203,
+        "seen": 243,
+        "evaluated": 204,
         "published": 64,
         "super_published": 39
       }
@@ -23503,7 +23527,7 @@
       "e2_rejected": 65,
       "e2_batches": 104,
       "e2_batches_vision": 35,
-      "rej_low_disc": 99,
+      "rej_low_disc": 100,
       "rej_no_sources": 118,
       "rej_low_qual": 1,
       "rej_dup": 148,
