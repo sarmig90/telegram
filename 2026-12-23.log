@@ -3519,3 +3519,29 @@
 16:06:38 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (57%)): adidas Essentials Linear, Pack de 2 t-shirts desportivas pa…
 16:06:43 | WARNING | Erro em sendPhoto ([Errno 104] Connection reset by peer) — a recuar para sendMessage.
 16:06:44 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (25/95 hoje)): adidas Essentials Linear, Pack de 2 t-shirts desportivas para homem, Tamanho XL (-57% / 17.0 EUR)
+
+===== RUN 2026-12-23 16:10:50 WET (#51378037347) =====
+16:10:50 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:10:51 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B09BFT7NZJ): bilbiamtengarsada/290967
+16:10:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290968 (ASIN=B09QLGJS6W, modelo=gemini-3.5-flash-lite)...
+16:10:57 | INFO | Pesquisa web [tinysearch] 'Pepe Jeans Kenton Court M Sapatilhas casuais para homem preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [322 hoje, 9419 mês]
+16:11:00 | WARNING | API Gemini indisponível (503 em 2.7s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+16:11:11 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (33.17 EUR vs mediana 69.99 EUR, -53%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:11:12 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:11:12 | INFO | [PortugalGeek] Sem novas publicações.
+16:11:12 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+16:11:12 | INFO | [Descontos AINANAS] Sem novas publicações.
+16:11:13 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:11:13 | INFO | [Chollometro] Sem novas publicações.
+16:11:15 | INFO | Pesquisa reviews [tinysearch] 'Pepe Jeans Sapatilhas Kenton Court M review pros cons problemas' -> 8 resultado(s) [323 hoje, 9420 mês]
+16:11:15 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+16:11:15 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+16:11:15 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:11:15 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:11:15 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+16:11:15 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1425. The request's expected output tokens exceed the enforc…
+16:11:15 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+16:11:15 | WARNING | NVIDIA NIM indisponível (503) em nvidia/nemotron-3.5-super-vl-120b-a12b — failover imediato (sem descontar quota local).
+16:11:15 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+16:11:50 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (38%)): Pepe Jeans Kenton Court M Sapatilhas casuais homem
+16:11:52 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (3/200 hoje)): Pepe Jeans Kenton Court M Sapatilhas casuais homem (-38% / 20.13 EUR)
