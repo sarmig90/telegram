@@ -1282,3 +1282,36 @@
 08:20:58 | INFO | [Descontos AINANAS] Sem novas publicações.
 08:20:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:20:59 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-23 08:25:37 WET (#51286206648) =====
+08:25:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:25:37 | INFO | [Dezcontos.pt] Sem novas publicações.
+08:25:37 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:25:37 | INFO | [PortugalGeek] Sem novas publicações.
+08:25:37 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:25:38 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184189 (ASIN=B0GF9M9FKN, modelo=gemini-3.5-flash-lite)...
+08:25:41 | INFO | Pesquisa web [tinysearch] 'Casaco bomber Tommy Hilfiger com bandeira para mulher preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [43 hoje, 9140 mês]
+08:25:45 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (67.63 EUR vs mediana 131.97 EUR, -49%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:25:45 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184190 (ASIN=B0G7MCK55L, modelo=gemini-3.5-flash-lite)...
+08:25:50 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://centroxogo.pt/playmobil-moto-todoterreno-08672065.html -> https://centroxogo.pt/playmobil-moto-todoterreno-08672065.html
+08:26:00 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [31/900 hoje, 4052 mês]
+08:26:00 | INFO | Pesquisa web [tinysearch] 'Mota de motocross PLAYMOBIL Cars com rampa de salto piloto preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [44 hoje, 9141 mês]
+08:26:00 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+08:26:01 | INFO | Pesquisa web [exa] 'Mota de motocross PLAYMOBIL Cars com rampa de salto piloto preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [14/45 hoje, 643 mês]
+08:26:08 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (9.14 EUR vs mediana 13.09 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:26:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:26:09 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91045
+08:26:11 | INFO | Pesquisa reviews [tinysearch] 'Casaco bomber Tommy Hilfiger com bandeira para mulher review pros cons problemas' -> 10 resultado(s) [45 hoje, 9142 mês]
+08:26:16 | INFO | Pesquisa reviews [tinysearch] 'Playmobil Cars Moto Todo-o-Terreno Ref. 72065 review pros cons problemas' -> 10 resultado(s) [46 hoje, 9143 mês]
+08:26:16 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:27:01 | WARNING | Timeout/erro em gemini-helium (The read operation timed out) — failover imediato.
+08:27:01 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:27:03 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+08:27:03 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+08:27:08 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:27:08 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+08:27:11 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:27:11 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+08:27:26 | INFO | Amazon EU [B0GF9M9FKN]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 67.63 € [34/900 hoje, 4055 mês]
+08:27:27 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (4/95 hoje)): Casaco bomber Tommy Hilfiger com bandeira para mulher (ASIN B0GF9M9FKN) (-49% / 64.34 EUR)
+08:27:31 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (4/95 hoje)): Playmobil Cars Moto Todo-o-Terreno Ref. 72065 (-35% / 4.95 EUR)
