@@ -4411,3 +4411,22 @@
 19:16:28 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1261. The request's expected output tokens exceed the enforc…
 19:16:28 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 19:16:34 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Braun Series 5 52-A1820SI Máquina de barbear elétrica (1 unidade) — O preço promocional de 76,24 EUR representa um desconto real de 37% face à mediana de 121,90 EUR do idealo.de, mas a confiança é baixa por falta de histórico de preço verificado e de segunda fonte independente para o mesmo modelo.
+
+===== RUN 2026-12-23 19:20:55 WET (#51417476141) =====
+19:20:55 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:20:56 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291012 (ASIN=B00YDYCGG0, modelo=gemini-3.5-flash-lite)...
+19:21:00 | INFO | Pesquisa web [tinysearch] 'WMF PermaDur Excellent Frigideira de 28 cm em alumínio fundido preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [423 hoje, 9520 mês]
+19:21:04 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (56.91 EUR vs mediana 75.47 EUR, -25%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:21:05 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:21:05 | INFO | [PortugalGeek] Sem novas publicações.
+19:21:06 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:21:06 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:21:08 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:21:08 | INFO | [Chollometro] Sem novas publicações.
+19:21:11 | INFO | Pesquisa reviews [tinysearch] 'WMF PermaDur Excellent | Frigideira de 28 cm review pros cons problemas' -> 10 resultado(s) [424 hoje, 9521 mês]
+19:21:11 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:21:11 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+19:21:11 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:21:11 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:21:11 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:21:12 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): WMF PermaDur Excellent Frigideira 28 cm — O preço promocional de 56,91€ representa um desconto real de 22,6% face à mediana de mercado (73,53€), abaixo do limiar de 35% para ser considerado imperdível sem histórico mínimo comprovado. [Bloqueado Python (2.ª auditoria): mediana real 73.53 EUR -> -23%]
