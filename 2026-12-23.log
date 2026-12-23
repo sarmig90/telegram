@@ -3169,3 +3169,39 @@
 14:47:14 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B06XGCWD4P): descontosAinanas/184286
 14:47:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:47:14 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91059
+
+===== RUN 2026-12-23 14:50:47 WET (#51360844396) =====
+14:50:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:50:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290948 (ASIN=B0DGLRM74G, modelo=gemini-3.5-flash-lite)...
+14:50:58 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [188/900 hoje, 4209 mês]
+14:50:58 | INFO | Pesquisa web [tinysearch] 'DreamWorks Dragons Desdentão de Luxo Figura de ação articulada com preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [288 hoje, 9385 mês]
+14:51:14 | INFO | TinyFetch: 1/2 URL(s) lidos -> 1 preço(s) extraído(s) [189/900 hoje, 4210 mês]
+14:51:14 | INFO | Pesquisa web [tinysearch] 'DreamWorks Dragons Desdentão de Luxo Figura de ação preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [289 hoje, 9386 mês]
+14:51:14 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+14:51:14 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:51:22 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [190/900 hoje, 4211 mês]
+14:51:22 | INFO | Pesquisa web [ddgs] 'DreamWorks Dragons Desdentão de Luxo Figura de ação articulada com preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [24 hoje, 1405 mês]
+14:51:26 | WARNING | Erro na pesquisa ddgs (DreamWorks Dragons Desdentão de Luxo Figura de ação preço Portugal Espanha): No results found.
+14:51:28 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (12.14 EUR vs mediana 16.18 EUR, -25%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:51:29 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290949 (ASIN=B0D5DJWB7P, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:51:33 | INFO | Pesquisa web [tinysearch] 'Clarks Craft Speed Sapatilhas casuais para homem preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [290 hoje, 9387 mês]
+14:51:37 | WARNING | Erro na pesquisa ddgs (Clarks Craft Speed Sapatilhas casuais para homem preço Portugal Espanha): No results found.
+14:51:38 | INFO | Pesquisa Google Shopping [serpapi] 'Clarks Craft Speed Sapatilhas casuais para homem' -> 10 loja(s) (9 independentes, 7/8 hoje, 103 mês)
+14:51:45 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (39.5 EUR vs mediana 72.28 EUR, -45%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:51:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:51:46 | INFO | [PortugalGeek] Sem novas publicações.
+14:51:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:51:46 | INFO | [Descontos AINANAS] Sem novas publicações.
+14:51:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:51:47 | INFO | [Chollometro] Sem novas publicações.
+14:51:48 | INFO | Pesquisa reviews [tinysearch] 'Spin Master DreamWorks Dragons Desdentão de Luxo 33 review pros cons problemas' -> 8 resultado(s) [291 hoje, 9388 mês]
+14:51:50 | INFO | Pesquisa reviews [tinysearch] 'Clarks Craft Speed Sapatilhas casuais para homem review pros cons problemas' -> 10 resultado(s) [292 hoje, 9389 mês]
+14:51:50 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:51:50 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+14:51:50 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+14:52:02 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+14:52:02 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+14:52:03 | WARNING | Quota diária (RPD) esgotada em gemini-3.6-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+14:52:03 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+14:52:05 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Spin Master DreamWorks Dragons Desdentão de Luxo 33 cm (1 unidade) — Rejeitado por falta de fontes independentes suficientes (apenas 1 válida) e por o preço promocional (12,14 €) ser superior ao encontrado em retalhista independente (SportsDirect, 10,00 €), invalidando a vantagem de preço.
+14:52:05 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Clarks Craft Speed Sapatilhas casuais para homem (1 unidade) — Rejeitado porque o preço promocional de 39,50 € é superior ao preço encontrado em retalhista independente (Spartoo.pt, 34,99 €), tornando a oferta não competitiva apesar do desconto aparente face à média.
