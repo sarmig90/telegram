@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290041",
-    "bilbiamtengarsada/290042",
     "bilbiamtengarsada/290043",
     "bilbiamtengarsada/290044",
     "descontosAinanas/183627",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/290925",
     "bilbiamtengarsada/290926",
     "bilbiamtengarsada/290927",
-    "chollometro/91057"
+    "chollometro/91057",
+    "bilbiamtengarsada/290928",
+    "bilbiamtengarsada/290929"
   ],
   "alerted_items": {
     "asin:B09MWF7VR6": {
@@ -2457,9 +2457,6 @@
     "asin:B0CQ4FMF5N": {
       "ts": 1797949323,
       "price": 7.34
-    },
-    "asin:B0FWKV4YVW": {
-      "ts": 1797947149
     },
     "asin:B0F1G94CQV": {
       "ts": 1797947450
@@ -4142,6 +4139,14 @@
     "asin:B0HC5ZJZB2": {
       "ts": 1798033558,
       "price": 9.13
+    },
+    "asin:B0751FHZVZ": {
+      "ts": 1798033859,
+      "price": 10.16
+    },
+    "asin:B0D2LMV6B3": {
+      "ts": 1798033868,
+      "price": 59.97
     }
   },
   "evaluated_fingerprints": [
@@ -11761,6 +11766,47 @@
       "ts": 1798033558.7633657,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290927"
+    },
+    {
+      "tokens": [
+        "brennenstuhl",
+        "bremounta",
+        "extensao",
+        "tomadas",
+        "interruptor",
+        "branca"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.16,
+      "ts": 1798033859.023208,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290928"
+    },
+    {
+      "tokens": [
+        "tcl",
+        "s45he",
+        "barra",
+        "som",
+        "2.0",
+        "100",
+        "dolby",
+        "atmos",
+        "bluetooth"
+      ],
+      "codes": [
+        "s45he",
+        "2.0",
+        "100"
+      ],
+      "strong_codes": [
+        "s45he"
+      ],
+      "price": 59.97,
+      "ts": 1798033868.8386693,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290929"
     }
   ],
   "pending_verify": {},
@@ -11815,7 +11861,8 @@
       1798028609.4694781,
       1798030014.869705,
       1798030272.4575274,
-      1798032081.2389913
+      1798032081.2389913,
+      1798033899.5994852
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -14026,7 +14073,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 245
+      "2026-12-23": 248
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14082,13 +14129,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DL8RLR4F": [
-      {
-        "ts": 1797759550,
-        "p": 8.12,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0CG8NZJ3P": [
       {
         "ts": 1797759563,
@@ -24843,37 +24883,25 @@
         "p": 9.13,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0751FHZVZ": [
+      {
+        "ts": 1798033859,
+        "p": 10.16,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0D2LMV6B3": [
+      {
+        "ts": 1798033868,
+        "p": 59.97,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798026973,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290899",
-      "produto": "Chicco Next2Me A Minha Primeira Boneca - Berço para Boneca (1 unidade)",
-      "promo": 26.68,
-      "market": 26.99,
-      "disc": 1,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 26,68 € está alinhado com o mercado nacional (entre 24,49 € e 29,49 €), não representando um desconto real significativo face aos retalh…",
-      "url": "https://www.amazon.es/dp/B0CJQLVSRP"
-    },
-    {
-      "ts": 1798027578,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184255",
-      "produto": "Depiladora elétrica Beanify 4 em 1 com ecrã LED (1 unidade)",
-      "promo": 20.32,
-      "market": 22.99,
-      "disc": 12,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto pertence a uma marca genérica/desconhecida e apenas foi encontrado 1 retalhista independente com preço de referência (22,99 €), resultando num descon…",
-      "url": "https://www.amazon.es/dp/B0GCLPVBQQ"
-    },
     {
       "ts": 1798027908,
       "channel": "Dezcontos.pt",
@@ -25042,6 +25070,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Trata-se de uma marca genérica da Amazon sem presença comercial auditável em retalhistas independentes em Portugal, impossibilitando a confirmação de um descon…",
       "url": "https://www.amazon.es/dp/B0HC5ZJZB2"
+    },
+    {
+      "ts": 1798033859,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290928",
+      "produto": "Brennenstuhl Bremounta Extensão com 4 tomadas e interruptor branca 1.5m",
+      "promo": 10.16,
+      "market": 12.5,
+      "disc": 19,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 10,16 € representa um desconto de cerca de 24% face ao valor praticado no mercado (13,29 €), não atingindo o patamar de 35% necessário p…",
+      "url": "https://www.amazon.es/dp/B0751FHZVZ"
+    },
+    {
+      "ts": 1798033901,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290929",
+      "produto": "TCL S45HE | Barra de som 2.0 de 100 W (1 unidade)",
+      "promo": 59.97,
+      "market": 70.9,
+      "disc": 15,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 59,97 € representa um desconto real de apenas 15% face à mediana de mercado de 70,90 €, não cumprindo o limiar mínimo de 20% ou 35% para…",
+      "url": "https://www.amazon.es/dp/B0D2LMV6B3"
     }
   ],
   "stage1_usage": {
@@ -25166,7 +25220,9 @@
       1798032378.9203682,
       1798032393.5262208,
       1798033253.4164374,
-      1798033558.763326
+      1798033558.763326,
+      1798033859.023167,
+      1798033868.8386242
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -25230,8 +25286,8 @@
         "super_published": 26
       },
       "2026-12-23": {
-        "seen": 127,
-        "evaluated": 98,
+        "seen": 129,
+        "evaluated": 100,
         "published": 39,
         "super_published": 24
       }
@@ -25440,13 +25496,13 @@
       }
     },
     "2026-12-23": {
-      "e1_candidates": 80,
-      "e2_audited": 80,
+      "e1_candidates": 81,
+      "e2_audited": 81,
       "e2_approved": 54,
-      "e2_rejected": 26,
-      "e2_batches": 53,
+      "e2_rejected": 27,
+      "e2_batches": 54,
       "e2_batches_vision": 31,
-      "rej_low_disc": 47,
+      "rej_low_disc": 49,
       "rej_no_sources": 44,
       "rej_low_qual": 1,
       "rej_dup": 72,
@@ -25468,10 +25524,10 @@
           "5xx": 6
         },
         "gemini-3.8-flash": {
-          "5xx": 15
+          "5xx": 16
         },
         "gemini-3.6-flash": {
-          "5xx": 12,
+          "5xx": 13,
           "to": 1
         },
         "gemini-3.5-flash-lite": {
