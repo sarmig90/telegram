@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306412",
     "portugalgeek/306413",
     "portugalgeek/306414",
     "portugalgeek/306415",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184317",
     "descontosAinanas/184318",
     "descontosAinanas/184319",
-    "bilbiamtengarsada/290990"
+    "bilbiamtengarsada/290990",
+    "bilbiamtengarsada/290991"
   ],
   "alerted_items": {
     "asin:B0CQRSLT4H": {
@@ -3979,6 +3979,10 @@
     "asin:B0FBKBK9DW": {
       "ts": 1798049197,
       "price": 13.51
+    },
+    "asin:B0HKZRB3X6": {
+      "ts": 1798049458,
+      "price": 6.7
     }
   },
   "evaluated_fingerprints": [
@@ -10866,6 +10870,30 @@
       "ts": 1798049197.2656157,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290990"
+    },
+    {
+      "tokens": [
+        "1880",
+        "sortido",
+        "mini",
+        "hojaldres",
+        "folhados",
+        "classicos",
+        "cobertos",
+        "chocolate",
+        "235"
+      ],
+      "codes": [
+        "1880",
+        "235"
+      ],
+      "strong_codes": [
+        "1880"
+      ],
+      "price": 6.7,
+      "ts": 1798049458.4544249,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290991"
     }
   ],
   "pending_verify": {},
@@ -13243,7 +13271,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 368
+      "2026-12-23": 369
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13299,13 +13327,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FKBKWBTV": [
-      {
-        "ts": 1797762791,
-        "p": 11.38,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "url:portugalgeek.com/N2ZLmP": [
       {
         "ts": 1797762822,
@@ -24070,24 +24091,18 @@
         "p": 13.51,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0HKZRB3X6": [
+      {
+        "ts": 1798049458,
+        "p": 6.7,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798046475,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290977",
-      "produto": "Artiach Dinosaurus Huevos | Bolachas 140 g x 2",
-      "promo": 3.36,
-      "market": 4.58,
-      "disc": 27,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 3,36€ para 2 unidades representa um desconto real de cerca de 27% face à mediana de mercado de 4,58€, ficando abaixo do limiar de 35% ne…",
-      "url": "https://www.amazon.es/dp/B0DSLT71MM"
-    },
     {
       "ts": 1798046499,
       "channel": "Dezcontos.pt",
@@ -24269,6 +24284,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 13,51 € é praticamente idêntico ao praticado noutros retalhistas (13,99 € na ToysRUs), resultando num desconto real irrelevante de cerca…",
       "url": "https://www.amazon.es/dp/B0FBKBK9DW"
+    },
+    {
+      "ts": 1798049458,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290991",
+      "produto": "1880 Sortido Mini Hojaldres, 235 g",
+      "promo": 6.7,
+      "market": 8.55,
+      "disc": 22,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 22% face ao preço habitual visível, mas a ausência de retalhistas independentes comparáveis na evidência impede uma validação…",
+      "url": "https://www.amazon.es/dp/B0HKZRB3X6"
     }
   ],
   "stage1_usage": {
@@ -24467,7 +24495,8 @@
       1798048897.1541681,
       1798048932.6857622,
       1798048951.526382,
-      1798049197.265581
+      1798049197.265581,
+      1798049458.4543822
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -24531,8 +24560,8 @@
         "super_published": 26
       },
       "2026-12-23": {
-        "seen": 190,
-        "evaluated": 153,
+        "seen": 191,
+        "evaluated": 154,
         "published": 56,
         "super_published": 33
       }
@@ -24748,7 +24777,7 @@
       "e2_batches": 77,
       "e2_batches_vision": 35,
       "rej_low_disc": 75,
-      "rej_no_sources": 67,
+      "rej_no_sources": 68,
       "rej_low_qual": 1,
       "rej_dup": 120,
       "rej_local": 20,
