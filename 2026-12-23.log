@@ -5071,3 +5071,29 @@
 22:02:42 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Qoosea Conjunto de 5 luzes solares LED para caminhos em forma de floco de neve — Rejeitado por falta de evidência de preço de mercado independente para o modelo específico; as fontes encontradas referem-se a focos ou lanternas solares diferentes, impossibilitando a validação do desconto real.
 22:02:42 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Head & Shoulders Citrus Fresh Champô anticaspa 1 L — Preço promocional de 7.97 EUR está abaixo da mediana de mercado (9.18 EUR), representando uma poupança real de ~13% face à mediana e ~20% face ao preço mais baixo encontrado (OhFeliz). Aprovação baseada em desconto real face à mediana validada. [Bloqueado Python (2.ª auditoria): mediana real 9.18 EUR -> -13%]
 22:02:42 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): PUTUO Pack de 5 pares de meias altas de trabalho em algodão para homem — Rejeitado por falta de evidência de preço de mercado independente para o modelo específico; as fontes encontradas referem-se a meias de outras marcas ou quantidades diferentes, impossibilitando a validação do desconto real.
+
+===== RUN 2026-12-23 22:04:31 WET (#51448880989) =====
+22:04:31 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:04:31 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291037 (ASIN=B0CKXZS32Y, modelo=gemini-3.5-flash-lite)...
+22:04:40 | INFO | Pesquisa web [tinysearch] 'adidas Own The Game 3.0 Sapatilhas casuais para criança preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [491 hoje, 9588 mês]
+22:04:42 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.24 EUR vs mediana 36.82 EUR, -59%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+22:04:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291038 (ASIN=B01MU5B01J, modelo=gemini-3.5-flash-lite)...
+22:04:49 | INFO | Pesquisa web [tinysearch] 'Finish Power Gel Detergente para máquina da loiça 76 lavagens preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [492 hoje, 9589 mês]
+22:05:01 | INFO | Justificação reconciliada em Python (desconto no texto (61%) difere do cabeçalho (29%)): Finish Power Gel Detergente para máquina da loiça, 70 lavag…
+22:05:01 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.77 EUR vs mediana 10.92 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+22:05:01 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:05:01 | INFO | [PortugalGeek] Sem novas publicações.
+22:05:02 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:05:02 | INFO | [Descontos AINANAS] Sem novas publicações.
+22:05:02 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:05:02 | INFO | [Chollometro] Sem novas publicações.
+22:05:04 | INFO | Pesquisa reviews [tinysearch] 'adidas Own The Game 3.0 Sapatilhas de basquetebol review pros cons problemas' -> 1 resultado(s) [493 hoje, 9590 mês]
+22:05:07 | INFO | Pesquisa reviews [tinysearch] 'Finish Power Gel Detergente para máquina da loiça, review pros cons problemas' -> 8 resultado(s) [494 hoje, 9591 mês]
+22:05:07 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:05:07 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+22:05:07 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:05:07 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:05:07 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+22:05:15 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (51/95 hoje)): adidas Own The Game 3.0 Sapatilhas de basquetebol para criança (1 par) (-59% / 21.58 EUR)
+22:05:15 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (22%)): Finish Power Gel Detergente para máquina da loiça, 70 lavag…
+22:05:15 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Finish Power Gel Detergente para máquina da loiça, 70 lavagens (Pack 2x 35 doses / 2 x 700 ml) — A 7.77 € face à mediana de mercado de 9.99 € em 2 referências validadas, garantindo 22% de desconto real (poupança de 2.22 €).
