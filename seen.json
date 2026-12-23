@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306431",
-    "portugalgeek/306432",
     "portugalgeek/306433",
     "portugalgeek/306434",
     "descontosAinanas/183705",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184366",
     "descontosAinanas/184367",
     "descontosAinanas/184368",
-    "chollometro/91074"
+    "chollometro/91074",
+    "descontosAinanas/184369",
+    "descontosAinanas/184370"
   ],
   "alerted_items": {
     "asin:B0DJDQ57X3": {
@@ -3760,6 +3760,10 @@
     "asin:B08LLX3CK2": {
       "ts": 1798064454,
       "price": 4.84
+    },
+    "asin:B07PM6X2K4": {
+      "ts": 1798064765,
+      "price": 23.95
     }
   },
   "evaluated_fingerprints": [
@@ -9963,6 +9967,25 @@
       "ts": 1798064454.3597217,
       "channel": "Chollometro",
       "post_id": "chollometro/91074"
+    },
+    {
+      "tokens": [
+        "pack",
+        "36",
+        "preservativos",
+        "skyn",
+        "elite",
+        "finos",
+        "os",
+        "standard",
+        "extrassuaves"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 23.95,
+      "ts": 1798064765.053538,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184369"
     }
   ],
   "pending_verify": {},
@@ -10058,7 +10081,8 @@
       1798063359.5355673,
       1798063507.080837,
       1798064213.3937147,
-      1798064455.8065777
+      1798064455.8065777,
+      1798064769.1085005
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -11984,7 +12008,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 503
+      "2026-12-23": 505
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12027,7 +12051,7 @@
       "2026-12-20": 526,
       "2026-12-21": 392,
       "2026-12-22": 436,
-      "2026-12-23": 281
+      "2026-12-23": 283
     },
     "vinted": {
       "2026-12-13": 6,
@@ -12040,13 +12064,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0756H11BL": [
-      {
-        "ts": 1797767741,
-        "p": 10.21,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B08PBSBYBW": [
       {
         "ts": 1797767884,
@@ -22801,24 +22818,18 @@
         "p": 4.84,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B07PM6X2K4": [
+      {
+        "ts": 1798064765,
+        "p": 23.95,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798062080,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184359",
-      "produto": "Alho granulado Fuchs Professional 1kg",
-      "promo": 14.23,
-      "market": 14.23,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar da alegação de desconto de 40%, a ausência de pelo menos duas fontes independentes de retalho na evidência impede a validação rigorosa do preço habitual…",
-      "url": "https://www.amazon.es/dp/B0DDCDCBBY"
-    },
     {
       "ts": 1798062105,
       "channel": "Descontos AINANAS",
@@ -23000,6 +23011,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional de 6,28€ representa um desconto real de 37% face ao preço de mercado independente de 9,99€ encontrado na Sprintersports, cumprindo o critér…",
       "url": "https://www.amazon.es/dp/B0CZ15Z7KB"
+    },
+    {
+      "ts": 1798064770,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184369",
+      "produto": "Pack de 36 preservativos SKYN Elite",
+      "promo": 23.95,
+      "market": 25.95,
+      "disc": 8,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "A 23.95 € face à mediana de mercado de 25.95 € em 2 referências validadas (23.89 € – 28.00 €), garantindo 8% de desconto real (poupança de 2.00 €).",
+      "url": "https://www.amazon.es/dp/B07PM6X2K4"
     }
   ],
   "stage1_usage": {
@@ -23274,7 +23298,8 @@
       1798063883.7593722,
       1798064192.1988087,
       1798064209.8305585,
-      1798064454.3596745
+      1798064454.3596745,
+      1798064765.053499
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -23387,8 +23412,8 @@
         "super_published": 4
       },
       "2026-12-23": {
-        "seen": 193,
-        "evaluated": 87,
+        "seen": 195,
+        "evaluated": 88,
         "published": 21,
         "super_published": 10
       }
@@ -23548,16 +23573,16 @@
       }
     },
     "2026-12-23": {
-      "e1_candidates": 150,
-      "e2_audited": 150,
+      "e1_candidates": 151,
+      "e2_audited": 151,
       "e2_approved": 87,
-      "e2_rejected": 63,
-      "e2_batches": 101,
+      "e2_rejected": 64,
+      "e2_batches": 102,
       "e2_batches_vision": 35,
-      "rej_low_disc": 94,
+      "rej_low_disc": 95,
       "rej_no_sources": 115,
       "rej_low_qual": 1,
-      "rej_dup": 145,
+      "rej_dup": 146,
       "rej_local": 24,
       "amz_eu_checked": 41,
       "amz_eu_cheaper": 2,
