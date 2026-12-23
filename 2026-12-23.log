@@ -4320,3 +4320,34 @@
 19:01:24 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 19:01:25 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (67%)): Calvin Klein Standard Straight Gilded Rinse (28W / 34L)
 19:01:26 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (39/95 hoje)): Calvin Klein Standard Straight Gilded Rinse (28W / 34L) (-67% / 38.65 EUR)
+
+===== RUN 2026-12-23 19:06:01 WET (#51414380930) =====
+19:06:01 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:06:02 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291008 (ASIN=B0FT4291NR, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:06:05 | INFO | Pesquisa web [tinysearch] 'adidas Run 70s 2.0 Sapatilhas de corrida para homem preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [412 hoje, 9509 mês]
+19:06:10 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (35.51 EUR vs mediana 70.0 EUR, -49%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:06:11 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291009 (ASIN=B0H62R5M54, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:06:14 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://castroelectronica.pt/es/product/smartphone-google-pixel-11-pro-5g-63-16gb512gb-dual-sim-fog -> https://castroelectronica.pt/es/product/smartphone-google-pixel-11-pro-5g-63-16gb512gb-dual-sim-fog
+19:06:19 | INFO | Pesquisa web [tinysearch] 'Google Pixel 11 Pro Smartphone Android desbloqueado de 512 GB preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [413 hoje, 9510 mês]
+19:06:19 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:06:19 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:06:22 | WARNING | Erro na pesquisa ddgs (Google Pixel 11 Pro Smartphone Android desbloqueado de 512 GB preço Portugal Espanha): No results found.
+19:06:22 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+19:06:26 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0H62R5M54 camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (1 histórico, 0 retalhistas) [414 hoje, 9511 mês]
+19:06:34 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (914.78 EUR vs mediana 1229.0 EUR, -26%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:06:35 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:06:35 | INFO | [PortugalGeek] Sem novas publicações.
+19:06:37 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:06:37 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:06:37 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:06:37 | INFO | [Chollometro] Sem novas publicações.
+19:06:40 | INFO | Pesquisa reviews [tinysearch] 'Adidas Run 70s 2.0 Sapatilhas de corrida para review pros cons problemas' -> 10 resultado(s) [415 hoje, 9512 mês]
+19:06:45 | INFO | Reforço 2.ª auditoria [tinysearch] 'Google Pixel 11 Pro 512GB Cinzento Nevoeiro Olive preço Portugal Espanha' -> 4 resultado(s) (4 com preço, 3 indep., 0 hist.) [416 hoje, 9513 mês]
+19:06:46 | INFO | Pesquisa reviews [tinysearch] 'Google Pixel 11 Pro 512GB Cinzento Nevoeiro (Olive review pros cons problemas' -> 10 resultado(s) [417 hoje, 9514 mês]
+19:06:46 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:06:46 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+19:06:46 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:06:46 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:06:46 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:06:52 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (40/95 hoje)): Adidas Run 70s 2.0 Sapatilhas de corrida para homem (-49% / 34.49 EUR)
+19:06:52 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Google Pixel 11 Pro 512GB Cinzento Nevoeiro (Olive) — O preço de 914,78€ é inferior à mediana de mercado de 963,00€ (desconto real de ~5%). O post afirma 'Preço mínimo histórico' e a evidência de preço anterior de 1350€ suporta a tese de mínimo histórico, cumprindo a via (b) de aprovação. [Bloqueado Python (2.ª auditoria): mediana real 963.00 EUR -> -5%]
