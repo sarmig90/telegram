@@ -1243,3 +1243,21 @@
 08:05:46 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Relógio cronógrafo Seiko para homem (ASIN B0FB46CNYC) — O desconto anunciado é de 22%, mas a falta de pelo menos duas fontes independentes na evidência para este modelo exato impede a validação rigorosa do preço de mercado.
 08:05:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:05:47 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91044
+
+===== RUN 2026-12-23 08:10:45 WET (#51283488652) =====
+08:10:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:10:45 | INFO | [Dezcontos.pt] Sem novas publicações.
+08:10:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:10:45 | INFO | [PortugalGeek] Sem novas publicações.
+08:10:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:10:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184186 (ASIN=B0FDL5Q1WN, modelo=gemini-3.5-flash-lite)...
+08:10:49 | INFO | Pesquisa web [tinysearch] 'Calças de Tommy Hilfiger Dover de corte direito para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [41 hoje, 9138 mês]
+08:10:51 | WARNING | API Gemini indisponível (503 em 1.8s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+08:11:01 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (29.58 EUR vs mediana 92.45 EUR, -68%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:11:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:11:01 | INFO | [Chollometro] Sem novas publicações.
+08:11:07 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger Calças de ganga Dover de corte review pros cons problemas' -> 9 resultado(s) [42 hoje, 9139 mês]
+08:11:07 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:11:09 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+08:11:09 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:11:16 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Tommy Hilfiger Calças de ganga Dover de corte direito para homem (1 unidade) — Embora o preço de 29,58 EUR seja atrativo face aos 84,95 EUR na Zalando.pt, a evidência apresenta apenas 1 retalhista independente para o modelo exato sem histórico Amazon verificado, impedindo validação com confiança alta.
