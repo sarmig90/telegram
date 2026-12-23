@@ -4378,3 +4378,36 @@
 19:12:51 | INFO | [Descontos AINANAS] Sem novas publicações.
 19:12:52 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 19:12:52 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-23 19:15:47 WET (#51416456465) =====
+19:15:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:15:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291011 (ASIN=B0F6YG5P11, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:15:51 | INFO | Pesquisa web [tinysearch] 'Braun Series 5 52-A1820SI Máquina de barbear elétrica de lâminas preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [420 hoje, 9517 mês]
+19:15:51 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:15:51 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:15:55 | INFO | Pesquisa web [ddgs] 'Braun Series 5 52-A1820SI Máquina de barbear elétrica de lâminas preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [54 hoje, 1435 mês]
+19:16:06 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [252/900 hoje, 4273 mês]
+19:16:06 | INFO | Pesquisa web [ddgs] 'Braun Series 5 52-A1820SI Máquina preço' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [55 hoje, 1436 mês]
+19:16:06 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+19:16:09 | INFO | Justificação reconciliada em Python (desconto no texto (44%) difere do cabeçalho (41%)): Braun Series 5 52-A1820SI Máquina de barbear elétrica (1 un…
+19:16:09 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (76.24 EUR vs mediana 128.57 EUR, -41%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:16:10 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:16:10 | INFO | [PortugalGeek] Sem novas publicações.
+19:16:10 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:16:10 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184337 (ASIN=B0G3Q5HGCP, modelo=gemini-3.5-flash-lite)...
+19:16:12 | INFO | Pesquisa web [tinysearch] 'Boneca futebolista Barbie Roll and Reveal morena com 8 surpresas preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [421 hoje, 9518 mês]
+19:16:17 | INFO | Pesquisa web [ddgs] 'Boneca futebolista Barbie Roll and Reveal morena com 8 surpresas preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 3/2 lojas indep. relevantes) [56 hoje, 1437 mês]
+19:16:26 | WARNING | JSON inválido devolvido pelo modelo.
+19:16:26 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | ?): ? — 
+19:16:26 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DWDY9WHQ): descontosAinanas/184338
+19:16:26 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:16:26 | INFO | [Chollometro] Sem novas publicações.
+19:16:28 | INFO | Pesquisa reviews [tinysearch] 'Braun Series 5 52-A1820SI Máquina de barbear elétrica review pros cons problemas' -> 10 resultado(s) [422 hoje, 9519 mês]
+19:16:28 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:16:28 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+19:16:28 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:16:28 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:16:28 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:16:28 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1261. The request's expected output tokens exceed the enforc…
+19:16:28 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+19:16:34 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Braun Series 5 52-A1820SI Máquina de barbear elétrica (1 unidade) — O preço promocional de 76,24 EUR representa um desconto real de 37% face à mediana de 121,90 EUR do idealo.de, mas a confiança é baixa por falta de histórico de preço verificado e de segunda fonte independente para o mesmo modelo.
