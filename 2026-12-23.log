@@ -42,3 +42,31 @@
 00:06:02 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 00:06:15 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): HUGO BOSS HUGO Man Coffret (Eau de Toilette 125ml + Desodorizante 75ml + Gel de Duche 50ml) — O desconto real face ao retalhista independente mais próximo (druni.pt 54,95€) é de apenas ~3%, e o preço mínimo registado no notino.pt foi 41,70€, inferior ao preço promocional. O texto 'Preço mínimo histórico' é enganoso. Não cumpre o limiar de 35% de desconto real nem a via de mínimo histórico + 20%. Imperdível rejeitado. [Bloqueado Python (2.ª auditoria): mediana real 48.33 EUR -> +10%]
 00:06:16 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (1/200 hoje)): Philips OneBlade 360 QP2734/30, 1 unidade (-45% / 25.41 EUR)
+
+===== RUN 2026-12-23 00:10:47 WET (#51205308965) =====
+00:10:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:10:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290803 (ASIN=B0F543VFWF, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:10:52 | INFO | Pesquisa web [tinysearch] 'adidas Optime Essentials Workout High Support Bra Soutien desportivo de preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [7 hoje, 9104 mês]
+00:10:54 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (17.66 EUR vs mediana 49.95 EUR, -65%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:10:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290804 (ASIN=B0DP2LPL7H, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:10:57 | INFO | Pesquisa web [tinysearch] 'INIU Power Bank 10000 mAh Carregador portátil até 45 W preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [8 hoje, 9105 mês]
+00:10:57 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:10:57 | INFO | Pesquisa web [exa] 'INIU Power Bank 10000 mAh Carregador portátil até 45 W preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [3/45 hoje, 632 mês]
+00:11:05 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (19.16 EUR vs mediana 31.66 EUR, -39%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:11:06 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:11:06 | INFO | [PortugalGeek] Sem novas publicações.
+00:11:06 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:11:06 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:11:07 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:11:07 | INFO | [Chollometro] Sem novas publicações.
+00:11:09 | INFO | Pesquisa reviews [tinysearch] 'Adidas Optime Essentials Workout High Support Bra review pros cons problemas' -> 10 resultado(s) [9 hoje, 9106 mês]
+00:11:11 | INFO | Pesquisa reviews [tinysearch] 'INIU Power Bank 10000 mAh 45W (Modelo Pocket review pros cons problemas' -> 10 resultado(s) [10 hoje, 9107 mês]
+00:11:11 | INFO | Pool: gemini-helium no teto diário (16/16) — a avançar.
+00:11:11 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:11:11 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:11:11 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:11:11 | INFO | A executar pedido via OpenRouter com z-ai/glm-5.3:free...
+00:11:12 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
+00:11:12 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+00:11:41 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (2/200 hoje)): Adidas Optime Essentials Workout High Support Bra (1 unidade) (-65% / 32.29 EUR)
+00:11:41 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): INIU Power Bank 10000 mAh 45W (1 unidade) — O desconto real face à mediana dos retalhistas independentes (≈29,73€) é de apenas 34%, abaixo do limiar de 35%. O valor de 33,53€ usado como referência na Etapa 1 parece ser o PVPR inflacionado da Amazon, não o preço de mercado real. A poupança efetiva é de cerca de 10€, o que não é suficientemente compelling para classificar como imperdível.
