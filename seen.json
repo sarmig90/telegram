@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306417",
     "chollometro/90949",
     "descontosAinanas/183661",
     "descontosAinanas/183662",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/290992",
     "descontosAinanas/184320",
     "descontosAinanas/184321",
-    "descontosAinanas/184322"
+    "descontosAinanas/184322",
+    "bilbiamtengarsada/290993"
   ],
   "alerted_items": {
     "asin:B0CQRSLT4H": {
@@ -2469,10 +2469,6 @@
     "asin:B0FC2DWLY5": {
       "ts": 1797965030,
       "price": 28.96
-    },
-    "asin:B0CQRSLT4H": {
-      "ts": 1797963365,
-      "price": 7.12
     },
     "asin:B0FRV3NJNY": {
       "ts": 1797963384,
@@ -3988,29 +3984,13 @@
     "asin:B0H8XVHSBB": {
       "ts": 1798049575,
       "price": 7.11
+    },
+    "asin:B0F18NK7YH": {
+      "ts": 1798049788,
+      "price": 20.32
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "wilson",
-        "nfl",
-        "team",
-        "tailgate",
-        "bola",
-        "futebol",
-        "americano",
-        "junior",
-        "borracha",
-        "violeta"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 7.12,
-      "ts": 1797963365.7171314,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290704"
-    },
     {
       "tokens": [
         "turtle",
@@ -10912,6 +10892,25 @@
       "ts": 1798049575.8110023,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184322"
+    },
+    {
+      "tokens": [
+        "hplqq",
+        "bolsa",
+        "viagem",
+        "20",
+        "saco",
+        "cabine",
+        "compativel",
+        "ryanair",
+        "40"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 20.32,
+      "ts": 1798049788.912891,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290993"
     }
   ],
   "pending_verify": {},
@@ -10986,7 +10985,8 @@
       1798047415.7332342,
       1798048299.3785443,
       1798048957.0712907,
-      1798049583.7103472
+      1798049583.7103472,
+      1798049793.8461127
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -13290,7 +13290,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 374
+      "2026-12-23": 376
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13346,20 +13346,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/bx0OtY": [
-      {
-        "ts": 1797762839,
-        "p": 9.75,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/hK4kJ5": [
-      {
-        "ts": 1797762859,
-        "p": 7.32,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/bbU7bc": [
       {
         "ts": 1797762870,
@@ -24124,24 +24110,18 @@
         "p": 7.11,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0F18NK7YH": [
+      {
+        "ts": 1798049788,
+        "p": 20.32,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798047143,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184309",
-      "produto": "Capa TOCOL para iPhone 16 Pro com MagSafe",
-      "promo": 8.71,
-      "market": 10.16,
-      "disc": 14,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O desconto anunciado é de apenas 14% face ao preço anterior da Amazon e não existem retalhistas independentes ou dados de histórico suficientes na evidência pa…",
-      "url": "https://www.amazon.es/dp/B0D8L3927H"
-    },
     {
       "ts": 1798047148,
       "channel": "Dezcontos.pt",
@@ -24323,6 +24303,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de fontes independentes fiáveis para o modelo exato HD2.35; a evidência apresenta apenas preços de variantes diferentes (HD 4.3, HD 2.2) ou…",
       "url": "https://www.amazon.es/dp/B0G16Q26WY"
+    },
+    {
+      "ts": 1798049794,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290993",
+      "produto": "HPLQQ Bolsa de Viagem 20 L / Saco de cabine 40x20x25 cm",
+      "promo": 20.32,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes fiáveis para validar o preço de mercado do modelo específico HPLQQ 20L; as referências encontradas são de marcas di…",
+      "url": "https://www.amazon.es/dp/B0F18NK7YH"
     }
   ],
   "stage1_usage": {
@@ -24524,7 +24517,8 @@
       1798049197.265581,
       1798049458.4543822,
       1798049552.2429159,
-      1798049575.810961
+      1798049575.810961,
+      1798049788.9128504
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -24588,8 +24582,8 @@
         "super_published": 26
       },
       "2026-12-23": {
-        "seen": 192,
-        "evaluated": 155,
+        "seen": 193,
+        "evaluated": 156,
         "published": 56,
         "super_published": 33
       }
@@ -24798,14 +24792,14 @@
       }
     },
     "2026-12-23": {
-      "e1_candidates": 117,
-      "e2_audited": 117,
+      "e1_candidates": 118,
+      "e2_audited": 118,
       "e2_approved": 77,
-      "e2_rejected": 40,
-      "e2_batches": 78,
+      "e2_rejected": 41,
+      "e2_batches": 79,
       "e2_batches_vision": 35,
       "rej_low_disc": 75,
-      "rej_no_sources": 70,
+      "rej_no_sources": 71,
       "rej_low_qual": 1,
       "rej_dup": 122,
       "rej_local": 20,
