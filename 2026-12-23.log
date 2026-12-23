@@ -2256,3 +2256,46 @@
 11:26:12 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0CHFMSDTG): descontosAinanas/184242
 11:26:13 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:26:13 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91052
+
+===== RUN 2026-12-23 11:30:59 WET (#51321421655) =====
+11:30:59 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:31:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290886 (ASIN=B01JTTZYHG, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:31:16 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [128/900 hoje, 4149 mês]
+11:31:16 | INFO | Pesquisa web [tinysearch] 'Carhartt Shoreline Jacket Casaco para mulher preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [189 hoje, 9286 mês]
+11:31:16 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+11:31:16 | INFO | Pesquisa web [exa] 'Carhartt Shoreline Jacket Casaco para mulher preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [41/45 hoje, 670 mês]
+11:31:19 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (66.59 EUR vs mediana 105.72 EUR, -37%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+11:31:19 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290887 (ASIN=B0G4CQZC6M, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:31:26 | INFO | TinyFetch: 2/3 URL(s) lidos -> 0 preço(s) extraído(s) [130/900 hoje, 4151 mês]
+11:31:26 | INFO | Pesquisa web [tinysearch] 'Braun Silk-expert Pro 5 PL5431 Depiladora de luz pulsada IPL preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [190 hoje, 9287 mês]
+11:31:26 | INFO | Pesquisa web [exa] 'Braun Silk-expert Pro 5 PL5431 Depiladora de luz pulsada IPL preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [42/45 hoje, 671 mês]
+11:31:47 | INFO | Amazon EU [B0G4CQZC6M]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 399.99 € [133/900 hoje, 4154 mês]
+11:31:47 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Braun Silk-expert Pro 5 PL5431 com 4 acessórios e bolsa — O preço promocional de 399,99€ na Amazon.es é inferior aos principais retalhistas e comparadores de mercado (mínimo de 472,48€), constituindo um excelente valor para este modelo com 4 acessórios. [Bloqueado Python: mediana real 472.48 EUR -> -15%]
+11:31:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290888 (ASIN=B0G7L9S31P, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:32:00 | INFO | TinyFetch: 2/3 URL(s) lidos -> 1 preço(s) extraído(s) [135/900 hoje, 4156 mês]
+11:32:00 | INFO | Pesquisa web [tinysearch] 'PLAYMOBIL My Life Centro de Treino de Futebol Conjunto de preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [191 hoje, 9288 mês]
+11:32:09 | INFO | TinyFetch: 2/3 URL(s) lidos -> 1 preço(s) extraído(s) [137/900 hoje, 4158 mês]
+11:32:09 | INFO | Pesquisa web [tinysearch] 'PLAYMOBIL My Life Centro de Treino de Futebol preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [192 hoje, 9289 mês]
+11:32:09 | INFO | Pesquisa web [exa] 'PLAYMOBIL My Life Centro de Treino de Futebol preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [43/45 hoje, 672 mês]
+11:32:16 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.14 EUR vs mediana 11.41 EUR, -20%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:32:17 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290889 (ASIN=B0HLKHBFCZ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:32:36 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [138/900 hoje, 4159 mês]
+11:32:36 | INFO | Pesquisa web [tinysearch] 'Vacsora Aspirador vertical sem fios 600 W sucção até 70 preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [193 hoje, 9290 mês]
+11:32:43 | WARNING | API Gemini indisponível (503 em 2.3s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+11:32:53 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Vacsora Aspirador vertical sem fios 600 W — Apesar do desconto anunciado de 50%, a oferta carece de histórico ou de preços concorrentes verificados em retalhistas independentes na evidência fornecida.
+11:32:54 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/290774): bilbiamtengarsada/290890
+11:32:54 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:32:54 | INFO | [PortugalGeek] Sem novas publicações.
+11:32:55 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:32:55 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184243 (ASIN=B003FW0YZG, modelo=gemini-3.5-flash-lite)...
+11:32:59 | INFO | Pesquisa web [tinysearch] 'Pack de 50 carros e camiões Hot Wheels à escala preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [194 hoje, 9291 mês]
+11:33:06 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Hot Wheels Pack de 50 carros e camiões escala 1:64 — A oferta apresenta um desconto de 51% face ao preço anterior na Amazon, mas carece de pelo menos duas fontes independentes em Portugal para confirmação rigorosa do mercado.
+11:33:07 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:33:07 | INFO | [Chollometro] Sem novas publicações.
+11:33:10 | INFO | Pesquisa reviews [tinysearch] 'Carhartt Shoreline Jacket - Casaco para mulher review pros cons problemas' -> 10 resultado(s) [195 hoje, 9292 mês]
+11:33:13 | INFO | Pesquisa reviews [tinysearch] 'Playmobil My Life Centro de Treino de Futebol review pros cons problemas' -> 10 resultado(s) [196 hoje, 9293 mês]
+11:33:13 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:33:13 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:33:30 | INFO | Amazon EU [B01JTTZYHG]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 66.59 € [141/900 hoje, 4162 mês]
+11:33:35 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (16/16 hoje)): Carhartt Shoreline Jacket - Casaco para mulher (1 unidade) (-37% / 39.13 EUR)
+11:33:40 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (16/16 hoje)): Playmobil My Life Centro de Treino de Futebol 72057 (1 unidade) (-39% / 5.85 EUR)
