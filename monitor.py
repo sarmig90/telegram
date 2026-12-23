@@ -2306,11 +2306,15 @@ def is_low_signal_search_query(query: str) -> bool:
         and not UNIT_OR_YEAR_RE.match(tok)
         and not tok.isdigit()
     ]
-    has_model_code = any(
+    has_alnum_model = any(
         any(ch.isdigit() for ch in tok) and any(ch.isalpha() for ch in tok) and len(tok) >= 3
         for tok in meaningful
     )
-    if has_model_code and len(meaningful) >= 1:
+    has_numeric_model = any(
+        tok.isdigit() and 4 <= len(tok) <= 6 and not (2015 <= int(tok) <= 2030)
+        for tok in tokens
+    )
+    if (has_alnum_model or has_numeric_model) and len(meaningful) >= 1:
         return False
     return len(meaningful) < 2
 
@@ -4782,6 +4786,23 @@ def is_non_retailer_host(host: str) -> bool:
     return is_deal_aggregator_host(h)
 
 
+PRICE_COMPARATOR_DOMAINS = (
+    "kuantokusta.pt",
+    "idealo.",
+    "precioreal.com",
+    "kelkoo.",
+    "twenga.",
+    "shopmania.",
+)
+
+
+def is_price_comparator_domain(url: str) -> bool:
+    if not _valid_http_url(url):
+        return False
+    host = urlparse(url).netloc.lower()
+    return any(dom in host for dom in PRICE_COMPARATOR_DOMAINS)
+
+
 def is_independent_retailer_domain(url: str) -> bool:
     if not _valid_http_url(url):
         return False
@@ -4805,7 +4826,10 @@ def is_amazon_deal_context(final_url: str, asin: str | None, post_text: str = ""
     return False
 
 
-def classify_evidence_domains(enriched: list[dict]) -> tuple[int, int, int]:
+def classify_evidence_domains(
+    enriched: list[dict],
+    exclude_comparators: bool = False,
+) -> tuple[int, int, int]:
     indep: set[str] = set()
     hist: set[str] = set()
     amz: set[str] = set()
@@ -4833,13 +4857,19 @@ def classify_evidence_domains(enriched: list[dict]) -> tuple[int, int, int]:
         elif is_amazon_domain(href):
             amz.add(dom)
         elif is_independent_retailer_domain(href):
+            if exclude_comparators and is_price_comparator_domain(href):
+                continue
             is_cat_e, pdp_e = _url_product_page_signals(href)
             if not is_cat_e and pdp_e > 0:
                 indep.add(dom)
     return len(indep), len(hist), len(amz)
 
 
-def count_relevant_independent_domains(enriched: list[dict], query: str) -> int:
+def count_relevant_independent_domains(
+    enriched: list[dict],
+    query: str,
+    exclude_comparators: bool = False,
+) -> int:
     clean_q = normalize_text(_clean_shopping_query(query))
     q_tokens = [
         tok
@@ -4847,7 +4877,7 @@ def count_relevant_independent_domains(enriched: list[dict], query: str) -> int:
         if len(tok) >= 3 and tok not in FP_STOPWORDS and tok not in ("preco", "portugal", "espanha")
     ]
     if not q_tokens:
-        indep, _, _ = classify_evidence_domains(enriched)
+        indep, _, _ = classify_evidence_domains(enriched, exclude_comparators=exclude_comparators)
         return indep
 
     code_tokens = {tok for tok in q_tokens if any(ch.isdigit() for ch in tok) and len(tok) >= 3}
@@ -4866,6 +4896,8 @@ def count_relevant_independent_domains(enriched: list[dict], query: str) -> int:
 
         href = str(r.get("href", ""))
         if not is_independent_retailer_domain(href):
+            continue
+        if exclude_comparators and is_price_comparator_domain(href):
             continue
         is_cat_r, pdp_r = _url_product_page_signals(href)
         if is_cat_r or pdp_r <= 0:
@@ -5596,6 +5628,7 @@ def _enrich_search_results(
     search_meta: dict | None = None,
     target_indep: int = 2,
     allow_tinyfetch: bool = False,
+    exclude_comparators_for_target: bool = False,
 ) -> tuple[list[dict], str, int, int]:
     enriched: list[dict] = []
     fetch_attempts = 0
@@ -5655,7 +5688,9 @@ def _enrich_search_results(
         )
 
     if allow_tinyfetch and enriched:
-        indep_now, _hist_now, _amz_now = classify_evidence_domains(enriched)
+        indep_now, _hist_now, _amz_now = classify_evidence_domains(
+            enriched, exclude_comparators=exclude_comparators_for_target
+        )
         if indep_now < target_indep:
             tf_candidates: list[tuple[int, int, str]] = []
             for idx, item in enumerate(enriched):
@@ -5925,6 +5960,7 @@ def run_web_search(
                     log.info("Pesquisa web [%s] '%s' -> 0 resultados%s", provider, query, usage_tag)
                     continue
 
+                excl_comp = bool(amz_deal and not is_amazon_brand)
                 prov_enriched, _prov_compact, priced_count, prov_jsonld_hits = _enrich_search_results(
                     http,
                     results,
@@ -5936,14 +5972,21 @@ def run_web_search(
                     search_meta=search_stats,
                     target_indep=target_indep,
                     allow_tinyfetch=True,
+                    exclude_comparators_for_target=excl_comp,
                 )
                 jsonld_hits += prov_jsonld_hits
                 enriched = _merge_enriched_results(enriched, prov_enriched, max_items=12)
                 indep_cnt, hist_cnt, amz_cnt = classify_evidence_domains(enriched)
-                rel_indep_cnt = count_relevant_independent_domains(enriched, primary_query)
+                stop_indep_cnt, _, _ = classify_evidence_domains(enriched, exclude_comparators=excl_comp)
+                rel_indep_cnt = count_relevant_independent_domains(
+                    enriched, primary_query, exclude_comparators=excl_comp
+                )
                 if base_query:
-                    rel_indep_cnt = max(rel_indep_cnt, count_relevant_independent_domains(enriched, base_query))
-                qual_indep = min(indep_cnt, rel_indep_cnt)
+                    rel_indep_cnt = max(
+                        rel_indep_cnt,
+                        count_relevant_independent_domains(enriched, base_query, exclude_comparators=excl_comp),
+                    )
+                qual_indep = min(stop_indep_cnt, rel_indep_cnt)
                 log.info(
                     "Pesquisa web [%s] '%s' -> %d resultados (%d com preço | acumulado: %d/%d lojas indep. relevantes)%s",
                     provider,
@@ -5961,16 +6004,24 @@ def run_web_search(
             if enough_evidence:
                 break
 
+    stop_indep_cnt = indep_cnt
     if enriched:
+        excl_comp = bool(amz_deal and not is_amazon_brand)
         header = f"Q1 [{', '.join(search_stats['sources'])}]: {search_stats['queries'][-1]}"
         compact = _format_compact_evidence(enriched, header)
         indep_cnt, hist_cnt, amz_cnt = classify_evidence_domains(enriched)
-        rel_indep_cnt = count_relevant_independent_domains(enriched, primary_query)
+        stop_indep_cnt, _, _ = classify_evidence_domains(enriched, exclude_comparators=excl_comp)
+        rel_indep_cnt = count_relevant_independent_domains(
+            enriched, primary_query, exclude_comparators=excl_comp
+        )
         if base_query:
-            rel_indep_cnt = max(rel_indep_cnt, count_relevant_independent_domains(enriched, base_query))
+            rel_indep_cnt = max(
+                rel_indep_cnt,
+                count_relevant_independent_domains(enriched, base_query, exclude_comparators=excl_comp),
+            )
 
     serp_state = provider_state.setdefault("serpapi", {"disabled": not bool(SERPAPI_API_KEY)})
-    if allow_serpapi and min(indep_cnt, rel_indep_cnt) < target_indep and primary_query and not serp_state.get("disabled"):
+    if allow_serpapi and min(stop_indep_cnt, rel_indep_cnt) < target_indep and primary_query and not serp_state.get("disabled"):
         serp_cap = int((cfg or {}).get("serpapi_daily_cap", 8))
         utc_day_start = get_utc_day_start_ts()
         serp_usage = (
@@ -9856,6 +9907,19 @@ def _url_product_page_signals(url: str) -> tuple[bool, int]:
     return False, pdp_strength
 
 
+def _alt_price_bounds(ref_price_eur: float, promo_eur: float = 0.0) -> tuple[float, float] | None:
+    anchor_hi = max(to_float(ref_price_eur, 0.0), to_float(promo_eur, 0.0))
+    pos = [p for p in (to_float(ref_price_eur, 0.0), to_float(promo_eur, 0.0)) if p > 0]
+    if not pos or anchor_hi <= 0:
+        return None
+    anchor_lo = min(pos)
+    if anchor_hi < 10.0:
+        return 1.0, max(30.0, round(anchor_hi * 4.0, 2))
+    low_b = max(3.5, round(anchor_lo * 0.30, 2))
+    high_b = max(round(anchor_hi * 2.5, 2), round(anchor_hi + 25.0, 2))
+    return low_b, high_b
+
+
 def _evaluate_alternative_candidates(
     http: httpx.Client,
     raw_results: list[dict],
@@ -9865,6 +9929,7 @@ def _evaluate_alternative_candidates(
     state: dict | None = None,
     cfg: dict | None = None,
     search_meta: dict | None = None,
+    promo_eur: float = 0.0,
 ) -> tuple[list[tuple], list[tuple]]:
     """Filtra resultados mantendo APENAS páginas de produto (nunca categorias/listagens)."""
     brand, all_tokens, distinctive_tokens = _extract_alt_product_tokens(product_name)
@@ -9930,7 +9995,8 @@ def _evaluate_alternative_candidates(
         )
 
         text_blob = f"{title} {body}"
-        has_text_price = bool(PRICE_RE.search(text_blob))
+        clean_price_blob = NON_PROMO_MONEY_RE.sub(" ", INLINE_UNIT_MONEY_RE.sub(" ", text_blob))
+        has_text_price = bool(PRICE_RE.search(clean_price_blob))
         page_price = r.get("page_price")
         if not page_price and not has_text_price and fetch_attempts < 3 and is_price_page_fetchable(url):
             fetch_attempts += 1
@@ -9943,19 +10009,22 @@ def _evaluate_alternative_candidates(
                 if 1.0 <= val < 50000:
                     nums.append(val)
         if not nums and has_text_price:
-            for m in PRICE_RE.findall(text_blob):
+            for m in PRICE_RE.findall(clean_price_blob):
                 val = round(to_float(m, -1.0), 2)
                 if 1.0 <= val < 50000:
                     nums.append(val)
 
         reg_prio = _url_region_priority(url)
         label = _format_store_label(url)
+        bounds = _alt_price_bounds(ref_price_eur, promo_eur)
         if nums:
             plausible = nums
-            if ref_price_eur >= 15.0:
-                filtered_nums = [n for n in nums if ref_price_eur * 0.20 <= n <= ref_price_eur * 2.2]
-                if filtered_nums:
-                    plausible = filtered_nums
+            if bounds is not None:
+                low_b, high_b = bounds
+                plausible = [n for n in nums if low_b <= n <= high_b]
+                if not plausible:
+                    # Reject wrong-category / extreme-outlier products (e.g. 370 EUR wetsuit for 15 EUR flip-flops)
+                    continue
             chosen_price = min(plausible)
             has_jsonld = 1 if page_price else 0
             # Sort key: PT > ES/Amazon.es > other EU > non-EU, then match/PDP/JSON-LD/price
@@ -9982,6 +10051,7 @@ def _evaluate_alternative_candidates(
                 search_meta=search_meta,
             )
             if tf_prices:
+                bounds = _alt_price_bounds(ref_price_eur, promo_eur)
                 remaining_unpriced: list[tuple] = []
                 for rp, neg_ms, neg_ps, lbl, u in unpriced_candidates:
                     tf_p = tf_prices.get(u) or tf_prices.get(unwrap_direct_store_url(u))
@@ -9993,10 +10063,11 @@ def _evaluate_alternative_candidates(
                         ]
                         if tf_nums:
                             plausible = tf_nums
-                            if ref_price_eur >= 15.0:
-                                f_nums = [n for n in tf_nums if ref_price_eur * 0.20 <= n <= ref_price_eur * 2.2]
-                                if f_nums:
-                                    plausible = f_nums
+                            if bounds is not None:
+                                low_b, high_b = bounds
+                                plausible = [n for n in tf_nums if low_b <= n <= high_b]
+                                if not plausible:
+                                    continue
                             priced_candidates.append((rp, neg_ms, neg_ps, -1, min(plausible), lbl, u))
                             continue
                     remaining_unpriced.append((rp, neg_ms, neg_ps, lbl, u))
@@ -10014,6 +10085,7 @@ def _verify_alternative_price(
     search_meta: dict | None,
     ref_price_eur: float = 0.0,
     product_name: str = "",
+    promo_eur: float = 0.0,
 ) -> dict:
     clean_q = sanitize_search_query(query)
     if not clean_q:
@@ -10116,6 +10188,7 @@ def _verify_alternative_price(
                 state=state,
                 cfg=cfg,
                 search_meta=search_meta,
+                promo_eur=promo_eur,
             )
             log.info(
                 "[Manual] Pesquisa alternativa [%s] '%s' -> %d resultado(s) (%d PDP com preço, %d PDP sem preço)%s",
@@ -10134,12 +10207,19 @@ def _verify_alternative_price(
         if any(c[0] == 0 for c in all_priced) or total_calls >= 2:
             break
 
+    bounds = _alt_price_bounds(ref_price_eur, promo_eur)
+
+    def _in_bounds(p_val) -> bool:
+        if p_val is None or bounds is None:
+            return True
+        return bounds[0] <= float(p_val) <= bounds[1]
+
     if all_priced:
         all_priced.sort()
         reg_p, _ms, _ps, _jl, price_val, label, url = all_priced[0]
         if reg_p > 0:
             loc_url, loc_price = _try_localize_pt_url(http, url, price_val)
-            if loc_url != url:
+            if loc_url != url and _in_bounds(loc_price):
                 url = loc_url
                 label = _format_store_label(loc_url)
                 price_val = loc_price
@@ -10154,7 +10234,7 @@ def _verify_alternative_price(
             if loc_url != url:
                 url = loc_url
                 label = _format_store_label(loc_url)
-                price_val = loc_price
+                price_val = loc_price if _in_bounds(loc_price) else None
         return {"price_eur": price_val, "store_label": label, "url": url}
 
     return {"price_eur": None, "store_label": "", "url": ""}
@@ -11042,6 +11122,7 @@ Responde APENAS com JSON válido:
                 continue
             seen_names.add(norm_alt)
 
+            alt_ref_eur = max(promo_eur, to_float(v.get("preco_mercado_habitual_eur"), 0.0))
             verified = _verify_alternative_price(
                 http=http,
                 query=alt_query,
@@ -11049,8 +11130,9 @@ Responde APENAS com JSON válido:
                 state=state,
                 cfg=cfg,
                 search_meta=search_meta,
-                ref_price_eur=0.0,
+                ref_price_eur=alt_ref_eur,
                 product_name=alt_prod,
+                promo_eur=promo_eur,
             )
             ver_price = verified.get("price_eur")
             if (
@@ -11076,6 +11158,7 @@ Responde APENAS com JSON válido:
     # 3. Deterministic safety net: if all LLMs failed or returned empty, still search & recommend an alternative
     if not other_brands and identified_item:
         cat_query = f"{identified_item} comprar"
+        alt_ref_eur = max(promo_eur, to_float(v.get("preco_mercado_habitual_eur"), 0.0))
         verified_fb = _verify_alternative_price(
             http=http,
             query=cat_query,
@@ -11083,8 +11166,9 @@ Responde APENAS com JSON válido:
             state=state,
             cfg=cfg,
             search_meta=search_meta,
-            ref_price_eur=0.0,
+            ref_price_eur=alt_ref_eur,
             product_name=f"Alternativa na categoria: {identified_item}",
+            promo_eur=promo_eur,
         )
         other_brands.append(
             {
