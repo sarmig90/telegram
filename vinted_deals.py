@@ -227,6 +227,8 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 - Proporção visivelmente curta/quadrada ou exageradamente larga.
 
 2. PEÇA DE SENHORA MAL CATEGORIZADA (MARCAR is_womens_item = true)
+- Camisas (qualquer marca): verifica SEMPRE o sentido do abotoamento na fotografia frontal (confirmando que a foto não está espelhada) — se a carcela do lado esquerdo da imagem se sobrepuser à do lado direito (lado direito sobre lado esquerdo em quem veste), é abotoamento FEMININO -> MARCAR is_womens_item = true e REJEITAR.
+- Massimo Dutti de senhora: etiqueta de gola em tecido claro/cru/branco com letras pretas OU aba de tamanho com "MEX G" / "MEX 30" (a linha masculina da Massimo Dutti usa etiquetas escuras azul-marinho/pretas e equivalência "MEX 40" / "185/104A" no tamanho L) -> MARCAR is_womens_item = true e REJEITAR.
 - Uniqlo de senhora: código na etiqueta de composição iniciado por "2" (ex.: 251-, 241-) OU etiqueta de gola em tira preta horizontal larga com pequena aba de tamanho pendurada por baixo. (Malhas Uniqlo de homem usam códigos iniciados por "3", ex.: 351-, e etiqueta quadrada compacta).
 - Qualquer marca: decote redondo aberto com canelado fino, ombros estreitos face ao cabide, mangas muito estreitas, corpo acinturado ou curto.
 
@@ -2022,6 +2024,10 @@ UNCONFIRMED_MATERIALS = (
     "", "não legível", "não visível", "nao legivel", "nao visivel",
     "desconhecido", "n/a", "null", "none", "-",
 )
+MASSIMO_WOMENS_LABEL_PATTERN = re.compile(
+    r"\bmex\s*(?:g|30)\b",
+    re.IGNORECASE,
+)
 
 
 def _to_int(value: Any) -> int | None:
@@ -3117,6 +3123,9 @@ def apply_audit_gates(
         reasons.append("polo (lista negra)")
     if is_womens is True:
         reasons.append("peça de senhora mal categorizada")
+    if ("massimo dutti" in brand_l) and raw_label and MASSIMO_WOMENS_LABEL_PATTERN.search(raw_label):
+        audit["is_womens_item"] = True
+        reasons.append(f"etiqueta Massimo Dutti de senhora ({raw_label!r}; homem L usa MEX 40 / 185/104A)")
     if is_short_sleeve_shirt is True or (is_shirt and SHORT_SLEEVE_PATTERN.search(title_l)):
         reasons.append("camisa de manga curta")
     if collar_eu is not None and collar_eu not in (41, 42):
