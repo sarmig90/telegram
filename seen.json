@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183617",
     "chollometro/90939",
     "bilbiamtengarsada/290023",
     "bilbiamtengarsada/290024",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184253",
     "descontosAinanas/184254",
     "descontosAinanas/184255",
-    "chollometro/91054"
+    "chollometro/91054",
+    "bilbiamtengarsada/290902"
   ],
   "alerted_items": {
     "url:portugalgeek.com/9EOOVv": {
@@ -4316,6 +4316,10 @@
     "asin:B0GCLPVBQQ": {
       "ts": 1798027578,
       "price": 20.32
+    },
+    "asin:B0B58XZ8SY": {
+      "ts": 1798027890,
+      "price": 43.47
     }
   },
   "evaluated_fingerprints": [
@@ -12708,6 +12712,27 @@
       "ts": 1798027578.4321725,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184255"
+    },
+    {
+      "tokens": [
+        "casio",
+        "sa-50",
+        "teclado",
+        "musical",
+        "portatil",
+        "32",
+        "miniteclas"
+      ],
+      "codes": [
+        "sa-50"
+      ],
+      "strong_codes": [
+        "sa-50"
+      ],
+      "price": 43.47,
+      "ts": 1798027890.6224444,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290902"
     }
   ],
   "pending_verify": {},
@@ -14974,7 +14999,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 215
+      "2026-12-23": 216
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15004,7 +15029,7 @@
       "2026-12-20": 196,
       "2026-12-21": 131,
       "2026-12-22": 123,
-      "2026-12-23": 11
+      "2026-12-23": 13
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -15017,7 +15042,7 @@
       "2026-12-20": 526,
       "2026-12-21": 392,
       "2026-12-22": 436,
-      "2026-12-23": 152
+      "2026-12-23": 157
     },
     "vinted": {
       "2026-12-13": 6,
@@ -15030,13 +15055,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/8PBlQm": [
-      {
-        "ts": 1797757904,
-        "p": 27.7,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/DDvCiS": [
       {
         "ts": 1797757926,
@@ -25796,24 +25814,18 @@
         "p": 20.32,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0B58XZ8SY": [
+      {
+        "ts": 1798027890,
+        "p": 43.47,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798024643,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290880",
-      "produto": "Ufesa Radiance Pro 2400 W (Secador de cabelo profissional)",
-      "promo": 28.45,
-      "market": 31.0,
-      "disc": 8,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 28,45€ é apenas ligeiramente inferior ao valor praticado por outros retalhistas (cerca de 30,89€), representando um desconto real de ape…",
-      "url": "https://www.amazon.es/dp/B0FH6ZXR3N"
-    },
     {
       "ts": 1798024671,
       "channel": "Dezcontos.pt",
@@ -25995,6 +26007,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O produto pertence a uma marca genérica/desconhecida e apenas foi encontrado 1 retalhista independente com preço de referência (22,99 €), resultando num descon…",
       "url": "https://www.amazon.es/dp/B0GCLPVBQQ"
+    },
+    {
+      "ts": 1798027908,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290902",
+      "produto": "Casio SA-50 Teclado musical portátil 32 miniteclas (1 unidade)",
+      "promo": 43.47,
+      "market": 46.94,
+      "disc": 7,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 43,47€ na Amazon.es fica ligeiramente abaixo do mercado habitual (cerca de 46,55€), traduzindo-se num desconto real de apenas 7%, insufi…",
+      "url": "https://www.amazon.es/dp/B0B58XZ8SY"
     }
   ],
   "stage1_usage": {
@@ -26099,7 +26124,8 @@
       1798026701.8039503,
       1798026948.856199,
       1798026973.2869449,
-      1798027578.4321222
+      1798027578.4321222,
+      1798027890.6224031
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -26110,7 +26136,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798027567,
+      "ts": 1798027854,
       "reason": "erro 432"
     },
     "google_shopping": {
@@ -26167,8 +26193,8 @@
         "super_published": 26
       },
       "2026-12-23": {
-        "seen": 101,
-        "evaluated": 80,
+        "seen": 102,
+        "evaluated": 81,
         "published": 32,
         "super_published": 18
       }
@@ -26383,12 +26409,12 @@
       "e2_rejected": 23,
       "e2_batches": 45,
       "e2_batches_vision": 29,
-      "rej_low_disc": 41,
+      "rej_low_disc": 42,
       "rej_no_sources": 37,
       "rej_low_qual": 1,
       "rej_dup": 62,
       "rej_local": 10,
-      "amz_eu_checked": 25,
+      "amz_eu_checked": 26,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
           "429": 2
