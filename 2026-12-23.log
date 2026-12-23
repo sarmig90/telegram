@@ -5350,3 +5350,35 @@
 23:15:48 | INFO | [Descontos AINANAS] Sem novas publicações.
 23:15:49 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 23:15:49 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-23 23:20:45 WET (#51462345819) =====
+23:20:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:20:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291041 (ASIN=B0FP2QQLKH, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+23:20:50 | INFO | Pesquisa web [tinysearch] 'John Carpenter's Toxic Commando Jogo para PlayStation 5 edição standard preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [513 hoje, 9610 mês]
+23:20:50 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+23:20:50 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+23:21:01 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [288/900 hoje, 4309 mês]
+23:21:01 | INFO | Pesquisa web [ddgs] 'John Carpenter's Toxic Commando Jogo para PlayStation 5 edição standard preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 4/2 lojas indep. relevantes) [77 hoje, 1458 mês]
+23:21:06 | INFO | Justificação reconciliada em Python (desconto no texto (46%) difere do cabeçalho (24%)): Focus Entertainment / Saber Interactive, John Carpenter's T…
+23:21:06 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.14 EUR vs mediana 19.98 EUR, -24%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+23:21:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291042 (ASIN=B0GGKDNNSY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+23:21:08 | INFO | Pesquisa web [tinysearch] 'JACK JONES Casaco de pele sintética para homem preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [514 hoje, 9611 mês]
+23:21:16 | INFO | Justificação reconciliada em Python (desconto no texto (50%) difere do cabeçalho (48%)): JACK & JONES | Casaco de pele sintética para homem
+23:21:16 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (32.52 EUR vs mediana 62.93 EUR, -48%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+23:21:17 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:21:17 | INFO | [PortugalGeek] Sem novas publicações.
+23:21:17 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:21:17 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:21:17 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:21:17 | INFO | [Chollometro] Sem novas publicações.
+23:21:20 | INFO | Pesquisa reviews [tinysearch] 'Focus Entertainment / Saber Interactive, John Carpenter's Toxic review pros cons problemas' -> 10 resultado(s) [515 hoje, 9612 mês]
+23:21:24 | INFO | Pesquisa reviews [tinysearch] 'JACK & JONES | Casaco de pele sintética review pros cons problemas' -> 8 resultado(s) [516 hoje, 9613 mês]
+23:21:24 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+23:21:24 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+23:21:24 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:21:24 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:21:24 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+23:21:24 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1035. The request's expected output tokens exceed the enforc…
+23:21:24 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+23:21:33 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): John Carpenter's Toxic Commando | Jogo para PlayStation 5, edição standard — Não existem preços de retalhistas independentes válidos para calcular desconto real; a referência de 30,49 EUR é PVPR da Amazon e não pode ser usada.
+23:21:38 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (11/200 hoje)): JACK & JONES | Casaco de pele sintética para homem (-42% / 23.43 EUR)
