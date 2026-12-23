@@ -2373,3 +2373,32 @@
 11:46:53 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
 11:46:53 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 11:47:29 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Michael Kors LG Satchel Mala de mão para mulher (1 unidade) — Apesar de a imagem indicar uma média de 267,75€ na Amazon, a evidência de pesquisa não apresenta pelo menos 2 retalhistas independentes com a variante/modelo exatamente equivalente para validar o preço de mercado de forma cética.
+
+===== RUN 2026-12-23 11:50:58 WET (#51325113203) =====
+11:50:58 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:50:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290896 (ASIN=B0CZCKSXDD, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:51:18 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [148/900 hoje, 4169 mês]
+11:51:18 | INFO | Pesquisa web [tinysearch] 'adidas Bball 3s Cap New Logo Boné de basebol para preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [208 hoje, 9305 mês]
+11:51:21 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.18 EUR vs mediana 14.71 EUR, -24%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:51:22 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:51:22 | INFO | [PortugalGeek] Sem novas publicações.
+11:51:22 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:51:23 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0D15SNTMD): descontosAinanas/184247
+11:51:24 | INFO | [Descontos AINANAS] Ignorado (duplicado entre canais — já avaliado em Descontos AINANAS / descontosAinanas/184158): descontosAinanas/184248
+11:51:24 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184249 (ASIN=B0F6355KB3, modelo=gemini-3.5-flash-lite)...
+11:51:33 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [149/900 hoje, 4170 mês]
+11:51:33 | INFO | Pesquisa web [tinysearch] 'Sapatilhas Puma Caven III OG unissexo preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [209 hoje, 9306 mês]
+11:51:41 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (27.04 EUR vs mediana 69.0 EUR, -61%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:51:42 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:51:42 | INFO | [Chollometro] Sem novas publicações.
+11:51:45 | INFO | Pesquisa reviews [tinysearch] 'adidas Bball 3s Cap New Logo | Boné review pros cons problemas' -> 10 resultado(s) [210 hoje, 9307 mês]
+11:51:48 | INFO | Pesquisa reviews [tinysearch] 'Sapatilhas Puma Caven III OG unissexo review pros cons problemas' -> 10 resultado(s) [211 hoje, 9308 mês]
+11:51:48 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:51:48 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+11:51:48 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:51:51 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:51:51 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:51:53 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:51:53 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+11:51:56 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (9/95 hoje)): adidas Bball 3s Cap New Logo | Boné de basebol para homem (1 unidade) (-24% / 3.53 EUR)
+11:51:58 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (9/95 hoje)): Sapatilhas Puma Caven III OG unissexo (1 unidade) (-57% / 35.45 EUR)
