@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289941",
     "bilbiamtengarsada/289942",
     "portugalgeek/306301",
     "portugalgeek/306302",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184183",
     "descontosAinanas/184184",
     "descontosAinanas/184185",
-    "chollometro/91044"
+    "chollometro/91044",
+    "descontosAinanas/184186"
   ],
   "alerted_items": {
     "asin:B0H3C1N5TN": {
@@ -4325,6 +4325,10 @@
     "asin:B0FB46CNYC": {
       "ts": 1798013146,
       "price": 350.7
+    },
+    "asin:B0FDL5Q1WN": {
+      "ts": 1798013461,
+      "price": 29.58
     }
   },
   "evaluated_fingerprints": [
@@ -13058,12 +13062,31 @@
       "ts": 1798013146.531435,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184185"
+    },
+    {
+      "tokens": [
+        "calcas",
+        "tommy",
+        "hilfiger",
+        "dover",
+        "corte",
+        "direito",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 29.58,
+      "ts": 1798013461.3796213,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184186"
     }
   ],
   "pending_verify": {},
   "verifier_usage": {
     "gemini-3.6-flash": [],
-    "gemini-4-hydrogen": [],
+    "gemini-4-hydrogen": [
+      1798013469.8753667
+    ],
     "gemini-3.5-flash-lite": [],
     "gemini-3-flash-preview": [],
     "gemini-3.8-flash": [],
@@ -15047,7 +15070,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 40
+      "2026-12-23": 42
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15102,13 +15125,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/2LVrmk": [
-      {
-        "ts": 1797721167,
-        "p": 96.56,
-        "ch": "PortugalGeek"
-      }
-    ],
     "asin:B0CB1S6THP": [
       {
         "ts": 1797721284,
@@ -25868,24 +25884,18 @@
         "p": 350.7,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FDL5Q1WN": [
+      {
+        "ts": 1798013461,
+        "p": 29.58,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797984114,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290799",
-      "produto": "Lionelo Sammy, correpassos para crianças, 1 unidade",
-      "promo": 28.36,
-      "market": 40.65,
-      "disc": 30,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Não foram encontradas fontes externas independentes para validar o preço de mercado, pelo que a confiança na oferta é baixa. O desconto anunciado baseia-se ape…",
-      "url": "https://www.amazon.es/dp/B0CHFMSDTG"
-    },
     {
       "ts": 1797984375,
       "channel": "Dezcontos.pt",
@@ -26067,11 +26077,25 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O desconto anunciado é de 22%, mas a falta de pelo menos duas fontes independentes na evidência para este modelo exato impede a validação rigorosa do preço de…",
       "url": "https://www.amazon.es/dp/B0FB46CNYC"
+    },
+    {
+      "ts": 1798013476,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184186",
+      "produto": "Tommy Hilfiger Calças de ganga Dover de corte direito para homem (1 unidade)",
+      "promo": 29.58,
+      "market": 84.95,
+      "disc": 65,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Embora o preço de 29,58 EUR seja atrativo face aos 84,95 EUR na Zalando.pt, a evidência apresenta apenas 1 retalhista independente para o modelo exato sem hist…",
+      "url": "https://www.amazon.es/dp/B0FDL5Q1WN"
     }
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
-      1798013146.531394
+      1798013146.531394,
+      1798013461.3795815
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -26181,8 +26205,8 @@
         "super_published": 4
       },
       "2026-12-23": {
-        "seen": 14,
-        "evaluated": 8,
+        "seen": 15,
+        "evaluated": 9,
         "published": 2,
         "super_published": 2
       }
@@ -26339,13 +26363,13 @@
       }
     },
     "2026-12-23": {
-      "e1_candidates": 13,
-      "e2_audited": 13,
+      "e1_candidates": 14,
+      "e2_audited": 14,
       "e2_approved": 9,
-      "e2_rejected": 4,
-      "e2_batches": 8,
+      "e2_rejected": 5,
+      "e2_batches": 9,
       "rej_low_disc": 7,
-      "rej_no_sources": 7,
+      "rej_no_sources": 8,
       "rej_low_qual": 1,
       "rej_dup": 9,
       "rej_local": 3,
@@ -26356,8 +26380,12 @@
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 3
+        },
+        "gemini-helium": {
+          "5xx": 1
         }
-      }
+      },
+      "e2_batches_vision": 1
     }
   }
 }
