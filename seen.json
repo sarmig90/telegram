@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290059",
-    "bilbiamtengarsada/290060",
     "bilbiamtengarsada/290061",
     "bilbiamtengarsada/290062",
     "bilbiamtengarsada/290063",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184339",
     "chollometro/91068",
     "bilbiamtengarsada/291014",
-    "bilbiamtengarsada/291015"
+    "bilbiamtengarsada/291015",
+    "bilbiamtengarsada/291016",
+    "bilbiamtengarsada/291017"
   ],
   "alerted_items": {
     "asin:B0FWP4LTCX": {
@@ -3959,6 +3959,14 @@
     "asin:B0HH4LBPC1": {
       "ts": 1798054295,
       "price": 30.99
+    },
+    "asin:B0GMY118XN": {
+      "ts": 1798054557,
+      "price": 60.98
+    },
+    "asin:B07FMM2W12": {
+      "ts": 1798054577,
+      "price": 27.44
     }
   },
   "evaluated_fingerprints": [
@@ -10770,6 +10778,58 @@
       "ts": 1798054295.0035048,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291015"
+    },
+    {
+      "tokens": [
+        "philips",
+        "sonicare",
+        "serie",
+        "4100",
+        "hx4046/52",
+        "escova",
+        "dentes",
+        "eletrica",
+        "sonica",
+        "sensor",
+        "pressao"
+      ],
+      "codes": [
+        "4100",
+        "hx4046/52"
+      ],
+      "strong_codes": [
+        "4100",
+        "hx4046/52"
+      ],
+      "price": 60.98,
+      "ts": 1798054557.3917818,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291016"
+    },
+    {
+      "tokens": [
+        "philips",
+        "avent",
+        "scd503/26",
+        "vigilabebes",
+        "audio",
+        "dect",
+        "comunicacao",
+        "bidirecional",
+        "alcance",
+        "330"
+      ],
+      "codes": [
+        "scd503/26",
+        "330"
+      ],
+      "strong_codes": [
+        "scd503/26"
+      ],
+      "price": 27.44,
+      "ts": 1798054577.2240453,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291017"
     }
   ],
   "pending_verify": {},
@@ -10855,7 +10915,8 @@
       1798052806.7167015,
       1798053671.0994244,
       1798053965.484277,
-      1798054304.2998548
+      1798054304.2998548,
+      1798054581.5573792
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -13141,7 +13202,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 430
+      "2026-12-23": 433
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13184,7 +13245,7 @@
       "2026-12-20": 526,
       "2026-12-21": 392,
       "2026-12-22": 436,
-      "2026-12-23": 256
+      "2026-12-23": 259
     },
     "vinted": {
       "2026-12-13": 6,
@@ -13197,20 +13258,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FGK2ZH18": [
-      {
-        "ts": 1797763744,
-        "p": 35.16,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0D9PSSF9P": [
-      {
-        "ts": 1797763956,
-        "p": 9.95,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FRK1JYGL": [
       {
         "ts": 1797764147,
@@ -23975,37 +24022,25 @@
         "p": 30.99,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GMY118XN": [
+      {
+        "ts": 1798054557,
+        "p": 60.98,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B07FMM2W12": [
+      {
+        "ts": 1798054577,
+        "p": 27.44,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798051276,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291002",
-      "produto": "Canon i-SENSYS MF842Cdw | Impressora laser multifunções a cores (1 un.)",
-      "promo": 1047.01,
-      "market": 1143.07,
-      "disc": 8,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 1047,01 € representa um desconto de cerca de 7% face aos retalhistas de mercado, não atingindo os critérios de imperdibilidade estabelec…",
-      "url": "https://www.amazon.es/dp/B0D63CH5WH"
-    },
-    {
-      "ts": 1798051598,
-      "channel": "Chollometro",
-      "post_id": "chollometro/91067",
-      "produto": "Revell Maqueta VW Beetle 1968 1:32 (Ref. 07681)",
-      "promo": 10.29,
-      "market": 14.5,
-      "disc": 29,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço de 10,29 € está abaixo do preço mais baixo encontrado em retalhistas independentes (12,99 €), representando um desconto real de 25% face à mediana de m…",
-      "url": "https://www.amazon.es/dp/B01D4QGBBI"
-    },
     {
       "ts": 1798051868,
       "channel": "Dezcontos.pt",
@@ -24174,6 +24209,32 @@
       "stage": "2.ª auditoria",
       "reason": "A evidência de mercado independente mostra um preço de 31,57 EUR, o que implica um desconto real de apenas 2% face ao preço promocional de 30,99 EUR, não cumpr…",
       "url": "https://www.amazon.es/dp/B0HH4LBPC1"
+    },
+    {
+      "ts": 1798054577,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291017",
+      "produto": "Philips Avent SCD503/26 Vigilabebés de áudio DECT (1 unidade)",
+      "promo": 27.44,
+      "market": 80.66,
+      "disc": 66,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 27,44€ na Amazon.es apresenta um desconto substancial face ao mercado nacional, embora exista apenas uma fonte externa independente vali…",
+      "url": "https://www.amazon.es/dp/B07FMM2W12"
+    },
+    {
+      "ts": 1798054582,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291016",
+      "produto": "Philips Sonicare Série 4100 HX4046/52 (1 unidade)",
+      "promo": 40.51,
+      "market": 55.12,
+      "disc": 27,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 40.51 € está abaixo da mediana de mercado (55.12 €) e representa um desconto real de 42% face à mediana, validando a oportunidade apesar…",
+      "url": "https://www.amazon.de/dp/B0GMY118XN"
     }
   ],
   "stage1_usage": {
@@ -24407,7 +24468,9 @@
       1798053664.9440074,
       1798053956.725799,
       1798054267.1630561,
-      1798054295.0034666
+      1798054295.0034666,
+      1798054557.391744,
+      1798054577.2240045
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -24418,7 +24481,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798054273,
+      "ts": 1798054566,
       "reason": "erro 432"
     }
   },
@@ -24471,8 +24534,8 @@
         "super_published": 26
       },
       "2026-12-23": {
-        "seen": 214,
-        "evaluated": 177,
+        "seen": 216,
+        "evaluated": 179,
         "published": 60,
         "super_published": 36
       }
@@ -24681,19 +24744,19 @@
       }
     },
     "2026-12-23": {
-      "e1_candidates": 133,
-      "e2_audited": 133,
+      "e1_candidates": 134,
+      "e2_audited": 134,
       "e2_approved": 83,
-      "e2_rejected": 50,
-      "e2_batches": 90,
+      "e2_rejected": 51,
+      "e2_batches": 91,
       "e2_batches_vision": 35,
-      "rej_low_disc": 83,
-      "rej_no_sources": 88,
+      "rej_low_disc": 84,
+      "rej_no_sources": 89,
       "rej_low_qual": 1,
       "rej_dup": 130,
       "rej_local": 22,
-      "amz_eu_checked": 39,
-      "amz_eu_cheaper": 1,
+      "amz_eu_checked": 40,
+      "amz_eu_cheaper": 2,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
           "429": 2
@@ -24724,7 +24787,8 @@
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
           "5xx": 1
         }
-      }
+      },
+      "amz_eu_rescued": 1
     }
   }
 }
