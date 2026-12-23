@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290078",
     "bilbiamtengarsada/290079",
     "portugalgeek/306421",
     "descontosAinanas/183691",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291029",
     "bilbiamtengarsada/291030",
     "bilbiamtengarsada/291031",
-    "chollometro/91071"
+    "chollometro/91071",
+    "descontosAinanas/184345"
   ],
   "alerted_items": {
     "asin:B0D4DVL4GD": {
@@ -3715,6 +3715,10 @@
     "asin:B0CYPMGCDM": {
       "ts": 1798060002,
       "price": 17.99
+    },
+    "asin:B0742BDR1H": {
+      "ts": 1798060254,
+      "price": 9.32
     }
   },
   "evaluated_fingerprints": [
@@ -9726,6 +9730,27 @@
       "ts": 1798060002.787654,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291031"
+    },
+    {
+      "tokens": [
+        "champo",
+        "cabelo",
+        "pintado",
+        "valquer",
+        "sulfatos",
+        "400ml",
+        "ajuda",
+        "preservar",
+        "cor"
+      ],
+      "codes": [
+        "400ml"
+      ],
+      "strong_codes": [],
+      "price": 9.32,
+      "ts": 1798060254.3819933,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184345"
     }
   ],
   "pending_verify": {},
@@ -11746,7 +11771,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 455
+      "2026-12-23": 456
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11802,32 +11827,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B08LZPL6RD": [
-      {
-        "ts": 1797706565,
-        "p": 11.04,
-        "ch": "Dezcontos.pt"
-      },
-      {
-        "ts": 1797765101,
-        "p": 12.83,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B002MUBVA4": [
-      {
-        "ts": 1797765354,
-        "p": 8.87,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B096KP6K7W": [
-      {
-        "ts": 1797765367,
-        "p": 40.36,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FGQ513HB": [
       {
         "ts": 1797765389,
@@ -22587,24 +22586,18 @@
         "p": 17.99,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0742BDR1H": [
+      {
+        "ts": 1798060254,
+        "p": 9.32,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798054267,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291014",
-      "produto": "XIFRIKA Cachecol de inverno macio para mulher com franjas (1 unidade)",
-      "promo": 12.19,
-      "market": 20.28,
-      "disc": 40,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado face ao preço habitual visível, a marca XIFRIKA não dispõe de preços suficientes em retalhistas independentes externos para garant…",
-      "url": "https://www.amazon.es/dp/B0DHH7LKNS"
-    },
     {
       "ts": 1798054305,
       "channel": "Dezcontos.pt",
@@ -22786,6 +22779,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 17,99€ representa um desconto considerável face ao valor habitual de mercado nas lojas especializadas, que ronda os 26,95€. [Bloqueado P…",
       "url": "https://www.amazon.es/dp/B0CYPMGCDM"
+    },
+    {
+      "ts": 1798060254,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184345",
+      "produto": "Valquer Champô Color & Shine Sem Sulfatos 400ml",
+      "promo": 9.32,
+      "market": 18.0,
+      "disc": 48,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 9,32€ apresenta um desconto real de cerca de 48% face ao valor praticado no retalho especializado para o mesmo volume. [Bloqueado Python…",
+      "url": "https://www.amazon.es/dp/B0742BDR1H"
     }
   ],
   "stage1_usage": {
@@ -23033,7 +23039,8 @@
       1798055824.7060308,
       1798059960.9334917,
       1798059986.8002431,
-      1798060002.7876143
+      1798060002.7876143,
+      1798060254.3819463
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -23146,8 +23153,8 @@
         "super_published": 4
       },
       "2026-12-23": {
-        "seen": 170,
-        "evaluated": 72,
+        "seen": 171,
+        "evaluated": 73,
         "published": 21,
         "super_published": 10
       }
@@ -23314,7 +23321,7 @@
       "e2_batches": 93,
       "e2_batches_vision": 35,
       "rej_low_disc": 89,
-      "rej_no_sources": 95,
+      "rej_no_sources": 96,
       "rej_low_qual": 1,
       "rej_dup": 138,
       "rej_local": 24,
