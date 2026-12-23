@@ -2980,3 +2980,29 @@
 14:16:04 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DQWTBB6M): descontosAinanas/184267
 14:16:04 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:16:04 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-23 14:20:46 WET (#51354519680) =====
+14:20:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:20:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290936 (ASIN=B0FK1V58NV, modelo=gemini-3.5-flash-lite)...
+14:20:54 | INFO | Pesquisa web [tinysearch] 'Masters of the Universe Teela Figura de ação do filme preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [263 hoje, 9360 mês]
+14:20:59 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.11 EUR vs mediana 12.99 EUR, -45%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:21:00 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:21:00 | INFO | [PortugalGeek] Sem novas publicações.
+14:21:00 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:21:01 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184268 (ASIN=B0HMK5RGPZ, modelo=gemini-3.5-flash-lite)...
+14:21:04 | INFO | Pesquisa web [tinysearch] 'Robot aspirador e esfregona Lefant M210 Omni com 20000Pa rolo preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [264 hoje, 9361 mês]
+14:21:04 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+14:21:04 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:21:07 | WARNING | Erro na pesquisa ddgs (Robot aspirador e esfregona Lefant M210 Omni com 20000Pa rolo preço Portugal Espanha): No results found.
+14:21:15 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Robot aspirador e esfregona Lefant M210 Omni — Existe apenas uma fonte de mercado independente verificada na evidência (274,44€), impedindo a classificação de alta confiança.
+14:21:17 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:21:17 | INFO | [Chollometro] Sem novas publicações.
+14:21:20 | INFO | Pesquisa reviews [tinysearch] 'Mattel Masters of the Universe Figura de Ação review pros cons problemas' -> 10 resultado(s) [265 hoje, 9362 mês]
+14:21:20 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:21:20 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+14:21:20 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+14:21:21 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+14:21:21 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+14:22:06 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+14:22:06 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+14:22:09 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (19/95 hoje)): Mattel Masters of the Universe Figura de Ação Teela (Filme 2026), 1 unidade (-45% / 5.88 EUR)
