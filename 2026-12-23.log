@@ -3487,3 +3487,35 @@
 16:01:16 | INFO | [Descontos AINANAS] Sem novas publicações.
 16:01:17 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 16:01:17 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-23 16:05:39 WET (#51376926422) =====
+16:05:39 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:05:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290965 (ASIN=B0HGBKNYBL, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:05:42 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://insidebox.pt/products/adidas-essencial-tee-branco -> https://insidebox.pt/products/adidas-essencial-tee-branco
+16:05:42 | INFO | Pesquisa web [tinysearch] 'adidas Essentials Linear Pack de 2 t-shirts desportivas para homem preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [318 hoje, 9415 mês]
+16:05:45 | INFO | Pesquisa web [tinysearch] 'adidas Essentials Linear de 2 t-shirts desportivas para preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [319 hoje, 9416 mês]
+16:05:49 | WARNING | API Gemini indisponível (503 em 3.5s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+16:06:05 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (13.0 EUR vs mediana 30.0 EUR, -57%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:06:06 | INFO | [Dezcontos.pt] Ignorado (cooldown alerta asin:B0F4KMLDGG): bilbiamtengarsada/290966
+16:06:07 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:06:07 | INFO | [PortugalGeek] Sem novas publicações.
+16:06:10 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+16:06:11 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184296 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+16:06:17 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [201/900 hoje, 4222 mês]
+16:06:17 | INFO | Pesquisa web [tinysearch] '46 ofertas escolhidas a dedo com descontos até preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [320 hoje, 9417 mês]
+16:06:17 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+16:06:17 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+16:06:19 | INFO | Pesquisa web [ddgs] '46 ofertas escolhidas a dedo com descontos até preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [31 hoje, 1412 mês]
+16:06:23 | WARNING | Erro na pesquisa ddgs (46 ofertas escolhidas a dedo preço): No results found.
+16:06:33 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Lista agregada de 46 ofertas diversas (várias marcas e modelos) — A publicação refere-se a uma lista agregada de 46 ofertas distintas e não a um produto específico, tornando impossível a validação rigorosa de preço e cálculo de desconto.
+16:06:34 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:06:34 | INFO | [Chollometro] Sem novas publicações.
+16:06:37 | INFO | Pesquisa reviews [tinysearch] 'adidas Essentials Linear, Pack de 2 t-shirts desportivas review pros cons problemas' -> 9 resultado(s) [321 hoje, 9418 mês]
+16:06:37 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+16:06:37 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+16:06:37 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:06:37 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:06:37 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+16:06:38 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (57%)): adidas Essentials Linear, Pack de 2 t-shirts desportivas pa…
+16:06:43 | WARNING | Erro em sendPhoto ([Errno 104] Connection reset by peer) — a recuar para sendMessage.
+16:06:44 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (25/95 hoje)): adidas Essentials Linear, Pack de 2 t-shirts desportivas para homem, Tamanho XL (-57% / 17.0 EUR)
