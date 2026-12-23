@@ -4269,3 +4269,33 @@
 18:51:41 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Playmobil Action Heroes Moto de Bombeiros (Ref. 71466), conjunto de 21 peças — O preço promocional de 7,92€ fica abaixo dos valores praticados no mercado nacional, representando um desconto real de 35% face ao retalho concorrente. [Bloqueado Python: mediana real 10.95 EUR -> -28%]
 18:51:42 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:51:42 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-23 18:55:42 WET (#51412376161) =====
+18:55:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:55:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291005 (ASIN=B0GW9N2LP3, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:56:00 | INFO | TinyFetch: 1/3 URL(s) lidos -> 1 preço(s) extraído(s) [249/900 hoje, 4270 mês]
+18:56:00 | INFO | Pesquisa web [tinysearch] 'Lenovo Yoga Pen 2 Caneta digital recarregável com 8192 níveis preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [407 hoje, 9504 mês]
+18:56:00 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:56:00 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:56:03 | INFO | Pesquisa web [ddgs] 'Lenovo Yoga Pen 2 Caneta digital recarregável com 8192 níveis preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [51 hoje, 1432 mês]
+18:56:11 | INFO | TinyFetch: 2/3 URL(s) lidos -> 0 preço(s) extraído(s) [251/900 hoje, 4272 mês]
+18:56:11 | INFO | Pesquisa web [ddgs] 'Lenovo Yoga Pen 2 Caneta preço' -> 5 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [52 hoje, 1433 mês]
+18:56:11 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+18:56:14 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Lenovo Yoga Pen 2 com estojo (1 unidade) — O preço de 32,46 € representa um desconto de cerca de 19% face ao preço oficial da Lenovo (39,90 €), ficando abaixo da média recente de 43,05 € mas sem atingir o limiar de imperdibilidade. [Bloqueado Python: mediana real 42.40 EUR -> -23%]
+18:56:15 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291006 (ASIN=B0GWKB9839, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:56:19 | INFO | Pesquisa web [tinysearch] 'Karactermania Rua Sésamo Bolsa de cintura azul do Monstro das preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [408 hoje, 9505 mês]
+18:56:27 | INFO | Justificação reconciliada em Python (desconto no texto (70%) difere do cabeçalho (25%)): Karactermania Rua Sésamo | Bolsa de cintura azul do Monstro…
+18:56:27 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.93 EUR vs mediana 7.92 EUR, -25%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:56:28 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:56:28 | INFO | [PortugalGeek] Sem novas publicações.
+18:56:32 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:56:32 | INFO | [Descontos AINANAS] Sem novas publicações.
+18:56:33 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:56:33 | INFO | [Chollometro] Sem novas publicações.
+18:56:36 | INFO | Pesquisa reviews [tinysearch] 'Karactermania Rua Sésamo | Bolsa de cintura azul review pros cons problemas' -> 9 resultado(s) [409 hoje, 9506 mês]
+18:56:36 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:56:36 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+18:56:36 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:56:36 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:56:36 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+18:56:38 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Karactermania Rua Sésamo | Bolsa de cintura azul do Monstro das Bolachas, 1 unidade — A mediana de mercado validada é 9.90 EUR, o que implica um desconto real de ~40%. No entanto, a confiança é baixa devido à ambiguidade nas dimensões entre a oferta (5x14cm) e a fonte independente mais relevante (megapc.pt 27x5x14cm), e à ausência de histórico de preço verificado (CamelCamelCamel/Keepa) para confirmar se 5.93 EUR é efetivamente um mínimo histórico ou apenas um preço de mercado baixo. O valor de compra é neutro por ser um acessório simples.
