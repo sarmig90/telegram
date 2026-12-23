@@ -3949,3 +3949,44 @@
 17:56:09 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GYPT56B8): descontosAinanas/184316
 17:56:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 17:56:11 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-23 18:01:12 WET (#51401254039) =====
+18:01:12 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:01:12 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290988 (ASIN=B0F6NJFKK1, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:01:16 | INFO | Pesquisa web [tinysearch] 'Revell 07736 1966 Shelby GT 350 R Stirling Moss Kit preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [361 hoje, 9458 mês]
+18:01:25 | INFO | Justificação reconciliada em Python (desconto no texto (46%) difere do cabeçalho (39%)): Revell 07736 1966 Shelby GT 350 R Stirling Moss escala 1:24
+18:01:25 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (21.76 EUR vs mediana 35.74 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:01:26 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290989 (ASIN=B0CGJDKLB8, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:01:29 | INFO | Pesquisa web [tinysearch] 'Intel Core i9-14900K Processador para computador de secretária com 24 preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [362 hoje, 9459 mês]
+18:01:54 | INFO | Amazon EU [B0CGJDKLB8]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 386.31 € [224/900 hoje, 4245 mês]
+18:01:54 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Intel Core i9-14900K 24 Núcleos 3,2 GHz até 6,0 GHz (1 unidade) — O preço promocional de 386,31 € fica significativamente abaixo da mediana de mercado praticada por retalhistas nacionais (cerca de 498 € a 612 €), configurando um excelente desconto real de 27%. [Bloqueado Python: teto média 90d 476.56 EUR (lojas 555.31 EUR) -> -19%]
+18:01:55 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:01:55 | INFO | [PortugalGeek] Sem novas publicações.
+18:01:55 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+18:01:56 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184317 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+18:01:58 | INFO | Pesquisa web [tinysearch] 'TOP A não envia preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [363 hoje, 9460 mês]
+18:01:59 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:01:59 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:02:04 | INFO | TinyFetch: 1/2 URL(s) lidos -> 1 preço(s) extraído(s) [225/900 hoje, 4246 mês]
+18:02:04 | INFO | Pesquisa web [ddgs] 'TOP A não envia preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [42 hoje, 1423 mês]
+18:02:12 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Amazon Echo Show 5 (3.ª geração) Branco/Azul — Apesar de o preço promocional apresentar um desconto teórico elevado face ao valor de referência, a ausência de pelo menos duas fontes externas independentes válidas impede a validação rigorosa do preço habitual de mercado.
+18:02:13 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0CGJDKLB8): descontosAinanas/184318
+18:02:14 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184319 (ASIN=B0BNNSSZSN, modelo=gemini-3.5-flash-lite)...
+18:02:16 | INFO | Pesquisa web [tinysearch] 'Perfume BOSS The Scent Magnetic para homem com aroma ambarino preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [364 hoje, 9461 mês]
+18:02:31 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (43.4 EUR vs mediana 86.47 EUR, -50%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:02:33 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:02:33 | INFO | [Chollometro] Sem novas publicações.
+18:02:35 | INFO | Pesquisa reviews [tinysearch] 'Revell 07736 1966 Shelby GT 350 R Stirling review pros cons problemas' -> 10 resultado(s) [365 hoje, 9462 mês]
+18:02:37 | INFO | Pesquisa reviews [tinysearch] 'Hugo Boss BOSS The Scent Magnetic Eau de review pros cons problemas' -> 10 resultado(s) [366 hoje, 9463 mês]
+18:02:37 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:02:37 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+18:02:37 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:02:37 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:02:37 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+18:02:39 | INFO | Justificação reconciliada em Python (desconto no texto (43%) difere do cabeçalho (39%)): Revell 07736 1966 Shelby GT 350 R Stirling Moss escala 1:24
+18:02:46 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://eigrace.eu/en/the-product/revell-1966-shelby-gt-350-r-stirling-moss -> https://eigrace.eu/en/the-product/revell-1966-shelby-gt-350-r-stirling-moss
+18:02:49 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (31/95 hoje)): Revell 07736 1966 Shelby GT 350 R Stirling Moss escala 1:24 (-39% / 13.98 EUR)
+18:02:49 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (40%)): Hugo Boss BOSS The Scent Magnetic Eau de Parfum 50 ml
+18:03:10 | INFO | Amazon EU [B0BNNSSZSN]: 2/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=1) -> nenhuma mais barata que 43.40 € [227/900 hoje, 4248 mês]
+18:03:12 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://clarel.es/pt/eau-de-parfum-boss-the-scent-magnetic-hugo-boss-100ml-901066 -> https://clarel.es/pt/eau-de-parfum-boss-the-scent-magnetic-hugo-boss-100ml-901066
+18:03:15 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (31/95 hoje)): Hugo Boss BOSS The Scent Magnetic Eau de Parfum 50 ml (-40% / 28.55 EUR)
