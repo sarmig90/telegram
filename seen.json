@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90947",
-    "portugalgeek/306334",
     "portugalgeek/306335",
     "portugalgeek/306336",
     "portugalgeek/306337",
@@ -2005,13 +2003,11 @@
     "descontosAinanas/184284",
     "descontosAinanas/184285",
     "descontosAinanas/184286",
-    "chollometro/91059"
+    "chollometro/91059",
+    "bilbiamtengarsada/290948",
+    "bilbiamtengarsada/290949"
   ],
   "alerted_items": {
-    "asin:B07NSKWRGV": {
-      "ts": 1797950987,
-      "price": 3.58
-    },
     "asin:B0FDFB1Q6G": {
       "ts": 1797951831,
       "price": 25.57
@@ -2485,22 +2481,6 @@
     "asin:B0FC2DWLY5": {
       "ts": 1797965030,
       "price": 28.96
-    },
-    "asin:B0GYDRVBXR": {
-      "ts": 1797950774,
-      "price": 13.59
-    },
-    "asin:B0GKBNBVBV": {
-      "ts": 1797950793,
-      "price": 730.88
-    },
-    "asin:B0B2SCSDSP": {
-      "ts": 1797950829,
-      "price": 36.68
-    },
-    "asin:B07NSKWRGV": {
-      "ts": 1797950845,
-      "price": 3.58
     },
     "asin:B0HD7VX8W7": {
       "ts": 1797951057,
@@ -4187,98 +4167,17 @@
     "asin:B07B4CJ4KS": {
       "ts": 1798037228,
       "price": 143.32
+    },
+    "asin:B0DGLRM74G": {
+      "ts": 1798037488,
+      "price": 12.14
+    },
+    "asin:B0D5DJWB7P": {
+      "ts": 1798037505,
+      "price": 39.5
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "hapikids",
-        "kit",
-        "aqua",
-        "perolas",
-        "agua",
-        "criar",
-        "animais",
-        "criancas",
-        "partir"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 13.59,
-      "ts": 1797950774.4065719,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290634"
-    },
-    {
-      "tokens": [
-        "samsung",
-        "tv",
-        "oled",
-        "s83h",
-        "48",
-        "4k",
-        "smart",
-        "ia",
-        "ecra",
-        "reflexos"
-      ],
-      "codes": [
-        "s83h"
-      ],
-      "strong_codes": [
-        "s83h"
-      ],
-      "price": 730.88,
-      "ts": 1797950793.8633451,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290635"
-    },
-    {
-      "tokens": [
-        "camara",
-        "instantanea",
-        "infantil",
-        "himont",
-        "20mp",
-        "lentes",
-        "duplas",
-        "video",
-        "1080p",
-        "impressao",
-        "preto"
-      ],
-      "codes": [
-        "20mp",
-        "1080p"
-      ],
-      "strong_codes": [
-        "20mp",
-        "1080p"
-      ],
-      "price": 36.68,
-      "ts": 1797950829.009272,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184065"
-    },
-    {
-      "tokens": [
-        "mascara",
-        "pestanas",
-        "rimmel",
-        "london",
-        "wonder'luxe",
-        "volume",
-        "definido",
-        "oleos",
-        "nutritivos"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 3.58,
-      "ts": 1797950845.8892756,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184066"
-    },
     {
       "tokens": [
         "teka",
@@ -11880,6 +11779,42 @@
       "ts": 1798037228.9760394,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290947"
+    },
+    {
+      "tokens": [
+        "dreamworks",
+        "dragons",
+        "desdentao",
+        "luxo",
+        "figura",
+        "acao",
+        "articulada",
+        "efeitos",
+        "sonoros",
+        "plasma"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.14,
+      "ts": 1798037488.767932,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290948"
+    },
+    {
+      "tokens": [
+        "clarks",
+        "craft",
+        "speed",
+        "sapatilhas",
+        "casuais",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 39.5,
+      "ts": 1798037505.5717683,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290949"
     }
   ],
   "pending_verify": {},
@@ -11941,7 +11876,8 @@
       1798032081.2389913,
       1798033899.5994852,
       1798034573.1482792,
-      1798035726.0112097
+      1798035726.0112097,
+      1798037523.0687766
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -11980,26 +11916,14 @@
       "ts": 1798024319,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.6-flash": {
+      "ts": 1798037523,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "rimmel",
-        "london",
-        "mascara",
-        "pestanas",
-        "wonder'luxe",
-        "volume"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 3.58,
-      "ts": 1797950987.527503,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184066",
-      "produto": "Rimmel London Máscara de Pestanas Wonder'Luxe Volume, 1 unidade"
-    },
     {
       "tokens": [
         "calcas",
@@ -14264,7 +14188,8 @@
     1798030644.4663644,
     1798032364.316209,
     1798035094.75888,
-    1798036561.542287
+    1798036561.542287,
+    1798037498.4557333
   ],
   "search_usage": {
     "exa": {
@@ -14297,7 +14222,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 287
+      "2026-12-23": 292
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14312,7 +14237,7 @@
       "2026-12-20": 8,
       "2026-12-21": 8,
       "2026-12-22": 8,
-      "2026-12-23": 6
+      "2026-12-23": 7
     },
     "ddgs": {
       "2026-12-11": 111,
@@ -14327,7 +14252,7 @@
       "2026-12-20": 196,
       "2026-12-21": 131,
       "2026-12-22": 123,
-      "2026-12-23": 23
+      "2026-12-23": 24
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -14340,7 +14265,7 @@
       "2026-12-20": 526,
       "2026-12-21": 392,
       "2026-12-22": 436,
-      "2026-12-23": 187
+      "2026-12-23": 190
     },
     "vinted": {
       "2026-12-13": 6,
@@ -14353,20 +14278,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/OIGaMO": [
-      {
-        "ts": 1797760599,
-        "p": 6.64,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/EieZkw": [
-      {
-        "ts": 1797760609,
-        "p": 91.48,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/PrgvNB": [
       {
         "ts": 1797760621,
@@ -25126,37 +25037,25 @@
         "p": 143.32,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DGLRM74G": [
+      {
+        "ts": 1798037488,
+        "p": 12.14,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0D5DJWB7P": [
+      {
+        "ts": 1798037505,
+        "p": 39.5,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798033901,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290929",
-      "produto": "TCL S45HE | Barra de som 2.0 de 100 W (1 unidade)",
-      "promo": 59.97,
-      "market": 70.9,
-      "disc": 15,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 59,97 € representa um desconto real de apenas 15% face à mediana de mercado de 70,90 €, não cumprindo o limiar mínimo de 20% ou 35% para…",
-      "url": "https://www.amazon.es/dp/B0D2LMV6B3"
-    },
-    {
-      "ts": 1798034158,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290930",
-      "produto": "Brennenstuhl Enrolador de cabo Garant V2 IP44 25m (H05VV-F3G1,5)",
-      "promo": 50.63,
-      "market": 62.98,
-      "disc": 20,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 50,63 EUR fica abaixo da média de mercado (cerca de 62,55 EUR), representando um desconto real de aproximadamente 20%, mas insuficiente…",
-      "url": "https://www.amazon.es/dp/B0DM5J8B6Q"
-    },
     {
       "ts": 1798034542,
       "channel": "Dezcontos.pt",
@@ -25325,6 +25224,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 143,32€ fica abaixo da média de 90 dias (185,45€), mas não existem pelo menos dois retalhistas independentes válidos na evidência para c…",
       "url": "https://www.amazon.es/dp/B07B4CJ4KS"
+    },
+    {
+      "ts": 1798037525,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290948",
+      "produto": "Spin Master DreamWorks Dragons Desdentão de Luxo 33 cm (1 unidade)",
+      "promo": 12.14,
+      "market": 22.35,
+      "disc": 46,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes suficientes (apenas 1 válida) e por o preço promocional (12,14 €) ser superior ao encontrado em retalhista independ…",
+      "url": "https://www.amazon.es/dp/B0DGLRM74G"
+    },
+    {
+      "ts": 1798037525,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290949",
+      "produto": "Clarks Craft Speed Sapatilhas casuais para homem (1 unidade)",
+      "promo": 39.5,
+      "market": 34.99,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado porque o preço promocional de 39,50 € é superior ao preço encontrado em retalhista independente (Spartoo.pt, 34,99 €), tornando a oferta não competit…",
+      "url": "https://www.amazon.es/dp/B0D5DJWB7P"
     }
   ],
   "stage1_usage": {
@@ -25475,7 +25400,9 @@
       1798036857.357997,
       1798036878.0834708,
       1798037172.756874,
-      1798037228.9759934
+      1798037228.9759934,
+      1798037488.7678938,
+      1798037505.571732
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -25486,7 +25413,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798037162,
+      "ts": 1798037474,
       "reason": "erro 432"
     }
   },
@@ -25539,8 +25466,8 @@
         "super_published": 26
       },
       "2026-12-23": {
-        "seen": 147,
-        "evaluated": 118,
+        "seen": 149,
+        "evaluated": 120,
         "published": 46,
         "super_published": 29
       }
@@ -25749,14 +25676,14 @@
       }
     },
     "2026-12-23": {
-      "e1_candidates": 91,
-      "e2_audited": 91,
+      "e1_candidates": 93,
+      "e2_audited": 93,
       "e2_approved": 64,
-      "e2_rejected": 27,
-      "e2_batches": 61,
+      "e2_rejected": 29,
+      "e2_batches": 62,
       "e2_batches_vision": 35,
       "rej_low_disc": 59,
-      "rej_no_sources": 48,
+      "rej_no_sources": 50,
       "rej_low_qual": 1,
       "rej_dup": 94,
       "rej_local": 14,
@@ -25777,11 +25704,12 @@
           "5xx": 6
         },
         "gemini-3.8-flash": {
-          "5xx": 23
+          "5xx": 24
         },
         "gemini-3.6-flash": {
           "5xx": 16,
-          "to": 1
+          "to": 1,
+          "429": 1
         },
         "gemini-3.5-flash-lite": {
           "5xx": 1
