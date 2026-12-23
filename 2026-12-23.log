@@ -3321,3 +3321,43 @@
 15:11:32 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1835. The request's expected output tokens exceed the enforc…
 15:11:32 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 15:11:40 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Beats Powerbeats Fit Auriculares Desportivos Sem Fios (1 unidade) — O preço de 110,80 EUR representa desconto de 52% face ao PVPR da Apple (229,95 EUR) e 41% face ao PcComponentes (188,12 EUR), mas a confiança é baixa porque não existem >= 2 retalhistas independentes válidos na evidência e não há histórico de preço Amazon verificado.
+
+===== RUN 2026-12-23 15:15:50 WET (#51366204008) =====
+15:15:50 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:15:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290958 (ASIN=B0HD6WYYQL, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+15:15:56 | INFO | Pesquisa web [tinysearch] 'KERYBW 2 em 1 Brinquedo mordedor para cães com função preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [306 hoje, 9403 mês]
+15:15:56 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+15:15:56 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+15:16:01 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.castroelectronica.pt/pt/product/brinquedo-mordedor-congelavel-2-em-1-glubiz-p-animais-de-estimacao--innovagoods -> https://www.castroelectronica.pt/pt/product/brinquedo-mordedor-congelavel-2-em-1-glubiz-p-animais-de-estimacao--innovagoods
+15:16:01 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.innovagoods.com/pt/products/brinquedo-mordedor-congelavel-para-pets-2-em-1-glubiz-innovagoods -> https://www.innovagoods.com/pt/products/brinquedo-mordedor-congelavel-para-pets-2-em-1-glubiz-innovagoods
+15:16:03 | INFO | Pesquisa web [ddgs] 'KERYBW 2 em 1 Brinquedo mordedor para cães com função preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [27 hoje, 1408 mês]
+15:16:05 | INFO | Pesquisa web [ddgs] 'KERYBW 2 em 1 Brinquedo preço' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [28 hoje, 1409 mês]
+15:16:06 | INFO | Pesquisa Google Shopping [serpapi] 'KERYBW 2 em 1 Brinquedo mordedor para cães com função' -> 3 loja(s) (2 independentes, 8/8 hoje, 104 mês)
+15:16:09 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): KERYBW Brinquedo mordedor para cães com função de limpeza dentária 2 em 1 (1 unidade) — O preço promocional de 10,76 € na Amazon é superior aos preços de mercado encontrados em retalhistas independentes para produtos equivalentes (a partir de 5,99 €), não justificando a compra. [Bloqueado Python: mediana real 6.99 EUR -> +54%]
+15:16:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290959 (ASIN=B0HBV2PBZ7, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+15:16:13 | INFO | Pesquisa web [tinysearch] 'JINGTOPS Conjunto de 2 figuras de árvore de Natal solares preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [307 hoje, 9404 mês]
+15:16:21 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.89 EUR vs mediana 19.3 EUR, -38%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:16:22 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290960 (ASIN=B0GHNBTWSC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+15:16:25 | INFO | Pesquisa web [tinysearch] 'adidas VL Court LO Sapatilhas casuais para homem preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [308 hoje, 9405 mês]
+15:16:35 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (35.51 EUR vs mediana 69.99 EUR, -49%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:16:36 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290961 (ASIN=B002TMCCA8, modelo=gemini-3.5-flash-lite)...
+15:16:39 | INFO | Pesquisa web [tinysearch] 'Rowenta Wonderbag Class X5 Pack de 5 sacos para aspirador preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [309 hoje, 9406 mês]
+15:16:49 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Rowenta Wonderbag Pack de 5 sacos para aspirador (WB305120 / WB406120) — O preço promocional de 9,05 € fica acima de concorrentes diretos como a Rowenta PT (7,99 €) e Expert.es (7,90 €), não justificando o estatuto de imperdível. [Bloqueado Python: mediana real 9.00 EUR -> +1%]
+15:16:50 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:16:50 | INFO | [PortugalGeek] Sem novas publicações.
+15:16:51 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+15:16:52 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0G36MKRMD): descontosAinanas/184290
+15:16:52 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DGLRM74G): descontosAinanas/184291
+15:16:52 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GMGT447Q): descontosAinanas/184292
+15:16:52 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B09DPM5W6S): descontosAinanas/184293
+15:16:53 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:16:53 | INFO | [Chollometro] Sem novas publicações.
+15:16:55 | INFO | Pesquisa reviews [tinysearch] 'JINGTOPS Conjunto de 2 figuras de árvore de review pros cons problemas' -> 10 resultado(s) [310 hoje, 9407 mês]
+15:16:59 | INFO | Pesquisa reviews [tinysearch] 'Adidas VL Court LO Sapatilhas casuais para homem review pros cons problemas' -> 3 resultado(s) [311 hoje, 9408 mês]
+15:16:59 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+15:16:59 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+15:16:59 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+15:16:59 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:16:59 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+15:17:02 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): JINGTOPS Conjunto de 2 figuras de árvore de Natal solares com 75 LEDs para exterior — Rejeitado por falta de fontes independentes fiáveis para validar o preço de mercado e a autenticidade do desconto; a evidência de pesquisa não contém preços para este modelo específico da JINGTOPS.
+15:17:09 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (23/95 hoje)): Adidas VL Court LO Sapatilhas casuais para homem (1 unidade) (-49% / 34.48 EUR)
