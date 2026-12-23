@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290089",
     "bilbiamtengarsada/290090",
     "bilbiamtengarsada/290091",
     "bilbiamtengarsada/290092",
@@ -2005,7 +2004,8 @@
     "portugalgeek/306720",
     "portugalgeek/306721",
     "descontosAinanas/184371",
-    "chollometro/91075"
+    "chollometro/91075",
+    "descontosAinanas/184372"
   ],
   "alerted_items": {
     "asin:B0DGTDBSJ2": {
@@ -3772,6 +3772,10 @@
     "url:portugalgeek.com/h8Y9B2": {
       "ts": 1798065343,
       "price": 15.24
+    },
+    "asin:B0FHJVXNSV": {
+      "ts": 1798066886,
+      "price": 12.3
     }
   },
   "evaluated_fingerprints": [
@@ -12070,7 +12074,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 511
+      "2026-12-23": 512
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12113,7 +12117,7 @@
       "2026-12-20": 526,
       "2026-12-21": 392,
       "2026-12-22": 436,
-      "2026-12-23": 284
+      "2026-12-23": 285
     },
     "vinted": {
       "2026-12-13": 6,
@@ -22880,24 +22884,18 @@
         "p": 15.24,
         "ch": "PortugalGeek"
       }
+    ],
+    "asin:B0FHJVXNSV": [
+      {
+        "ts": 1798066886,
+        "p": 12.3,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798062975,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184364",
-      "produto": "HOOBRO Sapateira de 8 níveis B0BG7N7BXB",
-      "promo": 29.69,
-      "market": 50.82,
-      "disc": 42,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado de 42%, a oferta carece de pelo menos duas fontes independentes na evidência web para confirmar o preço de mercado habitual, imped…",
-      "url": "https://www.amazon.es/dp/B0BG7N7BXB"
-    },
     {
       "ts": 1798063351,
       "channel": "Dezcontos.pt",
@@ -23079,6 +23077,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 354,77€ encontra-se em linha com os mínimos registados noutras plataformas (cerca de 349€ a 424€), traduzindo-se num desconto real de ap…",
       "url": "https://portugalgeek.com/tRuQB6"
+    },
+    {
+      "ts": 1798066886,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184372",
+      "produto": "ONLY Top Onlmoster S/S O-Neck Regular Fit (1 unidade)",
+      "promo": 12.3,
+      "market": 16.99,
+      "disc": 28,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 12,30€ fica abaixo da referência oficial da marca de 19,99€, traduzindo-se num desconto real de 38% face ao mercado. [Bloqueado Python:…",
+      "url": "https://www.amazon.es/dp/B0FHJVXNSV"
     }
   ],
   "stage1_usage": {
@@ -23359,7 +23370,8 @@
       1798065079.328352,
       1798065091.105692,
       1798065123.0146327,
-      1798065343.201855
+      1798065343.201855,
+      1798066886.145993
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -23370,7 +23382,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798065109,
+      "ts": 1798066879,
       "reason": "erro 432"
     }
   },
@@ -23472,8 +23484,8 @@
         "super_published": 4
       },
       "2026-12-23": {
-        "seen": 196,
-        "evaluated": 88,
+        "seen": 197,
+        "evaluated": 89,
         "published": 21,
         "super_published": 10
       }
@@ -23643,7 +23655,7 @@
       "e2_rejected": 64,
       "e2_batches": 103,
       "e2_batches_vision": 35,
-      "rej_low_disc": 98,
+      "rej_low_disc": 99,
       "rej_no_sources": 116,
       "rej_low_qual": 1,
       "rej_dup": 148,
