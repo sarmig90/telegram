@@ -4021,3 +4021,35 @@
 18:11:00 | INFO | [Descontos AINANAS] Sem novas publicações.
 18:11:00 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:11:00 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-23 18:12:06 WET (#51403481662) =====
+18:12:06 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:12:07 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290992 (ASIN=B0G16Q26WY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:12:12 | INFO | Pesquisa web [tinysearch] 'Braun HD2.35 Secador de cabelo IONTEC de 2200 W com preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [370 hoje, 9467 mês]
+18:12:25 | INFO | TinyFetch: 2/3 URL(s) lidos -> 1 preço(s) extraído(s) [230/900 hoje, 4251 mês]
+18:12:25 | INFO | Pesquisa web [tinysearch] 'Braun HD2.35 Secador de cabelo IONTEC de 2200 preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [371 hoje, 9468 mês]
+18:12:26 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:12:26 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:12:29 | WARNING | Erro na pesquisa ddgs (Braun HD2.35 Secador de cabelo IONTEC de 2200 W com preço Portugal Espanha): No results found.
+18:12:29 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+18:12:32 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (35.47 EUR vs mediana 45.65 EUR, -22%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:12:33 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:12:33 | INFO | [PortugalGeek] Sem novas publicações.
+18:12:33 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+18:12:34 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0G6748X21): descontosAinanas/184320
+18:12:35 | INFO | [Descontos AINANAS] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/290751): descontosAinanas/184321
+18:12:35 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184322 (ASIN=B0H8XVHSBB, modelo=gemini-3.5-flash-lite)...
+18:12:45 | INFO | TinyFetch: 2/3 URL(s) lidos -> 0 preço(s) extraído(s) [232/900 hoje, 4253 mês]
+18:12:45 | INFO | Pesquisa web [tinysearch] 'Top Wayleb para mulher com gola quadrada preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [372 hoje, 9469 mês]
+18:12:48 | WARNING | Erro na pesquisa ddgs (Top Wayleb para mulher com gola quadrada preço Portugal Espanha): No results found.
+18:12:55 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Wayleb Top para mulher com gola quadrada e botões, 1 unidade — A marca Wayleb é de distribuição exclusiva na Amazon sem presença comercial suficiente em retalhistas independentes para validação robusta. O desconto apresentado é ligeiro face ao preço anterior.
+18:12:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:12:56 | INFO | [Chollometro] Sem novas publicações.
+18:13:00 | INFO | Reforço 2.ª auditoria [tinysearch] 'Braun HD2.35 Secador de cabelo IONTEC de 2200 W preço Portugal Espanha' -> 5 resultado(s) (3 com preço, 2 indep., 0 hist.) [373 hoje, 9470 mês]
+18:13:03 | INFO | Pesquisa reviews [tinysearch] 'Braun HD2.35 Secador de cabelo IONTEC de 2200 review pros cons problemas' -> 10 resultado(s) [374 hoje, 9471 mês]
+18:13:03 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:13:03 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+18:13:03 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:13:03 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:13:03 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+18:13:04 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Braun HD2.35 Secador de cabelo IONTEC de 2200 W com difusor — Rejeitado por falta de fontes independentes fiáveis para o modelo exato HD2.35; a evidência apresenta apenas preços de variantes diferentes (HD 4.3, HD 2.2) ou agregadores de promoções, impedindo a validação objetiva do desconto real.
