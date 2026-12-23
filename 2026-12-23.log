@@ -4450,3 +4450,35 @@
 19:26:05 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 19:26:05 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 19:26:07 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): XIFRIKA Cachecol de inverno para mulher em malha macia (1 unidade) — Rejeitado por falta de fontes independentes fiáveis para validar o preço de mercado do modelo específico XIFRIKA; a pesquisa retornou apenas produtos de outras marcas ou genéricos não comparáveis.
+
+===== RUN 2026-12-23 19:31:00 WET (#51419505318) =====
+19:31:00 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:31:01 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291014 (ASIN=B0DHH7LKNS, modelo=gemini-3.5-flash-lite)...
+19:31:04 | INFO | Pesquisa web [tinysearch] 'XIFRIKA Cachecol de inverno macio para mulher com franjas preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [427 hoje, 9524 mês]
+19:31:07 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): XIFRIKA Cachecol de inverno macio para mulher com franjas (1 unidade) — Apesar do desconto anunciado face ao preço habitual visível, a marca XIFRIKA não dispõe de preços suficientes em retalhistas independentes externos para garantir uma auditoria de preço fiável.
+19:31:07 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291015 (ASIN=B0HH4LBPC1, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:31:13 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [253/900 hoje, 4274 mês]
+19:31:13 | INFO | Pesquisa web [tinysearch] 'TOPALL Pistola elétrica para pintura de paredes e tetos 850 preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [428 hoje, 9525 mês]
+19:31:13 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:31:13 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:31:22 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [255/900 hoje, 4276 mês]
+19:31:22 | INFO | Pesquisa web [ddgs] 'TOPALL Pistola elétrica para pintura de paredes e tetos 850 preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [57 hoje, 1438 mês]
+19:31:26 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [256/900 hoje, 4277 mês]
+19:31:26 | INFO | Pesquisa web [ddgs] 'TOPALL Pistola elétrica para pintura preço' -> 5 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [58 hoje, 1439 mês]
+19:31:26 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+19:31:35 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (30.99 EUR vs mediana 39.99 EUR, -23%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:31:35 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:31:35 | INFO | [PortugalGeek] Sem novas publicações.
+19:31:36 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:31:36 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:31:37 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:31:37 | INFO | [Chollometro] Sem novas publicações.
+19:31:40 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://ceramic-pro.co.il/Pistola-De-Pintura-El-ctrica-TOPALL-De-850-W-32-000-RPM-d-596544 -> https://ceramic-pro.co.il/Pistola-De-Pintura-El-ctrica-TOPALL-De-850-W-32-000-RPM-d-596544
+19:31:42 | INFO | Reforço 2.ª auditoria [tinysearch] 'TOPALL Pistola elétrica para pintura 850 W depósito 1 preço Portugal Espanha' -> 3 resultado(s) (2 com preço, 2 indep., 0 hist.) [429 hoje, 9526 mês]
+19:31:44 | INFO | Pesquisa reviews [tinysearch] 'TOPALL Pistola elétrica para pintura 850 W, depósito review pros cons problemas' -> 10 resultado(s) [430 hoje, 9527 mês]
+19:31:44 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:31:44 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+19:31:44 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:31:44 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:31:44 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:31:45 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): TOPALL Pistola elétrica para pintura 850 W, depósito 1,4 L, 5 bicos — A evidência de mercado independente mostra um preço de 31,57 EUR, o que implica um desconto real de apenas 2% face ao preço promocional de 30,99 EUR, não cumprindo o limiar de 35% ou 20% para mínimo histórico. A ausência de histórico de preço verificado e a natureza genérica da marca impedem a classificação como oferta imperdível.
