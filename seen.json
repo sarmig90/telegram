@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290037",
     "descontosAinanas/183621",
     "descontosAinanas/183622",
     "bilbiamtengarsada/290038",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/290914",
     "bilbiamtengarsada/290915",
     "bilbiamtengarsada/290916",
-    "bilbiamtengarsada/290917"
+    "bilbiamtengarsada/290917",
+    "bilbiamtengarsada/290918"
   ],
   "alerted_items": {
     "asin:B0DSJRFL27": {
@@ -2449,9 +2449,6 @@
     "asin:B0GTQ2VFHV": {
       "ts": 1797964991,
       "price": 12.33
-    },
-    "asin:B0FKTPGVKR": {
-      "ts": 1797945054
     },
     "asin:B0FPXG724G": {
       "ts": 1797945373
@@ -4133,6 +4130,10 @@
     },
     "asin:B0FJMSDZFT": {
       "ts": 1798030889
+    },
+    "asin:B0CH3N7Z4B": {
+      "ts": 1798031481,
+      "price": 112.57
     }
   },
   "evaluated_fingerprints": [
@@ -11718,6 +11719,30 @@
       "ts": 1798030648.2916136,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290915"
+    },
+    {
+      "tokens": [
+        "hoover",
+        "hf401h",
+        "aspirador",
+        "vertical",
+        "fios",
+        "pavimentos",
+        "duros",
+        "escova",
+        "antiemaranhados",
+        "luzes"
+      ],
+      "codes": [
+        "hf401h"
+      ],
+      "strong_codes": [
+        "hf401h"
+      ],
+      "price": 112.57,
+      "ts": 1798031481.234204,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290918"
     }
   ],
   "pending_verify": {},
@@ -13958,7 +13983,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 235
+      "2026-12-23": 236
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14001,7 +14026,7 @@
       "2026-12-20": 526,
       "2026-12-21": 392,
       "2026-12-22": 436,
-      "2026-12-23": 158
+      "2026-12-23": 161
     },
     "vinted": {
       "2026-12-13": 6,
@@ -24768,24 +24793,18 @@
         "p": 29.08,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0CH3N7Z4B": [
+      {
+        "ts": 1798031481,
+        "p": 112.57,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798025586,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184243",
-      "produto": "Hot Wheels Pack de 50 carros e camiões escala 1:64",
-      "promo": 59.97,
-      "market": 121.97,
-      "disc": 51,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto de 51% face ao preço anterior na Amazon, mas carece de pelo menos duas fontes independentes em Portugal para confirmação rigoros…",
-      "url": "https://www.amazon.es/dp/B003FW0YZG"
-    },
     {
       "ts": 1798026067,
       "channel": "Dezcontos.pt",
@@ -24967,6 +24986,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de validação do preço de referência. A única fonte independente específica (Zalando) indica 199,95 €, mas a alegação de 'mínimo histórico'…",
       "url": "https://www.amazon.es/dp/B0GF9MQ9J2"
+    },
+    {
+      "ts": 1798031496,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290918",
+      "produto": "Hoover HF401H Aspirador vertical sem fios",
+      "promo": 112.57,
+      "market": 117.52,
+      "disc": 4,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 112,57€ apresenta um desconto real de 44% face à média de mercado de 202,50€, posicionando-se abaixo de retalhistas independentes. [Bloq…",
+      "url": "https://www.amazon.es/dp/B0CH3N7Z4B"
     }
   ],
   "stage1_usage": {
@@ -25083,7 +25115,8 @@
       1798028540.7465441,
       1798030002.6643846,
       1798030257.206421,
-      1798030648.2915752
+      1798030648.2915752,
+      1798031481.2341647
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -25147,8 +25180,8 @@
         "super_published": 26
       },
       "2026-12-23": {
-        "seen": 117,
-        "evaluated": 90,
+        "seen": 118,
+        "evaluated": 91,
         "published": 37,
         "super_published": 23
       }
@@ -25363,12 +25396,12 @@
       "e2_rejected": 26,
       "e2_batches": 51,
       "e2_batches_vision": 30,
-      "rej_low_disc": 45,
+      "rej_low_disc": 46,
       "rej_no_sources": 40,
       "rej_low_qual": 1,
       "rej_dup": 70,
       "rej_local": 12,
-      "amz_eu_checked": 26,
+      "amz_eu_checked": 27,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
           "429": 2
