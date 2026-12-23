@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183625",
-    "descontosAinanas/183626",
-    "bilbiamtengarsada/290040",
     "bilbiamtengarsada/290041",
     "bilbiamtengarsada/290042",
     "bilbiamtengarsada/290043",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/290922",
     "bilbiamtengarsada/290923",
     "bilbiamtengarsada/290924",
-    "bilbiamtengarsada/290925"
+    "bilbiamtengarsada/290925",
+    "bilbiamtengarsada/290926",
+    "bilbiamtengarsada/290927",
+    "chollometro/91057"
   ],
   "alerted_items": {
     "asin:B09MWF7VR6": {
@@ -2457,10 +2457,6 @@
     "asin:B0CQ4FMF5N": {
       "ts": 1797949323,
       "price": 7.34
-    },
-    "asin:B0DPKTBL6S": {
-      "ts": 1797946857,
-      "price": 30.49
     },
     "asin:B0FWKV4YVW": {
       "ts": 1797947149
@@ -4139,24 +4135,16 @@
     "asin:B0FD48HKBC": {
       "ts": 1798033253,
       "price": 25.41
+    },
+    "asin:B0FXNDZQ9X": {
+      "ts": 1798033549
+    },
+    "asin:B0HC5ZJZB2": {
+      "ts": 1798033558,
+      "price": 9.13
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "reebok",
-        "event",
-        "sapatilhas",
-        "casuais",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 30.49,
-      "ts": 1797946857.8424838,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290616"
-    },
     {
       "tokens": [
         "citizen",
@@ -11754,6 +11742,25 @@
       "ts": 1798033253.4164755,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290925"
+    },
+    {
+      "tokens": [
+        "cewrom",
+        "conjunto",
+        "101",
+        "bolas",
+        "vermelhas",
+        "arvore",
+        "natal"
+      ],
+      "codes": [
+        "101"
+      ],
+      "strong_codes": [],
+      "price": 9.13,
+      "ts": 1798033558.7633657,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290927"
     }
   ],
   "pending_verify": {},
@@ -14019,7 +14026,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 244
+      "2026-12-23": 245
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14075,13 +14082,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/AEfkzE": [
-      {
-        "ts": 1797759537,
-        "p": 17.27,
-        "ch": "PortugalGeek"
-      }
-    ],
     "asin:B0DL8RLR4F": [
       {
         "ts": 1797759550,
@@ -24836,24 +24836,18 @@
         "p": 25.41,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0HC5ZJZB2": [
+      {
+        "ts": 1798033558,
+        "p": 9.13,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798026449,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290895",
-      "produto": "Michael Kors LG Satchel Mala de mão para mulher (1 unidade)",
-      "promo": 161.57,
-      "market": 267.75,
-      "disc": 40,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Apesar de a imagem indicar uma média de 267,75€ na Amazon, a evidência de pesquisa não apresenta pelo menos 2 retalhistas independentes com a variante/modelo e…",
-      "url": "https://www.amazon.es/dp/B0FCKGWMXQ"
-    },
     {
       "ts": 1798026973,
       "channel": "Dezcontos.pt",
@@ -25035,6 +25029,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 5,94€ para este pack genérico é superior ao de alternativas equivalentes de marca no mercado nacional (ex: 5,49€ por 6 unidades no Conti…",
       "url": "https://www.amazon.es/dp/B0GFXZH135"
+    },
+    {
+      "ts": 1798033558,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290927",
+      "produto": "CEWROM Conjunto de 101 bolas vermelhas para árvore de Natal",
+      "promo": 9.13,
+      "market": 9.13,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Trata-se de uma marca genérica da Amazon sem presença comercial auditável em retalhistas independentes em Portugal, impossibilitando a confirmação de um descon…",
+      "url": "https://www.amazon.es/dp/B0HC5ZJZB2"
     }
   ],
   "stage1_usage": {
@@ -25158,7 +25165,8 @@
       1798032068.0114365,
       1798032378.9203682,
       1798032393.5262208,
-      1798033253.4164374
+      1798033253.4164374,
+      1798033558.763326
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -25222,8 +25230,8 @@
         "super_published": 26
       },
       "2026-12-23": {
-        "seen": 125,
-        "evaluated": 97,
+        "seen": 127,
+        "evaluated": 98,
         "published": 39,
         "super_published": 24
       }
@@ -25318,7 +25326,7 @@
         "evaluated": 6
       },
       "2026-12-23": {
-        "seen": 15,
+        "seen": 16,
         "evaluated": 4,
         "published": 1,
         "super_published": 1
@@ -25439,10 +25447,10 @@
       "e2_batches": 53,
       "e2_batches_vision": 31,
       "rej_low_disc": 47,
-      "rej_no_sources": 43,
+      "rej_no_sources": 44,
       "rej_low_qual": 1,
-      "rej_dup": 71,
-      "rej_local": 12,
+      "rej_dup": 72,
+      "rej_local": 13,
       "amz_eu_checked": 27,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
