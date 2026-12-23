@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290100",
     "bilbiamtengarsada/290101",
     "bilbiamtengarsada/290102",
     "bilbiamtengarsada/290103",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291048",
     "bilbiamtengarsada/291049",
     "bilbiamtengarsada/291050",
-    "bilbiamtengarsada/291051"
+    "bilbiamtengarsada/291051",
+    "bilbiamtengarsada/291052"
   ],
   "alerted_items": {
     "asin:B0D15SNTMD": {
@@ -2370,10 +2370,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0DNQVXLPP": {
-      "ts": 1797983151,
-      "price": 33.53
-    },
     "asin:B0B4NWRDLD": {
       "ts": 1797983495,
       "price": 15.25
@@ -3746,33 +3742,13 @@
     "asin:B0G2X6BN8J": {
       "ts": 1798069550,
       "price": 71.08
+    },
+    "asin:B0HDTKT9DG": {
+      "ts": 1798069870,
+      "price": 17.07
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "helly",
-        "hansen",
-        "hp",
-        "1/2",
-        "zip",
-        "pullover",
-        "2.0",
-        "sweatshirt",
-        "masculina",
-        "capuz",
-        "fecho"
-      ],
-      "codes": [
-        "1/2",
-        "2.0"
-      ],
-      "strong_codes": [],
-      "price": 33.53,
-      "ts": 1797983151.1186087,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290793"
-    },
     {
       "tokens": [
         "quiksilver",
@@ -9988,6 +9964,33 @@
       "ts": 1798069550.9305313,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291051"
+    },
+    {
+      "tokens": [
+        "stanley",
+        "1913",
+        "adventure",
+        "stacking",
+        "beer",
+        "pint",
+        "copo",
+        "termico",
+        "empilhavel",
+        "cerveja",
+        "470",
+        "ml"
+      ],
+      "codes": [
+        "1913",
+        "470"
+      ],
+      "strong_codes": [
+        "1913"
+      ],
+      "price": 17.07,
+      "ts": 1798069870.3230863,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291052"
     }
   ],
   "pending_verify": {},
@@ -11965,7 +11968,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 531
+      "2026-12-23": 533
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12021,13 +12024,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B06XCGCKRW": [
-      {
-        "ts": 1797769593,
-        "p": 5.68,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0GZ3S1V1Z": [
       {
         "ts": 1797769862,
@@ -22782,24 +22778,18 @@
         "p": 71.08,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0HDTKT9DG": [
+      {
+        "ts": 1798069870,
+        "p": 17.07,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798064214,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184368",
-      "produto": "Garrafa adidas Tiro 750 ml",
-      "promo": 6.28,
-      "market": 9.99,
-      "disc": 37,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 6,28€ representa um desconto real de 37% face ao preço de mercado independente de 9,99€ encontrado na Sprintersports, cumprindo o critér…",
-      "url": "https://www.amazon.es/dp/B0CZ15Z7KB"
-    },
     {
       "ts": 1798064770,
       "channel": "Descontos AINANAS",
@@ -22981,6 +22971,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço de 365,94€ é significativamente inferior à mediana de mercado (aprox. 471€) e bate o mínimo histórico recente indicado na imagem, representando uma exc…",
       "url": "https://www.amazon.es/dp/B09DBCM2HR"
+    },
+    {
+      "ts": 1798069870,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291052",
+      "produto": "Stanley 1913 Adventure Stacking Beer Pint, 470 ml",
+      "promo": 17.07,
+      "market": 16.8,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 17,07€ é superior ao preço de venda direta no site oficial da marca (16,80€), não constituindo uma oportunidade de poupança real. [Bloqu…",
+      "url": "https://www.amazon.es/dp/B0HDTKT9DG"
     }
   ],
   "stage1_usage": {
@@ -23277,7 +23280,8 @@
       1798068972.3342626,
       1798069264.1631515,
       1798069280.907581,
-      1798069550.9304943
+      1798069550.9304943,
+      1798069870.32304
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -23337,8 +23341,8 @@
         "super_published": 26
       },
       "2026-12-23": {
-        "seen": 250,
-        "evaluated": 211,
+        "seen": 251,
+        "evaluated": 212,
         "published": 66,
         "super_published": 41
       }
@@ -23557,7 +23561,7 @@
       "e2_rejected": 65,
       "e2_batches": 106,
       "e2_batches_vision": 35,
-      "rej_low_disc": 104,
+      "rej_low_disc": 105,
       "rej_no_sources": 119,
       "rej_low_qual": 1,
       "rej_dup": 148,
