@@ -68,3 +68,72 @@
 2026-12-23 09:02:39 [INFO]   [DESCARTADO #3] #11301279919 'Blusão Massimo Dutti tamanho: L' (15.00 € | IA 7/10 | -64%) — fora dos critérios de envio (teto 2; extras >= 8/10).
 2026-12-23 09:02:39 [INFO]   [DESCARTADO #4] #11301315122 'Prachtige trui Tommy Hilfiger maat L' (14.00 € | IA 7/10 | -64%) — fora dos critérios de envio (teto 2; extras >= 8/10).
 2026-12-23 09:02:39 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 16 auditados por IA | 4 aprovados | 1 enviado(s) (dry_run=False).
+2026-12-23 10:00:04 [INFO] ========== RUN 2026-12-23 10:00:04 (WET) ==========
+2026-12-23 10:00:04 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-23 10:00:04 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-23 10:00:06 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-23 10:00:06 [INFO]   [Detalhe #11301513141] fotos encontradas: 6 -> selecionadas: 6 | descrição: 683 chars
+2026-12-23 10:00:08 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.1-flash-lite-preview']
+2026-12-23 10:00:10 [INFO]   [IA gemini+visão · 6 fotos] #11301513141 'Maglioncino Lacoste azzurro' (15.00 € | -67%) -> approved=False score=4 | Peça 100% algodão confirmada por etiqueta interior com tamanho Lacoste 5 válido, mas rejeitada devido à cor azul-elétrico viva de baixa rotação e à ausência total de medidas físicas nas fotografias e descrição.
+2026-12-23 10:00:11 [INFO]   [Detalhe #11301445984] fotos encontradas: 5 -> selecionadas: 5 | descrição: 103 chars
+2026-12-23 10:00:17 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-23 10:00:19 [INFO]   [IA gemini+visão · 5 fotos] #11301445984 'Chemise Lacoste' (15.00 € | -67%) -> approved=False score=4 [P:51 C:74 cm] [GATE: padrão proibido/datado; peito fora do intervalo (51 cm; alvo 53–59 cm)] | A peça foi rejeitada por apresentar um padrão de xadrez (tartan/flanela) que viola a regra de padrões proibidos, além de apresentar medidas de peito (51 cm) abaixo do mínimo exigido de 53 cm para o perfil do comprador.
+2026-12-23 10:00:19 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-23 10:00:20 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-23 10:00:21 [INFO]   [Detalhe #11299290950] fotos encontradas: 6 -> selecionadas: 6 | descrição: 88 chars
+2026-12-23 10:00:28 [INFO]   [IA gemini+visão · 6 fotos] #11299290950 'Chaleco Massimo Dutti' (16.00 € | -62%) -> approved=False score=4 [GATE: peça de senhora mal categorizada; etiqueta de composição ausente/ilegível acima de 18 € (21.00 €)] | Peça rejeitada por indícios claros de artigo de senhora (etiqueta indica tamanho 'MEX 40', corte acinturado e silhueta estreita), além de apresentar zonas com desbotamento/sujidade amarelada visível nas cavas e gola.
+2026-12-23 10:00:29 [INFO]   [Detalhe #11298233116] fotos encontradas: 4 -> selecionadas: 4 | descrição: 285 chars
+2026-12-23 10:00:37 [INFO]   [IA gemini+visão · 4 fotos] #11298233116 'Camisa Massimo Dutti hombre de cuadros –' (16.00 € | -62%) -> approved=False score=4 [GATE: etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 18 € (21.00 €)] | Peça rejeitada por ausência total de etiqueta de composição legível nas fotos e falta de medidas métricas essenciais. O tamanho exato na etiqueta não se encontra visível, impedindo a validação rigorosa.
+2026-12-23 10:00:37 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-23 10:00:38 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-23 10:00:38 [INFO]   [Detalhe #11088963488] fotos encontradas: 1 -> selecionadas: 1 | descrição: 22 chars
+2026-12-23 10:00:38 [INFO]   [SKIP pré-IA] #11088963488 (Casaco Mike Davis): cobertura fotográfica insuficiente (1 fotos)
+2026-12-23 10:00:39 [INFO]   [Detalhe #11198319450] fotos encontradas: 4 -> selecionadas: 4 | descrição: 54 chars
+2026-12-23 10:00:48 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-23 10:01:02 [INFO]   [IA gemini+visão · 4 fotos] #11198319450 'Camisa Mike Davis, tamanho L' (13.50 € | -67%) -> approved=True score=7 | Camisa Mike Davis em 100% algodão, com etiqueta de composição e tamanho legíveis. O estado visual é excelente e o preço está dentro do teto estabelecido.
+2026-12-23 10:01:02 [INFO]   [Detalhe #11288203239] fotos encontradas: 20 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 268 chars
+2026-12-23 10:01:10 [INFO]   [IA gemini+visão · 8 fotos] #11288203239 'Camisola de homem 50% Lã "Mike Davis" L' (14.00 € | -66%) -> approved=False score=4 [P:58 C:63 O:55 cm] [GATE: comprimento curto para 1,86 m (63 cm); etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 18 € (18.90 €)] | Peça rejeitada devido ao comprimento manifestamente insuficiente nas costas (63 cm face ao mínimo de 67 cm) e à ausência de etiqueta de composição legível. O preço à porta de 18,90 € é aceitável, mas o risco de encolhimento e o corte curto inviabilizam a compra.
+2026-12-23 10:01:10 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-23 10:01:11 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-23 10:01:12 [INFO]   [Detalhe #11301547821] fotos encontradas: 6 -> selecionadas: 6 | descrição: 146 chars
+2026-12-23 10:01:20 [INFO]   [IA gemini+visão · 6 fotos] #11301547821 'Pull Ralph Lauren bleu logo rouge' (12.00 € | -73%) -> approved=False score=4 [GATE: etiqueta de coleção antiga/vintage] | Peça rejeitada devido à presença de uma etiqueta vintage proibida ("Polo by Ralph Lauren"). Embora o material e o preço estejam corretos, a antiguidade da coleção viola as regras de curadoria.
+2026-12-23 10:01:20 [INFO]   [Detalhe #11301385392] fotos encontradas: 6 -> selecionadas: 6 | descrição: 75 chars
+2026-12-23 10:01:27 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-23 10:01:29 [INFO]   [IA gemini+visão · 6 fotos] #11301385392 'Polo Ralph Lauren - Bleu - L - Etat parf' (12.00 € | -73%) -> approved=False score=4 [GATE: polo (lista negra); etiqueta de coleção antiga/vintage] | A peça é um polo, o que viola a regra de rejeição absoluta para esta categoria. Além disso, a etiqueta de marca 'Polo by Ralph Lauren' é considerada vintage e a etiqueta de composição não permite confirmar o material.
+2026-12-23 10:01:29 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-23 10:01:31 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-23 10:01:32 [INFO]   [Detalhe #11299624476] fotos encontradas: 6 -> selecionadas: 6 | descrição: 97 chars
+2026-12-23 10:01:38 [INFO]   [IA gemini+visão · 6 fotos] #11299624476 'Veste Sport Gant' (18.60 € | -57%) -> approved=False score=4 | Peça rejeitada devido à presença explícita de uma nódoa na manga esquerda confirmada nas fotografias, violando a regra de zero danos ou manchas.
+2026-12-23 10:01:38 [INFO]   [Detalhe #11301410993] fotos encontradas: 5 -> selecionadas: 5 | descrição: 332 chars
+2026-12-23 10:01:46 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-23 10:02:46 [WARNING] Gemini (gemini-3.1-flash-lite) falhou por rede/timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+2026-12-23 10:02:46 [WARNING] Gemini (gemini-2.5-flash-lite) devolveu HTTP 404 — retirado da rotação nesta execução.
+2026-12-23 10:02:47 [INFO]   [IA gemini+visão · 5 fotos] #11301410993 'Pull Gant - taille L' (20.00 € | -54%) -> approved=False score=4 [P:54 C:64 O:46 cm] [GATE: comprimento curto para 1,86 m (64 cm); algodão/básico acima do teto (25.20 € > 24 €)] | A peça foi rejeitada devido ao comprimento total de 64 cm, que é inferior ao mínimo exigido de 67 cm para o perfil do comprador. Embora a composição e o estado pareçam corretos, as medidas não cumprem os requisitos de ajuste.
+2026-12-23 10:02:47 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-23 10:02:49 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-23 10:02:49 [INFO]   [Detalhe #11301628064] fotos encontradas: 3 -> selecionadas: 3 | descrição: 399 chars
+2026-12-23 10:02:49 [INFO]   [SKIP pós-detalhe] #11301628064 (Pull sans manches Tommy Hilfiger – ): blacklist global (col v)
+2026-12-23 10:02:50 [INFO]   [Detalhe #11301418477] fotos encontradas: 11 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 51 chars
+2026-12-23 10:02:58 [INFO]   [IA gemini+visão · 8 fotos] #11301418477 'Pantaloni chino tommy hilfiger' (12.00 € | -68%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino] | Rejeitado por se tratar de calças com corte 'Slim Fit' (modelo Bleecker Chino Stretch), que apresenta risco elevado de ajuste demasiado justo na coxa e cintura face às medidas corporais de referência, além da ausência total de medidas métricas detalhadas nas fotografias.
+2026-12-23 10:02:59 [INFO]   [Detalhe #11301560871] fotos encontradas: 2 -> selecionadas: 2 | descrição: 26 chars
+2026-12-23 10:02:59 [INFO]   [SKIP pré-IA] #11301560871 (Tommy Hilfiger long sleeve): cobertura fotográfica insuficiente (2 fotos)
+2026-12-23 10:02:59 [INFO]   [Detalhe #11301623737] fotos encontradas: 9 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 359 chars
+2026-12-23 10:03:07 [INFO]   [IA gemini+visão · 8 fotos] #11301623737 'Pull ras de cou Tommy Hilfiger manches l' (13.30 € | -65%) -> approved=False score=4 [P:56 C:70 cm] [GATE: etiqueta de composição ausente/ilegível acima de 18 € (18.16 €)] | Apesar do tamanho L visível na etiqueta e bom preço à porta, a etiqueta interior de composição encontra-se ilegível nas fotografias, impedindo a confirmação exata da fibra. Rejeitado por incumprimento da regra rigorosa de honestidade visual para materiais.
+2026-12-23 10:03:07 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-23 10:03:08 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-23 10:03:09 [INFO]   [Detalhe #11301508496] fotos encontradas: 3 -> selecionadas: 3 | descrição: 43 chars
+2026-12-23 10:03:15 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-23 10:03:20 [INFO]   [IA gemini+visão · 3 fotos] #11301508496 'Pantalon uniqlo neuf jamais porté' (12.00 € | -63%) -> approved=True score=7 | Calças Uniqlo em estado novo, com etiqueta de composição legível confirmando a mistura de algodão e elastano. O preço está dentro do limite estabelecido.
+2026-12-23 10:03:21 [INFO]   [Detalhe #11301488195] fotos encontradas: 4 -> selecionadas: 4 | descrição: 59 chars
+2026-12-23 10:03:27 [INFO]   [IA gemini+visão · 4 fotos] #11301488195 'Pantalon uniqlo neuf jamais porté' (12.00 € | -63%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino] | Calças Uniqlo rejeitadas por incompatibilidade de tamanho, pois a etiqueta indica W34 e o perfil exige W34-W36 mas com comprimento lateral confirmado >= 104 cm que aqui não está medido nem garantido, apesar do bom estado e preço aceitável.
+2026-12-23 10:03:27 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-23 10:03:28 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-23 10:03:28 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-23 10:03:28 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-23 10:03:29 [INFO]   [Detalhe #11248063524] fotos encontradas: 4 -> selecionadas: 4 | descrição: 410 chars
+2026-12-23 10:03:35 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-23 10:03:39 [INFO]   [IA gemini+visão · 4 fotos] #11248063524 'Camisa Sacoor Brothers Riscas Azul Claro' (25.00 € | -45%) -> approved=False score=5 [GATE: algodão/básico acima do teto (30.45 € > 24 €); etiqueta de composição ausente/ilegível acima de 18 € (30.45 €)] | Camisa Sacoor Brothers em bom estado aparente, com etiqueta de tamanho L visível. O preço à porta está dentro do limite para peças sem medidas confirmadas, sendo aprovada com nota 7 pela ausência de red flags visuais.
+2026-12-23 10:03:39 [INFO]   [Detalhe #11163814994] fotos encontradas: 3 -> selecionadas: 3 | descrição: 297 chars
+2026-12-23 10:03:39 [INFO]   [SKIP pós-detalhe] #11163814994 (Camisola Sacoor Brothers lã bordeau): blacklist global (decote em v)
+2026-12-23 10:03:41 [INFO]   [DESCARTADO #2] #11301508496 'Pantalon uniqlo neuf jamais porté' (12.00 € | IA 7/10 | -63%) — fora dos critérios de envio (teto 2; extras >= 8/10).
+2026-12-23 10:03:41 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 15 auditados por IA | 2 aprovados | 1 enviado(s) (dry_run=False).
