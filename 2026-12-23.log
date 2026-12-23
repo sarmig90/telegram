@@ -4546,3 +4546,30 @@
 19:46:12 | INFO | [Descontos AINANAS] Sem novas publicações.
 19:46:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 19:46:12 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-23 19:50:48 WET (#51423450246) =====
+19:50:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:50:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291021 (ASIN=B0FVS4W72Q, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:50:53 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.globaldata.pt/computadores/acess%C3%B3rios-port%C3%A1teis/capas,-malas-e-mochilas -> https://www.globaldata.pt/search?cgid=cat-gdcomputadoresacessriosportteiscapasmalasemochilas
+19:50:54 | INFO | Pesquisa web [tinysearch] 'TORISKY DS07 Mochila impermeável para portátil com capacidade de 32 preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [438 hoje, 9535 mês]
+19:50:57 | INFO | Justificação reconciliada em Python (desconto no texto (50%) difere do cabeçalho (59%)): TORISKY DS07 Mochila impermeável para portátil 32 L
+19:50:57 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (16.25 EUR vs mediana 39.99 EUR, -59%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:50:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291022 (ASIN=B07ZHPDPQR, modelo=gemini-3.5-flash-lite)...
+19:51:00 | INFO | Pesquisa web [tinysearch] 'BaByliss Shape Smooth Escova secadora de cabelo de 800 W preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [439 hoje, 9536 mês]
+19:51:10 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): BaByliss Escova Modeladora Shape & Smooth AS82E, 800 W — O preço promocional de 25,31€ é ligeiramente inferior à mediana dos retalhistas de mercado avaliados, mas o desconto real face ao preço habitual de mercado é de apenas 18%, não justificando o estatuto de imperdível. [Bloqueado Python: mediana real 27.35 EUR -> -7%]
+19:51:10 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/291021): bilbiamtengarsada/291023
+19:51:11 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:51:11 | INFO | [PortugalGeek] Sem novas publicações.
+19:51:11 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:51:11 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:51:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:51:12 | INFO | [Chollometro] Sem novas publicações.
+19:51:14 | INFO | Pesquisa reviews [tinysearch] 'TORISKY DS07 Mochila impermeável para portátil review pros cons problemas' -> 10 resultado(s) [440 hoje, 9537 mês]
+19:51:14 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:51:14 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+19:51:14 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:51:14 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:51:14 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:51:15 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1237. The request's expected output tokens exceed the enforc…
+19:51:15 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+19:51:19 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): TORISKY DS07 Mochila impermeável para portátil 32 L — Não existem preços de retalhistas independentes para calcular a mediana nem confirmar o desconto real; a marca é genérica e sem dados de qualidade suficientes.
