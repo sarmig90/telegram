@@ -4482,3 +4482,29 @@
 19:31:44 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 19:31:44 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 19:31:45 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): TOPALL Pistola elétrica para pintura 850 W, depósito 1,4 L, 5 bicos — A evidência de mercado independente mostra um preço de 31,57 EUR, o que implica um desconto real de apenas 2% face ao preço promocional de 30,99 EUR, não cumprindo o limiar de 35% ou 20% para mínimo histórico. A ausência de histórico de preço verificado e a natureza genérica da marca impedem a classificação como oferta imperdível.
+
+===== RUN 2026-12-23 19:35:42 WET (#51420437805) =====
+19:35:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:35:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291016 (ASIN=B0GMY118XN, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:35:50 | INFO | Pesquisa web [tinysearch] 'Philips Sonicare Série 4100 HX4046/52 Escova de dentes elétrica sónica preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [431 hoje, 9528 mês]
+19:36:02 | INFO | Amazon EU [B0GMY118XN]: 3/3 lidas (ok=2, captcha=0, indisp=0, nao_fba=1) -> melhor Amazon.de 30.00 € (~40.51 € PT) vs 60.98 € (-20.47 €) [259/900 hoje, 4280 mês]
+19:36:02 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (40.51 EUR vs mediana 69.11 EUR, -41%, gemini-3.5-flash-lite) [resgatado Amazon.de] -> fila 2.ª auditoria.
+19:36:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291017 (ASIN=B07FMM2W12, modelo=gemini-3.5-flash-lite)...
+19:36:06 | INFO | Pesquisa web [tinysearch] 'Philips Avent SCD503/26 Vigilabebés de áudio DECT com comunicação bidirecional preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [432 hoje, 9529 mês]
+19:36:06 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:36:06 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:36:09 | WARNING | Erro na pesquisa ddgs (Philips Avent SCD503/26 Vigilabebés de áudio DECT com comunicação bidirecional preço Portugal Espanha): No results found.
+19:36:17 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Philips Avent SCD503/26 Vigilabebés de áudio DECT (1 unidade) — O preço promocional de 27,44€ na Amazon.es apresenta um desconto substancial face ao mercado nacional, embora exista apenas uma fonte externa independente validada.
+19:36:18 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:36:18 | INFO | [PortugalGeek] Sem novas publicações.
+19:36:18 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:36:18 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:36:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:36:19 | INFO | [Chollometro] Sem novas publicações.
+19:36:21 | INFO | Pesquisa reviews [tinysearch] 'Philips Sonicare Série 4100 HX4046/52 Escova de dentes review pros cons problemas' -> 10 resultado(s) [433 hoje, 9530 mês]
+19:36:21 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:36:21 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+19:36:21 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:36:21 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:36:21 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:36:22 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Philips Sonicare Série 4100 HX4046/52 (1 unidade) — O preço promocional de 40.51 € está abaixo da mediana de mercado (55.12 €) e representa um desconto real de 42% face à mediana, validando a oportunidade apesar do preço de referência da Philips ser igual ao promocional. [Bloqueado Python (2.ª auditoria): mediana real 55.12 EUR -> -27%]
