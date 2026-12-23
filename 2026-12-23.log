@@ -2930,3 +2930,38 @@
 14:05:54 | INFO | [Chollometro] A avaliar chollometro/91058 (ASIN=-, modelo=gemini-3.5-flash-lite)...
 14:06:00 | INFO | Pesquisa web [tinysearch] 'Lavasecadora Samsung 11kg/6kg preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [256 hoje, 9353 mês]
 14:06:09 | INFO | [Chollometro] Rejeitado (gemini-3.5-flash-lite | alta): Samsung Lavasecadora 11kg/6kg WD11DG6B85BKU3 — O preço promocional de 485.99€ compara favoravelmente com a mediana de mercado de 599.00€, resultando num desconto real de cerca de 19%, insuficiente para o estatuto de imperdível. [Bloqueado Python: teto média 90d 568.00 EUR (lojas 608.90 EUR) -> -14%]
+
+===== RUN 2026-12-23 14:10:49 WET (#51352422180) =====
+14:10:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:10:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290933 (ASIN=B0DV5BZ8SV, modelo=gemini-3.5-flash-lite)...
+14:10:54 | INFO | Pesquisa web [tinysearch] 'Herbal Essences Rosas Condicionador sem enxaguamento 10 em 1 com preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [257 hoje, 9354 mês]
+14:10:58 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (1.92 EUR vs mediana 5.26 EUR, -63%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:10:59 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290934 (ASIN=B0G26DV2X4, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:11:05 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://basketballemotion.com/pt/comprar/sapatilhas/reebok/engine-a-black-silver -> https://www.basketballemotion.com/pt/sapatilhas
+14:11:05 | INFO | Pesquisa web [tinysearch] 'Reebok Engine LT Sapatilhas de basquetebol para homem preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [258 hoje, 9355 mês]
+14:11:05 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+14:11:05 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:11:11 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.reebok.eu/pt-pt/products/engine-lt-shoes-100247400-4290 -> https://www.reebok.eu/pt-pt/products/engine-lt-shoes-100247400-4290
+14:11:31 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+14:11:31 | INFO | Pesquisa web [ddgs] 'Reebok Engine LT Sapatilhas de basquetebol para homem preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [15 hoje, 1396 mês]
+14:11:34 | WARNING | Erro na pesquisa ddgs (Reebok Engine LT Sapatilhas de preço): No results found.
+14:11:34 | INFO | Pesquisa Google Shopping [serpapi] 'Reebok Engine LT Sapatilhas de basquetebol para homem' -> 6 loja(s) (6 independentes, 5/8 hoje, 101 mês)
+14:11:44 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (36.59 EUR vs mediana 71.36 EUR, -49%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:11:44 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:11:44 | INFO | [PortugalGeek] Sem novas publicações.
+14:11:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:11:45 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B09H28Y81V): descontosAinanas/184263
+14:11:45 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184264 (ASIN=B09ZBGWYH9, modelo=gemini-3.5-flash-lite)...
+14:11:48 | INFO | Pesquisa web [tinysearch] 'Tomada inteligente Tapo pack de 1 com monitorização de energia preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [259 hoje, 9356 mês]
+14:11:58 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): TP-Link Tapo P115, Tomada Inteligente Wi-Fi c/ Monitorização de Energia (1 unidade) — O preço promocional de 14,22€ fica abaixo da média de mercado (17,45€), representando um desconto real de 19% face aos retalhistas independentes. [Bloqueado Python: mediana real 17.45 EUR -> -19%]
+14:11:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:11:59 | INFO | [Chollometro] Sem novas publicações.
+14:12:01 | INFO | Pesquisa reviews [tinysearch] 'Herbal Essences Rosas | Condicionador sem enxaguamento 10 review pros cons problemas' -> 4 resultado(s) [260 hoje, 9357 mês]
+14:12:04 | INFO | Pesquisa reviews [tinysearch] 'Reebok Engine LT Sapatilhas de basquetebol para homem review pros cons problemas' -> 4 resultado(s) [261 hoje, 9358 mês]
+14:12:04 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:12:04 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+14:12:04 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+14:12:07 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+14:12:07 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+14:12:38 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (3/16 hoje)): Herbal Essences Rosas Condicionador sem enxaguamento 10 em 1, 145 ml (-61% / 3.02 EUR)
+14:12:42 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (3/16 hoje)): Reebok Engine LT Sapatilhas de basquetebol para homem (par) (-49% / 34.77 EUR)
