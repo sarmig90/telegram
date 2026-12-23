@@ -3743,3 +3743,29 @@
 17:15:55 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FRZQBD79): descontosAinanas/184301
 17:15:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 17:15:55 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-23 17:20:47 WET (#51392935832) =====
+17:20:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:20:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290976 (ASIN=B0FWRPBMQH, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:20:54 | INFO | Pesquisa web [tinysearch] 'TAMPROAD Coluna Bluetooth portátil de 80 W para exterior com preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [335 hoje, 9432 mês]
+17:21:03 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (56.49 EUR vs mediana 71.14 EUR, -21%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+17:21:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290977 (ASIN=B0DSLT71MM, modelo=gemini-3.5-flash-lite)...
+17:21:06 | INFO | Pesquisa web [tinysearch] 'Artiach Dinosaurus Huevos Bolachas 140 g x 2 preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [336 hoje, 9433 mês]
+17:21:15 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Artiach Dinosaurus Huevos | Bolachas 140 g x 2 — O preço promocional de 3,36€ para 2 unidades representa um desconto real de cerca de 27% face à mediana de mercado de 4,58€, ficando abaixo do limiar de 35% necessário para o estatuto imperdível.
+17:21:16 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:21:16 | INFO | [PortugalGeek] Sem novas publicações.
+17:21:16 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+17:21:17 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184302 (ASIN=B0F6749CNK, modelo=gemini-3.5-flash-lite)...
+17:21:23 | INFO | Pesquisa web [tinysearch] 'Boneca Dora Canta e Explora com 30 4cm 2 canções preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [337 hoje, 9434 mês]
+17:21:30 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (20.27 EUR vs mediana 39.32 EUR, -48%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:21:31 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:21:31 | INFO | [Chollometro] Sem novas publicações.
+17:21:34 | INFO | Pesquisa reviews [tinysearch] 'TAMPROAD Coluna Bluetooth portátil de 80 W para review pros cons problemas' -> 10 resultado(s) [338 hoje, 9435 mês]
+17:21:37 | INFO | Pesquisa reviews [tinysearch] 'Spin Master Boneca Dora Canta e Explora 30,4cm review pros cons problemas' -> 10 resultado(s) [339 hoje, 9436 mês]
+17:21:37 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+17:21:37 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+17:21:37 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:21:37 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:21:37 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+17:21:39 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): TAMPROAD Coluna Bluetooth portátil de 80 W para exterior com subwoofer, luzes LED e ligação TWS (1 unidade) — Rejeitado por falta de fontes independentes: a pesquisa retornou apenas marcas diferentes (Energy Sistem, Drakkar, Haeger) ou sites de reviews sem preço de venda, impossibilitando a validação do desconto real.
+17:21:42 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (27/95 hoje)): Spin Master Boneca Dora Canta e Explora 30,4cm (1 unidade) (-48% / 19.05 EUR)
