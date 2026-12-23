@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/289939",
-    "bilbiamtengarsada/289940",
     "bilbiamtengarsada/289941",
     "bilbiamtengarsada/289942",
     "portugalgeek/306301",
@@ -2005,7 +2003,9 @@
     "chollometro/91043",
     "descontosAinanas/184182",
     "descontosAinanas/184183",
-    "descontosAinanas/184184"
+    "descontosAinanas/184184",
+    "descontosAinanas/184185",
+    "chollometro/91044"
   ],
   "alerted_items": {
     "asin:B0H3C1N5TN": {
@@ -4321,6 +4321,10 @@
     "asin:B0C36J3N19": {
       "ts": 1798011952,
       "price": 7.62
+    },
+    "asin:B0FB46CNYC": {
+      "ts": 1798013146,
+      "price": 350.7
     }
   },
   "evaluated_fingerprints": [
@@ -13040,6 +13044,20 @@
       "ts": 1798010480.8240712,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184181"
+    },
+    {
+      "tokens": [
+        "relogio",
+        "cronografo",
+        "seiko",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 350.7,
+      "ts": 1798013146.531435,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184185"
     }
   ],
   "pending_verify": {},
@@ -15013,7 +15031,7 @@
       "2026-12-20": 45,
       "2026-12-21": 45,
       "2026-12-22": 45,
-      "2026-12-23": 12
+      "2026-12-23": 13
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -15029,7 +15047,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 39
+      "2026-12-23": 40
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25843,24 +25861,18 @@
         "p": 6.87,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FB46CNYC": [
+      {
+        "ts": 1798013146,
+        "p": 350.7,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797983539,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290795",
-      "produto": "Tommy Hilfiger, T-shirt Tommy Logo amarela para homem, 1 unidade",
-      "promo": 18.95,
-      "market": 19.95,
-      "disc": 5,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "A média de 90 dias de 31,55€ da imagem é superior aos preços reais externos, pelo que o teto do habitual é 19,95€ (Zalando, mesmo modelo), dando apenas ~5% de…",
-      "url": "https://www.amazon.es/dp/B0GF9WQNV4"
-    },
     {
       "ts": 1797984114,
       "channel": "Dezcontos.pt",
@@ -26042,17 +26054,32 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço promocional de 6,87€ representa um desconto real de 47% face à média dos preços de mercado encontrados (12,94€), tornando a oferta muito atrativa. [Blo…",
       "url": "https://www.amazon.es/dp/B0DNFPVBQH"
+    },
+    {
+      "ts": 1798013146,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184185",
+      "produto": "Relógio cronógrafo Seiko para homem (ASIN B0FB46CNYC)",
+      "promo": 350.7,
+      "market": 447.27,
+      "disc": 22,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O desconto anunciado é de 22%, mas a falta de pelo menos duas fontes independentes na evidência para este modelo exato impede a validação rigorosa do preço de…",
+      "url": "https://www.amazon.es/dp/B0FB46CNYC"
     }
   ],
   "stage1_usage": {
-    "gemini-3.5-flash-lite": [],
+    "gemini-3.5-flash-lite": [
+      1798013146.531394
+    ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798010453,
+      "ts": 1798013142,
       "reason": "erro 432"
     }
   },
@@ -26154,8 +26181,8 @@
         "super_published": 4
       },
       "2026-12-23": {
-        "seen": 13,
-        "evaluated": 7,
+        "seen": 14,
+        "evaluated": 8,
         "published": 2,
         "super_published": 2
       }
@@ -26201,7 +26228,7 @@
         "evaluated": 6
       },
       "2026-12-23": {
-        "seen": 2
+        "seen": 3
       }
     },
     "portugalgeek": {
@@ -26318,10 +26345,10 @@
       "e2_rejected": 4,
       "e2_batches": 8,
       "rej_low_disc": 7,
-      "rej_no_sources": 6,
+      "rej_no_sources": 7,
       "rej_low_qual": 1,
       "rej_dup": 9,
-      "rej_local": 2,
+      "rej_local": 3,
       "amz_eu_checked": 5,
       "model_errors": {
         "openrouter:z-ai/glm-5.3:free": {
