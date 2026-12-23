@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290081",
-    "bilbiamtengarsada/290082",
-    "portugalgeek/306422",
-    "descontosAinanas/183700",
     "descontosAinanas/183701",
     "descontosAinanas/183702",
     "descontosAinanas/183703",
@@ -2005,7 +2001,11 @@
     "descontosAinanas/184353",
     "descontosAinanas/184354",
     "descontosAinanas/184355",
-    "descontosAinanas/184356"
+    "descontosAinanas/184356",
+    "descontosAinanas/184357",
+    "descontosAinanas/184358",
+    "descontosAinanas/184359",
+    "descontosAinanas/184360"
   ],
   "alerted_items": {
     "asin:B0D4DVL4GD": {
@@ -2382,9 +2382,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B01EOX0B6Q": {
-      "ts": 1797975353
-    },
     "asin:B0FDWBRQH4": {
       "ts": 1797976545,
       "price": 16.25
@@ -3715,25 +3712,21 @@
     "asin:B0FVT6V56X": {
       "ts": 1798061537,
       "price": 290.73
+    },
+    "asin:B07B93TYZD": {
+      "ts": 1798062063,
+      "price": 40.25
+    },
+    "asin:B0DDCDCBBY": {
+      "ts": 1798062080,
+      "price": 14.23
+    },
+    "asin:B0D9QDKM59": {
+      "ts": 1798062095,
+      "price": 300.0
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "top",
-        "deals",
-        "oportunidades",
-        "nao",
-        "perder",
-        "hoje"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": null,
-      "ts": 1797975353.6620467,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184146"
-    },
     {
       "tokens": [
         "projetor",
@@ -9716,6 +9709,60 @@
       "ts": 1798061537.0284514,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184356"
+    },
+    {
+      "tokens": [
+        "sapatos",
+        "clarks",
+        "linvale",
+        "jerica",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 40.25,
+      "ts": 1798062063.8953214,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184357"
+    },
+    {
+      "tokens": [
+        "alho",
+        "granulado",
+        "fuchs",
+        "professional",
+        "embalagem",
+        "1kg",
+        "aromas",
+        "corantes",
+        "conservantes",
+        "ou",
+        "oleo"
+      ],
+      "codes": [
+        "1kg"
+      ],
+      "strong_codes": [],
+      "price": 14.23,
+      "ts": 1798062080.059695,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184359"
+    },
+    {
+      "tokens": [
+        "top",
+        "deals",
+        "oportunidades",
+        "nao",
+        "perder",
+        "hoje"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 300.0,
+      "ts": 1798062095.7559462,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184360"
     }
   ],
   "pending_verify": {},
@@ -9804,7 +9851,8 @@
       1798054304.2998548,
       1798054581.5573792,
       1798055840.6378934,
-      1798061542.3342912
+      1798061542.3342912,
+      1798062104.7989485
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -11737,7 +11785,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 468
+      "2026-12-23": 474
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11767,7 +11815,7 @@
       "2026-12-20": 196,
       "2026-12-21": 131,
       "2026-12-22": 123,
-      "2026-12-23": 71
+      "2026-12-23": 72
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -22552,37 +22600,25 @@
         "p": 290.73,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B07B93TYZD": [
+      {
+        "ts": 1798062063,
+        "p": 40.25,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0DDCDCBBY": [
+      {
+        "ts": 1798062080,
+        "p": 14.23,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798055783,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291026",
-      "produto": "Braun Secador de Cabelo HD 2.1 2100W Branco",
-      "promo": 23.67,
-      "market": 34.51,
-      "disc": 31,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto relevante face ao mercado, mas existe apenas uma fonte externa independente validada na evidência, impedindo a atribuição de con…",
-      "url": "https://www.amazon.es/dp/B0DV9W5RV5"
-    },
-    {
-      "ts": 1798055844,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291024",
-      "produto": "Wilson NFL Team Tailgate | Bola de futebol americano júnior, 1 unidade",
-      "promo": 13.71,
-      "market": 18.85,
-      "disc": 27,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "A 13.71 € face à mediana de mercado de 18.85 € em 2 referências validadas (17.85 € – 19.85 €), garantindo 27% de desconto real (poupança de 5.14 €).",
-      "url": "https://www.amazon.es/dp/B0CQRW2BXK"
-    },
     {
       "ts": 1798055853,
       "channel": "Dezcontos.pt",
@@ -22751,6 +22787,32 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional (8,93€) representa um desconto real de 30% face ao preço de mercado validado (12,70€). Embora o desconto seja inferior a 35%, a relação qua…",
       "url": "https://www.amazon.es/dp/B08BCTKSWD"
+    },
+    {
+      "ts": 1798062080,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184359",
+      "produto": "Alho granulado Fuchs Professional 1kg",
+      "promo": 14.23,
+      "market": 14.23,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar da alegação de desconto de 40%, a ausência de pelo menos duas fontes independentes de retalho na evidência impede a validação rigorosa do preço habitual…",
+      "url": "https://www.amazon.es/dp/B0DDCDCBBY"
+    },
+    {
+      "ts": 1798062105,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184357",
+      "produto": "Sapatos Clarks Linvale Jerica para mulher (1 par)",
+      "promo": 40.25,
+      "market": 59.95,
+      "disc": 33,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 40,25€ representa um desconto real de ~33% face à mediana de mercado de 59,95€ (entre 55,95€ e 63,95€ na loja oficial). Embora o descont…",
+      "url": "https://www.amazon.es/dp/B07B93TYZD"
     }
   ],
   "stage1_usage": {
@@ -23007,7 +23069,9 @@
       1798061470.1581864,
       1798061482.0800936,
       1798061520.2496908,
-      1798061537.028404
+      1798061537.028404,
+      1798062063.895275,
+      1798062080.0596523
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -23018,7 +23082,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798061464,
+      "ts": 1798062055,
       "reason": "erro 432"
     }
   },
@@ -23120,8 +23184,8 @@
         "super_published": 4
       },
       "2026-12-23": {
-        "seen": 182,
-        "evaluated": 80,
+        "seen": 186,
+        "evaluated": 82,
         "published": 21,
         "super_published": 10
       }
@@ -23281,16 +23345,16 @@
       }
     },
     "2026-12-23": {
-      "e1_candidates": 140,
-      "e2_audited": 140,
+      "e1_candidates": 141,
+      "e2_audited": 141,
       "e2_approved": 84,
-      "e2_rejected": 56,
-      "e2_batches": 94,
+      "e2_rejected": 57,
+      "e2_batches": 95,
       "e2_batches_vision": 35,
       "rej_low_disc": 90,
-      "rej_no_sources": 103,
+      "rej_no_sources": 106,
       "rej_low_qual": 1,
-      "rej_dup": 142,
+      "rej_dup": 143,
       "rej_local": 24,
       "amz_eu_checked": 41,
       "amz_eu_cheaper": 2,
