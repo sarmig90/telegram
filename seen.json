@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306370",
     "portugalgeek/306371",
     "portugalgeek/306372",
     "portugalgeek/306373",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/290970",
     "bilbiamtengarsada/290971",
     "descontosAinanas/184297",
-    "chollometro/91063"
+    "chollometro/91063",
+    "bilbiamtengarsada/290972"
   ],
   "alerted_items": {
     "asin:B0GHRDJX5N": {
@@ -4019,6 +4019,10 @@
     "asin:B0G8J67P1D": {
       "ts": 1798045361,
       "price": 33.75
+    },
+    "asin:B0DG24M3VB": {
+      "ts": 1798045555,
+      "price": 12.3
     }
   },
   "evaluated_fingerprints": [
@@ -13360,7 +13364,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 329
+      "2026-12-23": 330
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13416,27 +13420,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/hukzhv": [
-      {
-        "ts": 1797761686,
-        "p": 20.23,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/uBLZII": [
-      {
-        "ts": 1797761707,
-        "p": 27.64,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/NN62oQ": [
-      {
-        "ts": 1797761718,
-        "p": 54.23,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/i0VYjY": [
       {
         "ts": 1797761733,
@@ -24196,24 +24179,18 @@
         "p": 33.75,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DG24M3VB": [
+      {
+        "ts": 1798045555,
+        "p": 12.3,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798037525,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290949",
-      "produto": "Clarks Craft Speed Sapatilhas casuais para homem (1 unidade)",
-      "promo": 39.5,
-      "market": 34.99,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado porque o preço promocional de 39,50 € é superior ao preço encontrado em retalhista independente (Spartoo.pt, 34,99 €), tornando a oferta não competit…",
-      "url": "https://www.amazon.es/dp/B0D5DJWB7P"
-    },
     {
       "ts": 1798037791,
       "channel": "Dezcontos.pt",
@@ -24395,6 +24372,19 @@
       "stage": "2.ª auditoria",
       "reason": "Não existem preços de mercado independentes para calcular desconto real; a média de 90 dias indicada não é confirmada por fontes externas.",
       "url": "https://www.amazon.es/dp/B0HFBYPNGN"
+    },
+    {
+      "ts": 1798045555,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290972",
+      "produto": "Leafigure Pack de 2 leggings desportivos de cintura subida com bolsos para mulher",
+      "promo": 12.3,
+      "market": 15.24,
+      "disc": 19,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A ausência de retalhistas independentes ou histórico verificado na evidência impede a validação rigorosa de um desconto real superior a 35%.",
+      "url": "https://www.amazon.es/dp/B0DG24M3VB"
     }
   ],
   "stage1_usage": {
@@ -24568,7 +24558,8 @@
       1798042271.5785065,
       1798045303.326252,
       1798045329.3057108,
-      1798045361.5137343
+      1798045361.5137343,
+      1798045555.3053098
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -24632,8 +24623,8 @@
         "super_published": 26
       },
       "2026-12-23": {
-        "seen": 171,
-        "evaluated": 137,
+        "seen": 172,
+        "evaluated": 138,
         "published": 52,
         "super_published": 32
       }
@@ -24849,7 +24840,7 @@
       "e2_batches": 70,
       "e2_batches_vision": 35,
       "rej_low_disc": 63,
-      "rej_no_sources": 60,
+      "rej_no_sources": 61,
       "rej_low_qual": 1,
       "rej_dup": 105,
       "rej_local": 18,
