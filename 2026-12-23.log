@@ -3646,3 +3646,42 @@
 16:55:39 | INFO | [Descontos AINANAS] Sem novas publicações.
 16:55:40 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 16:55:40 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-23 17:01:30 WET (#51388777122) =====
+17:01:30 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:01:31 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290969 (ASIN=B0HFBYPNGN, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:01:40 | INFO | Pesquisa web [tinysearch] 'Shalve Conjunto de 44 pendentes de Natal em madeira para preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [324 hoje, 9421 mês]
+17:01:43 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (2.02 EUR vs mediana 5.07 EUR, -60%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:01:44 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290970 (ASIN=B0GVDQY27P, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:01:46 | INFO | Pesquisa web [tinysearch] 'JUOVI Power Bank 15000 mAh Carregador portátil de 45 W preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [325 hoje, 9422 mês]
+17:01:47 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+17:01:47 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+17:01:49 | INFO | Pesquisa web [ddgs] 'JUOVI Power Bank 15000 mAh Carregador portátil de 45 W preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [32 hoje, 1413 mês]
+17:01:52 | WARNING | Erro na pesquisa ddgs (JUOVI Power Bank 15000 mAh preço): No results found.
+17:01:52 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+17:01:57 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0GVDQY27P camelcamelcamel keepa savemoney historico precio amazon.es' -> 5 resultados (0 histórico, 0 retalhistas) [326 hoje, 9423 mês]
+17:02:00 | INFO | Pesquisa histórico Amazon [ddgs] 'B0GVDQY27P camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [33 hoje, 1414 mês]
+17:02:09 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): JUOVI Power Bank 15000 mAh 45W com cabo USB-C (Rosa) — A falta de histórico de preços verificado em fontes externas independentes impede a confirmação de um verdadeiro mínimo histórico, resultando num nível de confiança baixo.
+17:02:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290971 (ASIN=B0G8J67P1D, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:02:28 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [203/900 hoje, 4224 mês]
+17:02:28 | INFO | Pesquisa web [tinysearch] 'ABRILA Aifos 90 W Ventilador 3 em 1 de chão preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [327 hoje, 9424 mês]
+17:02:32 | WARNING | Erro na pesquisa ddgs (ABRILA Aifos 90 W Ventilador 3 em 1 de chão preço Portugal Espanha): No results found.
+17:02:32 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+17:02:41 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (33.75 EUR vs mediana 55.41 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:02:42 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:02:42 | INFO | [PortugalGeek] Sem novas publicações.
+17:02:43 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+17:02:44 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DQWQVY3G): descontosAinanas/184297
+17:02:45 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:02:45 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91063
+17:02:48 | INFO | Pesquisa reviews [tinysearch] 'Shalve Conjunto de 44 pendentes de Natal em review pros cons problemas' -> 10 resultado(s) [328 hoje, 9425 mês]
+17:02:51 | INFO | Pesquisa reviews [tinysearch] 'ABRILA Aifos 90 W | Ventilador 3 em review pros cons problemas' -> 10 resultado(s) [329 hoje, 9426 mês]
+17:02:51 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+17:02:51 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+17:02:51 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:02:51 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:02:51 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+17:02:51 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1168. The request's expected output tokens exceed the enforc…
+17:02:51 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+17:02:59 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Shalve Conjunto de 44 pendentes de Natal em madeira para árvore — Não existem preços de mercado independentes para calcular desconto real; a média de 90 dias indicada não é confirmada por fontes externas.
+17:03:01 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (7/200 hoje)): ABRILA Aifos 90 W | Ventilador 3 em 1 (chão, parede e mesa) (-39% / 21.66 EUR)
