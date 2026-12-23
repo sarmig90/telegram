@@ -1391,3 +1391,32 @@
 08:50:48 | INFO | [Descontos AINANAS] Sem novas publicações.
 08:50:49 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:50:49 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-23 08:55:36 WET (#51291740011) =====
+08:55:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:55:36 | INFO | [Dezcontos.pt] Sem novas publicações.
+08:55:36 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:55:36 | INFO | [PortugalGeek] Sem novas publicações.
+08:55:36 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:55:37 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184195 (ASIN=B0FVJ5DJZN, modelo=gemini-3.5-flash-lite)...
+08:55:56 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [39/900 hoje, 4060 mês]
+08:55:56 | INFO | Pesquisa web [tinysearch] 'Bola de futebol adidas Real Madrid Home Club cosida à preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [51 hoje, 9148 mês]
+08:55:57 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+08:55:57 | INFO | Pesquisa web [exa] 'Bola de futebol adidas Real Madrid Home Club cosida à preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [16/45 hoje, 645 mês]
+08:56:03 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (15.12 EUR vs mediana 23.0 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:56:03 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184196 (ASIN=B0FVY3V2QH, modelo=gemini-3.5-flash-lite)...
+08:56:06 | INFO | Pesquisa web [tinysearch] 'Ténis de lona Tommy Hilfiger TH Boat Vulc para homem preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [52 hoje, 9149 mês]
+08:56:18 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Ténis de lona Tommy Hilfiger TH Boat Vulc homem, 1 unidade — O preço promocional de 23,98€ fica significativamente abaixo do valor praticado no mercado (cerca de 52,99€), representando um desconto real de 55% numa marca reconhecida. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+08:56:18 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:56:18 | INFO | [Chollometro] Sem novas publicações.
+08:56:23 | INFO | Pesquisa reviews [tinysearch] 'Bola de futebol adidas Real Madrid Home Club review pros cons problemas' -> 4 resultado(s) [53 hoje, 9150 mês]
+08:56:23 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:56:25 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+08:56:25 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:56:40 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+08:56:40 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+08:57:23 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+08:57:23 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+08:57:24 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:57:24 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+08:57:25 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Bola de futebol adidas Real Madrid Home Club (1 unidade) — O preço promocional de 15,12€ está significativamente abaixo da mediana de mercado de 23,00€ (desconto real de ~34%), validado por 6 retalhistas independentes. A marca adidas oferece qualidade técnica sólida para este nível de produto, tornando a oferta vantajosa. [Bloqueado Python (2.ª auditoria): mediana real 23.00 EUR -> -34%]
