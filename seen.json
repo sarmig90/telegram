@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306289",
     "portugalgeek/306290",
     "portugalgeek/306291",
     "portugalgeek/306292",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/290816",
     "bilbiamtengarsada/290817",
     "bilbiamtengarsada/290818",
-    "bilbiamtengarsada/290819"
+    "bilbiamtengarsada/290819",
+    "descontosAinanas/184174"
   ],
   "alerted_items": {
     "asin:B0H3C1N5TN": {
@@ -4313,6 +4313,10 @@
     "url:dezcontos.pt/promocoes/top-vendas": {
       "ts": 1797986764,
       "price": 7.98
+    },
+    "asin:B0CB4PSWXX": {
+      "ts": 1797990358,
+      "price": 29.76
     }
   },
   "evaluated_fingerprints": [
@@ -13038,6 +13042,26 @@
       "ts": 1797986764.3984182,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/290819"
+    },
+    {
+      "tokens": [
+        "atelie",
+        "moda",
+        "style",
+        "ever",
+        "35",
+        "acessorios",
+        "incluindo",
+        "cartoes",
+        "moldes",
+        "autocolantes"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 29.76,
+      "ts": 1797990358.6793787,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184174"
     }
   ],
   "pending_verify": {},
@@ -15061,7 +15085,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 30
+      "2026-12-23": 31
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15103,7 +15127,7 @@
       "2026-12-20": 526,
       "2026-12-21": 392,
       "2026-12-22": 436,
-      "2026-12-23": 17
+      "2026-12-23": 19
     },
     "vinted": {
       "2026-12-13": 6,
@@ -25875,24 +25899,18 @@
         "p": 7.98,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0CB4PSWXX": [
+      {
+        "ts": 1797990358,
+        "p": 29.76,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1797981964,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290785",
-      "produto": "LEGO Creator 3 em 1 Fauna Selvagem: Flamingo Rosa (31170), 288 peças, 1 unidade",
-      "promo": 17.27,
-      "market": 17.59,
-      "disc": 2,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Apenas 1 retalhista/comparador independente válido para o mesmo modelo (17,59€ no idealo.es) e sem histórico Amazon verificado na evidência, pelo que a confian…",
-      "url": "https://www.amazon.es/dp/B0DHSGF8FD"
-    },
     {
       "ts": 1797982302,
       "channel": "Dezcontos.pt",
@@ -26074,6 +26092,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O desconto de 49% face ao preço médio de 90 dias é expressivo, contudo, a ausência de retalhistas independentes para validação do preço de mercado obriga a uma…",
       "url": "https://www.dezcontos.pt/promocoes/top-vendas#resultados"
+    },
+    {
+      "ts": 1797990358,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184174",
+      "produto": "Canal Toys Style 4 Ever Fashion Designer Studio (1 unidade)",
+      "promo": 29.76,
+      "market": 35.28,
+      "disc": 16,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 29,76€ é inferior à média de mercado de 35,28€ praticada por retalhistas independentes. Embora o desconto real seja de 16% e não 51% com…",
+      "url": "https://www.amazon.es/dp/B0CB4PSWXX"
     }
   ],
   "stage1_usage": {
@@ -26511,7 +26542,8 @@
       1797986146.678004,
       1797986465.618741,
       1797986477.2159202,
-      1797986764.3983805
+      1797986764.3983805,
+      1797990358.6793358
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26620,8 +26652,8 @@
         "super_published": 4
       },
       "2026-12-23": {
-        "seen": 2,
-        "evaluated": 1,
+        "seen": 3,
+        "evaluated": 2,
         "published": 1,
         "super_published": 1
       }
@@ -26780,7 +26812,7 @@
       "e2_approved": 8,
       "e2_rejected": 4,
       "e2_batches": 7,
-      "rej_low_disc": 4,
+      "rej_low_disc": 5,
       "rej_no_sources": 4,
       "rej_low_qual": 1,
       "rej_dup": 4,
