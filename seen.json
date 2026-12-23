@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183603",
-    "descontosAinanas/183604",
     "descontosAinanas/183605",
     "descontosAinanas/183606",
     "bilbiamtengarsada/289998",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/290879",
     "descontosAinanas/184237",
     "descontosAinanas/184238",
-    "descontosAinanas/184239"
+    "descontosAinanas/184239",
+    "bilbiamtengarsada/290880",
+    "bilbiamtengarsada/290881"
   ],
   "alerted_items": {
     "asin:B0CJWCNJQL": {
@@ -4305,6 +4305,14 @@
     "asin:B0FH4RXT3B": {
       "ts": 1798024551,
       "price": 16.25
+    },
+    "asin:B0FH6ZXR3N": {
+      "ts": 1798024643,
+      "price": 28.45
+    },
+    "asin:B0G3VYMH7B": {
+      "ts": 1798024656,
+      "price": 7.1
     }
   },
   "evaluated_fingerprints": [
@@ -12678,6 +12686,52 @@
       "ts": 1798024551.3484864,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184239"
+    },
+    {
+      "tokens": [
+        "ufesa",
+        "radiance",
+        "pro",
+        "2400",
+        "secador",
+        "cabelo",
+        "profissional",
+        "motor",
+        "ac",
+        "tecnologia",
+        "ionica"
+      ],
+      "codes": [
+        "2400"
+      ],
+      "strong_codes": [
+        "2400"
+      ],
+      "price": 28.45,
+      "ts": 1798024643.8951757,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290880"
+    },
+    {
+      "tokens": [
+        "aisens",
+        "gan",
+        "45",
+        "carregador",
+        "rede",
+        "usb-c",
+        "pd",
+        "3.0",
+        "branco"
+      ],
+      "codes": [
+        "3.0"
+      ],
+      "strong_codes": [],
+      "price": 7.1,
+      "ts": 1798024656.055131,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290881"
     }
   ],
   "pending_verify": {},
@@ -12697,7 +12751,8 @@
       1798023175.5701156,
       1798024319.489454,
       1798024560.18788,
-      1798024605.1061223
+      1798024605.1061223,
+      1798024660.4919534
     ],
     "gemini-3.5-flash-lite": [],
     "gemini-3-flash-preview": [],
@@ -14903,7 +14958,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 179
+      "2026-12-23": 182
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14959,41 +15014,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/oDBlmn": [
-      {
-        "ts": 1797757004,
-        "p": 10.93,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/v4UfVh": [
-      {
-        "ts": 1797757016,
-        "p": 6.17,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/UpJd1R": [
-      {
-        "ts": 1797757028,
-        "p": 23.37,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/2lc8wx": [
-      {
-        "ts": 1797757039,
-        "p": 55.9,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/m9YrT4": [
-      {
-        "ts": 1797757100,
-        "p": 9.75,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/8mBv8t": [
       {
         "ts": 1797757111,
@@ -25753,37 +25773,25 @@
         "p": 16.25,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FH6ZXR3N": [
+      {
+        "ts": 1798024643,
+        "p": 28.45,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0G3VYMH7B": [
+      {
+        "ts": 1798024656,
+        "p": 7.1,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798022776,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290864",
-      "produto": "Braun Silk-expert Mini PL1112 | Depiladora de luz pulsada, rosa",
-      "promo": 233.79,
-      "market": 281.28,
-      "disc": 17,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 233,79 € bate a concorrência direta (Worten a 268,50 €) e a média de 90 dias (281,28 €), mas o desconto real face ao retalhista mais eco…",
-      "url": "https://www.amazon.es/dp/B0G4CSYZ2X"
-    },
-    {
-      "ts": 1798022794,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184227",
-      "produto": "Warrior Raw Flapjack, Pack de 12 barritas x 75 g (Chocolate e Laranja)",
-      "promo": 13.41,
-      "market": 21.33,
-      "disc": 37,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O pack de 12 barritas está a 13,41€ face a uma referência de mercado habitual de 21,33€, representando um desconto real de 37% e atingindo um mínimo histórico…",
-      "url": "https://www.amazon.es/dp/B0BN8WH52Y"
-    },
     {
       "ts": 1798023072,
       "channel": "Dezcontos.pt",
@@ -25952,6 +25960,32 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de retalhistas independentes suficientes para o modelo exato BT5565 e ausência de histórico de preço Amazon verificado na evidência.",
       "url": "https://www.amazon.es/dp/B0DQWTBB6M"
+    },
+    {
+      "ts": 1798024643,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290880",
+      "produto": "Ufesa Radiance Pro 2400 W (Secador de cabelo profissional)",
+      "promo": 28.45,
+      "market": 31.0,
+      "disc": 8,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 28,45€ é apenas ligeiramente inferior ao valor praticado por outros retalhistas (cerca de 30,89€), representando um desconto real de ape…",
+      "url": "https://www.amazon.es/dp/B0FH6ZXR3N"
+    },
+    {
+      "ts": 1798024671,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/290881",
+      "produto": "AISENS A110-0969 Carregador de parede GaN 45W USB-C PD 3.0, Branco (1 unidade)",
+      "promo": 7.1,
+      "market": 12.95,
+      "disc": 45,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Apesar do preço promocional de 7,10 EUR representar um desconto de 45% face à única referência válida (12,95 EUR na PCBox), apenas existe 1 retalhista independ…",
+      "url": "https://www.amazon.es/dp/B0G3VYMH7B"
     }
   ],
   "stage1_usage": {
@@ -26033,7 +26067,9 @@
       1798024510.1421206,
       1798024522.5927134,
       1798024540.5315459,
-      1798024551.3484495
+      1798024551.3484495,
+      1798024643.8951368,
+      1798024656.0550888
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -26101,8 +26137,8 @@
         "super_published": 26
       },
       "2026-12-23": {
-        "seen": 79,
-        "evaluated": 64,
+        "seen": 81,
+        "evaluated": 66,
         "published": 25,
         "super_published": 13
       }
@@ -26311,14 +26347,14 @@
       }
     },
     "2026-12-23": {
-      "e1_candidates": 59,
-      "e2_audited": 59,
+      "e1_candidates": 60,
+      "e2_audited": 60,
       "e2_approved": 39,
-      "e2_rejected": 20,
-      "e2_batches": 37,
-      "e2_batches_vision": 24,
-      "rej_low_disc": 33,
-      "rej_no_sources": 30,
+      "e2_rejected": 21,
+      "e2_batches": 38,
+      "e2_batches_vision": 25,
+      "rej_low_disc": 34,
+      "rej_no_sources": 31,
       "rej_low_qual": 1,
       "rej_dup": 47,
       "rej_local": 7,
