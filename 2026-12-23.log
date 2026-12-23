@@ -5135,3 +5135,32 @@
 22:11:25 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0HGBKNYBL): descontosAinanas/184366
 22:11:25 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:11:25 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-23 22:15:46 WET (#51451019359) =====
+22:15:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:15:46 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:15:47 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:15:47 | INFO | [PortugalGeek] Sem novas publicações.
+22:15:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:15:48 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184367 (ASIN=B0CD312GVR, modelo=gemini-3.5-flash-lite)...
+22:15:52 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://ich-will-zu-nagel.de/de/zuru-mini-brands/137913-mini-brands-fashion-serie-3-sortiert4894680029583-4894680029583.html -> https://ich-will-zu-nagel.de/de/zuru-mini-brands/137913-mini-brands-fashion-serie-3-sortiert4894680029583-4894680029583.html
+22:16:14 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+22:16:14 | INFO | Pesquisa web [tinysearch] 'Miniaturas de moda ZURU Mini Brands Fashion Series 3 pack preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [497 hoje, 9594 mês]
+22:16:17 | INFO | Pesquisa web [tinysearch] 'Miniaturas de moda ZURU Mini Brands Fashion Series preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [498 hoje, 9595 mês]
+22:16:19 | WARNING | API Gemini indisponível (503 em 1.3s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+22:16:32 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Zuru Mini Brands Fashion Series 3, pack de 2 cápsulas — A oferta apresenta um desconto interessante de cerca de 29% face ao preço de mercado de referência, mas não atinge o limiar obrigatório de 35% para ser considerada imperdível.
+22:16:32 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184368 (ASIN=B0CZ15Z7KB, modelo=gemini-3.5-flash-lite)...
+22:16:37 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [281/900 hoje, 4302 mês]
+22:16:37 | INFO | Pesquisa web [tinysearch] 'Garrafa adidas Tiro com capacidade de 750 ml fecho de preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [499 hoje, 9596 mês]
+22:16:39 | INFO | Pesquisa web [tinysearch] 'Garrafa adidas Tiro com capacidade de ml fecho preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [500 hoje, 9597 mês]
+22:16:49 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (30%)): Garrafa adidas Tiro 750 ml
+22:16:49 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (6.28 EUR vs mediana 9.0 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+22:16:50 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:16:50 | INFO | [Chollometro] Sem novas publicações.
+22:16:53 | INFO | Pesquisa reviews [tinysearch] 'Garrafa adidas Tiro review pros cons problemas' -> 10 resultado(s) [501 hoje, 9598 mês]
+22:16:53 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:16:53 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+22:16:53 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:16:53 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:16:53 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+22:16:54 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Garrafa adidas Tiro 750 ml — O preço promocional de 6,28€ representa um desconto real de 37% face ao preço de mercado independente de 9,99€ encontrado na Sprintersports, cumprindo o critério de desconto >= 35%. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
