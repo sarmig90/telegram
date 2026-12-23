@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290051",
-    "bilbiamtengarsada/290052",
-    "bilbiamtengarsada/290053",
     "bilbiamtengarsada/290054",
     "bilbiamtengarsada/290055",
     "descontosAinanas/183688",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/291007",
     "bilbiamtengarsada/291008",
     "bilbiamtengarsada/291009",
-    "bilbiamtengarsada/291010"
+    "bilbiamtengarsada/291010",
+    "bilbiamtengarsada/291011",
+    "descontosAinanas/184337",
+    "descontosAinanas/184338"
   ],
   "alerted_items": {
     "asin:B0FDH186TM": {
@@ -3983,6 +3983,14 @@
     "asin:B0FH4W8J3Y": {
       "ts": 1798053068,
       "price": 15.24
+    },
+    "asin:B0F6YG5P11": {
+      "ts": 1798053369,
+      "price": 76.24
+    },
+    "asin:B0G3Q5HGCP": {
+      "ts": 1798053386,
+      "price": 21.34
     }
   },
   "evaluated_fingerprints": [
@@ -10867,6 +10875,49 @@
       "ts": 1798053068.3288517,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291010"
+    },
+    {
+      "tokens": [
+        "braun",
+        "series",
+        "52-a1820si",
+        "maquina",
+        "barbear",
+        "eletrica",
+        "laminas",
+        "homem",
+        "azul"
+      ],
+      "codes": [
+        "52-a1820si"
+      ],
+      "strong_codes": [
+        "52-a1820si"
+      ],
+      "price": 76.24,
+      "ts": 1798053369.256469,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291011"
+    },
+    {
+      "tokens": [
+        "boneca",
+        "futebolista",
+        "barbie",
+        "roll",
+        "reveal",
+        "morena",
+        "surpresas",
+        "incluindo",
+        "autocolantes",
+        "acessorios"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 21.34,
+      "ts": 1798053386.0482037,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184337"
     }
   ],
   "pending_verify": {},
@@ -10961,7 +11012,8 @@
       1798036366.2716296,
       1798038692.6141343,
       1798045371.0835466,
-      1798046762.4656389
+      1798046762.4656389,
+      1798053388.7314868
     ],
     "openrouter:meta/muse-ember-1.1:free": [],
     "nvidia:z-ai/glm-5.3-flash": [],
@@ -13281,7 +13333,7 @@
       "2026-12-20": 935,
       "2026-12-21": 799,
       "2026-12-22": 761,
-      "2026-12-23": 419
+      "2026-12-23": 422
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13311,7 +13363,7 @@
       "2026-12-20": 196,
       "2026-12-21": 131,
       "2026-12-22": 123,
-      "2026-12-23": 53
+      "2026-12-23": 56
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -13324,7 +13376,7 @@
       "2026-12-20": 526,
       "2026-12-21": 392,
       "2026-12-22": 436,
-      "2026-12-23": 251
+      "2026-12-23": 252
     },
     "vinted": {
       "2026-12-13": 6,
@@ -24101,37 +24153,18 @@
         "p": 15.24,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0F6YG5P11": [
+      {
+        "ts": 1798053369,
+        "p": 76.24,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798050371,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184328",
-      "produto": "Reebok Sapatilhas Court Advance Mulher",
-      "promo": 39.64,
-      "market": 36.52,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 39,64€ está em linha com os valores habituais praticados no mercado português (mediana de 39,99€), não representando um desconto real si…",
-      "url": "https://www.amazon.es/dp/B0FBFN5BD2"
-    },
-    {
-      "ts": 1798050375,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290997",
-      "produto": "Revell Fokker Dr.1 Manfred von Richthofen | Maqueta de avião escala 1:28, 66 peças",
-      "promo": 13.79,
-      "market": 20.29,
-      "disc": 32,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 13,79 € representa um desconto real de ~34% face à mediana de mercado (20,29 €) calculada com base em retalhistas independentes. A ofert…",
-      "url": "https://www.amazon.es/dp/B0002HZ70O"
-    },
     {
       "ts": 1798050691,
       "channel": "Dezcontos.pt",
@@ -24300,6 +24333,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Trata-se de uma marca genérica de marketplace sem presença comercial suficiente em retalhistas independentes e sem histórico verificado, apresentando um descon…",
       "url": "https://www.amazon.es/dp/B0FH4W8J3Y"
+    },
+    {
+      "ts": 1798053386,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184337",
+      "produto": "Produto não identificado",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "",
+      "url": "https://www.amazon.es/dp/B0G3Q5HGCP"
+    },
+    {
+      "ts": 1798053394,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291011",
+      "produto": "Braun Series 5 52-A1820SI Máquina de barbear elétrica (1 unidade)",
+      "promo": 76.24,
+      "market": 121.9,
+      "disc": 37,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 76,24 EUR representa um desconto real de 37% face à mediana de 121,90 EUR do idealo.de, mas a confiança é baixa por falta de histórico d…",
+      "url": "https://www.amazon.es/dp/B0F6YG5P11"
     }
   ],
   "stage1_usage": {
@@ -24527,7 +24586,9 @@
       1798052479.2796817,
       1798052770.849115,
       1798052794.4473052,
-      1798053068.3288102
+      1798053068.3288102,
+      1798053369.2564218,
+      1798053386.0481608
     ],
     "gemini-3.1-flash-lite": [
       1798022178.071722,
@@ -24538,7 +24599,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798053052,
+      "ts": 1798053351,
       "reason": "erro 432"
     }
   },
@@ -24591,8 +24652,8 @@
         "super_published": 26
       },
       "2026-12-23": {
-        "seen": 209,
-        "evaluated": 172,
+        "seen": 210,
+        "evaluated": 173,
         "published": 60,
         "super_published": 36
       }
@@ -24640,8 +24701,8 @@
         "super_published": 4
       },
       "2026-12-23": {
-        "seen": 162,
-        "evaluated": 71,
+        "seen": 164,
+        "evaluated": 72,
         "published": 21,
         "super_published": 10
       }
@@ -24801,16 +24862,16 @@
       }
     },
     "2026-12-23": {
-      "e1_candidates": 129,
-      "e2_audited": 129,
+      "e1_candidates": 130,
+      "e2_audited": 130,
       "e2_approved": 83,
-      "e2_rejected": 46,
-      "e2_batches": 86,
+      "e2_rejected": 47,
+      "e2_batches": 87,
       "e2_batches_vision": 35,
       "rej_low_disc": 83,
-      "rej_no_sources": 82,
+      "rej_no_sources": 84,
       "rej_low_qual": 1,
-      "rej_dup": 128,
+      "rej_dup": 129,
       "rej_local": 21,
       "amz_eu_checked": 39,
       "amz_eu_cheaper": 1,
@@ -24819,7 +24880,7 @@
           "429": 2
         },
         "groq:qwen/qwen3.8-27b": {
-          "429": 9
+          "429": 10
         },
         "gemini-helium": {
           "429": 1,
