@@ -2512,3 +2512,54 @@
 12:17:18 | WARNING | Timeout/erro em gemini-3.6-flash (The read operation timed out) — failover imediato.
 12:17:18 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 12:17:20 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Braun Series 5 BG5555 Aparador corporal (1 unidade) — A evidência de mercado independente é insuficiente (apenas 1 retalhista válido, El Corte Inglés, a 75,99€), o que impede a validação robusta do desconto. O desconto real calculado (~33%) não atinge o limiar de 35% exigido para aprovação com confiança alta, e a falta de histórico de preço verificado (CamelCamelCamel/Keepa) ou de segunda fonte independente obriga a rejeição por cautela.
+
+===== RUN 2026-12-23 12:20:49 WET (#51330759131) =====
+12:20:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:20:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290904 (ASIN=B0FR9B3J29, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:20:59 | INFO | TinyFetch: 1/3 URL(s) lidos -> 1 preço(s) extraído(s) [158/900 hoje, 4179 mês]
+12:20:59 | INFO | Pesquisa web [tinysearch] 'Paw Patrol Rocky com Dinossauro Veículo de brincar da Patrulha preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [220 hoje, 9317 mês]
+12:21:03 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Spin Master, Patrulha Pata The Dino Movie Veículo Dino Megasaurus com Rocky, 1 unidade — O preço promocional de 40,65 EUR representa um desconto real superior a 40% face ao valor de referência de 71,14 EUR indicado na imagem, cumprindo os critérios de imperdibilidade. [Bloqueado Python: mediana real 22.45 EUR -> +81%]
+12:21:04 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290905 (ASIN=B0F6KF3V7Y, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:21:09 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://continente.pt/produto/lego---carrinha-pick-up-com-abobora-de-halloween---40822-8799678.html -> https://www.continente.pt/
+12:21:10 | INFO | Pesquisa web [tinysearch] 'LEGO Carrinha de Abóbora 40822 Set de construção preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [221 hoje, 9318 mês]
+12:21:18 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (8.88 EUR vs mediana 15.24 EUR, -42%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:21:19 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290906 (ASIN=B0CL3FFSB3, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:21:22 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger Bleecker Essential Twill Calças chino de sarja para preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [222 hoje, 9319 mês]
+12:21:30 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (12.48 EUR vs mediana 30.69 EUR, -59%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:21:30 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290907 (ASIN=B0F4KMLDGG, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:21:35 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger TH Soho 3.0 AM0AM14067 Cinto com fivela fixa preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [223 hoje, 9320 mês]
+12:21:42 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.39 EUR vs mediana 26.34 EUR, -57%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:21:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/290908 (ASIN=B09H28Y81V, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:21:51 | INFO | Pesquisa web [tinysearch] 'CAMBOFOTO Tripé para Câmara 188 cm Com cabeça de 3 preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [224 hoje, 9321 mês]
+12:21:51 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+12:21:51 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+12:21:54 | WARNING | Erro na pesquisa ddgs (CAMBOFOTO Tripé para Câmara 188 cm Com cabeça de 3 preço Portugal Espanha): No results found.
+12:21:56 | INFO | Pesquisa Google Shopping [serpapi] 'CAMBOFOTO Tripé para Câmara 188 cm Com cabeça de 3' -> 10 loja(s) (8 independentes, 2/8 hoje, 98 mês)
+12:22:04 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): CAMBOFOTO Tripé para Câmara 188 cm 1 unidade — O desconto real face ao preço de mercado detetado é de apenas 5%, não atingindo o limiar mínimo de 35% necessário para classificar a oferta como imperdível.
+12:22:04 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:22:04 | INFO | [PortugalGeek] Sem novas publicações.
+12:22:05 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:22:05 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0H2DYX48P): descontosAinanas/184257
+12:22:05 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184258 (ASIN=B07NQ72V2S, modelo=gemini-3.5-flash-lite)...
+12:22:12 | INFO | Pesquisa web [tinysearch] 'Varinha mágica Bosch ErgoMixx de 1000W com 12 velocidades função preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [225 hoje, 9322 mês]
+12:22:20 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (33.53 EUR vs mediana 53.71 EUR, -38%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:22:21 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:22:21 | INFO | [Chollometro] Sem novas publicações.
+12:22:22 | INFO | Pesquisa reviews [tinysearch] 'LEGO Carrinha Pick-Up com Abóbora de Halloween 40822 review pros cons problemas' -> 2 resultado(s) [226 hoje, 9323 mês]
+12:22:26 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger Bleecker Essential Twill Calças Chino review pros cons problemas' -> 10 resultado(s) [227 hoje, 9324 mês]
+12:22:28 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger TH Soho 3.0 AM0AM14067 | Cinto review pros cons problemas' -> 10 resultado(s) [228 hoje, 9325 mês]
+12:22:28 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:22:28 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+12:22:28 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:23:12 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+12:23:12 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:23:13 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:23:13 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+12:23:19 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (12/95 hoje)): LEGO Carrinha Pick-Up com Abóbora de Halloween 40822 (1 unidade) (-42% / 6.36 EUR)
+12:23:25 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (12/95 hoje)): Tommy Hilfiger Bleecker Essential Twill Calças Chino (1 unidade) (-59% / 18.21 EUR)
+12:23:26 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (12/95 hoje)): Tommy Hilfiger TH Soho 3.0 AM0AM14067 Cinto (1 unidade) (-57% / 14.95 EUR)
+12:23:29 | INFO | Pesquisa reviews [tinysearch] 'Varinha mágica Bosch ErgoMixx MS6CB6110 1000W review pros cons problemas' -> 10 resultado(s) [229 hoje, 9326 mês]
+12:23:29 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:23:29 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+12:23:29 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+12:23:30 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Varinha mágica Bosch ErgoMixx MS6CB6110 1000W — O preço promocional de 33,53 € representa um desconto real de ~33% face à mediana de mercado (50,77 €), não atingindo o limiar de 35% para ser considerado imperdível. Além disso, a Castro Electronica vende o mesmo modelo por 29,00 €, tornando a oferta menos atrativa que o preço de mercado mais baixo.
