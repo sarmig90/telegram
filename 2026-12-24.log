@@ -4476,3 +4476,39 @@
 18:50:56 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Microscópio digital infantil portátil 1200x com ecrã HD de 2,4" e kit STEM — O desconto anunciado de 29% posiciona o artigo a 33,74€ face ao preço anterior de 47,77€, mas a falta de referências comerciais externas independentes impede a confirmação de um mínimo histórico genuíno.
 18:50:57 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:50:57 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 18:55:36 WET (#51648009869) =====
+18:55:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:55:36 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291241 (ASIN=B0DKF8Y6DN, modelo=gemini-3.5-flash-lite)...
+18:55:44 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [229/900 hoje, 4549 mês]
+18:55:44 | INFO | Pesquisa web [tinysearch] 'Dove Gel de duche hidratante para pele suave 720 ml preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [464 hoje, 10095 mês]
+18:55:46 | INFO | Justificação reconciliada em Python (desconto no texto (60%) difere do cabeçalho (47%)): Dove Gel de duche hidratante 720 ml (Pack de 4 unidades)
+18:55:46 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (8.22 EUR vs mediana 15.64 EUR, -47%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:55:47 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:55:47 | INFO | [PortugalGeek] Sem novas publicações.
+18:55:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:55:48 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184539 (ASIN=B0CGCFJSHY, modelo=gemini-3.5-flash-lite)...
+18:55:55 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [231/900 hoje, 4551 mês]
+18:55:55 | INFO | Pesquisa web [tinysearch] 'Batom mate Revlon Limitless Matte com duração de 24h conforto preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [465 hoje, 10096 mês]
+18:56:04 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (39%)): Revlon ColorStay Limitless Matte Batom de Longa Duração 5ml
+18:56:04 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (6.0 EUR vs mediana 9.88 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:56:04 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184540 (ASIN=B0FC2QG6P2, modelo=gemini-3.5-flash-lite)...
+18:56:09 | INFO | Pesquisa web [tinysearch] 'Sapatilhas Reebok Classic Nylon unissexo preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [466 hoje, 10097 mês]
+18:56:20 | WARNING | API Gemini indisponível (503 em 4.6s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+18:56:32 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (32.17 EUR vs mediana 60.94 EUR, -47%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:56:33 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0GJ6BT2MH): descontosAinanas/184541
+18:56:34 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:56:34 | INFO | [Chollometro] Sem novas publicações.
+18:56:36 | INFO | Pesquisa reviews [tinysearch] 'Dove Gel de duche hidratante review pros cons problemas' -> 10 resultado(s) [467 hoje, 10098 mês]
+18:56:39 | INFO | Pesquisa reviews [tinysearch] 'Revlon ColorStay Limitless Matte Batom de Longa Duração review pros cons problemas' -> 10 resultado(s) [468 hoje, 10099 mês]
+18:56:41 | INFO | Pesquisa reviews [tinysearch] 'Sapatilhas Reebok Classic Nylon unissexo review pros cons problemas' -> 10 resultado(s) [469 hoje, 10100 mês]
+18:56:41 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:56:41 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+18:56:41 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:56:41 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:56:41 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+18:56:42 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1626. The request's expected output tokens exceed the enforc…
+18:56:42 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+18:56:56 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Dove Gel de duche hidratante 720 ml (Pack de 4 unidades) — Preço promocional de 8,22 EUR para 4 unidades (2,055 EUR/unidade) representa desconto real de 64,6% face à mediana de 5,81 EUR/unidade em kuantokusta.pt. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
+18:56:58 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (7/200 hoje)): Revlon ColorStay Limitless Matte Batom de Longa Duração 5ml (-39% / 3.88 EUR)
+18:57:04 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (7/200 hoje)): Sapatilhas Reebok Classic Nylon unissexo (-47% / 28.77 EUR)
