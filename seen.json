@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290254",
     "chollometro/90968",
     "bilbiamtengarsada/290255",
     "bilbiamtengarsada/290256",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291183",
     "bilbiamtengarsada/291184",
     "bilbiamtengarsada/291185",
-    "bilbiamtengarsada/291186"
+    "bilbiamtengarsada/291186",
+    "bilbiamtengarsada/291187"
   ],
   "alerted_items": {
     "asin:B0FD48HKBC": {
@@ -3990,6 +3990,10 @@
     "asin:B0F1BF73N1": {
       "ts": 1798119394,
       "price": 11.18
+    },
+    "asin:B0GJ5F89C7": {
+      "ts": 1798119651,
+      "price": 23.46
     }
   },
   "evaluated_fingerprints": [
@@ -11228,6 +11232,22 @@
       "ts": 1798119394.847368,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291186"
+    },
+    {
+      "tokens": [
+        "gobikey",
+        "almofada",
+        "cervical",
+        "espuma",
+        "viscoelastica",
+        "cinzenta"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 23.46,
+      "ts": 1798119651.7464263,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291187"
     }
   ],
   "pending_verify": {},
@@ -13380,7 +13400,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 327
+      "2026-12-24": 328
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13439,20 +13459,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FCG7YVBZ": [
-      {
-        "ts": 1797794172,
-        "p": 25.72,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "url:portugalgeek.com/VbhIO4": [
-      {
-        "ts": 1797794183,
-        "p": 39.63,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/Y6ee9a": [
       {
         "ts": 1797794201,
@@ -24167,24 +24173,18 @@
         "p": 11.18,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GJ5F89C7": [
+      {
+        "ts": 1798119651,
+        "p": 23.46,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798115828,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291164",
-      "produto": "Ultenic Aspirador vertical sem fios U20 (55 kPa, autonomia 60 min) - 1 unidade",
-      "promo": 132.13,
-      "market": 157.55,
-      "disc": 16,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O aspirador Ultenic U20 encontra-se a 132,13 €, apresentando uma descida face ao preço habitual de referência de 182,96 €, o que traduz um desconto real de 28%…",
-      "url": "https://www.amazon.es/dp/B0GVJFN1KZ"
-    },
     {
       "ts": 1798115845,
       "channel": "Descontos AINANAS",
@@ -24366,6 +24366,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Trata-se de um artigo de marca genérica/dropshipping sem presença comercial suficiente em retalhistas independentes para validação rigorosa.",
       "url": "https://www.amazon.es/dp/B0CWGXYX8Z"
+    },
+    {
+      "ts": 1798119651,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291187",
+      "produto": "Gobikey Almofada cervical em espuma viscoelástica cinzenta (1 un.)",
+      "promo": 23.46,
+      "market": 48.0,
+      "disc": 51,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o preço promocional parecer atrativo face a alternativas de mercado, faltam dados de histórico de preço verificáveis na evidência para este modelo ex…",
+      "url": "https://www.amazon.es/dp/B0GJ5F89C7"
     }
   ],
   "stage1_usage": {
@@ -24551,7 +24564,8 @@
       1798119067.6563575,
       1798119094.7737966,
       1798119382.582886,
-      1798119394.8473253
+      1798119394.8473253,
+      1798119651.7463925
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -24620,8 +24634,8 @@
         "super_published": 41
       },
       "2026-12-24": {
-        "seen": 133,
-        "evaluated": 115,
+        "seen": 134,
+        "evaluated": 116,
         "published": 41,
         "super_published": 21
       }
@@ -24906,7 +24920,7 @@
       "e2_batches": 61,
       "e2_batches_vision": 40,
       "rej_low_disc": 68,
-      "rej_no_sources": 66,
+      "rej_no_sources": 67,
       "rej_low_qual": 1,
       "rej_dup": 82,
       "rej_local": 13,
