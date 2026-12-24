@@ -1963,3 +1963,46 @@
 10:10:45 | INFO | [Descontos AINANAS] Sem novas publicações.
 10:10:46 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 10:10:46 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 10:15:45 WET (#51563581988) =====
+10:15:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:15:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291092 (ASIN=B0FB41MGJH, modelo=gemini-3.5-flash-lite)...
+10:15:49 | INFO | Pesquisa web [tinysearch] 'Philips Serie 500 S595/05 Máquina de barbear elétrica rotativa para preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [157 hoje, 9788 mês]
+10:15:51 | INFO | Pesquisa web [tinysearch] 'Philips Serie 500 S595/05 Máquina de barbear elétrica preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [158 hoje, 9789 mês]
+10:15:51 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+10:15:53 | INFO | Pesquisa web [exa] 'Philips Serie 500 S595/05 Máquina de barbear elétrica preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [27/45 hoje, 701 mês]
+10:15:56 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (60.99 EUR vs mediana 85.89 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:15:57 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/291037): bilbiamtengarsada/291093
+10:15:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291094 (ASIN=B00M75P60U, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:16:01 | INFO | Pesquisa web [tinysearch] 'Cumlaude Lab CLX Mousse de higiene íntima 165 ml preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [159 hoje, 9790 mês]
+10:16:08 | INFO | Justificação reconciliada em Python (desconto no texto (37%) difere do cabeçalho (29%)): Cumlaude Lab CLX Mousse de higiene íntima, 165 ml
+10:16:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.94 EUR vs mediana 9.76 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:16:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291095 (ASIN=B0FCG3X22C, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:16:15 | INFO | Pesquisa web [tinysearch] 'FOREO ISSA 4 Escova de dentes sónica 4 em 1 preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [160 hoje, 9791 mês]
+10:16:27 | INFO | Amazon EU [B0FCG3X22C]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 48.18 € [64/900 hoje, 4384 mês]
+10:16:27 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Foreo ISSA 4 Escova de dentes sónica 4 em 1, fúcsia (1 unidade) — O preço promocional de 48,18 € está alinhado com o valor de mercado de referência e representa um desconto real superior a 50% face à média habitual de 100,64 €. [Bloqueado Python: mediana real 43.66 EUR -> +10%]
+10:16:29 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306741): bilbiamtengarsada/291096
+10:16:29 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:16:29 | INFO | [PortugalGeek] Sem novas publicações.
+10:16:30 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:16:30 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184419 (ASIN=B000B6MKMO, modelo=gemini-3.5-flash-lite)...
+10:16:37 | INFO | Pesquisa web [tinysearch] 'Pack de 10 carros e camiões Hot Wheels à escala preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [161 hoje, 9792 mês]
+10:16:44 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (14.22 EUR vs mediana 25.4 EUR, -44%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:16:45 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FNWRB11Y): descontosAinanas/184420
+10:16:45 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184421 (ASIN=B09C7PC7HN, modelo=gemini-3.5-flash-lite)...
+10:16:49 | INFO | Pesquisa web [tinysearch] 'Pack de 2 grinaldas luminosas SUNNOW 10m e 100 LEDs preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [162 hoje, 9793 mês]
+10:16:57 | WARNING | API Gemini indisponível (503 em 2.7s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+10:17:07 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): SUNNOW Pack de 2 grinaldas luminosas LED 10m 100 LEDs cada — A oferta apresenta um desconto de 29% face ao preço anterior na Amazon, mas não existem retalhistas independentes suficientes na evidência para validar o preço de mercado.
+10:17:07 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:17:07 | INFO | [Chollometro] Sem novas publicações.
+10:17:12 | INFO | Pesquisa reviews [tinysearch] 'Philips Serie 500 S595/05 Máquina de barbear elétrica review pros cons problemas' -> 10 resultado(s) [163 hoje, 9794 mês]
+10:17:17 | INFO | Pesquisa reviews [tinysearch] 'Cumlaude Lab CLX Mousse de higiene íntima review pros cons problemas' -> 9 resultado(s) [164 hoje, 9795 mês]
+10:17:19 | INFO | Pesquisa reviews [tinysearch] 'Hot Wheels review pros cons problemas' -> 10 resultado(s) [165 hoje, 9796 mês]
+10:17:19 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-helium (thinking=LOW)...
+10:17:20 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+10:17:20 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:17:30 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (29%)): Philips Serie 500 S595/05 Máquina de barbear elétrica rotat…
+10:17:30 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Philips Serie 500 S595/05 Máquina de barbear elétrica rotativa — A 60.98 € face à mediana de mercado de 85.86 € em 4 referências validadas (60.99 € – 134.99 €), garantindo 29% de desconto real (poupança de 24.88 €).
+10:17:30 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Cumlaude Lab CLX Mousse de higiene íntima, 165 ml — Apesar do mínimo histórico, o desconto real face à mediana de mercado (8,56 €) é de apenas 19%, abaixo do mínimo exigido de 20% e condicionado a Subscreva e Poupe.
+10:17:30 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (43%)): Hot Wheels Pack de 10 Carros e Camiões Escala 1:64 (Sortido)
+10:17:34 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (9/16 hoje)): Hot Wheels Pack de 10 Carros e Camiões Escala 1:64 (Sortido) (-43% / 10.77 EUR)
