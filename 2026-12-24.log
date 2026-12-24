@@ -3674,3 +3674,23 @@
 15:21:00 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FPXFBL13): descontosAinanas/184507
 15:21:00 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 15:21:00 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 15:25:38 WET (#51614368704) =====
+15:25:38 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:25:38 | INFO | [Dezcontos.pt] Sem novas publicações.
+15:25:38 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:25:38 | INFO | [PortugalGeek] Sem novas publicações.
+15:25:39 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+15:25:39 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184508 (ASIN=B0FW46YP79, modelo=gemini-3.5-flash-lite)...
+15:25:42 | INFO | Pesquisa web [tinysearch] 'Sapatilhas de corrida adidas Response Runner 2 unissexo preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [390 hoje, 10021 mês]
+15:25:45 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (33%)): Sapatilhas de corrida adidas Response Runner 2 unissexo
+15:25:45 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (33.04 EUR vs mediana 49.5 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:25:46 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:25:46 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91094
+15:25:48 | INFO | Pesquisa reviews [tinysearch] 'Sapatilhas de corrida adidas Response Runner 2 unissexo review pros cons problemas' -> 4 resultado(s) [391 hoje, 10022 mês]
+15:25:48 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+15:25:48 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+15:25:48 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+15:25:48 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:25:48 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+15:25:49 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Sapatilhas de corrida adidas Response Runner 2 unissexo (1 par) — O preço promocional de 33,04€ representa um desconto real de 26% face à mediana de mercado (44,90€), sendo inferior ao preço mais baixo encontrado em retalhistas independentes. A relação qualidade/preço é excelente para uma sapatilha de corrida de entrada da Adidas. [Bloqueado Python (2.ª auditoria): mediana real 48.95 EUR -> -33%]
