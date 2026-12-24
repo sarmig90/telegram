@@ -2553,3 +2553,33 @@
 11:56:14 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0D3JHB24Q): descontosAinanas/184447
 11:56:15 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:56:15 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 12:01:16 WET (#51580596775) =====
+12:01:16 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:01:17 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291137 (ASIN=B0FWKTJ3RY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:01:29 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [110/900 hoje, 4430 mês]
+12:01:29 | INFO | Pesquisa web [tinysearch] 'adidas Audi Revolut F1 Team Gabriel Bortoleto Boné unissexo vermelho preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [248 hoje, 9879 mês]
+12:01:36 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (33.54 EUR vs mediana 54.95 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:01:36 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:01:36 | INFO | [PortugalGeek] Sem novas publicações.
+12:01:37 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:01:37 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184448 (ASIN=B0F7LT3R19, modelo=gemini-3.5-flash-lite)...
+12:01:39 | INFO | Pesquisa web [tinysearch] 'Pack de 14 Croissants Milka de 50g com massa laminada preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [249 hoje, 9880 mês]
+12:01:49 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Milka Pack de 14 Choco Croissants de 50g — A oferta da Amazon de 16,34€ é superior ao preço de mercado nas principais superfícies comerciais em Portugal (13,86€ para 14 unidades), tornando o negócio desvantajoso. [Bloqueado Python: mediana real 13.86 EUR -> +18%]
+12:01:49 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184449 (ASIN=B0FHJVGKCM, modelo=gemini-3.5-flash-lite)...
+12:01:57 | INFO | Pesquisa web [tinysearch] 'Top desportivo HUGO para mulher preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [250 hoje, 9881 mês]
+12:01:57 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+12:02:02 | INFO | Pesquisa web [exa] 'Top desportivo HUGO para mulher preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [43/45 hoje, 717 mês]
+12:02:09 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (14.13 EUR vs mediana 26.41 EUR, -46%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:02:09 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0HCCWFP6H): descontosAinanas/184450
+12:02:10 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:02:10 | INFO | [Chollometro] Sem novas publicações.
+12:02:13 | INFO | Pesquisa reviews [tinysearch] 'adidas Audi Revolut F1 Team Gabriel Bortoleto Boné review pros cons problemas' -> 10 resultado(s) [251 hoje, 9882 mês]
+12:02:14 | INFO | Pesquisa reviews [tinysearch] 'Top desportivo HUGO para mulher 50469652 review pros cons problemas' -> 10 resultado(s) [252 hoje, 9883 mês]
+12:02:14 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:02:14 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+12:02:14 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:02:15 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:02:15 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:02:30 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (9/16 hoje)): adidas Audi Revolut F1 Team Gabriel Bortoleto Boné unissexo vermelho, 1 unidade (-33% / 16.43 EUR)
+12:02:32 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (9/16 hoje)): Top desportivo HUGO para mulher 50469652, 1 unidade (-50% / 14.38 EUR)
