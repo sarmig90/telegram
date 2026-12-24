@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290237",
-    "bilbiamtengarsada/290238",
     "bilbiamtengarsada/290239",
     "bilbiamtengarsada/290240",
     "bilbiamtengarsada/290241",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184466",
     "descontosAinanas/184467",
     "descontosAinanas/184468",
-    "descontosAinanas/184469"
+    "descontosAinanas/184469",
+    "bilbiamtengarsada/291173",
+    "bilbiamtengarsada/291174"
   ],
   "alerted_items": {
     "asin:B0FJMQ4GGT": {
@@ -2402,10 +2402,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0GF9MQ9J2": {
-      "ts": 1798030257,
-      "price": 53.23
-    },
     "asin:B0FJMQ4GGT": {
       "ts": 1798030648,
       "price": 29.08
@@ -3961,31 +3957,16 @@
     "asin:B073WG7BBW": {
       "ts": 1798116672,
       "price": 4.69
+    },
+    "asin:B00J28D3DW": {
+      "ts": 1798116944
+    },
+    "asin:B0DQWTBB6M": {
+      "ts": 1798116952,
+      "price": 50.81
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "tommy",
-        "hilfiger",
-        "ww0ww51513",
-        "casaco",
-        "acolchoado",
-        "corte",
-        "slim",
-        "mulher"
-      ],
-      "codes": [
-        "ww0ww51513"
-      ],
-      "strong_codes": [
-        "ww0ww51513"
-      ],
-      "price": 53.23,
-      "ts": 1798030257.2064636,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290914"
-    },
     {
       "tokens": [
         "g-star",
@@ -11081,6 +11062,26 @@
       "ts": 1798116672.506984,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291172"
+    },
+    {
+      "tokens": [
+        "braun",
+        "series",
+        "bt5565",
+        "aparador",
+        "barba",
+        "homem"
+      ],
+      "codes": [
+        "bt5565"
+      ],
+      "strong_codes": [
+        "bt5565"
+      ],
+      "price": 50.81,
+      "ts": 1798116952.9236424,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291174"
     }
   ],
   "pending_verify": {},
@@ -11098,7 +11099,8 @@
       1798113989.5286343,
       1798115349.9831078,
       1798115572.1450946,
-      1798116075.2341614
+      1798116075.2341614,
+      1798116960.2348926
     ],
     "gemini-4-hydrogen": [
       1798103365.1582553,
@@ -13150,7 +13152,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 303
+      "2026-12-24": 305
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13209,20 +13211,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B07Y25ZLQQ": [
-      {
-        "ts": 1797793808,
-        "p": 62.73,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B08CL6R5B3": [
-      {
-        "ts": 1797793844,
-        "p": 4.7,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0H8XXZBQ8": [
       {
         "ts": 1797793907,
@@ -21105,6 +21093,11 @@
         "ts": 1798024497,
         "p": 50.81,
         "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1798116952,
+        "p": 50.81,
+        "ch": "Dezcontos.pt"
       }
     ],
     "asin:B0DWXVSX62": [
@@ -23933,19 +23926,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1798115100,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184455",
-      "produto": "Berberina Plus 1200mg, 120 cápsulas (fornecimento 60 dias)",
-      "promo": 13.23,
-      "market": 19.0,
-      "disc": 30,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado de 30% face ao preço de referência, faltam preços concorrentes independentes válidos na evidência para validação robusta.",
-      "url": "https://www.amazon.es/dp/B0FX35ZYKX"
-    },
-    {
       "ts": 1798115162,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291144",
@@ -24126,6 +24106,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar de o desconto aparente face ao preço anterior ser superior a 35%, a falta de dados suficientes de retalhistas independentes na evidência impede uma vali…",
       "url": "https://www.amazon.es/dp/B073WG7BBW"
+    },
+    {
+      "ts": 1798116981,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291174",
+      "produto": "Braun Series 5 BT5565 Aparador de barba para homem, 1 unidade",
+      "promo": 50.81,
+      "market": 77.0,
+      "disc": 34,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Ausência de pelo menos 2 retalhistas independentes válidos na evidência de pesquisa (a referência da Auchan corresponde a uma máquina de barbear de gama distin…",
+      "url": "https://www.amazon.es/dp/B0DQWTBB6M"
     }
   ],
   "stage1_usage": {
@@ -24297,7 +24290,8 @@
       1798116358.1624491,
       1798116399.0162942,
       1798116657.173765,
-      1798116672.5069394
+      1798116672.5069394,
+      1798116952.9235804
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -24366,8 +24360,8 @@
         "super_published": 41
       },
       "2026-12-24": {
-        "seen": 119,
-        "evaluated": 102,
+        "seen": 121,
+        "evaluated": 103,
         "published": 37,
         "super_published": 19
       }
@@ -24645,16 +24639,16 @@
       }
     },
     "2026-12-24": {
-      "e1_candidates": 94,
-      "e2_audited": 94,
+      "e1_candidates": 95,
+      "e2_audited": 95,
       "e2_approved": 59,
-      "e2_rejected": 35,
-      "e2_batches": 54,
-      "e2_batches_vision": 38,
+      "e2_rejected": 36,
+      "e2_batches": 55,
+      "e2_batches_vision": 39,
       "rej_low_disc": 65,
-      "rej_no_sources": 60,
+      "rej_no_sources": 61,
       "rej_low_qual": 1,
-      "rej_dup": 67,
+      "rej_dup": 68,
       "rej_local": 11,
       "amz_eu_checked": 16,
       "amz_eu_cheaper": 1,
@@ -24677,7 +24671,7 @@
           "5xx": 7
         },
         "gemini-3.8-flash": {
-          "5xx": 18
+          "5xx": 19
         },
         "gemini-3.6-flash": {
           "5xx": 7
