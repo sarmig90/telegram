@@ -2191,3 +2191,29 @@
 10:46:42 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DB895CWT): descontosAinanas/184429
 10:46:42 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 10:46:42 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 10:50:42 WET (#51569306631) =====
+10:50:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:50:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291114 (ASIN=B0D3XC55YG, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:50:48 | INFO | Pesquisa web [tinysearch] 'AiTodos 60 sacos do lixo de 35 L 57 x preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [195 hoje, 9826 mês]
+10:50:50 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): AiTodos | 60 sacos do lixo de 35 L, 57 x 65 cm — A oferta não dispõe de dados suficientes em retalhistas independentes para validação rigorosa de preço de mercado, impedindo a confirmação de um desconto real genuíno.
+10:50:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291115 (ASIN=B09NSQC2VF, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:50:55 | INFO | Pesquisa web [tinysearch] 'Kynup Palhinhas Telescópicas Palhinhas reutilizáveis em aço inoxidável preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [196 hoje, 9827 mês]
+10:51:03 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Kynup Palhinhas Telescópicas Reutilizáveis em Aço Inoxidável (Pack com estojo e mosquetão) — O preço promocional de 9,16€ é ligeiramente superior ao valor praticado por retalhistas independentes para palhinhas reutilizáveis equivalentes (8,89€), não justificando a classificação de imperdível. [Bloqueado Python: mediana real 8.89 EUR -> +3%]
+10:51:03 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:51:03 | INFO | [PortugalGeek] Sem novas publicações.
+10:51:03 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:51:04 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184430 (ASIN=B09H7M3RM6, modelo=gemini-3.5-flash-lite)...
+10:51:10 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [80/900 hoje, 4400 mês]
+10:51:10 | INFO | Pesquisa web [tinysearch] 'Gel antitranspirante Gillette Clear Gel Eucalipto para homem pack de preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [197 hoje, 9828 mês]
+10:51:17 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (18.28 EUR vs mediana 24.19 EUR, -24%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:51:18 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:51:18 | INFO | [Chollometro] Sem novas publicações.
+10:51:20 | INFO | Pesquisa reviews [tinysearch] 'Gillette Antiperspirant Hydrating Gel Eucalipto review pros cons problemas' -> 10 resultado(s) [198 hoje, 9829 mês]
+10:51:20 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+10:51:20 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:51:21 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+10:51:21 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+10:52:05 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+10:52:05 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+10:52:15 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Gillette Antiperspirant Hydrating Gel Eucalipto 70ml (Pack de 6) — O preço promocional de 18,28€ com Subscreva e Poupe oferece um desconto real de 24% face à mediana de mercado (23,94€ em retalhista independente). Não atinge os 35% necessários para ser classificado como oferta imperdível. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
