@@ -5,7 +5,7 @@ on:
     # 26 corridas/dia (UTC) em minutos fora de pico (:17 e :47 para menor atraso na fila do GitHub Actions):
     # - 08h17–10h17 e 22h17: hora a hora (manhã cedo + fecho com resumo diário de quotas às 22h17 UTC)
     # - 11h17–21h47: 30 em 30 min nas horas de maior volume de publicações na Vinted (PT/ES/FR/IT)
-    # Em modo Direto ($0) varre as 8 marcas; em fallback (proxies/Apify), mantém o travão de 2 marcas/corrida
+    # Em modo Direto ($0) varre as 9 marcas; em fallback (proxies/Apify), mantém o travão de 2 marcas/corrida
     # e os tetos diários (10 proxies gratuitos + teto/reserva Apify).
     - cron: "17 8-10,22 * * *"
     - cron: "17,47 11-21 * * *"
