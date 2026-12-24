@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290116",
     "chollometro/90954",
     "bilbiamtengarsada/290117",
     "chollometro/90955",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184374",
     "descontosAinanas/184375",
     "descontosAinanas/184376",
-    "descontosAinanas/184377"
+    "descontosAinanas/184377",
+    "chollometro/91076"
   ],
   "alerted_items": {
     "asin:B0GF9M9FKN": {
@@ -2346,10 +2346,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B081NRZ67M": {
-      "ts": 1798009292,
-      "price": 8.13
-    },
     "asin:B0DNFPVBQH": {
       "ts": 1798010480,
       "price": 6.87
@@ -3666,25 +3662,6 @@
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "lapis",
-        "cor",
-        "aquarelaveis",
-        "stabilo",
-        "aquacolor",
-        "arty",
-        "pack",
-        "36",
-        "mina"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 8.13,
-      "ts": 1798009292.9548237,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184179"
-    },
     {
       "tokens": [
         "peluche",
@@ -11490,27 +11467,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DGTHBZNL": [
-      {
-        "ts": 1797773507,
-        "p": 38.22,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B01CPCZYB0": [
-      {
-        "ts": 1797773525,
-        "p": 9.51,
-        "ch": "Chollometro"
-      }
-    ],
-    "asin:B0FMS4QB9M": [
-      {
-        "ts": 1797774369,
-        "p": 354.77,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B00BCZZD7M": [
       {
         "ts": 1797774664,
@@ -22942,6 +22898,9 @@
         "evaluated": 9,
         "published": 2,
         "super_published": 1
+      },
+      "2026-12-24": {
+        "seen": 1
       }
     },
     "portugalgeek": {
@@ -23110,6 +23069,7 @@
       "e2_rejected": 6,
       "e2_batches": 7,
       "rej_low_disc": 5,
+      "rej_no_sources": 1,
       "rej_dup": 4,
       "model_errors": {
         "gemini-3.1-flash-lite": {
@@ -23122,7 +23082,7 @@
           "5xx": 1
         }
       },
-      "rej_no_sources": 1
+      "rej_local": 1
     }
   }
 }
