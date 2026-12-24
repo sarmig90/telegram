@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183733",
-    "bilbiamtengarsada/290131",
     "bilbiamtengarsada/290132",
     "bilbiamtengarsada/290133",
     "bilbiamtengarsada/290134",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184413",
     "portugalgeek/306751",
     "portugalgeek/306752",
-    "portugalgeek/306753"
+    "portugalgeek/306753",
+    "bilbiamtengarsada/291076",
+    "bilbiamtengarsada/291077"
   ],
   "alerted_items": {
     "asin:B07M8DBTG8": {
@@ -3848,6 +3848,14 @@
     "url:portugalgeek.com/im28Dy": {
       "ts": 1798104931,
       "price": 8.24
+    },
+    "asin:B018XZ97WU": {
+      "ts": 1798105256,
+      "price": 1.22
+    },
+    "asin:B012I5F82O": {
+      "ts": 1798105268,
+      "price": 2.42
     }
   },
   "evaluated_fingerprints": [
@@ -10659,6 +10667,50 @@
       "ts": 1798104931.4119492,
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/306753"
+    },
+    {
+      "tokens": [
+        "uni-ball",
+        "signo",
+        "307",
+        "umn-307",
+        "caneta",
+        "tinta",
+        "gel",
+        "vermelha"
+      ],
+      "codes": [
+        "307",
+        "umn-307"
+      ],
+      "strong_codes": [
+        "umn-307"
+      ],
+      "price": 1.22,
+      "ts": 1798105256.3483412,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291076"
+    },
+    {
+      "tokens": [
+        "milka",
+        "choco",
+        "mini",
+        "stars",
+        "bolachas",
+        "cobertas",
+        "chocolate",
+        "leite",
+        "150"
+      ],
+      "codes": [
+        "150"
+      ],
+      "strong_codes": [],
+      "price": 2.42,
+      "ts": 1798105268.0148916,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291077"
     }
   ],
   "pending_verify": {},
@@ -10709,7 +10761,8 @@
     "gemini-helium": [
       1798101126.508654,
       1798102574.547203,
-      1798103768.6095011
+      1798103768.6095011,
+      1798105271.5275068
     ]
   },
   "exhausted_models": {},
@@ -12556,7 +12609,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 120
+      "2026-12-24": 123
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23334,37 +23387,25 @@
         "p": 8.24,
         "ch": "PortugalGeek"
       }
+    ],
+    "asin:B018XZ97WU": [
+      {
+        "ts": 1798105256,
+        "p": 1.22,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B012I5F82O": [
+      {
+        "ts": 1798105268,
+        "p": 2.42,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798104128,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184409",
-      "produto": "Xmund Fogão portátil dobrável a lenha com porta de vidro",
-      "promo": 127.48,
-      "market": 134.94,
-      "disc": 6,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 127,48€ (já descontando os 4,7€ da allowance) fica abaixo do retalhista My Essenza mas alinhado com alternativas similares na Amazon, tr…",
-      "url": "https://sh.ort.pt/bgd/?p=2058435-CZ"
-    },
-    {
-      "ts": 1798104195,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306741",
-      "produto": "adidas Sapatilhas VL Court 3.0 Mulher (1 unidade)",
-      "promo": 32.98,
-      "market": 43.5,
-      "disc": 24,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "A 32.98 € face à mediana de mercado de 43.50 € em 2 referências validadas (38.00 € – 48.99 €), garantindo 24% de desconto real (poupança de 10.52 €).",
-      "url": "https://portugalgeek.com/NjlzGX"
-    },
     {
       "ts": 1798104227,
       "channel": "Dezcontos.pt",
@@ -23533,6 +23574,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 48,02€ com subscrição representa um mínimo histórico real face ao mercado para a quantidade apresentada. [Bloqueado Python: mediana real…",
       "url": "https://portugalgeek.com/fo6fsT"
+    },
+    {
+      "ts": 1798105268,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291077",
+      "produto": "Milka Choco Mini Stars Bolachas com Cobertura de Chocolate de Leite 150 g",
+      "promo": 2.42,
+      "market": 3.07,
+      "disc": 21,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 2,42€ representa apenas um pequeno desconto de 9% face ao preço praticado no retalho nacional (2,65€ no Continente), não justificando o…",
+      "url": "https://www.amazon.es/dp/B012I5F82O"
+    },
+    {
+      "ts": 1798105277,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291076",
+      "produto": "Uni-ball Signo 307 UMN-307 Caneta de tinta gel vermelha (1 unidade)",
+      "promo": 1.22,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Não existem preços de retalhistas independentes na evidência para o modelo exato Uni-ball Signo 307 UMN-307 (a webtinteiro.pt lista a Uni-ball Eye Signo por 1,…",
+      "url": "https://www.amazon.es/dp/B018XZ97WU"
     }
   ],
   "stage1_usage": {
@@ -23594,7 +23661,9 @@
       1798104823.8286047,
       1798104898.2178512,
       1798104913.1648316,
-      1798104931.4119127
+      1798104931.4119127,
+      1798105256.3483012,
+      1798105268.014851
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -23663,8 +23732,8 @@
         "super_published": 41
       },
       "2026-12-24": {
-        "seen": 22,
-        "evaluated": 20,
+        "seen": 24,
+        "evaluated": 22,
         "published": 8,
         "super_published": 4
       }
@@ -23941,14 +24010,14 @@
       }
     },
     "2026-12-24": {
-      "e1_candidates": 37,
-      "e2_audited": 37,
+      "e1_candidates": 38,
+      "e2_audited": 38,
       "e2_approved": 24,
-      "e2_rejected": 13,
-      "e2_batches": 22,
-      "e2_batches_vision": 13,
-      "rej_low_disc": 29,
-      "rej_no_sources": 22,
+      "e2_rejected": 14,
+      "e2_batches": 23,
+      "e2_batches_vision": 14,
+      "rej_low_disc": 30,
+      "rej_no_sources": 23,
       "rej_dup": 22,
       "rej_local": 5,
       "amz_eu_checked": 3,
