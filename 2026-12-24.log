@@ -1369,3 +1369,28 @@
 08:51:05 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Adidas, Calções de banho 5 Inch para homem — O preço promocional de 17,72€ apresenta um desconto real de cerca de 37% face aos valores praticados no mercado nacional (21,00€ a 28,00€), superando o limiar de 35% exigido. [Bloqueado Python: mediana real 24.50 EUR -> -28%]
 08:51:06 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:51:06 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 08:55:34 WET (#51550095770) =====
+08:55:34 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:55:34 | INFO | [Dezcontos.pt] Sem novas publicações.
+08:55:34 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:55:34 | INFO | [PortugalGeek] Sem novas publicações.
+08:55:35 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:55:35 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184398 (ASIN=B0FJ8MNMRL, modelo=gemini-3.5-flash-lite)...
+08:55:48 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [22/900 hoje, 4342 mês]
+08:55:48 | INFO | Pesquisa web [tinysearch] 'Figura PLAYMOBIL Monster High Draculaura com sombrinha de folhos Personaliza preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [42 hoje, 9673 mês]
+08:55:48 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+08:55:49 | INFO | Pesquisa web [exa] 'Figura PLAYMOBIL Monster High Draculaura com sombrinha de folhos Personaliza preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [8/45 hoje, 682 mês]
+08:55:55 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (28%)): Figura PLAYMOBIL Monster High Draculaura (Ref. 71995)
+08:55:55 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (4.39 EUR vs mediana 6.09 EUR, -28%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:55:55 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184399 (ASIN=B0FK1LWB99, modelo=gemini-3.5-flash-lite)...
+08:55:57 | INFO | Pesquisa web [tinysearch] 'Pack de 4 figuras de ação Masters of the Universe preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [43 hoje, 9674 mês]
+08:56:09 | INFO | Justificação reconciliada em Python (desconto no texto (43%) difere do cabeçalho (29%)): Mattel Masters of the Universe 2026 Movie Pack de 4 Figuras…
+08:56:09 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (39.63 EUR vs mediana 55.9 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:56:10 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:56:10 | INFO | [Chollometro] Sem novas publicações.
+08:56:12 | INFO | Pesquisa reviews [tinysearch] 'Figura PLAYMOBIL Monster High Draculaura (Ref. 71995 review pros cons problemas' -> 10 resultado(s) [44 hoje, 9675 mês]
+08:56:14 | INFO | Pesquisa reviews [tinysearch] 'Mattel Masters of the Universe 2026 Movie review pros cons problemas' -> 10 resultado(s) [45 hoje, 9676 mês]
+08:56:14 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:56:42 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (2/16 hoje)): PLAYMOBIL Monster High Draculaura (Ref. 71995), 1 unidade (-45% / 3.56 EUR)
+08:56:46 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (2/16 hoje)): Mattel Masters of the Universe 2026 Movie Pack de 4 Figuras de Ação (14 cm) (-43% / 30.02 EUR)
