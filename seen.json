@@ -6,11 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90967",
-    "portugalgeek/306507",
-    "portugalgeek/306508",
-    "portugalgeek/306509",
-    "portugalgeek/306510",
     "descontosAinanas/183757",
     "descontosAinanas/183758",
     "descontosAinanas/183759",
@@ -2005,7 +2000,12 @@
     "descontosAinanas/184478",
     "descontosAinanas/184479",
     "descontosAinanas/184480",
-    "descontosAinanas/184481"
+    "descontosAinanas/184481",
+    "bilbiamtengarsada/291176",
+    "descontosAinanas/184482",
+    "descontosAinanas/184483",
+    "descontosAinanas/184484",
+    "chollometro/91090"
   ],
   "alerted_items": {
     "asin:B0002HZ22W": {
@@ -2402,9 +2402,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0FJMSDZFT": {
-      "ts": 1798030889
-    },
     "asin:B0CH3N7Z4B": {
       "ts": 1798031481,
       "price": 112.57
@@ -3964,6 +3961,10 @@
     "asin:B0HTNZ52V3": {
       "ts": 1798117295,
       "price": 293.2
+    },
+    "asin:B0CX9J8GX1": {
+      "ts": 1798117554,
+      "price": 23.37
     }
   },
   "evaluated_fingerprints": [
@@ -11111,6 +11112,24 @@
       "ts": 1798117328.5754418,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184477"
+    },
+    {
+      "tokens": [
+        "bella",
+        "torradeira",
+        "fatias",
+        "funcoes",
+        "descongelacao",
+        "reaquecimento",
+        "aco",
+        "inoxidavel"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 23.37,
+      "ts": 1798117554.0731077,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291176"
     }
   ],
   "pending_verify": {},
@@ -11178,7 +11197,8 @@
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
     "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": [
-      1798115165.7914722
+      1798115165.7914722,
+      1798117559.637768
     ],
     "openrouter:meta/muse-ember-1.1:free": [],
     "nvidia:z-ai/glm-5.3-flash": [],
@@ -11207,6 +11227,11 @@
     },
     "gemini-3.8-flash": {
       "ts": 1798117334,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.6-flash": {
+      "ts": 1798117559,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -13192,7 +13217,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 308
+      "2026-12-24": 310
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13251,13 +13276,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0H8XXZBQ8": [
-      {
-        "ts": 1797793907,
-        "p": 60.95,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0BB3J8KHD": [
       {
         "ts": 1797793931,
@@ -21128,18 +21146,6 @@
         "ch": "Descontos AINANAS"
       }
     ],
-    "asin:B0DQWTBB6M": [
-      {
-        "ts": 1798024497,
-        "p": 50.81,
-        "ch": "Dezcontos.pt"
-      },
-      {
-        "ts": 1798116952,
-        "p": 50.81,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0DWXVSX62": [
       {
         "ts": 1798024510,
@@ -23678,18 +23684,6 @@
         "ch": "Dezcontos.pt"
       }
     ],
-    "asin:B0FHKLTSS6": [
-      {
-        "ts": 1798113116,
-        "p": 10.89,
-        "ch": "Dezcontos.pt"
-      },
-      {
-        "ts": 1798117328,
-        "p": 7.11,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B081NRZ67M": [
       {
         "ts": 1798009292,
@@ -23966,10 +23960,41 @@
         "ch": "Dezcontos.pt"
       }
     ],
+    "asin:B0DQWTBB6M": [
+      {
+        "ts": 1798024497,
+        "p": 50.81,
+        "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1798116952,
+        "p": 50.81,
+        "ch": "Dezcontos.pt"
+      }
+    ],
     "asin:B0HTNZ52V3": [
       {
         "ts": 1798117295,
         "p": 293.2,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0FHKLTSS6": [
+      {
+        "ts": 1798113116,
+        "p": 10.89,
+        "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1798117328,
+        "p": 7.11,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0CX9J8GX1": [
+      {
+        "ts": 1798117554,
+        "p": 23.37,
         "ch": "Dezcontos.pt"
       }
     ]
@@ -23977,19 +24002,6 @@
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798115162,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291145",
-      "produto": "Pepe Jeans Andre Crew, Camisola de malha para homem, Tamanho L",
-      "promo": 32.57,
-      "market": 44.95,
-      "disc": 28,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O desconto real de ~25% face à mediana (43,23€) não atinge o limiar de 35% nem é um mínimo histórico comprovado, pelo que não é considerado imperdível. [Bloque…",
-      "url": "https://www.amazon.es/dp/B0GDGJDDZS"
-    },
     {
       "ts": 1798115269,
       "channel": "Dezcontos.pt",
@@ -24171,6 +24183,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 293,20€ é superior à mediana dos retalhistas independentes para modelos equivalentes (cerca de 217€), tornando esta oferta manifestament…",
       "url": "https://www.amazon.es/dp/B0HTNZ52V3"
+    },
+    {
+      "ts": 1798117565,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291176",
+      "produto": "BELLA Torradeira de 4 fatias em aço inoxidável e preto",
+      "promo": 23.37,
+      "market": 35.57,
+      "disc": 34,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real face à mediana de retalhistas independentes (75,20 EUR) é de 64%, mas a confiança é baixa por falta de histórico de preço Amazon verificado e d…",
+      "url": "https://www.amazon.es/dp/B0CX9J8GX1"
     }
   ],
   "stage1_usage": {
@@ -24345,7 +24370,8 @@
       1798116672.5069394,
       1798116952.9235804,
       1798117295.774785,
-      1798117328.5753994
+      1798117328.5753994,
+      1798117554.0730681
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -24414,8 +24440,8 @@
         "super_published": 41
       },
       "2026-12-24": {
-        "seen": 122,
-        "evaluated": 104,
+        "seen": 123,
+        "evaluated": 105,
         "published": 37,
         "super_published": 19
       }
@@ -24469,7 +24495,7 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 109,
+        "seen": 112,
         "evaluated": 52,
         "published": 13,
         "super_published": 5
@@ -24522,7 +24548,7 @@
         "super_published": 1
       },
       "2026-12-24": {
-        "seen": 14,
+        "seen": 15,
         "evaluated": 1,
         "published": 1
       }
@@ -24693,17 +24719,17 @@
       }
     },
     "2026-12-24": {
-      "e1_candidates": 96,
-      "e2_audited": 96,
+      "e1_candidates": 97,
+      "e2_audited": 97,
       "e2_approved": 60,
-      "e2_rejected": 36,
-      "e2_batches": 56,
+      "e2_rejected": 37,
+      "e2_batches": 57,
       "e2_batches_vision": 40,
       "rej_low_disc": 66,
-      "rej_no_sources": 61,
+      "rej_no_sources": 62,
       "rej_low_qual": 1,
-      "rej_dup": 79,
-      "rej_local": 11,
+      "rej_dup": 82,
+      "rej_local": 12,
       "amz_eu_checked": 17,
       "amz_eu_cheaper": 1,
       "amz_eu_rescued": 1,
@@ -24725,17 +24751,18 @@
           "5xx": 7
         },
         "gemini-3.8-flash": {
-          "5xx": 19,
-          "429": 1
+          "429": 1,
+          "5xx": 19
         },
         "gemini-3.6-flash": {
-          "5xx": 7
+          "5xx": 7,
+          "429": 1
         },
         "gemini-3.5-flash-lite": {
           "5xx": 1
         },
         "groq:qwen/qwen3.8-27b": {
-          "429": 1
+          "429": 2
         }
       }
     }
