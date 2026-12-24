@@ -1593,3 +1593,54 @@
 09:18:29 | INFO | Pesquisa reviews [tinysearch] 'Adidas Saco de Desporto Essentials Linear Duffel XS review pros cons problemas' -> 3 resultado(s) [92 hoje, 9723 mês]
 09:18:29 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 09:18:50 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (baixa): Adidas Saco de Desporto Essentials Linear Duffel XS, 1 unidade — Apenas se encontrou 1 retalhista externo com a variante XS exata (24,00€), o que resulta num desconto real de 32%, insuficiente para classificar a oferta como imperdível sem uma segunda fonte fiável ou histórico verificado.
+
+===== RUN 2026-12-24 09:19:11 WET (#51553486445) =====
+09:19:11 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:19:12 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291070 (ASIN=B0GHMWPFVF, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:19:18 | INFO | Pesquisa web [tinysearch] 'Trulloyoo Bálsamo Labial Pack de 12 bálsamos hidratantes com glicerina preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [93 hoje, 9724 mês]
+09:19:21 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Trulloyoo Bálsamo Labial | Pack de 12 bálsamos (5g cada) — Apesar de o desconto aparente face ao preço anterior da Amazon ser de 40%, a confiança é baixa por falta de histórico de preços verificável ou retalhistas independentes equivalentes.
+09:19:22 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291071 (ASIN=B00B0WOVNO, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:19:24 | INFO | Pesquisa web [tinysearch] 'Cabo de rede Cat 5e RJ45 SF/UTP 15 m verde preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [94 hoje, 9725 mês]
+09:19:24 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:19:26 | INFO | Pesquisa web [exa] 'Cabo de rede Cat 5e RJ45 SF/UTP 15 m verde preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [14/45 hoje, 688 mês]
+09:19:35 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Cabo de rede Cat. 5e | RJ45 SF/UTP, 15 m, verde — O preço promocional de 15,20 € é consideravelmente superior aos valores praticados por retalhistas independentes no mercado para cabos equivalentes (entre 4,19 € e 7,89 €), não constituindo qualquer oportunidade real de poupança. [Bloqueado Python: mediana real 6.04 EUR -> +152%]
+09:19:36 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291072 (ASIN=B0FNWRB11Y, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:19:45 | INFO | Pesquisa web [tinysearch] 'Dreamon Conjunto de 52 peças de construção magnéticas com caixa preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [95 hoje, 9726 mês]
+09:19:51 | INFO | Pesquisa web [tinysearch] 'Dreamon Conjunto de de construção magnéticas preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [96 hoje, 9727 mês]
+09:19:59 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Dreamon Conjunto de 52 peças de construção magnéticas com caixa metálica — Apesar de o desconto aparente face ao valor anterior ser de 31%, a ausência de preços concorrentes verificáveis em retalhistas independentes impede a confirmação de um verdadeiro mínimo histórico de mercado.
+09:20:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291073 (ASIN=B0D1TCDHW4, modelo=gemini-3.5-flash-lite)...
+09:20:03 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger Essential T-shirt de manga curta com bolso no preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [97 hoje, 9728 mês]
+09:20:15 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (46%)): Tommy Hilfiger Essential T-shirt de manga curta com bolso n…
+09:20:15 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (21.28 EUR vs mediana 39.2 EUR, -46%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:20:16 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:20:16 | INFO | [PortugalGeek] A avaliar portugalgeek/306739 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:20:20 | INFO | Pesquisa web [tinysearch] 'Mattel Jurassic World Distortus Rex Lab Set de jogo sensorial preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [98 hoje, 9729 mês]
+09:20:29 | WARNING | API Gemini indisponível (503 em 2.7s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+09:20:38 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): Mattel Jurassic World Distortus Rex Lab Sensory Playset (JKG89) — O preço promocional de 19,30€ representa um novo mínimo histórico face ao registo habitual de 21,89€, embora o desconto real fique abaixo de 20%. [Bloqueado Python: mediana real 21.89 EUR -> -12%]
+09:20:38 | INFO | [PortugalGeek] A avaliar portugalgeek/306740 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:20:42 | INFO | Pesquisa web [tinysearch] 'ManCave The Coastal Scent Collection Conjunto de presente para homem preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [99 hoje, 9730 mês]
+09:20:51 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): ManCave The Coastal Scent Collection (Conjunto de presente com 2 gel de banho e 1 Eau de Toilette) — O conjunto apresenta um desconto real de 32% face ao preço regular de mercado de 30,00€, ficando ligeiramente acima do preço promocional direto do fabricante (19,50€). [Bloqueado Python: mediana real 30.00 EUR -> -32%]
+09:20:51 | INFO | [PortugalGeek] A avaliar portugalgeek/306741 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:21:11 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [43/900 hoje, 4363 mês]
+09:21:11 | INFO | Pesquisa web [tinysearch] 'adidas Women's Sapatilhas VL Court 3.0 preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [100 hoje, 9731 mês]
+09:21:18 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (32.98 EUR vs mediana 49.0 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:21:19 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:21:30 | WARNING | Falha ao resolver URL https://sh.ort.pt/bgd/?p=2058435-CZ: The read operation timed out
+09:21:30 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184409 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+09:21:55 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+09:21:55 | INFO | Pesquisa web [tinysearch] 'Fogão portátil Xmund dobrável a lenha com porta de vidro preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [101 hoje, 9732 mês]
+09:22:00 | INFO | Pesquisa web [exa] 'Fogão portátil Xmund dobrável a lenha com porta de vidro preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [15/45 hoje, 689 mês]
+09:22:08 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Xmund Fogão portátil dobrável a lenha com porta de vidro — O preço promocional de 127,48€ (já descontando os 4,7€ da allowance) fica abaixo do retalhista My Essenza mas alinhado com alternativas similares na Amazon, traduzindo-se num desconto real moderado de cerca de 18% face ao mercado. [Bloqueado Python: mediana real 134.94 EUR -> -6%]
+09:22:09 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FP2QQLKH): descontosAinanas/184410
+09:22:10 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0GGKDNNSY): descontosAinanas/184411
+09:22:11 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B082BQGL8Y): descontosAinanas/184412
+09:22:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:22:12 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91082
+09:22:15 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger Essential T-shirt de manga curta com review pros cons problemas' -> 9 resultado(s) [102 hoje, 9733 mês]
+09:22:17 | INFO | Pesquisa reviews [tinysearch] 'adidas Sapatilhas VL Court 3.0 Mulher review pros cons problemas' -> 4 resultado(s) [103 hoje, 9734 mês]
+09:22:17 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:23:02 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+09:23:02 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:23:15 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (5/16 hoje)): Tommy Hilfiger Essential T-shirt de manga curta com bolso no peito para homem, 1 unidade (-46% / 17.92 EUR)
+09:23:15 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (24%)): adidas Sapatilhas VL Court 3.0 Mulher (1 unidade)
+09:23:15 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (alta): adidas Sapatilhas VL Court 3.0 Mulher (1 unidade) — A 32.98 € face à mediana de mercado de 43.50 € em 2 referências validadas (38.00 € – 48.99 €), garantindo 24% de desconto real (poupança de 10.52 €).
