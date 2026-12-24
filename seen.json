@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290302",
     "bilbiamtengarsada/290303",
     "descontosAinanas/183793",
     "descontosAinanas/183794",
@@ -2005,7 +2004,8 @@
     "chollometro/91103",
     "bilbiamtengarsada/291242",
     "descontosAinanas/184556",
-    "descontosAinanas/184557"
+    "descontosAinanas/184557",
+    "descontosAinanas/184558"
   ],
   "alerted_items": {
     "asin:B0GCDMXR4P": {
@@ -3832,6 +3832,10 @@
     "asin:B0G49DPY5V": {
       "ts": 1798145179,
       "price": 44.35
+    },
+    "asin:B0C5RRLVYV": {
+      "ts": 1798145453,
+      "price": 28.56
     }
   },
   "evaluated_fingerprints": [
@@ -10535,6 +10539,23 @@
       "ts": 1798145179.2583344,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184557"
+    },
+    {
+      "tokens": [
+        "cadeira",
+        "campismo",
+        "innovagoods",
+        "dobravel",
+        "reclinavel",
+        "apoio",
+        "os"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 28.56,
+      "ts": 1798145453.8551016,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184558"
     }
   ],
   "pending_verify": {},
@@ -12526,7 +12547,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 494
+      "2026-12-24": 495
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12585,13 +12606,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B08TJ1Z1NP": [
-      {
-        "ts": 1797804950,
-        "p": 32.63,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B00915S3DQ": [
       {
         "ts": 1797804961,
@@ -23331,24 +23345,18 @@
         "p": 44.35,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0C5RRLVYV": [
+      {
+        "ts": 1798145453,
+        "p": 28.56,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798138894,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306755",
-      "produto": "Mensagem de Boas Festas PortugalGeek",
-      "promo": 0.0,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A publicação é apenas uma mensagem institucional de boas festas e agradecimento à comunidade, não contendo nenhuma oferta comercial ou produto para análise de…",
-      "url": "https://t.me/portugalgeek/306755"
-    },
     {
       "ts": 1798138936,
       "channel": "Descontos AINANAS",
@@ -23530,6 +23538,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O desconto real face ao mercado é de apenas cerca de 10%, ficando abaixo do limiar exigido de 35% para ser considerado imperdível e existindo apenas uma fonte…",
       "url": "https://www.amazon.es/dp/B0G49DPY5V"
+    },
+    {
+      "ts": 1798145453,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184558",
+      "produto": "Cadeira de campismo InnovaGoods 3 em 1 Folstul",
+      "promo": 28.56,
+      "market": 39.9,
+      "disc": 28,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 28,56€ na Amazon.es apresenta um desconto real de 28% face ao valor praticado no site oficial da marca (39,90€). [Bloqueado Python: apen…",
+      "url": "https://www.amazon.es/dp/B0C5RRLVYV"
     }
   ],
   "stage1_usage": {
@@ -23811,7 +23832,8 @@
       1798140349.7619295,
       1798143064.7782917,
       1798144279.2058535,
-      1798145179.2582977
+      1798145179.2582977,
+      1798145453.8550591
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -23935,8 +23957,8 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 185,
-        "evaluated": 93,
+        "seen": 186,
+        "evaluated": 94,
         "published": 23,
         "super_published": 8
       }
@@ -24166,7 +24188,7 @@
       "e2_batches": 92,
       "e2_batches_vision": 40,
       "rej_low_disc": 93,
-      "rej_no_sources": 115,
+      "rej_no_sources": 116,
       "rej_low_qual": 2,
       "rej_dup": 119,
       "rej_local": 21,
