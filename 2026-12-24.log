@@ -99,3 +99,24 @@
 00:20:49 | INFO | [Descontos AINANAS] Sem novas publicações.
 00:20:49 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 00:20:49 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 00:25:39 WET (#51472789284) =====
+00:25:39 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:25:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291060 (ASIN=B0F19ZRRBJ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:25:55 | INFO | TinyFetch: 1/2 URL(s) lidos -> 1 preço(s) extraído(s) [2/900 hoje, 4322 mês]
+00:25:55 | INFO | Pesquisa web [tinysearch] 'Mattel Harry Potter Hermione Granger Boneca com conjunto de poção preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [9 hoje, 9640 mês]
+00:26:16 | INFO | Justificação reconciliada em Python (desconto no texto (29%) difere do cabeçalho (39%)): Mattel Harry Potter Hermione Granger com conjunto de poção…
+00:26:16 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (14.22 EUR vs mediana 23.38 EUR, -39%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:26:17 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:26:17 | INFO | [PortugalGeek] Sem novas publicações.
+00:26:17 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:26:17 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:26:18 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:26:18 | INFO | [Chollometro] Sem novas publicações.
+00:26:21 | INFO | Pesquisa reviews [tinysearch] 'Mattel Harry Potter Hermione Granger com conjunto de review pros cons problemas' -> 10 resultado(s) [10 hoje, 9641 mês]
+00:26:21 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:26:21 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+00:26:21 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:26:21 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:26:21 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+00:26:22 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Mattel Harry Potter Hermione Granger com conjunto de poção Polissuco (JGM21) — O preço promocional de 14,22€ representa um desconto real de 29% face à mediana de mercado validada (19,99€ na Juguetes Today). Embora o desconto seja inferior a 35%, a oferta é aprovada por ser significativamente abaixo do preço de mercado habitual e da média de 90 dias (23,38€), com confiança alta devido à verificação de preço em retalhista independente. [Bloqueado Python (2.ª auditoria): mediana real 19.99 EUR -> -29%]
