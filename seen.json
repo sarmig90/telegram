@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306446",
-    "portugalgeek/306447",
     "portugalgeek/306448",
     "portugalgeek/306449",
     "portugalgeek/306450",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184386",
     "chollometro/91079",
     "descontosAinanas/184387",
-    "descontosAinanas/184388"
+    "descontosAinanas/184388",
+    "descontosAinanas/184389",
+    "descontosAinanas/184390"
   ],
   "alerted_items": {
     "asin:B0GF9M9FKN": {
@@ -2351,6 +2351,10 @@
     "asin:B0G3MJZWN6": {
       "ts": 1798099297,
       "price": 35.55
+    },
+    "asin:B0BHXXWG27": {
+      "ts": 1798100790,
+      "price": 66.02
     }
   },
   "evaluated_items": {
@@ -3679,6 +3683,10 @@
     "asin:B0G3MJZWN6": {
       "ts": 1798099274,
       "price": 35.55
+    },
+    "asin:B0BHXXWG27": {
+      "ts": 1798100748,
+      "price": 66.02
     }
   },
   "evaluated_fingerprints": [
@@ -9727,11 +9735,29 @@
       "ts": 1798099274.6661763,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184386"
+    },
+    {
+      "tokens": [
+        "sapatilhas",
+        "timberland",
+        "seneca",
+        "bay",
+        "oxford",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 66.02,
+      "ts": 1798100748.5862498,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184389"
     }
   ],
   "pending_verify": {},
   "verifier_usage": {
-    "gemini-3.6-flash": [],
+    "gemini-3.6-flash": [
+      1798100766.7604167
+    ],
     "gemini-4-hydrogen": [],
     "gemini-3.5-flash-lite": [],
     "gemini-3-flash-preview": [],
@@ -11452,6 +11478,24 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184386",
       "produto": "Calvin Klein Sweatshirt para mulher"
+    },
+    {
+      "tokens": [
+        "timberland",
+        "sapatilhas",
+        "seneca",
+        "bay",
+        "oxford",
+        "homem",
+        "par"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 66.02,
+      "ts": 1798100790.6696758,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184389",
+      "produto": "Timberland Sapatilhas Seneca Bay Oxford para homem (1 par)"
     }
   ],
   "tg_update_offset": 162590783,
@@ -11489,7 +11533,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 33
+      "2026-12-24": 35
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11533,7 +11577,7 @@
       "2026-12-21": 392,
       "2026-12-22": 436,
       "2026-12-23": 299,
-      "2026-12-24": 15
+      "2026-12-24": 18
     },
     "vinted": {
       "2026-12-13": 6,
@@ -22300,6 +22344,13 @@
         "p": 35.55,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0BHXXWG27": [
+      {
+        "ts": 1798100748,
+        "p": 66.02,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -22503,7 +22554,8 @@
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
-      1798099274.6661294
+      1798099274.6661294,
+      1798100748.58621
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22625,9 +22677,9 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 16,
-        "evaluated": 10,
-        "published": 2
+        "seen": 18,
+        "evaluated": 11,
+        "published": 3
       }
     },
     "chollometro": {
@@ -22840,14 +22892,14 @@
       }
     },
     "2026-12-24": {
-      "e1_candidates": 12,
-      "e2_audited": 12,
-      "e2_approved": 6,
+      "e1_candidates": 13,
+      "e2_audited": 13,
+      "e2_approved": 7,
       "e2_rejected": 6,
-      "e2_batches": 9,
+      "e2_batches": 10,
       "rej_low_disc": 7,
       "rej_no_sources": 4,
-      "rej_dup": 8,
+      "rej_dup": 9,
       "rej_local": 4,
       "model_errors": {
         "gemini-3.1-flash-lite": {
@@ -22860,18 +22912,20 @@
           "5xx": 2
         },
         "gemini-helium": {
-          "5xx": 1
+          "5xx": 2
         },
         "gemini-4-hydrogen": {
-          "5xx": 1
+          "5xx": 2
         },
         "gemini-3.8-flash": {
-          "5xx": 1
+          "5xx": 2
         },
         "gemini-3.6-flash": {
           "5xx": 1
         }
-      }
+      },
+      "e2_batches_vision": 1,
+      "amz_eu_checked": 1
     }
   }
 }
