@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183798",
     "bilbiamtengarsada/290307",
     "bilbiamtengarsada/290308",
     "bilbiamtengarsada/290309",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184564",
     "descontosAinanas/184565",
     "descontosAinanas/184566",
-    "descontosAinanas/184567"
+    "descontosAinanas/184567",
+    "descontosAinanas/184568"
   ],
   "alerted_items": {
     "asin:B0GCDMXR4P": {
@@ -2382,14 +2382,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0DCNQDDQ2": {
-      "ts": 1798061162,
-      "price": 18.3
-    },
-    "asin:B0H1J3V51L": {
-      "ts": 1798061188,
-      "price": 9.99
-    },
     "asin:B0GQHVPXQV": {
       "ts": 1798061470,
       "price": 24.39
@@ -3824,46 +3816,13 @@
     "asin:B0FD7JQG7T": {
       "ts": 1798146915,
       "price": 142.3
+    },
+    "asin:B0FDF4JRL1": {
+      "ts": 1798147867,
+      "price": 14.84
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "pack",
-        "toalhas",
-        "mao",
-        "hammetex",
-        "50x100",
-        "cm",
-        "suaves",
-        "absorventes",
-        "presilha"
-      ],
-      "codes": [
-        "50x100"
-      ],
-      "strong_codes": [
-        "50x100"
-      ],
-      "price": 18.3,
-      "ts": 1798061162.7901354,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184349"
-    },
-    {
-      "tokens": [
-        "kit",
-        "abridor",
-        "vino",
-        "electrico"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 9.99,
-      "ts": 1798061188.2513263,
-      "channel": "Chollometro",
-      "post_id": "chollometro/91072"
-    },
     {
       "tokens": [
         "hoodie",
@@ -10505,6 +10464,22 @@
       "ts": 1798146915.0696387,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184563"
+    },
+    {
+      "tokens": [
+        "t-shirt",
+        "tommy",
+        "jeans",
+        "essential",
+        "logo",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.84,
+      "ts": 1798147867.9108453,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184568"
     }
   ],
   "pending_verify": {},
@@ -12517,7 +12492,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 502
+      "2026-12-24": 503
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23315,24 +23290,18 @@
         "p": 142.3,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FDF4JRL1": [
+      {
+        "ts": 1798147867,
+        "p": 14.84,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798139403,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184545",
-      "produto": "HOOBRO Estante para sapatos de 8 níveis",
-      "promo": 28.24,
-      "market": 45.73,
-      "disc": 38,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Não existem retalhistas independentes suficientes na evidência para validar o preço de mercado, pelo que a confiança é baixa e a oferta não pode ser considerad…",
-      "url": "https://www.amazon.es/dp/B0C9SRRHLS"
-    },
     {
       "ts": 1798139413,
       "channel": "Descontos AINANAS",
@@ -23514,6 +23483,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional de 142,30€ é ligeiramente superior ao mínimo encontrado em retalhista independente (136,50€ na Lpoint), resultando num desconto real de ape…",
       "url": "https://www.amazon.es/dp/B0FD7JQG7T"
+    },
+    {
+      "ts": 1798147867,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184568",
+      "produto": "T-shirt Tommy Jeans Essential Logo para mulher",
+      "promo": 14.84,
+      "market": 32.0,
+      "disc": 54,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A T-shirt Tommy Jeans Essential Logo apresenta um preço promocional de 14,84€, refletindo um desconto real de 54% face ao valor de mercado de referência de 32,…",
+      "url": "https://www.amazon.es/dp/B0FDF4JRL1"
     }
   ],
   "stage1_usage": {
@@ -23800,7 +23782,8 @@
       1798146653.9256594,
       1798146681.9019573,
       1798146693.839852,
-      1798146915.0696034
+      1798146915.0696034,
+      1798147867.9108093
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -23924,8 +23907,8 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 195,
-        "evaluated": 98,
+        "seen": 196,
+        "evaluated": 99,
         "published": 24,
         "super_published": 9
       }
@@ -24155,7 +24138,7 @@
       "e2_batches": 94,
       "e2_batches_vision": 40,
       "rej_low_disc": 96,
-      "rej_no_sources": 116,
+      "rej_no_sources": 117,
       "rej_low_qual": 2,
       "rej_dup": 124,
       "rej_local": 21,
