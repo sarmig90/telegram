@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90977",
     "bilbiamtengarsada/290319",
     "bilbiamtengarsada/290320",
     "bilbiamtengarsada/290321",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184582",
     "descontosAinanas/184583",
     "descontosAinanas/184584",
-    "chollometro/91105"
+    "chollometro/91105",
+    "descontosAinanas/184585"
   ],
   "alerted_items": {
     "asin:B0GGKDNNSY": {
@@ -3744,6 +3744,10 @@
     "asin:B07FTPQC92": {
       "ts": 1798151466,
       "price": 8.9
+    },
+    "asin:B09H7P1LFF": {
+      "ts": 1798152947,
+      "price": 12.7
     }
   },
   "evaluated_fingerprints": [
@@ -10105,6 +10109,25 @@
       "ts": 1798151466.1919343,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184584"
+    },
+    {
+      "tokens": [
+        "geoplano",
+        "cubidi",
+        "montessori",
+        "elasticos",
+        "34",
+        "cartoes",
+        "atividades",
+        "desenvolver",
+        "motricidade"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.7,
+      "ts": 1798152947.7809656,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184585"
     }
   ],
   "pending_verify": {},
@@ -12059,7 +12082,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 519
+      "2026-12-24": 520
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -22857,24 +22880,18 @@
         "p": 8.9,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09H7P1LFF": [
+      {
+        "ts": 1798152947,
+        "p": 12.7,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798146919,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184563",
-      "produto": "Michael Kors, Mala de ombro Nolita média (1 unidade)",
-      "promo": 142.3,
-      "market": 202.5,
-      "disc": 30,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 142,30€ é ligeiramente superior ao mínimo encontrado em retalhista independente (136,50€ na Lpoint), resultando num desconto real de ape…",
-      "url": "https://www.amazon.es/dp/B0FD7JQG7T"
-    },
     {
       "ts": 1798147867,
       "channel": "Descontos AINANAS",
@@ -23056,6 +23073,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do preço atrativo na Amazon, a oferta não possui o mínimo de duas fontes independentes exigidas na evidência para validar o valor de mercado.",
       "url": "https://www.amazon.es/dp/B07FTPQC92"
+    },
+    {
+      "ts": 1798152947,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184585",
+      "produto": "Geoplano CUBIDI Montessori com elásticos e 34 cartões de atividades",
+      "promo": 12.7,
+      "market": 17.27,
+      "disc": 26,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 26%, mas a falta de pelo menos duas fontes independentes concorrentes na evidência impede a validação rigorosa do preço de me…",
+      "url": "https://www.amazon.es/dp/B09H7P1LFF"
     }
   ],
   "stage1_usage": {
@@ -23356,7 +23386,8 @@
       1798150894.9786963,
       1798151154.7148964,
       1798151172.280915,
-      1798151466.191889
+      1798151466.191889,
+      1798152947.7809234
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -23480,8 +23511,8 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 212,
-        "evaluated": 112,
+        "seen": 213,
+        "evaluated": 113,
         "published": 24,
         "super_published": 9
       }
@@ -23711,7 +23742,7 @@
       "e2_batches": 95,
       "e2_batches_vision": 40,
       "rej_low_disc": 103,
-      "rej_no_sources": 123,
+      "rej_no_sources": 124,
       "rej_low_qual": 2,
       "rej_dup": 127,
       "rej_local": 23,
