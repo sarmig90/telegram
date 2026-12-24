@@ -4245,3 +4245,47 @@
 18:10:47 | INFO | [Descontos AINANAS] Sem novas publicações.
 18:10:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:10:48 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 18:12:57 WET (#51641463161) =====
+18:12:57 | WARNING | Falha ao ler getUpdates do Telegram: [Errno 104] Connection reset by peer
+18:12:57 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:12:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291233 (ASIN=B0FW4QB4W5, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:12:59 | INFO | Pesquisa web [tinysearch] 'Calvin Klein LV04D3420G Mala pequena a tiracolo com aba para preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [434 hoje, 10065 mês]
+18:13:01 | INFO | Justificação reconciliada em Python (desconto no texto (63%) difere do cabeçalho (58%)): Calvin Klein LV04D3420G | Mala pequena a tiracolo com aba p…
+18:13:01 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (22.12 EUR vs mediana 52.8 EUR, -58%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:13:01 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291234 (ASIN=B06XC5PQGL, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:13:07 | INFO | Pesquisa web [tinysearch] 'Vichy Minéral 89 Sérum hidratante e fortificante com ácido hialurónico preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [435 hoje, 10066 mês]
+18:13:14 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (12.3 EUR vs mediana 23.31 EUR, -47%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:13:14 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:13:14 | INFO | [PortugalGeek] Sem novas publicações.
+18:13:15 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:13:15 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184525 (ASIN=B0F544B9P8, modelo=gemini-3.5-flash-lite)...
+18:13:22 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [217/900 hoje, 4537 mês]
+18:13:22 | INFO | Pesquisa web [tinysearch] 'Cacau instantâneo ColaCao Turbo 585g com cacau natural sem aditivos preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [436 hoje, 10067 mês]
+18:13:29 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [218/900 hoje, 4538 mês]
+18:13:29 | INFO | Pesquisa web [tinysearch] 'Cacau instantâneo ColaCao Turbo com cacau natural sem preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [437 hoje, 10068 mês]
+18:13:36 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Cacau instantâneo ColaCao Turbo, 585g — A oferta apresenta um preço competitivo face ao retalho de referência, mas a confiança é baixa por existir apenas uma fonte de mercado independente validada na evidência.
+18:13:36 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184526 (ASIN=B0032ALYJQ, modelo=gemini-3.5-flash-lite)...
+18:13:49 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [219/900 hoje, 4539 mês]
+18:13:49 | INFO | Pesquisa web [tinysearch] 'Maquete de avião Revell B-17G Flying Fortress à escala 1 preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [438 hoje, 10069 mês]
+18:13:49 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:13:49 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:13:52 | INFO | Pesquisa web [ddgs] 'Maquete de avião Revell B-17G Flying Fortress à escala 1 preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [37 hoje, 1498 mês]
+18:13:54 | WARNING | Erro na pesquisa ddgs (Maquete de avião Revell B-17G preço): No results found.
+18:13:57 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0032ALYJQ camelcamelcamel keepa savemoney historico precio amazon.es' -> 5 resultados (0 histórico, 0 retalhistas) [439 hoje, 10070 mês]
+18:14:00 | WARNING | Erro na pesquisa ddgs (B0032ALYJQ camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+18:14:07 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Revell maquete de avião B-17G Flying Fortress escala 1:72 (Ref. 04283) — O preço promocional de 21,77€ representa um desconto real de cerca de 36% face ao valor de mercado verificado na AK-Interactive (37,95€) e à média habitual, justificando a classificação de imperdível. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+18:14:07 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B09S9PQ7TF): descontosAinanas/184527
+18:14:08 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0DWSVVPLH): descontosAinanas/184528
+18:14:08 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:14:08 | INFO | [Chollometro] Sem novas publicações.
+18:14:11 | INFO | Pesquisa reviews [tinysearch] 'Calvin Klein LV04D3420G | Mala pequena a tiracolo review pros cons problemas' -> 10 resultado(s) [440 hoje, 10071 mês]
+18:14:13 | INFO | Pesquisa reviews [tinysearch] 'Vichy Minéral 89 Sérum hidratante e fortificante review pros cons problemas' -> 10 resultado(s) [441 hoje, 10072 mês]
+18:14:13 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:14:13 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+18:14:13 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:14:13 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:14:13 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+18:14:16 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Calvin Klein LV04D3420G | Mala pequena a tiracolo com aba para homem (1 unidade) — Rejeitado por falta de fontes independentes para o modelo específico (LV04D3420G); as evidências referem modelos diferentes (Re-lock, Flap Camera) ou preços não comparáveis, impedindo a validação do desconto real.
+18:14:16 | INFO | Justificação reconciliada em Python (desconto no texto (47%) difere do cabeçalho (43%)): Vichy Minéral 89 Sérum hidratante e fortificante 50 ml
+18:14:22 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (37/95 hoje)): Vichy Minéral 89 Sérum hidratante e fortificante 50 ml (-43% / 9.1 EUR)
