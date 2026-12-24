@@ -2051,3 +2051,36 @@
 10:27:16 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
 10:27:27 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Philipp Plein Plein Edge Relógio analógico de quartzo em aço inoxidável (Homem) — Embora apresente um desconto real de 27% face à mediana de mercado (437 EUR), trata-se de um relógio de moda de quartzo com má relação qualidade/preço a 320,05 EUR, existindo alternativas técnicas claramente superiores neste patamar. [Bloqueado Python: relação qualidade/preço baixa — Relógio de moda (fashion watch) com movimento de quartzo; a 320 € existem alternativas relojoeiras muito superiores.]
 10:27:27 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Nerf N Series N1 Pack de 100 dardos de espuma — A imagem confirma o pack de 100 dardos a 8,39 EUR, o que representa um desconto real de 71% face à mediana normalizada dos retalhistas portugueses (29,10 EUR) e uma excelente relação qualidade/preço. [Bloqueado Python (2.ª auditoria): teto média 90d 12.07 EUR (lojas 29.10 EUR) -> -30%]
+
+===== RUN 2026-12-24 10:31:16 WET (#51566071544) =====
+10:31:16 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:31:16 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291100 (ASIN=B0HFNKNCQR, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:31:21 | INFO | Pesquisa web [tinysearch] 'RNXSIB Gancho de cabelo com decoração de Natal 9 x preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [172 hoje, 9803 mês]
+10:31:23 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): RNXSIB Gancho de cabelo com decoração de Natal, 9 x 7 cm (Pack com várias unidades) — O preço promocional de 8,76 € na Amazon é significativamente superior aos valores praticados por retalhistas físicos em Portugal para acessórios de cabelo natalícios equivalentes. [Bloqueado Python: mediana real 1.50 EUR -> +484%]
+10:31:24 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0DQWHV1GC): bilbiamtengarsada/291101
+10:31:24 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Descontos AINANAS / descontosAinanas/184255): bilbiamtengarsada/291102
+10:31:24 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291103 (ASIN=B0DWNX1GV2, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:31:28 | INFO | Pesquisa web [tinysearch] 'Manga desidratada Snack de fruta 500 g preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [173 hoje, 9804 mês]
+10:31:36 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): by Amazon, Manga Desidratada sem açúcar, 500 g — O preço promocional de 9,20€ para 500g (18,40€/kg) apresenta um excelente desconto face ao valor habitual de mercado, situando-se abaixo da média de alternativas equivalentes em lojas especializadas. [Bloqueado Python: mediana real 10.47 EUR -> -12%]
+10:31:36 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291104 (ASIN=B0G594B19V, modelo=gemini-3.5-flash-lite)...
+10:31:38 | INFO | Pesquisa web [tinysearch] 'Taurus Bapi 1500 Luxe Set Varinha mágica de 1500 W preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [174 hoje, 9805 mês]
+10:31:38 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+10:31:39 | INFO | Pesquisa web [exa] 'Taurus Bapi 1500 Luxe Set Varinha mágica de 1500 W preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 6/2 lojas indep. relevantes) [29/45 hoje, 703 mês]
+10:32:01 | INFO | Justificação reconciliada em Python (desconto no texto (40%) difere do cabeçalho (35%)): Taurus Bapi 1500 Luxe Set
+10:32:01 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (32.42 EUR vs mediana 49.99 EUR, -35%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:32:02 | INFO | [Dezcontos.pt] Ignorado (cooldown alerta asin:B0BHXXWG27): bilbiamtengarsada/291105
+10:32:02 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:32:02 | INFO | [PortugalGeek] Sem novas publicações.
+10:32:02 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:32:02 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184425 (ASIN=B0FC1ZVDRM, modelo=gemini-3.5-flash-lite)...
+10:32:06 | INFO | Pesquisa web [tinysearch] 'E-reader Kindle Scribe Colorsoft de 11 polegadas e 64GB com preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [175 hoje, 9806 mês]
+10:32:13 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (497.08 EUR vs mediana 699.99 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:32:13 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:32:13 | INFO | [Chollometro] Sem novas publicações.
+10:32:15 | INFO | Pesquisa reviews [tinysearch] 'Taurus Bapi 1500 Luxe Set review pros cons problemas' -> 9 resultado(s) [176 hoje, 9807 mês]
+10:32:20 | INFO | Pesquisa reviews [tinysearch] 'Amazon Kindle Scribe Colorsoft 11 polegadas 64GB com review pros cons problemas' -> 10 resultado(s) [177 hoje, 9808 mês]
+10:32:20 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+10:32:26 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+10:32:26 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:32:47 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (11/16 hoje)): Taurus Bapi 1500 Luxe Set (Varinha mágica 1500W com picadora e batedor) (-41% / 22.96 EUR)
+10:32:47 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Amazon Kindle Scribe Colorsoft 11 polegadas 64GB com lápis — Rejeitado por falta de retalhistas independentes e de histórico de preço Amazon verificado na evidência (apenas referências de PVPR em blogs).
