@@ -4597,3 +4597,40 @@
 19:10:57 | INFO | [Descontos AINANAS] Sem novas publicações.
 19:10:57 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 19:10:57 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 19:15:45 WET (#51651041074) =====
+19:15:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:15:45 | INFO | [Dezcontos.pt] Sem novas publicações.
+19:15:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:15:46 | INFO | [PortugalGeek] Sem novas publicações.
+19:15:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:15:47 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184548 (ASIN=B0D8KZFZ8J, modelo=gemini-3.5-flash-lite)...
+19:15:53 | INFO | Pesquisa web [tinysearch] 'T-shirt New Era Green Bay Packers NFL com o logótipo preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [479 hoje, 10110 mês]
+19:15:54 | WARNING | API Gemini indisponível (503 em 0.9s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+19:16:04 | INFO | Justificação reconciliada em Python (desconto no texto (50%) difere do cabeçalho (20%)): New Era T-shirt Green Bay Packers NFL Team Logo Grey (1 uni…
+19:16:04 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (12.2 EUR vs mediana 15.25 EUR, -20%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:16:04 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0G27FL11D): descontosAinanas/184549
+19:16:04 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184550 (ASIN=B0GHY6XPXT, modelo=gemini-3.5-flash-lite)...
+19:16:08 | INFO | Pesquisa web [tinysearch] 'Quadro LCD KOKODI de 16 polegadas sem luz azul e preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [480 hoje, 10111 mês]
+19:16:09 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:16:09 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:16:12 | INFO | Pesquisa web [ddgs] 'Quadro LCD KOKODI de 16 polegadas sem luz azul e preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [51 hoje, 1512 mês]
+19:16:16 | INFO | Pesquisa web [ddgs] 'Quadro LCD KOKODI de 16 preço' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [52 hoje, 1513 mês]
+19:16:26 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Quadro LCD KOKODI de 16 polegadas (1 unidade) — Embora o desconto anunciado seja de 35%, a falta de dados suficientes de preços de mercado em retalhistas independentes impede a confirmação rigorosa do valor habitual.
+19:16:26 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184551 (ASIN=B07TTC8TVQ, modelo=gemini-3.5-flash-lite)...
+19:16:38 | INFO | Pesquisa web [tinysearch] 'Monitor interativo Wacom Cintiq 22 Full HD com ecrã de preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [481 hoje, 10112 mês]
+19:16:39 | INFO | Pesquisa web [tinysearch] 'Monitor interativo Wacom Cintiq 22 Full HD com preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [482 hoje, 10113 mês]
+19:16:43 | WARNING | Erro na pesquisa ddgs (Monitor interativo Wacom Cintiq 22 Full HD com ecrã de preço Portugal Espanha): No results found.
+19:17:00 | INFO | Amazon EU [B07TTC8TVQ]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 1040.32 € [239/900 hoje, 4559 mês]
+19:17:00 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Wacom Monitor interativo Cintiq 22 Full HD — O preço promocional de 1040,32€ fica abaixo do preço médio de referência registado no mercado nacional (1225,50€), constituindo uma excelente oportunidade para este modelo. [Bloqueado Python: teto média 90d 1225.50 EUR (lojas 1453.07 EUR) -> -15%]
+19:17:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:17:01 | INFO | [Chollometro] Sem novas publicações.
+19:17:03 | INFO | Pesquisa reviews [tinysearch] 'New Era T-shirt Green Bay Packers NFL Team review pros cons problemas' -> 10 resultado(s) [483 hoje, 10114 mês]
+19:17:03 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:17:03 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+19:17:03 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:17:03 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:17:03 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:17:05 | INFO | Justificação reconciliada em Python (desconto no texto (7%) difere do cabeçalho (43%)): New Era T-shirt Green Bay Packers NFL Team Logo Grey (1 uni…
+19:17:05 | INFO | [Descontos AINANAS] Contradição recuperada na 2.ª auditoria (3 lojas indep., -43%): New Era T-shirt Green Bay Packers NFL Team Logo Grey (1 unidade)
+19:17:08 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (42/95 hoje)): New Era T-shirt Green Bay Packers NFL Team Logo Grey (1 unidade) (-43% / 9.25 EUR)
