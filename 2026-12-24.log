@@ -2217,3 +2217,27 @@
 10:52:05 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
 10:52:05 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 10:52:15 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Gillette Antiperspirant Hydrating Gel Eucalipto 70ml (Pack de 6) — O preço promocional de 18,28€ com Subscreva e Poupe oferece um desconto real de 24% face à mediana de mercado (23,94€ em retalhista independente). Não atinge os 35% necessários para ser classificado como oferta imperdível. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
+
+===== RUN 2026-12-24 10:55:36 WET (#51570086032) =====
+10:55:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:55:37 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291116 (ASIN=B0F24F7D16, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:55:41 | INFO | Pesquisa web [tinysearch] 'L'OR Espresso Café Coco Cápsulas de café com sabor a preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [199 hoje, 9830 mês]
+10:55:44 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): L'OR Espresso Café Coco | Cápsulas de café com sabor a coco, Pack 100 unidades — O preço promocional de 37,39€ está praticamente alinhado com o valor de mercado habitual em retalhistas especializados para o pack de 100 cápsulas, não constituindo um desconto real significativo. [Bloqueado Python: mediana real 37.90 EUR -> -1%]
+10:55:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:55:45 | INFO | [PortugalGeek] Sem novas publicações.
+10:55:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:55:45 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FVS4W72Q): descontosAinanas/184431
+10:55:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184432 (ASIN=B0BQ1GDZDT, modelo=gemini-3.5-flash-lite)...
+10:55:49 | INFO | Pesquisa web [tinysearch] 'Comedouro automático Cecotec Purrfect Meal Smart Vision 6L com controlo preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [200 hoje, 9831 mês]
+10:55:57 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (40.56 EUR vs mediana 62.44 EUR, -35%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:55:57 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:55:57 | INFO | [Chollometro] Sem novas publicações.
+10:55:59 | INFO | Pesquisa reviews [tinysearch] 'Cecotec Comedouro automático Pumba 6000 Purrfect Meal Smart review pros cons problemas' -> 10 resultado(s) [201 hoje, 9832 mês]
+10:55:59 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+10:55:59 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:56:09 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+10:56:09 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+10:56:53 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+10:56:53 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+10:57:13 | INFO | Amazon EU [B0BQ1GDZDT]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 40.56 € [83/900 hoje, 4403 mês]
+10:57:15 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (6/16 hoje)): Cecotec Comedouro automático Pumba 6000 Purrfect Meal Smart Vision 6L (-35% / 21.88 EUR)
