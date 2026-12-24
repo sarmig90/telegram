@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183771",
-    "descontosAinanas/183772",
     "descontosAinanas/183773",
     "bilbiamtengarsada/290274",
     "bilbiamtengarsada/290275",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184506",
     "descontosAinanas/184507",
     "descontosAinanas/184508",
-    "chollometro/91094"
+    "chollometro/91094",
+    "bilbiamtengarsada/291212",
+    "descontosAinanas/184509"
   ],
   "alerted_items": {
     "asin:B0HGBKNYBL": {
@@ -3915,6 +3915,10 @@
     "asin:B0FW46YP79": {
       "ts": 1798125945,
       "price": 33.04
+    },
+    "asin:B0DNTTDKKB": {
+      "ts": 1798126276,
+      "price": 46.76
     }
   },
   "evaluated_fingerprints": [
@@ -10937,6 +10941,24 @@
       "ts": 1798125945.5896928,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184508"
+    },
+    {
+      "tokens": [
+        "head",
+        "evo",
+        "speed",
+        "2025",
+        "raquete",
+        "padel"
+      ],
+      "codes": [
+        "2025"
+      ],
+      "strong_codes": [],
+      "price": 46.76,
+      "ts": 1798126276.3736343,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291212"
     }
   ],
   "pending_verify": {},
@@ -12948,7 +12970,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 391
+      "2026-12-24": 392
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13007,13 +13029,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DWS712HH": [
-      {
-        "ts": 1797796882,
-        "p": 5.13,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0H4VJ8ZWD": [
       {
         "ts": 1797796897,
@@ -23738,24 +23753,18 @@
         "p": 33.04,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DNTTDKKB": [
+      {
+        "ts": 1798126276,
+        "p": 46.76,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798121813,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291201",
-      "produto": "Playmobil City Action Veículo SWAT 72066",
-      "promo": 15.69,
-      "market": 30.49,
-      "disc": 49,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional apresenta um desconto de cerca de 49% face ao valor habitual indicado na imagem, mas a confiança é baixa por falta de fontes externas sufic…",
-      "url": "https://www.amazon.es/dp/B0G6732WBP"
-    },
     {
       "ts": 1798121891,
       "channel": "Dezcontos.pt",
@@ -23937,6 +23946,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional de 33,04€ representa um desconto real de 26% face à mediana de mercado (44,90€), sendo inferior ao preço mais baixo encontrado em retalhist…",
       "url": "https://www.amazon.es/dp/B0FW46YP79"
+    },
+    {
+      "ts": 1798126276,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291212",
+      "produto": "HEAD EVO Speed 2025 | Raquete de padel (1 unidade)",
+      "promo": 46.76,
+      "market": 74.24,
+      "disc": 37,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 46,76€ apresenta um desconto real de cerca de 37% face à mediana de mercado de 74,24€, constituindo um excelente negócio para esta raque…",
+      "url": "https://www.amazon.es/dp/B0DNTTDKKB"
     }
   ],
   "stage1_usage": {
@@ -24158,7 +24180,8 @@
       1798123592.0904346,
       1798124151.3386934,
       1798125394.649219,
-      1798125945.589645
+      1798125945.589645,
+      1798126276.373593
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -24227,8 +24250,8 @@
         "super_published": 41
       },
       "2026-12-24": {
-        "seen": 158,
-        "evaluated": 138,
+        "seen": 159,
+        "evaluated": 139,
         "published": 45,
         "super_published": 22
       }
@@ -24282,7 +24305,7 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 136,
+        "seen": 137,
         "evaluated": 63,
         "published": 16,
         "super_published": 6
@@ -24513,9 +24536,9 @@
       "e2_batches": 73,
       "e2_batches_vision": 40,
       "rej_low_disc": 80,
-      "rej_no_sources": 83,
+      "rej_no_sources": 84,
       "rej_low_qual": 1,
-      "rej_dup": 96,
+      "rej_dup": 97,
       "rej_local": 15,
       "amz_eu_checked": 22,
       "amz_eu_cheaper": 1,
