@@ -1928,3 +1928,28 @@
 10:02:36 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
 10:02:36 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
 10:02:44 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (8/16 hoje)): Camisa Lee Regular Western para homem (1 unidade) (-53% / 29.93 EUR)
+
+===== RUN 2026-12-24 10:05:47 WET (#51561870372) =====
+10:05:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:05:48 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/291052): bilbiamtengarsada/291089
+10:05:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291090 (ASIN=B0GLFVPP3D, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:06:14 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+10:06:14 | INFO | Pesquisa web [tinysearch] 'Stanley Quencher H2.0 FlowState Copo térmico para bebidas 890 ml preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [152 hoje, 9783 mês]
+10:06:28 | INFO | TinyFetch: 1/2 URL(s) lidos -> 1 preço(s) extraído(s) [61/900 hoje, 4381 mês]
+10:06:28 | INFO | Pesquisa web [tinysearch] 'Stanley Quencher H2.0 FlowState Copo térmico para bebidas preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [153 hoje, 9784 mês]
+10:06:30 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (30%)): Stanley Quencher H2.0 FlowState Copo térmico 890 ml
+10:06:30 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (35.58 EUR vs mediana 50.82 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:06:32 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291091 (ASIN=B0D3JHB24Q, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:06:38 | INFO | Pesquisa web [tinysearch] 'Beats Buds Auriculares sem fios em preto mate preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [154 hoje, 9785 mês]
+10:06:45 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (49.82 EUR vs mediana 76.99 EUR, -35%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:06:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:06:46 | INFO | [PortugalGeek] Sem novas publicações.
+10:06:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:06:46 | INFO | [Descontos AINANAS] Sem novas publicações.
+10:06:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:06:48 | INFO | [Chollometro] Ignorado (duplicado entre canais — já avaliado em PortugalGeek / portugalgeek/306749): chollometro/91084
+10:06:50 | INFO | Pesquisa reviews [tinysearch] 'Stanley Quencher H2.0 FlowState Copo térmico review pros cons problemas' -> 10 resultado(s) [155 hoje, 9786 mês]
+10:06:52 | INFO | Pesquisa reviews [tinysearch] 'Beats Solo Buds Auriculares sem fios em preto review pros cons problemas' -> 10 resultado(s) [156 hoje, 9787 mês]
+10:06:52 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+10:07:01 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Stanley Quencher H2.0 FlowState Copo térmico 890 ml — A imagem mostra apenas preço riscado de 50,82 € (não é média de 90 dias). Face à única referência independente exata para 890 ml (idealo.es a 37,50 €), o desconto real é de apenas 5%, insuficiente e sem segunda fonte independente ou histórico Amazon.
+10:07:01 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Beats Solo Buds Auriculares sem fios em preto mate — Embora o desconto face à pccomponentes.pt (76,99 €) seja de 35%, existe apenas 1 retalhista independente válido para o modelo exato Solo Buds e não há histórico de preço Amazon na evidência, exigindo rejeição por falta de confirmação suficiente.
