@@ -2989,3 +2989,28 @@
 13:02:14 | WARNING | Quota diária (RPD) esgotada em gemini-3.8-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
 13:02:14 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 13:02:27 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (15/16 hoje)): Hot Wheels, Pack de 5 carros Ferrari escala 1:64 (Ref. JLN12) (-44% / 5.49 EUR)
+
+===== RUN 2026-12-24 13:05:39 WET (#51591023368) =====
+13:05:39 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:05:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291176 (ASIN=B0CX9J8GX1, modelo=gemini-3.5-flash-lite)...
+13:05:48 | INFO | Pesquisa web [tinysearch] 'BELLA Torradeira de 4 fatias com funções de descongelação e preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [309 hoje, 9940 mês]
+13:05:54 | INFO | Justificação reconciliada em Python (desconto no texto (64%) difere do cabeçalho (34%)): BELLA Torradeira de 4 fatias em aço inoxidável e preto
+13:05:54 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (23.37 EUR vs mediana 35.57 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:05:54 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:05:54 | INFO | [PortugalGeek] Sem novas publicações.
+13:05:55 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:05:55 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0BZTJGFR8): descontosAinanas/184482
+13:05:56 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0CNJYSYXC): descontosAinanas/184483
+13:05:56 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FQW9TLCT): descontosAinanas/184484
+13:05:57 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:05:57 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91090
+13:05:59 | INFO | Pesquisa reviews [tinysearch] 'BELLA Torradeira de 4 fatias em aço inoxidável review pros cons problemas' -> 10 resultado(s) [310 hoje, 9941 mês]
+13:05:59 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:05:59 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+13:05:59 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:05:59 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+13:05:59 | WARNING | Quota diária (RPD) esgotada em gemini-3.6-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+13:05:59 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+13:05:59 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1126. The request's expected output tokens exceed the enforc…
+13:05:59 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+13:06:05 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): BELLA Torradeira de 4 fatias em aço inoxidável e preto — O desconto real face à mediana de retalhistas independentes (75,20 EUR) é de 64%, mas a confiança é baixa por falta de histórico de preço Amazon verificado e de reviews conclusivas da marca/modelo.
