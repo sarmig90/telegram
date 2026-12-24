@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290313",
     "bilbiamtengarsada/290314",
     "bilbiamtengarsada/290315",
     "bilbiamtengarsada/290316",
@@ -2005,7 +2004,8 @@
     "chollometro/91104",
     "descontosAinanas/184575",
     "descontosAinanas/184576",
-    "descontosAinanas/184577"
+    "descontosAinanas/184577",
+    "descontosAinanas/184578"
   ],
   "alerted_items": {
     "asin:B08LLX3CK2": {
@@ -2374,10 +2374,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0BR3L78XN": {
-      "ts": 1798063551,
-      "price": 5.91
-    },
     "asin:B0DB895CWT": {
       "ts": 1798063883,
       "price": 45.73
@@ -3768,25 +3764,13 @@
     "asin:B0FDFRJQ2Z": {
       "ts": 1798149396,
       "price": 9.06
+    },
+    "asin:B0GTZNPDJJ": {
+      "ts": 1798150255,
+      "price": 1407.89
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "ja",
-        "sairam",
-        "150",
-        "hoje"
-      ],
-      "codes": [
-        "150"
-      ],
-      "strong_codes": [],
-      "price": 5.91,
-      "ts": 1798063551.3774998,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291039"
-    },
     {
       "tokens": [
         "iniu",
@@ -10237,6 +10221,28 @@
       "ts": 1798149396.809347,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184577"
+    },
+    {
+      "tokens": [
+        "smart",
+        "tv",
+        "lg",
+        "qned",
+        "evo",
+        "86",
+        "polegadas",
+        "4k",
+        "miniled",
+        "antirreflexo",
+        "dolby",
+        "vision"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 1407.89,
+      "ts": 1798150255.3504276,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184578"
     }
   ],
   "pending_verify": {},
@@ -12212,7 +12218,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 512
+      "2026-12-24": 513
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12258,7 +12264,7 @@
       "2026-12-21": 392,
       "2026-12-22": 436,
       "2026-12-23": 299,
-      "2026-12-24": 249
+      "2026-12-24": 251
     },
     "vinted": {
       "2026-12-13": 6,
@@ -23015,24 +23021,18 @@
         "p": 9.06,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0GTZNPDJJ": [
+      {
+        "ts": 1798150255,
+        "p": 1407.89,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798143064,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291242",
-      "produto": "Lista genérica de promoções de Natal (Dezcontos.pt)",
-      "promo": 0.0,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A publicação e o URL fornecidos apontam apenas para uma página agregadora de resultados gerais (top vendas) sem especificar um produto único, impossibilitando…",
-      "url": "https://www.dezcontos.pt/promocoes/top-vendas#resultados"
-    },
     {
       "ts": 1798144282,
       "channel": "Descontos AINANAS",
@@ -23214,6 +23214,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um preço de 9,06€ face ao valor de referência indicado de 20,30€, mas não existem fontes de retalhistas independentes suficientes na evidênc…",
       "url": "https://www.amazon.es/dp/B0FDFRJQ2Z"
+    },
+    {
+      "ts": 1798150258,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184578",
+      "produto": "Smart TV LG QNED evo 86 polegadas 4K MiniLED (Modelo 86QNED86B6B / Equivalente)",
+      "promo": 1407.89,
+      "market": 1516.0,
+      "disc": 7,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 1407,89€ fica ligeiramente abaixo da mediana de mercado para este televisor de gama alta, representando uma boa oportunidade face aos va…",
+      "url": "https://www.amazon.es/dp/B0GTZNPDJJ"
     }
   ],
   "stage1_usage": {
@@ -23508,7 +23521,8 @@
       1798148772.5214705,
       1798148787.4783351,
       1798149351.3466709,
-      1798149396.8093047
+      1798149396.8093047,
+      1798150255.3503814
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -23632,8 +23646,8 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 205,
-        "evaluated": 106,
+        "seen": 206,
+        "evaluated": 107,
         "published": 24,
         "super_published": 9
       }
@@ -23862,12 +23876,12 @@
       "e2_rejected": 65,
       "e2_batches": 95,
       "e2_batches_vision": 40,
-      "rej_low_disc": 101,
+      "rej_low_disc": 102,
       "rej_no_sources": 119,
       "rej_low_qual": 2,
       "rej_dup": 126,
       "rej_local": 22,
-      "amz_eu_checked": 26,
+      "amz_eu_checked": 27,
       "amz_eu_cheaper": 1,
       "amz_eu_rescued": 1,
       "model_errors": {
