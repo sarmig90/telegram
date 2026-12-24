@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90975",
     "bilbiamtengarsada/290302",
     "bilbiamtengarsada/290303",
     "descontosAinanas/183793",
@@ -2005,7 +2004,8 @@
     "chollometro/91102",
     "chollometro/91103",
     "bilbiamtengarsada/291242",
-    "descontosAinanas/184556"
+    "descontosAinanas/184556",
+    "descontosAinanas/184557"
   ],
   "alerted_items": {
     "asin:B0GCDMXR4P": {
@@ -3828,6 +3828,10 @@
     "asin:B0FF27RPDR": {
       "ts": 1798144279,
       "price": 18.25
+    },
+    "asin:B0G49DPY5V": {
+      "ts": 1798145179,
+      "price": 44.35
     }
   },
   "evaluated_fingerprints": [
@@ -10514,6 +10518,23 @@
       "ts": 1798144279.2058926,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184556"
+    },
+    {
+      "tokens": [
+        "calcas",
+        "pepe",
+        "jeans",
+        "penn",
+        "corte",
+        "largo",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 44.35,
+      "ts": 1798145179.2583344,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184557"
     }
   ],
   "pending_verify": {},
@@ -12505,7 +12526,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 493
+      "2026-12-24": 494
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23303,24 +23324,18 @@
         "p": 18.25,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0G49DPY5V": [
+      {
+        "ts": 1798145179,
+        "p": 44.35,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798138616,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291241",
-      "produto": "Dove Gel de duche hidratante 720 ml (Pack de 4 unidades)",
-      "promo": 8.22,
-      "market": 5.81,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Preço promocional de 8,22 EUR para 4 unidades (2,055 EUR/unidade) representa desconto real de 64,6% face à mediana de 5,81 EUR/unidade em kuantokusta.pt. [Bloq…",
-      "url": "https://www.amazon.es/dp/B0DKF8Y6DN"
-    },
     {
       "ts": 1798138894,
       "channel": "PortugalGeek",
@@ -23502,6 +23517,19 @@
       "stage": "2.ª auditoria",
       "reason": "Apenas 1 retalhista independente válido encontrado (festanahora.pt), insuficiente para validar o desconto sem histórico de preço Amazon (regra 3). O desconto r…",
       "url": "https://www.amazon.es/dp/B0FF27RPDR"
+    },
+    {
+      "ts": 1798145179,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184557",
+      "produto": "Pepe Jeans Calças Penn de corte largo para homem",
+      "promo": 44.35,
+      "market": 49.5,
+      "disc": 10,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O desconto real face ao mercado é de apenas cerca de 10%, ficando abaixo do limiar exigido de 35% para ser considerado imperdível e existindo apenas uma fonte…",
+      "url": "https://www.amazon.es/dp/B0G49DPY5V"
     }
   ],
   "stage1_usage": {
@@ -23782,7 +23810,8 @@
       1798140104.7744062,
       1798140349.7619295,
       1798143064.7782917,
-      1798144279.2058535
+      1798144279.2058535,
+      1798145179.2582977
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -23906,8 +23935,8 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 184,
-        "evaluated": 92,
+        "seen": 185,
+        "evaluated": 93,
         "published": 23,
         "super_published": 8
       }
@@ -24137,7 +24166,7 @@
       "e2_batches": 92,
       "e2_batches_vision": 40,
       "rej_low_disc": 93,
-      "rej_no_sources": 114,
+      "rej_no_sources": 115,
       "rej_low_qual": 2,
       "rej_dup": 119,
       "rej_local": 21,
