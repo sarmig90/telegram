@@ -2954,3 +2954,38 @@
 12:56:00 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
 12:56:00 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 12:56:21 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Braun Series 5 BT5565 Aparador de barba para homem, 1 unidade — Ausência de pelo menos 2 retalhistas independentes válidos na evidência de pesquisa (a referência da Auchan corresponde a uma máquina de barbear de gama distinta) e falta de histórico Keepa/CamelCamelCamel.
+
+===== RUN 2026-12-24 13:01:08 WET (#51590279380) =====
+13:01:08 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:01:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291175 (ASIN=B0HTNZ52V3, modelo=gemini-3.5-flash-lite)...
+13:01:16 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://zoca.es/pt-pt/produto/lenovo-thinkpad-t470-bateria-nueva-14-recondicionado-core-i5-24ghz-8-gb-ram-256-gb-ssd-m2-1920x1080-pt-15789 -> https://zoca.es/pt-pt/produto/lenovo-thinkpad-t470-bateria-nueva-14-recondicionado-core-i5-24ghz-8-gb-ram-256-gb-ssd-m2-1920x1080-pt-15789
+13:01:33 | INFO | TinyFetch: 2/3 URL(s) lidos -> 1 preço(s) extraído(s) [149/900 hoje, 4469 mês]
+13:01:33 | INFO | Pesquisa web [tinysearch] 'Lenovo ThinkPad T470 Computador portátil com ecrã tátil e Intel preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [306 hoje, 9937 mês]
+13:01:51 | INFO | Amazon EU [B0HTNZ52V3]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 293.20 € [152/900 hoje, 4472 mês]
+13:01:51 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Lenovo ThinkPad T470 14" Intel Core i5-7300U, 8GB RAM, 256GB SSD (Ecrã Tátil) — O preço promocional de 293,20€ é superior à mediana dos retalhistas independentes para modelos equivalentes (cerca de 217€), tornando esta oferta manifestamente desvantajosa apesar do preço riscado fictício apresentado no canal. [Bloqueado Python: mediana real 217.00 EUR -> +35%]
+13:01:52 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:01:52 | INFO | [PortugalGeek] Sem novas publicações.
+13:01:52 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:01:53 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GLFVPP3D): descontosAinanas/184470
+13:01:53 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FB41MGJH): descontosAinanas/184471
+13:01:54 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0CYQ64DP3): descontosAinanas/184472
+13:01:54 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DWNX1GV2): descontosAinanas/184473
+13:01:54 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B09NSQC2VF): descontosAinanas/184474
+13:01:55 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0F24F7D16): descontosAinanas/184475
+13:01:55 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0F9X7H8W6): descontosAinanas/184476
+13:01:55 | INFO | [Descontos AINANAS] Cooldown avaliação levantado por baixa de preço (asin:B0FHKLTSS6: 10.89 -> 7.11 EUR): descontosAinanas/184477
+13:01:55 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184477 (ASIN=B0FHKLTSS6, modelo=gemini-3.5-flash-lite)...
+13:02:00 | INFO | Pesquisa web [tinysearch] 'Pack de 5 carros Ferrari Hot Wheels à escala 1 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [307 hoje, 9938 mês]
+13:02:08 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (7.11 EUR vs mediana 12.21 EUR, -42%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:02:08 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DQDFZCLC): descontosAinanas/184478
+13:02:09 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DCXLF1C4): descontosAinanas/184479
+13:02:09 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GHQMD7WY): descontosAinanas/184480
+13:02:10 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0GP9T5TK3): descontosAinanas/184481
+13:02:10 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:02:10 | INFO | [Chollometro] Sem novas publicações.
+13:02:14 | INFO | Pesquisa reviews [tinysearch] 'Hot Wheels review pros cons problemas' -> 10 resultado(s) [308 hoje, 9939 mês]
+13:02:14 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+13:02:14 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+13:02:14 | WARNING | Quota diária (RPD) esgotada em gemini-3.8-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+13:02:14 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+13:02:27 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (15/16 hoje)): Hot Wheels, Pack de 5 carros Ferrari escala 1:64 (Ref. JLN12) (-44% / 5.49 EUR)
