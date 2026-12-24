@@ -2117,3 +2117,53 @@
 10:36:02 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
 10:36:09 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (41%)): Lico Chaska VS Sapatilhas Casuais para Menina (1 par)
 10:36:12 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (9/16 hoje)): Lico Chaska VS Sapatilhas Casuais para Menina (1 par) (-41% / 13.57 EUR)
+
+===== RUN 2026-12-24 10:40:45 WET (#51567688058) =====
+10:40:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:40:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291108 (ASIN=B0DMKY55T6, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:40:50 | INFO | Pesquisa web [tinysearch] 'Disney Stitch Peluche com melancia 25 cm preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [181 hoje, 9812 mês]
+10:40:53 | INFO | Justificação reconciliada em Python (desconto no texto (49%) difere do cabeçalho (46%)): Simba Toys, Disney Peluche Stitch com Melancia 25 cm
+10:40:53 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (10.16 EUR vs mediana 18.74 EUR, -46%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:40:53 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291109 (ASIN=B09GK1H9QP, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:41:03 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [72/900 hoje, 4392 mês]
+10:41:03 | INFO | Pesquisa web [tinysearch] 'OhO Sunshine Óculos de sol com áudio Bluetooth tradução com preço Portugal Espanha' -> 4 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [182 hoje, 9813 mês]
+10:41:11 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [75/900 hoje, 4395 mês]
+10:41:11 | INFO | Pesquisa web [tinysearch] 'OhO Sunshine Óculos de sol com áudio Bluetooth preço Portugal Espanha' -> 4 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [183 hoje, 9814 mês]
+10:41:11 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+10:41:11 | INFO | Pesquisa web [exa] 'OhO Sunshine Óculos de sol com áudio Bluetooth preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 0/2 lojas indep. relevantes) [31/45 hoje, 705 mês]
+10:41:15 | WARNING | Erro na pesquisa ddgs (OhO Sunshine Óculos de sol com áudio Bluetooth tradução com preço Portugal Espanha): No results found.
+10:41:16 | INFO | Pesquisa Google Shopping [serpapi] 'OhO Sunshine Óculos de sol com áudio Bluetooth tradução com' -> 3 loja(s) (2 independentes, 3/8 hoje, 107 mês)
+10:41:22 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.57 EUR vs mediana 52.95 EUR, -61%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:41:23 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291110 (ASIN=B0CKYVGQFM, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:41:29 | INFO | Pesquisa web [tinysearch] 'GEJIN Pack de 4 carregadores de parede com duas portas preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [184 hoje, 9815 mês]
+10:41:36 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): GEJIN Pack de 4 carregadores de parede com duas portas USB — A falta de fontes externas independentes ou histórico verificado impede confirmar o preço habitual de mercado, resultando num nível de confiança baixo.
+10:41:36 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:41:36 | INFO | [PortugalGeek] Sem novas publicações.
+10:41:36 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:41:37 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184426 (ASIN=B0DMWGFDTX, modelo=gemini-3.5-flash-lite)...
+10:41:51 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [76/900 hoje, 4396 mês]
+10:41:51 | INFO | Pesquisa web [tinysearch] 'Jogo de cartas Mattel Games UNO Spin para 2 a preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [185 hoje, 9816 mês]
+10:41:51 | INFO | Pesquisa web [exa] 'Jogo de cartas Mattel Games UNO Spin para 2 a preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [32/45 hoje, 706 mês]
+10:41:59 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Mattel Games Jogo de cartas UNO Spin (Ref. JGR00) — O preço promocional de 16,77€ apresenta um desconto real de cerca de 9% face à mediana de mercado (18,47€), tratando-se de uma descida modesta e não de uma oportunidade imperdível. [Bloqueado Python: mediana real 18.49 EUR -> -9%]
+10:41:59 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184427 (ASIN=B09M956XXP, modelo=gemini-3.5-flash-lite)...
+10:42:01 | INFO | Pesquisa web [tinysearch] 'Pack de 3 boxers Name It para criança preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [186 hoje, 9817 mês]
+10:42:09 | INFO | Justificação reconciliada em Python (desconto no texto (50%) difere do cabeçalho (59%)): Name It, Pack de 3 boxers para criança
+10:42:09 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (7.83 EUR vs mediana 19.3 EUR, -59%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:42:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:42:09 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91085
+10:42:11 | INFO | Pesquisa reviews [tinysearch] 'Simba Toys, Disney Peluche Stitch com Melancia 25 review pros cons problemas' -> 10 resultado(s) [187 hoje, 9818 mês]
+10:42:13 | INFO | Pesquisa reviews [tinysearch] 'OhO Sunshine Óculos de sol com áudio Bluetooth review pros cons problemas' -> 10 resultado(s) [188 hoje, 9819 mês]
+10:42:15 | INFO | Pesquisa reviews [tinysearch] 'Name It review pros cons problemas' -> 10 resultado(s) [189 hoje, 9820 mês]
+10:42:15 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-helium (thinking=LOW)...
+10:42:15 | WARNING | Quota diária (RPD) esgotada em gemini-helium — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+10:42:15 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:42:59 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+10:42:59 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+10:43:03 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+10:43:03 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+10:43:03 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+10:43:03 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+10:43:10 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (11/95 hoje)): Simba Toys, Disney Peluche Stitch com Melancia 25 cm (-46% / 8.58 EUR)
+10:43:10 | INFO | Justificação reconciliada em Python (desconto no texto (60%) difere do cabeçalho (84%)): OhO Sunshine Óculos de sol com áudio Bluetooth e tradução C…
+10:43:10 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (11/95 hoje)): OhO Sunshine Óculos de sol com áudio Bluetooth e tradução ChatGPT (-84% / 104.38 EUR)
+10:43:10 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Name It, Pack de 3 boxers para criança — Rejeitado por falta de fontes independentes fiáveis para validar o preço de mercado do pack de 3 boxers Name It; as referências encontradas são de outras marcas ou quantidades diferentes.
