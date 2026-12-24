@@ -49,3 +49,57 @@
 2026-12-24 09:03:48 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
 2026-12-24 09:03:49 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 13 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
 2026-12-24 09:03:50 [INFO] Comando /log recebido (chat=813979629, data=2026-12-24, erros=True).
+2026-12-24 09:59:46 [INFO] ========== RUN 2026-12-24 09:59:46 (WET) ==========
+2026-12-24 09:59:46 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-24 09:59:46 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-24 09:59:48 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 09:59:48 [INFO]   [Detalhe #11308299739] fotos encontradas: 3 -> selecionadas: 3 | descrição: 64 chars
+2026-12-24 09:59:49 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.1-flash-lite-preview']
+2026-12-24 09:59:52 [INFO]   [IA gemini+visão · 3 fotos] #11308299739 'Chemise homme Lacoste' (12.00 € | -72%) -> approved=False score=4 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | Peça rejeitada por falta de etiqueta de composição legível nas fotografias e ausência total de medidas físicas, violando as regras rigorosas de auditoria apesar de apresentar o colarinho 41 aceitável e preço adequado.
+2026-12-24 09:59:52 [INFO]   [Detalhe #11308397845] fotos encontradas: 4 -> selecionadas: 4 | descrição: 15 chars
+2026-12-24 09:59:58 [INFO]   [IA gemini+visão · 4 fotos] #11308397845 'Pul lacoste' (15.00 € | -67%) -> approved=False score=5 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | Peça limpa com frente e costas visíveis, etiqueta de tamanho L legítima e preço atrativo à porta, sem red flags óbvias. Aprovada com nota 7 devido à ausência de medidas físicas e etiqueta de composição legível.
+2026-12-24 09:59:58 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-24 09:59:59 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 10:00:00 [INFO]   [Detalhe #11306927725] fotos encontradas: 2 -> selecionadas: 2 | descrição: 205 chars
+2026-12-24 10:00:00 [INFO]   [SKIP pós-detalhe] #11306927725 (Camisola Massimo Dutti azul turques): blacklist global (decote em v)
+2026-12-24 10:00:00 [INFO]   [Detalhe #11306406236] fotos encontradas: 8 -> selecionadas: 8 | descrição: 397 chars
+2026-12-24 10:00:08 [INFO]   [IA gemini+visão · 8 fotos] #11306406236 'Massimo Dutti heren trui V-hals 100% Ext' (15.00 € | -64%) -> approved=True score=8 [P:54 C:67 cm] | Malha Massimo Dutti em 100% algodão confirmada por etiqueta interior legível, tamanho L autêntico de homem em excelente estado visual. Preço à porta de ~19.95 € atrativo face à qualidade e dentro do teto máximo.
+2026-12-24 10:00:08 [INFO]   [Detalhe #11304974192] fotos encontradas: 7 -> selecionadas: 7 | descrição: 55 chars
+2026-12-24 10:00:15 [INFO]   [IA gemini+visão · 7 fotos] #11304974192 'Chaqueta Massimo Dutti' (15.00 € | -64%) -> approved=False score=5 [GATE: sem fotografia completa das costas da peça] | Peça confirmada 100% algodão pela etiqueta interior de composição e tamanho L visível na etiqueta de gola, com bom aspeto geral nas fotos apresentadas e preço total à porta dentro do teto máximo de 24 €. Nota limitada a 7 devido à ausência de fotografia das costas e de medidas métricas exatas.
+2026-12-24 10:00:15 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-24 10:00:16 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 10:00:16 [INFO]   [Detalhe #11224497355] fotos encontradas: 6 -> selecionadas: 6 | descrição: 57 chars
+2026-12-24 10:00:23 [INFO]   [IA gemini+visão · 6 fotos] #11224497355 'Mike davis Wind Breaker' (25.00 € | -45%) -> approved=False score=5 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (30.45 €)] | Blusão windbreaker Mike Davis novo com etiqueta de loja indicando tamanho 52, excelente estado visual geral e preço à porta competitivo face ao valor de retalho. Aprovado com nota 7 devido à ausência de medidas físicas e etiqueta de composição legível.
+2026-12-24 10:00:24 [INFO]   [Detalhe #11185088660] fotos encontradas: 7 -> selecionadas: 7 | descrição: 69 chars
+2026-12-24 10:00:30 [INFO]   [IA gemini+visão · 7 fotos] #11185088660 'Casaco Mike Davis azul escuro' (25.00 € | -45%) -> approved=False score=4 [P:56 C:70 cm] [GATE: sem fotografia completa das costas da peça; algodão/básico acima do teto (30.45 € > 24 €)] | Peça rejeitada por falta de fotografia obrigatória das costas e por preço excessivo face ao teto de 24,00 € para algodão básico. A composição e o tamanho L encontram-se legíveis nas etiquetas, mas o valor total de 30,45 € excede o limite estipulado.
+2026-12-24 10:00:30 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-24 10:00:32 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 10:00:32 [INFO]   [Detalhe #11308264265] fotos encontradas: 2 -> selecionadas: 2 | descrição: 17 chars
+2026-12-24 10:00:32 [INFO]   [SKIP pré-IA] #11308264265 (Polo Ralph Lauren): cobertura fotográfica insuficiente (2 fotos)
+2026-12-24 10:00:33 [INFO]   [Detalhe #11308206726] fotos encontradas: 2 -> selecionadas: 2 | descrição: 17 chars
+2026-12-24 10:00:33 [INFO]   [SKIP pré-IA] #11308206726 (Polo Ralph Lauren): cobertura fotográfica insuficiente (2 fotos)
+2026-12-24 10:00:33 [INFO]   [Detalhe #11308360240] fotos encontradas: 8 -> selecionadas: 8 | descrição: 4 chars
+2026-12-24 10:00:39 [INFO]   [IA gemini+visão · 8 fotos] #11308360240 'Polo Ralph Lauren homme L bleu marine St' (12.50 € | -72%) -> approved=False score=1 [GATE: polo (lista negra)] | Peça rejeitada de imediato por se tratar de um polo, violando a lista negra absoluta de polos. Preço atraente e composição confirmada, mas inelegível para compra.
+2026-12-24 10:00:39 [INFO]   [Detalhe #11308286638] fotos encontradas: 10 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 4 chars
+2026-12-24 10:00:46 [INFO]   [IA gemini+visão · 8 fotos] #11308286638 'Polo Ralph Lauren Uni Coton Taille L Ver' (13.00 € | -71%) -> approved=False score=1 [GATE: sem fotografia completa das costas da peça; polo (lista negra); etiqueta de coleção antiga/vintage] | Peça rejeitada por se tratar de um polo (lista negra absoluta) e apresentar uma etiqueta vintage com a menção 'Polo by Ralph Lauren', além de faltar a fotografia obrigatória das costas.
+2026-12-24 10:00:46 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-24 10:00:47 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 10:00:47 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-24 10:00:47 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 10:00:48 [INFO]   [Detalhe #11308351028] fotos encontradas: 10 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 4 chars
+2026-12-24 10:00:56 [INFO]   [IA gemini+visão · 8 fotos] #11308351028 'Pantaloni chino uomo Tommy Hilfiger beig' (12.00 € | -68%) -> approved=False score=5 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | Peça aprovada com base na etiqueta de tamanho W34/W34 visível e fotos completas limpas, com preço total à porta atrativo face ao estado aparente. A composição exata não é legível nas etiquetas interiores.
+2026-12-24 10:00:56 [INFO]   [Detalhe #11308213362] fotos encontradas: 4 -> selecionadas: 4 | descrição: 73 chars
+2026-12-24 10:01:01 [INFO]   [IA gemini+visão · 4 fotos] #11308213362 'Maglione scollo a V Tommy Hilfiger' (12.00 € | -68%) -> approved=False score=5 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | Malha Tommy Hilfiger em azul-marinho com etiqueta de tamanho L visível e fotos limpas de frente e costas, apresentando preço competitivo à porta. A composição exacta não é legible na etiqueta interior, limitando a pontuação a 7.
+2026-12-24 10:01:01 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-24 10:01:02 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 10:01:02 [INFO]   [Detalhe #11308348937] fotos encontradas: 11 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 34 chars
+2026-12-24 10:01:10 [INFO]   [IA gemini+visão · 8 fotos] #11308348937 'Jeans Uniqlo baggy uomo 34 denim' (12.00 € | -63%) -> approved=False score=4 [Ext:108 cm] [GATE: tamanho na etiqueta incompatível com L masculino] | Calças de ganga Uniqlo com tamanho de cintura W34 na etiqueta, o que se situa abaixo do alvo exigido de W34–W36 para a cintura do comprador (~101 cm), implicando um ajuste demasiado justo. Preço atrativo e composição confirmada, mas rejeitadas por incompatibilidade de tamanho e corte baggy.
+2026-12-24 10:01:10 [INFO]   [Detalhe #11308201402] fotos encontradas: 3 -> selecionadas: 3 | descrição: 170 chars
+2026-12-24 10:01:16 [INFO]   [IA gemini+visão · 3 fotos] #11308201402 'Pull maille bleu marine Uniqlo taille L' (14.00 € | -58%) -> approved=False score=5 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (18.90 €)] | Peça Uniqlo de homem em tamanho L visível na etiqueta, com fotos completas de frente e costas em bom estado aparente e preço total à porta aceitável. Atribuído score 7 por omissão de medidas e etiqueta de composição ilegível nas fotos.
+2026-12-24 10:01:16 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-24 10:01:17 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 10:01:17 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-24 10:01:18 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 10:01:19 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 12 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
+2026-12-24 10:01:19 [INFO] Comando /log recebido (chat=813979629, data=2026-12-24, erros=False).
+2026-12-24 10:01:19 [INFO] Comando /log recebido (chat=813979629, data=2026-12-23, erros=True).
