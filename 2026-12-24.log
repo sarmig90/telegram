@@ -3242,3 +3242,32 @@
 13:55:48 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Pack Dodot Sensitive misto (58 fraldas T2 + 78 fraldas T3 + 48 toalhitas Pure Aqua) — O pack misto apresenta um desconto de cerca de 20% face ao preço habitual, mas não atinge o limiar de imperdível por faltar uma comparação direta exata do pack completo noutros retalhistas.
 13:55:49 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 13:55:49 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 14:01:08 WET (#51600093295) =====
+14:01:08 | INFO | [Manual] A avaliar mensagem 123 (Encaminhado (Descontos Bilbicos 🇵🇹🔥), ASIN=B0976XFHPG)...
+14:01:31 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [165/900 hoje, 4485 mês]
+14:01:31 | INFO | Pesquisa web [tinysearch] 'Dodot Activity 152 fraldas para bebé tamanho 5 dos 11 preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/3 lojas indep. relevantes) [338 hoje, 9969 mês]
+14:01:37 | INFO | Pesquisa web [tinysearch] 'Dodot Activity fraldas para bebé tamanho 5 dos preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/3 lojas indep. relevantes) [339 hoje, 9970 mês]
+14:01:39 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+14:01:40 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1214. The request's expected output tokens exceed the enforc…
+14:01:40 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+14:01:47 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Pampers Baby Dry Tamanho 5 preço Portugal' -> 10 resultado(s) (4 PDP com preço, 1 PDP sem preço) [340 hoje, 9971 mês]
+14:01:49 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Pampers Baby Dry Tamanho 5 amazon.es' -> 10 resultado(s) (1 PDP com preço, 4 PDP sem preço) [341 hoje, 9972 mês]
+14:01:53 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Lillydoo Diapers Tamanho 5 preço Portugal' -> 10 resultado(s) (2 PDP com preço, 0 PDP sem preço) [342 hoje, 9973 mês]
+14:01:56 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Lillydoo Diapers Tamanho 5 amazon.es' -> 10 resultado(s) (1 PDP com preço, 3 PDP sem preço) [343 hoje, 9974 mês]
+14:01:56 | INFO | [Manual] Vinted ignorada (categoria consumível/higiene): Dodot Activity Fraldas para bebé, tamanho 5 (11-16 kg), Pack Mensal 152 unidades
+14:02:03 | INFO | Amazon EU [B0976XFHPG]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 51.56 € [168/900 hoje, 4488 mês]
+14:02:05 | INFO | [Manual] Resposta enviada (aprovado=False | gemini-3.5-flash-lite): Dodot Activity Fraldas para bebé, tamanho 5 (11-16 kg), Pack Mensal 152 unidades
+14:02:06 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:02:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291192 (ASIN=B001AMKVRO, modelo=gemini-3.5-flash-lite)...
+14:02:11 | INFO | Pesquisa web [tinysearch] 'Educa Mundo Maravilhoso da Disney Puzzle de 100 peças preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [344 hoje, 9975 mês]
+14:02:18 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Educa, Puzzle Maravilhoso Mundo da Disney em Madeira de 100 peças — O preço promocional de 7,11€ na Amazon.es fica abaixo da mediana dos retalhistas nacionais consultados, traduzindo-se num desconto real superior a 35% face ao preço habitual mais alto. [Bloqueado Python: mediana real 9.25 EUR -> -23%]
+14:02:19 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291193 (ASIN=B0976XFHPG, modelo=gemini-3.5-flash-lite)...
+14:02:21 | INFO | Pesquisa web [tinysearch] 'Dodot Activity 152 fraldas para bebé tamanho 5 dos 11 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [345 hoje, 9976 mês]
+14:02:29 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Dodot Activity Fraldas Bebé, Tamanho 5 (11-16 kg), Pack Mensal 152 un. — O preço promocional de 51,56€ é superior ao valor praticado por retalhistas nacionais para equivalentes da mesma marca (44,97€), não representando um desconto real face ao mercado.
+14:02:30 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:02:30 | INFO | [PortugalGeek] Sem novas publicações.
+14:02:30 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:02:30 | INFO | [Descontos AINANAS] Sem novas publicações.
+14:02:31 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:02:31 | INFO | [Chollometro] Sem novas publicações.
