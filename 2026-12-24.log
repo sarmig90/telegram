@@ -1129,3 +1129,25 @@
 07:42:23 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 13.4s) na Etapa 1 — failover imediato no pool.
 07:43:08 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.4s) na Etapa 1 — failover imediato no pool.
 07:43:08 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-24 07:45:08 WET (#51538679168) =====
+07:45:08 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+07:45:08 | INFO | [Dezcontos.pt] Sem novas publicações.
+07:45:08 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+07:45:08 | INFO | [PortugalGeek] Sem novas publicações.
+07:45:09 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+07:45:09 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184382 (ASIN=B08X14J7VW, modelo=gemini-3.1-flash-lite)...
+07:45:25 | INFO | TinyFetch: 2/3 URL(s) lidos -> 2 preço(s) extraído(s) [12/900 hoje, 4332 mês]
+07:45:25 | INFO | Pesquisa web [tinysearch] 'Balança de casa de banho Rowenta Premiss com 2cm de preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [28 hoje, 9659 mês]
+07:45:32 | INFO | Justificação reconciliada em Python (desconto no texto (40%) difere do cabeçalho (43%)): Balança de casa de banho Rowenta Premiss BS1800V0
+07:45:32 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (9.65 EUR vs mediana 16.9 EUR, -43%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+07:45:32 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+07:45:32 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91078
+07:45:34 | INFO | Pesquisa reviews [tinysearch] 'Balança de casa de banho Rowenta Premiss BS1800V0 review pros cons problemas' -> 1 resultado(s) [29 hoje, 9660 mês]
+07:45:34 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+07:45:34 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+07:45:34 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+07:45:34 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+07:45:34 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+07:45:35 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (43%)): Balança de casa de banho Rowenta Premiss BS1800V0 (1 unidad…
+07:45:36 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (8/95 hoje)): Balança de casa de banho Rowenta Premiss BS1800V0 (1 unidade) (-43% / 7.25 EUR)
