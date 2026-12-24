@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306454",
-    "portugalgeek/306455",
     "portugalgeek/306456",
     "portugalgeek/306457",
     "portugalgeek/306458",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184393",
     "descontosAinanas/184394",
     "descontosAinanas/184395",
-    "chollometro/91080"
+    "chollometro/91080",
+    "descontosAinanas/184396",
+    "descontosAinanas/184397"
   ],
   "alerted_items": {
     "asin:B0F6VZ6DBJ": {
@@ -2350,10 +2350,6 @@
     }
   },
   "evaluated_items": {
-    "url:chollometro.com/ofertas/girmi-fg28-freidora-de-aire-y-horno-multifuncional-1300w-14-litros-ventilador-grande-230-c-5-funciones-luz-interna-recetario-incluido-2127585": {
-      "ts": 1798015589,
-      "price": 76.72
-    },
     "asin:B0FVJ5DJZN": {
       "ts": 1798016163,
       "price": 15.12
@@ -3683,28 +3679,13 @@
     "asin:B0BJ2X9KJ2": {
       "ts": 1798101966,
       "price": 11.37
+    },
+    "asin:B0FWC5PF2W": {
+      "ts": 1798102265,
+      "price": 17.72
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "freidora",
-        "aire",
-        "horno",
-        "girmi",
-        "fg28"
-      ],
-      "codes": [
-        "fg28"
-      ],
-      "strong_codes": [
-        "fg28"
-      ],
-      "price": 76.72,
-      "ts": 1798015589.8020003,
-      "channel": "Chollometro",
-      "post_id": "chollometro/91046"
-    },
     {
       "tokens": [
         "bola",
@@ -9759,6 +9740,21 @@
       "ts": 1798101966.6874206,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184395"
+    },
+    {
+      "tokens": [
+        "calcoes",
+        "banho",
+        "adidas",
+        "inch",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 17.72,
+      "ts": 1798102265.5979087,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184397"
     }
   ],
   "pending_verify": {},
@@ -11501,7 +11497,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 40
+      "2026-12-24": 41
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11559,13 +11555,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FJMR7VNY": [
-      {
-        "ts": 1797776748,
-        "p": 107.99,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0DT479KZG": [
       {
         "ts": 1797776764,
@@ -22320,24 +22309,18 @@
         "p": 11.37,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FWC5PF2W": [
+      {
+        "ts": 1798102265,
+        "p": 17.72,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798070145,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291053",
-      "produto": "PUMA Phase AOP Wallet (Carteira)",
-      "promo": 8.12,
-      "market": 9.82,
-      "disc": 17,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço de 8,12€ representa um desconto superior a 35% face ao preço de mercado habitual de 12,64€ encontrado em retalhistas independentes, justificando a clas…",
-      "url": "https://www.amazon.es/dp/B0FV4F7VFC"
-    },
     {
       "ts": 1798070521,
       "channel": "Dezcontos.pt",
@@ -22519,6 +22502,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 11,37€ apresenta um desconto real de 37% face à mediana dos preços de mercado encontrados nos retalhistas independentes (~15,99€). [Bloq…",
       "url": "https://www.amazon.es/dp/B0BJ2X9KJ2"
+    },
+    {
+      "ts": 1798102265,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184397",
+      "produto": "Adidas, Calções de banho 5 Inch para homem",
+      "promo": 17.72,
+      "market": 24.5,
+      "disc": 28,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 17,72€ apresenta um desconto real de cerca de 37% face aos valores praticados no mercado nacional (21,00€ a 28,00€), superando o limiar…",
+      "url": "https://www.amazon.es/dp/B0FWC5PF2W"
     }
   ],
   "stage1_usage": {
@@ -22528,7 +22524,8 @@
       1798101075.8434417,
       1798101124.00169,
       1798101689.0078516,
-      1798101966.687354
+      1798101966.687354,
+      1798102265.5978734
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22650,8 +22647,8 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 23,
-        "evaluated": 15,
+        "seen": 25,
+        "evaluated": 16,
         "published": 4
       }
     },
@@ -22871,9 +22868,9 @@
       "e2_rejected": 6,
       "e2_batches": 11,
       "e2_batches_vision": 2,
-      "rej_low_disc": 9,
+      "rej_low_disc": 10,
       "rej_no_sources": 5,
-      "rej_dup": 11,
+      "rej_dup": 12,
       "rej_local": 4,
       "amz_eu_checked": 1,
       "model_errors": {
