@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183791",
-    "bilbiamtengarsada/290298",
     "bilbiamtengarsada/290299",
     "bilbiamtengarsada/290300",
     "bilbiamtengarsada/290301",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184551",
     "descontosAinanas/184552",
     "descontosAinanas/184553",
-    "descontosAinanas/184554"
+    "descontosAinanas/184554",
+    "descontosAinanas/184555",
+    "chollometro/91101"
   ],
   "alerted_items": {
     "asin:B0FDGD29WY": {
@@ -3880,6 +3880,10 @@
     "asin:B00N1KIKOO": {
       "ts": 1798140104,
       "price": 34.69
+    },
+    "asin:B0CRHLQVNT": {
+      "ts": 1798140349,
+      "price": 7.97
     }
   },
   "evaluated_fingerprints": [
@@ -10802,6 +10806,25 @@
       "ts": 1798140104.7744443,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184554"
+    },
+    {
+      "tokens": [
+        "champo",
+        "anticaspa",
+        "classic",
+        "1l",
+        "doseador",
+        "todos",
+        "os",
+        "tipos",
+        "cabelo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.97,
+      "ts": 1798140349.7619715,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184555"
     }
   ],
   "pending_verify": {},
@@ -10892,7 +10915,8 @@
       1798137719.7103221,
       1798138036.755352,
       1798139823.7340379,
-      1798140110.3029258
+      1798140110.3029258,
+      1798140353.5810761
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -12813,7 +12837,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 488
+      "2026-12-24": 490
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12872,27 +12896,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0B3L8ZFWV": [
-      {
-        "ts": 1797801995,
-        "p": 29.59,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B081K8G18C": [
-      {
-        "ts": 1797803746,
-        "p": 21.74,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0FD7F2N54": [
-      {
-        "ts": 1797804079,
-        "p": 48.38,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B08DD7GTL6": [
       {
         "ts": 1797804648,
@@ -23632,24 +23635,18 @@
         "p": 34.69,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0CRHLQVNT": [
+      {
+        "ts": 1798140349,
+        "p": 7.97,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798137717,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291236",
-      "produto": "Tech Deck Santa Cruz The Simpsons Handboard / Mini skate de dedos (1 unidade)",
-      "promo": 10.16,
-      "market": 6.0,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O desconto real face à mediana de mercado (14,99€) é de 32%, abaixo do limiar de 35% exigido para aprovação automática. O preço promocional (10,16€) é superior…",
-      "url": "https://www.amazon.es/dp/B0DTKLT5K6"
-    },
     {
       "ts": 1798138028,
       "channel": "Descontos AINANAS",
@@ -23831,6 +23828,19 @@
       "stage": "2.ª auditoria",
       "reason": "A 34.69 € face à mediana de mercado de 47.45 € em 4 referências validadas (39.95 € – 49.99 €), garantindo 27% de desconto real (poupança de 12.76 €).",
       "url": "https://www.amazon.es/dp/B00N1KIKOO"
+    },
+    {
+      "ts": 1798140355,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184555",
+      "produto": "Champô anticaspa H&S Classic 1L com doseador",
+      "promo": 7.97,
+      "market": 11.99,
+      "disc": 34,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 7,97€ representa um desconto real de 33% face ao preço de mercado verificado de 11,99€ na atida.com. Embora o desconto seja ligeiramente…",
+      "url": "https://www.amazon.es/dp/B0CRHLQVNT"
     }
   ],
   "stage1_usage": {
@@ -24108,7 +24118,8 @@
       1798139814.52484,
       1798140074.0912755,
       1798140089.724554,
-      1798140104.7744062
+      1798140104.7744062,
+      1798140349.7619295
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -24232,8 +24243,8 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 182,
-        "evaluated": 90,
+        "seen": 183,
+        "evaluated": 91,
         "published": 23,
         "super_published": 8
       }
@@ -24285,7 +24296,7 @@
         "super_published": 1
       },
       "2026-12-24": {
-        "seen": 25,
+        "seen": 26,
         "evaluated": 4,
         "published": 1
       }
@@ -24456,17 +24467,17 @@
       }
     },
     "2026-12-24": {
-      "e1_candidates": 146,
-      "e2_audited": 146,
+      "e1_candidates": 147,
+      "e2_audited": 147,
       "e2_approved": 86,
-      "e2_rejected": 60,
-      "e2_batches": 90,
+      "e2_rejected": 61,
+      "e2_batches": 91,
       "e2_batches_vision": 40,
       "rej_low_disc": 93,
-      "rej_no_sources": 111,
+      "rej_no_sources": 112,
       "rej_low_qual": 2,
       "rej_dup": 119,
-      "rej_local": 18,
+      "rej_local": 19,
       "amz_eu_checked": 25,
       "amz_eu_cheaper": 1,
       "amz_eu_rescued": 1,
