@@ -3516,3 +3516,28 @@
 14:36:12 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 14:36:14 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (32%)): LEGO Editions Lionel Messi: Destaques do Futebol (43011) -…
 14:36:14 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): LEGO Editions Lionel Messi: Destaques do Futebol (43011) - 1 unidade — A 20.32 € face à mediana de mercado de 29.99 € em 3 referências validadas (29.90 € – 29.99 €), garantindo 32% de desconto real (poupança de 9.67 €).
+
+===== RUN 2026-12-24 14:40:43 WET (#51606786989) =====
+14:40:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:40:44 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291210 (ASIN=B0GHY1K1SW, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:40:51 | INFO | Pesquisa web [tinysearch] 'Gillette Fusion One Aparador de barba e máquina de barbear preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [381 hoje, 10012 mês]
+14:40:53 | WARNING | API Gemini indisponível (503 em 1.5s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+14:41:02 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Gillette Fusion One Aparador de barba e máquina de barbear corporal com 7 acessórios — O preço promocional de 31,38€ na Amazon.es é superior ao praticado habitualmente por retalhistas nacionais em Portugal, como o Continente e a Worten, onde se encontra a 24,98€. [Bloqueado Python: mediana real 24.98 EUR -> +26%]
+14:41:03 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:41:03 | INFO | [PortugalGeek] Sem novas publicações.
+14:41:04 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:41:04 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FYRDKWP5): descontosAinanas/184495
+14:41:05 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184496 (ASIN=B0BGQ8FVJ3, modelo=gemini-3.5-flash-lite)...
+14:41:10 | INFO | Pesquisa web [tinysearch] 'Boné Flexfit Levi s Housemark para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [382 hoje, 10013 mês]
+14:41:18 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (15.18 EUR vs mediana 25.0 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:41:19 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GJ5F89C7): descontosAinanas/184497
+14:41:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:41:19 | INFO | [Chollometro] Sem novas publicações.
+14:41:22 | INFO | Pesquisa reviews [tinysearch] 'Levi's Boné Housemark Flexfit para homem review pros cons problemas' -> 10 resultado(s) [383 hoje, 10014 mês]
+14:41:22 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:41:22 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+14:41:22 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:41:22 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:41:22 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+14:41:25 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://levi.pt/en/product/caps/housemark-flexfit-cap-d7723-0032 -> https://levi.pt/en/product/caps/housemark-flexfit-cap-d7723-0032
+14:41:26 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (27/95 hoje)): Levi's Boné Housemark Flexfit para homem (-39% / 9.82 EUR)
