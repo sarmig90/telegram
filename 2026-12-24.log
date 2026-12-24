@@ -4924,3 +4924,33 @@
 21:05:39 | INFO | [Descontos AINANAS] Sem novas publicações.
 21:05:39 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:05:39 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 21:10:45 WET (#51667592981) =====
+21:10:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:10:45 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:10:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:10:45 | INFO | [PortugalGeek] Sem novas publicações.
+21:10:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:10:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184559 (ASIN=B0F3XK99Q8, modelo=gemini-3.5-flash-lite)...
+21:10:51 | INFO | Pesquisa web [tinysearch] 'Rádio despertador Philips com ecrã grande dois alarmes de despertar preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [496 hoje, 10127 mês]
+21:10:53 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Rádio Despertador Philips TAR3306 (1 unidade) — O preço promocional de 25,18€ apresenta um desconto real de 35% face ao valor de mercado verificado em retalhistas nacionais, sendo uma excelente oportunidade. [Bloqueado Python: mediana real 32.59 EUR -> -23%]
+21:10:54 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184560 (ASIN=B07PZSJDBK, modelo=gemini-3.5-flash-lite)...
+21:10:57 | INFO | Pesquisa web [tinysearch] 'Copo para cerveja Stanley Adventure empilhável de 0 47L mantém preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [497 hoje, 10128 mês]
+21:11:14 | INFO | TinyFetch: 2/3 URL(s) lidos -> 1 preço(s) extraído(s) [241/900 hoje, 4561 mês]
+21:11:14 | INFO | Pesquisa web [tinysearch] 'Copo para cerveja Stanley Adventure empilhável de 0 preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [498 hoje, 10129 mês]
+21:11:21 | INFO | Justificação reconciliada em Python (desconto no texto (65%) difere do cabeçalho (30%)): Stanley Copo para Cerveja Adventure Empilhável 0,47L
+21:11:21 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (17.08 EUR vs mediana 24.4 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:11:22 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184561 (ASIN=B09BCVF8T2, modelo=gemini-3.5-flash-lite)...
+21:11:26 | INFO | Pesquisa web [tinysearch] 'Gel de banho Nivea Men Fresh Kick com mentol de preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [499 hoje, 10130 mês]
+21:11:33 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Nivea Men Gel de Banho Fresh Kick 500 ml — O preço promocional de 6,66€ para o formato equivalente a 500ml apresenta um desconto real de cerca de 16% face à mediana de mercado de 7,90€, ficando longe do limiar de imperdibilidade. [Bloqueado Python: mediana real 6.20 EUR -> +7%]
+21:11:34 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:11:34 | INFO | [Chollometro] Sem novas publicações.
+21:11:36 | INFO | Pesquisa reviews [tinysearch] 'Stanley Copo para Cerveja Adventure Empilhável 0 review pros cons problemas' -> 10 resultado(s) [500 hoje, 10131 mês]
+21:11:36 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:11:36 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+21:11:36 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:11:36 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:11:36 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+21:11:38 | INFO | Justificação reconciliada em Python (desconto no texto (27%) difere do cabeçalho (56%)): Stanley Copo para Cerveja Adventure Empilhável 0,47L
+21:11:38 | INFO | [Descontos AINANAS] Contradição recuperada na 2.ª auditoria (2 lojas indep., -56%): Stanley Copo para Cerveja Adventure Empilhável 0,47L
+21:11:40 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (46/95 hoje)): Stanley Copo para Cerveja Adventure Empilhável 0,47L (-56% / 22.12 EUR)
