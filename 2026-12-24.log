@@ -3104,3 +3104,31 @@
 13:26:34 | INFO | [Descontos AINANAS] Sem novas publicações.
 13:26:35 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 13:26:35 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91091
+
+===== RUN 2026-12-24 13:31:01 WET (#51595182791) =====
+13:31:01 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:31:02 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291183 (ASIN=B0GWMM227F, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:31:05 | INFO | Pesquisa web [tinysearch] 'G-STAR Stud Balloon Calças de de corte balão para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [320 hoje, 9951 mês]
+13:31:07 | INFO | Justificação reconciliada em Python (desconto no texto (50%) difere do cabeçalho (32%)): G-STAR Stud Balloon Calças de ganga de corte balão para hom…
+13:31:07 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (74.35 EUR vs mediana 109.95 EUR, -32%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:31:08 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291184 (ASIN=B0CHZ6KJGQ, modelo=gemini-3.5-flash-lite)...
+13:31:26 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [160/900 hoje, 4480 mês]
+13:31:26 | INFO | Pesquisa web [tinysearch] 'ANUA Heartleaf Loção hidratante facial com ácido hialurónico para pele preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [321 hoje, 9952 mês]
+13:31:34 | INFO | Justificação reconciliada em Python (desconto no texto (47%) difere do cabeçalho (37%)): Anua Heartleaf 70% Daily Lotion 200 ml
+13:31:34 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.86 EUR vs mediana 24.98 EUR, -37%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:31:35 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:31:35 | INFO | [PortugalGeek] Sem novas publicações.
+13:31:36 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:31:36 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:31:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:31:36 | INFO | [Chollometro] Sem novas publicações.
+13:31:38 | INFO | Pesquisa reviews [tinysearch] 'G-STAR Stud Balloon Calças de ganga de corte review pros cons problemas' -> 9 resultado(s) [322 hoje, 9953 mês]
+13:31:40 | INFO | Pesquisa reviews [tinysearch] 'Anua Heartleaf 70% Daily Lotion review pros cons problemas' -> 10 resultado(s) [323 hoje, 9954 mês]
+13:31:40 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:31:40 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+13:31:40 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:31:40 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:31:40 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+13:31:42 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): G-STAR Stud Balloon Calças de ganga de corte balão para homem (27W / 30L) — Rejeitado por falta de evidência de preço de mercado independente para o modelo específico; as referências encontradas são de outros modelos G-Star ou marcas diferentes, impedindo a validação do desconto real.
+13:31:42 | INFO | Justificação reconciliada em Python (desconto no texto (47%) difere do cabeçalho (37%)): Anua Heartleaf 70% Daily Lotion 200 ml
+13:31:45 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (18/95 hoje)): Anua Heartleaf 70% Daily Lotion 200 ml (-37% / 9.12 EUR)
