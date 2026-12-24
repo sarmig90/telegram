@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306437",
-    "portugalgeek/306438",
     "portugalgeek/306439",
     "portugalgeek/306440",
     "portugalgeek/306441",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184379",
     "chollometro/91077",
     "descontosAinanas/184380",
-    "descontosAinanas/184381"
+    "descontosAinanas/184381",
+    "descontosAinanas/184382",
+    "chollometro/91078"
   ],
   "alerted_items": {
     "asin:B0GF9M9FKN": {
@@ -2343,6 +2343,10 @@
     "asin:B00AA9VT9W": {
       "ts": 1798072556,
       "price": 10.61
+    },
+    "asin:B08X14J7VW": {
+      "ts": 1798098336,
+      "price": 9.65
     }
   },
   "evaluated_items": {
@@ -3667,6 +3671,10 @@
     "asin:B0BJ9F4LDY": {
       "ts": 1798098053,
       "price": 20.56
+    },
+    "asin:B08X14J7VW": {
+      "ts": 1798098332,
+      "price": 9.65
     }
   },
   "evaluated_fingerprints": [
@@ -9669,6 +9677,28 @@
       "ts": 1798098053.2938926,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184381"
+    },
+    {
+      "tokens": [
+        "balanca",
+        "casa",
+        "banho",
+        "rowenta",
+        "premiss",
+        "2cm",
+        "altura",
+        "capacidade",
+        "150"
+      ],
+      "codes": [
+        "2cm",
+        "150"
+      ],
+      "strong_codes": [],
+      "price": 9.65,
+      "ts": 1798098332.2230277,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184382"
     }
   ],
   "pending_verify": {},
@@ -9718,7 +9748,8 @@
       1798071981.1427708,
       1798072275.7604697,
       1798072552.6561568,
-      1798095725.9363308
+      1798095725.9363308,
+      1798098334.4398587
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -11416,6 +11447,27 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291062",
       "produto": "Advance Cat Sensitive Sterilized (Salmão), 1,5 kg"
+    },
+    {
+      "tokens": [
+        "balanca",
+        "casa",
+        "banho",
+        "rowenta",
+        "premiss",
+        "bs1800v0"
+      ],
+      "codes": [
+        "bs1800v0"
+      ],
+      "strong_codes": [
+        "bs1800v0"
+      ],
+      "price": 9.65,
+      "ts": 1798098336.59724,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184382",
+      "produto": "Balança de casa de banho Rowenta Premiss BS1800V0 (1 unidade)"
     }
   ],
   "tg_update_offset": 162590783,
@@ -11453,7 +11505,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 27
+      "2026-12-24": 29
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11497,7 +11549,7 @@
       "2026-12-21": 392,
       "2026-12-22": 436,
       "2026-12-23": 299,
-      "2026-12-24": 10
+      "2026-12-24": 12
     },
     "vinted": {
       "2026-12-13": 6,
@@ -11510,13 +11562,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0C5CZ9PW3": [
-      {
-        "ts": 1797774709,
-        "p": 22.25,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B00ABJTXLC": [
       {
         "ts": 1797774947,
@@ -22271,6 +22316,13 @@
         "p": 20.56,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B08X14J7VW": [
+      {
+        "ts": 1798098332,
+        "p": 9.65,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -22781,7 +22833,8 @@
       1798095715.6430485,
       1798096592.572997,
       1798097144.4498448,
-      1798098053.293834
+      1798098053.293834,
+      1798098332.2229881
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -22902,8 +22955,9 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 9,
-        "evaluated": 6
+        "seen": 10,
+        "evaluated": 7,
+        "published": 1
       }
     },
     "chollometro": {
@@ -22953,7 +23007,7 @@
         "super_published": 1
       },
       "2026-12-24": {
-        "seen": 2
+        "seen": 3
       }
     },
     "portugalgeek": {
@@ -23116,15 +23170,15 @@
       }
     },
     "2026-12-24": {
-      "e1_candidates": 10,
-      "e2_audited": 10,
-      "e2_approved": 4,
+      "e1_candidates": 11,
+      "e2_audited": 11,
+      "e2_approved": 5,
       "e2_rejected": 6,
-      "e2_batches": 7,
+      "e2_batches": 8,
       "rej_low_disc": 6,
       "rej_no_sources": 3,
       "rej_dup": 5,
-      "rej_local": 2,
+      "rej_local": 3,
       "model_errors": {
         "gemini-3.1-flash-lite": {
           "5xx": 2
