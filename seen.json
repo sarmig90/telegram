@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290320",
     "bilbiamtengarsada/290321",
     "bilbiamtengarsada/290322",
     "bilbiamtengarsada/290323",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184584",
     "chollometro/91105",
     "descontosAinanas/184585",
-    "descontosAinanas/184586"
+    "descontosAinanas/184586",
+    "descontosAinanas/184587"
   ],
   "alerted_items": {
     "asin:B0GGKDNNSY": {
@@ -3748,6 +3748,10 @@
     "asin:B00AQXH33S": {
       "ts": 1798153857,
       "price": 5.58
+    },
+    "asin:B00KQNDJ22": {
+      "ts": 1798154455,
+      "price": 14.13
     }
   },
   "evaluated_fingerprints": [
@@ -10148,6 +10152,23 @@
       "ts": 1798153857.0621684,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184586"
+    },
+    {
+      "tokens": [
+        "frasco",
+        "bolachas",
+        "olympia",
+        "tampa",
+        "capacidade",
+        "litros",
+        "dimensoes"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.13,
+      "ts": 1798154455.368941,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184587"
     }
   ],
   "pending_verify": {},
@@ -12102,7 +12123,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 521
+      "2026-12-24": 522
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -22900,24 +22921,18 @@
         "p": 5.58,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B00KQNDJ22": [
+      {
+        "ts": 1798154455,
+        "p": 14.13,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798148458,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184569",
-      "produto": "Philips OneBlade 360 com 2 lâminas e pente ajustável",
-      "promo": 30.49,
-      "market": 36.99,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 30,49€ bate os valores praticados no mercado nacional, representando um bom desconto face aos habituais 35€ a 37€ nas lojas de referênci…",
-      "url": "https://www.amazon.es/dp/B0C815WY3Z"
-    },
     {
       "ts": 1798148471,
       "channel": "Descontos AINANAS",
@@ -23099,6 +23114,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do preço promocional ser competitivo face aos retalhistas nacionais encontrados, existe apenas uma fonte externa válida na evidência, o que impede a atr…",
       "url": "https://www.amazon.es/dp/B00AQXH33S"
+    },
+    {
+      "ts": 1798154455,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184587",
+      "produto": "Frasco para bolachas Olympia com tampa, 3,9 litros (252mm x 200mm)",
+      "promo": 14.13,
+      "market": 19.03,
+      "disc": 26,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto aparente de 26% face ao preço anterior, mas a ausência de preços concorrentes verificados em retalhistas independentes impede um…",
+      "url": "https://www.amazon.es/dp/B00KQNDJ22"
     }
   ],
   "stage1_usage": {
@@ -23401,7 +23429,8 @@
       1798151172.280915,
       1798151466.191889,
       1798152947.7809234,
-      1798153857.0621214
+      1798153857.0621214,
+      1798154455.368903
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -23411,7 +23440,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798151146,
+      "ts": 1798154449,
       "reason": "erro 432"
     }
   },
@@ -23525,8 +23554,8 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 214,
-        "evaluated": 114,
+        "seen": 215,
+        "evaluated": 115,
         "published": 24,
         "super_published": 9
       }
@@ -23756,7 +23785,7 @@
       "e2_batches": 95,
       "e2_batches_vision": 40,
       "rej_low_disc": 103,
-      "rej_no_sources": 125,
+      "rej_no_sources": 126,
       "rej_low_qual": 2,
       "rej_dup": 127,
       "rej_local": 23,
