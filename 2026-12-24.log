@@ -2934,3 +2934,23 @@
 12:51:14 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GQHP5GN2): descontosAinanas/184469
 12:51:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:51:14 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 12:55:43 WET (#51589409893) =====
+12:55:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:55:44 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Descontos AINANAS / descontosAinanas/184325): bilbiamtengarsada/291173
+12:55:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291174 (ASIN=B0DQWTBB6M, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:55:50 | INFO | Pesquisa web [tinysearch] 'Braun Series 5 BT5565 Aparador de barba para homem preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [304 hoje, 9935 mês]
+12:55:52 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (50.81 EUR vs mediana 81.32 EUR, -38%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:55:53 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:55:53 | INFO | [PortugalGeek] Sem novas publicações.
+12:55:54 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:55:54 | INFO | [Descontos AINANAS] Sem novas publicações.
+12:55:54 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:55:54 | INFO | [Chollometro] Sem novas publicações.
+12:55:57 | INFO | Pesquisa reviews [tinysearch] 'Braun Series 5 BT5565 Aparador de barba para review pros cons problemas' -> 9 resultado(s) [305 hoje, 9936 mês]
+12:55:57 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:55:57 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+12:55:57 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:56:00 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:56:00 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:56:21 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Braun Series 5 BT5565 Aparador de barba para homem, 1 unidade — Ausência de pelo menos 2 retalhistas independentes válidos na evidência de pesquisa (a referência da Auchan corresponde a uma máquina de barbear de gama distinta) e falta de histórico Keepa/CamelCamelCamel.
