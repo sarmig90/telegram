@@ -318,3 +318,77 @@
 2026-12-24 14:09:44 [INFO]   [Detalhe #11228183423] fotos encontradas: 3 -> selecionadas: 3 | descrição: 25 chars
 2026-12-24 14:09:51 [INFO]   [IA gemini+visão · 3 fotos] #11228183423 'Camisa sacoor' (12.00 € | -69%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; padrão proibido/datado; etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | Peça rejeitada por apresentar um padrão de riscas finas estilo escritório/vanguardista proibido e falta de fotografia das costas e de etiqueta de composição legível.
 2026-12-24 14:09:51 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 16 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
+2026-12-24 14:58:01 [INFO] ========== RUN 2026-12-24 14:58:01 (WET) ==========
+2026-12-24 14:58:01 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-24 14:58:01 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-24 14:58:02 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 14:58:02 [INFO]   [Detalhe #11309775495] fotos encontradas: 5 -> selecionadas: 5 | descrição: 71 chars
+2026-12-24 14:58:02 [INFO]   [SKIP pós-detalhe] #11309775495 (Lacoste): palavra excluída (jogging)
+2026-12-24 14:58:03 [INFO]   [Detalhe #11309371215] fotos encontradas: 4 -> selecionadas: 4 | descrição: 24 chars
+2026-12-24 14:58:04 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-24 14:58:06 [INFO]   [IA gemini+visão · 4 fotos] #11309371215 'Sudadera Lacoste Talla L' (15.00 € | -67%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino; etiqueta de coleção antiga/vintage; etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | Peça rejeitada de imediato por apresentar uma etiqueta vintage antiga ('Chemise Lacoste' com bordado clássico antigo) e ausência total de medidas ou etiqueta de composição legível.
+2026-12-24 14:58:07 [INFO]   [Detalhe #11309320296] fotos encontradas: 3 -> selecionadas: 3 | descrição: 44 chars
+2026-12-24 14:58:07 [INFO]   [SKIP pós-detalhe] #11309320296 (Sweat Lacoste): pré-filtro ruído (\btaille\s+petit\b)
+2026-12-24 14:58:07 [INFO]   [Detalhe #11309347872] fotos encontradas: 3 -> selecionadas: 3 | descrição: 22 chars
+2026-12-24 14:58:12 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-24 14:58:20 [INFO]   [IA gemini+visão · 3 fotos] #11309347872 'Lacoste pure wool sweater 6' (17.50 € | -62%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; numeração Lacoste na etiqueta fora de T5 (T6); tamanho na etiqueta incompatível com L masculino; etiqueta de composição ausente/ilegível acima de 15 € (22.57 €)] | A peça foi rejeitada por incompatibilidade de tamanho (Lacoste tamanho 6 equivale a XL/XXL, excedendo o limite de L masculino) e pela ausência de fotografia das costas. A etiqueta de composição não especifica a percentagem de fibras, apenas indica 'Woolmark Blend'.
+2026-12-24 14:58:20 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-24 14:58:21 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 14:58:22 [INFO]   [Detalhe #11309606520] fotos encontradas: 7 -> selecionadas: 7 | descrição: 76 chars
+2026-12-24 14:58:30 [INFO]   [IA gemini+visão · 7 fotos] #11309606520 'Chaqueta con cremallera de Massimo Dutti' (15.00 € | -64%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino; etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | A etiqueta de tamanho e a composição interior não são legíveis nas fotografias, e o tamanho exato não está indicado. Rejeitado por falta de confirmação de tamanho e medidas.
+2026-12-24 14:58:31 [INFO]   [Detalhe #11309069516] fotos encontradas: 4 -> selecionadas: 4 | descrição: 85 chars
+2026-12-24 14:58:36 [INFO]   [IA gemini+visão · 4 fotos] #11309069516 'Chemise Massimo dutti' (15.00 € | -64%) -> approved=True score=7 | Camisa Massimo Dutti masculina em flanela 100% algodão confirmada por etiqueta interior legível, tamanho L correto e bom estado aparente, com preço à porta competitivo.
+2026-12-24 14:58:36 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-24 14:58:37 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 14:58:37 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-24 14:58:38 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 14:58:38 [INFO]   [Detalhe #11309685373] fotos encontradas: 4 -> selecionadas: 4 | descrição: 485 chars
+2026-12-24 14:58:44 [INFO]   [IA gemini+visão · 4 fotos] #11309685373 'Chemise Ralph lauren' (12.00 € | -73%) -> approved=False score=5 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | Peça em bom estado visual geral nas fotos reais, com etiqueta de tamanho L visível e preço à porta adequado. Aprovada com nota 7 pois não apresenta red flags, mas falta confirmar a etiqueta de composição e as medidas exatas.
+2026-12-24 14:58:44 [INFO]   [Detalhe #11309785919] fotos encontradas: 11 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 682 chars
+2026-12-24 14:58:44 [INFO]   [SKIP pós-detalhe] #11309785919 (Polo Ralph Lauren gris chiné logo v): tipo de peça excluído (polo)
+2026-12-24 14:58:45 [INFO]   [Detalhe #11309712768] fotos encontradas: 6 -> selecionadas: 6 | descrição: 13 chars
+2026-12-24 14:58:51 [INFO]   [IA gemini+visão · 6 fotos] #11309712768 'Chemise homme Ralph Lauren' (15.00 € | -68%) -> approved=False score=4 [GATE: sem fotografia completa da frente da peça; tamanho na etiqueta incompatível com L masculino; etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | Rejeitado por incompatibilidade de tamanho na etiqueta (tamanho 16 / 34 em camisas Ralph Lauren de corte clássico refere-se a colarinho de 16 polegadas, equivalente a 41 cm mas com proporções de corte incompatíveis ou formato desajustado, faltando também fotografias completas da frente abertas e nitidez na composição).
+2026-12-24 14:58:51 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-24 14:58:52 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 14:58:53 [INFO]   [Detalhe #11309667250] fotos encontradas: 14 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 156 chars
+2026-12-24 14:58:53 [INFO]   [SKIP pós-detalhe] #11309667250 (Pantalone in velluto - GANT): pré-filtro ruído (\bw\s*(?:28|29|30|31|32|33)\b)
+2026-12-24 14:58:53 [INFO]   [Detalhe #11309294729] fotos encontradas: 1 -> selecionadas: 1 | descrição: 22 chars
+2026-12-24 14:58:53 [INFO]   [SKIP pré-IA] #11309294729 (Gant herentrui maat L): cobertura fotográfica insuficiente (1 fotos)
+2026-12-24 14:58:54 [INFO]   [Detalhe #11309732940] fotos encontradas: 10 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 366 chars
+2026-12-24 14:59:01 [INFO]   [IA gemini+visão · 8 fotos] #11309732940 'Shirt Gant Men’a Size L' (24.00 € | -47%) -> approved=False score=4 [P:56 C:76 O:46 cm] [GATE: padrão proibido/datado; algodão/básico acima do teto (29.40 € > 24 €)] | Peça rejeitada devido ao padrão detado (xadrez miúdo / micro-padrão repetitivo tipo vichy/petits carreaux), que faz parte da lista negra de padrões proibidos.
+2026-12-24 14:59:02 [INFO]   [Detalhe #11302713490] fotos encontradas: 3 -> selecionadas: 3 | descrição: 52 chars
+2026-12-24 14:59:07 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-24 14:59:09 [INFO]   [IA gemini+visão · 3 fotos] #11302713490 'Sahariana in cotone GANT' (25.00 € | -45%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; etiqueta de coleção antiga/vintage; etiqueta de composição ausente/ilegível acima de 15 € (30.45 €)] | Peça rejeitada por falta de fotografia das costas, ausência de medidas e etiqueta de composição não legível. O branding 'Gant U.S.A. Adventure Jacket' indica uma linha antiga/vintage, o que, combinado com a falta de dados técnicos, torna o risco de desajuste elevado.
+2026-12-24 14:59:09 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-24 14:59:09 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 14:59:10 [INFO]   [Detalhe #11309624152] fotos encontradas: 4 -> selecionadas: 4 | descrição: 32 chars
+2026-12-24 14:59:10 [INFO]   [SKIP pós-detalhe] #11309624152 (Chemise en main, Tommy Hilfiger): palavra excluída (skinny)
+2026-12-24 14:59:10 [INFO]   [Detalhe #11309620339] fotos encontradas: 4 -> selecionadas: 4 | descrição: 88 chars
+2026-12-24 14:59:10 [INFO]   [SKIP pós-detalhe] #11309620339 (Chemise tommy Hilfiger): palavra excluída (oversize)
+2026-12-24 14:59:11 [INFO]   [Detalhe #11309306734] fotos encontradas: 7 -> selecionadas: 7 | descrição: 555 chars
+2026-12-24 14:59:18 [INFO]   [IA gemini+visão · 7 fotos] #11309306734 'Pull Tommy Hilfiger Golf coton tricot bl' (14.30 € | -63%) -> approved=False score=4 [P:57 C:74 cm] [GATE: sem fotografia completa das costas da peça; tamanho na etiqueta incompatível com L ('US L / EU XL'); tamanho na etiqueta incompatível com L masculino] | Peça rejeitada devido a mismatch de tamanho na etiqueta (EU XL) e ausência de foto completa das costas, violando os critérios rigorosos de auditoria para o perfil alvo.
+2026-12-24 14:59:19 [INFO]   [Detalhe #11309636542] fotos encontradas: 5 -> selecionadas: 5 | descrição: 73 chars
+2026-12-24 14:59:19 [INFO]   [SKIP pós-detalhe] #11309636542 (Chemise tommy Hilfiger): palavra excluída (oversize)
+2026-12-24 14:59:19 [INFO]   [Detalhe #11309595246] fotos encontradas: 4 -> selecionadas: 4 | descrição: 48 chars
+2026-12-24 14:59:25 [INFO]   [IA gemini+visão · 4 fotos] #11309595246 'Jersey de lana Tommy Hilfiger talla L' (17.00 € | -58%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; etiqueta de composição ausente/ilegível acima de 15 € (22.05 €)] | A peça tem etiqueta de tamanho L/G visível e frente completa, mas falta a fotografia obrigatória das costas e a etiqueta de composição interior não exibe percentagens de fibras legíveis. Como tal, a composição não pode ser confirmada e o anúncio é rejeitado por falta de dados visuais essenciais.
+2026-12-24 14:59:25 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-24 14:59:26 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 14:59:26 [INFO]   [Detalhe #11309690794] fotos encontradas: 3 -> selecionadas: 3 | descrição: 122 chars
+2026-12-24 14:59:32 [INFO]   [IA gemini+visão · 3 fotos] #11309690794 'Jersey algodón 100% Uniqlo' (12.95 € | -60%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; tamanho na etiqueta incompatível com L ('M'); tamanho na etiqueta incompatível com L masculino; etiqueta de composição ausente/ilegível acima de 15 € (17.80 €)] | Peça rejeitada por tamanho de etiqueta M (incompatível com o alvo L masculino) e por falta de fotografia das costas e da etiqueta de composição legível.
+2026-12-24 14:59:32 [INFO]   [Detalhe #11309627582] fotos encontradas: 4 -> selecionadas: 4 | descrição: 19 chars
+2026-12-24 14:59:39 [INFO]   [IA gemini+visão · 4 fotos] #11309627582 'Uniqlo fleece jacket' (15.00 € | -56%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino; etiqueta de tamanho não visível nas fotos] | A etiqueta interior confirma 100% poliéster, mas o tamanho exato na etiqueta não está visível nas fotografias e o vendedor indica problemas de ajuste. O preço à porta de ~19.95 € é aceitável, mas a ausência de medidas e de confirmação do tamanho L resulta em rejeição imediata.
+2026-12-24 14:59:39 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-24 14:59:39 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 14:59:40 [INFO]   [Detalhe #11036091809] fotos encontradas: 10 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 223 chars
+2026-12-24 14:59:47 [INFO]   [IA gemini+visão · 8 fotos] #11036091809 'Lion of Porches | Camisola vermelha de m' (13.00 € | -68%) -> approved=True score=8 [P:55 C:68 O:45 cm] | Composição confirmada por etiqueta em 95% algodão e 5% caxemira, com tamanho L visível e medidas perfeitamente alinhadas ao perfil. Estado excelente nas zonas visíveis e preço à porta competitivo abaixo do teto limite.
+2026-12-24 14:59:48 [INFO]   [Detalhe #11264525464] fotos encontradas: 6 -> selecionadas: 6 | descrição: 48 chars
+2026-12-24 14:59:56 [INFO]   [IA gemini+visão · 6 fotos] #11264525464 'Camisola Lion of Porches original' (15.00 € | -64%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L ('M'); tamanho na etiqueta incompatível com L masculino; etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | Peça rejeitada devido à discordância estrita do tamanho na etiqueta (M), que viola o alvo obrigatório de L masculino, apesar de o preço à porta cumprir o teto máximo.
+2026-12-24 14:59:56 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-24 14:59:57 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-24 14:59:58 [INFO]   [Detalhe #11225316271] fotos encontradas: 3 -> selecionadas: 3 | descrição: 16 chars
+2026-12-24 15:00:03 [INFO]   [IA gemini+visão · 3 fotos] #11225316271 'Camisa Homem Sacoor lisa, tamanho L' (12.00 € | -69%) -> approved=False score=4 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | Camisa Sacoor Slim Fit com etiqueta de marketing visível no colarinho ('Cotton&Elastane' em vez de lista de percentagens legítima) e corte Slim Fit restrito, sendo rejeitada pelo risco de corte justo e ausência de medidas e composição confirmadas.
+2026-12-24 15:00:04 [INFO]   [Detalhe #11238203190] fotos encontradas: 3 -> selecionadas: 3 | descrição: 103 chars
+2026-12-24 15:00:10 [INFO]   [IA gemini+visão · 3 fotos] #11238203190 'Camisola de lã Sacoor - Homem' (12.00 € | -69%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; tamanho na etiqueta incompatível com L ('XL'); tamanho na etiqueta incompatível com L masculino; etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | Rejeitado por incompatibilidade de tamanho na etiqueta (XL fora do alvo L) e por faltar a fotografia obrigatória das costas.
+2026-12-24 15:00:12 [INFO]   [DESCARTADO #2] #11309069516 'Chemise Massimo dutti' (15.00 € | IA 7/10 | -64%) — fora dos critérios de envio (teto 2; extras >= 8/10).
+2026-12-24 15:00:12 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 16 auditados por IA | 2 aprovados | 1 enviado(s) (dry_run=False).
+2026-12-24 15:00:12 [WARNING] Telegram getUpdates falhou por rede (('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))); a tentar novamente...
