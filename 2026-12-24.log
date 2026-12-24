@@ -2471,3 +2471,29 @@
 11:41:33 | INFO | [Descontos AINANAS] Sem novas publicações.
 11:41:34 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:41:34 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 11:45:45 WET (#51578183757) =====
+11:45:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:45:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291133 (ASIN=B0FR9DC9QC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:45:50 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://m.shein.com/br/1pc-Plastic-Flying-Interactive-Rc-Helicopter-Rechargeable-Battery-Toys-2-Channel-Sensor-Remote-Control-Aircraft-LED-Light-Aeroplane-Transparent-Color-Flashing-Drone-For-Children-Boy-Girls-Gift-With-Remote-Version-Without-Remote-Version-p-32394648.html -> https://m.shein.com/br/risk/challenge?captcha_type=903&redirection=https%3A%2F%2Fm.shein.com%2Fbr%2F1pc-Plastic-Flying-Interactive-Rc-Helicopter-Rechargeable-Battery-Toys-2-Channel-Sensor-Remote-Control-Aircraft-LED-Light-Aeroplane-Transparent-Color-Flashing-Drone-For-Children-Boy-Girls-Gift-With-Remote-Version-Without-Remote-Version-p-32394648.html&risk-id=E4981918489521955201
+11:45:50 | INFO | Pesquisa web [tinysearch] 'XINHOME Ball Lite Mini drone voador recarregável com controlo por preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [236 hoje, 9867 mês]
+11:45:55 | INFO | Pesquisa web [tinysearch] 'XINHOME Ball Lite Mini drone voador recarregável com preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [237 hoje, 9868 mês]
+11:45:55 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+11:45:55 | INFO | Pesquisa web [exa] 'XINHOME Ball Lite Mini drone voador recarregável com controlo por preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [40/45 hoje, 714 mês]
+11:45:58 | WARNING | API Gemini indisponível (503 em 2.8s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+11:46:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (27.71 EUR vs mediana 57.29 EUR, -52%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:46:08 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:46:08 | INFO | [PortugalGeek] Sem novas publicações.
+11:46:09 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:46:09 | INFO | [Descontos AINANAS] Sem novas publicações.
+11:46:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:46:09 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91088
+11:46:11 | INFO | Pesquisa reviews [tinysearch] 'XINHOME Ball Lite | Mini drone voador recarregável review pros cons problemas' -> 1 resultado(s) [238 hoje, 9869 mês]
+11:46:11 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:46:11 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+11:46:11 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:46:55 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+11:46:55 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:46:56 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:46:56 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+11:46:57 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): XINHOME Ball Lite | Mini drone voador recarregável (1 unidade) — O preço promocional de 27,71€ é superior à mediana de mercado validada (22,39€), representando um aumento de preço em vez de um desconto real face ao mercado independente.
