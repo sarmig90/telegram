@@ -998,3 +998,37 @@
 06:57:22 | WARNING | API Gemini indisponível (503 em 0.5s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 06:57:31 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.7s) na Etapa 1 — failover imediato no pool.
 06:57:31 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-24 07:01:10 WET (#51531793093) =====
+07:01:10 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+07:01:10 | INFO | [Dezcontos.pt] Sem novas publicações.
+07:01:11 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+07:01:11 | INFO | [PortugalGeek] Sem novas publicações.
+07:01:11 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+07:01:11 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184375 (ASIN=B0GZ7FFNWD, modelo=gemini-3.1-flash-lite)...
+07:01:20 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [6/900 hoje, 4326 mês]
+07:01:20 | INFO | Pesquisa web [tinysearch] 'Peluche Pokémon Axew de 20 cm oficial e perfeito para preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [17 hoje, 9648 mês]
+07:01:24 | INFO | Pesquisa web [tinysearch] 'Peluche Pokémon Axew de 20 cm oficial e preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [18 hoje, 9649 mês]
+07:01:30 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (16.26 EUR vs mediana 22.99 EUR, -29%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+07:01:30 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184376 (ASIN=B0F7HZM2B4, modelo=gemini-3.1-flash-lite)...
+07:01:31 | INFO | Pesquisa web [tinysearch] 'Sérum facial NEOXOMA EXO-PDRN com 1000 ppm de PDRN bioexossomas preço Portugal Espanha' -> 0 resultados [19 hoje, 9650 mês]
+07:01:31 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+07:01:31 | INFO | Pesquisa web [exa] 'Sérum facial NEOXOMA EXO-PDRN com 1000 ppm de PDRN bioexossomas preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [3/45 hoje, 677 mês]
+07:01:41 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (32.2 EUR vs mediana 45.57 EUR, -29%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+07:01:41 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184377 (ASIN=B08DPPY1SC, modelo=gemini-3.1-flash-lite)...
+07:01:45 | INFO | Pesquisa web [tinysearch] 'Esterilizador e secador de biberões Philips Avent para 6 biberões preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [20 hoje, 9651 mês]
+07:01:55 | INFO | Justificação reconciliada em Python (desconto no texto (40%) difere do cabeçalho (44%)): Philips Avent Esterilizador e Secador de Biberões SCF293/00
+07:01:55 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (60.98 EUR vs mediana 108.49 EUR, -44%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+07:01:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+07:01:56 | INFO | [Chollometro] Sem novas publicações.
+07:02:00 | INFO | Pesquisa reviews [tinysearch] 'Peluche Pokémon Axew 20 cm (Jazwares review pros cons problemas' -> 10 resultado(s) [21 hoje, 9652 mês]
+07:02:03 | INFO | Pesquisa reviews [tinysearch] 'Sérum facial NEOXOMA EXO-PDRN review pros cons problemas' -> 10 resultado(s) [22 hoje, 9653 mês]
+07:02:05 | INFO | Pesquisa reviews [tinysearch] 'Philips Avent Esterilizador e Secador de Biberões SCF293/00 review pros cons problemas' -> 10 resultado(s) [23 hoje, 9654 mês]
+07:02:05 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+07:02:05 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+07:02:05 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+07:02:05 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+07:02:05 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+07:02:10 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Peluche Pokémon Axew 20 cm (Jazwares) — O desconto real de 29% face à mediana de mercado (22.99€) não atinge o limiar de 35% para ser considerado imperdível. O preço promocional de 16.26€ é competitivo mas não excecional para um peluche oficial de 20cm.
+07:02:10 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Sérum facial NEOXOMA EXO-PDRN, 30ml — O preço de 32.20€ está significativamente abaixo do preço de mercado independente mais baixo (41.24€), representando uma poupança real de ~22% face à mediana de retalhistas. Embora o desconto percentual face à mediana seja <35%, o preço absoluto é o mais baixo verificado em fontes fiáveis, justificando a aprovação como boa relação qualidade/preço para este produto específico. [Bloqueado Python (2.ª auditoria): mediana real 45.57 EUR -> -29%]
+07:02:10 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Philips Avent Esterilizador e Secador de Biberões SCF293/00 — O preço de 60.98€ está abaixo do preço mais baixo encontrado em retalhistas portugueses independentes (67.99€) e muito abaixo do preço de marca (85.99€). A poupança face à mediana de mercado (85.99€) é de ~29%, e face ao preço mais baixo do mercado (67.99€) é de ~10%. Dado que o preço promocional é o mais baixo verificado em qualquer fonte fiável e a marca é de alta qualidade, é uma boa compra. [Bloqueado Python (2.ª auditoria): mediana real 85.99 EUR -> -29%]
