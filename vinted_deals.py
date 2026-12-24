@@ -97,6 +97,9 @@ ENRICH_ITEM_DETAILS = (os.getenv("ENRICH_ITEM_DETAILS") or "true").lower() == "t
 ENRICH_ITEM_VIA_PROXY = (os.getenv("ENRICH_ITEM_VIA_PROXY") or "false").lower() == "true"
 AI_PACE_SECONDS = float(os.getenv("AI_PACE_SECONDS") or "2.5")
 GEMINI_DEMOTE_AFTER_5XX = max(1, int(os.getenv("GEMINI_DEMOTE_AFTER_5XX") or "2"))
+GEMINI_REQUEST_TIMEOUT = max(10, int(os.getenv("GEMINI_REQUEST_TIMEOUT") or "35"))
+GEMINI_POOL_SIZE = max(1, int(os.getenv("GEMINI_POOL_SIZE") or "6"))
+GEMINI_BLOCKED_MODELS = frozenset({"gemini-2.5-flash-lite"})
 RE_ALERT_PRICE_DROP_RATIO = 0.15
 QUOTA_SUMMARY_UTC_HOUR = int(os.getenv("QUOTA_SUMMARY_UTC_HOUR") or "22")
 
@@ -302,6 +305,7 @@ _EXHAUSTED_GEMINI_MODELS: set[str] = set()
 _GEMINI_TRANSIENT_FAILS: dict[str, int] = {}
 _DEGRADED_GEMINI_MODELS: set[str] = set()
 _GROQ_MODELS_CACHE: list[str] | None = None
+_GROQ_VISION_WARNED = False
 
 _SENSITIVE_QUERY_RE = re.compile(
     r"([?&](?:key|apikey|api_key|x-api-key|token|access_token)=)[^&\s\x27\x22\)\]]+",
@@ -2707,6 +2711,8 @@ def discover_gemini_models() -> list[str]:
         if "generateContent" not in m.get("supportedGenerationMethods", []):
             continue
         low = name.lower()
+        if low in GEMINI_BLOCKED_MODELS or any(low.startswith(f"{blk}-") for blk in GEMINI_BLOCKED_MODELS):
+            continue
         if any(
             b in low
             for b in ("tts", "image", "audio", "embedding", "veo", "aqa", "omni", "robotics", "latest", "exp", "thinking")
@@ -2722,7 +2728,7 @@ def discover_gemini_models() -> list[str]:
         return (is_lite, is_stable, n)
 
     candidates.sort(key=score, reverse=True)
-    _GEMINI_MODELS_CACHE = candidates[:4] or ["gemini-2.5-flash-lite", "gemini-2.5-flash"]
+    _GEMINI_MODELS_CACHE = candidates[:GEMINI_POOL_SIZE] or ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash"]
     log.info("Pool Gemini selecionado: %s", _GEMINI_MODELS_CACHE)
     return _GEMINI_MODELS_CACHE
 
@@ -2782,7 +2788,7 @@ def call_gemini(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool,
                         "responseMimeType": "application/json",
                     },
                 },
-                timeout=60,
+                timeout=GEMINI_REQUEST_TIMEOUT,
             )
             if resp.status_code == 429:
                 _EXHAUSTED_GEMINI_MODELS.add(model)
@@ -2845,16 +2851,33 @@ def call_groq_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, 
     if not photos_bytes:
         raise RuntimeError("Sem fotografia para auditoria visual na Groq.")
 
-    ids = get_groq_models()
-    v_models = [
-        i for i in ids
-        if any(k in i.lower() for k in ("llama-4", "scout", "maverick", "vision", "vl"))
-        and not any(b in i.lower() for b in ("whisper", "guard", "tts", "audio"))
-    ]
-    if not v_models:
-        raise RuntimeError("Sem modelo de visão ativo na Groq.")
-    v_models.sort(reverse=True)
-    model = v_models[0]
+    global _GROQ_VISION_WARNED
+    if AI_GROQ_MODEL:
+        model = AI_GROQ_MODEL
+    else:
+        ids = get_groq_models()
+        v_models = [
+            i for i in ids
+            if any(
+                k in i.lower()
+                for k in ("llama-4", "scout", "maverick", "vision", "-vl", "_vl", "/vl", "pixtral", "llava", "gemma-3", "gemma-4", "multimodal")
+            )
+            and not any(
+                b in i.lower()
+                for b in ("whisper", "guard", "tts", "audio", "safeguard", "compound")
+            )
+        ]
+        if not v_models:
+            if not _GROQ_VISION_WARNED:
+                _GROQ_VISION_WARNED = True
+                log.warning(
+                    "Groq sem modelo de visão detetado; modelos ativos na conta (%d): %s",
+                    len(ids),
+                    ", ".join(sorted(ids)[:20]),
+                )
+            raise RuntimeError("Sem modelo de visão ativo na Groq.")
+        v_models.sort(reverse=True)
+        model = v_models[0]
 
     # API Groq Vision aceita até 5 imagens por pedido: mantém 2 primeiras + 3 últimas (etiquetas/fita métrica)
     groq_limit = min(MAX_AUDIT_PHOTOS, 5)
