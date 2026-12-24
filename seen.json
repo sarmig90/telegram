@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290319",
     "bilbiamtengarsada/290320",
     "bilbiamtengarsada/290321",
     "bilbiamtengarsada/290322",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184583",
     "descontosAinanas/184584",
     "chollometro/91105",
-    "descontosAinanas/184585"
+    "descontosAinanas/184585",
+    "descontosAinanas/184586"
   ],
   "alerted_items": {
     "asin:B0GGKDNNSY": {
@@ -3744,6 +3744,10 @@
     "asin:B09H7P1LFF": {
       "ts": 1798152947,
       "price": 12.7
+    },
+    "asin:B00AQXH33S": {
+      "ts": 1798153857,
+      "price": 5.58
     }
   },
   "evaluated_fingerprints": [
@@ -10124,6 +10128,26 @@
       "ts": 1798152947.7809656,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184585"
+    },
+    {
+      "tokens": [
+        "extensao",
+        "eletrica",
+        "silver",
+        "electronics",
+        "tomadas",
+        "interruptor",
+        "cabo",
+        "5m",
+        "protecao",
+        "infantil"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 5.58,
+      "ts": 1798153857.0621684,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184586"
     }
   ],
   "pending_verify": {},
@@ -12078,7 +12102,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 520
+      "2026-12-24": 521
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -22876,24 +22900,18 @@
         "p": 12.7,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B00AQXH33S": [
+      {
+        "ts": 1798153857,
+        "p": 5.58,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798147867,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184568",
-      "produto": "T-shirt Tommy Jeans Essential Logo para mulher",
-      "promo": 14.84,
-      "market": 32.0,
-      "disc": 54,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A T-shirt Tommy Jeans Essential Logo apresenta um preço promocional de 14,84€, refletindo um desconto real de 54% face ao valor de mercado de referência de 32,…",
-      "url": "https://www.amazon.es/dp/B0FDF4JRL1"
-    },
     {
       "ts": 1798148458,
       "channel": "Descontos AINANAS",
@@ -23075,6 +23093,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um desconto de 26%, mas a falta de pelo menos duas fontes independentes concorrentes na evidência impede a validação rigorosa do preço de me…",
       "url": "https://www.amazon.es/dp/B09H7P1LFF"
+    },
+    {
+      "ts": 1798153857,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184586",
+      "produto": "Extensão elétrica Silver Electronics com 3 tomadas, interruptor, cabo de 1,5m",
+      "promo": 5.58,
+      "market": 8.9,
+      "disc": 37,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do preço promocional ser competitivo face aos retalhistas nacionais encontrados, existe apenas uma fonte externa válida na evidência, o que impede a atr…",
+      "url": "https://www.amazon.es/dp/B00AQXH33S"
     }
   ],
   "stage1_usage": {
@@ -23376,7 +23407,8 @@
       1798151154.7148964,
       1798151172.280915,
       1798151466.191889,
-      1798152947.7809234
+      1798152947.7809234,
+      1798153857.0621214
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -23500,8 +23532,8 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 213,
-        "evaluated": 113,
+        "seen": 214,
+        "evaluated": 114,
         "published": 24,
         "super_published": 9
       }
@@ -23731,7 +23763,7 @@
       "e2_batches": 95,
       "e2_batches_vision": 40,
       "rej_low_disc": 103,
-      "rej_no_sources": 124,
+      "rej_no_sources": 125,
       "rej_low_qual": 2,
       "rej_dup": 127,
       "rej_local": 23,
