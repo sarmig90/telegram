@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90954",
     "bilbiamtengarsada/290117",
     "chollometro/90955",
     "portugalgeek/306435",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184375",
     "descontosAinanas/184376",
     "descontosAinanas/184377",
-    "chollometro/91076"
+    "chollometro/91076",
+    "descontosAinanas/184378"
   ],
   "alerted_items": {
     "asin:B0GF9M9FKN": {
@@ -3659,6 +3659,10 @@
     "asin:B08DPPY1SC": {
       "ts": 1798095715,
       "price": 60.98
+    },
+    "asin:B08FBGZDSC": {
+      "ts": 1798096592,
+      "price": 11.68
     }
   },
   "evaluated_fingerprints": [
@@ -9626,6 +9630,26 @@
       "ts": 1798095715.6430848,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184377"
+    },
+    {
+      "tokens": [
+        "puzzle",
+        "3d",
+        "cubidi",
+        "bola",
+        "magica",
+        "um",
+        "desafio",
+        "envolvente",
+        "estimula",
+        "memoria"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 11.68,
+      "ts": 1798096592.5730379,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184378"
     }
   ],
   "pending_verify": {},
@@ -11393,7 +11417,7 @@
       "2026-12-21": 45,
       "2026-12-22": 45,
       "2026-12-23": 45,
-      "2026-12-24": 3
+      "2026-12-24": 4
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -11410,7 +11434,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 23
+      "2026-12-24": 24
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11454,7 +11478,7 @@
       "2026-12-21": 392,
       "2026-12-22": 436,
       "2026-12-23": 299,
-      "2026-12-24": 6
+      "2026-12-24": 7
     },
     "vinted": {
       "2026-12-13": 6,
@@ -22221,24 +22245,18 @@
         "p": 60.98,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B08FBGZDSC": [
+      {
+        "ts": 1798096592,
+        "p": 11.68,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798068264,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291043",
-      "produto": "GOBRILLFUN Cão de peluche interativo com trela e conjunto de escovagem, roxo",
-      "promo": 28.97,
-      "market": 40.65,
-      "disc": 29,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto de 29% face ao preço anterior na Amazon, mas a ausência de pelo menos dois retalhistas independentes válidos na evidência impede…",
-      "url": "https://www.amazon.es/dp/B0CGLRR95S"
-    },
     {
       "ts": 1798068350,
       "channel": "Dezcontos.pt",
@@ -22420,6 +22438,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço de 60.98€ está abaixo do preço mais baixo encontrado em retalhistas portugueses independentes (67.99€) e muito abaixo do preço de marca (85.99€). A pou…",
       "url": "https://www.amazon.es/dp/B08DPPY1SC"
+    },
+    {
+      "ts": 1798096592,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184378",
+      "produto": "CUBIDI Magic Rainbow Ball (1 unidade)",
+      "promo": 11.68,
+      "market": 16.27,
+      "disc": 28,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 11,68€ é competitivo face ao mercado, mas não atinge o limiar de 35% de desconto necessário para ser considerado imperdível, situando-se…",
+      "url": "https://www.amazon.es/dp/B08FBGZDSC"
     }
   ],
   "stage1_usage": {
@@ -22728,14 +22759,15 @@
       1798072549.5277085,
       1798095690.0767365,
       1798095701.1054516,
-      1798095715.6430485
+      1798095715.6430485,
+      1798096592.572997
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798095691,
+      "ts": 1798096585,
       "reason": "erro 432"
     }
   },
@@ -22849,8 +22881,8 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 5,
-        "evaluated": 3
+        "seen": 6,
+        "evaluated": 4
       }
     },
     "chollometro": {
@@ -23068,7 +23100,7 @@
       "e2_approved": 4,
       "e2_rejected": 6,
       "e2_batches": 7,
-      "rej_low_disc": 5,
+      "rej_low_disc": 6,
       "rej_no_sources": 1,
       "rej_dup": 4,
       "rej_local": 1,
