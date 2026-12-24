@@ -3806,3 +3806,28 @@
 16:05:42 | INFO | [Descontos AINANAS] Ignorado (duplicado entre canais — já avaliado em Descontos AINANAS / descontosAinanas/184296): descontosAinanas/184512
 16:05:42 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 16:05:42 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 16:10:47 WET (#51621891954) =====
+16:10:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:10:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291214 (ASIN=B082SCZCY7, modelo=gemini-3.5-flash-lite)...
+16:10:52 | INFO | Pesquisa web [tinysearch] 'Dicora Urban Fit Gel de duche nutritivo e hidratante com preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [397 hoje, 10028 mês]
+16:10:57 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Dicora Urban Fit Gel de Duche Almond & Nuts 825 ml — A oferta apresenta um preço de 2,02 € para o formato de 825 ml, mas a ausência de pelo menos duas fontes independentes de retalho externo impede a validação rigorosa do mercado.
+16:10:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291215 (ASIN=B07H4L79WD, modelo=gemini-3.5-flash-lite)...
+16:11:02 | INFO | Pesquisa web [tinysearch] 'Nescafé Dolce Gusto Ristretto Ardenza 90 cápsulas de café ristretto preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [398 hoje, 10029 mês]
+16:11:10 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Nescafé Dolce Gusto Ristretto Ardenza - Pack 90 cápsulas (3x30) — O preço promocional de 18,87 € para 90 cápsulas representa um desconto real de cerca de 36% face à mediana dos preços de mercado em Portugal, tornando a oferta imperdível. [Bloqueado Python: apenas 0 fonte(s) externa(s) válida(s), mínimo 2]
+16:11:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291216 (ASIN=B0HTKFHP4Y, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:11:13 | INFO | Pesquisa web [tinysearch] 'HP Elite Dragonfly G1 Portátil 2 em 1 com Intel preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [399 hoje, 10030 mês]
+16:11:20 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (420.2 EUR vs mediana 801.51 EUR, -48%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:11:21 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:11:21 | INFO | [PortugalGeek] Sem novas publicações.
+16:11:21 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+16:11:21 | INFO | [Descontos AINANAS] Sem novas publicações.
+16:11:22 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:11:22 | INFO | [Chollometro] Sem novas publicações.
+16:11:24 | INFO | Pesquisa reviews [tinysearch] 'HP Elite Dragonfly G1 Portátil 2 em 1 review pros cons problemas' -> 10 resultado(s) [400 hoje, 10031 mês]
+16:11:24 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+16:11:24 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+16:11:24 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:11:24 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:11:24 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+16:11:26 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): HP Elite Dragonfly G1 Portátil 2 em 1 (Intel Core i5-8265U, 16 GB RAM) — O preço promocional de 420,20 € é superior ao preço de mercado para unidades recondicionadas (415,98 €) e o desconto calculado face à mediana de mercado válida é negativo. A 'média de 90 dias' de 801,51 € parece ser uma anomalia de dados ou referência a unidades novas raras, não refletindo o valor real de mercado atual para este modelo obsoleto. [Bloqueado Python: relação qualidade/preço baixa — Portátil empresarial de 2018 (8ª geração) com especificações obsoletas; o preço promocional é superior ao de unidades recondicionadas.]
