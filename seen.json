@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290117",
-    "chollometro/90955",
     "portugalgeek/306435",
     "portugalgeek/306436",
     "portugalgeek/306437",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184376",
     "descontosAinanas/184377",
     "chollometro/91076",
-    "descontosAinanas/184378"
+    "descontosAinanas/184378",
+    "descontosAinanas/184379",
+    "chollometro/91077"
   ],
   "alerted_items": {
     "asin:B0GF9M9FKN": {
@@ -2346,10 +2346,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0DNFPVBQH": {
-      "ts": 1798010480,
-      "price": 6.87
-    },
     "asin:B0C36J3N19": {
       "ts": 1798011952,
       "price": 7.62
@@ -3663,31 +3659,13 @@
     "asin:B08FBGZDSC": {
       "ts": 1798096592,
       "price": 11.68
+    },
+    "asin:B0FGCP7NR2": {
+      "ts": 1798097144,
+      "price": 12.2
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "peluche",
-        "eletronico",
-        "furby",
-        "furblets",
-        "kitt-ee-luv",
-        "extensivel",
-        "musicas",
-        "frases",
-        "divertidas",
-        "clip",
-        "removivel",
-        "interage"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 6.87,
-      "ts": 1798010480.8240712,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184181"
-    },
     {
       "tokens": [
         "relogio",
@@ -9650,6 +9628,25 @@
       "ts": 1798096592.5730379,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184378"
+    },
+    {
+      "tokens": [
+        "pack",
+        "12",
+        "luzes",
+        "solares",
+        "natal",
+        "veekay",
+        "forma",
+        "bengala",
+        "doce"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.2,
+      "ts": 1798097144.4498823,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184379"
     }
   ],
   "pending_verify": {},
@@ -11434,7 +11431,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 24
+      "2026-12-24": 25
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -22245,24 +22242,18 @@
         "p": 11.68,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FGCP7NR2": [
+      {
+        "ts": 1798097144,
+        "p": 12.2,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798068350,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291044",
-      "produto": "Rimmel London Wonder Last Brow Tint, tom 4 (1 unidade)",
-      "promo": 5.32,
-      "market": 6.22,
-      "disc": 14,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 5,32€ apresenta um desconto de cerca de 23% face à mediana de mercado encontrada (6,225€), não atingindo o patamar mínimo de 35% necessá…",
-      "url": "https://www.amazon.es/dp/B08P3CH7P8"
-    },
     {
       "ts": 1798068670,
       "channel": "Dezcontos.pt",
@@ -22444,6 +22435,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço promocional de 11,68€ é competitivo face ao mercado, mas não atinge o limiar de 35% de desconto necessário para ser considerado imperdível, situando-se…",
       "url": "https://www.amazon.es/dp/B08FBGZDSC"
+    },
+    {
+      "ts": 1798097144,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184379",
+      "produto": "Pack de 12 luzes solares de Natal VEEKAY em forma de bengala doce",
+      "promo": 12.2,
+      "market": 21.34,
+      "disc": 43,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "Trata-se de uma marca genérica sem presença em retalhistas portugueses de referência, pelo que a comparação é limitada. O desconto de 43% face ao preço de merc…",
+      "url": "https://www.amazon.es/dp/B0FGCP7NR2"
     }
   ],
   "stage1_usage": {
@@ -22753,7 +22757,8 @@
       1798095690.0767365,
       1798095701.1054516,
       1798095715.6430485,
-      1798096592.572997
+      1798096592.572997,
+      1798097144.4498448
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -22874,8 +22879,8 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 6,
-        "evaluated": 4
+        "seen": 7,
+        "evaluated": 5
       }
     },
     "chollometro": {
@@ -22925,7 +22930,7 @@
         "super_published": 1
       },
       "2026-12-24": {
-        "seen": 1
+        "seen": 2
       }
     },
     "portugalgeek": {
@@ -23094,9 +23099,9 @@
       "e2_rejected": 6,
       "e2_batches": 7,
       "rej_low_disc": 6,
-      "rej_no_sources": 1,
+      "rej_no_sources": 2,
       "rej_dup": 4,
-      "rej_local": 1,
+      "rej_local": 2,
       "model_errors": {
         "gemini-3.1-flash-lite": {
           "5xx": 1
