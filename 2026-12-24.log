@@ -3415,3 +3415,42 @@
 14:20:48 | INFO | [Descontos AINANAS] Sem novas publicações.
 14:20:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:20:48 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 14:25:38 WET (#51604266565) =====
+14:25:38 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:25:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291204 (ASIN=B008HIWJG0, modelo=gemini-3.5-flash-lite)...
+14:25:47 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [185/900 hoje, 4505 mês]
+14:25:47 | INFO | Pesquisa web [tinysearch] 'Fontaneda Maria Bolachas para toda a família 707 g x preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [365 hoje, 9996 mês]
+14:25:51 | INFO | Pesquisa web [tinysearch] 'Fontaneda Maria Bolachas para toda a família g preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [366 hoje, 9997 mês]
+14:25:51 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+14:25:51 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:25:54 | WARNING | Erro na pesquisa ddgs (Fontaneda Maria Bolachas para toda a família 707 g x preço Portugal Espanha): No results found.
+14:25:58 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Fontaneda Maria Bolachas La Buena María 707 g x 3 — Apesar do desconto atrativo face ao formato unitário em lojas especializadas, falta evidência de um segundo retalhista independente para garantir validação robusta.
+14:25:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291205 (ASIN=B0DGLN5J2H, modelo=gemini-3.5-flash-lite)...
+14:26:00 | INFO | Pesquisa web [tinysearch] 'Ufesa Eden 600 Aspirador de estofos e alcatifas com água preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [367 hoje, 9998 mês]
+14:26:32 | WARNING | Erro temporário na comparação Amazon EU [B0DGLN5J2H] (The read operation timed out).
+14:26:32 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Ufesa Eden 600 Aspirador de estofos e alcatifas — O preço promocional de 57,85€ representa um desconto de 42% face ao valor recomendado pela marca, sendo significativamente inferior aos retalhistas nacionais. [Bloqueado Python: teto média 90d 86.79 EUR (lojas 130.84 EUR) -> -33%]
+14:26:33 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291206 (ASIN=B0DWSVVPLH, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:26:36 | INFO | Pesquisa web [tinysearch] 'Bizak Super Wubble Impacto Luminoso Bola gigante insuflável que muda preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [368 hoje, 9999 mês]
+14:26:39 | WARNING | Erro na pesquisa ddgs (Bizak Super Wubble Impacto Luminoso Bola gigante insuflável que muda preço Portugal Espanha): No results found.
+14:26:39 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+14:26:49 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (16.79 EUR vs mediana 23.39 EUR, -28%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:26:49 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:26:49 | INFO | [PortugalGeek] Sem novas publicações.
+14:26:49 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:26:50 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0D6X9T62X): descontosAinanas/184491
+14:26:50 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184492 (ASIN=B0F195K6TW, modelo=gemini-3.5-flash-lite)...
+14:26:55 | INFO | Pesquisa web [tinysearch] 'Caixa registadora Maysida com leitor interativo luz e som calculadora preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [369 hoje, 10000 mês]
+14:27:06 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Caixa registadora Maysida com leitor interativo, luz e som — A oferta apresenta um desconto teórico de 36% face ao preço anterior da Amazon, mas não existem retalhistas independentes suficientes na evidência para validar o preço de mercado de forma rigorosa.
+14:27:07 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:27:07 | INFO | [Chollometro] Sem novas publicações.
+14:27:20 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [186/900 hoje, 4506 mês]
+14:27:20 | INFO | Reforço 2.ª auditoria [tinysearch] 'Bizak Super Wubble Impacto Luminoso Bola Gigante Insuflável preço Portugal Espanha' -> 1 resultado(s) (1 com preço, 1 indep., 0 hist.) [370 hoje, 10001 mês]
+14:27:22 | INFO | Pesquisa reviews [tinysearch] 'Bizak Super Wubble Impacto Luminoso Bola Gigante Insuflável review pros cons problemas' -> 10 resultado(s) [371 hoje, 10002 mês]
+14:27:22 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:27:22 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+14:27:22 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:27:22 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:27:22 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+14:27:23 | INFO | Justificação reconciliada em Python (média citada (23.39 €) inconsistente com referências validadas): Bizak Super Wubble Impacto Luminoso Bola Gigante Insuflável…
+14:27:25 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (24/95 hoje)): Bizak Super Wubble Impacto Luminoso Bola Gigante Insuflável (1 unidade) (-35% / 9.22 EUR)
