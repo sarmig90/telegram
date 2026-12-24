@@ -3014,3 +3014,30 @@
 13:05:59 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1126. The request's expected output tokens exceed the enforc…
 13:05:59 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 13:06:05 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): BELLA Torradeira de 4 fatias em aço inoxidável e preto — O desconto real face à mediana de retalhistas independentes (75,20 EUR) é de 64%, mas a confiança é baixa por falta de histórico de preço Amazon verificado e de reviews conclusivas da marca/modelo.
+
+===== RUN 2026-12-24 13:10:49 WET (#51591862846) =====
+13:10:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:10:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291177 (ASIN=B0DCGK4MT7, modelo=gemini-3.5-flash-lite)...
+13:10:54 | INFO | Pesquisa web [tinysearch] 'Philips Sonicare 5300 Escova de dentes elétrica sónica com 2 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [311 hoje, 9942 mês]
+13:11:10 | INFO | Amazon EU [B0DCGK4MT7]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 60.98 € [155/900 hoje, 4475 mês]
+13:11:10 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Philips Sonicare 5300 Escova de dentes elétrica sónica (1 unidade) — O preço promocional de 60,98 € apresenta um desconto de 32% face à mediana dos retalhistas verificados, ficando abaixo da média recente de 76,24 €, mas não atinge os 35% exigidos para o estatuto de imperdível.
+13:11:12 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291178 (ASIN=B0F8VT54PQ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:11:15 | INFO | Pesquisa web [tinysearch] 'Educa Canes et Vinum Puzzle de 1000 peças preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [312 hoje, 9943 mês]
+13:11:23 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (8.12 EUR vs mediana 10.16 EUR, -20%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+13:11:23 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291179 (ASIN=B0DTMFJDJJ, modelo=gemini-3.5-flash-lite)...
+13:11:26 | INFO | Pesquisa web [tinysearch] 'DKNY Be Delicious Ice Pop Berry Bliss Bruma perfumada corporal preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [313 hoje, 9944 mês]
+13:11:35 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): DKNY Be Delicious Ice Pop Berry Bliss Bruma Corporal 250 ml — O preço de 7,48€ na Amazon com cupão ativo bate claramente a concorrência habitual de mercado (cerca de 10,10€ a 10,25€) e a própria média recente. [Bloqueado Python: teto média 90d 8.94 EUR (lojas 10.18 EUR) -> -16%]
+13:11:35 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:11:35 | INFO | [PortugalGeek] Sem novas publicações.
+13:11:36 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:11:36 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:11:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:11:36 | INFO | [Chollometro] Sem novas publicações.
+13:11:39 | INFO | Pesquisa reviews [tinysearch] 'Educa Puzzle Canes et Vinum review pros cons problemas' -> 10 resultado(s) [314 hoje, 9945 mês]
+13:11:39 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:11:39 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+13:11:39 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:11:39 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:11:39 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+13:11:40 | INFO | Justificação reconciliada em Python (desconto no texto (37%) difere do cabeçalho (20%)): Educa Puzzle Canes et Vinum 1000 peças
+13:11:45 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (16/95 hoje)): Educa Puzzle Canes et Vinum 1000 peças (-20% / 2.04 EUR)
