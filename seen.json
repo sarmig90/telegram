@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183792",
     "chollometro/90975",
     "bilbiamtengarsada/290302",
     "bilbiamtengarsada/290303",
@@ -2005,7 +2004,8 @@
     "chollometro/91101",
     "chollometro/91102",
     "chollometro/91103",
-    "bilbiamtengarsada/291242"
+    "bilbiamtengarsada/291242",
+    "descontosAinanas/184556"
   ],
   "alerted_items": {
     "asin:B0GCDMXR4P": {
@@ -3824,6 +3824,10 @@
     },
     "url:dezcontos.pt/promocoes/top-vendas": {
       "ts": 1798143064
+    },
+    "asin:B0FF27RPDR": {
+      "ts": 1798144279,
+      "price": 18.25
     }
   },
   "evaluated_fingerprints": [
@@ -10490,6 +10494,26 @@
       "ts": 1798143064.7783422,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291242"
+    },
+    {
+      "tokens": [
+        "blocos",
+        "construcao",
+        "magneticos",
+        "pack",
+        "100",
+        "pecas",
+        "imanes",
+        "bloco"
+      ],
+      "codes": [
+        "100"
+      ],
+      "strong_codes": [],
+      "price": 18.25,
+      "ts": 1798144279.2058926,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184556"
     }
   ],
   "pending_verify": {},
@@ -10581,7 +10605,8 @@
       1798138036.755352,
       1798139823.7340379,
       1798140110.3029258,
-      1798140353.5810761
+      1798140353.5810761,
+      1798144281.5061383
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -12480,7 +12505,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 491
+      "2026-12-24": 493
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23278,24 +23303,18 @@
         "p": 7.97,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FF27RPDR": [
+      {
+        "ts": 1798144279,
+        "p": 18.25,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798138256,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184538",
-      "produto": "Microscópio digital infantil portátil 1200x com ecrã HD de 2,4\" e kit STEM",
-      "promo": 33.74,
-      "market": 47.77,
-      "disc": 29,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O desconto anunciado de 29% posiciona o artigo a 33,74€ face ao preço anterior de 47,77€, mas a falta de referências comerciais externas independentes impede a…",
-      "url": "https://www.amazon.es/dp/B0FKGNX98P"
-    },
     {
       "ts": 1798138616,
       "channel": "Dezcontos.pt",
@@ -23477,6 +23496,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A publicação e o URL fornecidos apontam apenas para uma página agregadora de resultados gerais (top vendas) sem especificar um produto único, impossibilitando…",
       "url": "https://www.dezcontos.pt/promocoes/top-vendas#resultados"
+    },
+    {
+      "ts": 1798144282,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184556",
+      "produto": "Blocos de construção magnéticos estilo pixel, Pack 100 peças",
+      "promo": 18.25,
+      "market": 25.99,
+      "disc": 30,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Apenas 1 retalhista independente válido encontrado (festanahora.pt), insuficiente para validar o desconto sem histórico de preço Amazon (regra 3). O desconto r…",
+      "url": "https://www.amazon.es/dp/B0FF27RPDR"
     }
   ],
   "stage1_usage": {
@@ -23756,7 +23788,8 @@
       1798140089.724554,
       1798140104.7744062,
       1798140349.7619295,
-      1798143064.7782917
+      1798143064.7782917,
+      1798144279.2058535
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -23880,8 +23913,8 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 183,
-        "evaluated": 91,
+        "seen": 184,
+        "evaluated": 92,
         "published": 23,
         "super_published": 8
       }
@@ -24104,14 +24137,14 @@
       }
     },
     "2026-12-24": {
-      "e1_candidates": 147,
-      "e2_audited": 147,
+      "e1_candidates": 148,
+      "e2_audited": 148,
       "e2_approved": 86,
-      "e2_rejected": 61,
-      "e2_batches": 91,
+      "e2_rejected": 62,
+      "e2_batches": 92,
       "e2_batches_vision": 40,
       "rej_low_disc": 93,
-      "rej_no_sources": 113,
+      "rej_no_sources": 114,
       "rej_low_qual": 2,
       "rej_dup": 119,
       "rej_local": 21,
