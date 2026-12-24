@@ -1406,3 +1406,86 @@
 09:01:16 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Conjunto de 4 facas de cozinha CUPERINOX (chef 20cm, santoku 18cm, universal 13cm, descascador 9cm) — O desconto anunciado é de apenas 17% face ao preço anterior da Amazon e não existem preços suficientes em retalhistas independentes na evidência para validar uma poupança relevante.
 09:01:17 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 09:01:17 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 09:05:37 WET (#51551744613) =====
+09:05:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:05:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291063 (ASIN=B079997SNV, modelo=gemini-3.5-flash-lite)...
+09:05:43 | INFO | Pesquisa web [tinysearch] 'Nature Valley Protein Barritas de cereais de amendoim e chocolate preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [47 hoje, 9678 mês]
+09:05:45 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Nature Valley Protein Barritas de amendoim e chocolate 4 x 40 g — O preço promocional de 3,14 € na Amazon.es apresenta um desconto de 23% face ao valor praticado no retalho nacional (4,09 € no Continente), ficando ligeiramente abaixo do limiar de 35% necessário para ser considerado imperdível.
+09:05:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291064 (ASIN=B0CZS5CQZZ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:05:53 | INFO | Pesquisa web [tinysearch] 'adidas Essentials Linear Saco de desporto compacto unissexo preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [48 hoje, 9679 mês]
+09:06:02 | INFO | Justificação reconciliada em Python (desconto no texto (50%) difere do cabeçalho (36%)): adidas Essentials Linear Saco de desporto compacto unissexo
+09:06:02 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (16.25 EUR vs mediana 25.41 EUR, -36%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:06:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291065 (ASIN=B0FH2MQ5QQ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:06:11 | INFO | TinyFetch: 1/3 URL(s) lidos -> 1 preço(s) extraído(s) [23/900 hoje, 4343 mês]
+09:06:11 | INFO | Pesquisa web [tinysearch] 'Lee Vestido curto de verão de corte descontraído para mulher preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [49 hoje, 9680 mês]
+09:06:17 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (23.16 EUR vs mediana 65.95 EUR, -65%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:06:18 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:06:18 | INFO | [PortugalGeek] A avaliar portugalgeek/306722 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:06:20 | INFO | Pesquisa web [tinysearch] 'Calvin Klein Ck26508s óculos mulher preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [50 hoje, 9681 mês]
+09:06:27 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (60.07 EUR vs mediana 112.5 EUR, -47%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:06:27 | INFO | [PortugalGeek] A avaliar portugalgeek/306723 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:06:30 | INFO | Pesquisa web [tinysearch] 'Calvin Klein Jeans Ckj26201s óculos mulher pacote de 1 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [51 hoje, 9682 mês]
+09:06:39 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (31.25 EUR vs mediana 96.0 EUR, -67%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:06:39 | INFO | [PortugalGeek] A avaliar portugalgeek/306724 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+09:06:43 | INFO | Pesquisa web [tinysearch] 'Fossil Harwell Shoulder Bag preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [52 hoje, 9683 mês]
+09:06:52 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (101.65 EUR vs mediana 161.5 EUR, -37%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:06:52 | INFO | [PortugalGeek] A avaliar portugalgeek/306725 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+09:06:54 | INFO | Pesquisa web [tinysearch] 'Nākd Blueberry Muffin Barrinhas Raw de frutas e frutos secos preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [53 hoje, 9684 mês]
+09:07:02 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): Nākd Blueberry Muffin Barrinhas Raw de frutas e frutos secos (Pack 18 x 35g) — O preço promocional de 11,37€ está ligeiramente acima de outras lojas online encontradas e o desconto real face à mediana de mercado não atinge os critérios exigidos para ser considerado imperdível.
+09:07:02 | INFO | [PortugalGeek] A avaliar portugalgeek/306726 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:07:09 | INFO | Pesquisa web [tinysearch] 'Mr Wonderful Livro para colorir marcadores de cores autocolantes Add preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [54 hoje, 9685 mês]
+09:07:19 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (8.84 EUR vs mediana 14.95 EUR, -41%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:07:19 | INFO | [PortugalGeek] A avaliar portugalgeek/306727 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:07:29 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [26/900 hoje, 4346 mês]
+09:07:29 | INFO | Pesquisa web [tinysearch] 'New English Teas Harry Potter Ravenclaw Crest Tea Caddy com preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [55 hoje, 9686 mês]
+09:07:34 | INFO | Pesquisa web [tinysearch] 'New English Teas Harry Potter Ravenclaw Crest Tea preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [56 hoje, 9687 mês]
+09:07:41 | WARNING | API Gemini indisponível (503 em 0.8s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+09:07:52 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (7.38 EUR vs mediana 10.05 EUR, -27%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+09:07:52 | INFO | [PortugalGeek] A avaliar portugalgeek/306728 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+09:08:21 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+09:08:21 | INFO | Pesquisa web [tinysearch] 'adidas Squadra25 Training Jacket camisola homem embalagem de 1 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [57 hoje, 9688 mês]
+09:08:21 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:08:21 | INFO | Pesquisa web [exa] 'adidas Squadra25 Training Jacket camisola homem embalagem de 1 preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [9/45 hoje, 683 mês]
+09:08:29 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (22.31 EUR vs mediana 44.95 EUR, -50%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:08:30 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:08:30 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184401 (ASIN=B0GBWTN3LJ, modelo=gemini-3.5-flash-lite)...
+09:08:36 | INFO | Pesquisa web [tinysearch] 'Aparador de barba King C Gillette Pro Max sem fios preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [58 hoje, 9689 mês]
+09:08:44 | WARNING | API Gemini indisponível (503 em 2.1s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+09:08:56 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (40.42 EUR vs mediana 57.0 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:08:56 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DSG1NYJJ): descontosAinanas/184402
+09:08:57 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0D63CH5WH): descontosAinanas/184403
+09:08:58 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:08:58 | INFO | [Chollometro] A avaliar chollometro/91081 (ASIN=B0D4Z8NBBL, modelo=gemini-3.5-flash-lite)...
+09:09:07 | INFO | Pesquisa web [tinysearch] 'ELEGOO Filamento PETG Rápido 1.75 4KG Negro preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [59 hoje, 9690 mês]
+09:09:15 | INFO | [Chollometro] Candidato aprovado no crivo Python (35.99 EUR vs mediana 66.4 EUR, -46%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+09:09:16 | INFO | Pesquisa reviews [tinysearch] 'adidas Essentials Linear Saco de desporto compacto unissexo review pros cons problemas' -> 9 resultado(s) [60 hoje, 9691 mês]
+09:09:19 | INFO | Pesquisa reviews [tinysearch] 'Lee Vestido curto de verão de corte descontraído review pros cons problemas' -> 9 resultado(s) [61 hoje, 9692 mês]
+09:09:22 | INFO | Pesquisa reviews [tinysearch] 'Calvin Klein Ck26508s óculos mulher review pros cons problemas' -> 10 resultado(s) [62 hoje, 9693 mês]
+09:09:22 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:09:25 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+09:09:25 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:09:33 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (3 lojas indep., -36%): adidas Essentials Linear Saco de desporto compacto (Tamanho S) unissexo
+09:09:34 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (1/16 hoje)): adidas Essentials Linear Saco de desporto compacto (Tamanho S) unissexo (-36% / 9.16 EUR)
+09:09:34 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Lee Vestido curto de verão de corte descontraído para mulher (Tamanho S) — As fontes externas encontradas referem-se a um vestido comprido (Zalando) ou a páginas genéricas de categoria (About You), não havendo retalhistas independentes nem histórico Amazon verificado para este modelo.
+09:09:37 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (1/16 hoje)): Calvin Klein CK26508S Óculos de sol para mulher (1 unidade) (-47% / 52.43 EUR)
+09:09:39 | INFO | Pesquisa reviews [tinysearch] 'Calvin Klein Jeans Óculos de Sol Ckj26201s review pros cons problemas' -> 10 resultado(s) [63 hoje, 9694 mês]
+09:09:42 | INFO | Pesquisa reviews [tinysearch] 'Mr. Wonderful, Livro para colorir + marcadores de review pros cons problemas' -> 9 resultado(s) [64 hoje, 9695 mês]
+09:09:45 | INFO | Pesquisa reviews [tinysearch] 'New English Teas Harry Potter Ravenclaw Crest Tea review pros cons problemas' -> 10 resultado(s) [65 hoje, 9696 mês]
+09:09:45 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:10:03 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (2/16 hoje)): Calvin Klein Jeans Óculos de Sol CKJ26201S (1 unidade) (-67% / 64.75 EUR)
+09:10:06 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (2/16 hoje)): Mr. Wonderful Livro para colorir + marcadores de cores + autocolantes - Add some colour to life (1 unidade) (-41% / 6.11 EUR)
+09:10:06 | INFO | [PortugalGeek] Contradição recuperada na 2.ª auditoria (2 lojas indep., -44%): New English Teas Harry Potter Ravenclaw Crest Tea Caddy (40 saquinhos)
+09:10:08 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (2/16 hoje)): New English Teas Harry Potter Ravenclaw Crest Tea Caddy (40 saquinhos) (-44% / 5.91 EUR)
+09:10:12 | INFO | Pesquisa reviews [tinysearch] 'adidas Squadra25 Training Jacket review pros cons problemas' -> 3 resultado(s) [66 hoje, 9697 mês]
+09:10:15 | INFO | Pesquisa reviews [tinysearch] 'Aparador de barba King C. Gillette Pro Max review pros cons problemas' -> 10 resultado(s) [67 hoje, 9698 mês]
+09:10:17 | INFO | Pesquisa reviews [tinysearch] 'Elegoo Filamento PETG Rápido 1.75 review pros cons problemas' -> 10 resultado(s) [68 hoje, 9699 mês]
+09:10:17 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:10:27 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (31%)): adidas Squadra25 Training Jacket (1 unidade)
+09:10:27 | INFO | [PortugalGeek] Rejeitado na 2.ª auditoria (alta): adidas Squadra25 Training Jacket (1 unidade) — A 22.31 € face à mediana de mercado de 32.42 € em 4 referências validadas (22.50 € – 35.99 €), garantindo 31% de desconto real (poupança de 10.11 €).
+09:10:27 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (29%)): Aparador de barba King C. Gillette Pro Max sem fios
+09:10:27 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Aparador de barba King C. Gillette Pro Max sem fios — A 40.42 € face à mediana de mercado de 57.00 € em 2 referências validadas (52.79 € – 61.22 €), garantindo 29% de desconto real (poupança de 16.58 €).
+09:10:31 | INFO | [Chollometro] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (3/16 hoje)): Elegoo Filamento PETG Rápido 1.75mm 4KG Negro (4x 1kg) (-46% / 30.41 EUR)
+09:10:34 | INFO | Pesquisa reviews [tinysearch] 'Fossil Harwell Shoulder Bag review pros cons problemas' -> 10 resultado(s) [69 hoje, 9700 mês]
+09:10:34 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:10:44 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (4/16 hoje)): Fossil Harwell Leather Crescent Shoulder Bag (1 unidade) (-46% / 85.35 EUR)
