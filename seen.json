@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306524",
-    "portugalgeek/306525",
     "portugalgeek/306526",
     "portugalgeek/306527",
     "portugalgeek/306528",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/291211",
     "descontosAinanas/184498",
     "descontosAinanas/184499",
-    "chollometro/91093"
+    "chollometro/91093",
+    "descontosAinanas/184500",
+    "descontosAinanas/184501"
   ],
   "alerted_items": {
     "asin:B07DNZCTQH": {
@@ -2398,14 +2398,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0DGLRM74G": {
-      "ts": 1798037488,
-      "price": 12.14
-    },
-    "asin:B0D5DJWB7P": {
-      "ts": 1798037505,
-      "price": 39.5
-    },
     "asin:B0DGWVC2X4": {
       "ts": 1798037762,
       "price": 71.14
@@ -3985,45 +3977,13 @@
     "asin:B0DBJ2Z4K4": {
       "ts": 1798123592,
       "price": 39.89
+    },
+    "asin:B08G9B1JQ3": {
+      "ts": 1798124151,
+      "price": 131.54
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "dreamworks",
-        "dragons",
-        "desdentao",
-        "luxo",
-        "figura",
-        "acao",
-        "articulada",
-        "efeitos",
-        "sonoros",
-        "plasma"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 12.14,
-      "ts": 1798037488.767932,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290948"
-    },
-    {
-      "tokens": [
-        "clarks",
-        "craft",
-        "speed",
-        "sapatilhas",
-        "casuais",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 39.5,
-      "ts": 1798037505.5717683,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/290949"
-    },
     {
       "tokens": [
         "facelle",
@@ -11267,6 +11227,25 @@
       "ts": 1798123592.0904746,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184499"
+    },
+    {
+      "tokens": [
+        "aparelho",
+        "facial",
+        "microcorrentes",
+        "foreo",
+        "bear",
+        "pulsacao",
+        "sonic",
+        "intensidades",
+        "sistema"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 131.54,
+      "ts": 1798124151.3387372,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184501"
     }
   ],
   "pending_verify": {},
@@ -11341,7 +11320,8 @@
       1798122442.3703923,
       1798122715.4682777,
       1798122972.623984,
-      1798123282.543
+      1798123282.543,
+      1798124153.7761648
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -13346,7 +13326,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 386
+      "2026-12-24": 388
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13392,7 +13372,7 @@
       "2026-12-21": 392,
       "2026-12-22": 436,
       "2026-12-23": 299,
-      "2026-12-24": 195
+      "2026-12-24": 198
     },
     "vinted": {
       "2026-12-13": 6,
@@ -24129,24 +24109,18 @@
         "p": 39.89,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B08G9B1JQ3": [
+      {
+        "ts": 1798124151,
+        "p": 131.54,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798121547,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291196",
-      "produto": "Geox D Annytah D Sabrinas para mulher (1 par)",
-      "promo": 43.3,
-      "market": 62.7,
-      "disc": 31,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço de 43.30 EUR representa um desconto real de 41% face à mediana de mercado (72.91 EUR), cumprindo o critério de desconto >= 35%. [Bloqueado Python (2.ª…",
-      "url": "https://www.amazon.es/dp/B07LFV93TX"
-    },
     {
       "ts": 1798121547,
       "channel": "Dezcontos.pt",
@@ -24328,6 +24302,19 @@
       "stage": "2.ª auditoria",
       "reason": "Não existem preços de mercado independentes para calcular desconto real; a referência de 50,77 EUR é PVPR não verificado e não pode ser usada como preço habitu…",
       "url": "https://www.amazon.es/dp/B07WV2ZRTN"
+    },
+    {
+      "ts": 1798124155,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184501",
+      "produto": "FOREO BEAR Aparelho facial de microcorrentes (1 unidade)",
+      "promo": 131.54,
+      "market": 184.0,
+      "disc": 29,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes suficientes (apenas 1 loja válida para o modelo exato 'BEAR', exigem-se >=2) e desconto real de 28.5% abaixo do lim…",
+      "url": "https://www.amazon.es/dp/B08G9B1JQ3"
     }
   ],
   "stage1_usage": {
@@ -24546,7 +24533,8 @@
       1798123262.9865582,
       1798123278.672117,
       1798123548.9128752,
-      1798123592.0904346
+      1798123592.0904346,
+      1798124151.3386934
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -24670,8 +24658,8 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 127,
-        "evaluated": 60,
+        "seen": 129,
+        "evaluated": 61,
         "published": 16,
         "super_published": 6
       }
@@ -24894,16 +24882,16 @@
       }
     },
     "2026-12-24": {
-      "e1_candidates": 117,
-      "e2_audited": 117,
+      "e1_candidates": 118,
+      "e2_audited": 118,
       "e2_approved": 71,
-      "e2_rejected": 46,
-      "e2_batches": 71,
+      "e2_rejected": 47,
+      "e2_batches": 72,
       "e2_batches_vision": 40,
       "rej_low_disc": 79,
-      "rej_no_sources": 81,
+      "rej_no_sources": 82,
       "rej_low_qual": 1,
-      "rej_dup": 90,
+      "rej_dup": 91,
       "rej_local": 14,
       "amz_eu_checked": 22,
       "amz_eu_cheaper": 1,
