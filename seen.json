@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290316",
-    "bilbiamtengarsada/290317",
-    "bilbiamtengarsada/290318",
     "descontosAinanas/183802",
     "descontosAinanas/183803",
     "chollometro/90977",
@@ -2005,13 +2002,12 @@
     "descontosAinanas/184577",
     "descontosAinanas/184578",
     "descontosAinanas/184579",
-    "descontosAinanas/184580"
+    "descontosAinanas/184580",
+    "descontosAinanas/184581",
+    "descontosAinanas/184582",
+    "descontosAinanas/184583"
   ],
   "alerted_items": {
-    "asin:B08LLX3CK2": {
-      "ts": 1798064464,
-      "price": 4.84
-    },
     "asin:B0GGKDNNSY": {
       "ts": 1798068098,
       "price": 32.52
@@ -3760,6 +3756,14 @@
     "asin:B0F9GCLBRB": {
       "ts": 1798150894,
       "price": 7.0
+    },
+    "asin:B0FHPS5LXC": {
+      "ts": 1798151154,
+      "price": 111.8
+    },
+    "asin:B00DWSLD76": {
+      "ts": 1798151172,
+      "price": 53.01
     }
   },
   "evaluated_fingerprints": [
@@ -10193,6 +10197,43 @@
       "ts": 1798150894.978738,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184580"
+    },
+    {
+      "tokens": [
+        "cafeteira",
+        "espresso",
+        "portatil",
+        "cera",
+        "autocalentavel",
+        "pressao",
+        "20",
+        "bares",
+        "bateria",
+        "13",
+        "500mah"
+      ],
+      "codes": [
+        "500mah"
+      ],
+      "strong_codes": [],
+      "price": 111.8,
+      "ts": 1798151154.714942,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184581"
+    },
+    {
+      "tokens": [
+        "sapatilhas",
+        "geox",
+        "snake",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 53.01,
+      "ts": 1798151172.280974,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184582"
     }
   ],
   "pending_verify": {},
@@ -10339,27 +10380,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "milka",
-        "mmmax",
-        "choco",
-        "swing",
-        "tableta",
-        "2x300g"
-      ],
-      "codes": [
-        "2x300g"
-      ],
-      "strong_codes": [
-        "2x300g"
-      ],
-      "price": 4.84,
-      "ts": 1798064464.4719646,
-      "channel": "Chollometro",
-      "post_id": "chollometro/91074",
-      "produto": "Milka MMMAX Choco Swing Tableta 2x300g"
-    },
     {
       "tokens": [
         "jack",
@@ -12168,7 +12188,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 516
+      "2026-12-24": 518
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12200,7 +12220,7 @@
       "2026-12-21": 131,
       "2026-12-22": 123,
       "2026-12-23": 80,
-      "2026-12-24": 54
+      "2026-12-24": 55
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -12214,7 +12234,7 @@
       "2026-12-21": 392,
       "2026-12-22": 436,
       "2026-12-23": 299,
-      "2026-12-24": 255
+      "2026-12-24": 257
     },
     "vinted": {
       "2026-12-13": 6,
@@ -12227,25 +12247,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0CJ3BNRTG": [
-      {
-        "ts": 1797602515,
-        "p": 8.71,
-        "ch": "Descontos AINANAS"
-      },
-      {
-        "ts": 1797808253,
-        "p": 8.71,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0CH3RJWH2": [
-      {
-        "ts": 1797808265,
-        "p": 24.29,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0H9R4K6BF": [
       {
         "ts": 1797808358,
@@ -22985,37 +22986,25 @@
         "p": 7.0,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FHPS5LXC": [
+      {
+        "ts": 1798151154,
+        "p": 111.8,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B00DWSLD76": [
+      {
+        "ts": 1798151172,
+        "p": 53.01,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798145453,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184558",
-      "produto": "Cadeira de campismo InnovaGoods 3 em 1 Folstul",
-      "promo": 28.56,
-      "market": 39.9,
-      "disc": 28,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 28,56€ na Amazon.es apresenta um desconto real de 28% face ao valor praticado no site oficial da marca (39,90€). [Bloqueado Python: apen…",
-      "url": "https://www.amazon.es/dp/B0C5RRLVYV"
-    },
-    {
-      "ts": 1798146653,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184559",
-      "produto": "Rádio Despertador Philips TAR3306 (1 unidade)",
-      "promo": 25.18,
-      "market": 32.59,
-      "disc": 23,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 25,18€ apresenta um desconto real de 35% face ao valor de mercado verificado em retalhistas nacionais, sendo uma excelente oportunidade.…",
-      "url": "https://www.amazon.es/dp/B0F3XK99Q8"
-    },
     {
       "ts": 1798146693,
       "channel": "Descontos AINANAS",
@@ -23184,6 +23173,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 7,00€ (com Subscreva e Poupe) é ligeiramente superior à mediana praticada por retalhistas independentes (6,95€), pelo que a oferta não a…",
       "url": "https://www.amazon.es/dp/B0F9GCLBRB"
+    },
+    {
+      "ts": 1798151154,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184581",
+      "produto": "Cafeteira espresso portátil CERA+ autocalentável 20 bar",
+      "promo": 111.8,
+      "market": 152.47,
+      "disc": 27,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 27% face ao preço anterior na Amazon, mas não existem fontes de retalhistas independentes suficientes na evidência web para v…",
+      "url": "https://www.amazon.es/dp/B0FHPS5LXC"
+    },
+    {
+      "ts": 1798151172,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184582",
+      "produto": "Sapatilhas Geox Snake K para homem, 1 par",
+      "promo": 53.01,
+      "market": 56.0,
+      "disc": 5,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 53,01€ é bastante competitivo face aos habituais 111,72€ indicados e alinhado com os valores praticados no outlet oficial da marca para…",
+      "url": "https://www.amazon.es/dp/B00DWSLD76"
     }
   ],
   "stage1_usage": {
@@ -23481,7 +23496,9 @@
       1798149396.8093047,
       1798150255.3503814,
       1798150876.9571655,
-      1798150894.9786963
+      1798150894.9786963,
+      1798151154.7148964,
+      1798151172.280915
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -23491,7 +23508,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798150869,
+      "ts": 1798151146,
       "reason": "erro 432"
     }
   },
@@ -23605,8 +23622,8 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 208,
-        "evaluated": 109,
+        "seen": 211,
+        "evaluated": 111,
         "published": 24,
         "super_published": 9
       }
@@ -23836,9 +23853,9 @@
       "e2_batches": 95,
       "e2_batches_vision": 40,
       "rej_low_disc": 103,
-      "rej_no_sources": 120,
+      "rej_no_sources": 122,
       "rej_low_qual": 2,
-      "rej_dup": 126,
+      "rej_dup": 127,
       "rej_local": 22,
       "amz_eu_checked": 27,
       "amz_eu_cheaper": 1,
