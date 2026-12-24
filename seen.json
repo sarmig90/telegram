@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290301",
     "descontosAinanas/183792",
     "chollometro/90975",
     "bilbiamtengarsada/290302",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184555",
     "chollometro/91101",
     "chollometro/91102",
-    "chollometro/91103"
+    "chollometro/91103",
+    "bilbiamtengarsada/291242"
   ],
   "alerted_items": {
     "asin:B0GCDMXR4P": {
@@ -3821,6 +3821,9 @@
     "asin:B0CRHLQVNT": {
       "ts": 1798140349,
       "price": 7.97
+    },
+    "url:dezcontos.pt/promocoes/top-vendas": {
+      "ts": 1798143064
     }
   },
   "evaluated_fingerprints": [
@@ -10469,6 +10472,24 @@
       "ts": 1798140349.7619715,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184555"
+    },
+    {
+      "tokens": [
+        "feliz",
+        "natal",
+        "todos",
+        "aqui",
+        "ficam",
+        "os",
+        "melhores",
+        "hoje"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": null,
+      "ts": 1798143064.7783422,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291242"
     }
   ],
   "pending_verify": {},
@@ -12459,7 +12480,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 490
+      "2026-12-24": 491
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12491,7 +12512,7 @@
       "2026-12-21": 131,
       "2026-12-22": 123,
       "2026-12-23": 80,
-      "2026-12-24": 52
+      "2026-12-24": 54
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -23263,19 +23284,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1798138028,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184537",
-      "produto": "Garrafa térmica Quokka Solid 630 ml",
-      "promo": 12.19,
-      "market": 18.42,
-      "disc": 34,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto aparente de 34%, mas não existem preços de retalhistas independentes suficientes na evidência para validar o preço de mercado ha…",
-      "url": "https://www.amazon.es/dp/B0C6TN1YMD"
-    },
-    {
       "ts": 1798138256,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184538",
@@ -23456,6 +23464,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional de 7,97€ representa um desconto real de 33% face ao preço de mercado verificado de 11,99€ na atida.com. Embora o desconto seja ligeiramente…",
       "url": "https://www.amazon.es/dp/B0CRHLQVNT"
+    },
+    {
+      "ts": 1798143064,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291242",
+      "produto": "Lista genérica de promoções de Natal (Dezcontos.pt)",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A publicação e o URL fornecidos apontam apenas para uma página agregadora de resultados gerais (top vendas) sem especificar um produto único, impossibilitando…",
+      "url": "https://www.dezcontos.pt/promocoes/top-vendas#resultados"
     }
   ],
   "stage1_usage": {
@@ -23734,7 +23755,8 @@
       1798140074.0912755,
       1798140089.724554,
       1798140104.7744062,
-      1798140349.7619295
+      1798140349.7619295,
+      1798143064.7782917
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -23744,7 +23766,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798139769,
+      "ts": 1798143056,
       "reason": "erro 432"
     }
   },
@@ -23803,8 +23825,8 @@
         "super_published": 41
       },
       "2026-12-24": {
-        "seen": 188,
-        "evaluated": 164,
+        "seen": 189,
+        "evaluated": 165,
         "published": 53,
         "super_published": 24
       }
@@ -24089,7 +24111,7 @@
       "e2_batches": 91,
       "e2_batches_vision": 40,
       "rej_low_disc": 93,
-      "rej_no_sources": 112,
+      "rej_no_sources": 113,
       "rej_low_qual": 2,
       "rej_dup": 119,
       "rej_local": 21,
