@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290307",
-    "bilbiamtengarsada/290308",
     "bilbiamtengarsada/290309",
     "descontosAinanas/183799",
     "bilbiamtengarsada/290310",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184565",
     "descontosAinanas/184566",
     "descontosAinanas/184567",
-    "descontosAinanas/184568"
+    "descontosAinanas/184568",
+    "descontosAinanas/184569",
+    "descontosAinanas/184570"
   ],
   "alerted_items": {
     "asin:B0GCDMXR4P": {
@@ -3804,6 +3804,14 @@
     "asin:B0FDF4JRL1": {
       "ts": 1798147867,
       "price": 14.84
+    },
+    "asin:B0C815WY3Z": {
+      "ts": 1798148458,
+      "price": 30.49
+    },
+    "asin:B0GX5RG6Q6": {
+      "ts": 1798148471,
+      "price": 8.39
     }
   },
   "evaluated_fingerprints": [
@@ -10392,6 +10400,47 @@
       "ts": 1798147867.9108453,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184568"
+    },
+    {
+      "tokens": [
+        "aparador",
+        "maquina",
+        "barbear",
+        "philips",
+        "oneblade",
+        "360",
+        "laminas",
+        "pente",
+        "ajustavel"
+      ],
+      "codes": [
+        "360"
+      ],
+      "strong_codes": [],
+      "price": 30.49,
+      "ts": 1798148458.444742,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184569"
+    },
+    {
+      "tokens": [
+        "pack",
+        "10",
+        "ganchos",
+        "adesivos",
+        "parede",
+        "latoxcaa",
+        "removiveis",
+        "reutilizaveis",
+        "impermeaveis",
+        "resistentes"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 8.39,
+      "ts": 1798148471.482717,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184570"
     }
   ],
   "pending_verify": {},
@@ -12404,7 +12453,7 @@
       "2026-12-21": 799,
       "2026-12-22": 761,
       "2026-12-23": 534,
-      "2026-12-24": 503
+      "2026-12-24": 505
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12450,7 +12499,7 @@
       "2026-12-21": 392,
       "2026-12-22": 436,
       "2026-12-23": 299,
-      "2026-12-24": 241
+      "2026-12-24": 243
     },
     "vinted": {
       "2026-12-13": 6,
@@ -18892,6 +18941,11 @@
         "ts": 1797984356,
         "p": 30.49,
         "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1798148458,
+        "p": 30.49,
+        "ch": "Descontos AINANAS"
       }
     ],
     "asin:B0F543VFWF": [
@@ -23202,37 +23256,18 @@
         "p": 14.84,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0GX5RG6Q6": [
+      {
+        "ts": 1798148471,
+        "p": 8.39,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798139413,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184546",
-      "produto": "Severin Crepeira XXL 38cm 1500W",
-      "promo": 49.5,
-      "market": 81.31,
-      "disc": 39,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado de 39%, não existem pelo menos duas fontes independentes válidas na evidência de pesquisa para confirmar o preço de mercado.",
-      "url": "https://www.amazon.es/dp/B08R9WD5V3"
-    },
-    {
-      "ts": 1798139435,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184547",
-      "produto": "Playmobil Special Plus Fada com Andas (Ref. 70599), 1 unidade",
-      "promo": 4.07,
-      "market": 4.98,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 4,07€ é ligeiramente inferior à mediana de mercado (cerca de 4,98€), representando um desconto real de 18% que não atinge o limiar para…",
-      "url": "https://www.amazon.es/dp/B08KTNCS5S"
-    },
     {
       "ts": 1798139786,
       "channel": "Descontos AINANAS",
@@ -23401,6 +23436,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A T-shirt Tommy Jeans Essential Logo apresenta um preço promocional de 14,84€, refletindo um desconto real de 54% face ao valor de mercado de referência de 32,…",
       "url": "https://www.amazon.es/dp/B0FDF4JRL1"
+    },
+    {
+      "ts": 1798148458,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184569",
+      "produto": "Philips OneBlade 360 com 2 lâminas e pente ajustável",
+      "promo": 30.49,
+      "market": 36.99,
+      "disc": 18,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 30,49€ bate os valores praticados no mercado nacional, representando um bom desconto face aos habituais 35€ a 37€ nas lojas de referênci…",
+      "url": "https://www.amazon.es/dp/B0C815WY3Z"
+    },
+    {
+      "ts": 1798148471,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184570",
+      "produto": "Latoxcaa, Pack de 10 ganchos adesivos de parede",
+      "promo": 8.39,
+      "market": 13.2,
+      "disc": 36,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Trata-se de um produto de marca genérica/desconhecida sem o mínimo de duas fontes independentes de retalho verificadas na evidência, pelo que o nível de confia…",
+      "url": "https://www.amazon.es/dp/B0GX5RG6Q6"
     }
   ],
   "stage1_usage": {
@@ -23688,7 +23749,9 @@
       1798146681.9019573,
       1798146693.839852,
       1798146915.0696034,
-      1798147867.9108093
+      1798147867.9108093,
+      1798148458.444705,
+      1798148471.4826734
     ],
     "gemini-3.1-flash-lite": [
       1798103758.7010798
@@ -23812,8 +23875,8 @@
         "super_published": 10
       },
       "2026-12-24": {
-        "seen": 196,
-        "evaluated": 99,
+        "seen": 198,
+        "evaluated": 101,
         "published": 24,
         "super_published": 9
       }
@@ -24042,8 +24105,8 @@
       "e2_rejected": 63,
       "e2_batches": 94,
       "e2_batches_vision": 40,
-      "rej_low_disc": 96,
-      "rej_no_sources": 117,
+      "rej_low_disc": 97,
+      "rej_no_sources": 118,
       "rej_low_qual": 2,
       "rej_dup": 124,
       "rej_local": 21,
