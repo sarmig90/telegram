@@ -2366,3 +2366,35 @@
 11:21:40 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Fisher-Price Imaginext Disney Pixar Toy Story Camião do Lixo com 4 Figuras (JLC41) — O preço promocional de 21,34€ fica abaixo da mediana dos retalhistas encontrados, representando um desconto real de 39% face ao preço praticado no mercado nacional. [Bloqueado Python: mediana real 29.09 EUR -> -27%]
 11:21:41 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:21:41 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-24 11:24:43 WET (#51574833173) =====
+11:24:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:24:44 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291127 (ASIN=B0CG95R8VN, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:24:48 | INFO | Pesquisa web [tinysearch] 'Inscraft Kit de croché com 62 novelos de fio acrílico preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [223 hoje, 9854 mês]
+11:24:51 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.65 EUR vs mediana 31.93 EUR, -64%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:24:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291128 (ASIN=B0F48TL29D, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:25:03 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [94/900 hoje, 4414 mês]
+11:25:03 | INFO | Pesquisa web [tinysearch] 'Lisciani Moon Academy Kit para criar batons mágicos a partir preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [224 hoje, 9855 mês]
+11:25:03 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+11:25:03 | INFO | Pesquisa web [exa] 'Lisciani Moon Academy Kit para criar batons mágicos a partir preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [39/45 hoje, 713 mês]
+11:25:11 | INFO | Justificação reconciliada em Python (desconto no texto (74%) difere do cabeçalho (57%)): Lisciani Moon Academy Kit para criar batons mágicos (1 unid…
+11:25:11 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.08 EUR vs mediana 11.85 EUR, -57%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:25:12 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:25:12 | INFO | [PortugalGeek] Sem novas publicações.
+11:25:12 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:25:13 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0G594B19V): descontosAinanas/184438
+11:25:13 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184439 (ASIN=B0FPFLJ4NX, modelo=gemini-3.5-flash-lite)...
+11:25:17 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://pt.shein.com/Kids-Sea-Animal-Figure-Toys-c-8455.html -> https://pt.shein.com/risk/challenge?captcha_type=909&redirection=https%3A%2F%2Fpt.shein.com%2FKids-Sea-Animal-Figure-Toys-c-8455.html&risk-id=E4981908142670043521
+11:25:17 | INFO | Pesquisa web [tinysearch] 'Figuras de animais marinhos HYAKIDS pack de 12 peças com preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [225 hoje, 9856 mês]
+11:25:21 | INFO | Pesquisa web [tinysearch] 'Figuras de animais marinhos HYAKIDS preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [226 hoje, 9857 mês]
+11:25:29 | WARNING | API Gemini indisponível (503 em 2.1s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+11:25:38 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): HYAKIDS Figuras de animais marinhos, pack de 12 peças com concha — Apesar de o desconto anunciado ser de 30%, a oferta carece de histórico de preços verificável ou de um número suficiente de retalhistas independentes comparáveis na evidência para validar o preço de mercado com rigor.
+11:25:39 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:25:39 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91087
+11:25:41 | INFO | Pesquisa reviews [tinysearch] 'Inscraft Kit de croché com 62 novelos de review pros cons problemas' -> 10 resultado(s) [227 hoje, 9858 mês]
+11:25:43 | INFO | Pesquisa reviews [tinysearch] 'Lisciani Moon Academy Kit para criar batons mágicos review pros cons problemas' -> 10 resultado(s) [228 hoje, 9859 mês]
+11:25:43 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:25:43 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:26:03 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Inscraft Kit de croché com 62 novelos de fio acrílico (1984 m, roxo) — Não existem preços de retalhistas independentes nem histórico Amazon na evidência para validar o preço habitual real deste kit (o valor de 31,93 € na imagem é apenas um PVPR riscado).
+11:26:03 | INFO | Justificação reconciliada em Python (desconto no texto (77%) difere do cabeçalho (57%)): Lisciani Moon Academy Kit para criar batons mágicos (1 unid…
+11:26:05 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (16/16 hoje)): Lisciani Moon Academy Kit para criar batons mágicos (1 unidade) (-57% / 6.77 EUR)
