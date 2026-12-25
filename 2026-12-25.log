@@ -2933,3 +2933,30 @@
 14:35:35 | INFO | [Descontos AINANAS] Sem novas publicações.
 14:35:35 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:35:35 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 14:40:44 WET (#51801220701) =====
+14:40:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:40:44 | INFO | [Dezcontos.pt] Sem novas publicações.
+14:40:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:40:45 | INFO | [PortugalGeek] Sem novas publicações.
+14:40:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:40:46 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0G4XQ1RQ9): descontosAinanas/184699
+14:40:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184700 (ASIN=B0BTJ9SYDH, modelo=gemini-3.5-flash-lite)...
+14:40:54 | INFO | Pesquisa web [tinysearch] 'Figura solar Minecraft Steve colecionável e oficialmente licenciada que se preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [224 hoje, 10378 mês]
+14:40:57 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (6.09 EUR vs mediana 7.95 EUR, -23%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:40:57 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184701 (ASIN=B0FLWW5SW8, modelo=gemini-3.5-flash-lite)...
+14:41:01 | INFO | Pesquisa web [tinysearch] 'Set de manicure infantil WOW Generation com unhas perfumadas e preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [225 hoje, 10379 mês]
+14:41:10 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Kids Licensing WOW Generation Set Manicure / Unhas Perfumadas WOW00017 — O desconto de cerca de 7% face ao retalhista Juguetilandia é marginal e existem opções mais baratas no mercado nacional (KuantoKusta), não justificando o estatuto de imperdível. [Bloqueado Python: mediana real 8.64 EUR -> +6%]
+14:41:10 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:41:10 | INFO | [Chollometro] Sem novas publicações.
+14:41:13 | INFO | Pesquisa reviews [tinysearch] 'Puckator, Figura Solar Steve Minecraft 12 cm review pros cons problemas' -> 10 resultado(s) [226 hoje, 10380 mês]
+14:41:13 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:41:13 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:41:13 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+14:41:14 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+14:41:14 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+14:41:14 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+14:41:14 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+14:41:14 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1191. The request's expected output tokens exceed the enforc…
+14:41:14 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+14:41:19 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Puckator Figura Solar Steve Minecraft 12 cm (1 unidade) — Preço promocional de 6,09 EUR fica 24% abaixo da mediana de 7,99 EUR em três retalhistas independentes, poupando 1,90 EUR; produto oficialmente licenciado com qualidade/preço razoável. [Bloqueado Python (2.ª auditoria): mediana real 7.99 EUR -> -24%]
