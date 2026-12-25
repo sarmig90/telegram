@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183808",
-    "bilbiamtengarsada/290342",
     "descontosAinanas/183809",
     "descontosAinanas/183810",
     "descontosAinanas/183811",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/291262",
     "bilbiamtengarsada/291263",
     "bilbiamtengarsada/291264",
-    "bilbiamtengarsada/291265"
+    "bilbiamtengarsada/291265",
+    "bilbiamtengarsada/291266",
+    "descontosAinanas/184591"
   ],
   "alerted_items": {
     "asin:B08X14J7VW": {
@@ -3760,6 +3760,10 @@
     "asin:B09GG7VD4N": {
       "ts": 1798161050,
       "price": 30.63
+    },
+    "asin:B0DJ14GRMW": {
+      "ts": 1798161360,
+      "price": 2.65
     }
   },
   "evaluated_fingerprints": [
@@ -10229,6 +10233,30 @@
       "ts": 1798161050.6298308,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291265"
+    },
+    {
+      "tokens": [
+        "l'oreal",
+        "paris",
+        "men",
+        "expert",
+        "hydra",
+        "hyaluronic",
+        "gel",
+        "duche",
+        "hidratante",
+        "homem",
+        "400",
+        "ml"
+      ],
+      "codes": [
+        "400"
+      ],
+      "strong_codes": [],
+      "price": 2.65,
+      "ts": 1798161360.6042533,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291266"
     }
   ],
   "pending_verify": {},
@@ -12100,7 +12128,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 39
+      "2026-12-25": 40
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -22911,24 +22939,18 @@
         "p": 6.86,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DJ14GRMW": [
+      {
+        "ts": 1798161360,
+        "p": 2.65,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798158364,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291250",
-      "produto": "KontrolFreek Precision Football Thumbsticks - Danny Aarons Edition (1 par)",
-      "promo": 13.39,
-      "market": 17.77,
-      "disc": 25,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o desconto face ao preço de mercado em Portugal seja significativo (41%), o preço de 13,39€ está apenas ligeiramente abaixo da média recente de 17,77€,…",
-      "url": "https://www.amazon.es/dp/B0H1MHRPV9"
-    },
     {
       "ts": 1798158663,
       "channel": "Dezcontos.pt",
@@ -23110,6 +23132,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional de 6,86€ representa um desconto real de 65% face à mediana de mercado independente (19,84€), sendo significativamente inferior ao preço hab…",
       "url": "https://www.amazon.es/dp/B078SXJ12T"
+    },
+    {
+      "ts": 1798161360,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291266",
+      "produto": "L'Oréal Paris Men Expert Hydra Hyaluronic Gel de duche 400 ml",
+      "promo": 2.65,
+      "market": 2.96,
+      "disc": 10,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "Embora o preço seja inferior à média de 90 dias apresentada, o desconto real face ao preço de mercado atual em Portugal é de apenas 11%, não atingindo o limiar…",
+      "url": "https://www.amazon.es/dp/B0DJ14GRMW"
     }
   ],
   "stage1_usage": {
@@ -23440,7 +23475,8 @@
       1798160507.6122417,
       1798160759.1158347,
       1798160801.735724,
-      1798161050.6297884
+      1798161050.6297884,
+      1798161360.6042063
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -23512,8 +23548,8 @@
         "super_published": 24
       },
       "2026-12-25": {
-        "seen": 22,
-        "evaluated": 21,
+        "seen": 23,
+        "evaluated": 22,
         "published": 5,
         "super_published": 4
       }
@@ -23573,7 +23609,7 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 2,
+        "seen": 3,
         "evaluated": 2
       }
     },
@@ -23848,10 +23884,10 @@
       "e2_approved": 5,
       "e2_rejected": 9,
       "e2_batches": 11,
-      "rej_low_disc": 11,
+      "rej_low_disc": 12,
       "rej_no_sources": 6,
       "rej_low_qual": 1,
-      "rej_dup": 1,
+      "rej_dup": 2,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
           "429": 1
