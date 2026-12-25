@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290353",
-    "descontosAinanas/183817",
-    "chollometro/90978",
     "bilbiamtengarsada/290354",
     "bilbiamtengarsada/290355",
     "descontosAinanas/183818",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/184601",
     "descontosAinanas/184602",
     "descontosAinanas/184603",
-    "descontosAinanas/184604"
+    "descontosAinanas/184604",
+    "descontosAinanas/184605",
+    "descontosAinanas/184606",
+    "chollometro/91106"
   ],
   "alerted_items": {
     "asin:B0BHXXWG27": {
@@ -3788,6 +3788,14 @@
     "asin:B0C3DLPGWP": {
       "ts": 1798186892,
       "price": 33.29
+    },
+    "asin:B09HCJK681": {
+      "ts": 1798187150,
+      "price": 4.83
+    },
+    "asin:B0F1D376LJ": {
+      "ts": 1798187163,
+      "price": 267.25
     }
   },
   "evaluated_fingerprints": [
@@ -10433,12 +10441,53 @@
       "ts": 1798186892.1855383,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184604"
+    },
+    {
+      "tokens": [
+        "garrafa",
+        "quid",
+        "ar",
+        "relevo",
+        "capacidade",
+        "1l",
+        "facil",
+        "limpar",
+        "adequada"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 4.83,
+      "ts": 1798187150.051451,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184605"
+    },
+    {
+      "tokens": [
+        "maquina",
+        "lavar",
+        "loica",
+        "candy",
+        "rapido",
+        "15",
+        "servicos",
+        "conta",
+        "wi-fi",
+        "programas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 267.25,
+      "ts": 1798187163.9258204,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184606"
     }
   ],
   "pending_verify": {},
   "verifier_usage": {
     "gemini-3.6-flash": [],
-    "gemini-4-hydrogen": [],
+    "gemini-4-hydrogen": [
+      1798187212.2375538
+    ],
     "gemini-3.5-flash-lite": [],
     "gemini-3-flash-preview": [],
     "gemini-3.8-flash": [],
@@ -12250,7 +12299,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 69
+      "2026-12-25": 72
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12312,20 +12361,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0G43YDLG7": [
-      {
-        "ts": 1797814884,
-        "p": 17.07,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B00BYHGKJI": [
-      {
-        "ts": 1797814915,
-        "p": 21.24,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0DCTM4HF5": [
       {
         "ts": 1797814962,
@@ -23075,37 +23110,25 @@
         "p": 33.29,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09HCJK681": [
+      {
+        "ts": 1798187150,
+        "p": 4.83,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0F1D376LJ": [
+      {
+        "ts": 1798187163,
+        "p": 267.25,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798161360,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291266",
-      "produto": "L'Oréal Paris Men Expert Hydra Hyaluronic Gel de duche 400 ml",
-      "promo": 2.65,
-      "market": 2.96,
-      "disc": 10,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o preço seja inferior à média de 90 dias apresentada, o desconto real face ao preço de mercado atual em Portugal é de apenas 11%, não atingindo o limiar…",
-      "url": "https://www.amazon.es/dp/B0DJ14GRMW"
-    },
-    {
-      "ts": 1798161658,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291267",
-      "produto": "Giotto Turbo Color, conjunto de 12 marcadores de ponta fina 2,8 mm",
-      "promo": 1.82,
-      "market": 1.9,
-      "disc": 4,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço de 1,82€ está alinhado com o valor de mercado praticado por retalhistas especializados, não representando um desconto significativo ou um mínimo histór…",
-      "url": "https://www.amazon.es/dp/B001ANZ60A"
-    },
     {
       "ts": 1798161982,
       "channel": "Dezcontos.pt",
@@ -23274,6 +23297,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 33,29€ na Amazon.es é o mais baixo encontrado no mercado para esta caçarola, superando o valor oficial da marca (36,60€). [Bloqueado Pyt…",
       "url": "https://www.amazon.es/dp/B0C3DLPGWP"
+    },
+    {
+      "ts": 1798187150,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184605",
+      "produto": "Quid Garrafa Ar com relevo 1L",
+      "promo": 4.83,
+      "market": 5.0,
+      "disc": 3,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do preço promocional de 4,83€ face ao valor anunciado de 10,06€, a evidência de pesquisa não apresenta pelo menos dois retalhistas independentes com pre…",
+      "url": "https://www.amazon.es/dp/B09HCJK681"
+    },
+    {
+      "ts": 1798187217,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184606",
+      "produto": "Máquina de lavar loiça Candy Rapidò 15 serviços branca (B0F1D376LJ)",
+      "promo": 267.25,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "A evidência de pesquisa apresenta apenas variantes diferentes (modelo encastrável, versão de 11 conjuntos e versão em inox), não existindo retalhistas independ…",
+      "url": "https://www.amazon.es/dp/B0F1D376LJ"
     }
   ],
   "stage1_usage": {
@@ -23281,7 +23330,9 @@
       1798185673.7719524,
       1798186266.4124908,
       1798186877.2055142,
-      1798186892.1854887
+      1798186892.1854887,
+      1798187150.0514126,
+      1798187163.925779
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23415,8 +23466,8 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 16,
-        "evaluated": 13,
+        "seen": 18,
+        "evaluated": 15,
         "published": 1
       }
     },
@@ -23470,6 +23521,9 @@
         "seen": 30,
         "evaluated": 4,
         "published": 1
+      },
+      "2026-12-25": {
+        "seen": 1
       }
     },
     "portugalgeek": {
@@ -23686,13 +23740,13 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 22,
-      "e2_audited": 22,
+      "e1_candidates": 23,
+      "e2_audited": 23,
       "e2_approved": 7,
-      "e2_rejected": 15,
-      "e2_batches": 19,
+      "e2_rejected": 16,
+      "e2_batches": 20,
       "rej_low_disc": 22,
-      "rej_no_sources": 10,
+      "rej_no_sources": 12,
       "rej_low_qual": 1,
       "rej_dup": 4,
       "amz_eu_checked": 1,
@@ -23702,8 +23756,13 @@
         },
         "gemini-3.5-flash-lite": {
           "429": 1
+        },
+        "gemini-helium": {
+          "5xx": 1
         }
-      }
+      },
+      "rej_local": 1,
+      "e2_batches_vision": 1
     }
   }
 }
