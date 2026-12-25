@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183814",
     "bilbiamtengarsada/290348",
     "bilbiamtengarsada/290349",
     "bilbiamtengarsada/290350",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184593",
     "descontosAinanas/184594",
     "descontosAinanas/184595",
-    "descontosAinanas/184596"
+    "descontosAinanas/184596",
+    "descontosAinanas/184597"
   ],
   "alerted_items": {
     "asin:B08X14J7VW": {
@@ -3788,6 +3788,10 @@
     "asin:B0CJ31BRRS": {
       "ts": 1798183275,
       "price": 32.34
+    },
+    "asin:B0F1XKH8LF": {
+      "ts": 1798184455,
+      "price": 52.81
     }
   },
   "evaluated_fingerprints": [
@@ -10392,6 +10396,27 @@
       "ts": 1798183275.336978,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184596"
+    },
+    {
+      "tokens": [
+        "sapatilhas",
+        "padel",
+        "adidas",
+        "courtquick",
+        "homem",
+        "amortecimento",
+        "cloudfoam",
+        "entressola",
+        "bounce",
+        "ajuste",
+        "classico"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 52.81,
+      "ts": 1798184455.7552612,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184597"
     }
   ],
   "pending_verify": {},
@@ -10454,7 +10479,8 @@
       1798162268.439756,
       1798164558.8539026,
       1798182723.7637157,
-      1798183277.5439608
+      1798183277.5439608,
+      1798184458.7414794
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -12290,7 +12316,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 59
+      "2026-12-25": 61
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23101,24 +23127,18 @@
         "p": 32.34,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0F1XKH8LF": [
+      {
+        "ts": 1798184455,
+        "p": 52.81,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798160198,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291260",
-      "produto": "Erborian Super BB Concealer 3 ml",
-      "promo": 7.6,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "A evidência de pesquisa apresenta apenas preços para a variante de 10 ml (24,49 € e 34,11 €), não permitindo normalizar para os 3 ml da oferta. Sem fontes inde…",
-      "url": "https://www.amazon.es/dp/B0DY84G45Z"
-    },
     {
       "ts": 1798160519,
       "channel": "Dezcontos.pt",
@@ -23300,6 +23320,19 @@
       "stage": "2.ª auditoria",
       "reason": "A 32.34 € face à mediana de mercado de 34.42 € em 2 referências validadas (26.34 € – 42.50 €), garantindo 6% de desconto real (poupança de 2.08 €).",
       "url": "https://www.amazon.es/dp/B0CJ31BRRS"
+    },
+    {
+      "ts": 1798184460,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184597",
+      "produto": "Sapatilhas de padel Adidas Courtquick para homem",
+      "promo": 52.81,
+      "market": 76.0,
+      "disc": 31,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 52,81€ é inferior ao preço mais baixo encontrado em retalhistas independentes (59,95€ na padelnuestro.com), representando uma poupança r…",
+      "url": "https://www.amazon.es/dp/B0F1XKH8LF"
     }
   ],
   "stage1_usage": {
@@ -23641,7 +23674,8 @@
       1798182691.99721,
       1798182717.266528,
       1798183259.9783525,
-      1798183275.3369298
+      1798183275.3369298,
+      1798184455.7552156
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -23774,8 +23808,8 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 8,
-        "evaluated": 7
+        "seen": 9,
+        "evaluated": 8
       }
     },
     "chollometro": {
@@ -24044,12 +24078,12 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 20,
-      "e2_audited": 20,
+      "e1_candidates": 21,
+      "e2_audited": 21,
       "e2_approved": 6,
-      "e2_rejected": 14,
-      "e2_batches": 17,
-      "rej_low_disc": 19,
+      "e2_rejected": 15,
+      "e2_batches": 18,
+      "rej_low_disc": 20,
       "rej_no_sources": 8,
       "rej_low_qual": 1,
       "rej_dup": 2,
