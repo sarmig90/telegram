@@ -131,3 +131,28 @@
 00:26:05 | INFO | [Descontos AINANAS] Sem novas publicações.
 00:26:05 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 00:26:05 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 00:30:58 WET (#51694390453) =====
+00:30:58 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:30:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291252 (ASIN=B08QW58N12, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:31:01 | INFO | Pesquisa web [tinysearch] 'Edgard Cooper Alimentação húmida para cachorros com pato e frango preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [13 hoje, 10167 mês]
+00:31:03 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Edgard & Cooper Alimentação húmida para cachorros, Pato e Frango, Pack 6x400g — O preço de 16,78€ representa um desconto real de 24% face ao preço de mercado em retalhistas especializados, situando-se abaixo da média recente de 20,06€. [Bloqueado Python: teto média 90d 20.06 EUR (lojas 22.14 EUR) -> -16%]
+00:31:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291253 (ASIN=B0BFVDGBG7, modelo=gemini-3.1-flash-lite)...
+00:31:09 | INFO | Pesquisa web [tinysearch] 'FV Hydrating Foundation Base líquida hidratante de acabamento natural vegan preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [14 hoje, 10168 mês]
+00:31:16 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): FV Hydrating Foundation, 30 ml — A marca FV não possui presença comercial em retalhistas independentes em Portugal, tratando-se de uma marca de distribuição direta/genérica. Por falta de comparabilidade de mercado, não é possível validar a veracidade do desconto ou a qualidade do produto.
+00:31:17 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:31:17 | INFO | [PortugalGeek] Sem novas publicações.
+00:31:17 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:31:17 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184589 (ASIN=B0FQ9ZXNYH, modelo=gemini-3.1-flash-lite)...
+00:31:23 | INFO | Pesquisa web [tinysearch] 'Pack de 12 velas LED recarregáveis Diealles Shine com comando preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [15 hoje, 10169 mês]
+00:31:30 | INFO | Justificação reconciliada em Python (desconto no texto (40%) difere do cabeçalho (42%)): Diealles Shine, Pack de 12 velas LED recarregáveis com base…
+00:31:30 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (24.21 EUR vs mediana 41.93 EUR, -42%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:31:31 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:31:31 | INFO | [Chollometro] Sem novas publicações.
+00:31:33 | INFO | Pesquisa reviews [tinysearch] 'Diealles Shine review pros cons problemas' -> 10 resultado(s) [16 hoje, 10170 mês]
+00:31:33 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:31:33 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+00:31:33 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:31:33 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:31:33 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+00:31:34 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Diealles Shine, Pack de 12 velas LED recarregáveis com base de carregamento e comando — O preço promocional (24,21 €) é superior ao preço de mercado encontrado em comparador independente (23,19 €), resultando num 'desconto' negativo. A evidência de reviews é irrelevante (produtos errados) e falta histórico de preço para validar a oferta.
