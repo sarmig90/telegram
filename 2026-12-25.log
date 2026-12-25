@@ -4172,3 +4172,33 @@
 19:36:06 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
 19:36:06 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 19:36:07 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Melitta One Máquina de café de filtro (vermelha) — Rejeitado por falta de fontes independentes válidas para o modelo específico 'Melitta One' vermelho; as evidências referem modelos diferentes (Therm, Easy II) ou não confirmam o preço de mercado para esta variante.
+
+===== RUN 2026-12-25 19:40:44 WET (#51837938511) =====
+19:40:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:40:44 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291352 (ASIN=B0FDGZR4LK, modelo=gemini-3.5-flash-lite)...
+19:40:47 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger TH Modern Shoulder Bag AW0AW18620 Mala de ombro preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [354 hoje, 10508 mês]
+19:40:52 | INFO | Amazon EU [B0FDGZR4LK]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 49.74 € [208/900 hoje, 4788 mês]
+19:40:52 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Tommy Hilfiger TH Modern Shoulder Bag AW0AW18620 Mala de ombro bege — O preço promocional de 49,74€ apresenta um desconto real de cerca de 15% face aos valores praticados por retalhistas independentes, ficando abaixo do limiar de imperdibilidade.
+19:40:53 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291353 (ASIN=B0GHFFRWVJ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:41:04 | INFO | TinyFetch: 1/2 URL(s) lidos -> 0 preço(s) extraído(s) [209/900 hoje, 4789 mês]
+19:41:04 | INFO | Pesquisa web [tinysearch] 'KARACTERMANIA Rua Sésamo Abby Cadabby Mochila pré-escolar rosa 5 L preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [355 hoje, 10509 mês]
+19:41:09 | INFO | Pesquisa web [tinysearch] 'KARACTERMANIA Rua Sésamo Abby Cadabby Mochila pré-escolar rosa preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [356 hoje, 10510 mês]
+19:41:09 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:41:09 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:41:15 | INFO | Pesquisa web [ddgs] 'KARACTERMANIA Rua Sésamo Abby Cadabby Mochila pré-escolar rosa 5 L preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [51 hoje, 1567 mês]
+19:41:23 | INFO | Justificação reconciliada em Python (desconto no texto (50%) difere do cabeçalho (54%)): KARACTERMANIA Rua Sésamo Abby Cadabby Mochila pré-escolar r…
+19:41:23 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.09 EUR vs mediana 19.62 EUR, -54%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:41:24 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:41:24 | INFO | [PortugalGeek] Sem novas publicações.
+19:41:24 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:41:24 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:41:25 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:41:25 | INFO | [Chollometro] Sem novas publicações.
+19:41:27 | INFO | Pesquisa reviews [tinysearch] 'KARACTERMANIA Rua Sésamo Abby Cadabby Mochila pré-escolar rosa review pros cons problemas' -> 10 resultado(s) [357 hoje, 10511 mês]
+19:41:27 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:41:27 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:41:27 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:41:27 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+19:41:27 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:41:28 | INFO | Justificação reconciliada em Python (desconto no texto (27%) difere do cabeçalho (46%)): KARACTERMANIA Rua Sésamo Abby Cadabby Mochila pré-escolar r…
+19:41:29 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (35/95 hoje)): KARACTERMANIA Rua Sésamo Abby Cadabby Mochila pré-escolar rosa, 5 L, 22 x 27 cm (-46% / 7.61 EUR)
