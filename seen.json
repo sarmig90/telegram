@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183894",
-    "descontosAinanas/183895",
     "descontosAinanas/183896",
     "descontosAinanas/183897",
     "descontosAinanas/183898",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184714",
     "descontosAinanas/184715",
     "chollometro/91119",
-    "descontosAinanas/184716"
+    "descontosAinanas/184716",
+    "descontosAinanas/184717",
+    "chollometro/91120"
   ],
   "alerted_items": {
     "asin:B0HGBKNYBL": {
@@ -3151,6 +3151,9 @@
     "asin:B0GLJ483QY": {
       "ts": 1798211790,
       "price": 13.04
+    },
+    "url:s.ort.pt/list/w/FbRPuzO1IPGfupnRXaUuHA": {
+      "ts": 1798214762
     }
   },
   "evaluated_fingerprints": [
@@ -7729,6 +7732,19 @@
       "ts": 1798211790.228507,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184712"
+    },
+    {
+      "tokens": [
+        "sexta-feira",
+        "25",
+        "dezembro"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": null,
+      "ts": 1798214762.739878,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184717"
     }
   ],
   "pending_verify": {},
@@ -8861,7 +8877,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 241
+      "2026-12-25": 242
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -19713,19 +19729,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1798208743,
-      "channel": "Chollometro",
-      "post_id": "chollometro/91117",
-      "produto": "Router Tenda RE3L Wi-Fi 7 BE3600 (1 unidade)",
-      "promo": 33.37,
-      "market": 41.58,
-      "disc": 20,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O router Tenda RE3L Wi-Fi 7 BE3600 apresenta-se a 33.37€ na Amazon.es, um valor abaixo da mediana de mercado recolhida nas fontes independentes (~41.58€), conf…",
-      "url": "https://www.amazon.es/dp/B0F627K74P"
-    },
-    {
       "ts": 1798209128,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184697",
@@ -19906,6 +19909,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A campanha promocional da Prozis não permite apurar um preço de mercado independente e unificado para o leque variável de proteínas selecionadas, tornando impo…",
       "url": "https://prozis.com/26FdV"
+    },
+    {
+      "ts": 1798214762,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184717",
+      "produto": "Lista de ofertas gerais do canal Descontos AINANAS (vários artigos)",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A publicação consiste numa lista geral de várias ofertas e não num produto específico, tornando impossível a validação de preços e o cálculo de descontos.",
+      "url": "https://s.ort.pt/list/w/FbRPuzO1IPGfupnRXaUuHA"
     }
   ],
   "stage1_usage": {
@@ -20025,7 +20041,8 @@
       1798210894.8766017,
       1798211486.9278893,
       1798211755.7422771,
-      1798211790.2284617
+      1798211790.2284617,
+      1798214762.739837
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -20159,8 +20176,8 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 126,
-        "evaluated": 80,
+        "seen": 127,
+        "evaluated": 81,
         "published": 14,
         "super_published": 5
       }
@@ -20217,7 +20234,7 @@
         "published": 1
       },
       "2026-12-25": {
-        "seen": 14,
+        "seen": 15,
         "evaluated": 2
       }
     },
@@ -20446,10 +20463,10 @@
       "e2_batches": 53,
       "e2_batches_vision": 29,
       "rej_low_disc": 64,
-      "rej_no_sources": 50,
+      "rej_no_sources": 51,
       "rej_low_qual": 2,
       "rej_dup": 45,
-      "rej_local": 16,
+      "rej_local": 17,
       "amz_eu_checked": 16,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
