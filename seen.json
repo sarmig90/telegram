@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290344",
     "bilbiamtengarsada/290345",
     "bilbiamtengarsada/290346",
     "bilbiamtengarsada/290347",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291267",
     "bilbiamtengarsada/291268",
     "bilbiamtengarsada/291269",
-    "bilbiamtengarsada/291270"
+    "bilbiamtengarsada/291270",
+    "bilbiamtengarsada/291271"
   ],
   "alerted_items": {
     "asin:B08X14J7VW": {
@@ -3784,6 +3784,10 @@
     "asin:B0H1YW7H9H": {
       "ts": 1798161982,
       "price": 18.29
+    },
+    "asin:B0F7ZFWVTC": {
+      "ts": 1798162265,
+      "price": 37.99
     }
   },
   "evaluated_fingerprints": [
@@ -10364,6 +10368,26 @@
       "ts": 1798161982.8774197,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291270"
+    },
+    {
+      "tokens": [
+        "fire",
+        "tv",
+        "stick",
+        "4k",
+        "plus",
+        "dispositivo",
+        "streaming",
+        "wi-fi",
+        "dolby",
+        "vision"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 37.99,
+      "ts": 1798162265.5646899,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291271"
     }
   ],
   "pending_verify": {},
@@ -10422,7 +10446,8 @@
       1798160762.7816846,
       1798160805.0131319,
       1798161053.9449017,
-      1798161985.9365795
+      1798161985.9365795,
+      1798162268.439756
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -12258,7 +12283,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 48
+      "2026-12-25": 50
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12320,20 +12345,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B08J4FJ63D": [
-      {
-        "ts": 1797813059,
-        "p": 16.76,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0CGHZ8YDP": [
-      {
-        "ts": 1797813343,
-        "p": 2.42,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0DL6GWJXH": [
       {
         "ts": 1797813362,
@@ -23083,24 +23094,18 @@
         "p": 18.29,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0F7ZFWVTC": [
+      {
+        "ts": 1798162265,
+        "p": 37.99,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798158963,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291255",
-      "produto": "Kimfead Marmita Elétrica 1,8L 100W",
-      "promo": 28.97,
-      "market": 34.9,
-      "disc": 17,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o preço seja inferior à média de mercado para marmitas de 1,8L/100W, o desconto real não atinge o limiar de 35% necessário para ser considerada uma ofer…",
-      "url": "https://www.amazon.es/dp/B0BTHT4SWR"
-    },
     {
       "ts": 1798158967,
       "channel": "Dezcontos.pt",
@@ -23282,6 +23287,19 @@
       "stage": "2.ª auditoria",
       "reason": "A evidência de pesquisa contém apenas preços de modelos diferentes (WK 3401, WK 4325, WK 3468) ou referências sem preço claro para o WK 3489. Sem fontes indepe…",
       "url": "https://www.amazon.es/dp/B0D983F79F"
+    },
+    {
+      "ts": 1798162269,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291271",
+      "produto": "Amazon Fire TV Stick 4K Plus (2025), 8GB, Wi-Fi 6",
+      "promo": 37.99,
+      "market": 37.99,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 37,99€ representa um desconto real de 52% face à mediana de mercado validada (79,99€), superando o limiar de 35%. O histórico de preços…",
+      "url": "https://www.amazon.es/dp/B0F7ZFWVTC"
     }
   ],
   "stage1_usage": {
@@ -23617,7 +23635,8 @@
       1798161658.0948691,
       1798161671.1661882,
       1798161965.271494,
-      1798161982.8773723
+      1798161982.8773723,
+      1798162265.5646462
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -23689,8 +23708,8 @@
         "super_published": 24
       },
       "2026-12-25": {
-        "seen": 27,
-        "evaluated": 26,
+        "seen": 28,
+        "evaluated": 27,
         "published": 6,
         "super_published": 5
       }
@@ -24020,12 +24039,12 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 16,
-      "e2_audited": 16,
+      "e1_candidates": 17,
+      "e2_audited": 17,
       "e2_approved": 6,
-      "e2_rejected": 10,
-      "e2_batches": 13,
-      "rej_low_disc": 14,
+      "e2_rejected": 11,
+      "e2_batches": 14,
+      "rej_low_disc": 15,
       "rej_no_sources": 7,
       "rej_low_qual": 1,
       "rej_dup": 2,
