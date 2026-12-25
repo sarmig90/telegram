@@ -1828,3 +1828,34 @@
 10:20:46 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0H1YW7H9H): descontosAinanas/184637
 10:20:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 10:20:47 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 10:25:09 WET (#51770096974) =====
+10:25:09 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:25:09 | INFO | [Dezcontos.pt] Sem novas publicações.
+10:25:10 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:25:10 | INFO | [PortugalGeek] Sem novas publicações.
+10:25:10 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:25:11 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184638 (ASIN=B00A925G3A, modelo=gemini-3.5-flash-lite)...
+10:25:15 | INFO | Pesquisa web [tinysearch] 'Varinha mágica Bosch ErgoMixx 600W leve e ergonómica com lâmina preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [99 hoje, 10253 mês]
+10:25:18 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (30.49 EUR vs mediana 61.53 EUR, -50%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+10:25:19 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184639 (ASIN=B0F1FXF1N3, modelo=gemini-3.5-flash-lite)...
+10:25:24 | INFO | Pesquisa web [tinysearch] 'Pato colecionável TUBBZ Mini Monsters Creature from the Black Lagoon preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [100 hoje, 10254 mês]
+10:25:33 | INFO | Justificação reconciliada em Python (desconto no texto (49%) difere do cabeçalho (34%)): TUBBZ Mini Monsters Creature from the Black Lagoon, 5 cm (1…
+10:25:33 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (6.05 EUR vs mediana 9.14 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:25:33 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184640 (ASIN=B074DZRK9F, modelo=gemini-3.5-flash-lite)...
+10:25:52 | INFO | TinyFetch: 1/2 URL(s) lidos -> 0 preço(s) extraído(s) [45/900 hoje, 4625 mês]
+10:25:52 | INFO | Pesquisa web [tinysearch] 'Gel de banho Felce Azzurra Classico com perfume inconfundível e preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [101 hoje, 10255 mês]
+10:25:52 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+10:25:53 | INFO | Pesquisa web [exa] 'Gel de banho Felce Azzurra Classico com perfume inconfundível e preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [28/45 hoje, 747 mês]
+10:26:00 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Gel de banho Felce Azzurra Classico 650ml — O preço promocional de 5,41€ é superior aos valores praticados habitualmente no mercado por retalhistas independentes (entre 3,49€ e 3,95€), pelo que não se trata de um desconto real.
+10:26:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:26:01 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91110
+10:26:03 | INFO | Pesquisa reviews [tinysearch] 'Varinha Mágica Bosch ErgoMixx 600W (MSM66120 review pros cons problemas' -> 10 resultado(s) [102 hoje, 10256 mês]
+10:26:04 | INFO | Pesquisa reviews [tinysearch] 'TUBBZ Mini Monsters Creature from the Black Lagoon, review pros cons problemas' -> 10 resultado(s) [103 hoje, 10257 mês]
+10:26:04 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+10:26:49 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+10:26:49 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:27:01 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (4/16 hoje)): Bosch ErgoMixx 600W (MSM66120), 1 un. (-50% / 31.04 EUR)
+10:27:01 | INFO | Justificação reconciliada em Python (desconto no texto (34%) difere do cabeçalho (48%)): TUBBZ Mini Monsters Creature from the Black Lagoon, 5 cm, 1…
+10:27:01 | INFO | [Descontos AINANAS] Contradição recuperada na 2.ª auditoria (3 lojas indep., -48%): TUBBZ Mini Monsters Creature from the Black Lagoon, 5 cm, 1 un.
+10:27:03 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (4/16 hoje)): TUBBZ Mini Monsters Creature from the Black Lagoon, 5 cm, 1 un. (-48% / 5.66 EUR)
