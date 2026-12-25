@@ -4913,3 +4913,29 @@
 23:15:48 | INFO | [Descontos AINANAS] Sem novas publicações.
 23:15:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 23:15:48 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 23:20:48 WET (#51863400274) =====
+23:20:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:20:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291355 (ASIN=B0GCLTKSR1, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+23:20:53 | INFO | Pesquisa web [tinysearch] 'Beanify Aparador elétrico 2 em 1 para mulher impermeável IPX7 preço Portugal Espanha' -> 3 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [403 hoje, 10557 mês]
+23:20:53 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+23:20:53 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+23:20:56 | WARNING | Erro na pesquisa ddgs (Beanify Aparador elétrico 2 em 1 para mulher impermeável IPX7 preço Portugal Espanha): No results found.
+23:20:57 | INFO | Pesquisa Google Shopping [serpapi] 'Beanify Aparador elétrico 2 em 1 para mulher impermeável IPX7' -> 1 loja(s) (1 independentes, 7/8 hoje, 119 mês)
+23:20:59 | INFO | Justificação reconciliada em Python (desconto no texto (46%) difere do cabeçalho (26%)): Beanify Aparador elétrico 2 em 1 para mulher IPX7
+23:20:59 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (18.29 EUR vs mediana 24.76 EUR, -26%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+23:21:00 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:21:00 | INFO | [PortugalGeek] Sem novas publicações.
+23:21:00 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:21:00 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:21:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:21:01 | INFO | [Chollometro] Sem novas publicações.
+23:21:05 | INFO | Reforço 2.ª auditoria [tinysearch] 'Beanify Aparador elétrico 2 em 1 para mulher IPX7 preço Portugal Espanha' -> 3 resultado(s) (1 com preço, 1 indep., 0 hist.) [404 hoje, 10558 mês]
+23:21:07 | INFO | Pesquisa reviews [tinysearch] 'Beanify Aparador elétrico 2 em 1 para mulher review pros cons problemas' -> 3 resultado(s) [405 hoje, 10559 mês]
+23:21:07 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+23:21:07 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:21:07 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:21:07 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+23:21:07 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+23:21:08 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (19%)): Beanify Aparador elétrico 2 em 1 para mulher IPX7
+23:21:08 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Beanify Aparador elétrico 2 em 1 para mulher IPX7 — A 18.29 € face à referência validada de 22.58 € (Worten.pt), garantindo 19% de desconto real (poupança de 4.29 €).
