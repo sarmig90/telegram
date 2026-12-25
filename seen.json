@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290434",
-    "bilbiamtengarsada/290435",
-    "bilbiamtengarsada/290436",
     "bilbiamtengarsada/290437",
     "descontosAinanas/183901",
     "descontosAinanas/183902",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/184718",
     "chollometro/91122",
     "descontosAinanas/184719",
-    "descontosAinanas/184720"
+    "descontosAinanas/184720",
+    "descontosAinanas/184721",
+    "descontosAinanas/184722",
+    "chollometro/91123"
   ],
   "alerted_items": {
     "url:dezcontos.pt/oferta/mochila-kipling-preppy-b07v8vprrd": {
@@ -2206,10 +2206,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0D5S6WVQB": {
-      "ts": 1798132866,
-      "price": 12.25
-    },
     "url:dezcontos.pt/oferta/mochila-kipling-preppy-b07v8vprrd": {
       "ts": 1798133155,
       "price": 47.59
@@ -3116,25 +3112,13 @@
     "asin:B0FQF32239": {
       "ts": 1798219271,
       "price": 212.46
+    },
+    "url:worten.pt/produtos/maquina-de-lavar-loica-de-encastre-beko-bdin38440p-14-conjuntos-59-8-cm-painel-preto-8903472": {
+      "ts": 1798219567,
+      "price": 366.99
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "asmodee",
-        "chromino",
-        "smallbox",
-        "jogo",
-        "estrategia",
-        "observacao"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 12.25,
-      "ts": 1798132866.5533762,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291223"
-    },
     {
       "tokens": [
         "kipling",
@@ -7566,6 +7550,21 @@
       "ts": 1798219271.0292244,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184720"
+    },
+    {
+      "tokens": [
+        "rapido",
+        "termina",
+        "dentro",
+        "poucas",
+        "horas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 366.99,
+      "ts": 1798219567.0929894,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184721"
     }
   ],
   "pending_verify": {},
@@ -8663,7 +8662,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 246
+      "2026-12-25": 247
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -8697,7 +8696,7 @@
       "2026-12-22": 123,
       "2026-12-23": 80,
       "2026-12-24": 55,
-      "2026-12-25": 30
+      "2026-12-25": 31
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -8725,20 +8724,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FJXWB78M": [
-      {
-        "ts": 1797847896,
-        "p": 15.24,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0FCG57NNL": [
-      {
-        "ts": 1797848157,
-        "p": 213.27,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "url:portugalgeek.com/31JjXY": [
       {
         "ts": 1797848455,
@@ -19523,24 +19508,18 @@
         "p": 212.46,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "url:worten.pt/produtos/maquina-de-lavar-loica-de-encastre-beko-bdin38440p-14-conjuntos-59-8-cm-painel-preto-8903472": [
+      {
+        "ts": 1798219567,
+        "p": 366.99,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798209679,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184700",
-      "produto": "Puckator Figura Solar Steve Minecraft 12 cm (1 unidade)",
-      "promo": 6.09,
-      "market": 7.99,
-      "disc": 24,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço promocional de 6,09 EUR fica 24% abaixo da mediana de 7,99 EUR em três retalhistas independentes, poupando 1,90 EUR; produto oficialmente licenciado com…",
-      "url": "https://www.amazon.es/dp/B0BTJ9SYDH"
-    },
     {
       "ts": 1798209967,
       "channel": "Descontos AINANAS",
@@ -19722,6 +19701,19 @@
       "stage": "2.ª auditoria",
       "reason": "A 26.40 € face à mediana de mercado de 37.00 € em 3 referências validadas (29.99 € – 40.00 €), garantindo 29% de desconto real (poupança de 10.60 €).",
       "url": "https://www.amazon.es/dp/B0FK2MKMWF"
+    },
+    {
+      "ts": 1798219567,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184721",
+      "produto": "Máquina de lavar loiça de encastre Beko BDIN38440P, 14 conjuntos, 1 unidade",
+      "promo": 366.99,
+      "market": 549.99,
+      "disc": 33,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto considerável face ao preço riscado anunciado, mas a ausência de preços de mercado concorrentes na evidência impede a confirmação…",
+      "url": "https://www.worten.pt/produtos/maquina-de-lavar-loica-de-encastre-beko-bdin38440p-14-conjuntos-59-8-cm-painel-preto-8903472?sv1=affiliate&sv_campaign_id=729509&awc=99897_1798219544_bdd83df081bd604e9073e2166f8fefbf&utm_so"
     }
   ],
   "stage1_usage": {
@@ -19845,7 +19837,8 @@
       1798214762.739837,
       1798218096.6255922,
       1798219256.7999651,
-      1798219271.029181
+      1798219271.029181,
+      1798219567.0929465
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -19853,7 +19846,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798218082,
+      "ts": 1798219550,
       "reason": "erro 432"
     }
   },
@@ -19979,8 +19972,8 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 130,
-        "evaluated": 84,
+        "seen": 132,
+        "evaluated": 85,
         "published": 14,
         "super_published": 5
       }
@@ -20037,7 +20030,7 @@
         "published": 1
       },
       "2026-12-25": {
-        "seen": 17,
+        "seen": 18,
         "evaluated": 2
       }
     },
@@ -20266,10 +20259,10 @@
       "e2_batches": 54,
       "e2_batches_vision": 30,
       "rej_low_disc": 66,
-      "rej_no_sources": 52,
+      "rej_no_sources": 53,
       "rej_low_qual": 2,
       "rej_dup": 45,
-      "rej_local": 19,
+      "rej_local": 21,
       "amz_eu_checked": 17,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
