@@ -4448,3 +4448,32 @@
 21:05:35 | INFO | [Descontos AINANAS] Sem novas publicações.
 21:05:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:05:36 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 21:10:43 WET (#51848491787) =====
+21:10:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:10:43 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:10:43 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:10:43 | INFO | [PortugalGeek] Sem novas publicações.
+21:10:43 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:10:44 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184754 (ASIN=B0GFPK241Z, modelo=gemini-3.5-flash-lite)...
+21:10:49 | INFO | Pesquisa web [tinysearch] 'Chocalho mordedor VTech Baby em forma de urso para bebés preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [369 hoje, 10523 mês]
+21:10:51 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): VTech Baby Chocalho mordedor em forma de urso — O preço promocional de 10,92€ apresenta um desconto real de apenas 9% face ao retalhistas independentes encontrados, não cumprindo o limiar mínimo de 35% para ser considerado imperdível.
+21:10:52 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184755 (ASIN=B0H1J4SD6F, modelo=gemini-3.5-flash-lite)...
+21:11:03 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [220/900 hoje, 4800 mês]
+21:11:03 | INFO | Pesquisa web [tinysearch] 'Pack de 2 produtos com aparador multifunções Braun Series 9 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [370 hoje, 10524 mês]
+21:11:21 | INFO | Amazon EU [B0H1J4SD6F]: 3/3 lidas (ok=1, captcha=0, indisp=0, nao_fba=2) -> melhor Amazon.de 92.43 € (~105.04 € PT) vs 111.81 € (-6.77 €) [223/900 hoje, 4803 mês]
+21:11:21 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Kit aparador multifunções Braun Series 9 All-in-One 25 em 1 + máquina de barbear GilletteLabs — O preço promocional de 111,81€ fica acima do valor mais baixo encontrado no mercado (99,90€ na GlobalData), traduzindo-se num desconto real inferior a 35% face à mediana de mercado. [Bloqueado Python: mediana real 117.95 EUR -> -5%]
+21:11:21 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FPX9K141): descontosAinanas/184756
+21:11:21 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184757 (ASIN=B0DHD5BRLN, modelo=gemini-3.5-flash-lite)...
+21:11:25 | INFO | Pesquisa web [tinysearch] 'Espelho de maquilhagem Hollywood ADDCOLOR com 15 LED 3 tons preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [371 hoje, 10525 mês]
+21:11:32 | INFO | Justificação reconciliada em Python (desconto no texto (45%) difere do cabeçalho (37%)): ADDCOLOR Espelho de maquilhagem Hollywood 58x46cm com 15 LED
+21:11:32 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (57.93 EUR vs mediana 91.48 EUR, -37%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:11:33 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:11:33 | INFO | [Chollometro] Sem novas publicações.
+21:11:35 | INFO | Pesquisa reviews [tinysearch] 'ADDCOLOR Espelho de maquilhagem Hollywood review pros cons problemas' -> 10 resultado(s) [372 hoje, 10526 mês]
+21:11:35 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:11:35 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:11:35 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:11:35 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+21:11:35 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+21:11:36 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): ADDCOLOR Espelho de maquilhagem Hollywood 58x46cm com 15 LED — Rejeitado por falta de fontes independentes: as evidências de pesquisa referem-se a modelos de dimensões diferentes (80x62cm, 120cm) ou marcas distintas (BIANO), não permitindo validar o preço de mercado real do modelo ADDCOLOR 58x46cm.
