@@ -5158,3 +5158,32 @@
 23:51:14 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 23:51:16 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Canal Toys Style 4Ever Mini Deco Kit Criativo de Decoração com Luz (1 unidade) — Rejeitado por falta de evidência de preço de mercado para o modelo exato 'Mini Deco'; as fontes encontradas referem variantes diferentes (Unicórnios/Stationery) com preços significativamente superiores (19,99€), impossibilitando a validação do desconto real.
 23:51:16 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): SOCICO Relógio Analógico Infantil, roxo (1 unidade) — Rejeitado por falta de evidência de preço de mercado para o modelo exato 'SOCICO roxo'; as fontes encontradas referem variantes diferentes (Planetas/Spiderman) ou marcas distintas, impossibilitando a validação do desconto real face à mediana de mercado.
+
+===== RUN 2026-12-25 23:55:35 WET (#51867261689) =====
+23:55:35 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:55:35 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0HCNDYZGG): bilbiamtengarsada/291377
+23:55:35 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291378 (ASIN=B08Q6C4KR5, modelo=gemini-3.5-flash-lite)...
+23:55:39 | INFO | Pesquisa web [tinysearch] 'Beurer PO 45 Oxímetro de pulso com ecrã a cores preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [433 hoje, 10587 mês]
+23:55:41 | INFO | Justificação reconciliada em Python (desconto no texto (36%) difere do cabeçalho (46%)): Beurer, Oxímetro de pulso PO 45, 1 unidade
+23:55:41 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.32 EUR vs mediana 37.32 EUR, -46%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+23:55:41 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291379 (ASIN=B0FQW36N9V, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+23:55:47 | INFO | Pesquisa web [tinysearch] 'TYZON AAAA 1 5 V Pack de 8 pilhas alcalinas preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [434 hoje, 10588 mês]
+23:55:53 | WARNING | API Gemini indisponível (503 em 1.0s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+23:56:06 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (4.42 EUR vs mediana 6.8 EUR, -35%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+23:56:07 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:56:07 | INFO | [PortugalGeek] Sem novas publicações.
+23:56:07 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:56:07 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:56:07 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:56:07 | INFO | [Chollometro] Sem novas publicações.
+23:56:09 | INFO | Pesquisa reviews [tinysearch] 'Beurer, Oxímetro de pulso PO 45 review pros cons problemas' -> 10 resultado(s) [435 hoje, 10589 mês]
+23:56:11 | INFO | Pesquisa reviews [tinysearch] 'TYZON Pilhas Alcalinas AAAA 1.5V review pros cons problemas' -> 10 resultado(s) [436 hoje, 10590 mês]
+23:56:11 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+23:56:11 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:56:11 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:56:11 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+23:56:11 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+23:56:13 | INFO | Justificação reconciliada em Python (desconto no texto (36%) difere do cabeçalho (46%)): Beurer, Oxímetro de pulso PO 45, 1 unidade
+23:56:15 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (48/95 hoje)): Beurer, Oxímetro de pulso PO 45, 1 unidade (-46% / 17.0 EUR)
+23:56:15 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): TYZON Pilhas Alcalinas AAAA 1.5V - Pack de 8 — Rejeitado por falta de fontes independentes fiáveis para o modelo específico (AAAA). As evidências de pesquisa referem-se a pilhas AAA ou a preços de outras marcas, impedindo a validação objetiva do desconto real.
+23:56:15 | INFO | Resumo diário /status enviado no privado (2026-12-25).
