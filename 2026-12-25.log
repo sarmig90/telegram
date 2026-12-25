@@ -1432,3 +1432,23 @@
 08:21:32 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Caçarola Moneta Futura de 24cm com revestimento FineGres — O preço promocional de 33,29€ na Amazon.es é o mais baixo encontrado no mercado para esta caçarola, superando o valor oficial da marca (36,60€). [Bloqueado Python: mediana real 39.65 EUR -> -16%]
 08:21:32 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:21:32 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 08:25:34 WET (#51754939421) =====
+08:25:34 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:25:34 | INFO | [Dezcontos.pt] Sem novas publicações.
+08:25:35 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:25:35 | INFO | [PortugalGeek] Sem novas publicações.
+08:25:35 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:25:35 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184605 (ASIN=B09HCJK681, modelo=gemini-3.5-flash-lite)...
+08:25:47 | INFO | Pesquisa web [tinysearch] 'Garrafa Quid Ar com relevo capacidade de 1L fácil de preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [70 hoje, 10224 mês]
+08:25:50 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Quid Garrafa Ar com relevo 1L — Apesar do preço promocional de 4,83€ face ao valor anunciado de 10,06€, a evidência de pesquisa não apresenta pelo menos dois retalhistas independentes com preços verificáveis para este modelo exato, impossibilitando uma validação rigorosa.
+08:25:50 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184606 (ASIN=B0F1D376LJ, modelo=gemini-3.5-flash-lite)...
+08:25:55 | INFO | Pesquisa web [tinysearch] 'Máquina de lavar loiça Candy Rapidò para 15 serviços Conta preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [71 hoje, 10225 mês]
+08:26:03 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (267.25 EUR vs mediana 493.46 EUR, -46%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:26:04 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:26:04 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91106
+08:26:07 | INFO | Pesquisa reviews [tinysearch] 'Máquina de lavar loiça Candy Rapidò 15 serviços review pros cons problemas' -> 10 resultado(s) [72 hoje, 10226 mês]
+08:26:07 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:26:52 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+08:26:52 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:26:57 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Máquina de lavar loiça Candy Rapidò 15 serviços branca (B0F1D376LJ) — A evidência de pesquisa apresenta apenas variantes diferentes (modelo encastrável, versão de 11 conjuntos e versão em inox), não existindo retalhistas independentes para o modelo branco de instalação livre nem histórico de preço Amazon.
