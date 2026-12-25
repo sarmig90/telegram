@@ -1227,3 +1227,29 @@
 07:15:45 | INFO | [Descontos AINANAS] Sem novas publicações.
 07:15:45 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 07:15:45 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 07:20:47 WET (#51746485463) =====
+07:20:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+07:20:47 | INFO | [Dezcontos.pt] Sem novas publicações.
+07:20:48 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+07:20:48 | INFO | [PortugalGeek] Sem novas publicações.
+07:20:48 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+07:20:48 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184595 (ASIN=B09QHD45P4, modelo=gemini-3.1-flash-lite)...
+07:20:55 | INFO | Pesquisa web [tinysearch] 'Coloração permanente Garnier Olia sem amoníaco com óleos florais brilho preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [57 hoje, 10211 mês]
+07:20:59 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Garnier Olia Coloração Permanente (1 unidade) — O preço promocional é competitivo face à mediana do mercado (10,44€), representando uma poupança real de cerca de 27%, mas não atinge o limiar de 35% para ser considerado imperdível.
+07:21:00 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184596 (ASIN=B0CJ31BRRS, modelo=gemini-3.1-flash-lite)...
+07:21:03 | INFO | Pesquisa web [tinysearch] 'Frigideira Moneta Innova de 30 cm com revestimento antiaderente FineGres preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [58 hoje, 10212 mês]
+07:21:03 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+07:21:03 | INFO | Pesquisa web [exa] 'Frigideira Moneta Innova de 30 cm com revestimento antiaderente FineGres preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [13/45 hoje, 732 mês]
+07:21:15 | INFO | Justificação reconciliada em Python (desconto no texto (40%) difere do cabeçalho (42%)): Frigideira Moneta Innova 30 cm (revestimento FineGres)
+07:21:15 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (32.34 EUR vs mediana 56.0 EUR, -42%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+07:21:15 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+07:21:15 | INFO | [Chollometro] Sem novas publicações.
+07:21:17 | INFO | Pesquisa reviews [tinysearch] 'Frigideira Moneta Innova 30 cm (revestimento FineGres review pros cons problemas' -> 1 resultado(s) [59 hoje, 10213 mês]
+07:21:17 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+07:21:17 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+07:21:17 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+07:21:17 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+07:21:17 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+07:21:18 | INFO | Justificação reconciliada em Python (desconto no texto (11%) difere do cabeçalho (6%)): Frigideira Moneta Innova 30 cm (revestimento FineGres)
+07:21:18 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Frigideira Moneta Innova 30 cm (revestimento FineGres) — A 32.34 € face à mediana de mercado de 34.42 € em 2 referências validadas (26.34 € – 42.50 €), garantindo 6% de desconto real (poupança de 2.08 €).
