@@ -2500,3 +2500,34 @@
 12:40:48 | INFO | [Descontos AINANAS] Sem novas publicações.
 12:40:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:40:48 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 12:45:42 WET (#51787182962) =====
+12:45:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:45:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291305 (ASIN=B0CX99NXKN, modelo=gemini-3.5-flash-lite)...
+12:45:47 | INFO | Pesquisa web [tinysearch] 'Kneipp Hydro Loção corporal hidratante com aloé vera biológico e preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [187 hoje, 10341 mês]
+12:45:49 | INFO | Justificação reconciliada em Python (desconto no texto (45%) difere do cabeçalho (39%)): Kneipp Loção Corporal Hydro Aloé Vera Biológico e Pantenol…
+12:45:49 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (3.01 EUR vs mediana 4.95 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:45:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291306 (ASIN=B0HC48G2VC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:45:55 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [100/900 hoje, 4680 mês]
+12:45:55 | INFO | Pesquisa web [tinysearch] 'Beurer SC 11 Aqua Blue Bob Esponja Escova de dentes preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [188 hoje, 10342 mês]
+12:45:55 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+12:45:55 | INFO | Pesquisa web [exa] 'Beurer SC 11 Aqua Blue Bob Esponja Escova de dentes preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [45/45 hoje, 764 mês]
+12:46:03 | INFO | Justificação reconciliada em Python (desconto no texto (32%) difere do cabeçalho (29%)): Beurer SC 11 Aqua Blue Bob Esponja | Escova de dentes elétr…
+12:46:03 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.32 EUR vs mediana 28.49 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:46:04 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:46:04 | INFO | [PortugalGeek] Sem novas publicações.
+12:46:04 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+12:46:04 | INFO | [Descontos AINANAS] Sem novas publicações.
+12:46:04 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:46:04 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91114
+12:46:06 | INFO | Pesquisa reviews [tinysearch] 'Kneipp Loção Corporal Hydro Aloé Vera Biológico e review pros cons problemas' -> 3 resultado(s) [189 hoje, 10343 mês]
+12:46:09 | INFO | Pesquisa reviews [tinysearch] 'Beurer SC 11 Aqua Blue Bob Esponja | review pros cons problemas' -> 10 resultado(s) [190 hoje, 10344 mês]
+12:46:09 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:46:09 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:46:09 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:46:53 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+12:46:53 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:46:53 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:46:53 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+12:46:56 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Kneipp Loção Corporal Hydro Aloé Vera Biológico e Pantenol 200 ml — A evidência de mercado independente é insuficiente (apenas 1 retalhista válido) e o desconto real de 25% face à mediana de 4.01€ não atinge o limiar de 35% nem o de 20% com mínimo histórico comprovado.
+12:46:58 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (21/95 hoje)): Beurer SC 11 Aqua Blue Bob Esponja | Escova de dentes elétrica infantil (-32% / 9.67 EUR)
