@@ -3695,3 +3695,35 @@
 18:32:31 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
 18:32:31 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 18:33:05 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (16/16 hoje)): Mattel Games UNO Masters of The Universe | Jogo de cartas temático (-47% / 5.89 EUR)
+
+===== RUN 2026-12-25 18:35:37 WET (#51830135140) =====
+18:35:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:35:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291322 (ASIN=B0FTFTDTGR, modelo=gemini-3.5-flash-lite)...
+18:35:43 | INFO | Pesquisa web [tinysearch] 'LEGO 43018 Maqueta de decoração de parede Lionel Messi para preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [276 hoje, 10430 mês]
+18:35:45 | INFO | Justificação reconciliada em Python (desconto no texto (50%) difere do cabeçalho (55%)): LEGO 43018 Maqueta de decoração de parede Lionel Messi (1 u…
+18:35:45 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (81.2 EUR vs mediana 179.0 EUR, -55%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:35:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291323 (ASIN=B0C375PVFW, modelo=gemini-3.5-flash-lite)...
+18:35:48 | INFO | Pesquisa web [tinysearch] 'KitchenBoss Rolos para embaladora a vácuo Pack de 8 rolos preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [277 hoje, 10431 mês]
+18:35:54 | INFO | Pesquisa web [tinysearch] 'KitchenBoss Rolos para embaladora a vácuo de rolos preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [278 hoje, 10432 mês]
+18:35:54 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:35:54 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:36:00 | INFO | Pesquisa web [ddgs] 'KitchenBoss Rolos para embaladora a vácuo Pack de 8 rolos preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [36 hoje, 1552 mês]
+18:36:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (17.27 EUR vs mediana 35.09 EUR, -51%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:36:09 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:36:09 | INFO | [PortugalGeek] Sem novas publicações.
+18:36:09 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:36:09 | INFO | [Descontos AINANAS] Sem novas publicações.
+18:36:10 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:36:10 | INFO | [Chollometro] Sem novas publicações.
+18:36:12 | INFO | Pesquisa reviews [tinysearch] 'LEGO 43018 Maqueta de decoração de parede Lionel review pros cons problemas' -> 4 resultado(s) [279 hoje, 10433 mês]
+18:36:14 | INFO | Pesquisa reviews [tinysearch] 'KitchenBoss Rolos para embaladora a vácuo (Pack de review pros cons problemas' -> 10 resultado(s) [280 hoje, 10434 mês]
+18:36:14 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:36:14 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:36:14 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+18:36:59 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+18:36:59 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+18:36:59 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+18:37:07 | INFO | Amazon EU [B0FTFTDTGR]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 81.20 € [174/900 hoje, 4754 mês]
+18:37:12 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (22/95 hoje)): LEGO 43018 Maqueta de decoração de parede Lionel Messi (1 unidade) (-55% / 97.8 EUR)
+18:37:12 | INFO | Justificação reconciliada em Python (desconto no texto (0%) difere do cabeçalho (20%)): KitchenBoss Rolos para embaladora a vácuo (Pack de 8 rolos:…
+18:37:12 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): KitchenBoss Rolos para embaladora a vácuo (Pack de 8 rolos: 15x2, 20x2, 28x4 x 300 cm) — A 17.27 € face à mediana de mercado de 21.54 € em 2 referências validadas (17.27 € – 25.81 €), garantindo 20% de desconto real (poupança de 4.27 €).
