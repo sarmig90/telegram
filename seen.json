@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290446",
-    "chollometro/90993",
-    "bilbiamtengarsada/290447",
     "bilbiamtengarsada/290448",
     "bilbiamtengarsada/290449",
     "bilbiamtengarsada/290450",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/291320",
     "bilbiamtengarsada/291321",
     "bilbiamtengarsada/291322",
-    "bilbiamtengarsada/291323"
+    "bilbiamtengarsada/291323",
+    "bilbiamtengarsada/291324",
+    "descontosAinanas/184734",
+    "descontosAinanas/184735"
   ],
   "alerted_items": {
     "asin:B0B14YM734": {
@@ -2207,6 +2207,10 @@
     "asin:B0FTFTDTGR": {
       "ts": 1798223832,
       "price": 81.2
+    },
+    "asin:B0DQBV74LP": {
+      "ts": 1798224078,
+      "price": 9.73
     }
   },
   "evaluated_items": {
@@ -3116,6 +3120,18 @@
     "asin:B0C375PVFW": {
       "ts": 1798223768,
       "price": 17.27
+    },
+    "asin:B0DQBV74LP": {
+      "ts": 1798224047,
+      "price": 9.73
+    },
+    "asin:B0BW4PS6RY": {
+      "ts": 1798224057,
+      "price": 14.42
+    },
+    "asin:B0D6NGJ8WS": {
+      "ts": 1798224068,
+      "price": 37.23
     }
   },
   "evaluated_fingerprints": [
@@ -7544,6 +7560,60 @@
       "ts": 1798223768.7095497,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291323"
+    },
+    {
+      "tokens": [
+        "paw",
+        "patrol",
+        "rubble",
+        "fire",
+        "rescue",
+        "mission",
+        "veiculo",
+        "bombeiros",
+        "figura",
+        "projeteis"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.73,
+      "ts": 1798224047.215493,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291324"
+    },
+    {
+      "tokens": [
+        "mini",
+        "impressora",
+        "termica",
+        "nk",
+        "rolos",
+        "papel",
+        "impressao",
+        "tinta",
+        "bluetooth"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.42,
+      "ts": 1798224057.8612096,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184734"
+    },
+    {
+      "tokens": [
+        "vestido",
+        "maxi",
+        "lee",
+        "slim",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 37.23,
+      "ts": 1798224068.6130364,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184735"
     }
   ],
   "pending_verify": {},
@@ -7615,7 +7685,8 @@
       1798199465.3957753,
       1798199814.7737164,
       1798202813.966613,
-      1798223819.0991924
+      1798223819.0991924,
+      1798224074.497292
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -8634,6 +8705,30 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291322",
       "produto": "LEGO 43018 Maqueta de decoração de parede Lionel Messi (1 unidade)"
+    },
+    {
+      "tokens": [
+        "spin",
+        "master",
+        "patrulha",
+        "pata",
+        "fire",
+        "rescue",
+        "veiculo",
+        "rubble",
+        "6072662"
+      ],
+      "codes": [
+        "6072662"
+      ],
+      "strong_codes": [
+        "6072662"
+      ],
+      "price": 9.73,
+      "ts": 1798224078.9076846,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291324",
+      "produto": "Spin Master, Patrulha Pata Fire Rescue Veículo Rubble (6072662), 1 unidade"
     }
   ],
   "tg_update_offset": 162590784,
@@ -8677,7 +8772,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 280
+      "2026-12-25": 284
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -8739,13 +8834,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/DTtAEh": [
-      {
-        "ts": 1797849253,
-        "p": 25.4,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/60uVu1": [
       {
         "ts": 1797849264,
@@ -11777,18 +11865,6 @@
       {
         "ts": 1797939956,
         "p": 19.11,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0FTFTDTGR": [
-      {
-        "ts": 1797939969,
-        "p": 73.75,
-        "ch": "Descontos AINANAS"
-      },
-      {
-        "ts": 1798223745,
-        "p": 81.2,
         "ch": "Dezcontos.pt"
       }
     ],
@@ -19539,43 +19615,50 @@
         "ch": "Dezcontos.pt"
       }
     ],
+    "asin:B0FTFTDTGR": [
+      {
+        "ts": 1797939969,
+        "p": 73.75,
+        "ch": "Descontos AINANAS"
+      },
+      {
+        "ts": 1798223745,
+        "p": 81.2,
+        "ch": "Dezcontos.pt"
+      }
+    ],
     "asin:B0C375PVFW": [
       {
         "ts": 1798223768,
         "p": 17.27,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DQBV74LP": [
+      {
+        "ts": 1798224047,
+        "p": 9.73,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0BW4PS6RY": [
+      {
+        "ts": 1798224057,
+        "p": 14.42,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0D6NGJ8WS": [
+      {
+        "ts": 1798224068,
+        "p": 37.23,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798219306,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184719",
-      "produto": "Sapatilhas Skechers Slip-ins Bounder Pro para criança (1 par)",
-      "promo": 26.4,
-      "market": 37.0,
-      "disc": 29,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "A 26.40 € face à mediana de mercado de 37.00 € em 3 referências validadas (29.99 € – 40.00 €), garantindo 29% de desconto real (poupança de 10.60 €).",
-      "url": "https://www.amazon.es/dp/B0FK2MKMWF"
-    },
-    {
-      "ts": 1798219567,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184721",
-      "produto": "Máquina de lavar loiça de encastre Beko BDIN38440P, 14 conjuntos, 1 unidade",
-      "promo": 366.99,
-      "market": 549.99,
-      "disc": 33,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto considerável face ao preço riscado anunciado, mas a ausência de preços de mercado concorrentes na evidência impede a confirmação…",
-      "url": "https://www.worten.pt/produtos/maquina-de-lavar-loica-de-encastre-beko-bdin38440p-14-conjuntos-59-8-cm-painel-preto-8903472?sv1=affiliate&sv_campaign_id=729509&awc=99897_1798219544_bdd83df081bd604e9073e2166f8fefbf&utm_so"
-    },
     {
       "ts": 1798221060,
       "channel": "Descontos AINANAS",
@@ -19744,6 +19827,32 @@
       "stage": "2.ª auditoria",
       "reason": "A 17.27 € face à mediana de mercado de 21.54 € em 2 referências validadas (17.27 € – 25.81 €), garantindo 20% de desconto real (poupança de 4.27 €).",
       "url": "https://www.amazon.es/dp/B0C375PVFW"
+    },
+    {
+      "ts": 1798224057,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184734",
+      "produto": "Mini impressora térmica NK com 5 rolos de papel",
+      "promo": 14.42,
+      "market": 17.27,
+      "disc": 17,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 17% face ao preço anterior, mas a ausência de preços de referência em pelo menos dois retalhistas independentes impede uma va…",
+      "url": "https://www.amazon.es/dp/B0BW4PS6RY"
+    },
+    {
+      "ts": 1798224068,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184735",
+      "produto": "Vestido maxi de ganga Lee Slim para mulher",
+      "promo": 37.23,
+      "market": 65.95,
+      "disc": 44,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 37,23€ apresenta um desconto real de 44% face ao valor praticado no retalho independente para o mesmo modelo. [Bloqueado Python: apenas…",
+      "url": "https://www.amazon.es/dp/B0D6NGJ8WS"
     }
   ],
   "stage1_usage": {
@@ -19887,7 +19996,10 @@
       1798223496.3732007,
       1798223507.8850613,
       1798223745.817651,
-      1798223768.7095113
+      1798223768.7095113,
+      1798224047.215452,
+      1798224057.8611705,
+      1798224068.6130054
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -19960,10 +20072,10 @@
         "super_published": 24
       },
       "2026-12-25": {
-        "seen": 80,
-        "evaluated": 77,
-        "published": 26,
-        "super_published": 17
+        "seen": 81,
+        "evaluated": 78,
+        "published": 27,
+        "super_published": 18
       }
     },
     "descontosainanas": {
@@ -20021,8 +20133,8 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 143,
-        "evaluated": 96,
+        "seen": 145,
+        "evaluated": 98,
         "published": 16,
         "super_published": 5
       }
@@ -20301,14 +20413,14 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 80,
-      "e2_audited": 80,
-      "e2_approved": 42,
+      "e1_candidates": 81,
+      "e2_audited": 81,
+      "e2_approved": 43,
       "e2_rejected": 38,
-      "e2_batches": 60,
+      "e2_batches": 61,
       "e2_batches_vision": 35,
       "rej_low_disc": 71,
-      "rej_no_sources": 61,
+      "rej_no_sources": 63,
       "rej_low_qual": 2,
       "rej_dup": 45,
       "rej_local": 23,
@@ -20330,7 +20442,7 @@
           "5xx": 3
         },
         "gemini-3.8-flash": {
-          "5xx": 21
+          "5xx": 22
         },
         "gemini-3.6-flash": {
           "5xx": 5
