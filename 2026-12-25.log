@@ -5094,3 +5094,41 @@
 23:41:18 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 23:41:19 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (41%)): Adidas Sapatilhas Tensaur Sport 3.0 para crianças (1 par)
 23:41:22 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (46/95 hoje)): Adidas Sapatilhas Tensaur Sport 3.0 para crianças (1 par) (-41% / 13.81 EUR)
+
+===== RUN 2026-12-25 23:45:43 WET (#51866183192) =====
+23:45:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:45:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291369 (ASIN=B0D7P5V8FY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+23:45:48 | INFO | Pesquisa web [tinysearch] 'Melissa Doug Blockables Safari Conjunto de construção em madeira conectável preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [425 hoje, 10579 mês]
+23:45:49 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+23:45:49 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+23:45:52 | WARNING | Erro na pesquisa ddgs (Melissa Doug Blockables Safari Conjunto de construção em madeira conectável preço Portugal Espanha): No results found.
+23:45:52 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+23:45:55 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Melissa & Doug Blockables Safari Conjunto de construção em madeira 34 peças — O preço promocional de 10,27€ na Amazon.es fixa-se abaixo do retalhista nacional consultado (11,37€) e atinge um mínimo histórico face à média de 90 dias apresentada (25,40€). [Bloqueado Python: mediana real 11.37 EUR -> -10%]
+23:45:56 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291370 (ASIN=B0B7C7L4YP, modelo=gemini-3.5-flash-lite)...
+23:46:00 | INFO | Pesquisa web [tinysearch] 'Hot Wheels Skate Tony Hawk Skate de dedos com sapatilhas preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [426 hoje, 10580 mês]
+23:46:24 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+23:46:24 | INFO | Pesquisa web [ddgs] 'Hot Wheels Skate Tony Hawk Skate de dedos com sapatilhas preço Portugal Espanha' -> 5 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [67 hoje, 1583 mês]
+23:46:27 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.walmart.com/ip/Hot-Wheels-Skate-Tony-Hawk-Collector-Set-Fingerboard-Pair-of-Skate-Shoes-Car-Styles-May-Vary/706158604 -> https://www.walmart.com/blocked?url=L2lwL0hvdC1XaGVlbHMtU2thdGUtVG9ueS1IYXdrLUNvbGxlY3Rvci1TZXQtRmluZ2VyYm9hcmQtUGFpci1vZi1Ta2F0ZS1TaG9lcy1DYXItU3R5bGVzLU1heS1WYXJ5LzcwNjE1ODYwNA==&uuid=6698d3fb-00bd-11f2-8417-04dbb7ba8743&vid=&g=b
+23:46:27 | INFO | Pesquisa web [ddgs] 'Hot Wheels Skate Tony Hawk preço' -> 0 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [68 hoje, 1584 mês]
+23:46:34 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Hot Wheels Skate Tony Hawk Skate de Dedos com Ténis (Modelo Unitário HGT46) — O preço promocional de 3,04€ representa um desconto de 40% face ao valor habitual de referência de 5,07€ indicado para este modelo unitário.
+23:46:34 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291371 (ASIN=B09651F5G9, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+23:46:40 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [246/900 hoje, 4826 mês]
+23:46:40 | INFO | Pesquisa web [tinysearch] 'Cellularline Power Bank Glam 10000 Carregador portátil de 10 000 preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [427 hoje, 10581 mês]
+23:46:49 | INFO | TinyFetch: 1/3 URL(s) lidos -> 0 preço(s) extraído(s) [247/900 hoje, 4827 mês]
+23:46:49 | INFO | Pesquisa web [ddgs] 'Cellularline Power Bank Glam 10000 Carregador portátil de 10 000 preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [69 hoje, 1585 mês]
+23:46:54 | INFO | Pesquisa web [ddgs] 'Cellularline Power Bank Glam 10000 preço' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [70 hoje, 1586 mês]
+23:47:01 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Cellularline Power Bank Glam 10000 Azul — O preço promocional de 20,33€ fica significativamente abaixo da média de mercado e do preço oficial da marca (44,95€), traduzindo-se num excelente desconto real. [Bloqueado Python: teto média 90d 28.31 EUR (lojas 47.47 EUR) -> -28%]
+23:47:01 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0FLWXWVCQ): bilbiamtengarsada/291372
+23:47:01 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291373 (ASIN=B00BULNEVK, modelo=gemini-3.5-flash-lite)...
+23:47:06 | INFO | Pesquisa web [tinysearch] 'Falomir Masterman Jogo de lógica para descobrir combinações de cores preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [428 hoje, 10582 mês]
+23:47:31 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+23:47:31 | INFO | Pesquisa web [ddgs] 'Falomir Masterman Jogo de lógica para descobrir combinações de cores preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [71 hoje, 1587 mês]
+23:47:44 | INFO | TinyFetch: 2/3 URL(s) lidos -> 1 preço(s) extraído(s) [249/900 hoje, 4829 mês]
+23:47:44 | INFO | Pesquisa web [ddgs] 'Falomir Masterman Jogo de lógica preço' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [72 hoje, 1588 mês]
+23:47:54 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Falomir Jogo de Mesa Masterman — O preço promocional de 9,94€ encontra-se em linha com os valores praticados no mercado, registando um desconto real de cerca de 17% face ao preço habitual de referência, pelo que não atinge o limiar para ser considerado imperdível.
+23:47:54 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:47:54 | INFO | [PortugalGeek] Sem novas publicações.
+23:47:55 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:47:55 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:47:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:47:55 | INFO | [Chollometro] Sem novas publicações.
