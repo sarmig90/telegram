@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290351",
-    "bilbiamtengarsada/290352",
     "bilbiamtengarsada/290353",
     "descontosAinanas/183817",
     "chollometro/90978",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184599",
     "descontosAinanas/184600",
     "descontosAinanas/184601",
-    "descontosAinanas/184602"
+    "descontosAinanas/184602",
+    "descontosAinanas/184603",
+    "descontosAinanas/184604"
   ],
   "alerted_items": {
     "asin:B0BHXXWG27": {
@@ -3780,6 +3780,14 @@
     "asin:B0HLL51DP4": {
       "ts": 1798186266,
       "price": 111.81
+    },
+    "asin:B0H4QMHQBW": {
+      "ts": 1798186877,
+      "price": 12.46
+    },
+    "asin:B0C3DLPGWP": {
+      "ts": 1798186892,
+      "price": 33.29
     }
   },
   "evaluated_fingerprints": [
@@ -10380,6 +10388,51 @@
       "ts": 1798186266.4125378,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184601"
+    },
+    {
+      "tokens": [
+        "puzzle",
+        "spatial",
+        "soma",
+        "cube",
+        "142",
+        "cubos",
+        "tematicos",
+        "desafia",
+        "teu",
+        "raciocinio",
+        "espacial"
+      ],
+      "codes": [
+        "142"
+      ],
+      "strong_codes": [],
+      "price": 12.46,
+      "ts": 1798186877.2055607,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184603"
+    },
+    {
+      "tokens": [
+        "cacarola",
+        "moneta",
+        "futura",
+        "24cm",
+        "revestimento",
+        "antiaderente",
+        "natural",
+        "finegres",
+        "pfas",
+        "resistente"
+      ],
+      "codes": [
+        "24cm"
+      ],
+      "strong_codes": [],
+      "price": 33.29,
+      "ts": 1798186892.1855383,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184604"
     }
   ],
   "pending_verify": {},
@@ -12179,7 +12232,7 @@
       "2026-12-22": 45,
       "2026-12-23": 45,
       "2026-12-24": 45,
-      "2026-12-25": 15
+      "2026-12-25": 18
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -12197,7 +12250,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 66
+      "2026-12-25": 69
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12231,7 +12284,7 @@
       "2026-12-22": 123,
       "2026-12-23": 80,
       "2026-12-24": 55,
-      "2026-12-25": 4
+      "2026-12-25": 5
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -12246,7 +12299,7 @@
       "2026-12-22": 436,
       "2026-12-23": 299,
       "2026-12-24": 260,
-      "2026-12-25": 29
+      "2026-12-25": 31
     },
     "vinted": {
       "2026-12-13": 6,
@@ -23008,37 +23061,25 @@
         "p": 111.81,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0H4QMHQBW": [
+      {
+        "ts": 1798186877,
+        "p": 12.46,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0C3DLPGWP": [
+      {
+        "ts": 1798186892,
+        "p": 33.29,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798160764,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291263",
-      "produto": "PUMA Rebound Slam Mid (Sapatilhas de cano médio)",
-      "promo": 37.56,
-      "market": 37.65,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 37,56 € está ligeiramente abaixo do preço mais baixo encontrado em retalhistas independentes (37,65 € na Zalando.es), representando um d…",
-      "url": "https://www.amazon.es/dp/B0FTNT5N3S"
-    },
-    {
-      "ts": 1798160806,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291264",
-      "produto": "Rapesco PS12-USB Afia-lápis elétrico automático (1 unidade)",
-      "promo": 6.86,
-      "market": 10.16,
-      "disc": 32,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 6,86€ representa um desconto real de 65% face à mediana de mercado independente (19,84€), sendo significativamente inferior ao preço hab…",
-      "url": "https://www.amazon.es/dp/B078SXJ12T"
-    },
     {
       "ts": 1798161360,
       "channel": "Dezcontos.pt",
@@ -23207,12 +23248,40 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 111,81€ está em linha ou ligeiramente acima dos valores detetados para o mesmo tipo de artigos de marcas genéricas na Amazon (cerca de 1…",
       "url": "https://www.amazon.es/dp/B0HLL51DP4"
+    },
+    {
+      "ts": 1798186877,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184603",
+      "produto": "LELESUN Spatial Soma Cube Puzzle 142pcs",
+      "promo": 12.46,
+      "market": 17.18,
+      "disc": 27,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 27%, mas não existem fontes de mercado independentes suficientes nem histórico verificado para confirmar o preço habitual.",
+      "url": "https://www.amazon.es/dp/B0H4QMHQBW"
+    },
+    {
+      "ts": 1798186892,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184604",
+      "produto": "Caçarola Moneta Futura de 24cm com revestimento FineGres",
+      "promo": 33.29,
+      "market": 39.65,
+      "disc": 16,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 33,29€ na Amazon.es é o mais baixo encontrado no mercado para esta caçarola, superando o valor oficial da marca (36,60€). [Bloqueado Pyt…",
+      "url": "https://www.amazon.es/dp/B0C3DLPGWP"
     }
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
       1798185673.7719524,
-      1798186266.4124908
+      1798186266.4124908,
+      1798186877.2055142,
+      1798186892.1854887
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23220,7 +23289,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798186251,
+      "ts": 1798186849,
       "reason": "erro 432"
     }
   },
@@ -23346,8 +23415,8 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 14,
-        "evaluated": 11,
+        "seen": 16,
+        "evaluated": 13,
         "published": 1
       }
     },
@@ -23622,8 +23691,8 @@
       "e2_approved": 7,
       "e2_rejected": 15,
       "e2_batches": 19,
-      "rej_low_disc": 21,
-      "rej_no_sources": 9,
+      "rej_low_disc": 22,
+      "rej_no_sources": 10,
       "rej_low_qual": 1,
       "rej_dup": 4,
       "amz_eu_checked": 1,
