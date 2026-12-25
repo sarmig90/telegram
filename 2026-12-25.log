@@ -2824,3 +2824,29 @@
 14:11:11 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FN3S5126): descontosAinanas/184688
 14:11:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:11:14 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 14:15:49 WET (#51798153776) =====
+14:15:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:15:49 | INFO | [Dezcontos.pt] Sem novas publicações.
+14:15:50 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:15:50 | INFO | [PortugalGeek] Sem novas publicações.
+14:15:50 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:15:50 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184689 (ASIN=B0CP2N3Z6N, modelo=gemini-3.5-flash-lite)...
+14:15:55 | INFO | Pesquisa web [tinysearch] 'Colagénio marinho Drasanvi Collmar Beauty pack de 2 com sabor preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [213 hoje, 10367 mês]
+14:15:58 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Drasanvi Collmar Beauty Colagénio Marinho Hidrolisado Romã/Frutos 2x275g — O preço promocional de 54,03€ para o pack de 2 unidades representa um desconto real de cerca de 45% face ao preço de mercado de referência na Atida, tornando a oferta imperdível. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+14:15:58 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184690 (ASIN=B0DX2MYVL7, modelo=gemini-3.5-flash-lite)...
+14:16:01 | INFO | Pesquisa web [tinysearch] 'Bálsamo labial NYX Professional Makeup Fat Oil Slick Click com preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [214 hoje, 10368 mês]
+14:16:10 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): NYX Professional Makeup Fat Oil Slick Click Bálsamo Labial 2g — O preço promocional de 6,45€ (com Subscreva e Poupe) representa um desconto real de cerca de 35% face ao valor habitual de mercado nas principais perfumarias (7,40€ a 9,95€), sendo o preço mais baixo registado. [Bloqueado Python: mediana real 7.50 EUR -> -14%]
+14:16:10 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184691 (ASIN=B0FB312CWV, modelo=gemini-3.5-flash-lite)...
+14:16:26 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [116/900 hoje, 4696 mês]
+14:16:26 | INFO | Pesquisa web [tinysearch] 'Cordão de luzes de Natal Auniq com 432 LEDs 10m preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [215 hoje, 10369 mês]
+14:16:35 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (9.51 EUR vs mediana 25.0 EUR, -62%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:16:35 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:16:35 | INFO | [Chollometro] Sem novas publicações.
+14:16:38 | INFO | Pesquisa reviews [tinysearch] 'Auniq Cordão de luzes de Natal 432 LEDs review pros cons problemas' -> 10 resultado(s) [216 hoje, 10370 mês]
+14:16:38 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:16:38 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:16:38 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+14:16:43 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+14:16:43 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+14:17:01 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Auniq Cordão de luzes de Natal 432 LEDs 10m com comando (1 unidade) — Trata-se de uma marca genérica sem sinal forte e sem pelo menos duas fontes independentes fiáveis com o modelo exato de 432 LEDs na evidência, impossibilitando a validação de um desconto real.
