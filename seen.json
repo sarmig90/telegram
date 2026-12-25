@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290469",
     "descontosAinanas/183926",
     "descontosAinanas/183927",
     "descontosAinanas/183928",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184749",
     "bilbiamtengarsada/291348",
     "bilbiamtengarsada/291349",
-    "bilbiamtengarsada/291350"
+    "bilbiamtengarsada/291350",
+    "bilbiamtengarsada/291351"
   ],
   "alerted_items": {
     "asin:B07PZSJDBK": {
@@ -3184,6 +3184,10 @@
     "asin:B0H98LWLSD": {
       "ts": 1798227092,
       "price": 81.32
+    },
+    "asin:B0GS7473R8": {
+      "ts": 1798227362,
+      "price": 129.3
     }
   },
   "evaluated_fingerprints": [
@@ -7929,6 +7933,24 @@
       "ts": 1798227092.730654,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291350"
+    },
+    {
+      "tokens": [
+        "melitta",
+        "one",
+        "maquina",
+        "cafe",
+        "filtro",
+        "10",
+        "chavenas",
+        "vermelha"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 129.3,
+      "ts": 1798227362.7881827,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291351"
     }
   ],
   "pending_verify": {},
@@ -8011,7 +8033,8 @@
       1798225901.8087559,
       1798226300.482694,
       1798226789.389317,
-      1798227106.1315176
+      1798227106.1315176,
+      1798227366.3923872
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -9109,7 +9132,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 351
+      "2026-12-25": 353
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -9158,7 +9181,7 @@
       "2026-12-22": 436,
       "2026-12-23": 299,
       "2026-12-24": 260,
-      "2026-12-25": 203
+      "2026-12-25": 205
     },
     "vinted": {
       "2026-12-13": 6,
@@ -9171,27 +9194,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/GKJgR0": [
-      {
-        "ts": 1797851655,
-        "p": 6.61,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/14pzkQ": [
-      {
-        "ts": 1797851683,
-        "p": 336.39,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "asin:B0F54TYQ25": [
-      {
-        "ts": 1797851930,
-        "p": 10.95,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FM4BRQ5W": [
       {
         "ts": 1797851939,
@@ -19996,24 +19998,18 @@
         "p": 81.32,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GS7473R8": [
+      {
+        "ts": 1798227362,
+        "p": 129.3,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798225572,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291336",
-      "produto": "Bratz Sassy Stampede Cloe Boneca de moda colecionável (1 unidade)",
-      "promo": 14.08,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "A evidência de pesquisa não contém preços de retalhistas independentes para a variante específica 'Cloe' (apenas 'Yasmin' ou PVPR), impossibilitando a validaçã…",
-      "url": "https://www.amazon.es/dp/B0GDJJRLQZ"
-    },
     {
       "ts": 1798225897,
       "channel": "Dezcontos.pt",
@@ -20195,6 +20191,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 81,32€ é superior aos valores praticados por vários retalhistas independentes e à média de mercado, não constituindo qualquer desconto r…",
       "url": "https://www.amazon.es/dp/B0H98LWLSD"
+    },
+    {
+      "ts": 1798227367,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291351",
+      "produto": "Melitta One Máquina de café de filtro (vermelha)",
+      "promo": 129.3,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes válidas para o modelo específico 'Melitta One' vermelho; as evidências referem modelos diferentes (Therm, Easy II)…",
+      "url": "https://www.amazon.es/dp/B0GS7473R8"
     }
   ],
   "stage1_usage": {
@@ -20378,7 +20387,8 @@
       1798226782.1052933,
       1798227066.3176792,
       1798227075.3295612,
-      1798227092.7306192
+      1798227092.7306192,
+      1798227362.788142
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -20451,8 +20461,8 @@
         "super_published": 24
       },
       "2026-12-25": {
-        "seen": 107,
-        "evaluated": 102,
+        "seen": 108,
+        "evaluated": 103,
         "published": 31,
         "super_published": 22
       }
@@ -20793,14 +20803,14 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 101,
-      "e2_audited": 101,
+      "e1_candidates": 102,
+      "e2_audited": 102,
       "e2_approved": 50,
-      "e2_rejected": 51,
-      "e2_batches": 73,
+      "e2_rejected": 52,
+      "e2_batches": 74,
       "e2_batches_vision": 35,
       "rej_low_disc": 86,
-      "rej_no_sources": 79,
+      "rej_no_sources": 80,
       "rej_low_qual": 2,
       "rej_dup": 48,
       "rej_local": 24,
