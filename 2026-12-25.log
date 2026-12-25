@@ -2892,3 +2892,34 @@
 14:30:58 | INFO | [Descontos AINANAS] Sem novas publicações.
 14:30:58 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:30:58 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 14:31:46 WET (#51800119766) =====
+14:31:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:31:46 | INFO | [Dezcontos.pt] Sem novas publicações.
+14:31:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:31:46 | INFO | [PortugalGeek] Sem novas publicações.
+14:31:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:31:47 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184696 (ASIN=B0D6NFH7TZ, modelo=gemini-3.5-flash-lite)...
+14:31:49 | INFO | Pesquisa web [tinysearch] 'Sapatilhas Geox Desya A para mulher preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [220 hoje, 10374 mês]
+14:31:53 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (67.3 EUR vs mediana 139.9 EUR, -52%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:31:53 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184697 (ASIN=B0G6XC6S7R, modelo=gemini-3.5-flash-lite)...
+14:31:56 | INFO | Pesquisa web [tinysearch] 'Leitor OBD2 LAUNCH Creader E1 com 10 modos leitura e preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [221 hoje, 10375 mês]
+14:31:56 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+14:31:56 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:31:59 | WARNING | Erro na pesquisa ddgs (Leitor OBD2 LAUNCH Creader E1 com 10 modos leitura e preço Portugal Espanha): No results found.
+14:32:08 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Leitor OBD2 LAUNCH Creader E1 — A oferta apresenta um desconto teórico de 39% face ao preço base da Amazon, mas não existem retalhistas independentes suficientes na evidência para confirmar o preço de mercado habitual.
+14:32:08 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184698 (ASIN=B0FJM3WXX6, modelo=gemini-3.5-flash-lite)...
+14:32:12 | INFO | Pesquisa web [tinysearch] 'Aparador multifunções Philips Série 7000 17 em 1 com 26 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [222 hoje, 10376 mês]
+14:32:22 | INFO | Amazon EU [B0FJM3WXX6]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 55.90 € [120/900 hoje, 4700 mês]
+14:32:22 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Philips Aparador multifunções Série 7000 17 em 1 MG7941/15 — O preço promocional de 55,90€ apresenta um desconto real de 31% face à mediana dos preços de mercado nas lojas oficiais e retalhistas (cerca de 83€), ficando ligeiramente abaixo do limiar de 35% exigido para classificação imperdível.
+14:32:23 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:32:23 | INFO | [Chollometro] Sem novas publicações.
+14:32:25 | INFO | Pesquisa reviews [tinysearch] 'Sapatilhas Geox Desya A para mulher (1 par review pros cons problemas' -> 10 resultado(s) [223 hoje, 10377 mês]
+14:32:25 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:32:25 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:32:25 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+14:33:07 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+14:33:07 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+14:33:24 | INFO | Amazon EU [B0D6NFH7TZ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 67.30 € [123/900 hoje, 4703 mês]
+14:33:25 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://sofico.pt/en/products/geox-tenis-desya-com-atacadores-e-fecho-de-correr -> https://sofico.pt/en/products/geox-tenis-desya-com-atacadores-e-fecho-de-correr
+14:33:26 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (8/16 hoje)): Sapatilhas Geox Desya A para mulher (1 par) (-47% / 58.6 EUR)
