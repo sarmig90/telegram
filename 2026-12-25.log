@@ -1614,3 +1614,24 @@
 09:15:46 | INFO | [Descontos AINANAS] Sem novas publicações.
 09:15:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 09:15:47 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 09:21:08 WET (#51762026605) =====
+09:21:08 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:21:08 | INFO | [Dezcontos.pt] Sem novas publicações.
+09:21:08 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:21:08 | INFO | [PortugalGeek] Sem novas publicações.
+09:21:09 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:21:10 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184614 (ASIN=B07283YK9D, modelo=gemini-3.5-flash-lite)...
+09:21:14 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [36/900 hoje, 4616 mês]
+09:21:14 | INFO | Pesquisa web [tinysearch] 'Bálsamo facial American Crew All In One com SPF 15 preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [85 hoje, 10239 mês]
+09:21:14 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:21:14 | INFO | Pesquisa web [exa] 'Bálsamo facial American Crew All In One com SPF 15 preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 6/2 lojas indep. relevantes) [24/45 hoje, 743 mês]
+09:21:20 | INFO | Justificação reconciliada em Python (desconto no texto (45%) difere do cabeçalho (54%)): American Crew All-In-One Face Balm SPF 15 170ml
+09:21:20 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (9.14 EUR vs mediana 19.66 EUR, -54%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:21:21 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:21:21 | INFO | [Chollometro] Sem novas publicações.
+09:21:23 | INFO | Pesquisa reviews [tinysearch] 'American Crew All-In-One Face Balm SPF 15 review pros cons problemas' -> 10 resultado(s) [86 hoje, 10240 mês]
+09:21:23 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:21:25 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+09:21:25 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:21:42 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (2/16 hoje)): American Crew All-In-One Face Balm SPF 15 170ml (-48% / 8.49 EUR)
