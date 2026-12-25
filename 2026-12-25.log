@@ -1184,3 +1184,36 @@
 07:05:51 | INFO | [Descontos AINANAS] Sem novas publicações.
 07:05:51 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 07:05:51 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 07:11:04 WET (#51745160437) =====
+07:11:04 | WARNING | Falha ao ler getUpdates do Telegram: [Errno 104] Connection reset by peer
+07:11:04 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+07:11:04 | INFO | [Dezcontos.pt] Sem novas publicações.
+07:11:05 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+07:11:05 | INFO | [PortugalGeek] Sem novas publicações.
+07:11:05 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+07:11:06 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184593 (ASIN=B08Q3MWSV2, modelo=gemini-3.1-flash-lite)...
+07:11:27 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [23/900 hoje, 4603 mês]
+07:11:27 | INFO | Pesquisa web [tinysearch] 'Auriculares sem fios Beats Flex com até 12h de autonomia preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [53 hoje, 10207 mês]
+07:11:31 | INFO | Justificação reconciliada em Python (desconto no texto (40%) difere do cabeçalho (49%)): Auriculares sem fios Beats Flex (1 unidade)
+07:11:31 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (40.65 EUR vs mediana 79.97 EUR, -49%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+07:11:32 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184594 (ASIN=B096MPZH4K, modelo=gemini-3.1-flash-lite)...
+07:11:36 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [24/900 hoje, 4604 mês]
+07:11:36 | INFO | Pesquisa web [tinysearch] 'Garrafa de água TATAY Urban Drink 650ml com tampa hermética preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [54 hoje, 10208 mês]
+07:11:42 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [26/900 hoje, 4606 mês]
+07:11:42 | INFO | Pesquisa web [tinysearch] 'Garrafa de água TATAY Urban Drink com tampa preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [55 hoje, 10209 mês]
+07:11:42 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+07:11:43 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [27/900 hoje, 4607 mês]
+07:11:43 | INFO | Pesquisa web [exa] 'Garrafa de água TATAY Urban Drink com tampa preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [12/45 hoje, 731 mês]
+07:11:47 | INFO | Pesquisa web [ddgs] 'Garrafa de água TATAY Urban Drink 650ml com tampa hermética preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [3 hoje, 1519 mês]
+07:11:49 | WARNING | Erro na pesquisa ddgs (Garrafa de água TATAY Urban Drink com tampa preço Portugal Espanha): No results found.
+07:11:57 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Garrafa TATAY Urban Drink 650ml — O preço promocional de 6,63€ não representa um desconto real de 35%, uma vez que o produto pode ser encontrado em retalhistas nacionais por valores próximos ou inferiores (5,99€ + portes). A oferta é comum e não constitui uma oportunidade imperdível.
+07:11:57 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+07:11:57 | INFO | [Chollometro] Sem novas publicações.
+07:12:03 | INFO | Pesquisa reviews [tinysearch] 'Auriculares sem fios Beats Flex review pros cons problemas' -> 10 resultado(s) [56 hoje, 10210 mês]
+07:12:03 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+07:12:03 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+07:12:03 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+07:12:03 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+07:12:03 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+07:12:04 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Auriculares sem fios Beats Flex (1 unidade) — O preço promocional de 40,65€ representa um desconto real de 44% face ao preço de mercado validado de 72,99€ na PcComponentes.pt, superando o limiar de 35% para ser considerado imperdível. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
