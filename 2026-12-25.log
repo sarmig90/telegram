@@ -4971,3 +4971,36 @@
 23:26:30 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1005. The request's expected output tokens exceed the enforc…
 23:26:30 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 23:26:37 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Amazon Kindle Scribe 11" 64 GB com Caneta Premium — O desconto real de 29% face ao preço de referência da Amazon.es (569,99 €) não atinge o limiar de 35% exigido para oferta imperdível sem mínimo histórico comprovado. Não há retalhistas independentes válidos na evidência para validar o preço habitual fora da Amazon.
+
+===== RUN 2026-12-25 23:30:59 WET (#51864552989) =====
+23:30:59 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:31:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291360 (ASIN=B0DS78MKJF, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+23:31:04 | INFO | Pesquisa web [tinysearch] 'QUARKZMAN Conjunto de 3 etiquetas para bagagem em caqui escuro preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [410 hoje, 10564 mês]
+23:31:04 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+23:31:04 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+23:31:08 | WARNING | Erro na pesquisa ddgs (QUARKZMAN Conjunto de 3 etiquetas para bagagem em caqui escuro preço Portugal Espanha): No results found.
+23:31:09 | INFO | Pesquisa Google Shopping [serpapi] 'QUARKZMAN Conjunto de 3 etiquetas para bagagem em caqui escuro' -> 1 loja(s) (1 independentes, 8/8 hoje, 120 mês)
+23:31:13 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.01 EUR vs mediana 14.69 EUR, -66%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+23:31:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291361 (ASIN=B0BBQ81B85, modelo=gemini-3.5-flash-lite)...
+23:31:19 | INFO | Pesquisa web [tinysearch] 'SAICOOS 2 bolas refrigerantes reutilizáveis em aço inoxidável para bebidas preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [411 hoje, 10565 mês]
+23:31:26 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): SAICOOS | Pack 2 bolas refrigerantes reutilizáveis em aço inoxidável 55 mm — Apesar do desconto anunciado face ao preço de referência da Amazon, a ausência de retalhistas independentes comparáveis na evidência impede uma validação rigorosa.
+23:31:26 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291362 (ASIN=B0BGPK7SHL, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+23:31:41 | INFO | TinyFetch: 2/3 URL(s) lidos -> 1 preço(s) extraído(s) [239/900 hoje, 4819 mês]
+23:31:41 | INFO | Pesquisa web [tinysearch] 'COCUNAT Método Curly Duo para definição de caracóis com booster preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [412 hoje, 10566 mês]
+23:31:48 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (27.92 EUR vs mediana 44.6 EUR, -37%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+23:31:48 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:31:48 | INFO | [PortugalGeek] Sem novas publicações.
+23:31:48 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:31:48 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:31:49 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:31:49 | INFO | [Chollometro] Sem novas publicações.
+23:31:51 | INFO | Pesquisa reviews [tinysearch] 'QUARKZMAN Conjunto de 3 etiquetas para bagagem em review pros cons problemas' -> 8 resultado(s) [413 hoje, 10567 mês]
+23:31:54 | INFO | Pesquisa reviews [tinysearch] 'Cocunat Método Curly | Duo para definição de review pros cons problemas' -> 3 resultado(s) [414 hoje, 10568 mês]
+23:31:54 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+23:31:54 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:31:54 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:31:54 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+23:31:54 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+23:31:56 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): QUARKZMAN Conjunto de 3 etiquetas para bagagem em caqui escuro — Rejeitado por falta de fontes independentes fiáveis para a marca específica QUARKZMAN; a evidência de mercado refere produtos de outras marcas (Decathlon, Hama) ou variantes diferentes, impedindo a validação rigorosa do desconto real face ao preço habitual deste modelo exato.
+23:31:56 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (37%)): Cocunat Método Curly | Duo para definição de caracóis (Curl…
+23:31:58 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (43/95 hoje)): Cocunat Método Curly | Duo para definição de caracóis (Curl Booster 250 ml + Curl Moisturizer 150 ml) (-37% / 16.68 EUR)
