@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183901",
     "descontosAinanas/183902",
     "descontosAinanas/183903",
     "descontosAinanas/183904",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184721",
     "descontosAinanas/184722",
     "chollometro/91123",
-    "chollometro/91124"
+    "chollometro/91124",
+    "descontosAinanas/184723"
   ],
   "alerted_items": {
     "asin:B0DR1HN754": {
@@ -3100,6 +3100,10 @@
     "url:worten.pt/produtos/maquina-de-lavar-loica-de-encastre-beko-bdin38440p-14-conjuntos-59-8-cm-painel-preto-8903472": {
       "ts": 1798219567,
       "price": 366.99
+    },
+    "asin:B0DPR31CRW": {
+      "ts": 1798221060,
+      "price": 20.32
     }
   },
   "evaluated_fingerprints": [
@@ -7513,6 +7517,27 @@
       "ts": 1798219567.0929894,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184721"
+    },
+    {
+      "tokens": [
+        "mascote",
+        "virtual",
+        "tamagotchi",
+        "angel",
+        "lovely",
+        "cresce",
+        "ovo",
+        "adulto",
+        "permite",
+        "alimentar",
+        "brincar"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 20.32,
+      "ts": 1798221060.975006,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184723"
     }
   ],
   "pending_verify": {},
@@ -8570,7 +8595,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 247
+      "2026-12-25": 248
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -19416,24 +19441,18 @@
         "p": 366.99,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DPR31CRW": [
+      {
+        "ts": 1798221060,
+        "p": 20.32,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798209967,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184702",
-      "produto": "Diana eletrónica oneConcept Masterdarter",
-      "promo": 113.21,
-      "market": 141.99,
-      "disc": 20,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 113,21€ fica abaixo da mediana de mercado recolhida (141,99€), traduzindo-se num desconto real de cerca de 20%, o qual não atinge o limi…",
-      "url": "https://www.amazon.es/dp/B01N41D6TB"
-    },
     {
       "ts": 1798209987,
       "channel": "Descontos AINANAS",
@@ -19615,6 +19634,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um desconto considerável face ao preço riscado anunciado, mas a ausência de preços de mercado concorrentes na evidência impede a confirmação…",
       "url": "https://www.worten.pt/produtos/maquina-de-lavar-loica-de-encastre-beko-bdin38440p-14-conjuntos-59-8-cm-painel-preto-8903472?sv1=affiliate&sv_campaign_id=729509&awc=99897_1798219544_bdd83df081bd604e9073e2166f8fefbf&utm_so"
+    },
+    {
+      "ts": 1798221060,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184723",
+      "produto": "Bandai, Mascote Virtual Tamagotchi Angel Lovely, 1 unidade",
+      "promo": 20.32,
+      "market": 23.19,
+      "disc": 12,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 20,32€ fica em linha com a oferta mais baixa encontrada no mercado, representando um desconto real de cerca de 15% face à mediana dos re…",
+      "url": "https://www.amazon.es/dp/B0DPR31CRW"
     }
   ],
   "stage1_usage": {
@@ -19739,7 +19771,8 @@
       1798218096.6255922,
       1798219256.7999651,
       1798219271.029181,
-      1798219567.0929465
+      1798219567.0929465,
+      1798221060.9749641
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -19873,8 +19906,8 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 132,
-        "evaluated": 85,
+        "seen": 133,
+        "evaluated": 86,
         "published": 14,
         "super_published": 5
       }
@@ -20159,7 +20192,7 @@
       "e2_rejected": 35,
       "e2_batches": 54,
       "e2_batches_vision": 30,
-      "rej_low_disc": 66,
+      "rej_low_disc": 67,
       "rej_no_sources": 53,
       "rej_low_qual": 2,
       "rej_dup": 45,
