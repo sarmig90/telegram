@@ -3954,3 +3954,35 @@
 19:06:11 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
 19:06:11 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 19:06:12 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Bratz Sassy Stampede Cloe Boneca de moda colecionável (1 unidade) — A evidência de pesquisa não contém preços de retalhistas independentes para a variante específica 'Cloe' (apenas 'Yasmin' ou PVPR), impossibilitando a validação do desconto real face ao mercado. A ausência de fontes fiáveis independentes e de histórico Amazon verificável obriga à rejeição por falta de prova de preço habitual.
+
+===== RUN 2026-12-25 19:10:43 WET (#51834354991) =====
+19:10:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:10:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291337 (ASIN=B0FTZ8JYJP, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:11:03 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [185/900 hoje, 4765 mês]
+19:11:03 | INFO | Pesquisa web [tinysearch] 'adidas Essentials 3-Stripes Padded Slim T-shirt desportiva para mulher preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [318 hoje, 10472 mês]
+19:11:03 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:11:03 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:11:07 | WARNING | Erro na pesquisa ddgs (adidas Essentials 3-Stripes Padded Slim T-shirt desportiva para mulher preço Portugal Espanha): No results found.
+19:11:08 | INFO | Pesquisa Google Shopping [serpapi] 'adidas Essentials 3-Stripes Padded Slim T-shirt desportiva para mulher' -> 10 loja(s) (10 independentes, 5/8 hoje, 117 mês)
+19:11:10 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (14.69 EUR vs mediana 20.55 EUR, -29%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+19:11:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291338 (ASIN=B0H75TFHQK, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:11:16 | INFO | Pesquisa web [tinysearch] 'EUCOCO Conjunto de 8 mini quadros magnéticos para festas de preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [319 hoje, 10473 mês]
+19:11:19 | INFO | Pesquisa web [tinysearch] 'EUCOCO Conjunto de 8 mini quadros magnéticos para preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 0/2 lojas indep. relevantes) [320 hoje, 10474 mês]
+19:11:22 | INFO | Pesquisa web [ddgs] 'EUCOCO Conjunto de 8 mini quadros magnéticos para festas de preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [45 hoje, 1561 mês]
+19:11:25 | INFO | Pesquisa web [ddgs] 'EUCOCO Conjunto de 8 mini quadros magnéticos para preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [46 hoje, 1562 mês]
+19:11:28 | INFO | Pesquisa web [ddgs] 'EUCOCO Conjunto de 8 mini preço' -> 6 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [47 hoje, 1563 mês]
+19:11:29 | WARNING | SerpApi devolveu erro (Google hasn't returned any results for this query.).
+19:11:37 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): EUCOCO Conjunto de 8 mini quadros magnéticos para festas de aniversário infantis — A oferta apresenta um desconto aparente de 30% face ao preço anterior indicado, mas a falta de comparadores externos ou histórico verificado impede a confirmação rigorosa do mínimo histórico.
+19:11:38 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:11:38 | INFO | [PortugalGeek] Sem novas publicações.
+19:11:38 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:11:38 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:11:39 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:11:39 | INFO | [Chollometro] Sem novas publicações.
+19:11:41 | INFO | Pesquisa reviews [tinysearch] 'adidas Essentials 3-Stripes Padded Slim T-shirt desportiva para review pros cons problemas' -> 10 resultado(s) [321 hoje, 10475 mês]
+19:11:41 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:11:41 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:11:41 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:11:41 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+19:11:41 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:11:43 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): adidas Essentials 3-Stripes Padded Slim T-shirt desportiva para mulher — O preço promocional de 14,69 € representa um desconto real de 45% face à mediana de mercado de 26,90 €, sendo inferior ao preço mais baixo encontrado em retalhista independente (adidas.pt a 16,25 €). [Bloqueado Python (2.ª auditoria): teto média 90d 20.55 EUR (lojas 28.97 EUR) -> -29%]
