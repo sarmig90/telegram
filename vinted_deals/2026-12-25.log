@@ -763,3 +763,69 @@
 2026-12-25 20:19:10 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
 2026-12-25 20:19:12 [INFO]   [IA gemini+visão · 4 fotos] #11299844853 'Camisa Masculina Sacoor Blue Nova (Tam. ' (26.00 € | -43%) -> approved=False score=5 [GATE: colarinho na etiqueta fora de L (43; aceite apenas 41–42); tamanho na etiqueta incompatível com L masculino; algodão/básico acima do teto (31.50 € > 24 €); etiqueta de composição ausente/ilegível acima de 15 € (31.50 €)] | A peça foi rejeitada por apresentar um tamanho de colarinho 43, que excede o limite máximo estritamente definido de 42 para o perfil do comprador. Além disso, o preço total à porta excede o teto de 24,00 € estabelecido para camisas.
 2026-12-25 20:19:13 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 14 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
+2026-12-25 20:53:45 [INFO] ========== RUN 2026-12-25 20:53:45 (WET) ==========
+2026-12-25 20:53:45 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-25 20:53:45 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-25 20:53:47 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 20:53:47 [INFO] Queda relevante de preço em #11315790009: 19.99 € -> 14.95 €
+2026-12-25 20:53:48 [INFO]   [Detalhe #11316292065] fotos encontradas: 3 -> selecionadas: 3 | descrição: 295 chars
+2026-12-25 20:53:49 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-25 20:53:52 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-25 20:54:27 [WARNING] Gemini (gemini-3.1-flash-lite) falhou por rede/timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=35)
+2026-12-25 20:54:29 [INFO]   [IA gemini+visão · 3 fotos] #11316292065 'Maglione Lacoste scollo a V verde brilla' (15.50 € | -66%) -> approved=False score=4 [GATE: etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (20.48 €)] | A peça não apresenta etiqueta de composição legível nem medidas físicas, impossibilitando a verificação da qualidade do material e do ajuste ao corpo. A cor viva e a ausência de dados técnicos impedem a aprovação.
+2026-12-25 20:54:29 [INFO]   [Detalhe #11316248298] fotos encontradas: 4 -> selecionadas: 4 | descrição: 11 chars
+2026-12-25 20:54:36 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-25 20:54:36 [WARNING] Gemini (gemini-3.5-flash-lite) despromovido para o fim da fila nesta execução (2 falhas HTTP 503).
+2026-12-25 20:55:01 [INFO]   [IA gemini+visão · 4 fotos] #11316248298 'Malha Lacoste' (20.00 € | -58%) -> approved=False score=5 [GATE: algodão/básico acima do teto (25.20 € > 24 €); etiqueta de composição ausente/ilegível acima de 15 € (25.20 €)] | A peça apresenta o tamanho correto (FR 5), mas não foram fornecidas medidas nem a etiqueta de composição, impossibilitando a verificação do estado do tecido e da sua natureza. O preço à porta excede o limite de segurança para peças sem confirmação de material.
+2026-12-25 20:55:01 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-25 20:55:02 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 20:55:03 [INFO]   [Detalhe #11316116743] fotos encontradas: 4 -> selecionadas: 4 | descrição: 182 chars
+2026-12-25 20:55:41 [WARNING] Gemini (gemini-3.1-flash-lite) falhou por rede/timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=35)
+2026-12-25 20:56:16 [WARNING] Gemini (gemini-3.1-flash-lite-preview) falhou por rede/timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=35)
+2026-12-25 20:56:16 [WARNING] Gemini (gemini-3.8-flash) em 429 — retirado da rotação nesta execução.
+2026-12-25 20:56:17 [WARNING] Gemini (gemini-3.7-flash) em 429 — retirado da rotação nesta execução.
+2026-12-25 20:56:49 [INFO]   [IA gemini+visão · 4 fotos] #11316116743 'Pantalón negro Massimo Dutti Jogger Fit' (15.00 € | -64%) -> approved=False score=4 [GATE: etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | Peça da linha masculina Massimo Dutti (etiqueta preta), mas sem qualquer indicação de tamanho visível nas fotos, título ou descrição. Rejeitado por incerteza total do tamanho real e falta de etiqueta de composição.
+2026-12-25 20:56:49 [INFO]   [Detalhe #11315469801] fotos encontradas: 5 -> selecionadas: 5 | descrição: 102 chars
+2026-12-25 20:57:29 [WARNING] Gemini (gemini-3.1-flash-lite) falhou por rede/timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=35)
+2026-12-25 20:57:29 [WARNING] Gemini (gemini-3.1-flash-lite) despromovido para o fim da fila nesta execução (2 falhas rede/timeout).
+2026-12-25 20:58:04 [WARNING] Gemini (gemini-3.1-flash-lite-preview) falhou por rede/timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=35)
+2026-12-25 20:58:04 [WARNING] Gemini (gemini-3.1-flash-lite-preview) despromovido para o fim da fila nesta execução (2 falhas rede/timeout).
+2026-12-25 20:58:04 [WARNING] Gemini (gemini-3.6-flash) em 429 — retirado da rotação nesta execução.
+2026-12-25 20:58:08 [INFO]   [IA gemini+visão · 5 fotos] #11315469801 'Massimo Dutti Burgundy knit sweater' (20.00 € | -54%) -> approved=False score=4 [P:53 C:72 cm] [GATE: sem fotografia completa das costas da peça; algodão/básico acima do teto (25.20 € > 24 €); etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (25.20 €)] | Peça sem fotografia das costas visível e sem etiqueta de composição legível (a etiqueta secundária indica apenas marketing 'Cotton Silk Cashmere' sem percentagens). O preço total à porta excede o limite estrito para artigos sem confirmação total.
+2026-12-25 20:58:08 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-25 20:58:09 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 20:58:10 [INFO]   [Detalhe #11295826177] fotos encontradas: 7 -> selecionadas: 7 | descrição: 80 chars
+2026-12-25 20:58:18 [INFO]   [IA gemini+visão · 7 fotos] #11295826177 'Camisola Mike davis' (18.00 € | -58%) -> approved=False score=3 [GATE: sem fotografia completa da frente da peça; sem fotografia completa das costas da peça; tamanho na etiqueta incompatível com L masculino] | Peça rejeitada por contradição grave no tamanho (etiqueta indica L mas o vendedor assume explicitamente que encolheu e serve como M) e por ausência de fotografias completas da frente e costas da peça inteira.
+2026-12-25 20:58:19 [INFO]   [Detalhe #11295753900] fotos encontradas: 6 -> selecionadas: 6 | descrição: 43 chars
+2026-12-25 20:58:24 [INFO]   [IA gemini+visão · 6 fotos] #11295753900 'Camisola Mike davis' (18.00 € | -58%) -> approved=False score=4 [GATE: lã/caxemira sem medidas acima de 17 € (23.10 €)] | Peça rejeitada devido à presença de 50% de acrílico na composição (sintético fraco como fibra principal numa malha), além de não apresentar medidas reais confirmadas.
+2026-12-25 20:58:24 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-25 20:58:25 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 20:58:25 [INFO]   [Detalhe #11315981430] fotos encontradas: 7 -> selecionadas: 7 | descrição: 454 chars
+2026-12-25 20:58:34 [INFO]   [IA gemini+visão · 7 fotos] #11315981430 'Maglia manica lunga Polo Ralph Lauren ve' (18.00 € | -63%) -> approved=False score=5 [P:55 C:66 cm] [GATE: sem fotografia completa das costas da peça; comprimento curto para 1,86 m (66 cm); etiqueta de composição ausente/ilegível acima de 15 € (23.10 €)] | Peça de marca moderna com tamanho L legível na etiqueta de gola, medidas consistentes e bom estado aparente nas zonas visíveis. Preço à porta competitivo face ao valor de mercado, aprovado com nota moderada por falta de foto traseira e etiqueta de composição ilegível.
+2026-12-25 20:58:35 [INFO]   [Detalhe #11285856672] fotos encontradas: 8 -> selecionadas: 8 | descrição: 813 chars
+2026-12-25 20:58:46 [INFO]   [IA gemini+visão · 8 fotos] #11285856672 'Polo Ralph Lauren arancione taglia L Uom' (19.50 € | -60%) -> approved=False score=3 [P:53 C:68 cm] [GATE: sem fotografia completa da frente da peça; sem fotografia completa das costas da peça; polo (lista negra); tamanho na etiqueta incompatível com L ('M'); tamanho na etiqueta incompatível com L masculino; etiqueta de coleção antiga/vintage; algodão/básico acima do teto (24.68 € > 24 €)] | Peça rejeitada por acumulação de falhas críticas: etiqueta de tamanho indica M (incompatível com o L alvo), etiqueta vintage com 'Polo by Ralph Lauren', ausência de foto completa das costas e item classificado na lista negra absoluta (polo).
+2026-12-25 20:58:46 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-25 20:58:47 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 20:58:47 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-25 20:58:48 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 20:58:48 [INFO]   [Detalhe #11316287725] fotos encontradas: 4 -> selecionadas: 4 | descrição: 45 chars
+2026-12-25 20:58:53 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-25 20:59:28 [WARNING] Gemini (gemini-3.1-flash-lite) falhou por rede/timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=35)
+2026-12-25 21:00:03 [WARNING] Gemini (gemini-3.1-flash-lite-preview) falhou por rede/timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=35)
+2026-12-25 21:00:03 [WARNING] IA 'gemini' falhou em #11316287725: Gemini falhou: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=35)
+2026-12-25 21:00:03 [WARNING] Groq sem modelo de visão detetado; modelos ativos na conta (11): allam-2-7b, canopylabs/orpheus-arabic-saudi, canopylabs/orpheus-v1-english, meta-llama/llama-prompt-guard-2-22m, meta-llama/llama-prompt-guard-2-86m, openai/gpt-oss-120b, openai/gpt-oss-20b, openai/gpt-oss-safeguard-20b, qwen/qwen3.8-27b, whisper-large-v3, whisper-large-v3-turbo
+2026-12-25 21:00:03 [WARNING] IA 'groq' (visão) falhou em #11316287725: Sem modelo de visão ativo na Groq.
+2026-12-25 21:00:04 [WARNING] IA 'openrouter' (visão) falhou em #11316287725: 503 Server Error: Service Unavailable for url: https://openrouter.ai/api/v1/chat/completions
+2026-12-25 21:00:04 [INFO]   [IA fallback] #11316287725 'Tommy hilfiger' (12.00 € | -68%) -> approved=False score=5 | Sem auditoria visual disponível (todos os modelos de visão falharam nesta tentativa).
+2026-12-25 21:00:04 [INFO]   [Detalhe #11316182050] fotos encontradas: 5 -> selecionadas: 5 | descrição: 167 chars
+2026-12-25 21:00:12 [INFO]   [IA gemini+visão · 5 fotos] #11316182050 'Pull Tommy Hilfiger homme en coton et la' (12.50 € | -67%) -> approved=False score=5 [GATE: sem fotografia completa das costas da peça; etiqueta de composição ausente/ilegível acima de 15 € (17.32 €)] | Pull Tommy Hilfiger em tamanho L etiquetado, com aspeto limpo nas fotos visíveis e preço atraente à porta, aprovado com nota máxima de cautela por ausência de medidas e etiqueta de composição detalhada.
+2026-12-25 21:00:12 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-25 21:00:13 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 21:00:13 [INFO] Queda relevante de preço em #11315182037: 19.00 € -> 16.00 €
+2026-12-25 21:00:13 [INFO]   [Detalhe #11316126865] fotos encontradas: 3 -> selecionadas: 3 | descrição: 93 chars
+2026-12-25 21:00:19 [INFO]   [IA gemini+visão · 3 fotos] #11316126865 'Pantalon Uniqlo homme' (15.00 € | -56%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino] | Calças Uniqlo em tamanho M na etiqueta (incompatível com o alvo W34-W36), apesar de composição legível e preço aceitável.
+2026-12-25 21:00:19 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-25 21:00:20 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 21:00:20 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-25 21:00:21 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 21:00:21 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 11 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
