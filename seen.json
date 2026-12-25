@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183811",
-    "bilbiamtengarsada/290343",
     "bilbiamtengarsada/290344",
     "bilbiamtengarsada/290345",
     "bilbiamtengarsada/290346",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/291266",
     "descontosAinanas/184591",
     "bilbiamtengarsada/291267",
-    "bilbiamtengarsada/291268"
+    "bilbiamtengarsada/291268",
+    "bilbiamtengarsada/291269",
+    "bilbiamtengarsada/291270"
   ],
   "alerted_items": {
     "asin:B08X14J7VW": {
@@ -3776,6 +3776,14 @@
     "asin:B09HCDTWM1": {
       "ts": 1798161671,
       "price": 67.29
+    },
+    "asin:B0D983F79F": {
+      "ts": 1798161965,
+      "price": 22.64
+    },
+    "asin:B0H1YW7H9H": {
+      "ts": 1798161982,
+      "price": 18.29
     }
   },
   "evaluated_fingerprints": [
@@ -10309,6 +10317,53 @@
       "ts": 1798161671.166234,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291268"
+    },
+    {
+      "tokens": [
+        "severin",
+        "wk",
+        "3489",
+        "chaleira",
+        "eletrica",
+        "2400",
+        "filtro",
+        "anticalcario"
+      ],
+      "codes": [
+        "3489",
+        "2400"
+      ],
+      "strong_codes": [
+        "3489",
+        "2400"
+      ],
+      "price": 22.64,
+      "ts": 1798161965.2715404,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291269"
+    },
+    {
+      "tokens": [
+        "braun",
+        "silk",
+        "epil",
+        "fg1105",
+        "aparador",
+        "precisao",
+        "zona",
+        "biquini",
+        "sobrancelhas"
+      ],
+      "codes": [
+        "fg1105"
+      ],
+      "strong_codes": [
+        "fg1105"
+      ],
+      "price": 18.29,
+      "ts": 1798161982.8774197,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291270"
     }
   ],
   "pending_verify": {},
@@ -10366,7 +10421,8 @@
       1798160516.4670699,
       1798160762.7816846,
       1798160805.0131319,
-      1798161053.9449017
+      1798161053.9449017,
+      1798161985.9365795
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -12184,7 +12240,7 @@
       "2026-12-22": 45,
       "2026-12-23": 45,
       "2026-12-24": 45,
-      "2026-12-25": 10
+      "2026-12-25": 11
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -12202,7 +12258,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 43
+      "2026-12-25": 48
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12251,7 +12307,7 @@
       "2026-12-22": 436,
       "2026-12-23": 299,
       "2026-12-24": 260,
-      "2026-12-25": 15
+      "2026-12-25": 17
     },
     "vinted": {
       "2026-12-13": 6,
@@ -12264,20 +12320,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B014QRMO2O": [
-      {
-        "ts": 1797812743,
-        "p": 5.76,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B07V4MCGRG": [
-      {
-        "ts": 1797812755,
-        "p": 15.2,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B08J4FJ63D": [
       {
         "ts": 1797813059,
@@ -23027,37 +23069,25 @@
         "p": 67.29,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0D983F79F": [
+      {
+        "ts": 1798161965,
+        "p": 22.64,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0H1YW7H9H": [
+      {
+        "ts": 1798161982,
+        "p": 18.29,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798158676,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291253",
-      "produto": "FV Hydrating Foundation, 30 ml",
-      "promo": 6.41,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "A marca FV não possui presença comercial em retalhistas independentes em Portugal, tratando-se de uma marca de distribuição direta/genérica. Por falta de compa…",
-      "url": "https://www.amazon.es/dp/B0BFVDGBG7"
-    },
-    {
-      "ts": 1798158694,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184589",
-      "produto": "Diealles Shine, Pack de 12 velas LED recarregáveis com base de carregamento e comando",
-      "promo": 24.21,
-      "market": 23.19,
-      "disc": -4,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional (24,21 €) é superior ao preço de mercado encontrado em comparador independente (23,19 €), resultando num 'desconto' negativo. A evidência d…",
-      "url": "https://www.amazon.es/dp/B0FQ9ZXNYH"
-    },
     {
       "ts": 1798158963,
       "channel": "Dezcontos.pt",
@@ -23226,6 +23256,32 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço de 1,82€ está alinhado com o valor de mercado praticado por retalhistas especializados, não representando um desconto significativo ou um mínimo histór…",
       "url": "https://www.amazon.es/dp/B001ANZ60A"
+    },
+    {
+      "ts": 1798161982,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291270",
+      "produto": "Braun Silk·épil FG1105 Aparador de precisão",
+      "promo": 18.29,
+      "market": 17.89,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 18,29€ é superior ao preço praticado por outros retalhistas independentes encontrados (17,89€), não constituindo uma oportunidade de pou…",
+      "url": "https://www.amazon.es/dp/B0H1YW7H9H"
+    },
+    {
+      "ts": 1798161986,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291269",
+      "produto": "Chaleira elétrica Severin WK 3489, 1 L, 2400 W",
+      "promo": 22.64,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "A evidência de pesquisa contém apenas preços de modelos diferentes (WK 3401, WK 4325, WK 3468) ou referências sem preço claro para o WK 3489. Sem fontes indepe…",
+      "url": "https://www.amazon.es/dp/B0D983F79F"
     }
   ],
   "stage1_usage": {
@@ -23559,14 +23615,16 @@
       1798161050.6297884,
       1798161360.6042063,
       1798161658.0948691,
-      1798161671.1661882
+      1798161671.1661882,
+      1798161965.271494,
+      1798161982.8773723
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798161663,
+      "ts": 1798161975,
       "reason": "erro 432"
     }
   },
@@ -23631,8 +23689,8 @@
         "super_published": 24
       },
       "2026-12-25": {
-        "seen": 25,
-        "evaluated": 24,
+        "seen": 27,
+        "evaluated": 26,
         "published": 6,
         "super_published": 5
       }
@@ -23962,15 +24020,16 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 15,
-      "e2_audited": 15,
+      "e1_candidates": 16,
+      "e2_audited": 16,
       "e2_approved": 6,
-      "e2_rejected": 9,
-      "e2_batches": 12,
-      "rej_low_disc": 13,
-      "rej_no_sources": 6,
+      "e2_rejected": 10,
+      "e2_batches": 13,
+      "rej_low_disc": 14,
+      "rej_no_sources": 7,
       "rej_low_qual": 1,
       "rej_dup": 2,
+      "amz_eu_checked": 1,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
           "429": 2
@@ -23978,8 +24037,7 @@
         "gemini-3.5-flash-lite": {
           "429": 1
         }
-      },
-      "amz_eu_checked": 1
+      }
     }
   }
 }
