@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290334",
     "bilbiamtengarsada/290335",
     "bilbiamtengarsada/290336",
     "bilbiamtengarsada/290337",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184589",
     "bilbiamtengarsada/291254",
     "bilbiamtengarsada/291255",
-    "bilbiamtengarsada/291256"
+    "bilbiamtengarsada/291256",
+    "bilbiamtengarsada/291257"
   ],
   "alerted_items": {
     "asin:B08X14J7VW": {
@@ -3716,6 +3716,10 @@
     "asin:B016D48U8U": {
       "ts": 1798159263,
       "price": 7.58
+    },
+    "asin:B07BSRJCGH": {
+      "ts": 1798159565,
+      "price": 6.68
     }
   },
   "evaluated_fingerprints": [
@@ -9983,6 +9987,27 @@
       "ts": 1798159263.8132534,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291256"
+    },
+    {
+      "tokens": [
+        "maybelline",
+        "new",
+        "york",
+        "instant",
+        "anti",
+        "age",
+        "eraser",
+        "corretor",
+        "liquido",
+        "olheiras",
+        "imperfeicoes"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 6.68,
+      "ts": 1798159565.9760644,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291257"
     }
   ],
   "pending_verify": {},
@@ -11831,7 +11856,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 22
+      "2026-12-25": 23
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11893,13 +11918,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0D37X9NB4": [
-      {
-        "ts": 1797811551,
-        "p": 48.15,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0DH4YCV7J": [
       {
         "ts": 1797811562,
@@ -22639,24 +22657,18 @@
         "p": 7.58,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B07BSRJCGH": [
+      {
+        "ts": 1798159565,
+        "p": 6.68,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798151172,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184582",
-      "produto": "Sapatilhas Geox Snake K para homem, 1 par",
-      "promo": 53.01,
-      "market": 56.0,
-      "disc": 5,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 53,01€ é bastante competitivo face aos habituais 111,72€ indicados e alinhado com os valores praticados no outlet oficial da marca para…",
-      "url": "https://www.amazon.es/dp/B00DWSLD76"
-    },
     {
       "ts": 1798151466,
       "channel": "Descontos AINANAS",
@@ -22838,6 +22850,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de fontes independentes fiáveis para o modelo específico (as evidências referem marcas diferentes como Kadoing ou Mary's). Sem comparação d…",
       "url": "https://www.amazon.es/dp/B0GFWR816P"
+    },
+    {
+      "ts": 1798159565,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291257",
+      "produto": "Maybelline New York Instant Anti Age Eraser, 6,8 ml",
+      "promo": 6.68,
+      "market": 8.26,
+      "disc": 19,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço de 6,68€ é inferior à mediana do mercado (aprox. 8,25€) e representa um desconto real de 25% face ao preço habitual, sendo uma excelente oportunidade p…",
+      "url": "https://www.amazon.es/dp/B07BSRJCGH"
     }
   ],
   "stage1_usage": {
@@ -23158,7 +23183,8 @@
       1798158690.7759485,
       1798158942.8076918,
       1798158963.574494,
-      1798159263.813211
+      1798159263.813211,
+      1798159565.9760315
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -23230,8 +23256,8 @@
         "super_published": 24
       },
       "2026-12-25": {
-        "seen": 13,
-        "evaluated": 12,
+        "seen": 14,
+        "evaluated": 13,
         "published": 4,
         "super_published": 3
       }
@@ -23566,7 +23592,7 @@
       "e2_approved": 4,
       "e2_rejected": 4,
       "e2_batches": 6,
-      "rej_low_disc": 4,
+      "rej_low_disc": 5,
       "rej_no_sources": 4,
       "rej_low_qual": 1,
       "rej_dup": 1,
