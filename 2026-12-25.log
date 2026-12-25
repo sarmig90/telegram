@@ -308,3 +308,26 @@
 01:06:02 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 01:06:02 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 01:06:04 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): PUMA Rebound Slam Mid (Sapatilhas de cano médio) — O preço promocional de 37,56 € está ligeiramente abaixo do preço mais baixo encontrado em retalhistas independentes (37,65 € na Zalando.es), representando um desconto real de ~25% face à mediana de mercado (49,95 €). Embora o desconto não atinja os 35% exigidos para aprovação automática estrita, a paridade com o preço de mercado mais baixo e a ausência de histórico de preços mais baixos comprovado justificam a classificação como oportunidade válida, dado que o preço está no mínimo observável no mercado atual. [Bloqueado Python (2.ª auditoria): mediana real 37.65 EUR -> -0%]
+
+===== RUN 2026-12-25 01:06:26 WET (#51698878925) =====
+01:06:26 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+01:06:26 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291264 (ASIN=B078SXJ12T, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+01:06:32 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [11/900 hoje, 4591 mês]
+01:06:32 | INFO | Pesquisa web [tinysearch] 'Rapesco PS12-USB Afia-lápis elétrico automático preto preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [36 hoje, 10190 mês]
+01:06:32 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+01:06:39 | INFO | Pesquisa web [exa] 'Rapesco PS12-USB Afia-lápis elétrico automático preto preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [8/45 hoje, 727 mês]
+01:06:41 | INFO | Justificação reconciliada em Python (desconto no texto (65%) difere do cabeçalho (32%)): Rapesco PS12-USB Afia-lápis elétrico automático
+01:06:41 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.86 EUR vs mediana 10.16 EUR, -32%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+01:06:42 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+01:06:42 | INFO | [PortugalGeek] Sem novas publicações.
+01:06:42 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+01:06:42 | INFO | [Descontos AINANAS] Sem novas publicações.
+01:06:42 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+01:06:42 | INFO | [Chollometro] Sem novas publicações.
+01:06:45 | INFO | Pesquisa reviews [tinysearch] 'Rapesco PS12-USB Afia-lápis elétrico automático review pros cons problemas' -> 10 resultado(s) [37 hoje, 10191 mês]
+01:06:45 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+01:06:45 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+01:06:45 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+01:06:45 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+01:06:45 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+01:06:46 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Rapesco PS12-USB Afia-lápis elétrico automático (1 unidade) — O preço promocional de 6,86€ representa um desconto real de 65% face à mediana de mercado independente (19,84€), sendo significativamente inferior ao preço habitual em retalhistas portugueses. [Bloqueado Python (2.ª auditoria): teto média 90d 10.16 EUR (lojas 19.84 EUR) -> -32%]
