@@ -366,3 +366,31 @@
 01:16:01 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FV75KN4R): descontosAinanas/184591
 01:16:02 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 01:16:02 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 01:20:48 WET (#51700859688) =====
+01:20:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+01:20:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291267 (ASIN=B001ANZ60A, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+01:20:55 | INFO | Pesquisa web [tinysearch] 'Giotto Turbo Color Conjunto de 12 marcadores de ponta fina preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [41 hoje, 10195 mês]
+01:20:58 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Giotto Turbo Color, conjunto de 12 marcadores de ponta fina 2,8 mm — O preço de 1,82€ está alinhado com o valor de mercado praticado por retalhistas especializados, não representando um desconto significativo ou um mínimo histórico excecional. [Bloqueado Python: mediana real 1.90 EUR -> -4%]
+01:20:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291268 (ASIN=B09HCDTWM1, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+01:21:03 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [12/900 hoje, 4592 mês]
+01:21:03 | INFO | Pesquisa web [tinysearch] 'Ideal Standard Ceraline Misturadora monocomando alta para lavatório de pousar preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [42 hoje, 10196 mês]
+01:21:03 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+01:21:04 | INFO | Pesquisa web [exa] 'Ideal Standard Ceraline Misturadora monocomando alta para lavatório de pousar preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [10/45 hoje, 729 mês]
+01:21:11 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (67.29 EUR vs mediana 110.1 EUR, -39%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+01:21:11 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+01:21:11 | INFO | [PortugalGeek] Sem novas publicações.
+01:21:12 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+01:21:12 | INFO | [Descontos AINANAS] Sem novas publicações.
+01:21:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+01:21:12 | INFO | [Chollometro] Sem novas publicações.
+01:21:14 | INFO | Pesquisa reviews [tinysearch] 'Ideal Standard Ceraline, misturadora monocomando alta para lavatório, review pros cons problemas' -> 1 resultado(s) [43 hoje, 10197 mês]
+01:21:14 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+01:21:14 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+01:21:14 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+01:21:14 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+01:21:14 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+01:21:14 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforc…
+01:21:14 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+01:21:37 | INFO | Amazon EU [B09HCDTWM1]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 67.29 € [15/900 hoje, 4595 mês]
+01:21:41 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (2/200 hoje)): Ideal Standard Ceraline, misturadora monocomando alta para lavatório de pousar, preto seda, 1 unidade (-39% / 42.81 EUR)
