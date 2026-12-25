@@ -297,7 +297,8 @@ FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL)
   "shoulders_cm": number | null,
   "outseam_cm": number | null,
   "verdict": "Resumo direto em 1-2 frases: material confirmado apenas pela etiqueta interior, tamanho exato na etiqueta, estado das zonas visíveis, avaliação do preço à porta (sem referir ref.) e motivo objetivo da nota.",
-  "fit_note": "Nota prática em 1-2 frases: medidas extraídas (se houver), risco de corte/encolhimento, aviso de comprimento (>= 78 cm) e o que falta confirmar."
+  "fit_note": "Nota prática em 1-2 frases: medidas extraídas (se houver), risco de corte/encolhimento, aviso de comprimento (>= 78 cm) e o que falta confirmar.",
+  "styling_note": "Se approved = true, 1 frase curta e concreta (máx. 160 car.) com as cores que melhor combinam (ex.: calças/chinos, sobreposição, calçado) e os estilos adequados (ex.: smart casual, escritório, casual limpo). Se approved = false, devolve string vazia \"\"."
 }"""
 
 _GEMINI_MODELS_CACHE: list[str] | None = None
@@ -949,30 +950,72 @@ def _build_deal_caption(
 
     verdict_raw = str(audit.get("verdict") or "").strip()
     fit_raw = str(audit.get("fit_note") or "").strip()
+    styling_raw = str(audit.get("styling_note") or "").strip()
     audit_prefix = f"\n• <b>{vis_tag}Auditoria ({html.escape(audit_meta)}):</b> "
     fit_prefix = "\n• <b>Ação/Medidas:</b> "
+    styling_prefix = "\n• <b>🎨 Combina com:</b> "
 
-    def _assemble(v_txt: str, f_txt: str) -> str:
+    def _assemble(v_txt: str, f_txt: str, s_txt: str) -> str:
         body = head + audit_prefix + html.escape(v_txt)
         if f_txt:
             body += fit_prefix + f"<i>{html.escape(f_txt)}</i>"
+        if s_txt:
+            body += styling_prefix + html.escape(s_txt)
         return body + link_footer
 
-    caption = _assemble(verdict_raw, fit_raw)
+    caption = _assemble(verdict_raw, fit_raw, styling_raw)
     if _html_plain_len(caption) <= max_plain_chars:
         return caption
 
-    # Ajusta primeiro fit_note e depois verdict sem nunca partir tags HTML nem o link final
-    overhead_plain = _html_plain_len(head + audit_prefix + (fit_prefix if fit_raw else "") + link_footer)
+    # Distribui orçamento restante entre verdict, fit_note e styling_note sem partir HTML nem o link final
+    v_txt, f_txt, s_txt = verdict_raw, fit_raw, styling_raw
+    overhead_plain = _html_plain_len(
+        head
+        + audit_prefix
+        + (fit_prefix if f_txt else "")
+        + (styling_prefix if s_txt else "")
+        + link_footer
+    )
     avail = max(40, max_plain_chars - overhead_plain)
-    if fit_raw:
-        v_budget = min(len(verdict_raw), max(120, int(avail * 0.62)))
+
+    if f_txt and s_txt:
+        # Prioriza preservar o que já é curto e reparte o restante proporcionalmente
+        v_budget = min(len(v_txt), max(100, int(avail * 0.48)))
+        rem = max(0, avail - v_budget)
+        s_budget = min(len(s_txt), max(60, int(rem * 0.45)))
+        f_budget = max(0, rem - s_budget)
+        # Reaproveita eventual folga de f_txt em v_txt ou s_txt
+        if f_budget > len(f_txt):
+            extra = f_budget - len(f_txt)
+            f_budget = len(f_txt)
+            add_v = min(extra, max(0, len(v_txt) - v_budget))
+            v_budget += add_v
+            extra -= add_v
+            s_budget += min(extra, max(0, len(s_txt) - s_budget))
+        if f_budget < 25:
+            f_txt = ""
+            overhead_no_f = _html_plain_len(head + audit_prefix + styling_prefix + link_footer)
+            avail_no_f = max(40, max_plain_chars - overhead_no_f)
+            s_budget = min(len(s_txt), max(60, int(avail_no_f * 0.35)))
+            v_budget = max(40, avail_no_f - s_budget)
+            return _assemble(_truncate_text(v_txt, v_budget), "", _truncate_text(s_txt, s_budget))
+        return _assemble(
+            _truncate_text(v_txt, v_budget),
+            _truncate_text(f_txt, f_budget),
+            _truncate_text(s_txt, s_budget),
+        )
+    if s_txt:
+        s_budget = min(len(s_txt), max(60, int(avail * 0.35)))
+        v_budget = max(40, avail - s_budget)
+        return _assemble(_truncate_text(v_txt, v_budget), "", _truncate_text(s_txt, s_budget))
+    if f_txt:
+        v_budget = min(len(v_txt), max(120, int(avail * 0.62)))
         f_budget = max(0, avail - v_budget)
         if f_budget < 25:
             f_budget = 0
             v_budget = max(40, max_plain_chars - _html_plain_len(head + audit_prefix + link_footer))
-        return _assemble(_truncate_text(verdict_raw, v_budget), _truncate_text(fit_raw, f_budget))
-    return _assemble(_truncate_text(verdict_raw, avail), "")
+        return _assemble(_truncate_text(v_txt, v_budget), _truncate_text(f_txt, f_budget), "")
+    return _assemble(_truncate_text(v_txt, avail), "", "")
 
 
 def send_deal_alert(
@@ -3301,6 +3344,7 @@ def _format_audit(
     material_confirmed = str(parsed.get("material_confirmed") or "").strip()[:80]
     verdict = str(parsed.get("verdict") or "").strip()[:320]
     fit_note = str(parsed.get("fit_note") or "").strip()[:240]
+    styling_note = str(parsed.get("styling_note") or "").strip()[:200]
     audit = {
         "approved": approved,
         "score": score,
@@ -3330,6 +3374,7 @@ def _format_audit(
         "outseam_cm": _parse_opt_cm(parsed.get("outseam_cm")),
         "verdict": verdict,
         "fit_note": fit_note,
+        "styling_note": styling_note,
         "source": source,
         "used_vision": used_vision,
         "photos_analyzed": photos_analyzed,
@@ -3374,6 +3419,7 @@ def audit_deal_with_ai(
             "outseam_cm": None,
             "verdict": "Evidência insuficiente: não foi possível descarregar a fotografia do anúncio para auditoria visual.",
             "fit_note": "Rejeitado automaticamente — foto obrigatória para validar estado e corte.",
+            "styling_note": "",
             "source": "regras",
             "used_vision": False,
             "photos_analyzed": 0,
@@ -3469,6 +3515,7 @@ def audit_deal_with_ai(
         "outseam_cm": None,
         "verdict": "Sem auditoria visual disponível (todos os modelos de visão falharam nesta tentativa).",
         "fit_note": "Rejeitado por evidência insuficiente — não aprovar sem validação visual da foto.",
+        "styling_note": "",
         "source": "fallback",
         "used_vision": False,
         "photos_analyzed": 0,
