@@ -423,3 +423,23 @@
 01:26:25 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 01:26:25 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 01:26:26 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Chaleira elétrica Severin WK 3489, 1 L, 2400 W — A evidência de pesquisa contém apenas preços de modelos diferentes (WK 3401, WK 4325, WK 3468) ou referências sem preço claro para o WK 3489. Sem fontes independentes válidas para o mesmo modelo, não é possível validar o desconto real nem o preço de mercado habitual, pelo que a oferta é rejeitada por falta de dados fiáveis.
+
+===== RUN 2026-12-25 01:30:57 WET (#51702178384) =====
+01:30:57 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+01:30:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291271 (ASIN=B0F7ZFWVTC, modelo=gemini-3.1-flash-lite)...
+01:31:03 | INFO | Pesquisa web [tinysearch] 'Fire TV Stick 4K Plus Dispositivo de streaming 4K com preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [49 hoje, 10203 mês]
+01:31:05 | INFO | Justificação reconciliada em Python (desconto no texto (50%) difere do cabeçalho (40%)): Amazon Fire TV Stick 4K Plus (2025), 8GB, Wi-Fi 6
+01:31:05 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (37.99 EUR vs mediana 63.7 EUR, -40%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+01:31:06 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+01:31:06 | INFO | [PortugalGeek] Sem novas publicações.
+01:31:06 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+01:31:06 | INFO | [Descontos AINANAS] Sem novas publicações.
+01:31:06 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+01:31:06 | INFO | [Chollometro] Sem novas publicações.
+01:31:08 | INFO | Pesquisa reviews [tinysearch] 'Amazon Fire TV Stick 4K Plus (2025), 8GB, review pros cons problemas' -> 10 resultado(s) [50 hoje, 10204 mês]
+01:31:08 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+01:31:08 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+01:31:08 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+01:31:08 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+01:31:08 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+01:31:09 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Amazon Fire TV Stick 4K Plus (2025), 8GB, Wi-Fi 6 — O preço promocional de 37,99€ representa um desconto real de 52% face à mediana de mercado validada (79,99€), superando o limiar de 35%. O histórico de preços confirma que este valor está próximo do mínimo histórico (36,28€), validando a oportunidade. [Bloqueado Python (2.ª auditoria): mediana real 37.99 EUR -> -0%]
