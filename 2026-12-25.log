@@ -2541,3 +2541,30 @@
 12:48:22 | INFO | [Descontos AINANAS] Sem novas publicações.
 12:48:22 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:48:22 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 12:50:48 WET (#51787780803) =====
+12:50:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:50:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291307 (ASIN=B0FN3S5126, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:51:01 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [103/900 hoje, 4683 mês]
+12:51:01 | INFO | Pesquisa web [tinysearch] 'Vozuna Conjunto de 120 marcadores acrílicos com ponta de pincel preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [191 hoje, 10345 mês]
+12:51:04 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (30.49 EUR vs mediana 50.81 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:51:05 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:51:05 | INFO | [PortugalGeek] Sem novas publicações.
+12:51:05 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+12:51:05 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184681 (ASIN=B08Y1QPB6X, modelo=gemini-3.5-flash-lite)...
+12:51:13 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [104/900 hoje, 4684 mês]
+12:51:13 | INFO | Pesquisa web [tinysearch] 'T-shirt desportiva Joma de manga curta para homem preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [192 hoje, 10346 mês]
+12:51:25 | INFO | Justificação reconciliada em Python (desconto no texto (56%) difere do cabeçalho (50%)): T-shirt desportiva Joma de manga curta para homem
+12:51:25 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (6.15 EUR vs mediana 12.19 EUR, -50%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:51:26 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:51:26 | INFO | [Chollometro] Sem novas publicações.
+12:51:27 | INFO | Pesquisa reviews [tinysearch] 'Vozuna Conjunto de 120 marcadores acrílicos com ponta review pros cons problemas' -> 8 resultado(s) [193 hoje, 10347 mês]
+12:51:30 | INFO | Pesquisa reviews [tinysearch] 'T-shirt desportiva Joma de manga curta para homem review pros cons problemas' -> 9 resultado(s) [194 hoje, 10348 mês]
+12:51:30 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:51:30 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:51:30 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:51:33 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:51:33 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:51:53 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Vozuna Conjunto de 120 marcadores acrílicos com ponta de pincel — Não foi possível identificar retalhistas independentes com o mesmo pack de 120 marcadores da marca Vozuna nem histórico de preço validado, impedindo a confirmação do desconto real.
+12:51:53 | INFO | Justificação reconciliada em Python (desconto no texto (56%) difere do cabeçalho (59%)): T-shirt desportiva Joma de manga curta para homem
+12:51:56 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (5/16 hoje)): T-shirt desportiva Joma de manga curta para homem (-59% / 8.8 EUR)
