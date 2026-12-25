@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290402",
     "descontosAinanas/183869",
     "bilbiamtengarsada/290403",
     "bilbiamtengarsada/290404",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184673",
     "descontosAinanas/184674",
     "descontosAinanas/184675",
-    "descontosAinanas/184676"
+    "descontosAinanas/184676",
+    "descontosAinanas/184677"
   ],
   "alerted_items": {
     "asin:B0FN4DTJBX": {
@@ -2281,10 +2281,6 @@
     "asin:B0FHKLTSS6": {
       "ts": 1798117328,
       "price": 7.11
-    },
-    "asin:B07PPC97HQ": {
-      "ts": 1798114561,
-      "price": 5.48
     },
     "asin:B0FN4DTJBX": {
       "ts": 1798114866,
@@ -3388,31 +3384,13 @@
     "url:sh.ort.pt/bgd?p=2052392-CZ": {
       "ts": 1798200666,
       "price": 47.91
+    },
+    "asin:B0B1MNCZNS": {
+      "ts": 1798201260,
+      "price": 19.91
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "gomas",
-        "cereja",
-        "vidal",
-        "golosinas",
-        "xl",
-        "pacote",
-        "1kg",
-        "cerca",
-        "64",
-        "desfruta"
-      ],
-      "codes": [
-        "1kg"
-      ],
-      "strong_codes": [],
-      "price": 5.48,
-      "ts": 1798114561.8147273,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184453"
-    },
     {
       "tokens": [
         "dim",
@@ -8617,6 +8595,25 @@
       "ts": 1798200666.1844473,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184669"
+    },
+    {
+      "tokens": [
+        "persiana",
+        "teto",
+        "woltu",
+        "opaca",
+        "ventosas",
+        "melhoradas",
+        "instalacao",
+        "perfuracao",
+        "bloqueia"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 19.91,
+      "ts": 1798201260.5178983,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184677"
     }
   ],
   "pending_verify": {},
@@ -10034,7 +10031,7 @@
       "2026-12-22": 45,
       "2026-12-23": 45,
       "2026-12-24": 45,
-      "2026-12-25": 42
+      "2026-12-25": 43
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -10052,7 +10049,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 181
+      "2026-12-25": 182
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10086,7 +10083,7 @@
       "2026-12-22": 123,
       "2026-12-23": 80,
       "2026-12-24": 55,
-      "2026-12-25": 11
+      "2026-12-25": 12
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -20893,24 +20890,18 @@
         "p": 47.91,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0B1MNCZNS": [
+      {
+        "ts": 1798201260,
+        "p": 19.91,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798197706,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184653",
-      "produto": "Miniland Termo para Líquidos Squirrel 500ml",
-      "promo": 15.75,
-      "market": 16.75,
-      "disc": 6,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 15,75€ está muito próximo dos valores praticados habitualmente no mercado (mediana de 16,75€), resultando num desconto real reduzido de…",
-      "url": "https://www.amazon.es/dp/B0GL3B2L1F"
-    },
     {
       "ts": 1798197749,
       "channel": "Descontos AINANAS",
@@ -21092,6 +21083,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta não pode ser validada por falta de concorrentes independentes suficientes para o mesmo modelo exato na evidência de pesquisa.",
       "url": "https://sh.ort.pt/bgd/?p=2052392-CZ"
+    },
+    {
+      "ts": 1798201260,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184677",
+      "produto": "WOLTU Persiana opaca com ventosas para janela de teto",
+      "promo": 19.91,
+      "market": 23.38,
+      "disc": 15,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O desconto real face à mediana de mercado ronda os 11%, ficando aquém dos critérios necessários para classificar o artigo como imperdível. [Bloqueado Python: m…",
+      "url": "https://www.amazon.es/dp/B0B1MNCZNS"
     }
   ],
   "stage1_usage": {
@@ -21169,7 +21173,8 @@
       1798200070.5992563,
       1798200097.2434347,
       1798200114.7709131,
-      1798200666.1844091
+      1798200666.1844091,
+      1798201260.5178685
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21177,7 +21182,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798200106,
+      "ts": 1798201250,
       "reason": "erro 432"
     }
   },
@@ -21303,8 +21308,8 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 86,
-        "evaluated": 52,
+        "seen": 87,
+        "evaluated": 53,
         "published": 10,
         "super_published": 2
       }
@@ -21585,7 +21590,7 @@
       "e2_rejected": 26,
       "e2_batches": 42,
       "e2_batches_vision": 20,
-      "rej_low_disc": 48,
+      "rej_low_disc": 49,
       "rej_no_sources": 30,
       "rej_low_qual": 2,
       "rej_dup": 34,
