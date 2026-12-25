@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183815",
-    "descontosAinanas/183816",
     "bilbiamtengarsada/290351",
     "bilbiamtengarsada/290352",
     "bilbiamtengarsada/290353",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184597",
     "descontosAinanas/184598",
     "descontosAinanas/184599",
-    "descontosAinanas/184600"
+    "descontosAinanas/184600",
+    "descontosAinanas/184601",
+    "descontosAinanas/184602"
   ],
   "alerted_items": {
     "asin:B0BHXXWG27": {
@@ -3776,6 +3776,10 @@
     "asin:B0GHM34LVQ": {
       "ts": 1798185673,
       "price": 258.21
+    },
+    "asin:B0HLL51DP4": {
+      "ts": 1798186266,
+      "price": 111.81
     }
   },
   "evaluated_fingerprints": [
@@ -10352,6 +10356,30 @@
       "ts": 1798185673.7719908,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184600"
+    },
+    {
+      "tokens": [
+        "tablet",
+        "biegedy",
+        "android",
+        "15",
+        "10",
+        "polegadas",
+        "gemini",
+        "ai",
+        "30gb",
+        "ram",
+        "128gb"
+      ],
+      "codes": [
+        "30gb",
+        "128gb"
+      ],
+      "strong_codes": [],
+      "price": 111.81,
+      "ts": 1798186266.4125378,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184601"
     }
   ],
   "pending_verify": {},
@@ -12151,7 +12179,7 @@
       "2026-12-22": 45,
       "2026-12-23": 45,
       "2026-12-24": 45,
-      "2026-12-25": 14
+      "2026-12-25": 15
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -12169,7 +12197,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 65
+      "2026-12-25": 66
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -22980,24 +23008,18 @@
         "p": 258.21,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0HLL51DP4": [
+      {
+        "ts": 1798186266,
+        "p": 111.81,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798160519,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291262",
-      "produto": "Jack & Jones Sense, Pack de 3 boxers para homem",
-      "promo": 13.21,
-      "market": 16.42,
-      "disc": 20,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 13.21€ representa um desconto real de 16% face à mediana de mercado (15.71€), mas é inferior ao mínimo histórico comprovado (9.74€). Não…",
-      "url": "https://www.amazon.es/dp/B0FWKVM2JY"
-    },
     {
       "ts": 1798160764,
       "channel": "Dezcontos.pt",
@@ -23179,11 +23201,25 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 258,21€ encontra-se abaixo do valor praticado habitualmente no mercado nacional e espanhol, superando o valor mais baixo encontrado nas…",
       "url": "https://www.amazon.es/dp/B0GHM34LVQ"
+    },
+    {
+      "ts": 1798186266,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184601",
+      "produto": "Tablet BIEGEDY Android 15 de 10 polegadas (30GB RAM, 128GB ROM) com acessórios",
+      "promo": 111.81,
+      "market": 109.99,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 111,81€ está em linha ou ligeiramente acima dos valores detetados para o mesmo tipo de artigos de marcas genéricas na Amazon (cerca de 1…",
+      "url": "https://www.amazon.es/dp/B0HLL51DP4"
     }
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
-      1798185673.7719524
+      1798185673.7719524,
+      1798186266.4124908
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23191,7 +23227,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798185346,
+      "ts": 1798186251,
       "reason": "erro 432"
     }
   },
@@ -23317,8 +23353,8 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 12,
-        "evaluated": 10,
+        "seen": 14,
+        "evaluated": 11,
         "published": 1
       }
     },
@@ -23594,9 +23630,9 @@
       "e2_rejected": 15,
       "e2_batches": 19,
       "rej_low_disc": 21,
-      "rej_no_sources": 8,
+      "rej_no_sources": 9,
       "rej_low_qual": 1,
-      "rej_dup": 3,
+      "rej_dup": 4,
       "amz_eu_checked": 1,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
