@@ -2452,3 +2452,31 @@
 12:25:35 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FDFLQFT4): descontosAinanas/184679
 12:25:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:25:36 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 12:31:00 WET (#51785381310) =====
+12:31:00 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:31:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291303 (ASIN=B096FQL3J4, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:31:07 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [96/900 hoje, 4676 mês]
+12:31:07 | INFO | Pesquisa web [tinysearch] 'EMME Manta Peluda Manta para cama ou sofá 130 x preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [183 hoje, 10337 mês]
+12:31:07 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+12:31:07 | INFO | Pesquisa web [exa] 'EMME Manta Peluda Manta para cama ou sofá 130 x preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [44/45 hoje, 763 mês]
+12:31:10 | INFO | Justificação reconciliada em Python (desconto no texto (36%) difere do cabeçalho (30%)): EMME Manta Peluda Reversível 130 x 150 cm
+12:31:10 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.32 EUR vs mediana 28.99 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:31:10 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:31:10 | INFO | [PortugalGeek] Sem novas publicações.
+12:31:11 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+12:31:11 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184680 (ASIN=B07XWW29Y1, modelo=gemini-3.5-flash-lite)...
+12:31:17 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [97/900 hoje, 4677 mês]
+12:31:17 | INFO | Pesquisa web [tinysearch] 'Gel de duche Bulldog Limão e Bergamota 500 ml com preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [184 hoje, 10338 mês]
+12:31:23 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [99/900 hoje, 4679 mês]
+12:31:23 | INFO | Pesquisa web [tinysearch] 'Gel de duche Bulldog Limão e Bergamota ml preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [185 hoje, 10339 mês]
+12:31:32 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Gel de duche Bulldog Limão e Bergamota, 500 ml — O preço promocional de 8,65€ representa um desconto real de 47% face ao valor praticado por retalhistas independentes para a mesma embalagem de 500 ml. [Bloqueado Python: teto média 90d 11.62 EUR (lojas 17.82 EUR) -> -26%]
+12:31:33 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:31:33 | INFO | [Chollometro] Sem novas publicações.
+12:31:35 | INFO | Pesquisa reviews [tinysearch] 'EMME Manta Peluda Reversível review pros cons problemas' -> 2 resultado(s) [186 hoje, 10340 mês]
+12:31:35 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:31:35 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:31:35 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:31:38 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:31:38 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:32:02 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): EMME Manta Peluda Reversível 130 x 150 cm — Apesar de a imagem indicar uma média recente de 32,52 €, não existem retalhistas independentes válidos na evidência nem histórico verificado na Amazon para confirmar a solidez do desconto.
