@@ -4690,3 +4690,38 @@
 22:10:44 | INFO | [Descontos AINANAS] Sem novas publicações.
 22:10:45 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:10:45 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 22:15:46 WET (#51856040519) =====
+22:15:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:15:46 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:15:47 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:15:47 | INFO | [PortugalGeek] Sem novas publicações.
+22:15:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:15:48 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184780 (ASIN=B0HCNDYZGG, modelo=gemini-3.5-flash-lite)...
+22:15:52 | INFO | Pesquisa web [tinysearch] 'Câmara fotográfica instantânea infantil HEWEIMEI 48MP ecrã de 2 4 preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [390 hoje, 10544 mês]
+22:15:56 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): HEWEIMEI Câmara fotográfica instantânea infantil 48MP, ecrã 2,4", cartão 32GB e 3 rolos — O preço promocional de 29,53€ apresenta um desconto real de 36% face à mediana dos retalhistas de mercado, posicionando-se competitivamente face a alternativas semelhantes. [Bloqueado Python: mediana real 38.13 EUR -> -23%]
+22:15:56 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184781 (ASIN=B0BGQ8FVJ3, modelo=gemini-3.5-flash-lite)...
+22:16:03 | INFO | Pesquisa web [tinysearch] 'Boné Levi's Housemark Flexfit para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [391 hoje, 10545 mês]
+22:16:11 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (12.71 EUR vs mediana 25.0 EUR, -49%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+22:16:11 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184782 (ASIN=B0H9LS7946, modelo=gemini-3.5-flash-lite)...
+22:16:13 | INFO | Pesquisa web [tinysearch] 'Conjunto de 2 luzes para bicicleta Babacom 1200LM recarregáveis por preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [392 hoje, 10546 mês]
+22:16:16 | INFO | Pesquisa web [tinysearch] 'Conjunto de 2 luzes para bicicleta Babacom 1200LM preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [393 hoje, 10547 mês]
+22:16:16 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+22:16:16 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+22:16:20 | INFO | Pesquisa web [ddgs] 'Conjunto de 2 luzes para bicicleta Babacom 1200LM recarregáveis por preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [59 hoje, 1575 mês]
+22:16:28 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [236/900 hoje, 4816 mês]
+22:16:28 | INFO | Pesquisa web [ddgs] 'Conjunto de 2 luzes para bicicleta Babacom 1200LM preço Portugal Espanha' -> 4 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [60 hoje, 1576 mês]
+22:16:32 | INFO | Pesquisa web [ddgs] 'Conjunto de 2 luzes para preço' -> 5 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [61 hoje, 1577 mês]
+22:16:42 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Babacom Conjunto de 2 luzes para bicicleta 1200LM — Apesar do desconto anunciado de 34%, a oferta não dispõe de histórico de preço verificado nem de pelo menos duas fontes independentes em retalhistas externos para confirmar o valor de mercado habitual.
+22:16:43 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:16:43 | INFO | [Chollometro] Sem novas publicações.
+22:16:44 | INFO | Pesquisa reviews [tinysearch] 'Boné Levi's Housemark Flexfit para homem review pros cons problemas' -> 10 resultado(s) [394 hoje, 10548 mês]
+22:16:44 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:16:44 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:16:44 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:16:44 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+22:16:44 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+22:16:44 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1200. The request's expected output tokens exceed the enforc…
+22:16:44 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+22:16:50 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://levi.pt/en/product/caps/housemark-flexfit-cap-d7723-0032 -> https://levi.pt/en/product/caps/housemark-flexfit-cap-d7723-0032
+22:16:52 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (6/200 hoje)): Boné Levi's Housemark Flexfit para homem, 1 unidade (-48% / 11.79 EUR)
