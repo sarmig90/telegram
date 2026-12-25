@@ -285,3 +285,26 @@
 01:01:59 | INFO | Justificação reconciliada em Python (desconto no texto (13%) difere do cabeçalho (4%)): Philips StyleCare Prestige BHB876/00, 1 unidade
 01:01:59 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Philips StyleCare Prestige BHB876/00, 1 unidade — A 81.32 € face à mediana de mercado de 84.49 € em 4 referências validadas (48.90 € – 103.29 €), garantindo 4% de desconto real (poupança de 3.17 €).
 01:01:59 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Jack & Jones Sense, Pack de 3 boxers para homem — O preço promocional de 13.21€ representa um desconto real de 16% face à mediana de mercado (15.71€), mas é inferior ao mínimo histórico comprovado (9.74€). Não cumpre o critério de desconto >= 35% nem o de mínimo histórico com desconto >= 20%. [Bloqueado Python (2.ª auditoria): mediana real 16.42 EUR -> -20%]
+
+===== RUN 2026-12-25 01:05:13 WET (#51698821814) =====
+01:05:13 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+01:05:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291263 (ASIN=B0FTNT5N3S, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+01:05:36 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+01:05:36 | INFO | Pesquisa web [tinysearch] 'PUMA Rebound Slam Mid Sapatilhas desportivas de cano médio para preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [33 hoje, 10187 mês]
+01:05:54 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [10/900 hoje, 4590 mês]
+01:05:54 | INFO | Pesquisa web [tinysearch] 'PUMA Rebound Slam Mid Sapatilhas desportivas de cano preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [34 hoje, 10188 mês]
+01:05:59 | INFO | Justificação reconciliada em Python (desconto no texto (30%) difere do cabeçalho (32%)): PUMA Rebound Slam Mid (Sapatilhas de cano médio)
+01:05:59 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (37.56 EUR vs mediana 54.98 EUR, -32%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+01:05:59 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+01:05:59 | INFO | [PortugalGeek] Sem novas publicações.
+01:06:00 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+01:06:00 | INFO | [Descontos AINANAS] Sem novas publicações.
+01:06:00 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+01:06:00 | INFO | [Chollometro] Sem novas publicações.
+01:06:02 | INFO | Pesquisa reviews [tinysearch] 'PUMA Rebound Slam Mid (Sapatilhas de cano médio review pros cons problemas' -> 10 resultado(s) [35 hoje, 10189 mês]
+01:06:02 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+01:06:02 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+01:06:02 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+01:06:02 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+01:06:02 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+01:06:04 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): PUMA Rebound Slam Mid (Sapatilhas de cano médio) — O preço promocional de 37,56 € está ligeiramente abaixo do preço mais baixo encontrado em retalhistas independentes (37,65 € na Zalando.es), representando um desconto real de ~25% face à mediana de mercado (49,95 €). Embora o desconto não atinja os 35% exigidos para aprovação automática estrita, a paridade com o preço de mercado mais baixo e a ausência de histórico de preços mais baixos comprovado justificam a classificação como oportunidade válida, dado que o preço está no mínimo observável no mercado atual. [Bloqueado Python (2.ª auditoria): mediana real 37.65 EUR -> -0%]
