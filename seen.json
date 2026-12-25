@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290493",
     "descontosAinanas/183948",
     "bilbiamtengarsada/290494",
     "descontosAinanas/183949",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184789",
     "descontosAinanas/184790",
     "chollometro/91135",
-    "descontosAinanas/184792"
+    "descontosAinanas/184792",
+    "bilbiamtengarsada/291355"
   ],
   "alerted_items": {
     "asin:B00JLZZ19K": {
@@ -3233,6 +3233,10 @@
     "asin:B0G4WKK89Z": {
       "ts": 1798240260,
       "price": 10.16
+    },
+    "asin:B0GCLTKSR1": {
+      "ts": 1798240859,
+      "price": 18.29
     }
   },
   "evaluated_fingerprints": [
@@ -8115,6 +8119,28 @@
       "ts": 1798240260.6334713,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184792"
+    },
+    {
+      "tokens": [
+        "beanify",
+        "aparador",
+        "eletrico",
+        "mulher",
+        "impermeavel",
+        "ipx7",
+        "ecra",
+        "led"
+      ],
+      "codes": [
+        "ipx7"
+      ],
+      "strong_codes": [
+        "ipx7"
+      ],
+      "price": 18.29,
+      "ts": 1798240859.7958148,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291355"
     }
   ],
   "pending_verify": {},
@@ -8205,7 +8231,8 @@
       1798233095.556553,
       1798234573.1865005,
       1798235483.203826,
-      1798237276.7734818
+      1798237276.7734818,
+      1798240867.7626147
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -9358,7 +9385,8 @@
     1798223165.5773313,
     1798225559.0224955,
     1798225868.2347689,
-    1798226479.4066527
+    1798226479.4066527,
+    1798240857.9168801
   ],
   "search_usage": {
     "exa": {
@@ -9395,7 +9423,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 402
+      "2026-12-25": 405
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -9412,7 +9440,7 @@
       "2026-12-22": 8,
       "2026-12-23": 8,
       "2026-12-24": 8,
-      "2026-12-25": 6
+      "2026-12-25": 7
     },
     "ddgs": {
       "2026-12-11": 111,
@@ -20286,24 +20314,18 @@
         "p": 10.16,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0GCLTKSR1": [
+      {
+        "ts": 1798240859,
+        "p": 18.29,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798233380,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184759",
-      "produto": "comeondear Tangas sexy / cuecas abertas brasileiras (1 unidade)",
-      "promo": 8.68,
-      "market": 9.14,
-      "disc": 5,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Trata-se de uma marca genérica de vestuário sem presença em retalhistas independentes e com um desconto direto negligenciável de apenas 5% face ao preço base.",
-      "url": "https://www.amazon.es/dp/B0FKT2RV6W"
-    },
     {
       "ts": 1798233680,
       "channel": "Descontos AINANAS",
@@ -20485,6 +20507,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço promocional de 10,16 EUR está 42% abaixo da média de 90 dias de 17,54 EUR e abaixo do preço de venda da Levi's Espanha (17,50 EUR em promoção). Desconto…",
       "url": "https://www.amazon.es/dp/B0G4WKK89Z"
+    },
+    {
+      "ts": 1798240868,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291355",
+      "produto": "Beanify Aparador elétrico 2 em 1 para mulher IPX7",
+      "promo": 18.29,
+      "market": 22.58,
+      "disc": 19,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "A 18.29 € face à referência validada de 22.58 € (Worten.pt), garantindo 19% de desconto real (poupança de 4.29 €).",
+      "url": "https://www.amazon.es/dp/B0GCLTKSR1"
     }
   ],
   "stage1_usage": {
@@ -20699,7 +20734,8 @@
       1798237273.1604908,
       1798238753.8661678,
       1798239054.9241443,
-      1798240260.6334286
+      1798240260.6334286,
+      1798240859.795773
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -20707,7 +20743,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798237257,
+      "ts": 1798240853,
       "reason": "erro 432"
     }
   },
@@ -20772,8 +20808,8 @@
         "super_published": 24
       },
       "2026-12-25": {
-        "seen": 111,
-        "evaluated": 106,
+        "seen": 112,
+        "evaluated": 107,
         "published": 33,
         "super_published": 23
       }
@@ -21114,13 +21150,13 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 113,
-      "e2_audited": 113,
+      "e1_candidates": 114,
+      "e2_audited": 114,
       "e2_approved": 56,
-      "e2_rejected": 57,
-      "e2_batches": 84,
+      "e2_rejected": 58,
+      "e2_batches": 85,
       "e2_batches_vision": 35,
-      "rej_low_disc": 98,
+      "rej_low_disc": 99,
       "rej_no_sources": 92,
       "rej_low_qual": 2,
       "rej_dup": 63,
