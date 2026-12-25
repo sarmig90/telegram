@@ -939,3 +939,53 @@
 2026-12-25 22:22:02 [INFO]   [SKIP pós-detalhe] #11304324642 (Camisola Sacoor): palavra excluída (slim fit)
 2026-12-25 22:22:02 [INFO] Resumo diário de quotas API enviado.
 2026-12-25 22:22:02 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 12 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
+2026-12-25 22:49:22 [INFO] ========== RUN 2026-12-25 22:49:22 (WET) ==========
+2026-12-25 22:49:22 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-25 22:49:22 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-25 22:49:23 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 22:49:24 [INFO]   [Detalhe #11316856499] fotos encontradas: 5 -> selecionadas: 5 | descrição: 66 chars
+2026-12-25 22:49:25 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-25 22:49:27 [INFO]   [IA gemini+visão · 5 fotos] #11316856499 'Short lacoste' (15.00 € | -67%) -> approved=False score=4 [GATE: numeração Lacoste na etiqueta fora de T5 (T4); tamanho na etiqueta incompatível com L masculino; etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | Peça rejeitada por incompatibilidade de tamanho: a etiqueta indica tamanho T4 (equivalente a S/M), ficando abaixo do tamanho mínimo exigido (T5). Além disso, a descrição refere defeito/acro no tecido.
+2026-12-25 22:49:27 [INFO]   [Detalhe #11316766049] fotos encontradas: 5 -> selecionadas: 5 | descrição: 39 chars
+2026-12-25 22:49:33 [INFO]   [IA gemini+visão · 5 fotos] #11316766049 'Camicia Lacoste' (17.90 € | -62%) -> approved=False score=4 [GATE: colarinho na etiqueta fora de L (43; aceite apenas 41–42); tamanho na etiqueta incompatível com L masculino; padrão proibido/datado; etiqueta de composição ausente/ilegível acima de 15 € (22.99 €)] | Peça rejeitada por violar o limite estricto de colarinho (tamanho 43 é considerado XL/XXL, fora do intervalo aceitável 41-42) e por apresentar um padrão xadrez miúdo desadequado.
+2026-12-25 22:49:33 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-25 22:49:34 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 22:49:35 [INFO]   [Detalhe #11316889376] fotos encontradas: 3 -> selecionadas: 3 | descrição: 638 chars
+2026-12-25 22:49:40 [INFO]   [IA gemini+visão · 3 fotos] #11316889376 'Cardigan Massimo Dutti uomo con zip beig' (20.00 € | -54%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino; etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (25.20 €)] | Rejeitado por ausência total de tamanho visível na etiqueta e falta de medidas físicas. A etiqueta de composição exibe apenas marketing e origem, impedindo a confirmação rigorosa das percentagens de fibras.
+2026-12-25 22:49:40 [INFO]   [Detalhe #11314185343] fotos encontradas: 3 -> selecionadas: 3 | descrição: 39 chars
+2026-12-25 22:49:46 [INFO]   [IA gemini+visão · 3 fotos] #11314185343 'Camicia Massimo Dutti' (25.00 € | -45%) -> approved=False score=3 [GATE: sem fotografia completa das costas da peça; peça de senhora mal categorizada; padrão proibido/datado; algodão/básico acima do teto (30.45 € > 24 €); etiqueta de composição ausente/ilegível acima de 15 € (30.45 €)] | A peça apresenta um padrão xadrez vichy proibido e deteta-se uma aba de tamanho com a equivalência MEX G, indicando uma peça de senhora Massimo Dutti mal categorizada. O preço à porta de 30.45 € é excessivo e falta a fotografia das costas.
+2026-12-25 22:49:46 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-25 22:49:46 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 22:49:47 [INFO]   [Detalhe #11288310249] fotos encontradas: 3 -> selecionadas: 3 | descrição: 67 chars
+2026-12-25 22:49:52 [INFO]   [IA gemini+visão · 3 fotos] #11288310249 'Camisola Mike Davis Cinzento' (20.00 € | -54%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; algodão/básico acima do teto (25.20 € > 24 €); etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (25.20 €)] | Peça rejeitada por falta de fotografia das costas, ausência de etiqueta de composição legível e preço acima do teto estipulado para malhas sem confirmação de material.
+2026-12-25 22:49:53 [INFO]   [Detalhe #11248163279] fotos encontradas: 6 -> selecionadas: 6 | descrição: 521 chars
+2026-12-25 22:49:59 [INFO]   [IA gemini+visão · 6 fotos] #11248163279 'Sweatshirt com Capuz (Hoodie) Mike Davis' (20.00 € | -54%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino; algodão/básico acima do teto (25.20 € > 24 €); etiqueta de tamanho não visível nas fotos] | Composição confirmada em 100% algodão pela etiqueta interior, mas a etiqueta de tamanho está ausente e o preço de 25.20 € excede o teto de 24 € para esta categoria.
+2026-12-25 22:49:59 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-25 22:50:00 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 22:50:01 [INFO]   [Detalhe #11316653025] fotos encontradas: 9 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 287 chars
+2026-12-25 22:50:07 [INFO]   [IA gemini+visão · 8 fotos] #11316653025 'Pull Ralph Lauren Homme Marine Taille L ' (18.00 € | -63%) -> approved=False score=4 [P:58 C:70 cm] [GATE: sem fotografia completa das costas da peça; etiqueta de coleção antiga/vintage] | Peça rejeitada devido à presença de etiqueta vintage 'Polo by Ralph Lauren' e de um pequeno furo visível na manga esquerda, apesar de o preço de 23.10 € cumprir o teto e o material estar confirmado.
+2026-12-25 22:50:07 [INFO]   [Detalhe #11316557725] fotos encontradas: 3 -> selecionadas: 3 | descrição: 36 chars
+2026-12-25 22:50:12 [INFO]   [IA gemini+visão · 3 fotos] #11316557725 'Sueter Polo Ralph Lauren' (18.00 € | -63%) -> approved=False score=4 [GATE: sem fotografia completa da frente da peça; sem fotografia completa das costas da peça; etiqueta de composição ausente/ilegível acima de 15 € (23.10 €)] | Peça rejeitada por falta de fotografias completas da frente e costas (apenas se vê a peça dobrada), ausência de medidas e por apresentar evidente desgaste e borboto visível na superfície do tecido.
+2026-12-25 22:50:12 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-25 22:50:13 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 22:50:14 [INFO]   [Detalhe #11316857709] fotos encontradas: 5 -> selecionadas: 5 | descrição: 165 chars
+2026-12-25 22:50:22 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-25 22:50:24 [INFO]   [IA gemini+visão · 5 fotos] #11316857709 'camisa GANT' (25.00 € | -45%) -> approved=False score=4 [GATE: padrão proibido/datado; algodão/básico acima do teto (30.45 € > 24 €); etiqueta de composição ausente/ilegível acima de 15 € (30.45 €)] | A peça apresenta um padrão de riscas verticais múltiplas que é proibido pelas regras de auditoria. Além disso, o preço total à porta excede o teto de 24,00 € e não foram fornecidas medidas nem confirmação de composição.
+2026-12-25 22:50:24 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-25 22:50:25 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 22:50:25 [INFO]   [Detalhe #11316826566] fotos encontradas: 4 -> selecionadas: 4 | descrição: 31 chars
+2026-12-25 22:50:33 [INFO]   [IA gemini+visão · 4 fotos] #11316826566 'Pantalón Chino Tommy Hilfiger' (12.00 € | -68%) -> approved=False score=3 [GATE: tamanho na etiqueta incompatível com L masculino] | Peça rejeitada por tamanho inadequado (tamanho 176 / equivalente a jovem/XS, fora do intervalo W34-W36), apesar de ter material confirmado e preço aceitável.
+2026-12-25 22:50:33 [INFO]   [Detalhe #11316910782] fotos encontradas: 4 -> selecionadas: 4 | descrição: 49 chars
+2026-12-25 22:50:41 [INFO]   [IA gemini+visão · 4 fotos] #11316910782 'Sweat à capuche bordeau Tommy Hilfiger' (15.00 € | -62%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino; etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | A peça tem etiqueta de tamanho L mas a descrição do vendedor indica explicitamente que se trata de um tamanho L de criança correspondente a um S, violando o requisito de tamanho L masculino e o teto aplicável.
+2026-12-25 22:50:41 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-25 22:50:42 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 22:50:43 [INFO]   [Detalhe #11316918771] fotos encontradas: 3 -> selecionadas: 3 | descrição: 103 chars
+2026-12-25 22:50:53 [INFO]   [IA gemini+visão · 3 fotos] #11316918771 'Zip Uniqlo' (20.00 € | -44%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; Uniqlo acima do teto (25.20 € > 20 €); etiqueta de composição ausente/ilegível acima de 15 € (25.20 €)] | Sweatshirt Uniqlo C com etiqueta de tamanho L visível, mas falta a fotografia das costas e a etiqueta de composição legível. O preço à porta (~25.20 €) ultrapassa o teto máximo de 20 € estabelecido para peças Uniqlo.
+2026-12-25 22:50:53 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-25 22:50:54 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 22:50:54 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-25 22:50:55 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 22:50:56 [INFO]   [Detalhe #11316863872] fotos encontradas: 3 -> selecionadas: 3 | descrição: 17 chars
+2026-12-25 22:51:02 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-25 22:51:05 [INFO]   [IA gemini+visão · 3 fotos] #11316863872 'Camisola sacoor bege - L' (12.00 € | -69%) -> approved=False score=5 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | Peça apresentada em bom estado visual, com etiqueta de tamanho L visível. O preço à porta está dentro do limite estabelecido, mas a composição e as medidas exatas não foram confirmadas.
+2026-12-25 22:51:05 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 13 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
