@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290339",
     "bilbiamtengarsada/290340",
     "bilbiamtengarsada/290341",
     "descontosAinanas/183808",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291260",
     "descontosAinanas/184590",
     "bilbiamtengarsada/291261",
-    "bilbiamtengarsada/291262"
+    "bilbiamtengarsada/291262",
+    "bilbiamtengarsada/291263"
   ],
   "alerted_items": {
     "asin:B08X14J7VW": {
@@ -3744,6 +3744,10 @@
     "asin:B0FWKVM2JY": {
       "ts": 1798160507,
       "price": 13.21
+    },
+    "asin:B0FTNT5N3S": {
+      "ts": 1798160759,
+      "price": 37.56
     }
   },
   "evaluated_fingerprints": [
@@ -10150,6 +10154,25 @@
       "ts": 1798160507.6122856,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291262"
+    },
+    {
+      "tokens": [
+        "puma",
+        "rebound",
+        "slam",
+        "mid",
+        "sapatilhas",
+        "desportivas",
+        "cano",
+        "medio",
+        "criancas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 37.56,
+      "ts": 1798160759.1158733,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291263"
     }
   ],
   "pending_verify": {},
@@ -10204,7 +10227,8 @@
       1798158966.136278,
       1798159267.3192394,
       1798160197.404075,
-      1798160516.4670699
+      1798160516.4670699,
+      1798160762.7816846
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -12000,7 +12024,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 32
+      "2026-12-25": 35
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12049,7 +12073,7 @@
       "2026-12-22": 436,
       "2026-12-23": 299,
       "2026-12-24": 260,
-      "2026-12-25": 9
+      "2026-12-25": 10
     },
     "vinted": {
       "2026-12-13": 6,
@@ -12062,20 +12086,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0CL284K3K": [
-      {
-        "ts": 1797812171,
-        "p": 10.98,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B00NSW2SV6": [
-      {
-        "ts": 1797812448,
-        "p": 40.65,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0G3XC4LHM": [
       {
         "ts": 1797812466,
@@ -22820,24 +22830,18 @@
         "p": 13.21,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FTNT5N3S": [
+      {
+        "ts": 1798160759,
+        "p": 37.56,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798157799,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291246",
-      "produto": "AKIYO O1 Projetor portátil com Wi-Fi e Bluetooth",
-      "promo": 50.99,
-      "market": 74.95,
-      "disc": 32,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 50,99€ é superior ao preço encontrado na Amazon.ie (48,14€) e não representa um desconto real face à mediana de mercado (71,90€) quando…",
-      "url": "https://www.amazon.es/dp/B09WV7ZJC3"
-    },
     {
       "ts": 1798158343,
       "channel": "Dezcontos.pt",
@@ -23019,6 +23023,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional de 13.21€ representa um desconto real de 16% face à mediana de mercado (15.71€), mas é inferior ao mínimo histórico comprovado (9.74€). Não…",
       "url": "https://www.amazon.es/dp/B0FWKVM2JY"
+    },
+    {
+      "ts": 1798160764,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291263",
+      "produto": "PUMA Rebound Slam Mid (Sapatilhas de cano médio)",
+      "promo": 37.56,
+      "market": 37.65,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 37,56 € está ligeiramente abaixo do preço mais baixo encontrado em retalhistas independentes (37,65 € na Zalando.es), representando um d…",
+      "url": "https://www.amazon.es/dp/B0FTNT5N3S"
     }
   ],
   "stage1_usage": {
@@ -23346,7 +23363,8 @@
       1798160181.3473194,
       1798160194.636329,
       1798160496.5361133,
-      1798160507.6122417
+      1798160507.6122417,
+      1798160759.1158347
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -23418,8 +23436,8 @@
         "super_published": 24
       },
       "2026-12-25": {
-        "seen": 19,
-        "evaluated": 18,
+        "seen": 20,
+        "evaluated": 19,
         "published": 4,
         "super_published": 3
       }
@@ -23749,12 +23767,12 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 11,
-      "e2_audited": 11,
+      "e1_candidates": 12,
+      "e2_audited": 12,
       "e2_approved": 4,
-      "e2_rejected": 7,
-      "e2_batches": 8,
-      "rej_low_disc": 9,
+      "e2_rejected": 8,
+      "e2_batches": 9,
+      "rej_low_disc": 10,
       "rej_no_sources": 6,
       "rej_low_qual": 1,
       "rej_dup": 1,
