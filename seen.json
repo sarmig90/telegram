@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290416",
-    "descontosAinanas/183885",
-    "descontosAinanas/183886",
     "bilbiamtengarsada/290417",
     "bilbiamtengarsada/290418",
     "descontosAinanas/183887",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/184690",
     "descontosAinanas/184691",
     "descontosAinanas/184692",
-    "descontosAinanas/184693"
+    "descontosAinanas/184693",
+    "descontosAinanas/184694",
+    "descontosAinanas/184695",
+    "chollometro/91117"
   ],
   "alerted_items": {
     "asin:B0DWSVVPLH": {
@@ -3158,6 +3158,10 @@
     "asin:B083FPMRST": {
       "ts": 1798208465,
       "price": 30.54
+    },
+    "asin:B0F627K74P": {
+      "ts": 1798208743,
+      "price": 33.37
     }
   },
   "evaluated_fingerprints": [
@@ -7701,6 +7705,29 @@
       "ts": 1798208465.708907,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184692"
+    },
+    {
+      "tokens": [
+        "fi7",
+        "router",
+        "tenda",
+        "re3l",
+        "wi-fi",
+        "be3600"
+      ],
+      "codes": [
+        "fi7",
+        "re3l",
+        "be3600"
+      ],
+      "strong_codes": [
+        "re3l",
+        "be3600"
+      ],
+      "price": 33.37,
+      "ts": 1798208743.7415035,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91117"
     }
   ],
   "pending_verify": {},
@@ -8838,7 +8865,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 218
+      "2026-12-25": 219
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -8900,13 +8927,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/3hKCxe": [
-      {
-        "ts": 1797845583,
-        "p": 12.8,
-        "ch": "PortugalGeek"
-      }
-    ],
     "asin:B0DXQ27X44": [
       {
         "ts": 1797845604,
@@ -19691,24 +19711,18 @@
         "p": 30.54,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0F627K74P": [
+      {
+        "ts": 1798208743,
+        "p": 33.37,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798203419,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291310",
-      "produto": "Winthome | Colcha de dupla camada, quente e macia, 220 x 240 cm (1 unidade)",
-      "promo": 20.32,
-      "market": 36.58,
-      "disc": 44,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um preço promocional de 20,32€ face a um preço base de 36,58€, mas a falta de dados de retalhistas independentes válidos na evidência impede…",
-      "url": "https://www.amazon.es/dp/B0F99JK86B"
-    },
     {
       "ts": 1798203434,
       "channel": "Descontos AINANAS",
@@ -19890,6 +19904,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apenas foi encontrada uma fonte independente válida com o mesmo preço da promoção, pelo que não existe evidência de desconto real face ao mercado.",
       "url": "https://www.amazon.es/dp/B083FPMRST"
+    },
+    {
+      "ts": 1798208743,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91117",
+      "produto": "Router Tenda RE3L Wi-Fi 7 BE3600 (1 unidade)",
+      "promo": 33.37,
+      "market": 41.58,
+      "disc": 20,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O router Tenda RE3L Wi-Fi 7 BE3600 apresenta-se a 33.37€ na Amazon.es, um valor abaixo da mediana de mercado recolhida nas fontes independentes (~41.58€), conf…",
+      "url": "https://www.amazon.es/dp/B0F627K74P"
     }
   ],
   "stage1_usage": {
@@ -19991,7 +20018,8 @@
       1798208158.1399732,
       1798208170.1141462,
       1798208195.1888533,
-      1798208465.7088642
+      1798208465.7088642,
+      1798208743.7414637
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -20125,7 +20153,7 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 103,
+        "seen": 105,
         "evaluated": 64,
         "published": 11,
         "super_published": 3
@@ -20183,8 +20211,8 @@
         "published": 1
       },
       "2026-12-25": {
-        "seen": 11,
-        "evaluated": 1
+        "seen": 12,
+        "evaluated": 2
       }
     },
     "portugalgeek": {
@@ -20408,9 +20436,9 @@
       "e2_batches": 48,
       "e2_batches_vision": 25,
       "rej_low_disc": 56,
-      "rej_no_sources": 43,
+      "rej_no_sources": 44,
       "rej_low_qual": 2,
-      "rej_dup": 39,
+      "rej_dup": 41,
       "rej_local": 13,
       "amz_eu_checked": 11,
       "model_errors": {
