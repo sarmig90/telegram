@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183931",
-    "descontosAinanas/183932",
-    "bilbiamtengarsada/290475",
-    "bilbiamtengarsada/290476",
     "bilbiamtengarsada/290477",
     "bilbiamtengarsada/290478",
     "bilbiamtengarsada/290479",
@@ -2005,7 +2001,11 @@
     "descontosAinanas/184751",
     "descontosAinanas/184752",
     "descontosAinanas/184753",
-    "chollometro/91130"
+    "chollometro/91130",
+    "descontosAinanas/184754",
+    "descontosAinanas/184755",
+    "descontosAinanas/184756",
+    "descontosAinanas/184757"
   ],
   "alerted_items": {
     "asin:B07PZSJDBK": {
@@ -3217,6 +3217,18 @@
     "asin:B08FDWK4TP": {
       "ts": 1798232596,
       "price": 13.75
+    },
+    "asin:B0GFPK241Z": {
+      "ts": 1798233051,
+      "price": 10.92
+    },
+    "asin:B0H1J4SD6F": {
+      "ts": 1798233070,
+      "price": 111.81
+    },
+    "asin:B0DHD5BRLN": {
+      "ts": 1798233092,
+      "price": 57.93
     }
   },
   "evaluated_fingerprints": [
@@ -8075,6 +8087,62 @@
       "ts": 1798232596.1360755,
       "channel": "Chollometro",
       "post_id": "chollometro/91130"
+    },
+    {
+      "tokens": [
+        "chocalho",
+        "mordedor",
+        "vtech",
+        "baby",
+        "forma",
+        "urso",
+        "bebes",
+        "partir"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.92,
+      "ts": 1798233051.9332168,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184754"
+    },
+    {
+      "tokens": [
+        "pack",
+        "produtos",
+        "aparador",
+        "multifuncoes",
+        "braun",
+        "series",
+        "maquina",
+        "barbear"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 111.81,
+      "ts": 1798233070.7935963,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184755"
+    },
+    {
+      "tokens": [
+        "espelho",
+        "maquilhagem",
+        "hollywood",
+        "addcolor",
+        "15",
+        "led",
+        "tons",
+        "luz",
+        "regulaveis",
+        "controlos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 57.93,
+      "ts": 1798233092.5030181,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184757"
     }
   ],
   "pending_verify": {},
@@ -8161,7 +8229,8 @@
       1798227366.3923872,
       1798227687.262261,
       1798227973.5946248,
-      1798232603.1512718
+      1798232603.1512718,
+      1798233095.556553
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -9317,7 +9386,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 368
+      "2026-12-25": 372
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -9366,7 +9435,7 @@
       "2026-12-22": 436,
       "2026-12-23": 299,
       "2026-12-24": 260,
-      "2026-12-25": 217
+      "2026-12-25": 223
     },
     "vinted": {
       "2026-12-13": 6,
@@ -20188,50 +20257,32 @@
         "p": 13.75,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0GFPK241Z": [
+      {
+        "ts": 1798233051,
+        "p": 10.92,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0H1J4SD6F": [
+      {
+        "ts": 1798233070,
+        "p": 111.81,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0DHD5BRLN": [
+      {
+        "ts": 1798233092,
+        "p": 57.93,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798226303,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291339",
-      "produto": "Nalui Gredos Colchão viscoelástico reversível 135 x 200 cm",
-      "promo": 105.1,
-      "market": 107.4,
-      "disc": 2,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 105,10 € é superior ao preço encontrado na loja oficial (50,00 €) e inferior ao da MediaMarkt (164,80 €). A mediana das fontes válidas (…",
-      "url": "https://www.amazon.es/dp/B0BW14KZ98"
-    },
-    {
-      "ts": 1798226303,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291340",
-      "produto": "Neutrogena Collagen Bank Creme facial SPF30 50 ml",
-      "promo": 11.52,
-      "market": 14.94,
-      "disc": 23,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 11,52 € é inferior à mediana do mercado independente (12,49 €) e ao preço mais baixo encontrado (10,00 € na notino.es, mas a mediana é a…",
-      "url": "https://www.amazon.es/dp/B0FPR5S2VR"
-    },
-    {
-      "ts": 1798226458,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291342",
-      "produto": "Ubisoft Prince of Persia: The Lost Crown - Jogo para Xbox One / Xbox Series X|S",
-      "promo": 16.25,
-      "market": 20.32,
-      "disc": 20,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço de 16,25 € é competitivo face à média recente de 20,32 € e representa um desconto considerável comparado com a edição digital oficial a 39,99 €. [Bloqu…",
-      "url": "https://www.amazon.es/dp/B0C74KPKRD"
-    },
     {
       "ts": 1798226772,
       "channel": "Dezcontos.pt",
@@ -20387,6 +20438,45 @@
       "stage": "2.ª auditoria",
       "reason": "O preço de 11.69€ está abaixo da mediana de mercado (17.21€), representando uma poupança real de 32% face às lojas independentes, o que justifica a compra apes…",
       "url": "https://www.amazon.es/dp/B0CD1L2532"
+    },
+    {
+      "ts": 1798233051,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184754",
+      "produto": "VTech Baby Chocalho mordedor em forma de urso",
+      "promo": 10.92,
+      "market": 11.95,
+      "disc": 9,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 10,92€ apresenta um desconto real de apenas 9% face ao retalhistas independentes encontrados, não cumprindo o limiar mínimo de 35% para…",
+      "url": "https://www.amazon.es/dp/B0GFPK241Z"
+    },
+    {
+      "ts": 1798233081,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184755",
+      "produto": "Kit aparador multifunções Braun Series 9 All-in-One 25 em 1 + máquina de barbear Gillette…",
+      "promo": 111.81,
+      "market": 117.95,
+      "disc": 5,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 111,81€ fica acima do valor mais baixo encontrado no mercado (99,90€ na GlobalData), traduzindo-se num desconto real inferior a 35% face…",
+      "url": "https://www.amazon.es/dp/B0H1J4SD6F"
+    },
+    {
+      "ts": 1798233096,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184757",
+      "produto": "ADDCOLOR Espelho de maquilhagem Hollywood 58x46cm com 15 LED",
+      "promo": 57.93,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes: as evidências de pesquisa referem-se a modelos de dimensões diferentes (80x62cm, 120cm) ou marcas distintas (BIANO…",
+      "url": "https://www.amazon.es/dp/B0DHD5BRLN"
     }
   ],
   "stage1_usage": {
@@ -20579,7 +20669,10 @@
       1798232527.9411745,
       1798232544.9967182,
       1798232581.3187637,
-      1798232596.1360397
+      1798232596.1360397,
+      1798233051.9331782,
+      1798233070.7935512,
+      1798233092.502981
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -20713,8 +20806,8 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 163,
-        "evaluated": 114,
+        "seen": 167,
+        "evaluated": 117,
         "published": 19,
         "super_published": 6
       }
@@ -20994,18 +21087,18 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 106,
-      "e2_audited": 106,
+      "e1_candidates": 107,
+      "e2_audited": 107,
       "e2_approved": 53,
-      "e2_rejected": 53,
-      "e2_batches": 77,
+      "e2_rejected": 54,
+      "e2_batches": 78,
       "e2_batches_vision": 35,
-      "rej_low_disc": 90,
-      "rej_no_sources": 81,
+      "rej_low_disc": 91,
+      "rej_no_sources": 83,
       "rej_low_qual": 2,
-      "rej_dup": 48,
+      "rej_dup": 49,
       "rej_local": 26,
-      "amz_eu_checked": 25,
+      "amz_eu_checked": 26,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
           "429": 4
@@ -21029,7 +21122,8 @@
         "gemini-3.6-flash": {
           "5xx": 5
         }
-      }
+      },
+      "amz_eu_cheaper": 1
     }
   }
 }
