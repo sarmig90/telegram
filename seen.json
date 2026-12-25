@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290345",
     "bilbiamtengarsada/290346",
     "bilbiamtengarsada/290347",
     "descontosAinanas/183812",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291268",
     "bilbiamtengarsada/291269",
     "bilbiamtengarsada/291270",
-    "bilbiamtengarsada/291271"
+    "bilbiamtengarsada/291271",
+    "descontosAinanas/184592"
   ],
   "alerted_items": {
     "asin:B08X14J7VW": {
@@ -3788,6 +3788,10 @@
     "asin:B0F7ZFWVTC": {
       "ts": 1798162265,
       "price": 37.99
+    },
+    "asin:B0D6GT7GMH": {
+      "ts": 1798164556,
+      "price": 125.44
     }
   },
   "evaluated_fingerprints": [
@@ -10388,6 +10392,24 @@
       "ts": 1798162265.5646899,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291271"
+    },
+    {
+      "tokens": [
+        "dispositivo",
+        "microcorrentes",
+        "foreo",
+        "bear",
+        "olhos",
+        "labios",
+        "massagem",
+        "t-sonic"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 125.44,
+      "ts": 1798164556.0141466,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184592"
     }
   ],
   "pending_verify": {},
@@ -10447,7 +10469,8 @@
       1798160805.0131319,
       1798161053.9449017,
       1798161985.9365795,
-      1798162268.439756
+      1798162268.439756,
+      1798164558.8539026
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -12283,7 +12306,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 50
+      "2026-12-25": 52
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12332,7 +12355,7 @@
       "2026-12-22": 436,
       "2026-12-23": 299,
       "2026-12-24": 260,
-      "2026-12-25": 17
+      "2026-12-25": 20
     },
     "vinted": {
       "2026-12-13": 6,
@@ -23094,24 +23117,18 @@
         "p": 37.99,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0D6GT7GMH": [
+      {
+        "ts": 1798164556,
+        "p": 125.44,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798158967,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291254",
-      "produto": "Yuinzin Luz de presença infantil em silicone (1 unidade)",
-      "promo": 11.53,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de fontes independentes fiáveis para o modelo específico (as evidências referem marcas diferentes como Kadoing ou Mary's). Sem comparação d…",
-      "url": "https://www.amazon.es/dp/B0GFWR816P"
-    },
     {
       "ts": 1798159565,
       "channel": "Dezcontos.pt",
@@ -23293,6 +23310,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional de 37,99€ representa um desconto real de 52% face à mediana de mercado validada (79,99€), superando o limiar de 35%. O histórico de preços…",
       "url": "https://www.amazon.es/dp/B0F7ZFWVTC"
+    },
+    {
+      "ts": 1798164560,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184592",
+      "produto": "FOREO BEAR 2 eyes & lips (1 unidade)",
+      "promo": 125.44,
+      "market": 176.75,
+      "disc": 29,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "A 125.44 € face à mediana de mercado de 176.75 € em 2 referências validadas (156.40 € – 197.10 €), garantindo 29% de desconto real (poupança de 51.31 €).",
+      "url": "https://www.amazon.es/dp/B0D6GT7GMH"
     }
   ],
   "stage1_usage": {
@@ -23629,7 +23659,8 @@
       1798161671.1661882,
       1798161965.271494,
       1798161982.8773723,
-      1798162265.5646462
+      1798162265.5646462,
+      1798164556.014107
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -23762,8 +23793,8 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 3,
-        "evaluated": 2
+        "seen": 4,
+        "evaluated": 3
       }
     },
     "chollometro": {
@@ -24032,12 +24063,12 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 17,
-      "e2_audited": 17,
+      "e1_candidates": 18,
+      "e2_audited": 18,
       "e2_approved": 6,
-      "e2_rejected": 11,
-      "e2_batches": 14,
-      "rej_low_disc": 15,
+      "e2_rejected": 12,
+      "e2_batches": 15,
+      "rej_low_disc": 16,
       "rej_no_sources": 7,
       "rej_low_qual": 1,
       "rej_dup": 2,
