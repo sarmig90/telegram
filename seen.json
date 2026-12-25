@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290501",
-    "bilbiamtengarsada/290502",
     "bilbiamtengarsada/290503",
     "bilbiamtengarsada/290504",
     "bilbiamtengarsada/290505",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/291363",
     "bilbiamtengarsada/291364",
     "bilbiamtengarsada/291365",
-    "bilbiamtengarsada/291366"
+    "bilbiamtengarsada/291366",
+    "bilbiamtengarsada/291367",
+    "bilbiamtengarsada/291368"
   ],
   "alerted_items": {
     "asin:B00JLZZ19K": {
@@ -2247,6 +2247,10 @@
     "asin:B098P52S8V": {
       "ts": 1798241844,
       "price": 304.95
+    },
+    "asin:B0FW54B6FV": {
+      "ts": 1798242082,
+      "price": 20.06
     }
   },
   "evaluated_items": {
@@ -3288,6 +3292,14 @@
     "asin:B098P52S8V": {
       "ts": 1798241832,
       "price": 304.95
+    },
+    "asin:B0FW54B6FV": {
+      "ts": 1798242053,
+      "price": 20.06
+    },
+    "asin:B0DYKFBSSK": {
+      "ts": 1798242070,
+      "price": 55.77
     }
   },
   "evaluated_fingerprints": [
@@ -8348,6 +8360,44 @@
       "ts": 1798241832.597019,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291366"
+    },
+    {
+      "tokens": [
+        "adidas",
+        "tensaur",
+        "sport",
+        "3.0",
+        "sapatilhas",
+        "corrida",
+        "criancas"
+      ],
+      "codes": [
+        "3.0"
+      ],
+      "strong_codes": [],
+      "price": 20.06,
+      "ts": 1798242053.9289937,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291367"
+    },
+    {
+      "tokens": [
+        "l'or",
+        "espresso",
+        "200",
+        "capsulas",
+        "cafe",
+        "20",
+        "variedades"
+      ],
+      "codes": [
+        "200"
+      ],
+      "strong_codes": [],
+      "price": 55.77,
+      "ts": 1798242070.4434597,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291368"
     }
   ],
   "pending_verify": {},
@@ -8442,7 +8492,8 @@
       1798240867.7626147,
       1798241514.122235,
       1798241799.3253634,
-      1798241836.8414855
+      1798241836.8414855,
+      1798242078.6250083
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -9674,6 +9725,26 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291366",
       "produto": "Philips Lumea Serie 8000 BRI948/00 Depiladora IPL com 4 acessórios"
+    },
+    {
+      "tokens": [
+        "adidas",
+        "sapatilhas",
+        "tensaur",
+        "sport",
+        "3.0",
+        "criancas",
+        "par"
+      ],
+      "codes": [
+        "3.0"
+      ],
+      "strong_codes": [],
+      "price": 20.06,
+      "ts": 1798242082.1053803,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291367",
+      "produto": "Adidas Sapatilhas Tensaur Sport 3.0 para crianças (1 par)"
     }
   ],
   "tg_update_offset": 162590784,
@@ -9722,7 +9793,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 421
+      "2026-12-25": 424
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -9771,7 +9842,7 @@
       "2026-12-22": 436,
       "2026-12-23": 299,
       "2026-12-24": 260,
-      "2026-12-25": 243
+      "2026-12-25": 245
     },
     "vinted": {
       "2026-12-13": 6,
@@ -9784,13 +9855,6 @@
     }
   },
   "channel_price_history": {
-    "url:sh.ort.pt/bgd?p=2000873-CZ": [
-      {
-        "ts": 1797858490,
-        "p": 37.57,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "url:sh.ort.pt/bgd?p=1989997-CZ": [
       {
         "ts": 1797858514,
@@ -20625,24 +20689,25 @@
         "p": 304.95,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FW54B6FV": [
+      {
+        "ts": 1798242053,
+        "p": 20.06,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0DYKFBSSK": [
+      {
+        "ts": 1798242070,
+        "p": 55.77,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798236354,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184778",
-      "produto": "Pack de 4 escovas de WC Ibergrif com cabo em aço inoxidável e cabeças substituíveis (Ref.…",
-      "promo": 7.32,
-      "market": 9.65,
-      "disc": 24,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O pack de 4 escovas Ibergrif está disponível por 7,32€ na Amazon.es, representando um desconto real de 27% face ao preço de mercado habitual de 9,99€ verificad…",
-      "url": "https://www.amazon.es/dp/B0CDWKWZ87"
-    },
     {
       "ts": 1798236375,
       "channel": "Descontos AINANAS",
@@ -20824,6 +20889,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 11,69 € fica acima do valor praticado por outros retalhistas especializados como a Basketball Emotion (8,99 €), não constituindo um verd…",
       "url": "https://www.amazon.es/dp/B0CL9S9LY9"
+    },
+    {
+      "ts": 1798242073,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291368",
+      "produto": "L'OR Espresso, Pack 200 Cápsulas de Café com 20 Variedades",
+      "promo": 55.77,
+      "market": 64.03,
+      "disc": 13,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço de 55,77€ por 200 cápsulas (0,28€/cápsula) fica abaixo do valor praticado habitualmente no mercado para este sortido, representando um desconto real de…",
+      "url": "https://www.amazon.es/dp/B0DYKFBSSK"
     }
   ],
   "stage1_usage": {
@@ -21049,7 +21127,9 @@
       1798241745.6928182,
       1798241770.9399905,
       1798241793.9700532,
-      1798241832.5969825
+      1798241832.5969825,
+      1798242053.9289489,
+      1798242070.4434156
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21057,7 +21137,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798241749,
+      "ts": 1798242048,
       "reason": "erro 432"
     }
   },
@@ -21122,9 +21202,9 @@
         "super_published": 24
       },
       "2026-12-25": {
-        "seen": 122,
-        "evaluated": 116,
-        "published": 37,
+        "seen": 124,
+        "evaluated": 118,
+        "published": 38,
         "super_published": 24
       }
     },
@@ -21464,18 +21544,18 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 120,
-      "e2_audited": 120,
-      "e2_approved": 60,
+      "e1_candidates": 121,
+      "e2_audited": 121,
+      "e2_approved": 61,
       "e2_rejected": 60,
-      "e2_batches": 89,
+      "e2_batches": 90,
       "e2_batches_vision": 35,
-      "rej_low_disc": 100,
+      "rej_low_disc": 101,
       "rej_no_sources": 97,
       "rej_low_qual": 2,
       "rej_dup": 64,
       "rej_local": 31,
-      "amz_eu_checked": 27,
+      "amz_eu_checked": 28,
       "amz_eu_cheaper": 1,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
