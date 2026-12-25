@@ -83,3 +83,32 @@
 00:16:36 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 00:16:39 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): OPPO Watch S Smartwatch ECG — O preço de 124,55€ representa um desconto real de ~17% face à mediana de mercado (149,00€) e está abaixo do preço mais baixo encontrado em retalhistas independentes (142,78€). A relação qualidade/preço é excelente para um smartwatch com ECG e 10 dias de autonomia. [Bloqueado Python (2.ª auditoria): mediana real 149.50 EUR -> -17%]
 00:16:39 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): AKIYO O1 Projetor portátil com Wi-Fi e Bluetooth — O preço promocional de 50,99€ é superior ao preço encontrado na Amazon.ie (48,14€) e não representa um desconto real face à mediana de mercado (71,90€) quando se consideram as alternativas de melhor qualidade. As reviews indicam problemas crónicos de funcionamento ('waste of money'), tornando a compra desaconselhável. [Bloqueado Python: relação qualidade/preço baixa — Projetor genérico de baixa qualidade com reclamações frequentes de falhas de funcionamento e conectividade.]
+
+===== RUN 2026-12-25 00:20:48 WET (#51693069288) =====
+00:20:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:20:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291247 (ASIN=B0CBNR2ML6, modelo=gemini-3.1-flash-lite)...
+00:20:57 | INFO | Pesquisa web [tinysearch] 'Mattel Games UNO Show Em No Mercy Jogo de cartas preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [7 hoje, 10161 mês]
+00:20:59 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.31 EUR vs mediana 14.99 EUR, -51%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:21:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291248 (ASIN=B0D9R7R697, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:21:05 | INFO | Pesquisa web [tinysearch] 'Ty Beanie Boos Coco Peluche de leopardo com olhos brilhantes preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [8 hoje, 10162 mês]
+00:21:05 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:21:05 | INFO | Pesquisa web [exa] 'Ty Beanie Boos Coco Peluche de leopardo com olhos brilhantes preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [4/45 hoje, 723 mês]
+00:21:12 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.11 EUR vs mediana 8.99 EUR, -21%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:21:12 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:21:12 | INFO | [PortugalGeek] Sem novas publicações.
+00:21:13 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:21:13 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:21:13 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:21:13 | INFO | [Chollometro] Sem novas publicações.
+00:21:15 | INFO | Pesquisa reviews [tinysearch] 'Mattel Games UNO Show 'Em No Mercy review pros cons problemas' -> 9 resultado(s) [9 hoje, 10163 mês]
+00:21:18 | INFO | Pesquisa reviews [tinysearch] 'Ty Beanie Boos Coco, peluche de leopardo 15 review pros cons problemas' -> 9 resultado(s) [10 hoje, 10164 mês]
+00:21:18 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:21:18 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+00:21:18 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:21:18 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:21:18 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+00:21:20 | INFO | Justificação reconciliada em Python (desconto no texto (56%) difere do cabeçalho (52%)): Mattel Games UNO Show 'Em No Mercy, 1 unidade
+00:21:25 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (2/95 hoje)): Mattel Games UNO Show 'Em No Mercy, 1 unidade (-52% / 7.93 EUR)
+00:21:25 | INFO | Justificação reconciliada em Python (desconto no texto (23%) difere do cabeçalho (21%)): Ty Beanie Boos Coco, peluche de leopardo 15 cm
+00:21:28 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://www.heinemann-shop.com/ty/ty-beanie-boo-generic-15cm-leopard-coco/p/000000000001682817 -> https://www.heinemann-shop.com/ty/ty-beanie-boo-generic-15cm-leopard-coco/p/000000000001682817
+00:21:28 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (2/95 hoje)): Ty Beanie Boos Coco, peluche de leopardo 15 cm (-21% / 1.88 EUR)
