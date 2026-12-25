@@ -3619,3 +3619,46 @@
 18:22:54 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
 18:22:54 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 18:23:14 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Faca para tomate e legumes Arcos Universal serrilhada 130 mm 1 un. — Apesar da excelente qualidade da marca Arcos, a evidência de pesquisa não contém retalhistas independentes nem histórico de preços suficiente para o modelo exato da série Universal, impedindo a validação independente do desconto.
+
+===== RUN 2026-12-25 18:25:35 WET (#51828905766) =====
+18:25:35 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:25:35 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291317 (ASIN=B0C32RSP93, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:25:55 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [160/900 hoje, 4740 mês]
+18:25:55 | INFO | Pesquisa web [tinysearch] 'Theo Klein John Deere 1 24 Trator de brincar para preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [262 hoje, 10416 mês]
+18:25:57 | INFO | Justificação reconciliada em Python (desconto no texto (58%) difere do cabeçalho (33%)): Theo Klein John Deere Trator de brincar 1:24 (Ref. B0C32RSP…
+18:25:57 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (8.91 EUR vs mediana 13.21 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:25:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291318 (ASIN=B09Z2F97TP, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:25:59 | INFO | Pesquisa web [tinysearch] 'ORICO CPB6 Suporte móvel em aço com rodas para torre preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [263 hoje, 10417 mês]
+18:25:59 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:25:59 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:26:04 | WARNING | Erro na pesquisa ddgs (ORICO CPB6 Suporte móvel em aço com rodas para torre preço Portugal Espanha): No results found.
+18:26:05 | INFO | Pesquisa Google Shopping [serpapi] 'ORICO CPB6 Suporte móvel em aço com rodas para torre' -> 1 loja(s) (1 independentes, 3/8 hoje, 115 mês)
+18:26:12 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): ORICO CPB6 Suporte móvel em aço com rodas para torre de computador — O preço promocional de 18,68 € na Amazon.es é superior ao valor praticado pela Worten.pt (14.46 EUR), pelo que não se trata de uma oportunidade imperdível.
+18:26:12 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:26:12 | INFO | [PortugalGeek] Sem novas publicações.
+18:26:13 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:26:13 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184732 (ASIN=B0G7LBJRH4, modelo=gemini-3.5-flash-lite)...
+18:26:26 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [163/900 hoje, 4743 mês]
+18:26:26 | INFO | Pesquisa web [tinysearch] 'Conjunto de construção PLAYMOBIL Junior de ação de super-heróis com preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [264 hoje, 10418 mês]
+18:26:30 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://centroxogo.pt/brinquedos/jogos-construcao-e-blocos/jogos-de-construcao-todos/playmobil-junior-disney-navio-pirata-peter-pan-08671769.html -> https://centroxogo.pt/brinquedos/jogos-construcao-e-blocos/jogos-de-construcao-todos/playmobil-junior-disney-navio-pirata-peter-pan-08671769.html
+18:26:31 | INFO | Pesquisa web [tinysearch] 'Conjunto de construção PLAYMOBIL Junior de ação de preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [265 hoje, 10419 mês]
+18:26:38 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (12.95 EUR vs mediana 24.99 EUR, -48%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:26:38 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184733 (ASIN=B0DHVXGW7K, modelo=gemini-3.5-flash-lite)...
+18:26:47 | INFO | Pesquisa web [tinysearch] 'Suporte para copos Klarstein Vinsider 79 Duo com capacidade para preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [266 hoje, 10420 mês]
+18:26:56 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (40.46 EUR vs mediana 77.99 EUR, -48%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:26:57 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:26:57 | INFO | [Chollometro] Sem novas publicações.
+18:27:00 | INFO | Pesquisa reviews [tinysearch] 'Theo Klein John Deere Trator de brincar 1:24 review pros cons problemas' -> 10 resultado(s) [267 hoje, 10421 mês]
+18:27:03 | INFO | Pesquisa reviews [tinysearch] 'PLAYMOBIL Junior Conjunto de construção ação de super-heróis review pros cons problemas' -> 10 resultado(s) [268 hoje, 10422 mês]
+18:27:06 | INFO | Pesquisa reviews [tinysearch] 'Klarstein Vinsider 79 Duo - Suporte para copos review pros cons problemas' -> 10 resultado(s) [269 hoje, 10423 mês]
+18:27:06 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:27:06 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:27:06 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+18:27:10 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+18:27:10 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+18:27:19 | INFO | Justificação reconciliada em Python (desconto no texto (58%) difere do cabeçalho (33%)): Theo Klein John Deere Trator de brincar 1:24 (B0C32RSP93),…
+18:27:20 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (14/16 hoje)): Theo Klein John Deere Trator de brincar 1:24 (B0C32RSP93), 1 unidade (-33% / 4.3 EUR)
+18:27:21 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (14/16 hoje)): PLAYMOBIL Junior Conjunto de construção ação de super-heróis 72085, 12 peças (-43% / 9.66 EUR)
+18:27:21 | INFO | Justificação reconciliada em Python (desconto no texto (43%) difere do cabeçalho (48%)): Klarstein Vinsider 79 Duo - Suporte para copos em faia, 1 u…
+18:27:26 | INFO | Amazon EU [B0DHVXGW7K]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 40.46 € [166/900 hoje, 4746 mês]
+18:27:29 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (14/16 hoje)): Klarstein Vinsider 79 Duo - Suporte para copos em faia, 1 unidade (-48% / 37.53 EUR)
