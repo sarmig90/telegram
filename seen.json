@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183871",
-    "chollometro/90987",
     "bilbiamtengarsada/290409",
     "descontosAinanas/183872",
     "bilbiamtengarsada/290410",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/291304",
     "bilbiamtengarsada/291305",
     "bilbiamtengarsada/291306",
-    "chollometro/91114"
+    "chollometro/91114",
+    "bilbiamtengarsada/291307",
+    "descontosAinanas/184681"
   ],
   "alerted_items": {
     "asin:B0FHKLTSS6": {
@@ -2243,6 +2243,10 @@
     "asin:B0HC48G2VC": {
       "ts": 1798202818,
       "price": 20.32
+    },
+    "asin:B08Y1QPB6X": {
+      "ts": 1798203116,
+      "price": 6.15
     }
   },
   "evaluated_items": {
@@ -3260,6 +3264,14 @@
     "asin:B0HC48G2VC": {
       "ts": 1798202763,
       "price": 20.32
+    },
+    "asin:B0FN3S5126": {
+      "ts": 1798203064,
+      "price": 30.49
+    },
+    "asin:B08Y1QPB6X": {
+      "ts": 1798203085,
+      "price": 6.15
     }
   },
   "evaluated_fingerprints": [
@@ -8116,6 +8128,41 @@
       "ts": 1798202763.6137052,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291306"
+    },
+    {
+      "tokens": [
+        "vozuna",
+        "conjunto",
+        "120",
+        "marcadores",
+        "acrilicos",
+        "ponta",
+        "pincel"
+      ],
+      "codes": [
+        "120"
+      ],
+      "strong_codes": [],
+      "price": 30.49,
+      "ts": 1798203064.3161256,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291307"
+    },
+    {
+      "tokens": [
+        "t-shirt",
+        "desportiva",
+        "joma",
+        "manga",
+        "curta",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 6.15,
+      "ts": 1798203085.6254663,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184681"
     }
   ],
   "pending_verify": {},
@@ -8124,7 +8171,8 @@
       1798187488.175737,
       1798199265.2231326,
       1798199879.166971,
-      1798201898.9937906
+      1798201898.9937906,
+      1798203093.7618647
     ],
     "gemini-4-hydrogen": [
       1798187212.2375538,
@@ -9360,6 +9408,23 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291306",
       "produto": "Beurer SC 11 Aqua Blue Bob Esponja | Escova de dentes elétrica infantil"
+    },
+    {
+      "tokens": [
+        "t-shirt",
+        "desportiva",
+        "joma",
+        "manga",
+        "curta",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 6.15,
+      "ts": 1798203116.396227,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184681",
+      "produto": "T-shirt desportiva Joma de manga curta para homem"
     }
   ],
   "tg_update_offset": 162590784,
@@ -9401,7 +9466,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 190
+      "2026-12-25": 194
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -9450,7 +9515,7 @@
       "2026-12-22": 436,
       "2026-12-23": 299,
       "2026-12-24": 260,
-      "2026-12-25": 100
+      "2026-12-25": 104
     },
     "vinted": {
       "2026-12-13": 6,
@@ -20247,24 +20312,25 @@
         "p": 20.32,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FN3S5126": [
+      {
+        "ts": 1798203064,
+        "p": 30.49,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B08Y1QPB6X": [
+      {
+        "ts": 1798203085,
+        "p": 6.15,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798198324,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184655",
-      "produto": "Isqueiro Zippo Chameleon 28129ZL, 1 unidade",
-      "promo": 53.77,
-      "market": 63.94,
-      "disc": 16,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O desconto anunciado é de apenas 16% e não existem retalhistas independentes suficientes na evidência para validar o preço de mercado, pelo que a oferta não cu…",
-      "url": "https://www.amazon.es/dp/B005HL34RI"
-    },
     {
       "ts": 1798198362,
       "channel": "Dezcontos.pt",
@@ -20446,6 +20512,19 @@
       "stage": "2.ª auditoria",
       "reason": "A evidência de mercado independente é insuficiente (apenas 1 retalhista válido) e o desconto real de 25% face à mediana de 4.01€ não atinge o limiar de 35% nem…",
       "url": "https://www.amazon.es/dp/B0CX99NXKN"
+    },
+    {
+      "ts": 1798203113,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291307",
+      "produto": "Vozuna Conjunto de 120 marcadores acrílicos com ponta de pincel",
+      "promo": 30.49,
+      "market": 50.81,
+      "disc": 40,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Não foi possível identificar retalhistas independentes com o mesmo pack de 120 marcadores da marca Vozuna nem histórico de preço validado, impedindo a confirma…",
+      "url": "https://www.amazon.es/dp/B0FN3S5126"
     }
   ],
   "stage1_usage": {
@@ -20528,7 +20607,9 @@
       1798201870.367747,
       1798201892.6298249,
       1798202749.2442873,
-      1798202763.613669
+      1798202763.613669,
+      1798203064.316085,
+      1798203085.6254263
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -20601,8 +20682,8 @@
         "super_published": 24
       },
       "2026-12-25": {
-        "seen": 63,
-        "evaluated": 60,
+        "seen": 64,
+        "evaluated": 61,
         "published": 21,
         "super_published": 14
       }
@@ -20662,10 +20743,10 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 90,
-        "evaluated": 54,
-        "published": 10,
-        "super_published": 2
+        "seen": 91,
+        "evaluated": 55,
+        "published": 11,
+        "super_published": 3
       }
     },
     "chollometro": {
@@ -20938,14 +21019,14 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 59,
-      "e2_audited": 59,
-      "e2_approved": 31,
-      "e2_rejected": 28,
-      "e2_batches": 44,
-      "e2_batches_vision": 21,
+      "e1_candidates": 61,
+      "e2_audited": 61,
+      "e2_approved": 32,
+      "e2_rejected": 29,
+      "e2_batches": 45,
+      "e2_batches_vision": 22,
       "rej_low_disc": 50,
-      "rej_no_sources": 32,
+      "rej_no_sources": 33,
       "rej_low_qual": 2,
       "rej_dup": 36,
       "rej_local": 11,
@@ -20967,7 +21048,7 @@
           "5xx": 3
         },
         "gemini-3.8-flash": {
-          "5xx": 8
+          "5xx": 9
         },
         "gemini-3.6-flash": {
           "5xx": 4
