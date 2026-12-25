@@ -4030,3 +4030,64 @@
 19:18:20 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 19:18:23 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Nalui Gredos Colchão viscoelástico reversível 135 x 200 cm — O preço promocional de 105,10 € é superior ao preço encontrado na loja oficial (50,00 €) e inferior ao da MediaMarkt (164,80 €). A mediana das fontes válidas (50,00 e 164,80) é 107,40 €. O desconto real face à mediana é de apenas ~2%, não cumprindo o critério de 35% de desconto real face ao mercado independente. A referência de 152,27 € no post é provavelmente o PVPR ou preço anterior inflacionado, não o preço de mercado real.
 19:18:23 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Neutrogena Collagen Bank Creme facial SPF30 50 ml — O preço promocional de 11,52 € é inferior à mediana do mercado independente (12,49 €) e ao preço mais baixo encontrado (10,00 € na notino.es, mas a mediana é a referência para o desconto real). O desconto real face à mediana é de ~8%, o que não cumpre o critério de 35%. No entanto, o preço está abaixo do preço mais baixo do mercado (10,00 €) e é uma oferta de marca consolidada com boa relação qualidade/preço. A regra 5 exige desconto >= 35% ou mínimo histórico + 20%. Aqui não cumpre o desconto percentual face à mediana. Mas espera: a regra diz 'desconto real >= 35%' face à mediana. 11.52 vs 12.49 é 7.7% de desconto. Não cumpre. Porquê imperdivel true? Reavaliar. A regra 5 diz: 'imperdivel: true ... sempre que ... cumprir uma destas vias face à mediana real validada ... a) desconto real >= 35%'. Não cumpre. Então imperdivel deve ser false? Mas o preço é bom. A regra é estrita. Se não cumpre o desconto percentual, não é imperdivel segundo as regras. Vou corrigir para false. [Bloqueado Python (2.ª auditoria): mediana real 14.94 EUR -> -23%]
+
+===== RUN 2026-12-25 19:20:51 WET (#51835573882) =====
+19:20:51 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:20:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291342 (ASIN=B0C74KPKRD, modelo=gemini-3.5-flash-lite)...
+19:20:55 | INFO | Pesquisa web [tinysearch] 'Ubisoft Prince of Persia The Lost Crown Jogo para Xbox preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [329 hoje, 10483 mês]
+19:20:58 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Ubisoft Prince of Persia: The Lost Crown - Jogo para Xbox One / Xbox Series X|S — O preço de 16,25 € é competitivo face à média recente de 20,32 € e representa um desconto considerável comparado com a edição digital oficial a 39,99 €. [Bloqueado Python: teto média 90d 20.32 EUR (lojas 28.57 EUR) -> -20%]
+19:20:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291343 (ASIN=B0BRYGJSWK, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:21:03 | INFO | Pesquisa web [tinysearch] 'WOW PODS 4D Marvel Hulk Figura colecionável para exposição em preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [330 hoje, 10484 mês]
+19:21:12 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [197/900 hoje, 4777 mês]
+19:21:12 | INFO | Pesquisa web [tinysearch] 'WOW PODS 4D Marvel Hulk Figura colecionável para preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [331 hoje, 10485 mês]
+19:21:12 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:21:12 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:21:15 | INFO | Pesquisa web [ddgs] 'WOW PODS 4D Marvel Hulk Figura colecionável para exposição em preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [50 hoje, 1566 mês]
+19:21:18 | WARNING | Erro na pesquisa ddgs (WOW PODS 4D Marvel Hulk Figura colecionável para preço Portugal Espanha): No results found.
+19:21:19 | INFO | Pesquisa Google Shopping [serpapi] 'WOW PODS 4D Marvel Hulk Figura colecionável para exposição em' -> 2 loja(s) (2 independentes, 6/8 hoje, 118 mês)
+19:21:28 | INFO | Justificação reconciliada em Python (desconto no texto (60%) difere do cabeçalho (58%)): Wow! Stuff, WOW! PODS 4D Marvel Hulk Figura colecionável, 1…
+19:21:28 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (3.92 EUR vs mediana 9.27 EUR, -58%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:21:29 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291344 (ASIN=B07DNZCTQH, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:21:31 | INFO | Pesquisa web [tinysearch] 'EASTPAK Wyoming Mochila casual de 24 L em Triple Denim preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 1/2 lojas indep. relevantes) [332 hoje, 10486 mês]
+19:21:36 | INFO | Pesquisa web [tinysearch] 'EASTPAK Wyoming Mochila casual de L em Triple preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [333 hoje, 10487 mês]
+19:21:44 | INFO | Justificação reconciliada em Python (desconto no texto (60%) difere do cabeçalho (54%)): Eastpak Wyoming Mochila casual 24 L - Triple Denim
+19:21:44 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (25.6 EUR vs mediana 55.46 EUR, -54%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:21:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:21:45 | INFO | [PortugalGeek] Sem novas publicações.
+19:21:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:21:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184748 (ASIN=B0G384933F, modelo=gemini-3.5-flash-lite)...
+19:22:09 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [200/900 hoje, 4780 mês]
+19:22:09 | INFO | Pesquisa web [tinysearch] 'Cómoda HOMCOM com 3 gavetas de tecido removíveis e dobráveis preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 1/2 lojas indep. relevantes) [334 hoje, 10488 mês]
+19:22:11 | WARNING | Erro na pesquisa ddgs (Cómoda HOMCOM com 3 gavetas de tecido removíveis e dobráveis preço Portugal Espanha): No results found.
+19:22:19 | INFO | Justificação reconciliada em Python (desconto no texto (50%) difere do cabeçalho (42%)): HOMCOM Cómoda com 3 Gavetas de Tecido 59,5x30x73,5 cm Madei…
+19:22:19 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (28.05 EUR vs mediana 48.78 EUR, -42%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:22:20 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:22:21 | INFO | [Chollometro] A avaliar chollometro/91127 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+19:22:23 | INFO | Pesquisa web [tinysearch] 'Congelador arcón Candy CCHH 145E 137L preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [335 hoje, 10489 mês]
+19:22:30 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (43%)): Candy CCHH 145E Arca Congeladora Horizontal 137L
+19:22:30 | INFO | [Chollometro] Candidato aprovado no crivo Python (109.0 EUR vs mediana 192.14 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:22:35 | INFO | Pesquisa reviews [tinysearch] 'Wow! Stuff, WOW! PODS 4D Marvel Hulk Figura review pros cons problemas' -> 10 resultado(s) [336 hoje, 10490 mês]
+19:22:37 | INFO | Pesquisa reviews [tinysearch] 'Eastpak Wyoming Mochila casual review pros cons problemas' -> 10 resultado(s) [337 hoje, 10491 mês]
+19:22:39 | INFO | Pesquisa reviews [tinysearch] 'HOMCOM Cómoda com 3 Gavetas de Tecido 59,5x30x73,5 review pros cons problemas' -> 10 resultado(s) [338 hoje, 10492 mês]
+19:22:39 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:22:39 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:22:39 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:22:39 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+19:22:39 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:22:39 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1264. The request's expected output tokens exceed the enforc…
+19:22:39 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+19:22:53 | INFO | Justificação reconciliada em Python (desconto no texto (63%) difere do cabeçalho (58%)): Wow! Stuff WOW! PODS 4D Marvel Hulk Figura colecionável, 1…
+19:22:56 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (4/200 hoje)): Wow! Stuff WOW! PODS 4D Marvel Hulk Figura colecionável, 1 unidade (-58% / 5.35 EUR)
+19:22:56 | INFO | Justificação reconciliada em Python (desconto no texto (49%) difere do cabeçalho (47%)): Eastpak Wyoming Mochila casual 24 L - Triple Denim, 1 unida…
+19:22:58 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (4/200 hoje)): Eastpak Wyoming Mochila casual 24 L - Triple Denim, 1 unidade (-47% / 22.67 EUR)
+19:22:58 | INFO | Justificação reconciliada em Python (desconto no texto (45%) difere do cabeçalho (52%)): HOMCOM Cómoda com 3 Gavetas de Tecido 59,5x30x73,5 cm, 1 un…
+19:22:59 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (4/200 hoje)): HOMCOM Cómoda com 3 Gavetas de Tecido 59,5x30x73,5 cm, 1 unidade (-52% / 30.38 EUR)
+19:23:01 | INFO | Pesquisa reviews [tinysearch] 'Candy CCHH 145E Arca Congeladora Horizontal review pros cons problemas' -> 10 resultado(s) [339 hoje, 10493 mês]
+19:23:01 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:23:01 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:23:01 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:23:01 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+19:23:01 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+19:23:07 | INFO | Justificação reconciliada em Python (desconto no texto (37%) difere do cabeçalho (45%)): Candy CCHH 145E Arca Congeladora Horizontal 137L
+19:23:10 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://dario.pt/produto/arca-horizontal-candy-cchh-145e -> https://dario.pt/categoria-produto/grandes-eletrodomesticos/frigorificos/
+19:23:12 | INFO | [Chollometro] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (5/200 hoje)): Candy CCHH 145E Arca Congeladora Horizontal 137L (-45% / 87.57 EUR)
