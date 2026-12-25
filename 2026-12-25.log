@@ -3031,3 +3031,27 @@
 14:55:48 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): VIVA FINO Colcha boutí de verão reversível com padrão ultrassónico de folhas de palmeira (1 unidade) — A oferta apresenta um desconto aparente de 51%, mas a ausência de preços em retalhistas independentes suficientes impede a validação rigorosa do valor de mercado.
 14:55:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:55:48 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 15:01:07 WET (#51803689809) =====
+15:01:07 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:01:07 | INFO | [Dezcontos.pt] Sem novas publicações.
+15:01:07 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:01:07 | INFO | [PortugalGeek] Sem novas publicações.
+15:01:07 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+15:01:08 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184709 (ASIN=B0GH1LKY9Q, modelo=gemini-3.5-flash-lite)...
+15:01:16 | INFO | Pesquisa web [tinysearch] 'Estojo escolar oval Milan Sports com compartimento interior em rede preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [235 hoje, 10389 mês]
+15:01:19 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Estojo escolar oval Milan Sports — Apesar de o desconto anunciado ser de 50%, a oferta carece de pelo menos duas fontes independentes de retalho na evidência para confirmar o preço de mercado habitual de forma rigorosa.
+15:01:19 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184710 (ASIN=B0GD18LFNN, modelo=gemini-3.5-flash-lite)...
+15:01:23 | INFO | Pesquisa web [tinysearch] 'Pack de 3 canetas Canal Toys Bloom Building Pens com preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [236 hoje, 10390 mês]
+15:01:34 | INFO | Justificação reconciliada em Python (desconto no texto (55%) difere do cabeçalho (71%)): Canal Toys Bloom Building Pens Pack de 3 (BLM002)
+15:01:34 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (6.82 EUR vs mediana 23.35 EUR, -71%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:01:35 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:01:35 | INFO | [Chollometro] Sem novas publicações.
+15:01:38 | INFO | Pesquisa reviews [tinysearch] 'Canal Toys Bloom Building Pens review pros cons problemas' -> 10 resultado(s) [237 hoje, 10391 mês]
+15:01:38 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+15:01:38 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+15:01:38 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+15:01:42 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+15:01:42 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+15:02:05 | INFO | Justificação reconciliada em Python (desconto no texto (64%) difere do cabeçalho (71%)): Canal Toys Bloom Building Pens Pack de 3 (BLM002)
+15:02:07 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (10/16 hoje)): Canal Toys Bloom Building Pens Pack de 3 (BLM002) (-71% / 16.53 EUR)
