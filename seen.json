@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/90999",
     "bilbiamtengarsada/290493",
     "descontosAinanas/183948",
     "bilbiamtengarsada/290494",
@@ -2005,7 +2004,8 @@
     "chollometro/91134",
     "descontosAinanas/184789",
     "descontosAinanas/184790",
-    "chollometro/91135"
+    "chollometro/91135",
+    "descontosAinanas/184792"
   ],
   "alerted_items": {
     "asin:B00JLZZ19K": {
@@ -3233,6 +3233,10 @@
     "asin:B0BWDYY9Y7": {
       "ts": 1798239054,
       "price": 14.25
+    },
+    "asin:B0G4WKK89Z": {
+      "ts": 1798240260,
+      "price": 10.16
     }
   },
   "evaluated_fingerprints": [
@@ -8118,6 +8122,23 @@
       "ts": 1798239054.9241853,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184790"
+    },
+    {
+      "tokens": [
+        "t-shirt",
+        "levi",
+        "red",
+        "tab",
+        "vintage",
+        "martin",
+        "stripe"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.16,
+      "ts": 1798240260.6334713,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184792"
     }
   ],
   "pending_verify": {},
@@ -8219,7 +8240,8 @@
       1798226559.2604754,
       1798226581.9223175,
       1798237004.6642683,
-      1798239057.6689448
+      1798239057.6689448,
+      1798240264.1020463
     ],
     "openrouter:meta/muse-ember-1.1:free": [],
     "nvidia:z-ai/glm-5.3-flash": [],
@@ -9397,7 +9419,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 400
+      "2026-12-25": 402
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20288,24 +20310,18 @@
         "p": 39.8,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0G4WKK89Z": [
+      {
+        "ts": 1798240260,
+        "p": 10.16,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798233360,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184758",
-      "produto": "Calvin Klein Pack de 3 Boxers Cotton Stretch para homem",
-      "promo": 28.67,
-      "market": 28.99,
-      "disc": 1,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 28,67 € apresenta um desconto real de 36% face ao valor habitual praticado no mercado (44,95 €), sendo uma excelente oportunidade para e…",
-      "url": "https://www.amazon.es/dp/B00125753W"
-    },
     {
       "ts": 1798233380,
       "channel": "Descontos AINANAS",
@@ -20487,6 +20503,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço promocional de 14,25 EUR fica 41% abaixo do preço habitual real de 24,25 EUR e 17% abaixo da mediana de 17,12 EUR das lojas independentes, cumprindo o cr…",
       "url": "https://www.amazon.es/dp/B0BWDYY9Y7"
+    },
+    {
+      "ts": 1798240269,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184792",
+      "produto": "Levi's T-shirt Red Tab Vintage Martin Stripe (1 unidade)",
+      "promo": 10.16,
+      "market": 17.54,
+      "disc": 42,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Preço promocional de 10,16 EUR está 42% abaixo da média de 90 dias de 17,54 EUR e abaixo do preço de venda da Levi's Espanha (17,50 EUR em promoção). Desconto…",
+      "url": "https://www.amazon.es/dp/B0G4WKK89Z"
     }
   ],
   "stage1_usage": {
@@ -20700,7 +20729,8 @@
       1798237255.4839294,
       1798237273.1604908,
       1798238753.8661678,
-      1798239054.9241443
+      1798239054.9241443,
+      1798240260.6334286
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -20834,8 +20864,8 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 199,
-        "evaluated": 134,
+        "seen": 200,
+        "evaluated": 135,
         "published": 22,
         "super_published": 7
       }
@@ -21115,14 +21145,14 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 112,
-      "e2_audited": 112,
+      "e1_candidates": 113,
+      "e2_audited": 113,
       "e2_approved": 56,
-      "e2_rejected": 56,
-      "e2_batches": 83,
+      "e2_rejected": 57,
+      "e2_batches": 84,
       "e2_batches_vision": 35,
       "rej_low_disc": 98,
-      "rej_no_sources": 91,
+      "rej_no_sources": 92,
       "rej_low_qual": 2,
       "rej_dup": 63,
       "rej_local": 31,
@@ -21130,7 +21160,7 @@
       "amz_eu_cheaper": 1,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
-          "429": 6
+          "429": 7
         },
         "gemini-3.5-flash-lite": {
           "429": 1
