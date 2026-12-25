@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290340",
     "bilbiamtengarsada/290341",
     "descontosAinanas/183808",
     "bilbiamtengarsada/290342",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184590",
     "bilbiamtengarsada/291261",
     "bilbiamtengarsada/291262",
-    "bilbiamtengarsada/291263"
+    "bilbiamtengarsada/291263",
+    "bilbiamtengarsada/291264"
   ],
   "alerted_items": {
     "asin:B08X14J7VW": {
@@ -3748,6 +3748,10 @@
     "asin:B0FTNT5N3S": {
       "ts": 1798160759,
       "price": 37.56
+    },
+    "asin:B078SXJ12T": {
+      "ts": 1798160801,
+      "price": 6.86
     }
   },
   "evaluated_fingerprints": [
@@ -10173,6 +10177,26 @@
       "ts": 1798160759.1158733,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291263"
+    },
+    {
+      "tokens": [
+        "rapesco",
+        "ps12-usb",
+        "afia-lapis",
+        "eletrico",
+        "automatico",
+        "preto"
+      ],
+      "codes": [
+        "ps12-usb"
+      ],
+      "strong_codes": [
+        "ps12-usb"
+      ],
+      "price": 6.86,
+      "ts": 1798160801.7357676,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291264"
     }
   ],
   "pending_verify": {},
@@ -10228,7 +10252,8 @@
       1798159267.3192394,
       1798160197.404075,
       1798160516.4670699,
-      1798160762.7816846
+      1798160762.7816846,
+      1798160805.0131319
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -12006,7 +12031,7 @@
       "2026-12-22": 45,
       "2026-12-23": 45,
       "2026-12-24": 45,
-      "2026-12-25": 7
+      "2026-12-25": 8
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -12024,7 +12049,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 35
+      "2026-12-25": 37
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12073,7 +12098,7 @@
       "2026-12-22": 436,
       "2026-12-23": 299,
       "2026-12-24": 260,
-      "2026-12-25": 10
+      "2026-12-25": 11
     },
     "vinted": {
       "2026-12-13": 6,
@@ -12086,13 +12111,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0G3XC4LHM": [
-      {
-        "ts": 1797812466,
-        "p": 29.27,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0862RFPTY": [
       {
         "ts": 1797812498,
@@ -22837,24 +22855,18 @@
         "p": 37.56,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B078SXJ12T": [
+      {
+        "ts": 1798160801,
+        "p": 6.86,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798158343,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291249",
-      "produto": "L'Oréal Paris Brow Artist Plump & Set, 5 ml",
-      "promo": 6.51,
-      "market": 6.9,
-      "disc": 6,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o preço de 6,51€ seja competitivo face à média de mercado de cerca de 7,00€, o desconto real é inferior a 35%. A alegação de 'imperdível' baseia-se na c…",
-      "url": "https://www.amazon.es/dp/B07ZH4HG18"
-    },
     {
       "ts": 1798158364,
       "channel": "Dezcontos.pt",
@@ -23036,6 +23048,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional de 37,56 € está ligeiramente abaixo do preço mais baixo encontrado em retalhistas independentes (37,65 € na Zalando.es), representando um d…",
       "url": "https://www.amazon.es/dp/B0FTNT5N3S"
+    },
+    {
+      "ts": 1798160806,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291264",
+      "produto": "Rapesco PS12-USB Afia-lápis elétrico automático (1 unidade)",
+      "promo": 6.86,
+      "market": 10.16,
+      "disc": 32,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 6,86€ representa um desconto real de 65% face à mediana de mercado independente (19,84€), sendo significativamente inferior ao preço hab…",
+      "url": "https://www.amazon.es/dp/B078SXJ12T"
     }
   ],
   "stage1_usage": {
@@ -23364,14 +23389,15 @@
       1798160194.636329,
       1798160496.5361133,
       1798160507.6122417,
-      1798160759.1158347
+      1798160759.1158347,
+      1798160801.735724
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798160185,
+      "ts": 1798160792,
       "reason": "erro 432"
     }
   },
@@ -23436,8 +23462,8 @@
         "super_published": 24
       },
       "2026-12-25": {
-        "seen": 20,
-        "evaluated": 19,
+        "seen": 21,
+        "evaluated": 20,
         "published": 4,
         "super_published": 3
       }
@@ -23767,12 +23793,12 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 12,
-      "e2_audited": 12,
+      "e1_candidates": 13,
+      "e2_audited": 13,
       "e2_approved": 4,
-      "e2_rejected": 8,
-      "e2_batches": 9,
-      "rej_low_disc": 10,
+      "e2_rejected": 9,
+      "e2_batches": 10,
+      "rej_low_disc": 11,
       "rej_no_sources": 6,
       "rej_low_qual": 1,
       "rej_dup": 1,
