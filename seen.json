@@ -6,11 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183852",
-    "chollometro/90983",
-    "bilbiamtengarsada/290380",
-    "bilbiamtengarsada/290381",
-    "bilbiamtengarsada/290382",
     "bilbiamtengarsada/290383",
     "bilbiamtengarsada/290384",
     "bilbiamtengarsada/290385",
@@ -2005,13 +2000,14 @@
     "descontosAinanas/184650",
     "descontosAinanas/184651",
     "bilbiamtengarsada/291284",
-    "bilbiamtengarsada/291285"
+    "bilbiamtengarsada/291285",
+    "bilbiamtengarsada/291286",
+    "bilbiamtengarsada/291287",
+    "descontosAinanas/184652",
+    "descontosAinanas/184653",
+    "descontosAinanas/184654"
   ],
   "alerted_items": {
-    "asin:B0F19DB4C3": {
-      "ts": 1798111001,
-      "price": 13.35
-    },
     "asin:B0F48TL29D": {
       "ts": 1798111565,
       "price": 5.08
@@ -2259,17 +2255,13 @@
     "asin:B08M1DXXR6": {
       "ts": 1798197449,
       "price": 1.27
+    },
+    "asin:B0FCG1WFPY": {
+      "ts": 1798197847,
+      "price": 107.46
     }
   },
   "evaluated_items": {
-    "asin:B08HJ37D71": {
-      "ts": 1798110975,
-      "price": 4.87
-    },
-    "asin:B000NK056Q": {
-      "ts": 1798110990,
-      "price": 10.83
-    },
     "asin:B0F9PGZS2T": {
       "ts": 1798111285,
       "price": 12.6
@@ -3364,49 +3356,25 @@
     "asin:B0FX51JWW3": {
       "ts": 1798197390,
       "price": 20.31
+    },
+    "asin:B0FCG1WFPY": {
+      "ts": 1798197675,
+      "price": 107.46
+    },
+    "asin:B0CT87G4Y1": {
+      "ts": 1798197690,
+      "price": 14.8
+    },
+    "asin:B0GL3B2L1F": {
+      "ts": 1798197706,
+      "price": 15.75
+    },
+    "asin:B0GWMPCB63": {
+      "ts": 1798197734,
+      "price": 73.19
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "rosewood",
-        "little",
-        "nippers",
-        "boggle",
-        "owl",
-        "brinquedo",
-        "peluche",
-        "gatos",
-        "erva-dos-gatos"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 4.87,
-      "ts": 1798110975.3134336,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291125"
-    },
-    {
-      "tokens": [
-        "marcadores",
-        "quadro",
-        "branco",
-        "bic",
-        "velleda",
-        "conta",
-        "ponta",
-        "conica",
-        "fixa",
-        "tinta",
-        "secagem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 10.83,
-      "ts": 1798110990.1136303,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184436"
-    },
     {
       "tokens": [
         "soltira",
@@ -8629,6 +8597,85 @@
       "ts": 1798197390.200297,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291285"
+    },
+    {
+      "tokens": [
+        "sandisk",
+        "extreme",
+        "pro",
+        "memoria",
+        "usb-a",
+        "512",
+        "gb",
+        "leitura",
+        "1000",
+        "mb/s"
+      ],
+      "codes": [
+        "512",
+        "1000"
+      ],
+      "strong_codes": [
+        "1000"
+      ],
+      "price": 107.46,
+      "ts": 1798197675.2972786,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291286"
+    },
+    {
+      "tokens": [
+        "cooljoya",
+        "blocos",
+        "magneticos",
+        "construcao",
+        "criancas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.8,
+      "ts": 1798197690.0272093,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291287"
+    },
+    {
+      "tokens": [
+        "termo",
+        "liquidos",
+        "miniland",
+        "squirrel",
+        "500ml",
+        "mantem",
+        "bebidas",
+        "quentes",
+        "ou",
+        "frias"
+      ],
+      "codes": [
+        "500ml"
+      ],
+      "strong_codes": [],
+      "price": 15.75,
+      "ts": 1798197706.1606433,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184653"
+    },
+    {
+      "tokens": [
+        "calcas",
+        "chino",
+        "g-star",
+        "raw",
+        "kate",
+        "boyfriend",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 73.19,
+      "ts": 1798197734.8976407,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184654"
     }
   ],
   "pending_verify": {},
@@ -8650,7 +8697,9 @@
     ],
     "gemini-3.5-flash-lite": [],
     "gemini-3-flash-preview": [],
-    "gemini-3.8-flash": [],
+    "gemini-3.8-flash": [
+      1798197801.8256598
+    ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
     "gemini-3-flash": [],
@@ -8697,32 +8746,6 @@
   },
   "exhausted_models": {},
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "schleich",
-        "harry",
-        "potter",
-        "14907",
-        "conjunto",
-        "figuras",
-        "olho-tonto",
-        "moody",
-        "draco",
-        "malfoy",
-        "doninha"
-      ],
-      "codes": [
-        "14907"
-      ],
-      "strong_codes": [
-        "14907"
-      ],
-      "price": 13.35,
-      "ts": 1798111001.6531954,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291124",
-      "produto": "Schleich Harry Potter 14907 - Conjunto de figuras Olho-Tonto Moody, Draco Malfoy e doninha"
-    },
     {
       "tokens": [
         "lisciani",
@@ -9928,6 +9951,28 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291284",
       "produto": "HARIBO Tropifrutti Gomas de gelatina com sabores de fruta, 150 g"
+    },
+    {
+      "tokens": [
+        "sandisk",
+        "extreme",
+        "pro",
+        "512gb",
+        "usb-a",
+        "sdcz820-512g-g46"
+      ],
+      "codes": [
+        "512gb",
+        "sdcz820-512g-g46"
+      ],
+      "strong_codes": [
+        "sdcz820-512g-g46"
+      ],
+      "price": 107.46,
+      "ts": 1798197847.764564,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291286",
+      "produto": "SanDisk Extreme PRO 512GB USB-A (SDCZ820-512G-G46)"
     }
   ],
   "tg_update_offset": 162590784,
@@ -9951,7 +9996,7 @@
       "2026-12-22": 45,
       "2026-12-23": 45,
       "2026-12-24": 45,
-      "2026-12-25": 33
+      "2026-12-25": 35
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -9969,7 +10014,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 137
+      "2026-12-25": 142
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10018,7 +10063,7 @@
       "2026-12-22": 436,
       "2026-12-23": 299,
       "2026-12-24": 260,
-      "2026-12-25": 66
+      "2026-12-25": 76
     },
     "vinted": {
       "2026-12-13": 6,
@@ -10031,20 +10076,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/Iqf2Vp": [
-      {
-        "ts": 1797841977,
-        "p": 83.55,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/CXNzsp": [
-      {
-        "ts": 1797841989,
-        "p": 40.65,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/QmJxEU": [
       {
         "ts": 1797842016,
@@ -20809,50 +20840,39 @@
         "p": 20.31,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FCG1WFPY": [
+      {
+        "ts": 1798197675,
+        "p": 107.46,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0CT87G4Y1": [
+      {
+        "ts": 1798197690,
+        "p": 14.8,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0GL3B2L1F": [
+      {
+        "ts": 1798197706,
+        "p": 15.75,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0GWMPCB63": [
+      {
+        "ts": 1798197734,
+        "p": 73.19,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798195673,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184642",
-      "produto": "Gallina Blanca Caldo para Paella Fácil de Marisco, Pack 2 x 1L",
-      "promo": 3.9,
-      "market": 4.95,
-      "disc": 21,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Face à mediana real de 4,95 EUR dos retalhistas independentes validados, o preço promocional de 3,90 EUR representa um desconto real de 21%, insuficiente para…",
-      "url": "https://www.amazon.es/dp/B01IU8MCJK"
-    },
-    {
-      "ts": 1798196156,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291272",
-      "produto": "Heinz Curry Mango Molho de caril e manga, Pack de 4x 220 ml",
-      "promo": 7.05,
-      "market": 11.12,
-      "disc": 37,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o desconto anunciado face ao preço de referência ser de 37%, a oferta carece de validação por preços de retalhistas independentes externos na evidênc…",
-      "url": "https://www.amazon.es/dp/B00XDQ4CJS"
-    },
-    {
-      "ts": 1798196169,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184645",
-      "produto": "Baralho de Tarot Fournier Familiars de Lisa Parker com 78 cartas",
-      "promo": 14.23,
-      "market": 15.22,
-      "disc": 7,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O desconto real face ao retalhista alternativo encontrado é inferior a 7%, não cumprindo os critérios para ser considerado imperdível.",
-      "url": "https://www.amazon.es/dp/B077V4JWW7"
-    },
     {
       "ts": 1798196190,
       "channel": "Descontos AINANAS",
@@ -21008,6 +21028,45 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 20,31 € é praticamente idêntico ao praticado habitualmente no mercado nacional (Continente a 20,24 €), não configurando uma verdadeira o…",
       "url": "https://www.amazon.es/dp/B0FX51JWW3"
+    },
+    {
+      "ts": 1798197690,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291287",
+      "produto": "COOLJOYA Blocos Magnéticos de Construção 40 Peças",
+      "promo": 14.8,
+      "market": 24.39,
+      "disc": 39,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 14,80 € apresenta um desconto real de 39% face ao preço habitual de referência de 24,39 €, superando o limiar exigido para classificação…",
+      "url": "https://www.amazon.es/dp/B0CT87G4Y1"
+    },
+    {
+      "ts": 1798197706,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184653",
+      "produto": "Miniland Termo para Líquidos Squirrel 500ml",
+      "promo": 15.75,
+      "market": 16.75,
+      "disc": 6,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 15,75€ está muito próximo dos valores praticados habitualmente no mercado (mediana de 16,75€), resultando num desconto real reduzido de…",
+      "url": "https://www.amazon.es/dp/B0GL3B2L1F"
+    },
+    {
+      "ts": 1798197749,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184654",
+      "produto": "G-Star Raw Calças Chino Kate Boyfriend Mulher",
+      "promo": 73.19,
+      "market": 66.38,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 73,19€ é superior ao praticado por retalhistas independentes no mercado, pelo que o suposto desconto de 50% é enganador face ao valor re…",
+      "url": "https://www.amazon.es/dp/B0GWMPCB63"
     }
   ],
   "stage1_usage": {
@@ -21058,7 +21117,11 @@
       1798197256.8163607,
       1798197275.4223242,
       1798197370.197907,
-      1798197390.2002587
+      1798197390.2002587,
+      1798197675.297241,
+      1798197690.0271707,
+      1798197706.1606042,
+      1798197734.8976023
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21066,7 +21129,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798197263,
+      "ts": 1798197667,
       "reason": "erro 432"
     }
   },
@@ -21131,9 +21194,9 @@
         "super_published": 24
       },
       "2026-12-25": {
-        "seen": 42,
-        "evaluated": 40,
-        "published": 11,
+        "seen": 44,
+        "evaluated": 42,
+        "published": 12,
         "super_published": 8
       }
     },
@@ -21192,8 +21255,8 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 62,
-        "evaluated": 42,
+        "seen": 65,
+        "evaluated": 44,
         "published": 8,
         "super_published": 1
       }
@@ -21468,18 +21531,18 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 42,
-      "e2_audited": 42,
-      "e2_approved": 19,
+      "e1_candidates": 43,
+      "e2_audited": 43,
+      "e2_approved": 20,
       "e2_rejected": 23,
-      "e2_batches": 34,
-      "e2_batches_vision": 14,
-      "rej_low_disc": 39,
-      "rej_no_sources": 23,
+      "e2_batches": 35,
+      "e2_batches_vision": 15,
+      "rej_low_disc": 41,
+      "rej_no_sources": 24,
       "rej_low_qual": 2,
-      "rej_dup": 22,
+      "rej_dup": 23,
       "rej_local": 5,
-      "amz_eu_checked": 4,
+      "amz_eu_checked": 6,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
           "429": 2
@@ -21488,11 +21551,11 @@
           "429": 1
         },
         "gemini-helium": {
-          "5xx": 10,
+          "5xx": 11,
           "to": 1
         },
         "gemini-4-hydrogen": {
-          "5xx": 2
+          "5xx": 3
         },
         "gemini-3.8-flash": {
           "5xx": 2
