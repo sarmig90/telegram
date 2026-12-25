@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290323",
-    "bilbiamtengarsada/290324",
     "bilbiamtengarsada/290325",
     "bilbiamtengarsada/290326",
     "descontosAinanas/183804",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184586",
     "descontosAinanas/184587",
     "descontosAinanas/184588",
-    "bilbiamtengarsada/291243"
+    "bilbiamtengarsada/291243",
+    "bilbiamtengarsada/291244",
+    "bilbiamtengarsada/291246"
   ],
   "alerted_items": {
     "asin:B0FV2ZS94H": {
@@ -2354,13 +2354,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0FF4KTY5B": {
-      "ts": 1798071068,
-      "price": 26.35
-    },
-    "asin:B0BP2QZLH7": {
-      "ts": 1798071346
-    },
     "asin:B0F19ZRRBJ": {
       "ts": 1798071976,
       "price": 14.22
@@ -3680,30 +3673,17 @@
     "asin:B00JLZZ19K": {
       "ts": 1798157451,
       "price": 27.85
+    },
+    "asin:B0GVJY419C": {
+      "ts": 1798157773,
+      "price": 124.55
+    },
+    "asin:B09WV7ZJC3": {
+      "ts": 1798157791,
+      "price": 50.99
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "patrulha",
-        "pata",
-        "chase",
-        "search",
-        "rescue",
-        "carro",
-        "policia",
-        "luzes",
-        "sons",
-        "lancador",
-        "oculto"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 26.35,
-      "ts": 1798071068.1979988,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291057"
-    },
     {
       "tokens": [
         "mattel",
@@ -9798,6 +9778,41 @@
       "ts": 1798157451.1674926,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291243"
+    },
+    {
+      "tokens": [
+        "oppo",
+        "watch",
+        "relogio",
+        "inteligente",
+        "ecg",
+        "autonomia",
+        "10",
+        "dias",
+        "ecra"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 124.55,
+      "ts": 1798157773.8028264,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291244"
+    },
+    {
+      "tokens": [
+        "akiyo",
+        "o1",
+        "projetor",
+        "portatil",
+        "wi-fi",
+        "bluetooth"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 50.99,
+      "ts": 1798157791.1261313,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291246"
     }
   ],
   "pending_verify": {},
@@ -9845,7 +9860,9 @@
     "gemini-3-flash": [],
     "groq:openai/gpt-oss-120b": [],
     "groq:llama-3.3-70b-versatile": [],
-    "groq:qwen/qwen3.8-27b": [],
+    "groq:qwen/qwen3.8-27b": [
+      1798157796.6086423
+    ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
     "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": [
@@ -9883,6 +9900,11 @@
     },
     "gemini-3.6-flash": {
       "ts": 1798117559,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.5-flash-lite": {
+      "ts": 1798157789,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -11581,7 +11603,9 @@
     }
   ],
   "tg_update_offset": 162590784,
-  "serpapi_usage": [],
+  "serpapi_usage": [
+    1798157783.9126647
+  ],
   "search_usage": {
     "exa": {
       "2026-12-10": 89,
@@ -11599,7 +11623,7 @@
       "2026-12-22": 45,
       "2026-12-23": 45,
       "2026-12-24": 45,
-      "2026-12-25": 1
+      "2026-12-25": 3
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -11617,7 +11641,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 2
+      "2026-12-25": 6
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11633,7 +11657,8 @@
       "2026-12-21": 8,
       "2026-12-22": 8,
       "2026-12-23": 8,
-      "2026-12-24": 8
+      "2026-12-24": 8,
+      "2026-12-25": 1
     },
     "ddgs": {
       "2026-12-11": 111,
@@ -11649,7 +11674,8 @@
       "2026-12-21": 131,
       "2026-12-22": 123,
       "2026-12-23": 80,
-      "2026-12-24": 55
+      "2026-12-24": 55,
+      "2026-12-25": 2
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -11663,7 +11689,8 @@
       "2026-12-21": 392,
       "2026-12-22": 436,
       "2026-12-23": 299,
-      "2026-12-24": 260
+      "2026-12-24": 260,
+      "2026-12-25": 2
     },
     "vinted": {
       "2026-12-13": 6,
@@ -11676,13 +11703,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DJC6N39G": [
-      {
-        "ts": 1797809474,
-        "p": 30.49,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B07VNCKKW3": [
       {
         "ts": 1797809494,
@@ -22422,37 +22442,25 @@
         "p": 27.85,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GVJY419C": [
+      {
+        "ts": 1798157773,
+        "p": 124.55,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B09WV7ZJC3": [
+      {
+        "ts": 1798157791,
+        "p": 50.99,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798148787,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184574",
-      "produto": "BiFi Original Salami Sticks, Pack de 40 unidades de 20g",
-      "promo": 19.12,
-      "market": 24.2,
-      "disc": 21,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 19,12€ (com Subscreva e Poupe) fica abaixo da mediana de mercado recolhida (cerca de 24,20€), traduzindo-se num desconto real de 21% que…",
-      "url": "https://www.amazon.es/dp/B0D14Z8787"
-    },
-    {
-      "ts": 1798148829,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184572",
-      "produto": "Óleo para barba Proraso Refreshing 30ml",
-      "promo": 4.87,
-      "market": 7.41,
-      "disc": 34,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço promocional de 4,87 EUR fica abaixo da mediana de 7,41 EUR dos retalhistas independentes, representando desconto real de 51% face ao preço habitual de 9,…",
-      "url": "https://www.amazon.es/dp/B07KJRS9ZP"
-    },
     {
       "ts": 1798148829,
       "channel": "Descontos AINANAS",
@@ -22621,6 +22629,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 123,19€ bate largamente o valor praticado pelos retalhistas nacionais habituais, situando-se abaixo do mínimo de mercado atual. [Bloquea…",
       "url": "https://www.amazon.es/dp/B0953X73TP"
+    },
+    {
+      "ts": 1798157799,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291244",
+      "produto": "OPPO Watch S Smartwatch ECG",
+      "promo": 124.55,
+      "market": 149.5,
+      "disc": 17,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço de 124,55€ representa um desconto real de ~17% face à mediana de mercado (149,00€) e está abaixo do preço mais baixo encontrado em retalhistas independ…",
+      "url": "https://www.amazon.es/dp/B0GVJY419C"
+    },
+    {
+      "ts": 1798157799,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291246",
+      "produto": "AKIYO O1 Projetor portátil com Wi-Fi e Bluetooth",
+      "promo": 50.99,
+      "market": 74.95,
+      "disc": 32,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 50,99€ é superior ao preço encontrado na Amazon.ie (48,14€) e não representa um desconto real face à mediana de mercado (71,90€) quando…",
+      "url": "https://www.amazon.es/dp/B09WV7ZJC3"
     }
   ],
   "stage1_usage": {
@@ -22926,17 +22960,19 @@
       1798153857.0621214,
       1798154455.368903,
       1798154717.202971,
-      1798157451.1674523
+      1798157451.1674523,
+      1798157773.8027842
     ],
     "gemini-3.1-flash-lite": [
-      1798103758.7010798
+      1798103758.7010798,
+      1798157791.1260898
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798157448,
+      "ts": 1798157769,
       "reason": "erro 432"
     }
   },
@@ -23001,8 +23037,8 @@
         "super_published": 24
       },
       "2026-12-25": {
-        "seen": 1,
-        "evaluated": 1,
+        "seen": 3,
+        "evaluated": 3,
         "published": 1,
         "super_published": 1
       }
@@ -23328,15 +23364,21 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 1,
+      "e1_candidates": 3,
+      "e2_audited": 3,
+      "e2_approved": 1,
+      "e2_batches": 2,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
           "429": 1
+        },
+        "gemini-3.5-flash-lite": {
+          "429": 1
         }
       },
-      "e2_batches": 1,
-      "e2_audited": 1,
-      "e2_approved": 1
+      "e2_rejected": 2,
+      "rej_low_disc": 1,
+      "rej_low_qual": 1
     }
   }
 }
