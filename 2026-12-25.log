@@ -27,3 +27,26 @@
 00:05:36 | INFO | [Descontos AINANAS] Sem novas publicações.
 00:05:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 00:05:36 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 00:10:45 WET (#51691771301) =====
+00:10:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:10:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291243 (ASIN=B00JLZZ19K, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+00:10:48 | INFO | Pesquisa web [tinysearch] 'Melitta Single 5 Cafeteira de filtro com jarro de vidro preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [1 hoje, 10155 mês]
+00:10:48 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:10:48 | INFO | Pesquisa web [exa] 'Melitta Single 5 Cafeteira de filtro com jarro de vidro preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [1/45 hoje, 720 mês]
+00:10:51 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (27.85 EUR vs mediana 43.67 EUR, -36%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+00:10:51 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:10:51 | INFO | [PortugalGeek] Sem novas publicações.
+00:10:51 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:10:51 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:10:52 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:10:52 | INFO | [Chollometro] Sem novas publicações.
+00:10:56 | INFO | Pesquisa reviews [tinysearch] 'Melitta Cafeteira de filtro Single 5 com jarro review pros cons problemas' -> 3 resultado(s) [2 hoje, 10156 mês]
+00:10:56 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:10:56 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+00:10:56 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:10:56 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:10:56 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+00:10:56 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1845. The request's expected output tokens exceed the enforc…
+00:10:56 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+00:11:04 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (1/200 hoje)): Melitta Single 5 Cafeteira de filtro com jarro de vidro (Branco/Cinza, M720-1/1) (-36% / 15.81 EUR)
