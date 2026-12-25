@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290354",
     "bilbiamtengarsada/290355",
     "descontosAinanas/183818",
     "descontosAinanas/183819",
@@ -2005,13 +2004,10 @@
     "descontosAinanas/184604",
     "descontosAinanas/184605",
     "descontosAinanas/184606",
-    "chollometro/91106"
+    "chollometro/91106",
+    "descontosAinanas/184607"
   ],
   "alerted_items": {
-    "asin:B0BHXXWG27": {
-      "ts": 1798100790,
-      "price": 66.02
-    },
     "asin:B07BZQGWND": {
       "ts": 1798101161,
       "price": 19.92
@@ -2359,13 +2355,13 @@
     "asin:B0G36K65D2": {
       "ts": 1798185364,
       "price": 16.25
+    },
+    "asin:B0DJDRBY6R": {
+      "ts": 1798187511,
+      "price": 13.01
     }
   },
   "evaluated_items": {
-    "asin:B0BHXXWG27": {
-      "ts": 1798100748,
-      "price": 66.02
-    },
     "asin:B092WC32PK": {
       "ts": 1798101075,
       "price": 2.95
@@ -3796,25 +3792,13 @@
     "asin:B0F1D376LJ": {
       "ts": 1798187163,
       "price": 267.25
+    },
+    "asin:B0DJDRBY6R": {
+      "ts": 1798187467,
+      "price": 13.01
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "sapatilhas",
-        "timberland",
-        "seneca",
-        "bay",
-        "oxford",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 66.02,
-      "ts": 1798100748.5862498,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184389"
-    },
     {
       "tokens": [
         "pasta",
@@ -10480,11 +10464,29 @@
       "ts": 1798187163.9258204,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184606"
+    },
+    {
+      "tokens": [
+        "t-shirt",
+        "unissexo",
+        "puma",
+        "tad",
+        "tech",
+        "triblend"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 13.01,
+      "ts": 1798187467.446328,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184607"
     }
   ],
   "pending_verify": {},
   "verifier_usage": {
-    "gemini-3.6-flash": [],
+    "gemini-3.6-flash": [
+      1798187488.175737
+    ],
     "gemini-4-hydrogen": [
       1798187212.2375538
     ],
@@ -10532,24 +10534,6 @@
   },
   "exhausted_models": {},
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "timberland",
-        "sapatilhas",
-        "seneca",
-        "bay",
-        "oxford",
-        "homem",
-        "par"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 66.02,
-      "ts": 1798100790.6696758,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184389",
-      "produto": "Timberland Sapatilhas Seneca Bay Oxford para homem (1 par)"
-    },
     {
       "tokens": [
         "triumph",
@@ -12258,6 +12242,23 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184599",
       "produto": "ZURU Tytan Magnetic Tiles, 60 peças"
+    },
+    {
+      "tokens": [
+        "puma",
+        "t-shirt",
+        "unissexo",
+        "tad",
+        "tech",
+        "triblend"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 13.01,
+      "ts": 1798187511.1098926,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184607",
+      "produto": "Puma T-shirt unissexo Tad Tech Triblend"
     }
   ],
   "tg_update_offset": 162590784,
@@ -12299,7 +12300,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 72
+      "2026-12-25": 74
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12361,20 +12362,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DCTM4HF5": [
-      {
-        "ts": 1797814962,
-        "p": 29.63,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0FPGS2V3G": [
-      {
-        "ts": 1797815140,
-        "p": 33.23,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FGFM181Q": [
       {
         "ts": 1797815155,
@@ -23124,6 +23111,13 @@
         "p": 267.25,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DJDRBY6R": [
+      {
+        "ts": 1798187467,
+        "p": 13.01,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -23332,7 +23326,8 @@
       1798186877.2055142,
       1798186892.1854887,
       1798187150.0514126,
-      1798187163.925779
+      1798187163.925779,
+      1798187467.4462848
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23466,9 +23461,9 @@
         "super_published": 9
       },
       "2026-12-25": {
-        "seen": 18,
-        "evaluated": 15,
-        "published": 1
+        "seen": 19,
+        "evaluated": 16,
+        "published": 2
       }
     },
     "chollometro": {
@@ -23740,15 +23735,17 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 23,
-      "e2_audited": 23,
-      "e2_approved": 7,
+      "e1_candidates": 24,
+      "e2_audited": 24,
+      "e2_approved": 8,
       "e2_rejected": 16,
-      "e2_batches": 20,
+      "e2_batches": 21,
+      "e2_batches_vision": 2,
       "rej_low_disc": 22,
       "rej_no_sources": 12,
       "rej_low_qual": 1,
       "rej_dup": 4,
+      "rej_local": 1,
       "amz_eu_checked": 1,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
@@ -23758,11 +23755,15 @@
           "429": 1
         },
         "gemini-helium": {
+          "5xx": 2
+        },
+        "gemini-4-hydrogen": {
+          "5xx": 1
+        },
+        "gemini-3.8-flash": {
           "5xx": 1
         }
-      },
-      "rej_local": 1,
-      "e2_batches_vision": 1
+      }
     }
   }
 }
