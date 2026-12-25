@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183807",
-    "bilbiamtengarsada/290338",
     "bilbiamtengarsada/290339",
     "bilbiamtengarsada/290340",
     "bilbiamtengarsada/290341",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/291258",
     "bilbiamtengarsada/291259",
     "bilbiamtengarsada/291260",
-    "descontosAinanas/184590"
+    "descontosAinanas/184590",
+    "bilbiamtengarsada/291261",
+    "bilbiamtengarsada/291262"
   ],
   "alerted_items": {
     "asin:B08X14J7VW": {
@@ -3736,6 +3736,14 @@
     "asin:B01HFF6BI2": {
       "ts": 1798160194,
       "price": 32.73
+    },
+    "asin:B06XC29B5G": {
+      "ts": 1798160496,
+      "price": 81.32
+    },
+    "asin:B0FWKVM2JY": {
+      "ts": 1798160507,
+      "price": 13.21
     }
   },
   "evaluated_fingerprints": [
@@ -10102,6 +10110,46 @@
       "ts": 1798160194.6363819,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184590"
+    },
+    {
+      "tokens": [
+        "philips",
+        "bhb876/00",
+        "modelador",
+        "automatico",
+        "cabelo",
+        "tecnologia",
+        "moistureprotect",
+        "27",
+        "opcoes",
+        "caracois"
+      ],
+      "codes": [
+        "bhb876/00"
+      ],
+      "strong_codes": [
+        "bhb876/00"
+      ],
+      "price": 81.32,
+      "ts": 1798160496.5361521,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291261"
+    },
+    {
+      "tokens": [
+        "jack",
+        "jones",
+        "sense",
+        "pack",
+        "boxers",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 13.21,
+      "ts": 1798160507.6122856,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291262"
     }
   ],
   "pending_verify": {},
@@ -10155,7 +10203,8 @@
       1798158693.3546166,
       1798158966.136278,
       1798159267.3192394,
-      1798160197.404075
+      1798160197.404075,
+      1798160516.4670699
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -11951,7 +12000,7 @@
       "2026-12-22": 761,
       "2026-12-23": 534,
       "2026-12-24": 523,
-      "2026-12-25": 28
+      "2026-12-25": 32
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12013,27 +12062,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0CJ9NPK3R": [
-      {
-        "ts": 1797811592,
-        "p": 6.09,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0G2QPW6CC": [
-      {
-        "ts": 1797811850,
-        "p": 36.69,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B00XAGLZWI": [
-      {
-        "ts": 1797811864,
-        "p": 2.88,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0CL284K3K": [
       {
         "ts": 1797812171,
@@ -13378,18 +13406,6 @@
       {
         "ts": 1797852730,
         "p": 15.44,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0B5R72SZR": [
-      {
-        "ts": 1797852943,
-        "p": 22.0,
-        "ch": "Dezcontos.pt"
-      },
-      {
-        "ts": 1798160144,
-        "p": 22.0,
         "ch": "Dezcontos.pt"
       }
     ],
@@ -22758,6 +22774,18 @@
         "ch": "Dezcontos.pt"
       }
     ],
+    "asin:B0B5R72SZR": [
+      {
+        "ts": 1797852943,
+        "p": 22.0,
+        "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1798160144,
+        "p": 22.0,
+        "ch": "Dezcontos.pt"
+      }
+    ],
     "asin:B08TMRCN2L": [
       {
         "ts": 1798160171,
@@ -22778,37 +22806,25 @@
         "p": 32.73,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B06XC29B5G": [
+      {
+        "ts": 1798160496,
+        "p": 81.32,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0FWKVM2JY": [
+      {
+        "ts": 1798160507,
+        "p": 13.21,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798154719,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184588",
-      "produto": "Relógio Garmin Forerunner 55 unissexo",
-      "promo": 123.19,
-      "market": 150.44,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 123,19€ bate largamente o valor praticado pelos retalhistas nacionais habituais, situando-se abaixo do mínimo de mercado atual. [Bloquea…",
-      "url": "https://www.amazon.es/dp/B0953X73TP"
-    },
-    {
-      "ts": 1798157799,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291244",
-      "produto": "OPPO Watch S Smartwatch ECG",
-      "promo": 124.55,
-      "market": 149.5,
-      "disc": 17,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço de 124,55€ representa um desconto real de ~17% face à mediana de mercado (149,00€) e está abaixo do preço mais baixo encontrado em retalhistas independ…",
-      "url": "https://www.amazon.es/dp/B0GVJY419C"
-    },
     {
       "ts": 1798157799,
       "channel": "Dezcontos.pt",
@@ -22977,6 +22993,32 @@
       "stage": "2.ª auditoria",
       "reason": "A evidência de pesquisa apresenta apenas preços para a variante de 10 ml (24,49 € e 34,11 €), não permitindo normalizar para os 3 ml da oferta. Sem fontes inde…",
       "url": "https://www.amazon.es/dp/B0DY84G45Z"
+    },
+    {
+      "ts": 1798160519,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291261",
+      "produto": "Philips StyleCare Prestige BHB876/00, 1 unidade",
+      "promo": 81.32,
+      "market": 84.49,
+      "disc": 4,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "A 81.32 € face à mediana de mercado de 84.49 € em 4 referências validadas (48.90 € – 103.29 €), garantindo 4% de desconto real (poupança de 3.17 €).",
+      "url": "https://www.amazon.es/dp/B06XC29B5G"
+    },
+    {
+      "ts": 1798160519,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291262",
+      "produto": "Jack & Jones Sense, Pack de 3 boxers para homem",
+      "promo": 13.21,
+      "market": 16.42,
+      "disc": 20,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 13.21€ representa um desconto real de 16% face à mediana de mercado (15.71€), mas é inferior ao mínimo histórico comprovado (9.74€). Não…",
+      "url": "https://www.amazon.es/dp/B0FWKVM2JY"
     }
   ],
   "stage1_usage": {
@@ -23302,7 +23344,9 @@
       1798160144.6875129,
       1798160171.3151734,
       1798160181.3473194,
-      1798160194.636329
+      1798160194.636329,
+      1798160496.5361133,
+      1798160507.6122417
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -23374,8 +23418,8 @@
         "super_published": 24
       },
       "2026-12-25": {
-        "seen": 17,
-        "evaluated": 16,
+        "seen": 19,
+        "evaluated": 18,
         "published": 4,
         "super_published": 3
       }
@@ -23705,12 +23749,12 @@
       }
     },
     "2026-12-25": {
-      "e1_candidates": 9,
-      "e2_audited": 9,
+      "e1_candidates": 11,
+      "e2_audited": 11,
       "e2_approved": 4,
-      "e2_rejected": 5,
-      "e2_batches": 7,
-      "rej_low_disc": 7,
+      "e2_rejected": 7,
+      "e2_batches": 8,
+      "rej_low_disc": 9,
       "rej_no_sources": 6,
       "rej_low_qual": 1,
       "rej_dup": 1,
