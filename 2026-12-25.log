@@ -259,3 +259,29 @@
 00:56:37 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 00:56:37 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 00:56:38 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Erborian Super BB Concealer 3 ml — A evidência de pesquisa apresenta apenas preços para a variante de 10 ml (24,49 € e 34,11 €), não permitindo normalizar para os 3 ml da oferta. Sem fontes independentes válidas para a quantidade exata, não é possível validar o desconto real nem a relação qualidade/preço de forma segura.
+
+===== RUN 2026-12-25 01:01:27 WET (#51698296403) =====
+01:01:27 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+01:01:28 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291261 (ASIN=B06XC29B5G, modelo=gemini-3.1-flash-lite)...
+01:01:34 | INFO | Pesquisa web [tinysearch] 'Philips BHB876/00 Modelador automático de cabelo com tecnologia MoistureProtect e preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [29 hoje, 10183 mês]
+01:01:36 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (81.32 EUR vs mediana 103.29 EUR, -21%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+01:01:37 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291262 (ASIN=B0FWKVM2JY, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+01:01:40 | INFO | Pesquisa web [tinysearch] 'Jack Jones Sense Pack de 3 boxers para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [30 hoje, 10184 mês]
+01:01:47 | INFO | Justificação reconciliada em Python (desconto no texto (45%) difere do cabeçalho (50%)): Jack & Jones Sense, Pack de 3 boxers para homem
+01:01:47 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (13.21 EUR vs mediana 26.29 EUR, -50%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+01:01:48 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+01:01:48 | INFO | [PortugalGeek] Sem novas publicações.
+01:01:48 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+01:01:48 | INFO | [Descontos AINANAS] Sem novas publicações.
+01:01:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+01:01:48 | INFO | [Chollometro] Sem novas publicações.
+01:01:51 | INFO | Pesquisa reviews [tinysearch] 'Philips StyleCare Prestige BHB876/00 review pros cons problemas' -> 10 resultado(s) [31 hoje, 10185 mês]
+01:01:56 | INFO | Pesquisa reviews [tinysearch] 'Jack & Jones Sense review pros cons problemas' -> 10 resultado(s) [32 hoje, 10186 mês]
+01:01:56 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+01:01:56 | INFO | Pool: gemini-4-hydrogen no teto diário (16/16) — a avançar.
+01:01:56 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+01:01:56 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+01:01:56 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+01:01:59 | INFO | Justificação reconciliada em Python (desconto no texto (13%) difere do cabeçalho (4%)): Philips StyleCare Prestige BHB876/00, 1 unidade
+01:01:59 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Philips StyleCare Prestige BHB876/00, 1 unidade — A 81.32 € face à mediana de mercado de 84.49 € em 4 referências validadas (48.90 € – 103.29 €), garantindo 4% de desconto real (poupança de 3.17 €).
+01:01:59 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Jack & Jones Sense, Pack de 3 boxers para homem — O preço promocional de 13.21€ representa um desconto real de 16% face à mediana de mercado (15.71€), mas é inferior ao mínimo histórico comprovado (9.74€). Não cumpre o critério de desconto >= 35% nem o de mínimo histórico com desconto >= 20%. [Bloqueado Python (2.ª auditoria): mediana real 16.42 EUR -> -20%]
