@@ -522,3 +522,66 @@
 2026-12-25 16:52:16 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
 2026-12-25 16:52:18 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
 2026-12-25 16:52:19 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 14 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
+2026-12-25 17:45:35 [INFO] ========== RUN 2026-12-25 17:45:35 (WET) ==========
+2026-12-25 17:45:35 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-25 17:45:35 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-25 17:45:36 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 17:45:36 [INFO] Queda relevante de preço em #11314651649: 25.00 € -> 20.00 €
+2026-12-25 17:45:37 [INFO]   [Detalhe #11314964642] fotos encontradas: 3 -> selecionadas: 3 | descrição: 283 chars
+2026-12-25 17:45:38 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-25 17:45:41 [INFO]   [IA gemini+visão · 3 fotos] #11314964642 'Sweat zippé Lacoste blanc à capuche' (15.00 € | -67%) -> approved=False score=4 [GATE: peça de senhora mal categorizada; tamanho na etiqueta incompatível com L masculino; etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | Peça rejeitada por se tratar de um artigo de senhora (abotoamento invertido e silhueta acinturada/corte feminino evidente nas fotos vestidas), além de faltarem medidas e etiqueta de composição legível.
+2026-12-25 17:45:42 [INFO]   [Detalhe #11314900457] fotos encontradas: 4 -> selecionadas: 4 | descrição: 32 chars
+2026-12-25 17:45:47 [INFO]   [IA gemini+visão · 4 fotos] #11314900457 'Veste Lacoste' (15.00 € | -67%) -> approved=False score=4 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | Peça rejeitada devido à alocação à linha Lacoste Sport (lista negra absoluta) e à ausência de etiqueta de composição legível, apesar do preço e do tamanho numérico estarem corretos.
+2026-12-25 17:45:47 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-25 17:45:48 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 17:45:48 [INFO] Queda relevante de preço em #11311824371: 25.00 € -> 15.00 €
+2026-12-25 17:45:49 [INFO]   [Detalhe #11311824371] fotos encontradas: 3 -> selecionadas: 3 | descrição: 87 chars
+2026-12-25 17:45:55 [INFO]   [IA gemini+visão · 3 fotos] #11311824371 'Veste en Jean Massimo Dutti' (15.00 € | -64%) -> approved=False score=4 [GATE: etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | O casaco denim Massimo Dutti apresenta bom aspeto geral nas fotografias da frente e das costas, mas a etiqueta de tamanho e a composição exata estão ausentes ou ilegíveis nas imagens. O preço à porta de 19.95 € é atrativo, mas a ausência de medidas e de confirmação de tamanho obriga à rejeição estrita por falta de dado
+2026-12-25 17:45:55 [INFO]   [Detalhe #11315057985] fotos encontradas: 6 -> selecionadas: 6 | descrição: 47 chars
+2026-12-25 17:46:01 [INFO]   [IA gemini+visão · 6 fotos] #11315057985 'Pull Massimo Dutti Homme' (17.00 € | -60%) -> approved=False score=5 [GATE: lã/caxemira sem medidas acima de 17 € (22.05 €)] | Peça aprovada com base na etiqueta interior legível confirmando mistura de algodão e caxemira e tamanho L masculino legítimo. O preço à porta cumpre o teto estabelecido, embora falte validar as medidas exatas da peça.
+2026-12-25 17:46:01 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-25 17:46:02 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 17:46:02 [INFO]   [Detalhe #11150741396] fotos encontradas: 6 -> selecionadas: 6 | descrição: 84 chars
+2026-12-25 17:46:08 [INFO]   [IA gemini+visão · 6 fotos] #11150741396 'Camisola de lã azul marinho Mike Davis' (15.00 € | -64%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; tamanho na etiqueta incompatível com L ('XL'); tamanho na etiqueta incompatível com L masculino; lã/caxemira sem medidas acima de 17 € (19.95 €)] | Rejeitado por incompatibilidade de tamanho: a etiqueta indica XL e o vendedor refere que veste M/L, ficando fora do L masculino pretendido. Faltam medidas confirmadas e a fotografia completa das costas.
+2026-12-25 17:46:09 [INFO]   [Detalhe #11144728486] fotos encontradas: 3 -> selecionadas: 3 | descrição: 47 chars
+2026-12-25 17:46:15 [INFO]   [IA gemini+visão · 3 fotos] #11144728486 'Parka Mike Davis' (15.00 € | -64%) -> approved=False score=4 [GATE: etiqueta de coleção antiga/vintage; etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | Parka Mike Davis com etiqueta antiga/vintage visível e sem comprovação física da composição ou medidas exatas. Rejeitado devido ao estilo desatualizado da etiqueta e ausência de dados essenciais.
+2026-12-25 17:46:15 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-25 17:46:16 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 17:46:17 [INFO]   [Detalhe #11314896634] fotos encontradas: 3 -> selecionadas: 3 | descrição: 313 chars
+2026-12-25 17:46:17 [INFO]   [SKIP pós-detalhe] #11314896634 (Polo Ralph Lauren rouge bordeaux ho): tipo de peça excluído (polo)
+2026-12-25 17:46:17 [INFO]   [Detalhe #11315032837] fotos encontradas: 16 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 683 chars
+2026-12-25 17:46:17 [INFO]   [SKIP pós-detalhe] #11315032837 (Hodie / Hoodie style rugby Polo Ral): pré-filtro ruído (\by2k\b)
+2026-12-25 17:46:18 [INFO]   [Detalhe #11315133981] fotos encontradas: 9 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 857 chars
+2026-12-25 17:46:25 [INFO]   [IA gemini+visão · 8 fotos] #11315133981 'Sudadera Polo Ralph Lauren verde oliva c' (18.00 € | -63%) -> approved=False score=4 [P:56 C:59 O:46 cm] [GATE: sem fotografia completa das costas da peça; comprimento curto para 1,86 m (59 cm); etiqueta de composição ausente/ilegível acima de 15 € (23.10 €)] | Sweatshirt Polo Ralph Lauren rejeitada devido ao comprimento total de 59 cm, que fica abaixo do mínimo absoluto exigido de 67 cm para a altura de 1,86 m.
+2026-12-25 17:46:26 [INFO]   [Detalhe #11315065797] fotos encontradas: 7 -> selecionadas: 7 | descrição: 455 chars
+2026-12-25 17:46:26 [INFO]   [SKIP pós-detalhe] #11315065797 (T-shirts unis Ralph Lauren L): pré-filtro ruído (\bvintage\b)
+2026-12-25 17:46:26 [INFO]   [Detalhe #11315141399] fotos encontradas: 5 -> selecionadas: 5 | descrição: 344 chars
+2026-12-25 17:46:26 [INFO]   [SKIP pós-detalhe] #11315141399 (Polo Ralph Lauren taille L avec cod): pré-filtro ruído (\bvintage\b)
+2026-12-25 17:46:27 [INFO]   [Detalhe #11315057737] fotos encontradas: 16 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 132 chars
+2026-12-25 17:46:33 [INFO]   [IA gemini+visão · 8 fotos] #11315057737 'Ralph lauren   .L' (19.00 € | -61%) -> approved=False score=4 [GATE: algodão/básico acima do teto (24.15 € > 24 €)] | Apesar de ser uma t-shirt Ralph Lauren moderna em 100% algodão e com tamanho L visível, o anúncio não apresenta as medidas exatas da peça através de fita métrica nas fotografias fornecidas. O preço total à porta cumpre o teto, mas a omissão de medidas e a falta de confirmação física impedem a aprovação.
+2026-12-25 17:46:33 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-25 17:46:34 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 17:46:35 [INFO]   [Detalhe #11314874040] fotos encontradas: 10 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 243 chars
+2026-12-25 17:46:42 [INFO]   [IA gemini+visão · 8 fotos] #11314874040 'Chemise homme manches longues Gant taill' (20.00 € | -54%) -> approved=False score=4 [P:60 C:78 O:48 cm] [GATE: padrão proibido/datado; peito fora do intervalo (60 cm; alvo 53–58 cm); algodão/básico acima do teto (25.20 € > 24 €)] | Camisa Gant de manga comprida em 100% algodão confirmada por etiqueta, mas rejeitada devido ao padrão de riscas verticais múltiplas datado (anos 2000) e axila a axila de 60 cm (acima do máximo permitido de 58 cm).
+2026-12-25 17:46:43 [INFO]   [Detalhe #11314044047] fotos encontradas: 7 -> selecionadas: 7 | descrição: 36 chars
+2026-12-25 17:46:50 [INFO]   [IA gemini+visão · 7 fotos] #11314044047 'Camicia Gant L' (22.00 € | -50%) -> approved=False score=4 [GATE: padrão proibido/datado; algodão/básico acima do teto (27.30 € > 24 €)] | Peça rejeitada por apresentar um padrão proibido de xadrez miúdo / vichy / gingham, enquadrando-se na lista negra de padrões datados. Apesar da composição 100% algodão confirmada e bom estado geral, o preço está acima do teto para camisas sem medidas exatas e o padrão viola as regras do perfil.
+2026-12-25 17:46:50 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-25 17:46:51 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 17:46:52 [INFO]   [Detalhe #11314954614] fotos encontradas: 8 -> selecionadas: 8 | descrição: 212 chars
+2026-12-25 17:47:02 [INFO]   [IA gemini+visão · 8 fotos] #11314954614 'Sweat Tommy Hilfiger L gris logo brodé s' (15.00 € | -62%) -> approved=True score=7 [P:55 C:69 cm] | Sweat Tommy Hilfiger Denim em bom estado geral, com composição em algodão confirmada por etiqueta e tamanho L legítimo. O preço à porta de 19,95 € cumpre o teto estabelecido, sendo aprovada com nota 7 devido à ausência de ombros visíveis na fita métrica.
+2026-12-25 17:47:02 [INFO]   [Detalhe #11315058581] fotos encontradas: 12 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 58 chars
+2026-12-25 17:47:09 [INFO]   [IA gemini+visão · 8 fotos] #11315058581 'Camisa Tommy Hilfiger' (16.00 € | -60%) -> approved=False score=4 [GATE: padrão proibido/datado; etiqueta de composição ausente/ilegível acima de 15 € (21.00 €)] | Peça rejeitada devido ao padrão xadrez miúdo (vichy/gingham) explicitamente proibido pelas regras de auditoria e ausência de etiqueta de composição legível.
+2026-12-25 17:47:09 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-25 17:47:10 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 17:47:11 [INFO]   [Detalhe #11315074410] fotos encontradas: 5 -> selecionadas: 5 | descrição: 175 chars
+2026-12-25 17:47:16 [INFO]   [IA gemini+visão · 5 fotos] #11315074410 'Uniqlo donkerblauwe warme broek' (10.00 € | -67%) -> approved=False score=5 [GATE: sem fotografia completa das costas da peça] | Calças Uniqlo Heattech em azul-escuro com composição confirmada na etiqueta interior e tamanho L adequado. Preço à porta atrativo face ao estado geral, embora falte confirmar o comprimento lateral exato.
+2026-12-25 17:47:17 [INFO]   [Detalhe #11314861798] fotos encontradas: 3 -> selecionadas: 3 | descrição: 167 chars
+2026-12-25 17:47:22 [INFO]   [IA gemini+visão · 3 fotos] #11314861798 'Jean charpentier Uniqlo bleu, homme, tai' (15.00 € | -56%) -> approved=True score=7 | Calças de carpinteiro Uniqlo em bom estado geral, com composição e tamanho legíveis na etiqueta interior. Preço à porta dentro do teto aceitável, aprovadas com nota limitada por ausência de fita métrica nas fotos.
+2026-12-25 17:47:22 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-25 17:47:23 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 17:47:23 [INFO]   [Detalhe #11314342750] fotos encontradas: 2 -> selecionadas: 2 | descrição: 230 chars
+2026-12-25 17:47:23 [INFO]   [SKIP pré-IA] #11314342750 (Camisola Lion of Porches com meio f): cobertura fotográfica insuficiente (2 fotos)
+2026-12-25 17:47:23 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-25 17:47:24 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-25 17:47:26 [INFO]   [DESCARTADO #2] #11314861798 'Jean charpentier Uniqlo bleu, homme, tai' (15.00 € | IA 7/10 | -56%) — fora dos critérios de envio (teto 2; extras >= 8/10).
+2026-12-25 17:47:26 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 14 auditados por IA | 2 aprovados | 1 enviado(s) (dry_run=False).
