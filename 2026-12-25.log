@@ -4819,3 +4819,25 @@
 22:45:53 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): SanDisk Cruzer Blade 32GB, Pack de 5 unidades — O preço promocional de 39,80€ é superior ao valor de mercado encontrado em retalhistas independentes para o pack de 5 unidades, tornando a oferta desvantajosa. [Bloqueado Python: mediana real 49.47 EUR -> -20%]
 22:45:54 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:45:54 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 22:50:46 WET (#51860008781) =====
+22:50:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:50:46 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:50:47 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:50:47 | INFO | [PortugalGeek] Sem novas publicações.
+22:50:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:50:47 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184790 (ASIN=B0BWDYY9Y7, modelo=gemini-3.5-flash-lite)...
+22:50:50 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://outlet-pc.pt/products/gillette-proglide-power-maquinilla-de-afeitar-hombre-1u-banda-lubricante-precision -> https://outlet-pc.pt/products/gillette-proglide-power-maquinilla-de-afeitar-hombre-1u-banda-lubricante-precision
+22:50:52 | INFO | Pesquisa web [tinysearch] 'Máquina de barbear Gillette ProGlide pack com 1 cabo e preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [399 hoje, 10553 mês]
+22:50:54 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (14.25 EUR vs mediana 19.95 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+22:50:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:50:55 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91135
+22:50:57 | INFO | Pesquisa reviews [tinysearch] 'Gillette ProGlide, pack com 1 cabo e 4 review pros cons problemas' -> 10 resultado(s) [400 hoje, 10554 mês]
+22:50:57 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:50:57 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:50:57 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:50:57 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+22:50:57 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+22:50:57 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1196. The request's expected output tokens exceed the enforc…
+22:50:57 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+22:51:02 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Gillette ProGlide, pack com 1 cabo e 4 recargas de lâminas — Preço promocional de 14,25 EUR fica 41% abaixo do preço habitual real de 24,25 EUR e 17% abaixo da mediana de 17,12 EUR das lojas independentes, cumprindo o critério de desconto >= 35% face ao preço habitual. [Bloqueado Python (2.ª auditoria): teto média 90d 14.25 EUR (lojas 17.12 EUR) -> -0%]
