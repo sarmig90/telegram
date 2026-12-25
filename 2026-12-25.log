@@ -3780,3 +3780,29 @@
 18:47:08 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Vero Moda, Calças de perna larga Katie para mulher — O preço promocional de 20,43€ fica ligeiramente abaixo do valor praticado habitualmente por retalhistas em Portugal (cerca de 27€ a 30€), traduzindo-se num desconto real de 24% que não atinge o limiar de imperdível.
 18:47:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:47:09 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-25 18:50:59 WET (#51831947251) =====
+18:50:59 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:50:59 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291327 (ASIN=B0DMPKZK5H, modelo=gemini-3.5-flash-lite)...
+18:51:04 | INFO | Pesquisa web [tinysearch] 'Reebok Finale Sapatilhas casuais para homem preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [289 hoje, 10443 mês]
+18:51:15 | INFO | Justificação reconciliada em Python (desconto no texto (57%) difere do cabeçalho (21%)): Reebok Finale Sapatilhas casuais para homem (1 par)
+18:51:15 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (32.59 EUR vs mediana 41.25 EUR, -21%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:51:16 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291328 (ASIN=B0FPXDBMC9, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:51:19 | INFO | Pesquisa web [tinysearch] 'LEGO Star Wars 75449 Pack de Combate Cerco de Mandalore preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [290 hoje, 10444 mês]
+18:51:29 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.24 EUR vs mediana 19.49 EUR, -22%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:51:30 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:51:30 | INFO | [PortugalGeek] Sem novas publicações.
+18:51:30 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:51:30 | INFO | [Descontos AINANAS] Sem novas publicações.
+18:51:31 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:51:31 | INFO | [Chollometro] Sem novas publicações.
+18:51:33 | INFO | Pesquisa reviews [tinysearch] 'Reebok Finale Sapatilhas casuais para homem (1 par review pros cons problemas' -> 10 resultado(s) [291 hoje, 10445 mês]
+18:51:36 | INFO | Pesquisa reviews [tinysearch] 'LEGO Star Wars review pros cons problemas' -> 10 resultado(s) [292 hoje, 10446 mês]
+18:51:36 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:51:36 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:51:36 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+18:51:36 | WARNING | Quota diária (RPD) esgotada em gemini-3.8-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+18:51:36 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+18:51:36 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+18:51:38 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Reebok Finale Sapatilhas casuais para homem (1 par) — O preço promocional de 32,59€ é inferior ao preço de mercado mais baixo encontrado (36,00€ na Runnea), representando uma poupança real de 3,41€ (9%). Não cumpre o limiar de 35% para 'imperdivel' automático, mas é o preço mais baixo verificado em retalhistas independentes. [Bloqueado Python (2.ª auditoria): mediana real 36.75 EUR -> -11%]
+18:51:38 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): LEGO Star Wars 75449 Pack de Combate Cerco de Mandalore (116 pcs) — O preço de 15,24€ representa um desconto real de 24% face à mediana de mercado (19.99€). Embora não atinja os 35% para aprovação automática estrita, é significativamente abaixo do preço de retalho (19.99€) e do comparador (18.99€), sendo uma oferta sólida para um produto LEGO. [Bloqueado Python (2.ª auditoria): mediana real 19.49 EUR -> -22%]
