@@ -4499,3 +4499,32 @@
 20:02:23 | INFO | Justificação reconciliada em Python (desconto no texto (8%) difere do cabeçalho (36%)): Hasbro Gaming Tabu Clássico (1 unidade)
 20:02:23 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (3 lojas indep., -36%): Hasbro Gaming Tabu Clássico (1 unidade)
 20:02:26 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (53/95 hoje)): Hasbro Gaming Tabu Clássico (1 unidade) (-36% / 11.36 EUR)
+
+===== RUN 2026-12-26 20:05:37 WET (#52001482326) =====
+20:05:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:05:38 | INFO | [Dezcontos.pt] Ignorado (cooldown alerta asin:B0CNTT6QNP): bilbiamtengarsada/291528
+20:05:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291529 (ASIN=B0FCG5DQ9J, modelo=gemini-3.5-flash-lite)...
+20:05:42 | INFO | Pesquisa web [tinysearch] 'Samsung Galaxy Watch8 Smartwatch Bluetooth de 44 mm com Galaxy preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [387 hoje, 10977 mês]
+20:05:48 | INFO | Amazon EU [B0FCG5DQ9J]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 222.62 € [178/900 hoje, 5007 mês]
+20:05:48 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Samsung Galaxy Watch8 Smartwatch Bluetooth 44mm Prateado — O preço promocional de 222,62€ fica significativamente abaixo da mediana de mercado e da média recente, representando um desconto real de 35% face ao preço habitual de referência. [Bloqueado Python: teto média 90d 264.29 EUR (lojas 303.98 EUR) -> -16%]
+20:05:49 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/291529): bilbiamtengarsada/291530
+20:05:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291531 (ASIN=B0FPRKXNGJ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+20:05:53 | INFO | Pesquisa web [tinysearch] 'Candy Fresco 300 CNCQ2T618CX Frigorífico combinado No Frost de 355 preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [388 hoje, 10978 mês]
+20:06:03 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (319.19 EUR vs mediana 537.74 EUR, -41%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+20:06:03 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:06:03 | INFO | [PortugalGeek] Sem novas publicações.
+20:06:04 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:06:04 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:06:05 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:06:05 | INFO | [Chollometro] Sem novas publicações.
+20:06:07 | INFO | Pesquisa reviews [tinysearch] 'Candy Fresco 300 CNCQ2T618CX Frigorífico combinado No Frost review pros cons problemas' -> 10 resultado(s) [389 hoje, 10979 mês]
+20:06:07 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:06:07 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:06:07 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:06:07 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:06:07 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+20:06:07 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1172. The request's expected output tokens exceed the enforc…
+20:06:07 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+20:06:12 | INFO | Justificação reconciliada em Python (desconto no texto (37%) difere do cabeçalho (41%)): Candy Fresco 300 CNCQ2T618CX Frigorífico combinado No Frost…
+20:06:14 | INFO | Amazon EU [B0FPRKXNGJ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 319.19 € [181/900 hoje, 5010 mês]
+20:06:16 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (11/200 hoje)): Candy Fresco 300 CNCQ2T618CX Frigorífico combinado No Frost 355 L Inox (1 unidade) (-41% / 218.55 EUR)
