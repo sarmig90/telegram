@@ -1692,3 +1692,23 @@
 09:45:48 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
 09:45:48 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 09:46:19 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): ANAI RUI Creme facial hidratante Péptido de Cobre Azul GHK-Cu, 50 ml — Oferta rejeitada por falta de retalhistas independentes e ausência de histórico de preço verificado para validar o desconto real da marca.
+
+===== RUN 2026-12-26 09:46:40 WET (#51930091156) =====
+09:46:40 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:46:41 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291417 (ASIN=B00XAPFTOO, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:46:47 | INFO | Pesquisa web [tinysearch] 'LU TUC Bolachas salgadas crocantes com sabor a queijo 100 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [86 hoje, 10676 mês]
+09:46:49 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): LU TUC | Bolachas salgadas crocantes com sabor a queijo, Pack 4x 100g — O preço promocional de 4,53€ para o pack de 4 unidades fica ligeiramente acima do valor praticado habitualmente em superfícies comerciais nacionais (cerca de 4,32€ no Continente), não justificando o rótulo de imperdível. [Bloqueado Python: mediana real 5.04 EUR -> -10%]
+09:46:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291418 (ASIN=B006WZ9YI6, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:46:54 | INFO | Pesquisa web [tinysearch] 'Rimmel London Lasting Batom em tom rosa antigo 4 g preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [87 hoje, 10677 mês]
+09:47:00 | INFO | Justificação reconciliada em Python (desconto no texto (69%) difere do cabeçalho (63%)): Rimmel London Lasting Finish Batom Rosa Antigo, 4 g
+09:47:00 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (1.83 EUR vs mediana 4.95 EUR, -63%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:47:01 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Descontos AINANAS / descontosAinanas/184623): bilbiamtengarsada/291419
+09:47:02 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:47:02 | INFO | [PortugalGeek] Sem novas publicações.
+09:47:02 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:47:02 | INFO | [Descontos AINANAS] Sem novas publicações.
+09:47:02 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:47:02 | INFO | [Chollometro] Sem novas publicações.
+09:47:04 | INFO | Pesquisa reviews [tinysearch] 'Rimmel London Lasting Finish Batom Rosa Antigo review pros cons problemas' -> 10 resultado(s) [88 hoje, 10678 mês]
+09:47:04 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:47:14 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (2/16 hoje)): Rimmel London Lasting Finish Batom Rosa Antigo, 4 g (-66% / 3.62 EUR)
