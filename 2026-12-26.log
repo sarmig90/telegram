@@ -2558,3 +2558,34 @@
 11:55:48 | INFO | [Descontos AINANAS] Sem novas publicações.
 11:55:49 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:55:49 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 12:01:08 WET (#51944666503) =====
+12:01:08 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:01:08 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291468 (ASIN=B0FR2TF2BP, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:01:13 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://loja.meo.pt/comprar/grandes-eletrodomesticos/samsung/ww90fg3m05awep-9-kg -> https://loja.meo.pt/comprar/grandes-eletrodomesticos/samsung/ww90fg3m05awep-9-kg
+12:01:13 | INFO | Pesquisa web [tinysearch] 'Samsung WW90FG3M05TWEC Máquina de lavar roupa de profundidade reduzida 9 preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [206 hoje, 10796 mês]
+12:01:19 | INFO | Amazon EU [B0FR2TF2BP]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 305.96 € [79/900 hoje, 4908 mês]
+12:01:19 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Samsung WW90FG3M05TWEC Máquina de lavar roupa de profundidade reduzida, 9 kg, classe A — O preço promocional de 305,96€ fica abaixo da mediana de mercado para este modelo de 9kg com classe A, sendo uma excelente oportunidade face ao preço habitual nos retalhistas. [Bloqueado Python: mediana real 365.34 EUR -> -16%]
+12:01:20 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:01:20 | INFO | [PortugalGeek] Sem novas publicações.
+12:01:20 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:01:21 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184875 (ASIN=B07J9Y8XST, modelo=gemini-3.5-flash-lite)...
+12:01:23 | INFO | Pesquisa web [tinysearch] 'Calças de Lee Extreme Motion Maddox para homem preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [207 hoje, 10797 mês]
+12:01:23 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+12:01:23 | INFO | Pesquisa web [exa] 'Calças de Lee Extreme Motion Maddox para homem preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [44/45 hoje, 808 mês]
+12:01:34 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (39%)): Calças de ganga Lee Extreme Motion Straight Maddox para hom…
+12:01:34 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (32.77 EUR vs mediana 53.72 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:01:34 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0DBZRB9SP): descontosAinanas/184876
+12:01:35 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:01:35 | INFO | [Chollometro] Sem novas publicações.
+12:01:37 | INFO | Pesquisa reviews [tinysearch] 'Calças de ganga Lee Extreme Motion Straight Maddox review pros cons problemas' -> 10 resultado(s) [208 hoje, 10798 mês]
+12:01:37 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:01:37 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+12:02:21 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+12:02:21 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:02:25 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:02:25 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:02:25 | WARNING | Quota diária (RPD) esgotada em gemini-3.6-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+12:02:25 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+12:02:27 | INFO | Justificação reconciliada em Python (desconto no texto (36%) difere do cabeçalho (39%)): Calças de ganga Lee Extreme Motion Straight Maddox para hom…
+12:02:29 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (24/95 hoje)): Calças de ganga Lee Extreme Motion Straight Maddox para homem (-39% / 20.95 EUR)
