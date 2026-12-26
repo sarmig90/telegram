@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/91012",
-    "descontosAinanas/184011",
-    "descontosAinanas/184012",
     "descontosAinanas/184013",
     "bilbiamtengarsada/290578",
     "portugalgeek/306630",
@@ -2005,17 +2002,12 @@
     "bilbiamtengarsada/291464",
     "bilbiamtengarsada/291465",
     "bilbiamtengarsada/291466",
-    "bilbiamtengarsada/291467"
+    "bilbiamtengarsada/291467",
+    "bilbiamtengarsada/291468",
+    "descontosAinanas/184875",
+    "descontosAinanas/184876"
   ],
   "alerted_items": {
-    "asin:B0FDFLQFT4": {
-      "ts": 1798199827,
-      "price": 26.96
-    },
-    "asin:B08FGDM4D6": {
-      "ts": 1798199896,
-      "price": 27.16
-    },
     "asin:B0HC48G2VC": {
       "ts": 1798202818,
       "price": 20.32
@@ -2291,25 +2283,13 @@
     "asin:B07FSS62KM": {
       "ts": 1798285619,
       "price": 2.94
+    },
+    "asin:B07J9Y8XST": {
+      "ts": 1798286549,
+      "price": 32.77
     }
   },
   "evaluated_items": {
-    "asin:B0FDFLQFT4": {
-      "ts": 1798199746,
-      "price": 26.96
-    },
-    "asin:B0FVF3Y558": {
-      "ts": 1798199747,
-      "price": 32.43
-    },
-    "asin:B0FC291JFV": {
-      "ts": 1798199763,
-      "price": 18.34
-    },
-    "asin:B08FGDM4D6": {
-      "ts": 1798199872,
-      "price": 27.16
-    },
     "asin:B0HMK5RGPZ": {
       "ts": 1798200070,
       "price": 172.8
@@ -3457,69 +3437,17 @@
     "asin:B0G36L96J8": {
       "ts": 1798286145,
       "price": 88.94
+    },
+    "asin:B0FR2TF2BP": {
+      "ts": 1798286477,
+      "price": 305.96
+    },
+    "asin:B07J9Y8XST": {
+      "ts": 1798286494,
+      "price": 32.77
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "tommy",
-        "jeans",
-        "sonny",
-        "calcas",
-        "corte",
-        "regular",
-        "tapered",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 26.96,
-      "ts": 1798199746.167949,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291300"
-    },
-    {
-      "tokens": [
-        "telemovel",
-        "artfone",
-        "seniores",
-        "dois",
-        "cartoes",
-        "sim",
-        "teclas",
-        "grandes",
-        "botao",
-        "sos",
-        "radio",
-        "fm"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 18.34,
-      "ts": 1798199763.4697375,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184665"
-    },
-    {
-      "tokens": [
-        "purina",
-        "pro",
-        "plan",
-        "liveclear",
-        "sterilised",
-        "senior",
-        "racao",
-        "seca",
-        "gatos",
-        "esterilizados"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 27.16,
-      "ts": 1798199872.1483202,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291301"
-    },
     {
       "tokens": [
         "lefant",
@@ -9039,6 +8967,45 @@
       "ts": 1798286145.1678727,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291467"
+    },
+    {
+      "tokens": [
+        "samsung",
+        "ww90fg3m05twec",
+        "maquina",
+        "lavar",
+        "roupa",
+        "profundidade",
+        "reduzida",
+        "kg",
+        "classe"
+      ],
+      "codes": [
+        "ww90fg3m05twec"
+      ],
+      "strong_codes": [
+        "ww90fg3m05twec"
+      ],
+      "price": 305.96,
+      "ts": 1798286477.5996082,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291468"
+    },
+    {
+      "tokens": [
+        "calcas",
+        "lee",
+        "extreme",
+        "motion",
+        "maddox",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 32.77,
+      "ts": 1798286494.0272453,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184875"
     }
   ],
   "pending_verify": {},
@@ -9090,7 +9057,8 @@
       1798280592.3788972,
       1798283754.6342719,
       1798284871.173491,
-      1798285151.9478528
+      1798285151.9478528,
+      1798286545.9244735
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -9121,46 +9089,14 @@
       "ts": 1798280867,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.6-flash": {
+      "ts": 1798286545,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "tommy",
-        "jeans",
-        "sonny",
-        "calcas",
-        "regular",
-        "tapered",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 26.96,
-      "ts": 1798199827.3778486,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291300",
-      "produto": "Tommy Jeans Sonny Calças de ganga regular tapered para homem (1 unidade)"
-    },
-    {
-      "tokens": [
-        "purina",
-        "pro",
-        "plan",
-        "liveclear",
-        "sterilised",
-        "senior",
-        "peru",
-        "kg"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 27.16,
-      "ts": 1798199896.37355,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291301",
-      "produto": "Purina Pro Plan LiveClear Sterilised Senior 7+ Peru 2,8 kg"
-    },
     {
       "tokens": [
         "beurer",
@@ -10562,6 +10498,24 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291462",
       "produto": "Catrice Sun Glow Matt Bronzing Powder 035 Universal Bronze, 9,5 g"
+    },
+    {
+      "tokens": [
+        "calcas",
+        "lee",
+        "extreme",
+        "motion",
+        "straight",
+        "maddox",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 32.77,
+      "ts": 1798286549.308988,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184875",
+      "produto": "Calças de ganga Lee Extreme Motion Straight Maddox para homem"
     }
   ],
   "tg_update_offset": 162590784,
@@ -10587,7 +10541,7 @@
       "2026-12-23": 45,
       "2026-12-24": 45,
       "2026-12-25": 45,
-      "2026-12-26": 43
+      "2026-12-26": 44
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -10606,7 +10560,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 205
+      "2026-12-26": 208
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10658,7 +10612,7 @@
       "2026-12-23": 299,
       "2026-12-24": 260,
       "2026-12-25": 249,
-      "2026-12-26": 76
+      "2026-12-26": 79
     },
     "vinted": {
       "2026-12-13": 6,
@@ -10671,13 +10625,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0HSVDVCXY": [
-      {
-        "ts": 1797881697,
-        "p": 17.27,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FVY2YM1G": [
       {
         "ts": 1797881734,
@@ -21517,24 +21464,25 @@
         "p": 88.94,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FR2TF2BP": [
+      {
+        "ts": 1798286477,
+        "p": 305.96,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B07J9Y8XST": [
+      {
+        "ts": 1798286494,
+        "p": 32.77,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798284763,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184869",
-      "produto": "Advance Veterinary Diets Ração para Gato Urinary 1,5kg",
-      "promo": 14.38,
-      "market": 18.99,
-      "disc": 24,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional com subscrição fica ligeiramente abaixo da mediana de mercado (~18,99€), representando um desconto real de cerca de 24% face aos retalhista…",
-      "url": "https://www.amazon.es/dp/B0041MEEQY"
-    },
     {
       "ts": 1798284892,
       "channel": "Dezcontos.pt",
@@ -21716,6 +21664,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional na Amazon alinha-se com os valores praticados por retalhistas especializados como a Deporvillage, representando um desconto real de cerca d…",
       "url": "https://www.amazon.es/dp/B0G36L96J8"
+    },
+    {
+      "ts": 1798286479,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291468",
+      "produto": "Samsung WW90FG3M05TWEC Máquina de lavar roupa de profundidade reduzida, 9 kg, classe A",
+      "promo": 305.96,
+      "market": 365.34,
+      "disc": 16,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 305,96€ fica abaixo da mediana de mercado para este modelo de 9kg com classe A, sendo uma excelente oportunidade face ao preço habitual…",
+      "url": "https://www.amazon.es/dp/B0FR2TF2BP"
     }
   ],
   "stage1_usage": {
@@ -21806,7 +21767,9 @@
       1798285853.6479893,
       1798285872.3778436,
       1798285886.538562,
-      1798286145.1678307
+      1798286145.1678307,
+      1798286477.5995653,
+      1798286494.0271983
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21814,7 +21777,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798285316,
+      "ts": 1798286483,
       "reason": "erro 432"
     }
   },
@@ -21885,8 +21848,8 @@
         "super_published": 24
       },
       "2026-12-26": {
-        "seen": 88,
-        "evaluated": 76,
+        "seen": 89,
+        "evaluated": 77,
         "published": 30,
         "super_published": 15
       }
@@ -21952,9 +21915,9 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 81,
-        "evaluated": 41,
-        "published": 6,
+        "seen": 83,
+        "evaluated": 42,
+        "published": 7,
         "super_published": 3
       }
     },
@@ -22278,30 +22241,31 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 75,
-      "e2_audited": 75,
-      "e2_approved": 37,
+      "e1_candidates": 76,
+      "e2_audited": 76,
+      "e2_approved": 38,
       "e2_rejected": 38,
-      "e2_batches": 45,
+      "e2_batches": 46,
       "e2_batches_vision": 16,
-      "rej_low_disc": 46,
+      "rej_low_disc": 47,
       "rej_no_sources": 36,
-      "rej_dup": 53,
+      "rej_dup": 54,
       "rej_local": 8,
-      "amz_eu_checked": 8,
+      "amz_eu_checked": 9,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
           "429": 5
         },
         "gemini-4-hydrogen": {
-          "5xx": 18,
+          "5xx": 19,
           "to": 1
         },
         "gemini-3.8-flash": {
-          "5xx": 19
+          "5xx": 20
         },
         "gemini-3.6-flash": {
-          "5xx": 12
+          "5xx": 12,
+          "429": 1
         },
         "gemini-helium": {
           "429": 1,
