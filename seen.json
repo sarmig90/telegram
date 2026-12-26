@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183965",
     "descontosAinanas/183966",
     "descontosAinanas/183967",
     "descontosAinanas/183968",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184797",
     "descontosAinanas/184798",
     "descontosAinanas/184799",
-    "chollometro/91136"
+    "chollometro/91136",
+    "descontosAinanas/184800"
   ],
   "alerted_items": {
     "asin:B0G36K65D2": {
@@ -3358,6 +3358,10 @@
     "asin:B0FN8CMBTD": {
       "ts": 1798266970,
       "price": 81.29
+    },
+    "asin:B09GRZF6VP": {
+      "ts": 1798268985,
+      "price": 12.96
     }
   },
   "evaluated_fingerprints": [
@@ -8577,6 +8581,27 @@
       "ts": 1798266970.9765584,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184797"
+    },
+    {
+      "tokens": [
+        "azeite",
+        "virgem",
+        "extra",
+        "espanola",
+        "3l",
+        "obtido",
+        "exclusivamente",
+        "processos",
+        "mecanicos",
+        "apresentado",
+        "num"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.96,
+      "ts": 1798268985.346361,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184800"
     }
   ],
   "pending_verify": {},
@@ -8636,7 +8661,8 @@
       1798245373.5020716,
       1798245703.648796,
       1798245973.027843,
-      1798246552.1660867
+      1798246552.1660867,
+      1798268988.4186127
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -10059,7 +10085,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 50
+      "2026-12-26": 52
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -18212,6 +18238,11 @@
         "ts": 1798127159,
         "p": 12.96,
         "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1798268985,
+        "p": 12.96,
+        "ch": "Descontos AINANAS"
       }
     ],
     "asin:B0CB6NGRGS": [
@@ -20962,19 +20993,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1798243853,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291387",
-      "produto": "Pepe Jeans Eggo Long N M T-shirt de manga comprida para homem",
-      "promo": 14.02,
-      "market": 30.49,
-      "disc": 54,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado face ao preço de referência, a ausência de pelo menos duas fontes independentes válidas na evidência impede a validação rigorosa d…",
-      "url": "https://www.amazon.es/dp/B00E8IDXCC"
-    },
-    {
       "ts": 1798243868,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291388",
@@ -21155,6 +21173,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 81,29€ na Amazon.es está perfeitamente alinhado com o valor praticado no mercado nacional e representa um desconto real de 42% face ao p…",
       "url": "https://www.amazon.es/dp/B0FN8CMBTD"
+    },
+    {
+      "ts": 1798268990,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184800",
+      "produto": "Azeite virgem extra La Española 3L",
+      "promo": 12.96,
+      "market": 15.73,
+      "disc": 18,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 12,96€ é inferior à mediana de mercado calculada (15,735€), mas a evidência de retalhistas independentes é limitada a duas lojas com pre…",
+      "url": "https://www.amazon.es/dp/B09GRZF6VP"
     }
   ],
   "stage1_usage": {
@@ -21418,7 +21449,8 @@
       1798246548.212855,
       1798251653.0619805,
       1798266957.0159376,
-      1798266970.9765139
+      1798266970.9765139,
+      1798268985.346321
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21564,8 +21596,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 6,
-        "evaluated": 4
+        "seen": 7,
+        "evaluated": 5
       }
     },
     "chollometro": {
@@ -21885,13 +21917,13 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 20,
-      "e2_audited": 20,
+      "e1_candidates": 21,
+      "e2_audited": 21,
       "e2_approved": 11,
-      "e2_rejected": 9,
-      "e2_batches": 13,
+      "e2_rejected": 10,
+      "e2_batches": 14,
       "rej_low_disc": 9,
-      "rej_no_sources": 8,
+      "rej_no_sources": 9,
       "rej_dup": 8,
       "amz_eu_checked": 4,
       "model_errors": {
