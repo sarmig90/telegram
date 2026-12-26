@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290535",
-    "descontosAinanas/183969",
     "chollometro/91004",
     "bilbiamtengarsada/290536",
     "bilbiamtengarsada/290537",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184800",
     "chollometro/91137",
     "descontosAinanas/184801",
-    "chollometro/91138"
+    "chollometro/91138",
+    "descontosAinanas/184802",
+    "descontosAinanas/184803"
   ],
   "alerted_items": {
     "asin:B0G36K65D2": {
@@ -2275,6 +2275,10 @@
     "asin:B0GF9YSPF7": {
       "ts": 1798246562,
       "price": 42.03
+    },
+    "asin:B0GDGPJL22": {
+      "ts": 1798271777,
+      "price": 37.19
     }
   },
   "evaluated_items": {
@@ -3346,6 +3350,14 @@
     "asin:B0F9L147VK": {
       "ts": 1798271157,
       "price": 20.92
+    },
+    "asin:B0GDGPJL22": {
+      "ts": 1798271759,
+      "price": 37.19
+    },
+    "asin:B0F6YQFXKY": {
+      "ts": 1798271771,
+      "price": 16.59
     }
   },
   "evaluated_fingerprints": [
@@ -8500,6 +8512,35 @@
       "ts": 1798271157.6092453,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184801"
+    },
+    {
+      "tokens": [
+        "camisola",
+        "capuz",
+        "pepe",
+        "jeans",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 37.19,
+      "ts": 1798271759.8817444,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184802"
+    },
+    {
+      "tokens": [
+        "calcas",
+        "treino",
+        "puma",
+        "teamliga"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.59,
+      "ts": 1798271771.679176,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184803"
     }
   ],
   "pending_verify": {},
@@ -8560,7 +8601,8 @@
       1798245703.648796,
       1798245973.027843,
       1798246552.1660867,
-      1798268988.4186127
+      1798268988.4186127,
+      1798271774.0708897
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -9942,6 +9984,22 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291408",
       "produto": "Tommy Hilfiger RWB Graphic Reg Fleece Sweatshirt com capuz (homem)"
+    },
+    {
+      "tokens": [
+        "pepe",
+        "jeans",
+        "camisola",
+        "capuz",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 37.19,
+      "ts": 1798271777.349824,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184802",
+      "produto": "Pepe Jeans Camisola com capuz para homem (1 unidade)"
     }
   ],
   "tg_update_offset": 162590784,
@@ -9964,7 +10022,7 @@
       "2026-12-23": 45,
       "2026-12-24": 45,
       "2026-12-25": 45,
-      "2026-12-26": 8
+      "2026-12-26": 9
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -9983,7 +10041,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 53
+      "2026-12-26": 56
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10033,7 +10091,7 @@
       "2026-12-23": 299,
       "2026-12-24": 260,
       "2026-12-25": 249,
-      "2026-12-26": 20
+      "2026-12-26": 21
     },
     "vinted": {
       "2026-12-13": 6,
@@ -20885,24 +20943,25 @@
         "p": 20.92,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0GDGPJL22": [
+      {
+        "ts": 1798271759,
+        "p": 37.19,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0F6YQFXKY": [
+      {
+        "ts": 1798271771,
+        "p": 16.59,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798244159,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291390",
-      "produto": "Philips Sonicare 7100 HX7429/03 Pack de 2 escovas de dentes elétricas",
-      "promo": 172.8,
-      "market": 252.49,
-      "disc": 32,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 172,80€ está abaixo da mediana de mercado de 224,99€ (desconto real de ~23%), representando uma poupança objetiva face ao preço oficial…",
-      "url": "https://www.amazon.es/dp/B0DCGHKMNL"
-    },
     {
       "ts": 1798244480,
       "channel": "Dezcontos.pt",
@@ -21084,6 +21143,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 20,92€ fica ligeiramente abaixo da mediana de mercado (24,49€), mas o desconto real de 15% é insuficiente para classificar o artigo como…",
       "url": "https://www.amazon.es/dp/B0F9L147VK"
+    },
+    {
+      "ts": 1798271771,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184803",
+      "produto": "PUMA Calças de treino teamLIGA (1 unidade)",
+      "promo": 16.59,
+      "market": 44.99,
+      "disc": 63,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto considerável face ao preço habitual de retalho, mas não existem retalhistas independentes suficientes na evidência para validar…",
+      "url": "https://www.amazon.es/dp/B0F6YQFXKY"
     }
   ],
   "stage1_usage": {
@@ -21349,7 +21421,9 @@
       1798266957.0159376,
       1798266970.9765139,
       1798268985.346321,
-      1798271157.6092074
+      1798271157.6092074,
+      1798271759.8817034,
+      1798271771.679136
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21357,7 +21431,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798266963,
+      "ts": 1798271757,
       "reason": "erro 432"
     }
   },
@@ -21495,8 +21569,9 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 8,
-        "evaluated": 6
+        "seen": 10,
+        "evaluated": 8,
+        "published": 1
       }
     },
     "chollometro": {
@@ -21816,13 +21891,13 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 21,
-      "e2_audited": 21,
-      "e2_approved": 11,
+      "e1_candidates": 22,
+      "e2_audited": 22,
+      "e2_approved": 12,
       "e2_rejected": 10,
-      "e2_batches": 14,
+      "e2_batches": 15,
       "rej_low_disc": 10,
-      "rej_no_sources": 9,
+      "rej_no_sources": 10,
       "rej_dup": 8,
       "rej_local": 2,
       "amz_eu_checked": 4,
