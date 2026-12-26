@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290590",
     "bilbiamtengarsada/290591",
     "bilbiamtengarsada/290592",
     "descontosAinanas/184027",
@@ -2005,13 +2004,10 @@
     "descontosAinanas/184892",
     "descontosAinanas/184893",
     "descontosAinanas/184894",
-    "chollometro/91151"
+    "chollometro/91151",
+    "chollometro/91152"
   ],
   "alerted_items": {
-    "asin:B0GD18LFNN": {
-      "ts": 1798210927,
-      "price": 6.82
-    },
     "asin:B0GLJ483QY": {
       "ts": 1798211862,
       "price": 13.04
@@ -2298,14 +2294,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0GH1LKY9Q": {
-      "ts": 1798210879,
-      "price": 4.71
-    },
-    "asin:B0GD18LFNN": {
-      "ts": 1798210894,
-      "price": 6.82
-    },
     "asin:B0DN6Q5QL9": {
       "ts": 1798211486,
       "price": 40.66
@@ -3397,49 +3385,13 @@
     "asin:B0DNK9HRQZ": {
       "ts": 1798296358,
       "price": 10.11
+    },
+    "asin:B08WCV89ZV": {
+      "ts": 1798297547,
+      "price": 9.99
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "estojo",
-        "escolar",
-        "oval",
-        "milan",
-        "sports",
-        "compartimento",
-        "interior",
-        "rede",
-        "ilustracoes",
-        "coloridas"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 4.71,
-      "ts": 1798210879.3377738,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184709"
-    },
-    {
-      "tokens": [
-        "pack",
-        "canetas",
-        "canal",
-        "toys",
-        "bloom",
-        "building",
-        "pens",
-        "flores",
-        "montar",
-        "rosa"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 6.82,
-      "ts": 1798210894.8766649,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184710"
-    },
     {
       "tokens": [
         "auriculares",
@@ -8617,6 +8569,25 @@
       "ts": 1798296358.637632,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184893"
+    },
+    {
+      "tokens": [
+        "funko",
+        "pop",
+        "harry",
+        "potter",
+        "piedra",
+        "filosofal",
+        "132"
+      ],
+      "codes": [
+        "132"
+      ],
+      "strong_codes": [],
+      "price": 9.99,
+      "ts": 1798297547.0749233,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91152"
     }
   ],
   "pending_verify": {},
@@ -8674,7 +8645,8 @@
       1798289895.4363992,
       1798290844.6834192,
       1798294051.7665532,
-      1798295542.4184444
+      1798295542.4184444,
+      1798297637.3336675
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -8714,28 +8686,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "canal",
-        "toys",
-        "bloom",
-        "building",
-        "pens",
-        "pack",
-        "blm002"
-      ],
-      "codes": [
-        "blm002"
-      ],
-      "strong_codes": [
-        "blm002"
-      ],
-      "price": 6.82,
-      "ts": 1798210927.63905,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184710",
-      "produto": "Canal Toys Bloom Building Pens Pack de 3 (BLM002)"
-    },
     {
       "tokens": [
         "tommy",
@@ -10231,7 +10181,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 248
+      "2026-12-26": 250
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21120,24 +21070,18 @@
         "p": 10.11,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B08WCV89ZV": [
+      {
+        "ts": 1798297547,
+        "p": 9.99,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798289474,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291469",
-      "produto": "MGA's Miniverse Make It Mini O Senhor dos Anéis | Embalagem surpresa",
-      "promo": 8.95,
-      "market": 15.24,
-      "disc": 41,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o desconto aparente face à referência visível ser de 41%, a oferta carece de validação por retalhistas independentes na evidência e não existe histór…",
-      "url": "https://www.amazon.es/dp/B0CS2487SV"
-    },
     {
       "ts": 1798289777,
       "channel": "Dezcontos.pt",
@@ -21319,6 +21263,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O conjunto encontra-se abaixo do preço praticado por outros retalhistas em Portugal (mínimo de 11,95€), sendo uma boa oportunidade para este pack de oferta. [B…",
       "url": "https://www.amazon.es/dp/B0DNK9HRQZ"
+    },
+    {
+      "ts": 1798297638,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91152",
+      "produto": "Funko Pop! Harry Potter con la Piedra Filosofal Nº 132 (1 un.)",
+      "promo": 9.99,
+      "market": 13.56,
+      "disc": 26,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "A 9.99 € face à mediana de mercado de 13.56 € em 5 referências validadas (9.60 € – 17.95 €), garantindo 26% de desconto real (poupança de 3.57 €).",
+      "url": "https://www.amazon.es/dp/B08WCV89ZV"
     }
   ],
   "stage1_usage": {
@@ -21435,7 +21392,8 @@
       1798294853.672557,
       1798295483.8647928,
       1798296058.366894,
-      1798296358.6375916
+      1798296358.6375916,
+      1798297547.0748768
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21644,8 +21602,8 @@
         "published": 1
       },
       "2026-12-26": {
-        "seen": 16,
-        "evaluated": 3,
+        "seen": 17,
+        "evaluated": 4,
         "published": 1,
         "super_published": 1
       }
@@ -21907,13 +21865,13 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 85,
-      "e2_audited": 85,
+      "e1_candidates": 86,
+      "e2_audited": 86,
       "e2_approved": 44,
-      "e2_rejected": 41,
-      "e2_batches": 52,
+      "e2_rejected": 42,
+      "e2_batches": 53,
       "e2_batches_vision": 17,
-      "rej_low_disc": 54,
+      "rej_low_disc": 55,
       "rej_no_sources": 48,
       "rej_dup": 61,
       "rej_local": 12,
@@ -21923,11 +21881,11 @@
           "429": 6
         },
         "gemini-4-hydrogen": {
-          "5xx": 22,
+          "5xx": 23,
           "to": 3
         },
         "gemini-3.8-flash": {
-          "5xx": 25
+          "5xx": 26
         },
         "gemini-3.6-flash": {
           "429": 1,
