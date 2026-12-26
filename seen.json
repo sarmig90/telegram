@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/91023",
-    "descontosAinanas/184079",
     "bilbiamtengarsada/290667",
     "descontosAinanas/184080",
     "portugalgeek/306679",
@@ -2005,7 +2003,9 @@
     "chollometro/91168",
     "descontosAinanas/184981",
     "chollometro/91169",
-    "descontosAinanas/184982"
+    "descontosAinanas/184982",
+    "bilbiamtengarsada/291554",
+    "bilbiamtengarsada/291555"
   ],
   "alerted_items": {
     "asin:B0BGPK7SHL": {
@@ -3546,6 +3546,14 @@
     "asin:B0DBXZ7FZQ": {
       "ts": 1798326090,
       "price": 36.69
+    },
+    "asin:B082MWV5CL": {
+      "ts": 1798326349,
+      "price": 7.32
+    },
+    "asin:B083YCYM1S": {
+      "ts": 1798326366,
+      "price": 47.31
     }
   },
   "evaluated_fingerprints": [
@@ -9232,6 +9240,41 @@
       "ts": 1798326090.9158392,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184982"
+    },
+    {
+      "tokens": [
+        "bourjois",
+        "little",
+        "round",
+        "pot",
+        "sombra",
+        "olhos",
+        "tom"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.32,
+      "ts": 1798326349.8059146,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291554"
+    },
+    {
+      "tokens": [
+        "kipling",
+        "firefly",
+        "up",
+        "mochila",
+        "pequena",
+        "convertivel",
+        "mala",
+        "tiracolo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 47.31,
+      "ts": 1798326366.1372552,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291555"
     }
   ],
   "pending_verify": {},
@@ -9345,7 +9388,8 @@
       1798322161.674888,
       1798322500.4952993,
       1798323385.5826337,
-      1798324276.9305444
+      1798324276.9305444,
+      1798326370.1002908
     ],
     "openrouter:meta/muse-ember-1.1:free": [],
     "nvidia:z-ai/glm-5.3-flash": [],
@@ -11084,7 +11128,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 465
+      "2026-12-26": 468
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11120,7 +11164,7 @@
       "2026-12-23": 80,
       "2026-12-24": 55,
       "2026-12-25": 72,
-      "2026-12-26": 59
+      "2026-12-26": 60
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -11150,13 +11194,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DPKZVHDJ": [
-      {
-        "ts": 1797929849,
-        "p": 18.61,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B09YXYJV78": [
       {
         "ts": 1797930347,
@@ -22016,37 +22053,25 @@
         "p": 36.69,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B082MWV5CL": [
+      {
+        "ts": 1798326349,
+        "p": 7.32,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B083YCYM1S": [
+      {
+        "ts": 1798326366,
+        "p": 47.31,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798320378,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184968",
-      "produto": "Sweatshirt JACK & JONES Relaxed Fit para homem",
-      "promo": 19.44,
-      "market": 24.45,
-      "disc": 20,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o preço promocional ser competitivo face aos retalhistas encontrados, existe apenas uma fonte externa validada na evidência, impedindo uma validação…",
-      "url": "https://www.amazon.es/dp/B0G95XZGYQ"
-    },
-    {
-      "ts": 1798320407,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184969",
-      "produto": "Snailax Massajador de percussão sem fios com calor e 4 cabeças (1 unidade)",
-      "promo": 34.76,
-      "market": 46.75,
-      "disc": 26,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto aparente de 26% face ao preço anterior na Amazon, mas a ausência de pelo menos duas fontes externas independentes válidas impede…",
-      "url": "https://www.amazon.es/dp/B07RN3K7TH"
-    },
     {
       "ts": 1798320414,
       "channel": "Dezcontos.pt",
@@ -22215,6 +22240,32 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O produto é uma marca genérica sem presença em retalhistas independentes em Portugal, sendo o preço de mercado baseado apenas em histórico de listagem na Amazo…",
       "url": "https://www.amazon.es/dp/B0DBXZ7FZQ"
+    },
+    {
+      "ts": 1798326366,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291555",
+      "produto": "Kipling Firefly Up, Mochila pequena convertível em mala a tiracolo (1 unidade)",
+      "promo": 47.31,
+      "market": 58.96,
+      "disc": 20,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço de 47,31€ representa um desconto real de cerca de 20% face à mediana dos retalhistas nacionais, posicionando-se abaixo do valor habitual de mercado. [B…",
+      "url": "https://www.amazon.es/dp/B083YCYM1S"
+    },
+    {
+      "ts": 1798326374,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291554",
+      "produto": "Bourjois Little Round Pot Sombra de olhos tom 2, 1,2 g (pack de 2 unidades)",
+      "promo": 7.32,
+      "market": 10.25,
+      "disc": 29,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "Preço promocional de 7,32 EUR para 2 unidades representa desconto real de 40% face ao preço mais baixo independente de 12,10 EUR (beautic.es). Cumpre o critéri…",
+      "url": "https://www.amazon.es/dp/B082MWV5CL"
     }
   ],
   "stage1_usage": {
@@ -22458,14 +22509,16 @@
       1798323378.4129758,
       1798323699.0078351,
       1798324274.4242854,
-      1798326090.9157958
+      1798326090.9157958,
+      1798326349.8058743,
+      1798326366.1372159
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798326080,
+      "ts": 1798326355,
       "reason": "erro 432"
     }
   },
@@ -22536,8 +22589,8 @@
         "super_published": 24
       },
       "2026-12-26": {
-        "seen": 174,
-        "evaluated": 155,
+        "seen": 176,
+        "evaluated": 157,
         "published": 56,
         "super_published": 24
       }
@@ -22929,14 +22982,14 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 154,
-      "e2_audited": 154,
+      "e1_candidates": 155,
+      "e2_audited": 155,
       "e2_approved": 75,
-      "e2_rejected": 79,
-      "e2_batches": 95,
+      "e2_rejected": 80,
+      "e2_batches": 96,
       "e2_batches_vision": 17,
-      "rej_low_disc": 93,
-      "rej_no_sources": 102,
+      "rej_low_disc": 94,
+      "rej_no_sources": 103,
       "rej_dup": 104,
       "rej_local": 22,
       "amz_eu_checked": 28,
