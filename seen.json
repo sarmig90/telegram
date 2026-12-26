@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290525",
     "bilbiamtengarsada/290526",
     "bilbiamtengarsada/290527",
     "bilbiamtengarsada/290528",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291386",
     "bilbiamtengarsada/291387",
     "bilbiamtengarsada/291388",
-    "bilbiamtengarsada/291389"
+    "bilbiamtengarsada/291389",
+    "bilbiamtengarsada/291390"
   ],
   "alerted_items": {
     "asin:B0CBNR2ML6": {
@@ -3376,6 +3376,10 @@
     "asin:B0D7PV5KNZ": {
       "ts": 1798243863,
       "price": 13.63
+    },
+    "asin:B0DCGHKMNL": {
+      "ts": 1798244154,
+      "price": 172.8
     }
   },
   "evaluated_fingerprints": [
@@ -8788,6 +8792,31 @@
       "ts": 1798243863.4003477,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291388"
+    },
+    {
+      "tokens": [
+        "philips",
+        "sonicare",
+        "7100",
+        "hx7429/03",
+        "pack",
+        "escovas",
+        "dentes",
+        "eletricas",
+        "sonicas"
+      ],
+      "codes": [
+        "7100",
+        "hx7429/03"
+      ],
+      "strong_codes": [
+        "7100",
+        "hx7429/03"
+      ],
+      "price": 172.8,
+      "ts": 1798244154.717694,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291390"
     }
   ],
   "pending_verify": {},
@@ -8840,7 +8869,8 @@
     "groq:qwen/qwen3.8-27b": [
       1798243353.5658653,
       1798243581.700395,
-      1798243867.2905962
+      1798243867.2905962,
+      1798244158.5868442
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -10201,7 +10231,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 14
+      "2026-12-26": 16
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21102,24 +21132,18 @@
         "p": 13.63,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DCGHKMNL": [
+      {
+        "ts": 1798244154,
+        "p": 172.8,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798241486,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291361",
-      "produto": "SAICOOS | Pack 2 bolas refrigerantes reutilizáveis em aço inoxidável 55 mm",
-      "promo": 12.85,
-      "market": 23.37,
-      "disc": 45,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado face ao preço de referência da Amazon, a ausência de retalhistas independentes comparáveis na evidência impede uma validação rigor…",
-      "url": "https://www.amazon.es/dp/B0BBQ81B85"
-    },
     {
       "ts": 1798241516,
       "channel": "Dezcontos.pt",
@@ -21301,6 +21325,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de evidência de preço de mercado para o modelo específico 'Puppy Perfection' (91x107 cm). As fontes encontradas referem variantes diferente…",
       "url": "https://www.amazon.es/dp/B0D7PV5KNZ"
+    },
+    {
+      "ts": 1798244159,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291390",
+      "produto": "Philips Sonicare 7100 HX7429/03 Pack de 2 escovas de dentes elétricas",
+      "promo": 172.8,
+      "market": 252.49,
+      "disc": 32,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 172,80€ está abaixo da mediana de mercado de 224,99€ (desconto real de ~23%), representando uma poupança objetiva face ao preço oficial…",
+      "url": "https://www.amazon.es/dp/B0DCGHKMNL"
     }
   ],
   "stage1_usage": {
@@ -21544,7 +21581,8 @@
       1798243565.6209476,
       1798243575.7454858,
       1798243853.6546507,
-      1798243863.400303
+      1798243863.400303,
+      1798244154.7176516
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21618,8 +21656,8 @@
         "super_published": 24
       },
       "2026-12-26": {
-        "seen": 10,
-        "evaluated": 8,
+        "seen": 11,
+        "evaluated": 9,
         "published": 4,
         "super_published": 1
       }
@@ -21999,12 +22037,12 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 6,
-      "e2_audited": 6,
+      "e1_candidates": 7,
+      "e2_audited": 7,
       "e2_approved": 4,
-      "e2_rejected": 2,
-      "e2_batches": 3,
-      "rej_low_disc": 2,
+      "e2_rejected": 3,
+      "e2_batches": 4,
+      "rej_low_disc": 3,
       "rej_no_sources": 2,
       "rej_dup": 2
     }
