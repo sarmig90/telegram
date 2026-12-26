@@ -2982,3 +2982,30 @@
 14:01:05 | INFO | [Descontos AINANAS] Sem novas publicações.
 14:01:05 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:01:05 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 14:05:42 WET (#51958576763) =====
+14:05:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:05:42 | INFO | [Dezcontos.pt] Sem novas publicações.
+14:05:42 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:05:42 | INFO | [PortugalGeek] Sem novas publicações.
+14:05:43 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:05:43 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0D2KVRH66): descontosAinanas/184884
+14:05:43 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184885 (ASIN=B0FH67MFX4, modelo=gemini-3.5-flash-lite)...
+14:06:03 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [96/900 hoje, 4925 mês]
+14:06:03 | INFO | Pesquisa web [tinysearch] 'Termoventilador Dreamhigh de 500W com comando à distância rotação de preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [240 hoje, 10830 mês]
+14:06:09 | INFO | Pesquisa web [tinysearch] 'Termoventilador Dreamhigh de 500W com comando à distância preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [241 hoje, 10831 mês]
+14:06:19 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Termoventilador Dreamhigh 500W com comando — A marca Dreamhigh é de distribuição genérica e não existem dados suficientes de retalhistas independentes na evidência para validar o preço de mercado.
+14:06:19 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184886 (ASIN=B0DCLGDLN2, modelo=gemini-3.5-flash-lite)...
+14:06:22 | INFO | Pesquisa web [tinysearch] 'Capa OtterBox Eclipse para Apple Watch Series 9/8/7 com protetor preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [242 hoje, 10832 mês]
+14:06:31 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (9.36 EUR vs mediana 29.99 EUR, -69%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:06:32 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:06:32 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91149
+14:06:35 | INFO | Pesquisa reviews [tinysearch] 'Capa OtterBox Eclipse para Apple Watch Series 9/8/7 review pros cons problemas' -> 10 resultado(s) [243 hoje, 10833 mês]
+14:06:35 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:06:35 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+14:07:20 | WARNING | Timeout/erro em gemini-4-hydrogen (The read operation timed out) — failover imediato.
+14:07:20 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+14:07:31 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+14:07:31 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:07:31 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+14:07:36 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (27/95 hoje)): Capa OtterBox Eclipse para Apple Watch Series 9/8/7 (-69% / 20.63 EUR)
