@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184034",
     "descontosAinanas/184035",
     "descontosAinanas/184037",
     "bilbiamtengarsada/290594",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184914",
     "descontosAinanas/184915",
     "chollometro/91156",
-    "descontosAinanas/184916"
+    "descontosAinanas/184916",
+    "descontosAinanas/184917"
   ],
   "alerted_items": {
     "asin:B0C32RSP93": {
@@ -3393,6 +3393,10 @@
     },
     "url:s.ort.pt/list/w/KinSJ1DnPVEgncgn9892OmSw": {
       "ts": 1798301146
+    },
+    "asin:B0DYF2LVBN": {
+      "ts": 1798305367,
+      "price": 7.78
     }
   },
   "evaluated_fingerprints": [
@@ -8616,6 +8620,28 @@
       "ts": 1798301146.691287,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184911"
+    },
+    {
+      "tokens": [
+        "azeite",
+        "virgem",
+        "extra",
+        "capricho",
+        "andaluz",
+        "dop",
+        "baena",
+        "1l",
+        "frutado",
+        "verde",
+        "intenso",
+        "notas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.78,
+      "ts": 1798305367.8760118,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184917"
     }
   ],
   "pending_verify": {},
@@ -10204,7 +10230,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 265
+      "2026-12-26": 266
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21094,24 +21120,18 @@
         "p": 22.49,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0DYF2LVBN": [
+      {
+        "ts": 1798305367,
+        "p": 7.78,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798290738,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291480",
-      "produto": "Russell Hobbs Torradeira Heaton 27390-56 (1 unidade)",
-      "promo": 29.47,
-      "market": 33.53,
-      "disc": 12,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 29,47€ apresenta um desconto de 60% face ao valor máximo de mercado de 74,45€ e supera a média recente de 90 dias, configurando uma exce…",
-      "url": "https://www.amazon.es/dp/B0DFYFXW2K"
-    },
     {
       "ts": 1798290846,
       "channel": "Dezcontos.pt",
@@ -21293,6 +21313,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A publicação refere-se a uma lista agregada de 49 ofertas e não a um produto específico individual, impossibilitando a validação de preços de mercado ou o cálc…",
       "url": "https://s.ort.pt/list/w/KinSJ1DnPVEgncgn9892OmSw"
+    },
+    {
+      "ts": 1798305367,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184917",
+      "produto": "Azeite virgem extra Capricho Andaluz DOP Baena lata 1L",
+      "promo": 7.78,
+      "market": 11.19,
+      "disc": 30,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o desconto anunciado parecer atrativo face ao preço de referência, a ausência de pelo menos dois retalhistas independentes na evidência impede a vali…",
+      "url": "https://www.amazon.es/dp/B0DYF2LVBN"
     }
   ],
   "stage1_usage": {
@@ -21418,7 +21451,8 @@
       1798300897.299349,
       1798300935.217929,
       1798300946.3604727,
-      1798301146.691248
+      1798301146.691248,
+      1798305367.8759708
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21564,8 +21598,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 123,
-        "evaluated": 57,
+        "seen": 124,
+        "evaluated": 58,
         "published": 9,
         "super_published": 4
       }
@@ -21897,7 +21931,7 @@
       "e2_batches": 55,
       "e2_batches_vision": 17,
       "rej_low_disc": 56,
-      "rej_no_sources": 54,
+      "rej_no_sources": 55,
       "rej_dup": 78,
       "rej_local": 14,
       "amz_eu_checked": 12,
