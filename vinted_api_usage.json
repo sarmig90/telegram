@@ -527,32 +527,32 @@
       "apify_cu_start": 0.0,
       "scripts": {
         "vinted_deals": {
-          "runs": 16,
-          "direct_ok": 144,
+          "runs": 17,
+          "direct_ok": 153,
           "direct_fail": 0,
-          "direct_items": 6912,
+          "direct_items": 7344,
           "proxy_ok": 0,
           "proxy_fail": 0,
           "proxy_items": 0,
           "apify_calls": 0,
           "apify_items": 0,
-          "ai_calls": 247,
+          "ai_calls": 265,
           "ai_429": 0
         }
       },
       "providers": {
         "gemini": {
-          "calls": 247,
-          "ok": 220,
+          "calls": 264,
+          "ok": 237,
           "err_429": 0,
           "err_other": 27,
-          "tokens": 2232934,
+          "tokens": 2403604,
           "models": {
             "gemini-3.5-flash-lite": {
-              "calls": 204,
-              "ok": 182,
+              "calls": 221,
+              "ok": 199,
               "err_429": 0,
-              "tokens": 1840211
+              "tokens": 2010881
             },
             "gemini-3.1-flash-lite": {
               "calls": 38,
@@ -583,6 +583,21 @@
               "ok": 1,
               "err_429": 0,
               "tokens": 8767
+            }
+          }
+        },
+        "openrouter": {
+          "calls": 1,
+          "ok": 0,
+          "err_429": 0,
+          "err_other": 1,
+          "tokens": 0,
+          "models": {
+            "openrouter/free": {
+              "calls": 1,
+              "ok": 0,
+              "err_429": 0,
+              "tokens": 0
             }
           }
         }
