@@ -1359,3 +1359,26 @@
 08:15:45 | INFO | [Descontos AINANAS] Sem novas publicações.
 08:15:45 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:15:45 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 08:20:44 WET (#51921004915) =====
+08:20:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:20:44 | INFO | [Dezcontos.pt] Sem novas publicações.
+08:20:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:20:45 | INFO | [PortugalGeek] Sem novas publicações.
+08:20:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:20:45 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184804 (ASIN=B0G1ZCBMC5, modelo=gemini-3.5-flash-lite)...
+08:20:53 | INFO | Pesquisa web [tinysearch] 'Figura de ação Marvel Spidey and His Amazing Friends 7 preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [57 hoje, 10647 mês]
+08:20:55 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (4.56 EUR vs mediana 7.54 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:20:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:20:56 | INFO | [Chollometro] Sem novas publicações.
+08:20:59 | INFO | Pesquisa reviews [tinysearch] 'Hasbro Marvel Spidey and His Amazing Friends Figura review pros cons problemas' -> 10 resultado(s) [58 hoje, 10648 mês]
+08:20:59 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:21:42 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+08:21:42 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+08:21:50 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:21:50 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+08:22:34 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+08:22:34 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+08:22:35 | INFO | Justificação reconciliada em Python (desconto no texto (24%) difere do cabeçalho (40%)): Hasbro Marvel Spidey and His Amazing Friends Figura 7,6 cm…
+08:22:35 | INFO | [Descontos AINANAS] Contradição recuperada na 2.ª auditoria (4 lojas indep., -40%): Hasbro Marvel Spidey and His Amazing Friends Figura 7,6 cm (1 unidade)
+08:22:40 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (13/95 hoje)): Hasbro Marvel Spidey and His Amazing Friends Figura 7,6 cm (1 unidade) (-40% / 2.98 EUR)
