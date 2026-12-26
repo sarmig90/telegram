@@ -1802,3 +1802,35 @@
 09:55:41 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Used 806, Requested 361. Please try again in 10.02s. Need more tokens…
 09:55:41 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 09:55:45 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Botins Geox Hynde para criança (Navy Blue), 1 unidade — Não foi possível calcular desconto real nem preço habitual porque a Etapa 1 não indica preço base e não há histórico de preço Amazon nem média 90 dias; confiança baixa por falta de fontes suficientes para validar o desconto.
+
+===== RUN 2026-12-26 09:56:07 WET (#51931127479) =====
+09:56:07 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:56:08 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291427 (ASIN=B0FX9L8DWW, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:56:11 | INFO | Pesquisa web [tinysearch] 'Calvin Klein SS Standard Logo T-shirt de manga curta para preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [104 hoje, 10694 mês]
+09:56:14 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.07 EUR vs mediana 27.46 EUR, -45%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:56:14 | INFO | [Dezcontos.pt] Ignorado (marca exclusiva Amazon sem sinal forte): bilbiamtengarsada/291428
+09:56:14 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291429 (ASIN=B0GHMV8ML5, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:56:19 | INFO | Pesquisa web [tinysearch] 'Roborock Qrevo S Pro Set Robot aspirador com base multifunções preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [105 hoje, 10695 mês]
+09:56:19 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:56:20 | INFO | Pesquisa web [exa] 'Roborock Qrevo S Pro Set Robot aspirador com base multifunções preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [19/45 hoje, 783 mês]
+09:56:27 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (355.78 EUR vs mediana 589.99 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:56:27 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:56:27 | INFO | [PortugalGeek] Sem novas publicações.
+09:56:28 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:56:28 | INFO | [Descontos AINANAS] Sem novas publicações.
+09:56:28 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:56:28 | INFO | [Chollometro] Sem novas publicações.
+09:56:30 | INFO | Pesquisa reviews [tinysearch] 'Calvin Klein SS Standard Logo T-shirt de manga review pros cons problemas' -> 10 resultado(s) [106 hoje, 10696 mês]
+09:56:33 | INFO | Pesquisa reviews [tinysearch] 'Roborock Qrevo S Pro Set Robot Aspirador (Branco review pros cons problemas' -> 10 resultado(s) [107 hoje, 10697 mês]
+09:56:33 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:57:18 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+09:57:18 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:58:02 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+09:58:02 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:58:05 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:58:05 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+09:58:13 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:58:13 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+09:58:15 | INFO | Justificação reconciliada em Python (desconto no texto (62%) difere do cabeçalho (45%)): Calvin Klein SS Standard Logo T-shirt de manga curta para h…
+09:58:18 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (17/95 hoje)): Calvin Klein SS Standard Logo T-shirt de manga curta para homem, 1 unidade (-45% / 12.39 EUR)
+09:58:18 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Roborock Qrevo S Pro Set Robot Aspirador (Branco), 1 unidade — O preço de 355,78€ está alinhado com a mediana de mercado de 349,99€ e representa um desconto de 40% face ao preço habitual de 589,99€, confirmando uma oportunidade válida. [Bloqueado Python (2.ª auditoria): mediana real 349.99 EUR -> +2%]
