@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290539",
-    "bilbiamtengarsada/290540",
     "bilbiamtengarsada/290541",
     "descontosAinanas/183972",
     "bilbiamtengarsada/290542",
@@ -2005,7 +2003,9 @@
     "chollometro/91140",
     "descontosAinanas/184805",
     "descontosAinanas/184806",
-    "descontosAinanas/184807"
+    "descontosAinanas/184807",
+    "descontosAinanas/184808",
+    "descontosAinanas/184809"
   ],
   "alerted_items": {
     "asin:B0B1VN4MSS": {
@@ -3338,6 +3338,14 @@
     "asin:B0GLR3LC89": {
       "ts": 1798273886,
       "price": 995.18
+    },
+    "asin:B0C14BG43J": {
+      "ts": 1798274756,
+      "price": 10.77
+    },
+    "asin:B083V88KDH": {
+      "ts": 1798274773,
+      "price": 13.11
     }
   },
   "evaluated_fingerprints": [
@@ -8412,6 +8420,46 @@
       "ts": 1798273886.868989,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184806"
+    },
+    {
+      "tokens": [
+        "jogo",
+        "educativo",
+        "letras",
+        "tragik",
+        "30",
+        "cartoes",
+        "palavras",
+        "frente",
+        "verso",
+        "64"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.77,
+      "ts": 1798274756.8583043,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184808"
+    },
+    {
+      "tokens": [
+        "termometro",
+        "infravermelhos",
+        "basics",
+        "laser",
+        "ponto",
+        "unico",
+        "ecra",
+        "lcd",
+        "retroiluminado",
+        "leitura"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 13.11,
+      "ts": 1798274773.3495998,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184809"
     }
   ],
   "pending_verify": {},
@@ -9845,7 +9893,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 61
+      "2026-12-26": 63
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20747,37 +20795,25 @@
         "p": 995.18,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0C14BG43J": [
+      {
+        "ts": 1798274756,
+        "p": 10.77,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B083V88KDH": [
+      {
+        "ts": 1798274773,
+        "p": 13.11,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798245118,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291396",
-      "produto": "Veet Pasta de Açúcar Pasta depilatória aroma flor de baunilha 250 ml",
-      "promo": 6.28,
-      "market": 11.29,
-      "disc": 44,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Preço promocional de 6,28 EUR representa desconto real de 44% face aos 11,29 EUR da ohfeliz.pt, mas confiança é baixa por falta de histórico de preço Amazon ve…",
-      "url": "https://www.amazon.es/dp/B091CDV27F"
-    },
-    {
-      "ts": 1798245705,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291400",
-      "produto": "Abbott PediaSure Pó Sabor Chocolate 400 g",
-      "promo": 10.19,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de fontes independentes válidas para a variante exata (400g); as evidências encontradas referem-se a embalagens de 850g ou packs duplos, im…",
-      "url": "https://link.amazon/B0iJod8"
-    },
     {
       "ts": 1798245705,
       "channel": "Dezcontos.pt",
@@ -20946,13 +20982,41 @@
       "stage": "2.ª auditoria",
       "reason": "A 995.18 € face à mediana de mercado de 1399.60 € em 3 referências validadas (1149.00 € – 1499.99 €), garantindo 29% de desconto real (poupança de 404.42 €).",
       "url": "https://www.amazon.es/dp/B0GLR3LC89"
+    },
+    {
+      "ts": 1798274756,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184808",
+      "produto": "Tragik Jogo educativo de letras com 30 cartões, 64 blocos e bolsa",
+      "promo": 10.77,
+      "market": 16.25,
+      "disc": 34,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 34% face ao preço habitual de referência, mas a ausência de retalhistas independentes comparáveis na evidência impede uma val…",
+      "url": "https://www.amazon.es/dp/B0C14BG43J"
+    },
+    {
+      "ts": 1798274773,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184809",
+      "produto": "Amazon Basics, Termómetro de infravermelhos com laser de ponto único, 1 un.",
+      "promo": 13.11,
+      "market": 16.5,
+      "disc": 21,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 13,11€ é competitivo face a alternativas no mercado (a partir de 16,50€), mas o desconto real ronda os 21%, ficando abaixo do limiar exi…",
+      "url": "https://www.amazon.es/dp/B083V88KDH"
     }
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
       1798273255.9515047,
       1798273863.826731,
-      1798273886.8689337
+      1798273886.8689337,
+      1798274756.858264,
+      1798274773.349526
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21098,8 +21162,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 14,
-        "evaluated": 11,
+        "seen": 16,
+        "evaluated": 13,
         "published": 2
       }
     },
@@ -21426,8 +21490,8 @@
       "e2_rejected": 11,
       "e2_batches": 17,
       "e2_batches_vision": 1,
-      "rej_low_disc": 11,
-      "rej_no_sources": 11,
+      "rej_low_disc": 12,
+      "rej_no_sources": 12,
       "rej_dup": 10,
       "rej_local": 3,
       "amz_eu_checked": 4,
