@@ -5271,3 +5271,29 @@
 23:01:30 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Robot de construção MOJINO 4 em 1 (560 peças) — O produto é uma marca genérica sem presença em retalhistas independentes em Portugal, sendo o preço de mercado baseado apenas em histórico de listagem na Amazon. O desconto real face ao preço habitual de 39,99€ é de apenas 8%, não justificando a classificação de imperdível.
 23:01:31 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 23:01:31 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 23:05:37 WET (#52022351920) =====
+23:05:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:05:37 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291554 (ASIN=B082MWV5CL, modelo=gemini-3.1-flash-lite)...
+23:05:47 | INFO | Pesquisa web [tinysearch] 'Bourjois Little Round Pot Sombra de olhos tom 2 1 preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [466 hoje, 11056 mês]
+23:05:49 | INFO | Justificação reconciliada em Python (desconto no texto (40%) difere do cabeçalho (35%)): Bourjois Little Round Pot Sombra de olhos (2 unidades)
+23:05:49 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.32 EUR vs mediana 11.2 EUR, -35%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:05:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291555 (ASIN=B083YCYM1S, modelo=gemini-3.1-flash-lite)...
+23:05:55 | INFO | Pesquisa web [tinysearch] 'Kipling Firefly Up Mochila pequena convertível em mala a tiracolo preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [467 hoje, 11057 mês]
+23:05:55 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+23:05:55 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+23:05:59 | INFO | Pesquisa web [ddgs] 'Kipling Firefly Up Mochila pequena convertível em mala a tiracolo preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [60 hoje, 1648 mês]
+23:06:06 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Kipling Firefly Up, Mochila pequena convertível em mala a tiracolo (1 unidade) — O preço de 47,31€ representa um desconto real de cerca de 20% face à mediana dos retalhistas nacionais, posicionando-se abaixo do valor habitual de mercado. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+23:06:06 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:06:06 | INFO | [PortugalGeek] Sem novas publicações.
+23:06:06 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:06:06 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:06:07 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:06:07 | INFO | [Chollometro] Sem novas publicações.
+23:06:10 | INFO | Pesquisa reviews [tinysearch] 'Bourjois Little Round Pot Sombra de olhos review pros cons problemas' -> 10 resultado(s) [468 hoje, 11058 mês]
+23:06:10 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:06:10 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:06:10 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:06:10 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+23:06:10 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+23:06:14 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Bourjois Little Round Pot Sombra de olhos tom 2, 1,2 g (pack de 2 unidades) — Preço promocional de 7,32 EUR para 2 unidades representa desconto real de 40% face ao preço mais baixo independente de 12,10 EUR (beautic.es). Cumpre o critério de desconto >= 35% com fontes externas válidas. [Bloqueado Python (2.ª auditoria): mediana real 10.25 EUR -> -29%]
