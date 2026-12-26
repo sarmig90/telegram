@@ -1544,3 +1544,34 @@
 09:16:00 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0D6VXYPTZ): descontosAinanas/184814
 09:16:00 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 09:16:00 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 09:20:45 WET (#51927405370) =====
+09:20:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:20:45 | INFO | [Dezcontos.pt] Sem novas publicações.
+09:20:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:20:45 | INFO | [PortugalGeek] Sem novas publicações.
+09:20:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:20:45 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184815 (ASIN=B0C9MFD1VR, modelo=gemini-3.5-flash-lite)...
+09:20:48 | INFO | Pesquisa web [tinysearch] 'Sapatilhas Geox Spherica EC12 para homem preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [67 hoje, 10657 mês]
+09:20:48 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:20:49 | INFO | Pesquisa web [exa] 'Sapatilhas Geox Spherica EC12 para homem preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [13/45 hoje, 777 mês]
+09:20:52 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (70.34 EUR vs mediana 91.0 EUR, -23%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:20:52 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184816 (ASIN=B0G2N9DLJV, modelo=gemini-3.5-flash-lite)...
+09:20:59 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://gokuraku.es/figuras/coleccion/otras-colecciones/blitzwing-leader-class-transformers-the-movie-studio-series.html -> https://gokuraku.es/figuras/coleccion/otras-colecciones/
+09:20:59 | INFO | Pesquisa web [tinysearch] 'Figura Transformers Studio Series Blitzwing Leader Class de 17 5cm preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [68 hoje, 10658 mês]
+09:21:06 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (43.7 EUR vs mediana 65.06 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:21:07 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:21:07 | INFO | [Chollometro] Sem novas publicações.
+09:21:09 | INFO | Pesquisa reviews [tinysearch] 'Sapatilhas Geox Spherica EC12 para homem (1 par review pros cons problemas' -> 1 resultado(s) [69 hoje, 10659 mês]
+09:21:10 | INFO | Pesquisa reviews [tinysearch] 'Hasbro Transformers Studio Series Blitzwing Leader Class 17,5cm review pros cons problemas' -> 10 resultado(s) [70 hoje, 10660 mês]
+09:21:10 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:21:18 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+09:21:18 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:22:03 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+09:22:03 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:22:09 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:22:09 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+09:22:26 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (23%)): Sapatilhas Geox Spherica EC12 para homem (1 par)
+09:22:26 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Sapatilhas Geox Spherica EC12 para homem (1 par) — A 70.34 € face à mediana de mercado de 91.00 € em 3 referências validadas (86.50 € – 92.62 €), garantindo 23% de desconto real (poupança de 20.66 €).
+09:22:26 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (33%)): Hasbro Transformers Studio Series Blitzwing Leader Class 17…
+09:22:26 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Hasbro Transformers Studio Series Blitzwing Leader Class 17,5cm — A 43.70 € face à mediana de mercado de 65.25 € em 2 referências validadas (64.99 € – 65.52 €), garantindo 33% de desconto real (poupança de 21.55 €).
