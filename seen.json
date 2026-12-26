@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184074",
-    "bilbiamtengarsada/290651",
-    "bilbiamtengarsada/290652",
-    "bilbiamtengarsada/290653",
     "bilbiamtengarsada/290654",
     "descontosAinanas/184075",
     "bilbiamtengarsada/290655",
@@ -2005,7 +2001,11 @@
     "bilbiamtengarsada/291544",
     "bilbiamtengarsada/291545",
     "bilbiamtengarsada/291546",
-    "chollometro/91166"
+    "chollometro/91166",
+    "descontosAinanas/184972",
+    "descontosAinanas/184973",
+    "descontosAinanas/184974",
+    "descontosAinanas/184975"
   ],
   "alerted_items": {
     "asin:B0BGQ8FVJ3": {
@@ -2333,10 +2333,6 @@
     "url:amazon.es/amazonprime": {
       "ts": 1798281349,
       "price": 13.24
-    },
-    "url:chollometro.com/ofertas/3-x-gallina-blanca-caldo-gourmet-de-pescado-con-bogavante-100-natural-1l-cada-unidad-2130821": {
-      "ts": 1798235178,
-      "price": 3.78
     },
     "asin:B0D2RTCZ73": {
       "ts": 1798235460,
@@ -3533,25 +3529,17 @@
     "url:chollometro.com/ofertas/3-cajas-de-regalo-iluminadas-2131878": {
       "ts": 1798321582,
       "price": 11.99
+    },
+    "asin:B0DDL5RXKW": {
+      "ts": 1798321853,
+      "price": 22.15
+    },
+    "asin:B07SZ93PMM": {
+      "ts": 1798321872,
+      "price": 4.79
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "gallina",
-        "blanca",
-        "caldo",
-        "gourmet",
-        "pescado",
-        "bogavante"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 3.78,
-      "ts": 1798235178.6939235,
-      "channel": "Chollometro",
-      "post_id": "chollometro/91132"
-    },
     {
       "tokens": [
         "cafeteira",
@@ -9233,6 +9221,46 @@
       "ts": 1798321582.465088,
       "channel": "Chollometro",
       "post_id": "chollometro/91166"
+    },
+    {
+      "tokens": [
+        "jogo",
+        "tabuleiro",
+        "ravensburger",
+        "minecraft",
+        "junior",
+        "builders",
+        "biomes",
+        "jogadores",
+        "recomendado"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 22.15,
+      "ts": 1798321853.819089,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184972"
+    },
+    {
+      "tokens": [
+        "jogo",
+        "cooperativo",
+        "cartas",
+        "kosmos",
+        "crew",
+        "procura",
+        "9.o",
+        "planeta",
+        "50"
+      ],
+      "codes": [
+        "9.o"
+      ],
+      "strong_codes": [],
+      "price": 4.79,
+      "ts": 1798321872.300068,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184973"
     }
   ],
   "pending_verify": {},
@@ -9341,7 +9369,8 @@
       1798307505.4559605,
       1798308184.7195246,
       1798315567.2369626,
-      1798320691.890123
+      1798320691.890123,
+      1798321875.964128
     ],
     "openrouter:meta/muse-ember-1.1:free": [],
     "nvidia:z-ai/glm-5.3-flash": [],
@@ -9382,6 +9411,11 @@
       "ts": 1798321580,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "groq:qwen/qwen3.8-27b": {
+      "ts": 1798321875,
+      "kind": "tpd",
+      "detail": "Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per day…"
     }
   },
   "alerted_fingerprints": [
@@ -11050,7 +11084,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 444
+      "2026-12-26": 448
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11116,13 +11150,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FPXJ7MGT": [
-      {
-        "ts": 1797928933,
-        "p": 51.83,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0C9V7QN9W": [
       {
         "ts": 1797928968,
@@ -21982,37 +22009,25 @@
         "p": 11.99,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0DDL5RXKW": [
+      {
+        "ts": 1798321853,
+        "p": 22.15,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B07SZ93PMM": [
+      {
+        "ts": 1798321872,
+        "p": 4.79,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798319799,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184963",
-      "produto": "Jack & Jones Calças Original Baggy para homem",
-      "promo": 14.54,
-      "market": 23.92,
-      "disc": 39,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de histórico de preço na Amazon (historico_amazon_na_evidencia: false) e apenas 1 retalhista independente claro (About You) para o modelo e…",
-      "url": "https://www.amazon.es/dp/B0FWKXGD5R"
-    },
-    {
-      "ts": 1798320102,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291539",
-      "produto": "Marcilla Café moído natural Gran Aroma 500 g x 3",
-      "promo": 20.21,
-      "market": 30.03,
-      "disc": 33,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 20,21€ para o pack de 3 unidades representa um desconto de 25% face à mediana dos preços de mercado (26,85€), não atingindo o patamar de…",
-      "url": "https://www.amazon.es/dp/B07QJCSH82"
-    },
     {
       "ts": 1798320124,
       "channel": "Dezcontos.pt",
@@ -22181,6 +22196,32 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de fontes independentes suficientes (apenas 1 retalhista válido encontrado, exigem-se >= 2) e ausência de histórico de preço verificado par…",
       "url": "https://www.chollometro.com/ofertas/3-cajas-de-regalo-iluminadas-2131878?utm_source=telegram&utm_medium=social&utm_content=chollometro"
+    },
+    {
+      "ts": 1798321872,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184973",
+      "produto": "Kosmos, Jogo de cartas The Crew: À Procura do 9.º Planeta (1 unidade)",
+      "promo": 4.79,
+      "market": 16.99,
+      "disc": 72,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 4,79€ representa um desconto superior a 70% face ao valor de mercado praticado em lojas especializadas em Portugal, tornando-se uma opor…",
+      "url": "https://www.amazon.es/dp/B07SZ93PMM"
+    },
+    {
+      "ts": 1798321880,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184972",
+      "produto": "Ravensburger Minecraft Junior Builders & Biomes (1 unidade)",
+      "promo": 22.15,
+      "market": 31.25,
+      "disc": 29,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Preço promocional de 22,15 EUR fica 29% abaixo da mediana de retalhistas independentes (31,25 EUR), sem depender do PVPR riscado do post. [Bloqueado Python (2.…",
+      "url": "https://www.amazon.es/dp/B0DDL5RXKW"
     }
   ],
   "stage1_usage": {
@@ -22413,14 +22454,16 @@
     ],
     "gemini-3.1-flash-lite": [
       1798306379.363603,
-      1798321582.4650452
+      1798321582.4650452,
+      1798321853.819042,
+      1798321872.3000212
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798321564,
+      "ts": 1798321861,
       "reason": "erro 432"
     }
   },
@@ -22558,8 +22601,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 177,
-        "evaluated": 96,
+        "seen": 181,
+        "evaluated": 98,
         "published": 14,
         "super_published": 5
       }
@@ -22884,20 +22927,20 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 147,
-      "e2_audited": 147,
+      "e1_candidates": 148,
+      "e2_audited": 148,
       "e2_approved": 72,
-      "e2_rejected": 75,
-      "e2_batches": 90,
+      "e2_rejected": 76,
+      "e2_batches": 91,
       "e2_batches_vision": 17,
       "rej_low_disc": 90,
-      "rej_no_sources": 97,
-      "rej_dup": 96,
+      "rej_no_sources": 99,
+      "rej_dup": 98,
       "rej_local": 20,
       "amz_eu_checked": 26,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
-          "429": 11
+          "429": 12
         },
         "gemini-4-hydrogen": {
           "429": 1,
@@ -22918,8 +22961,8 @@
           "to": 1
         },
         "gemini-3.5-flash-lite": {
-          "5xx": 1,
-          "429": 1
+          "429": 1,
+          "5xx": 1
         }
       }
     }
