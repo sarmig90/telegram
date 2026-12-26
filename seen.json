@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306631",
     "portugalgeek/306632",
     "descontosAinanas/184014",
     "descontosAinanas/184015",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184876",
     "descontosAinanas/184877",
     "descontosAinanas/184878",
-    "descontosAinanas/184879"
+    "descontosAinanas/184879",
+    "descontosAinanas/184880"
   ],
   "alerted_items": {
     "asin:B0HC48G2VC": {
@@ -2290,10 +2290,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0B1MNCZNS": {
-      "ts": 1798201260,
-      "price": 19.91
-    },
     "asin:B096FQL3J4": {
       "ts": 1798201870,
       "price": 20.32
@@ -3437,28 +3433,13 @@
     "asin:B0D6G7PLZP": {
       "ts": 1798287097,
       "price": 27.53
+    },
+    "asin:B0CJ5TQDRQ": {
+      "ts": 1798287941,
+      "price": 28.45
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "persiana",
-        "teto",
-        "woltu",
-        "opaca",
-        "ventosas",
-        "melhoradas",
-        "instalacao",
-        "perfuracao",
-        "bloqueia"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 19.91,
-      "ts": 1798201260.5178983,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184677"
-    },
     {
       "tokens": [
         "emme",
@@ -8949,6 +8930,26 @@
       "ts": 1798287097.6554377,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184877"
+    },
+    {
+      "tokens": [
+        "pack",
+        "pecas",
+        "vinho",
+        "zoyidoux",
+        "saca-rolhas",
+        "eletrico",
+        "recarregavel",
+        "arejador",
+        "corta-capsulas",
+        "rolha"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 28.45,
+      "ts": 1798287941.8078072,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184880"
     }
   ],
   "pending_verify": {},
@@ -10503,7 +10504,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 209
+      "2026-12-26": 210
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21407,24 +21408,18 @@
         "p": 16.01,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0CJ5TQDRQ": [
+      {
+        "ts": 1798287941,
+        "p": 28.45,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798284956,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291455",
-      "produto": "Lindt LINDOR Caixa de Coração de Chocolate de Leite 200 g (Pack de 3 unidades)",
-      "promo": 23.42,
-      "market": 35.13,
-      "disc": 33,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto de 33% face ao preço riscado indicado na imagem, não existem pelo menos dois preços em retalhistas independentes na evidência para validar o…",
-      "url": "https://www.amazon.es/dp/B0CQTM5G4R"
-    },
     {
       "ts": 1798284978,
       "channel": "Dezcontos.pt",
@@ -21606,6 +21601,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um desconto de 25% face ao preço anterior na Amazon, mas não existem retalhistas independentes suficientes na evidência para validar o preço…",
       "url": "https://www.amazon.es/dp/B0DQHCRW1G"
+    },
+    {
+      "ts": 1798287941,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184880",
+      "produto": "ZOYIDOUX Pack de 5 peças para vinho com saca-rolhas elétrico",
+      "promo": 28.45,
+      "market": 34.9,
+      "disc": 18,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O desconto real face ao mercado português situa-se nos 18%, ficando abaixo do limiar necessário para ser considerado imperdível.",
+      "url": "https://www.amazon.es/dp/B0CJ5TQDRQ"
     }
   ],
   "stage1_usage": {
@@ -21699,7 +21707,8 @@
       1798286145.1678307,
       1798286477.5995653,
       1798286494.0271983,
-      1798287097.6553879
+      1798287097.6553879,
+      1798287941.8077652
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21845,8 +21854,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 86,
-        "evaluated": 43,
+        "seen": 87,
+        "evaluated": 44,
         "published": 7,
         "super_published": 3
       }
@@ -22178,7 +22187,7 @@
       "e2_batches": 46,
       "e2_batches_vision": 16,
       "rej_low_disc": 47,
-      "rej_no_sources": 37,
+      "rej_no_sources": 38,
       "rej_dup": 56,
       "rej_local": 8,
       "amz_eu_checked": 9,
