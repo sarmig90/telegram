@@ -1486,3 +1486,31 @@
 08:55:45 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Casaco de malha de Natal com fecho para mulher, 1 unidade — O desconto real face à mediana dos retalhistas independentes é de apenas 6%, ficando muito abaixo dos 35% exigidos para tornar a oferta imperdível. [Bloqueado Python: mediana real 23.54 EUR -> -1%]
 08:55:45 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:55:45 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 09:01:12 WET (#51925259575) =====
+09:01:12 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:01:12 | INFO | [Dezcontos.pt] Sem novas publicações.
+09:01:12 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:01:12 | INFO | [PortugalGeek] Sem novas publicações.
+09:01:12 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:01:13 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184813 (ASIN=B086WZ8BP9, modelo=gemini-3.5-flash-lite)...
+09:01:37 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+09:01:37 | INFO | Pesquisa web [tinysearch] 'Lâmpada de luz diurna Beurer TL 45 compacta com 10 preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [65 hoje, 10655 mês]
+09:01:37 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:01:37 | INFO | Pesquisa web [exa] 'Lâmpada de luz diurna Beurer TL 45 compacta com 10 preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [12/45 hoje, 776 mês]
+09:01:48 | INFO | Justificação reconciliada em Python (desconto no texto (37%) difere do cabeçalho (33%)): Beurer Lâmpada de luz diurna TL 45 compacta
+09:01:48 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (69.11 EUR vs mediana 103.22 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:01:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:01:48 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91141
+09:01:50 | INFO | Pesquisa reviews [tinysearch] 'Beurer Lâmpada de luz diurna TL 45 compacta review pros cons problemas' -> 10 resultado(s) [66 hoje, 10656 mês]
+09:01:50 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:01:54 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+09:01:54 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:02:39 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+09:02:39 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:02:59 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:02:59 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+09:03:01 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:03:01 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+09:03:02 | INFO | Justificação reconciliada em Python (desconto no texto (25%) difere do cabeçalho (33%)): Beurer Lâmpada de luz diurna TL 45 compacta (1 unidade)
+09:03:02 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Beurer Lâmpada de luz diurna TL 45 compacta (1 unidade) — A 69.11 € face à mediana de mercado de 103.22 € em 4 referências validadas (91.95 € – 114.75 €), garantindo 33% de desconto real (poupança de 34.11 €).
