@@ -3166,3 +3166,25 @@
 15:01:08 | INFO | [Descontos AINANAS] Sem novas publicações.
 15:01:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 15:01:09 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 15:05:37 WET (#51965488191) =====
+15:05:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:05:37 | INFO | [Dezcontos.pt] Sem novas publicações.
+15:05:37 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:05:37 | INFO | [PortugalGeek] Sem novas publicações.
+15:05:37 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+15:05:37 | INFO | [Descontos AINANAS] Sem novas publicações.
+15:05:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:05:38 | INFO | [Chollometro] A avaliar chollometro/91152 (ASIN=B08WCV89ZV, modelo=gemini-3.5-flash-lite)...
+15:05:44 | INFO | Pesquisa web [tinysearch] 'Funko Pop Harry Potter con la Piedra Filosofal No 132 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [249 hoje, 10839 mês]
+15:05:47 | INFO | Justificação reconciliada em Python (desconto no texto (37%) difere do cabeçalho (41%)): Funko Pop! Harry Potter con la Piedra Filosofal Nº 132 (Edi…
+15:05:47 | INFO | [Chollometro] Candidato aprovado no crivo Python (9.99 EUR vs mediana 16.93 EUR, -41%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:05:49 | INFO | Pesquisa reviews [tinysearch] 'Funko Pop! Harry Potter con la Piedra Filosofal review pros cons problemas' -> 10 resultado(s) [250 hoje, 10840 mês]
+15:05:49 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+15:06:33 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+15:06:33 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+15:07:17 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+15:07:17 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:07:17 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+15:07:18 | INFO | Justificação reconciliada em Python (desconto no texto (23%) difere do cabeçalho (26%)): Funko Pop! Harry Potter con la Piedra Filosofal Nº 132 (1 u…
+15:07:18 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (alta): Funko Pop! Harry Potter con la Piedra Filosofal Nº 132 (1 un.) — A 9.99 € face à mediana de mercado de 13.56 € em 5 referências validadas (9.60 € – 17.95 €), garantindo 26% de desconto real (poupança de 3.57 €).
