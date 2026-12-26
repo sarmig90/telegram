@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306632",
     "descontosAinanas/184014",
     "descontosAinanas/184015",
     "descontosAinanas/184016",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184877",
     "descontosAinanas/184878",
     "descontosAinanas/184879",
-    "descontosAinanas/184880"
+    "descontosAinanas/184880",
+    "descontosAinanas/184881"
   ],
   "alerted_items": {
     "asin:B0HC48G2VC": {
@@ -3429,6 +3429,10 @@
     "asin:B0CJ5TQDRQ": {
       "ts": 1798287941,
       "price": 28.45
+    },
+    "asin:B09JNL6NH7": {
+      "ts": 1798288893,
+      "price": 30.47
     }
   },
   "evaluated_fingerprints": [
@@ -8898,6 +8902,21 @@
       "ts": 1798287941.8078072,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184880"
+    },
+    {
+      "tokens": [
+        "camisola",
+        "under",
+        "armour",
+        "fleece",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 30.47,
+      "ts": 1798288893.778763,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184881"
     }
   ],
   "pending_verify": {},
@@ -10452,7 +10471,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 210
+      "2026-12-26": 211
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21356,24 +21375,18 @@
         "p": 28.45,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09JNL6NH7": [
+      {
+        "ts": 1798288893,
+        "p": 30.47,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798284978,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291457",
-      "produto": "Desigual Mala a tiracolo Half Logo Venecia 4.0",
-      "promo": 60.55,
-      "market": 59.95,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional na Amazon (60,55 €) é superior ao valor praticado no retalho nacional (59,95 €), não configurando qualquer desconto real.",
-      "url": "https://www.amazon.es/dp/B0FGY6KRR6"
-    },
     {
       "ts": 1798285002,
       "channel": "Descontos AINANAS",
@@ -21555,6 +21568,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O desconto real face ao mercado português situa-se nos 18%, ficando abaixo do limiar necessário para ser considerado imperdível.",
       "url": "https://www.amazon.es/dp/B0CJ5TQDRQ"
+    },
+    {
+      "ts": 1798288893,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184881",
+      "produto": "Camisola Under Armour Armour Fleece para homem",
+      "promo": 30.47,
+      "market": 45.0,
+      "disc": 32,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto real de 32% face ao preço de mercado encontrado, ficando abaixo do limiar de 35% necessário para o estatuto de imperdível sem hi…",
+      "url": "https://www.amazon.es/dp/B09JNL6NH7"
     }
   ],
   "stage1_usage": {
@@ -21649,7 +21675,8 @@
       1798286477.5995653,
       1798286494.0271983,
       1798287097.6553879,
-      1798287941.8077652
+      1798287941.8077652,
+      1798288893.7787201
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21657,7 +21684,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798287062,
+      "ts": 1798288873,
       "reason": "erro 432"
     }
   },
@@ -21795,8 +21822,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 87,
-        "evaluated": 44,
+        "seen": 88,
+        "evaluated": 45,
         "published": 7,
         "super_published": 3
       }
@@ -22128,7 +22155,7 @@
       "e2_batches": 46,
       "e2_batches_vision": 16,
       "rej_low_disc": 47,
-      "rej_no_sources": 38,
+      "rej_no_sources": 39,
       "rej_dup": 56,
       "rej_local": 8,
       "amz_eu_checked": 9,
