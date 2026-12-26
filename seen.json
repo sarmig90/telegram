@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183967",
-    "descontosAinanas/183968",
     "bilbiamtengarsada/290535",
     "descontosAinanas/183969",
     "chollometro/91004",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184799",
     "chollometro/91136",
     "descontosAinanas/184800",
-    "chollometro/91137"
+    "chollometro/91137",
+    "descontosAinanas/184801",
+    "chollometro/91138"
   ],
   "alerted_items": {
     "asin:B0G36K65D2": {
@@ -2281,10 +2281,6 @@
     "asin:B0FTNT5N3S": {
       "ts": 1798193152,
       "price": 32.94
-    },
-    "asin:B0F1XKH8LF": {
-      "ts": 1798184455,
-      "price": 52.81
     },
     "asin:B0G36K65D2": {
       "ts": 1798185357,
@@ -3346,30 +3342,13 @@
     "asin:B09GRZF6VP": {
       "ts": 1798268985,
       "price": 12.96
+    },
+    "asin:B0F9L147VK": {
+      "ts": 1798271157,
+      "price": 20.92
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "sapatilhas",
-        "padel",
-        "adidas",
-        "courtquick",
-        "homem",
-        "amortecimento",
-        "cloudfoam",
-        "entressola",
-        "bounce",
-        "ajuste",
-        "classico"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 52.81,
-      "ts": 1798184455.7552612,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184597"
-    },
     {
       "tokens": [
         "jogo",
@@ -8500,6 +8479,27 @@
       "ts": 1798268985.346361,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184800"
+    },
+    {
+      "tokens": [
+        "kit",
+        "tatuagens",
+        "temporarias",
+        "clementoni",
+        "crazy",
+        "chic",
+        "my",
+        "tattoo",
+        "lab",
+        "caneta",
+        "pontas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 20.92,
+      "ts": 1798271157.6092453,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184801"
     }
   ],
   "pending_verify": {},
@@ -9983,7 +9983,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 52
+      "2026-12-26": 53
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20885,24 +20885,18 @@
         "p": 81.29,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0F9L147VK": [
+      {
+        "ts": 1798271157,
+        "p": 20.92,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798243868,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291388",
-      "produto": "Fisher-Price Puppy Perfection | Tapete de atividades gigante para bebé, 91 x 107 cm (1 un…",
-      "promo": 13.63,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de evidência de preço de mercado para o modelo específico 'Puppy Perfection' (91x107 cm). As fontes encontradas referem variantes diferente…",
-      "url": "https://www.amazon.es/dp/B0D7PV5KNZ"
-    },
     {
       "ts": 1798244159,
       "channel": "Dezcontos.pt",
@@ -21084,6 +21078,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional de 12,96€ é inferior à mediana de mercado calculada (15,735€), mas a evidência de retalhistas independentes é limitada a duas lojas com pre…",
       "url": "https://www.amazon.es/dp/B09GRZF6VP"
+    },
+    {
+      "ts": 1798271157,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184801",
+      "produto": "Clementoni Crazy Chic My Tattoo Lab (1 unidade)",
+      "promo": 20.92,
+      "market": 24.49,
+      "disc": 15,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 20,92€ fica ligeiramente abaixo da mediana de mercado (24,49€), mas o desconto real de 15% é insuficiente para classificar o artigo como…",
+      "url": "https://www.amazon.es/dp/B0F9L147VK"
     }
   ],
   "stage1_usage": {
@@ -21348,7 +21355,8 @@
       1798251653.0619805,
       1798266957.0159376,
       1798266970.9765139,
-      1798268985.346321
+      1798268985.346321,
+      1798271157.6092074
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21494,8 +21502,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 7,
-        "evaluated": 5
+        "seen": 8,
+        "evaluated": 6
       }
     },
     "chollometro": {
@@ -21555,7 +21563,7 @@
         "published": 1
       },
       "2026-12-26": {
-        "seen": 2
+        "seen": 3
       }
     },
     "portugalgeek": {
@@ -21820,10 +21828,10 @@
       "e2_approved": 11,
       "e2_rejected": 10,
       "e2_batches": 14,
-      "rej_low_disc": 9,
+      "rej_low_disc": 10,
       "rej_no_sources": 9,
       "rej_dup": 8,
-      "rej_local": 1,
+      "rej_local": 2,
       "amz_eu_checked": 4,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
