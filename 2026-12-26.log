@@ -2706,3 +2706,35 @@
 12:45:44 | INFO | [Descontos AINANAS] Sem novas publicações.
 12:45:44 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:45:44 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 12:50:45 WET (#51950187412) =====
+12:50:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:50:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291469 (ASIN=B0CS2487SV, modelo=gemini-3.5-flash-lite)...
+12:50:49 | INFO | Pesquisa web [tinysearch] 'MGA's Miniverse Make It Mini O Senhor dos Anéis Miniaturas preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [212 hoje, 10802 mês]
+12:50:49 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+12:50:49 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+12:50:58 | WARNING | Erro na pesquisa ddgs (MGA's Miniverse Make It Mini O Senhor dos Anéis Miniaturas preço Portugal Espanha): error sending request for url (https://www.mojeek.com/search?q=MGA%27s+Miniverse+Make+It+Mini+O+Senhor+dos+An%C3%A9is+Miniaturas+pre%C3%A7o+Portugal+Espanha) > operation timed out
+12:51:01 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0CS2487SV camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [213 hoje, 10803 mês]
+12:51:10 | INFO | Pesquisa histórico Amazon [ddgs] 'B0CS2487SV camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [11 hoje, 1599 mês]
+12:51:14 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): MGA's Miniverse Make It Mini O Senhor dos Anéis | Embalagem surpresa — Apesar de o desconto aparente face à referência visível ser de 41%, a oferta carece de validação por retalhistas independentes na evidência e não existe histórico de preço verificado, pelo que a confiança é baixa.
+12:51:14 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291470 (ASIN=B0F8KXGZRV, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:51:20 | INFO | Pesquisa web [tinysearch] 'L'Oréal Paris Panorama Máscara de pestanas volumizadora cor borgonha preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [214 hoje, 10804 mês]
+12:51:29 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.09 EUR vs mediana 15.99 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:51:29 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:51:29 | INFO | [PortugalGeek] Sem novas publicações.
+12:51:30 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:51:30 | INFO | [Descontos AINANAS] Sem novas publicações.
+12:51:30 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:51:30 | INFO | [Chollometro] Sem novas publicações.
+12:51:33 | INFO | Pesquisa reviews [tinysearch] 'L'Oréal Paris Panorama Million Lashes | Máscara de review pros cons problemas' -> 10 resultado(s) [215 hoje, 10805 mês]
+12:51:33 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:51:33 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+12:52:17 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+12:52:17 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:53:02 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+12:53:02 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+12:53:02 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+12:53:02 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1079. The request's expected output tokens exceed the enforc…
+12:53:02 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+12:53:06 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (2 lojas indep., -43%): L'Oréal Paris Panorama Million Lashes máscara de pestanas volumizadora borgonha 9,9 ml
+12:53:09 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (7/200 hoje)): L'Oréal Paris Panorama Million Lashes máscara de pestanas volumizadora borgonha 9,9 ml (-43% / 6.9 EUR)
