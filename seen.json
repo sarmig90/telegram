@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290657",
     "bilbiamtengarsada/290658",
     "bilbiamtengarsada/290659",
     "bilbiamtengarsada/290660",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291547",
     "bilbiamtengarsada/291548",
     "bilbiamtengarsada/291549",
-    "descontosAinanas/184976"
+    "descontosAinanas/184976",
+    "bilbiamtengarsada/291550"
   ],
   "alerted_items": {
     "asin:B0BGQ8FVJ3": {
@@ -3543,6 +3543,10 @@
     "asin:B0BSNX9TBP": {
       "ts": 1798322157,
       "price": 81.32
+    },
+    "asin:B0BWFL2BPZ": {
+      "ts": 1798322496,
+      "price": 13.51
     }
   },
   "evaluated_fingerprints": [
@@ -9257,6 +9261,27 @@
       "ts": 1798322157.671918,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291549"
+    },
+    {
+      "tokens": [
+        "gillette",
+        "classic",
+        "gel",
+        "barbear",
+        "pele",
+        "sensivel",
+        "pack",
+        "200",
+        "ml"
+      ],
+      "codes": [
+        "200"
+      ],
+      "strong_codes": [],
+      "price": 13.51,
+      "ts": 1798322496.7195659,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291550"
     }
   ],
   "pending_verify": {},
@@ -9367,7 +9392,8 @@
       1798315567.2369626,
       1798320691.890123,
       1798321875.964128,
-      1798322161.674888
+      1798322161.674888,
+      1798322500.4952993
     ],
     "openrouter:meta/muse-ember-1.1:free": [],
     "nvidia:z-ai/glm-5.3-flash": [],
@@ -11104,7 +11130,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 450
+      "2026-12-26": 452
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11170,13 +11196,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B079NQMNFC": [
-      {
-        "ts": 1797929248,
-        "p": 30.39,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B01NAET89S": [
       {
         "ts": 1797929453,
@@ -22036,24 +22055,18 @@
         "p": 81.32,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0BWFL2BPZ": [
+      {
+        "ts": 1798322496,
+        "p": 13.51,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798320124,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291540",
-      "produto": "Nike Run Defy | Sapatilhas de corrida em estrada para homem",
-      "promo": 45.72,
-      "market": 59.99,
-      "disc": 24,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 45,72€ na Amazon apresenta um desconto real de 24% face ao valor habitual de mercado de 59,99€ praticado em Portugal, não atingindo o pa…",
-      "url": "https://www.amazon.es/dp/B0GPRN62TC"
-    },
     {
       "ts": 1798320143,
       "channel": "Descontos AINANAS",
@@ -22235,6 +22248,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço promocional de 22,15 EUR fica 29% abaixo da mediana de retalhistas independentes (31,25 EUR), sem depender do PVPR riscado do post. [Bloqueado Python (2.…",
       "url": "https://www.amazon.es/dp/B0DDL5RXKW"
+    },
+    {
+      "ts": 1798322504,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291550",
+      "produto": "Gillette Classic Gel de barbear para pele sensível, pack 6 x 200 ml",
+      "promo": 13.51,
+      "market": 18.45,
+      "disc": 27,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "Preço promocional de 13,51 EUR face a mediana de mercado de 18,45 EUR (6 x 200 ml), desconto real de 27% e abaixo do teto de 20,06 EUR da média 90 dias. [Bloqu…",
+      "url": "https://www.amazon.es/dp/B0BWFL2BPZ"
     }
   ],
   "stage1_usage": {
@@ -22470,7 +22496,8 @@
       1798321582.4650452,
       1798321853.819042,
       1798321872.3000212,
-      1798322157.6718812
+      1798322157.6718812,
+      1798322496.7195256
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -22548,8 +22575,8 @@
         "super_published": 24
       },
       "2026-12-26": {
-        "seen": 170,
-        "evaluated": 152,
+        "seen": 171,
+        "evaluated": 153,
         "published": 56,
         "super_published": 24
       }
@@ -22941,13 +22968,13 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 149,
-      "e2_audited": 149,
+      "e1_candidates": 150,
+      "e2_audited": 150,
       "e2_approved": 73,
-      "e2_rejected": 76,
-      "e2_batches": 92,
+      "e2_rejected": 77,
+      "e2_batches": 93,
       "e2_batches_vision": 17,
-      "rej_low_disc": 90,
+      "rej_low_disc": 91,
       "rej_no_sources": 99,
       "rej_dup": 101,
       "rej_local": 20,
