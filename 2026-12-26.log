@@ -4849,3 +4849,43 @@
 21:23:13 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 21:23:13 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 21:23:15 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Columbia Casaco impermeável Hikebound II Homem — O preço promocional de 56,88 € representa um desconto real de 25% face à mediana de mercado de 76,27 € (baseada em 3 registos independentes). Embora o desconto não atinja os 35% ideais, o preço está abaixo do mínimo encontrado em retalhistas independentes (66,49 €), validando a oportunidade. [Bloqueado Python (2.ª auditoria): mediana real 66.49 EUR -> -14%]
+
+===== RUN 2026-12-26 21:25:35 WET (#52010906758) =====
+21:25:35 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:25:36 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291541 (ASIN=B07PNBWSHQ, modelo=gemini-3.5-flash-lite)...
+21:25:50 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [214/900 hoje, 5043 mês]
+21:25:50 | INFO | Pesquisa web [tinysearch] 'Pyramid International Super Mario Autocolante do Reino dos Cogumelos para preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [426 hoje, 11016 mês]
+21:25:52 | INFO | Justificação reconciliada em Python (desconto no texto (53%) difere do cabeçalho (36%)): Pyramid International Super Mario Autocolante do Reino dos…
+21:25:52 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.05 EUR vs mediana 9.5 EUR, -36%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:25:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291542 (ASIN=B002KLSSJC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+21:25:56 | INFO | Pesquisa web [tinysearch] 'Schmidt 51231 Jogo para PC para um jogador preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [427 hoje, 11017 mês]
+21:25:56 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:25:56 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:26:00 | INFO | Pesquisa web [ddgs] 'Schmidt 51231 Jogo para PC para um jogador preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [48 hoje, 1636 mês]
+21:26:07 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (3.96 EUR vs mediana 6.29 EUR, -37%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:26:08 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:26:08 | INFO | [PortugalGeek] Sem novas publicações.
+21:26:08 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:26:08 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184968 (ASIN=B0G95XZGYQ, modelo=gemini-3.5-flash-lite)...
+21:26:11 | INFO | Pesquisa web [tinysearch] 'Sweatshirt JACK JONES Relaxed Fit para homem preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [428 hoje, 11018 mês]
+21:26:18 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Sweatshirt JACK & JONES Relaxed Fit para homem — Apesar de o preço promocional ser competitivo face aos retalhistas encontrados, existe apenas uma fonte externa validada na evidência, impedindo uma validação de confiança alta e o estatuto de imperdível.
+21:26:18 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184969 (ASIN=B07RN3K7TH, modelo=gemini-3.5-flash-lite)...
+21:26:28 | INFO | TinyFetch: 1/2 URL(s) lidos -> 0 preço(s) extraído(s) [215/900 hoje, 5044 mês]
+21:26:28 | INFO | Pesquisa web [tinysearch] 'Massajador de percussão Snailax sem fios recarregável e com calor preço Portugal Espanha' -> 4 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [429 hoje, 11019 mês]
+21:26:31 | INFO | Pesquisa web [ddgs] 'Massajador de percussão Snailax sem fios recarregável e com calor preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [49 hoje, 1637 mês]
+21:26:34 | INFO | Pesquisa web [ddgs] 'Massajador de percussão Snailax sem preço' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [50 hoje, 1638 mês]
+21:26:37 | INFO | Pesquisa histórico Amazon [tinysearch] 'B07RN3K7TH camelcamelcamel keepa savemoney historico precio amazon.es' -> 3 resultados (0 histórico, 0 retalhistas) [430 hoje, 11020 mês]
+21:26:40 | INFO | Pesquisa histórico Amazon [ddgs] 'B07RN3K7TH camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [51 hoje, 1639 mês]
+21:26:47 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Snailax Massajador de percussão sem fios com calor e 4 cabeças (1 unidade) — A oferta apresenta um desconto aparente de 26% face ao preço anterior na Amazon, mas a ausência de pelo menos duas fontes externas independentes válidas impede uma validação de confiança alta.
+21:26:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:26:48 | INFO | [Chollometro] Sem novas publicações.
+21:26:50 | INFO | Pesquisa reviews [tinysearch] 'Pyramid International Super Mario Autocolante do Reino dos review pros cons problemas' -> 10 resultado(s) [431 hoje, 11021 mês]
+21:26:52 | INFO | Pesquisa reviews [tinysearch] 'Schmidt Spiele Solitaire Jogo de Mesa em Caixa review pros cons problemas' -> 10 resultado(s) [432 hoje, 11022 mês]
+21:26:52 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:26:52 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:26:52 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:26:52 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:26:52 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+21:26:54 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Pyramid International Super Mario Autocolante do Reino dos Cogumelos (Pack 5 folhas / 39 autocolantes) — O preço promocional de 6,05 EUR é superior ao preço encontrado em retalhista independente (4,99 EUR), pelo que não existe desconto real face ao mercado. A referência de 12,79 EUR é provavelmente PVPR inflacionado ou de uma variante diferente.
+21:26:54 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (37%)): Schmidt Spiele Solitaire Jogo de Mesa em Caixa de Metal (51…
+21:26:56 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (61/95 hoje)): Schmidt Spiele Solitaire Jogo de Mesa em Caixa de Metal (51231) (-37% / 2.33 EUR)
