@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290666",
     "chollometro/91023",
     "descontosAinanas/184079",
     "bilbiamtengarsada/290667",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184980",
     "chollometro/91168",
     "descontosAinanas/184981",
-    "chollometro/91169"
+    "chollometro/91169",
+    "descontosAinanas/184982"
   ],
   "alerted_items": {
     "asin:B0BGPK7SHL": {
@@ -3542,6 +3542,10 @@
     "asin:B0874W71L9": {
       "ts": 1798324274,
       "price": 18.27
+    },
+    "asin:B0DBXZ7FZQ": {
+      "ts": 1798326090,
+      "price": 36.69
     }
   },
   "evaluated_fingerprints": [
@@ -9208,6 +9212,26 @@
       "ts": 1798324274.4243228,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184980"
+    },
+    {
+      "tokens": [
+        "robot",
+        "construcao",
+        "mojino",
+        "560",
+        "pecas",
+        "controlo",
+        "remoto",
+        "aplicacao"
+      ],
+      "codes": [
+        "560"
+      ],
+      "strong_codes": [],
+      "price": 36.69,
+      "ts": 1798326090.9158392,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184982"
     }
   ],
   "pending_verify": {},
@@ -11060,7 +11084,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 463
+      "2026-12-26": 465
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11096,7 +11120,7 @@
       "2026-12-23": 80,
       "2026-12-24": 55,
       "2026-12-25": 72,
-      "2026-12-26": 58
+      "2026-12-26": 59
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -21985,24 +22009,18 @@
         "p": 18.27,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DBXZ7FZQ": [
+      {
+        "ts": 1798326090,
+        "p": 36.69,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798320195,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291538",
-      "produto": "Columbia Casaco impermeável Hikebound II Homem",
-      "promo": 56.88,
-      "market": 66.49,
-      "disc": 14,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 56,88 € representa um desconto real de 25% face à mediana de mercado de 76,27 € (baseada em 3 registos independentes). Embora o desconto…",
-      "url": "https://www.amazon.es/dp/B0FC7V761X"
-    },
     {
       "ts": 1798320378,
       "channel": "Descontos AINANAS",
@@ -22184,6 +22202,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "Não existem retalhistas independentes ou histórico de preços verificável na evidência fornecida para validar o desconto anunciado. A marca VACTechPro não possu…",
       "url": "https://www.amazon.es/dp/B0HCBNJGXR"
+    },
+    {
+      "ts": 1798326090,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184982",
+      "produto": "Robot de construção MOJINO 4 em 1 (560 peças)",
+      "promo": 36.69,
+      "market": 39.99,
+      "disc": 8,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O produto é uma marca genérica sem presença em retalhistas independentes em Portugal, sendo o preço de mercado baseado apenas em histórico de listagem na Amazo…",
+      "url": "https://www.amazon.es/dp/B0DBXZ7FZQ"
     }
   ],
   "stage1_usage": {
@@ -22426,14 +22457,15 @@
       1798323365.319401,
       1798323378.4129758,
       1798323699.0078351,
-      1798324274.4242854
+      1798324274.4242854,
+      1798326090.9157958
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798323685,
+      "ts": 1798326080,
       "reason": "erro 432"
     }
   },
@@ -22571,8 +22603,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 187,
-        "evaluated": 102,
+        "seen": 188,
+        "evaluated": 103,
         "published": 16,
         "super_published": 6
       }
@@ -22904,7 +22936,7 @@
       "e2_batches": 95,
       "e2_batches_vision": 17,
       "rej_low_disc": 93,
-      "rej_no_sources": 101,
+      "rej_no_sources": 102,
       "rej_dup": 104,
       "rej_local": 22,
       "amz_eu_checked": 28,
