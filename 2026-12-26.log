@@ -2738,3 +2738,47 @@
 12:53:02 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 12:53:06 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (2 lojas indep., -43%): L'Oréal Paris Panorama Million Lashes máscara de pestanas volumizadora borgonha 9,9 ml
 12:53:09 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (7/200 hoje)): L'Oréal Paris Panorama Million Lashes máscara de pestanas volumizadora borgonha 9,9 ml (-43% / 6.9 EUR)
+
+===== RUN 2026-12-26 12:55:45 WET (#51950713125) =====
+12:55:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:55:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291471 (ASIN=B0B68Y8PLD, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:55:50 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [82/900 hoje, 4911 mês]
+12:55:50 | INFO | Pesquisa web [tinysearch] 'Nescafé Dolce Gusto Café com Leite Descafeinado 90 cápsulas x preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [216 hoje, 10806 mês]
+12:55:53 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (33.96 EUR vs mediana 60.32 EUR, -44%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:55:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291472 (ASIN=B0FDH1WBJK, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:55:58 | INFO | Pesquisa web [tinysearch] 'Masters of the Universe Castelo de Grayskull Vintage Castelo de preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [217 hoje, 10807 mês]
+12:56:17 | INFO | Amazon EU [B0FDH1WBJK]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 94.53 € [85/900 hoje, 4914 mês]
+12:56:17 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Mattel Masters of the Universe Castelo de Grayskull Vintage — O preço promocional de 94,53 € está alinhado com o valor praticado por outros retalhistas no mercado, representando um desconto insignificante face à mediana das lojas encontradas. [Bloqueado Python: mediana real 93.00 EUR -> +2%]
+12:56:18 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291473 (ASIN=B0G52JML16, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:56:23 | INFO | Pesquisa web [tinysearch] 'BONANGEL Pack de 3 pares de meias antiderrapantes para pilates preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [218 hoje, 10808 mês]
+12:56:33 | INFO | Justificação reconciliada em Python (desconto no texto (57%) difere do cabeçalho (51%)): BONANGEL | Pack de 3 pares de meias antiderrapantes para pi…
+12:56:33 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.94 EUR vs mediana 12.19 EUR, -51%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:56:34 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291474 (ASIN=B07SLLTPHD, modelo=gemini-3.5-flash-lite)...
+12:56:41 | INFO | Pesquisa web [tinysearch] 'Nescafé Dolce Gusto Espresso Intenso Café em cápsulas 180 preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [219 hoje, 10809 mês]
+12:56:48 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Nescafé Dolce Gusto Espresso Intenso Café em cápsulas, 180 unidades (2x packs de 90 un.) — A oferta apresenta um desconto de cerca de 28% face ao preço de referência habitual na Amazon, mas a ausência de retalhistas independentes suficientes na evidência impede uma validação robusta de mercado.
+12:56:49 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:56:49 | INFO | [PortugalGeek] Sem novas publicações.
+12:56:49 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:56:50 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184882 (ASIN=B0FJ8F8LK2, modelo=gemini-3.5-flash-lite)...
+12:56:53 | INFO | Pesquisa web [tinysearch] 'Pijama Litherday de 2 peças para mulher preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [220 hoje, 10810 mês]
+12:56:57 | INFO | Pesquisa web [tinysearch] 'Pijama Litherday de para mulher preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [221 hoje, 10811 mês]
+12:56:57 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+12:56:57 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+12:57:06 | WARNING | Erro na pesquisa ddgs (Pijama Litherday de 2 peças para mulher preço Portugal Espanha): error sending request for url (https://www.mojeek.com/search?q=Pijama+Litherday+de+2+pe%C3%A7as+para+mulher+pre%C3%A7o+Portugal+Espanha) > operation timed out
+12:57:10 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0FJ8F8LK2 camelcamelcamel keepa savemoney historico precio amazon.es' -> 5 resultados (0 histórico, 0 retalhistas) [222 hoje, 10812 mês]
+12:57:18 | WARNING | Erro na pesquisa ddgs (B0FJ8F8LK2 camelcamelcamel keepa savemoney historico precio amazon.es): error sending request for url (https://www.mojeek.com/search?q=B0FJ8F8LK2+camelcamelcamel+keepa+savemoney+historico+precio+amazon.es) > operation timed out
+12:57:18 | INFO | [Descontos AINANAS] Ignorado (sem resultados externos na pesquisa web): descontosAinanas/184882
+12:57:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:57:19 | INFO | [Chollometro] Sem novas publicações.
+12:57:22 | INFO | Pesquisa reviews [tinysearch] 'Nescafé Dolce Gusto Café com Leite Descafeinado | review pros cons problemas' -> 10 resultado(s) [223 hoje, 10813 mês]
+12:57:27 | INFO | Pesquisa reviews [tinysearch] 'BONANGEL | review pros cons problemas' -> 3 resultado(s) [224 hoje, 10814 mês]
+12:57:27 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:57:27 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+12:57:30 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+12:57:30 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:58:15 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+12:58:15 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+12:58:15 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+12:58:17 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Nescafé Dolce Gusto Café com Leite Descafeinado | Pack 180 cápsulas (2x 90 cápsulas) — Rejeitado por falta de fontes independentes válidas para a quantidade total de 180 cápsulas; as evidências encontradas referem packs de 16 cápsulas ou preços unitários não normalizáveis de forma fiável para comparação direta.
+12:58:17 | INFO | Justificação reconciliada em Python (desconto no texto (57%) difere do cabeçalho (51%)): BONANGEL | Pack de 3 pares de meias antiderrapantes para pi…
+12:58:18 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (25/95 hoje)): BONANGEL | Pack de 3 pares de meias antiderrapantes para pilates e ioga (-51% / 6.25 EUR)
