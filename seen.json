@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290548",
-    "descontosAinanas/183973",
-    "chollometro/91005",
     "bilbiamtengarsada/290549",
     "bilbiamtengarsada/290550",
     "bilbiamtengarsada/290551",
@@ -2005,13 +2002,12 @@
     "chollometro/91141",
     "descontosAinanas/184814",
     "descontosAinanas/184815",
-    "descontosAinanas/184816"
+    "descontosAinanas/184816",
+    "descontosAinanas/184817",
+    "descontosAinanas/184818",
+    "chollometro/91142"
   ],
   "alerted_items": {
-    "asin:B07283YK9D": {
-      "ts": 1798190502,
-      "price": 9.14
-    },
     "asin:B0FH2LN867": {
       "ts": 1798193015,
       "price": 25.57
@@ -2271,16 +2267,16 @@
     "asin:B0G1ZCBMC5": {
       "ts": 1798273360,
       "price": 4.56
+    },
+    "asin:B0DPB9F4K1": {
+      "ts": 1798277159,
+      "price": 10.99
     }
   },
   "evaluated_items": {
     "asin:B0FTNT5N3S": {
       "ts": 1798193152,
       "price": 32.94
-    },
-    "asin:B07283YK9D": {
-      "ts": 1798190480,
-      "price": 9.14
     },
     "asin:B0DFX5QMMD": {
       "ts": 1798190783,
@@ -3342,31 +3338,17 @@
     "asin:B0G2N9DLJV": {
       "ts": 1798276866,
       "price": 43.7
+    },
+    "asin:B0C6VZRTT2": {
+      "ts": 1798277090,
+      "price": 12.19
+    },
+    "asin:B0DPB9F4K1": {
+      "ts": 1798277100,
+      "price": 10.99
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "balsamo",
-        "facial",
-        "american",
-        "crew",
-        "all",
-        "in",
-        "one",
-        "spf",
-        "15",
-        "acalma",
-        "pele",
-        "recem-afeitada"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 9.14,
-      "ts": 1798190480.373773,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184614"
-    },
     {
       "tokens": [
         "jogo",
@@ -8443,6 +8425,44 @@
       "ts": 1798276866.8176744,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184816"
+    },
+    {
+      "tokens": [
+        "figura",
+        "funko",
+        "pop",
+        "harley",
+        "quinn",
+        "animated",
+        "series",
+        "5cm",
+        "perfeita",
+        "completares"
+      ],
+      "codes": [
+        "5cm"
+      ],
+      "strong_codes": [],
+      "price": 12.19,
+      "ts": 1798277090.3052757,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184818"
+    },
+    {
+      "tokens": [
+        "gorra",
+        "dc",
+        "shoes",
+        "cap",
+        "star",
+        "vintage"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.99,
+      "ts": 1798277100.4250515,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91142"
     }
   ],
   "pending_verify": {},
@@ -8473,7 +8493,8 @@
       1798268988.4186127,
       1798271774.0708897,
       1798273354.5445533,
-      1798275781.2465684
+      1798275781.2465684,
+      1798277155.0182014
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -8495,27 +8516,6 @@
   },
   "exhausted_models": {},
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "american",
-        "crew",
-        "all-in-one",
-        "face",
-        "balm",
-        "spf",
-        "15",
-        "170ml"
-      ],
-      "codes": [
-        "170ml"
-      ],
-      "strong_codes": [],
-      "price": 9.14,
-      "ts": 1798190502.9207067,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184614",
-      "produto": "American Crew All-In-One Face Balm SPF 15 170ml"
-    },
     {
       "tokens": [
         "calcas",
@@ -9821,6 +9821,23 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184804",
       "produto": "Hasbro Marvel Spidey and His Amazing Friends Figura 7,6 cm (1 unidade)"
+    },
+    {
+      "tokens": [
+        "dc",
+        "shoes",
+        "gorra",
+        "cap",
+        "star",
+        "vintage"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.99,
+      "ts": 1798277159.4166226,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91142",
+      "produto": "DC Shoes Gorra Cap Star vintage, 1 unidade"
     }
   ],
   "tg_update_offset": 162590784,
@@ -9862,7 +9879,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 70
+      "2026-12-26": 73
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -9925,20 +9942,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0F1CPDMTM": [
-      {
-        "ts": 1797864705,
-        "p": 28.45,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0CX4T8KM6": [
-      {
-        "ts": 1797864728,
-        "p": 67.59,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B07XMD6L7B": [
       {
         "ts": 1797810650,
@@ -20778,24 +20781,25 @@
         "p": 43.7,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0C6VZRTT2": [
+      {
+        "ts": 1798277090,
+        "p": 12.19,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0DPB9F4K1": [
+      {
+        "ts": 1798277100,
+        "p": 10.99,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798246271,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184794",
-      "produto": "Camisola Tommy Hilfiger 1985 Logo Terry Crew Neck para homem (1 unidade)",
-      "promo": 40.08,
-      "market": 99.95,
-      "disc": 60,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 40,08€ representa um desconto real de 60% face ao valor habitual de mercado de 99,95€, superando largamente o limiar para uma excelente…",
-      "url": "https://www.amazon.es/dp/B0GF9VWFX5"
-    },
     {
       "ts": 1798251653,
       "channel": "Descontos AINANAS",
@@ -20977,6 +20981,19 @@
       "stage": "2.ª auditoria",
       "reason": "A 43.70 € face à mediana de mercado de 65.25 € em 2 referências validadas (64.99 € – 65.52 €), garantindo 33% de desconto real (poupança de 21.55 €).",
       "url": "https://www.amazon.es/dp/B0G2N9DLJV"
+    },
+    {
+      "ts": 1798277090,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184818",
+      "produto": "Funko Pop! Heroes Harley Quinn Animated Series #494, 9,5cm",
+      "promo": 12.19,
+      "market": 14.77,
+      "disc": 17,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 12,19€ apresenta um desconto real de cerca de 17% face à mediana de mercado (aprox. 14,61€), situando-se abaixo dos restantes retalhista…",
+      "url": "https://www.amazon.es/dp/B0C6VZRTT2"
     }
   ],
   "stage1_usage": {
@@ -20989,7 +21006,9 @@
       1798275345.2436378,
       1798275708.0969524,
       1798276852.673644,
-      1798276866.817612
+      1798276866.817612,
+      1798277090.3052175,
+      1798277100.4249852
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21135,8 +21154,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 23,
-        "evaluated": 17,
+        "seen": 25,
+        "evaluated": 18,
         "published": 2
       }
     },
@@ -21197,7 +21216,10 @@
         "published": 1
       },
       "2026-12-26": {
-        "seen": 6
+        "seen": 7,
+        "evaluated": 1,
+        "published": 1,
+        "super_published": 1
       }
     },
     "portugalgeek": {
@@ -21457,15 +21479,15 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 27,
-      "e2_audited": 27,
-      "e2_approved": 13,
+      "e1_candidates": 28,
+      "e2_audited": 28,
+      "e2_approved": 14,
       "e2_rejected": 14,
-      "e2_batches": 19,
+      "e2_batches": 20,
       "e2_batches_vision": 2,
-      "rej_low_disc": 16,
+      "rej_low_disc": 17,
       "rej_no_sources": 12,
-      "rej_dup": 13,
+      "rej_dup": 14,
       "rej_local": 4,
       "amz_eu_checked": 4,
       "model_errors": {
@@ -21473,16 +21495,16 @@
           "429": 2
         },
         "gemini-4-hydrogen": {
-          "5xx": 3
+          "5xx": 4
         },
         "gemini-3.8-flash": {
-          "5xx": 3
+          "5xx": 4
         },
         "gemini-3.6-flash": {
-          "5xx": 2
+          "5xx": 3
         },
         "gemini-helium": {
-          "5xx": 2
+          "5xx": 3
         }
       }
     }
