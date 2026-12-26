@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306650",
     "portugalgeek/306651",
     "portugalgeek/306652",
     "descontosAinanas/184029",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184909",
     "chollometro/91153",
     "descontosAinanas/184910",
-    "chollometro/91154"
+    "chollometro/91154",
+    "descontosAinanas/184911"
   ],
   "alerted_items": {
     "asin:B0C32RSP93": {
@@ -3397,6 +3397,9 @@
     "asin:B0DJC3YHJP": {
       "ts": 1798300946,
       "price": 22.49
+    },
+    "url:s.ort.pt/list/w/KinSJ1DnPVEgncgn9892OmSw": {
+      "ts": 1798301146
     }
   },
   "evaluated_fingerprints": [
@@ -8640,6 +8643,19 @@
       "ts": 1798300946.3605218,
       "channel": "Chollometro",
       "post_id": "chollometro/91154"
+    },
+    {
+      "tokens": [
+        "sabado",
+        "26",
+        "dezembro"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": null,
+      "ts": 1798301146.691287,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184911"
     }
   ],
   "pending_verify": {},
@@ -10228,7 +10244,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 264
+      "2026-12-26": 265
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10294,20 +10310,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GWHKVJY8": [
-      {
-        "ts": 1797884781,
-        "p": 5.47,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0D3JFVGFV": [
-      {
-        "ts": 1797885065,
-        "p": 49.82,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0F93B4XZH": [
       {
         "ts": 1797885084,
@@ -21138,19 +21140,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1798290660,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291479",
-      "produto": "Oral-B 3D White Advanced Luxe Perfection, Pack 2 x (2 x 75 ml)",
-      "promo": 8.52,
-      "market": 11.96,
-      "disc": 29,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 8,52€ para o total de 4 unidades representa um desconto de cerca de 29% face à mediana de mercado (11,96€), ficando ligeiramente abaixo…",
-      "url": "https://www.amazon.es/dp/B0HDVQ56LG"
-    },
-    {
       "ts": 1798290738,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291480",
@@ -21331,6 +21320,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 22.49€ apresenta um desconto real de cerca de 42% face à mediana dos retalhistas independentes, constituindo uma excelente oportunidade…",
       "url": "https://www.amazon.es/dp/B0DJC3YHJP"
+    },
+    {
+      "ts": 1798301146,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184911",
+      "produto": "Lista de ofertas gerais de canal de descontos (49 ofertas)",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A publicação refere-se a uma lista agregada de 49 ofertas e não a um produto específico individual, impossibilitando a validação de preços de mercado ou o cálc…",
+      "url": "https://s.ort.pt/list/w/KinSJ1DnPVEgncgn9892OmSw"
     }
   ],
   "stage1_usage": {
@@ -21455,7 +21457,8 @@
       1798299956.7654154,
       1798300897.299349,
       1798300935.217929,
-      1798300946.3604727
+      1798300946.3604727,
+      1798301146.691248
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21601,8 +21604,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 117,
-        "evaluated": 56,
+        "seen": 118,
+        "evaluated": 57,
         "published": 9,
         "super_published": 4
       }
@@ -21934,7 +21937,7 @@
       "e2_batches": 55,
       "e2_batches_vision": 17,
       "rej_low_disc": 56,
-      "rej_no_sources": 53,
+      "rej_no_sources": 54,
       "rej_dup": 73,
       "rej_local": 12,
       "amz_eu_checked": 12,
@@ -21943,9 +21946,9 @@
           "429": 6
         },
         "gemini-4-hydrogen": {
+          "429": 1,
           "5xx": 25,
-          "to": 3,
-          "429": 1
+          "to": 3
         },
         "gemini-3.8-flash": {
           "429": 1,
