@@ -2283,3 +2283,30 @@
 11:11:11 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0GGBQMR8W): descontosAinanas/184862
 11:11:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:11:12 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 11:14:10 WET (#51939629246) =====
+11:14:10 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:14:10 | INFO | [Dezcontos.pt] Sem novas publicações.
+11:14:11 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:14:11 | INFO | [PortugalGeek] Sem novas publicações.
+11:14:11 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:14:11 | INFO | [Descontos AINANAS] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/291302): descontosAinanas/184863
+11:14:11 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184864 (ASIN=B0886TLY55, modelo=gemini-3.5-flash-lite)...
+11:14:17 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://skisport.pt/helly-hansen-lifa-active-crew-homem-verde -> https://skisport.pt/helly-hansen-lifa-active-crew-homem-verde
+11:14:17 | INFO | Pesquisa web [tinysearch] 'Camisola técnica Helly Hansen Lifa Active para homem preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [166 hoje, 10756 mês]
+11:14:17 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+11:14:17 | INFO | Pesquisa web [exa] 'Camisola técnica Helly Hansen Lifa Active para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [37/45 hoje, 801 mês]
+11:14:22 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (22.85 EUR vs mediana 35.59 EUR, -36%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:14:23 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:14:23 | INFO | [Chollometro] Sem novas publicações.
+11:14:25 | INFO | Pesquisa reviews [tinysearch] 'Helly Hansen Camisola técnica Lifa Active Crew para review pros cons problemas' -> 10 resultado(s) [167 hoje, 10757 mês]
+11:14:25 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:14:25 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:15:10 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+11:15:10 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:15:54 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+11:15:54 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:15:54 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:15:54 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+11:15:56 | INFO | Justificação reconciliada em Python (desconto no texto (46%) difere do cabeçalho (50%)): Helly Hansen Camisola técnica Lifa Active Crew para homem
+11:16:02 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (21/95 hoje)): Helly Hansen Camisola técnica Lifa Active Crew para homem (-50% / 22.53 EUR)
