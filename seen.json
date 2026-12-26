@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290546",
-    "bilbiamtengarsada/290547",
     "bilbiamtengarsada/290548",
     "descontosAinanas/183973",
     "chollometro/91005",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184812",
     "descontosAinanas/184813",
     "chollometro/91141",
-    "descontosAinanas/184814"
+    "descontosAinanas/184814",
+    "descontosAinanas/184815",
+    "descontosAinanas/184816"
   ],
   "alerted_items": {
     "asin:B07283YK9D": {
@@ -3334,6 +3334,14 @@
     "asin:B086WZ8BP9": {
       "ts": 1798275708,
       "price": 69.11
+    },
+    "asin:B0C9MFD1VR": {
+      "ts": 1798276852,
+      "price": 70.34
+    },
+    "asin:B0G2N9DLJV": {
+      "ts": 1798276866,
+      "price": 43.7
     }
   },
   "evaluated_fingerprints": [
@@ -8392,11 +8400,56 @@
       "ts": 1798275708.0969937,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184813"
+    },
+    {
+      "tokens": [
+        "sapatilhas",
+        "geox",
+        "spherica",
+        "ec12",
+        "homem"
+      ],
+      "codes": [
+        "ec12"
+      ],
+      "strong_codes": [
+        "ec12"
+      ],
+      "price": 70.34,
+      "ts": 1798276852.6736884,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184815"
+    },
+    {
+      "tokens": [
+        "figura",
+        "transformers",
+        "studio",
+        "series",
+        "blitzwing",
+        "leader",
+        "class",
+        "17",
+        "5cm",
+        "transforma-se",
+        "robot",
+        "jato"
+      ],
+      "codes": [
+        "5cm"
+      ],
+      "strong_codes": [],
+      "price": 43.7,
+      "ts": 1798276866.8176744,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184816"
     }
   ],
   "pending_verify": {},
   "verifier_usage": {
-    "gemini-3.6-flash": [],
+    "gemini-3.6-flash": [
+      1798276929.6848235
+    ],
     "gemini-4-hydrogen": [],
     "gemini-3.5-flash-lite": [],
     "gemini-3-flash-preview": [],
@@ -9790,7 +9843,7 @@
       "2026-12-23": 45,
       "2026-12-24": 45,
       "2026-12-25": 45,
-      "2026-12-26": 12
+      "2026-12-26": 13
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -9809,7 +9862,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 66
+      "2026-12-26": 70
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20711,37 +20764,25 @@
         "p": 69.11,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0C9MFD1VR": [
+      {
+        "ts": 1798276852,
+        "p": 70.34,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0G2N9DLJV": [
+      {
+        "ts": 1798276866,
+        "p": 43.7,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798245977,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291404",
-      "produto": "L'Oréal Paris Men Expert Power Age Creme facial reafirmante, 50 ml",
-      "promo": 6.65,
-      "market": 10.11,
-      "disc": 34,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "A 6.65 € face ao teto da média 90 dias de 10.11 € (mediana em 2 referências: 14.51 €), garantindo 34% de desconto real (poupança de 3.46 €).",
-      "url": "https://www.amazon.es/dp/B00X9W8Y18"
-    },
-    {
-      "ts": 1798246252,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291405",
-      "produto": "Epaplus Sleepcare Melatonina Gotas com vitamina B6, 50 ml",
-      "promo": 10.25,
-      "market": 14.43,
-      "disc": 29,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 10,25 € para a embalagem de 50 ml apresenta um desconto de cerca de 29% face à média de mercado e ao preço habitual na Amazon, ficando a…",
-      "url": "https://www.amazon.es/dp/B0H39L2THN"
-    },
     {
       "ts": 1798246271,
       "channel": "Descontos AINANAS",
@@ -20910,6 +20951,32 @@
       "stage": "2.ª auditoria",
       "reason": "A 69.11 € face à mediana de mercado de 103.22 € em 4 referências validadas (91.95 € – 114.75 €), garantindo 33% de desconto real (poupança de 34.11 €).",
       "url": "https://www.amazon.es/dp/B086WZ8BP9"
+    },
+    {
+      "ts": 1798276946,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184815",
+      "produto": "Sapatilhas Geox Spherica EC12 para homem (1 par)",
+      "promo": 70.34,
+      "market": 91.0,
+      "disc": 23,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "A 70.34 € face à mediana de mercado de 91.00 € em 3 referências validadas (86.50 € – 92.62 €), garantindo 23% de desconto real (poupança de 20.66 €).",
+      "url": "https://www.amazon.es/dp/B0C9MFD1VR"
+    },
+    {
+      "ts": 1798276946,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184816",
+      "produto": "Hasbro Transformers Studio Series Blitzwing Leader Class 17,5cm",
+      "promo": 43.7,
+      "market": 65.25,
+      "disc": 33,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "A 43.70 € face à mediana de mercado de 65.25 € em 2 referências validadas (64.99 € – 65.52 €), garantindo 33% de desconto real (poupança de 21.55 €).",
+      "url": "https://www.amazon.es/dp/B0G2N9DLJV"
     }
   ],
   "stage1_usage": {
@@ -20920,7 +20987,9 @@
       1798274756.858264,
       1798274773.349526,
       1798275345.2436378,
-      1798275708.0969524
+      1798275708.0969524,
+      1798276852.673644,
+      1798276866.817612
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -20928,7 +20997,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798275697,
+      "ts": 1798276848,
       "reason": "erro 432"
     }
   },
@@ -21066,8 +21135,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 21,
-        "evaluated": 15,
+        "seen": 23,
+        "evaluated": 17,
         "published": 2
       }
     },
@@ -21388,13 +21457,13 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 25,
-      "e2_audited": 25,
+      "e1_candidates": 27,
+      "e2_audited": 27,
       "e2_approved": 13,
-      "e2_rejected": 12,
-      "e2_batches": 18,
-      "e2_batches_vision": 1,
-      "rej_low_disc": 14,
+      "e2_rejected": 14,
+      "e2_batches": 19,
+      "e2_batches_vision": 2,
+      "rej_low_disc": 16,
       "rej_no_sources": 12,
       "rej_dup": 13,
       "rej_local": 4,
@@ -21404,16 +21473,16 @@
           "429": 2
         },
         "gemini-4-hydrogen": {
-          "5xx": 2
+          "5xx": 3
         },
         "gemini-3.8-flash": {
-          "5xx": 2
+          "5xx": 3
         },
         "gemini-3.6-flash": {
           "5xx": 2
         },
         "gemini-helium": {
-          "5xx": 1
+          "5xx": 2
         }
       }
     }
