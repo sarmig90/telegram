@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290601",
     "bilbiamtengarsada/290602",
     "descontosAinanas/184043",
     "chollometro/91017",
@@ -2005,7 +2004,8 @@
     "chollometro/91158",
     "bilbiamtengarsada/291496",
     "bilbiamtengarsada/291497",
-    "bilbiamtengarsada/291498"
+    "bilbiamtengarsada/291498",
+    "bilbiamtengarsada/291499"
   ],
   "alerted_items": {
     "asin:B0C32RSP93": {
@@ -3505,6 +3505,10 @@
     "asin:B08THYJ51C": {
       "ts": 1798307129,
       "price": 23.99
+    },
+    "asin:B092C8F1BQ": {
+      "ts": 1798307176,
+      "price": 18.81
     }
   },
   "evaluated_fingerprints": [
@@ -9152,6 +9156,25 @@
       "ts": 1798307129.9027867,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291498"
+    },
+    {
+      "tokens": [
+        "gocan",
+        "cesto",
+        "roupa",
+        "corda",
+        "algodao",
+        "83",
+        "55",
+        "35",
+        "cm"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 18.81,
+      "ts": 1798307176.1360097,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291499"
     }
   ],
   "pending_verify": {},
@@ -9220,7 +9243,8 @@
       1798306389.5596848,
       1798306598.7213187,
       1798307070.531423,
-      1798307136.7535784
+      1798307136.7535784,
+      1798307179.7742972
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -10876,7 +10900,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 303
+      "2026-12-26": 306
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10928,7 +10952,7 @@
       "2026-12-23": 299,
       "2026-12-24": 260,
       "2026-12-25": 249,
-      "2026-12-26": 135
+      "2026-12-26": 136
     },
     "vinted": {
       "2026-12-13": 6,
@@ -10942,27 +10966,6 @@
     }
   },
   "channel_price_history": {
-    "url:prozis.com/26Dw1": [
-      {
-        "ts": 1797888088,
-        "p": 52.0,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0CZPQRVRN": [
-      {
-        "ts": 1797888350,
-        "p": 38.12,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0GL95VVG8": [
-      {
-        "ts": 1797888366,
-        "p": 15.08,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B01EOX0B6Q": [
       {
         "ts": 1797888378,
@@ -21797,24 +21800,18 @@
         "p": 23.99,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B092C8F1BQ": [
+      {
+        "ts": 1798307176,
+        "p": 18.81,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798305702,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184918",
-      "produto": "Educa Jogo Lince 70 Imagens (1 unidade)",
-      "promo": 12.7,
-      "market": 17.99,
-      "disc": 29,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "A 12.70 € face à mediana de mercado de 17.99 € em 3 referências validadas (14.67 € – 17.99 €), garantindo 29% de desconto real (poupança de 5.29 €).",
-      "url": "https://www.amazon.es/dp/B0716KVMX8"
-    },
     {
       "ts": 1798305968,
       "channel": "Descontos AINANAS",
@@ -21996,6 +21993,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de evidência de preço de mercado independente para o modelo exato 'Clean Relaxed Shirt LS'; os preços encontrados referem-se a outros model…",
       "url": "https://www.amazon.es/dp/B0GWMLNSC4"
+    },
+    {
+      "ts": 1798307180,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291499",
+      "produto": "GOCAN Cesto para roupa em corda de algodão 83 L (55 x 35 cm)",
+      "promo": 18.81,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes fiáveis para validar o preço de mercado e o desconto real; as evidências apresentadas referem-se a outras marcas ou…",
+      "url": "https://www.amazon.es/dp/B092C8F1BQ"
     }
   ],
   "stage1_usage": {
@@ -22144,7 +22154,8 @@
       1798307064.953046,
       1798307101.4990113,
       1798307119.2900057,
-      1798307129.9027524
+      1798307129.9027524,
+      1798307176.1359756
     ],
     "gemini-3.1-flash-lite": [
       1798306379.363603
@@ -22225,8 +22236,8 @@
         "super_published": 24
       },
       "2026-12-26": {
-        "seen": 119,
-        "evaluated": 106,
+        "seen": 120,
+        "evaluated": 107,
         "published": 39,
         "super_published": 19
       }
@@ -22618,14 +22629,14 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 102,
-      "e2_audited": 102,
+      "e1_candidates": 103,
+      "e2_audited": 103,
       "e2_approved": 51,
-      "e2_rejected": 51,
-      "e2_batches": 62,
+      "e2_rejected": 52,
+      "e2_batches": 63,
       "e2_batches_vision": 17,
       "rej_low_disc": 65,
-      "rej_no_sources": 62,
+      "rej_no_sources": 63,
       "rej_dup": 80,
       "rej_local": 16,
       "amz_eu_checked": 15,
