@@ -527,38 +527,38 @@
       "apify_cu_start": 0.0,
       "scripts": {
         "vinted_deals": {
-          "runs": 2,
-          "direct_ok": 18,
+          "runs": 3,
+          "direct_ok": 27,
           "direct_fail": 0,
-          "direct_items": 864,
+          "direct_items": 1296,
           "proxy_ok": 0,
           "proxy_fail": 0,
           "proxy_items": 0,
           "apify_calls": 0,
           "apify_items": 0,
-          "ai_calls": 30,
+          "ai_calls": 45,
           "ai_429": 0
         }
       },
       "providers": {
         "gemini": {
-          "calls": 30,
-          "ok": 27,
+          "calls": 45,
+          "ok": 40,
           "err_429": 0,
-          "err_other": 3,
-          "tokens": 276250,
+          "err_other": 5,
+          "tokens": 412060,
           "models": {
             "gemini-3.5-flash-lite": {
-              "calls": 19,
-              "ok": 16,
+              "calls": 32,
+              "ok": 27,
               "err_429": 0,
-              "tokens": 166966
+              "tokens": 284844
             },
             "gemini-3.1-flash-lite": {
-              "calls": 11,
-              "ok": 11,
+              "calls": 13,
+              "ok": 13,
               "err_429": 0,
-              "tokens": 109284
+              "tokens": 127216
             }
           }
         }
