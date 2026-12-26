@@ -115,3 +115,34 @@
 00:15:58 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
 00:15:58 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 00:15:59 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Philips Sonicare 7100 HX7429/03 Pack de 2 escovas de dentes elétricas — O preço promocional de 172,80€ está abaixo da mediana de mercado de 224,99€ (desconto real de ~23%), representando uma poupança objetiva face ao preço oficial da marca e a concorrentes europeus, apesar de não atingir o limiar de 35% para 'imperdivel' automático, a relação qualidade/preço é excelente para um pack de 2 unidades. [Bloqueado Python (2.ª auditoria): mediana real 252.49 EUR -> -32%]
+
+===== RUN 2026-12-26 00:20:42 WET (#51870024516) =====
+00:20:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:20:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291391 (ASIN=B0C7QKBRTQ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+00:20:53 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [1/900 hoje, 4830 mês]
+00:20:53 | INFO | Pesquisa web [tinysearch] 'STABILO Pen 68 MAX Marcador de texto com ponta biselada preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [17 hoje, 10607 mês]
+00:20:53 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:20:54 | INFO | Pesquisa web [exa] 'STABILO Pen 68 MAX Marcador de texto com ponta biselada preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [1/45 hoje, 765 mês]
+00:20:56 | INFO | Justificação reconciliada em Python (desconto no texto (59%) difere do cabeçalho (27%)): STABILO Pen 68 MAX Arty, Estojo de 12 Marcadores de Ponta B…
+00:20:56 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.15 EUR vs mediana 12.5 EUR, -27%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+00:20:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291392 (ASIN=B0CD3FHN84, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+00:21:02 | INFO | Pesquisa web [tinysearch] 'Wilson Pro Overgrip Pack de 60 overgrips brancos para raquete preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [18 hoje, 10608 mês]
+00:21:08 | INFO | Justificação reconciliada em Python (desconto no texto (48%) difere do cabeçalho (37%)): Wilson Pro Overgrip, Caixa de 60 overgrips brancos para raq…
+00:21:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (53.78 EUR vs mediana 84.89 EUR, -37%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+00:21:09 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:21:09 | INFO | [PortugalGeek] Sem novas publicações.
+00:21:09 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:21:09 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:21:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:21:09 | INFO | [Chollometro] Sem novas publicações.
+00:21:12 | INFO | Pesquisa reviews [tinysearch] 'STABILO Pen 68 MAX Arty, Estojo de 12 review pros cons problemas' -> 10 resultado(s) [19 hoje, 10609 mês]
+00:21:18 | INFO | Pesquisa reviews [tinysearch] 'Wilson Pro Overgrip, Caixa de 60 overgrips brancos review pros cons problemas' -> 3 resultado(s) [20 hoje, 10610 mês]
+00:21:18 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:21:18 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:21:18 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:21:18 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+00:21:18 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+00:21:20 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): STABILO Pen 68 MAX Arty, Estojo de 12 Marcadores de Ponta Biselada — Rejeitado por falta de evidência de preço de mercado para a variante específica (estojo de 12 unidades). Os preços encontrados referem-se a quantidades diferentes (4, 6 ou 20 unidades) ou unidades avulsas, impossibilitando a normalização e o cálculo do desconto real.
+00:21:20 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (37%)): Wilson Pro Overgrip, Caixa de 60 overgrips brancos para raq…
+00:21:24 | INFO | Amazon EU [B0CD3FHN84]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 53.78 € [4/900 hoje, 4833 mês]
+00:21:27 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (5/95 hoje)): Wilson Pro Overgrip, Caixa de 60 overgrips brancos para raquete de padel (-37% / 31.11 EUR)
