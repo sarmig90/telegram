@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184028",
     "chollometro/91015",
     "bilbiamtengarsada/290593",
     "portugalgeek/306638",
@@ -2005,7 +2004,8 @@
     "chollometro/91152",
     "descontosAinanas/184895",
     "descontosAinanas/184896",
-    "descontosAinanas/184897"
+    "descontosAinanas/184897",
+    "descontosAinanas/184898"
   ],
   "alerted_items": {
     "asin:B0GLJ483QY": {
@@ -2294,10 +2294,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0DN6Q5QL9": {
-      "ts": 1798211486,
-      "price": 40.66
-    },
     "url:prozis.com/26FdV": {
       "ts": 1798211755,
       "price": 300.0
@@ -3397,36 +3393,13 @@
     "asin:B0FPFZQS79": {
       "ts": 1798297922,
       "price": 17.07
+    },
+    "asin:B09BBK9NRD": {
+      "ts": 1798298157,
+      "price": 10.27
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "auriculares",
-        "infantis",
-        "jbl",
-        "junior",
-        "320",
-        "bt",
-        "bluetooth",
-        "5.3",
-        "limite",
-        "85db",
-        "microfone"
-      ],
-      "codes": [
-        "320",
-        "5.3",
-        "85db"
-      ],
-      "strong_codes": [
-        "85db"
-      ],
-      "price": 40.66,
-      "ts": 1798211486.927931,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184711"
-    },
     {
       "tokens": [
         "ultimos",
@@ -8639,6 +8612,25 @@
       "ts": 1798297922.489603,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184897"
+    },
+    {
+      "tokens": [
+        "balanca",
+        "casa",
+        "banho",
+        "mecanica",
+        "salter",
+        "visor",
+        "grande",
+        "lupa",
+        "mede"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.27,
+      "ts": 1798298157.2049417,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184898"
     }
   ],
   "pending_verify": {},
@@ -10238,7 +10230,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 254
+      "2026-12-26": 255
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10303,20 +10295,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B003H1CWPU": [
-      {
-        "ts": 1797884368,
-        "p": 35.57,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0FVFYJ8ZJ": [
-      {
-        "ts": 1797884379,
-        "p": 814.24,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FVJXFCGB": [
       {
         "ts": 1797884475,
@@ -21141,24 +21119,18 @@
         "p": 17.07,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09BBK9NRD": [
+      {
+        "ts": 1798298157,
+        "p": 10.27,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798289897,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291471",
-      "produto": "Nescafé Dolce Gusto Café com Leite Descafeinado | Pack 180 cápsulas (2x 90 cápsulas)",
-      "promo": 33.96,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de fontes independentes válidas para a quantidade total de 180 cápsulas; as evidências encontradas referem packs de 16 cápsulas ou preços u…",
-      "url": "https://www.amazon.es/dp/B0B68Y8PLD"
-    },
     {
       "ts": 1798290346,
       "channel": "Dezcontos.pt",
@@ -21340,6 +21312,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de fontes independentes fiáveis para validar o preço de mercado; a evidência contém apenas a loja oficial Google e uma referência com preço…",
       "url": "https://www.amazon.es/dp/B0H634CFSV"
+    },
+    {
+      "ts": 1798298157,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184898",
+      "produto": "Balança de casa de banho mecânica Salter B09BBK9NRD (1 unidade)",
+      "promo": 10.27,
+      "market": 15.12,
+      "disc": 32,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do desconto anunciado de 32%, a oferta não possui o mínimo de duas fontes independentes exigidas na evidência para validar com segurança o preço de merc…",
+      "url": "https://www.amazon.es/dp/B09BBK9NRD"
     }
   ],
   "stage1_usage": {
@@ -21459,7 +21444,8 @@
       1798296358.6375916,
       1798297547.0748768,
       1798297861.7274237,
-      1798297922.4895651
+      1798297922.4895651,
+      1798298157.204897
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21605,8 +21591,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 104,
-        "evaluated": 54,
+        "seen": 105,
+        "evaluated": 55,
         "published": 9,
         "super_published": 4
       }
@@ -21938,7 +21924,7 @@
       "e2_batches": 54,
       "e2_batches_vision": 17,
       "rej_low_disc": 55,
-      "rej_no_sources": 50,
+      "rej_no_sources": 51,
       "rej_dup": 62,
       "rej_local": 12,
       "amz_eu_checked": 12,
@@ -21951,8 +21937,8 @@
           "to": 3
         },
         "gemini-3.8-flash": {
-          "5xx": 26,
-          "429": 1
+          "429": 1,
+          "5xx": 26
         },
         "gemini-3.6-flash": {
           "429": 1,
