@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/183998",
     "descontosAinanas/183999",
     "chollometro/91009",
     "descontosAinanas/184000",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291442",
     "bilbiamtengarsada/291443",
     "descontosAinanas/184845",
-    "descontosAinanas/184846"
+    "descontosAinanas/184846",
+    "descontosAinanas/184847"
   ],
   "alerted_items": {
     "asin:B00A925G3A": {
@@ -2314,10 +2314,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0GRJVBPH3": {
-      "ts": 1798193770,
-      "price": 303.94
-    },
     "asin:B00A925G3A": {
       "ts": 1798194318,
       "price": 30.49
@@ -3497,26 +3493,13 @@
     "asin:B0GF3JRD67": {
       "ts": 1798280155,
       "price": 29.27
+    },
+    "asin:B0DHVYRGGG": {
+      "ts": 1798280455,
+      "price": 43.29
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "anel",
-        "inteligente",
-        "oura",
-        "ring",
-        "sensores",
-        "elevada",
-        "precisao"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 303.94,
-      "ts": 1798193770.3176715,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184636"
-    },
     {
       "tokens": [
         "varinha",
@@ -9150,6 +9133,22 @@
       "ts": 1798280155.3042417,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291443"
+    },
+    {
+      "tokens": [
+        "sapatos",
+        "caminhada",
+        "adidas",
+        "terrex",
+        "anylander",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 43.29,
+      "ts": 1798280455.7516901,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184847"
     }
   ],
   "pending_verify": {},
@@ -9190,7 +9189,8 @@
       1798278927.096599,
       1798279093.1711712,
       1798279790.3063364,
-      1798280072.8926651
+      1798280072.8926651,
+      1798280592.3788972
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -10798,7 +10798,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 134
+      "2026-12-26": 136
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10863,13 +10863,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FF9QYLVW": [
-      {
-        "ts": 1797873071,
-        "p": 65.73,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0CRHLN7JT": [
       {
         "ts": 1797872149,
@@ -21714,24 +21707,18 @@
         "p": 29.27,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DHVYRGGG": [
+      {
+        "ts": 1798280455,
+        "p": 43.29,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798278409,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291417",
-      "produto": "LU TUC | Bolachas salgadas crocantes com sabor a queijo, Pack 4x 100g",
-      "promo": 4.53,
-      "market": 5.04,
-      "disc": 10,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 4,53€ para o pack de 4 unidades fica ligeiramente acima do valor praticado habitualmente em superfícies comerciais nacionais (cerca de 4…",
-      "url": "https://www.amazon.es/dp/B00XAPFTOO"
-    },
     {
       "ts": 1798278722,
       "channel": "Dezcontos.pt",
@@ -21913,6 +21900,19 @@
       "stage": "2.ª auditoria",
       "reason": "Desconto real de 46% face à mediana de mercado (29.25€), superando amplamente o limiar de 35% para compra imperdível, com preço final muito competitivo. [Bloqu…",
       "url": "https://www.amazon.es/dp/B0CZXWD752"
+    },
+    {
+      "ts": 1798280593,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184847",
+      "produto": "Sapatos de caminhada Adidas Terrex Anylander Mulher (1 par)",
+      "promo": 43.29,
+      "market": 61.5,
+      "disc": 30,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 43,29€ representa uma poupança real de 16,71€ face à mediana de mercado de 60,00€, validando a relação qualidade/preço da marca Adidas T…",
+      "url": "https://www.amazon.es/dp/B0DHVYRGGG"
     }
   ],
   "stage1_usage": {
@@ -21961,7 +21961,8 @@
       1798279859.0819926,
       1798279897.8148365,
       1798279933.095226,
-      1798280155.3042006
+      1798280155.3042006,
+      1798280455.7516336
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22111,8 +22112,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 53,
-        "evaluated": 21,
+        "seen": 54,
+        "evaluated": 22,
         "published": 2
       }
     },
@@ -22436,13 +22437,13 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 53,
-      "e2_audited": 53,
+      "e1_candidates": 54,
+      "e2_audited": 54,
       "e2_approved": 26,
-      "e2_rejected": 27,
-      "e2_batches": 32,
+      "e2_rejected": 28,
+      "e2_batches": 33,
       "e2_batches_vision": 9,
-      "rej_low_disc": 29,
+      "rej_low_disc": 30,
       "rej_no_sources": 22,
       "rej_dup": 42,
       "rej_local": 6,
@@ -22452,16 +22453,16 @@
           "429": 3
         },
         "gemini-4-hydrogen": {
-          "5xx": 10
+          "5xx": 11
         },
         "gemini-3.8-flash": {
-          "5xx": 10
+          "5xx": 11
         },
         "gemini-3.6-flash": {
-          "5xx": 7
+          "5xx": 8
         },
         "gemini-helium": {
-          "5xx": 8,
+          "5xx": 9,
           "to": 1
         }
       }
