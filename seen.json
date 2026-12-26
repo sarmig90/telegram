@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290549",
-    "bilbiamtengarsada/290550",
     "bilbiamtengarsada/290551",
     "descontosAinanas/183974",
     "bilbiamtengarsada/290552",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184816",
     "descontosAinanas/184817",
     "descontosAinanas/184818",
-    "chollometro/91142"
+    "chollometro/91142",
+    "descontosAinanas/184819",
+    "descontosAinanas/184820"
   ],
   "alerted_items": {
     "asin:B0FH2LN867": {
@@ -2277,10 +2277,6 @@
     "asin:B0FTNT5N3S": {
       "ts": 1798193152,
       "price": 32.94
-    },
-    "asin:B0DFX5QMMD": {
-      "ts": 1798190783,
-      "price": 12.19
     },
     "asin:B07MQDTNZY": {
       "ts": 1798191158,
@@ -3346,27 +3342,13 @@
     "asin:B0DPB9F4K1": {
       "ts": 1798277100,
       "price": 10.99
+    },
+    "asin:B0HTS27M35": {
+      "ts": 1798277469,
+      "price": 9.76
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "jogo",
-        "lencois",
-        "berco",
-        "interbaby",
-        "estrela",
-        "lua",
-        "pecas",
-        "lencol"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 12.19,
-      "ts": 1798190783.6717181,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184615"
-    },
     {
       "tokens": [
         "gel",
@@ -8463,6 +8445,26 @@
       "ts": 1798277100.4250515,
       "channel": "Chollometro",
       "post_id": "chollometro/91142"
+    },
+    {
+      "tokens": [
+        "base",
+        "maquilhagem",
+        "rimmel",
+        "match",
+        "perfection",
+        "pack",
+        "spf",
+        "20",
+        "cobertura",
+        "media"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.76,
+      "ts": 1798277469.1835766,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184820"
     }
   ],
   "pending_verify": {},
@@ -9879,7 +9881,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 73
+      "2026-12-26": 74
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20776,24 +20778,18 @@
         "p": 10.99,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0HTS27M35": [
+      {
+        "ts": 1798277469,
+        "p": 9.76,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798251653,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184795",
-      "produto": "T-shirt PUMA Cloudspun Relaxed unissexo, 1 unidade",
-      "promo": 29.12,
-      "market": 37.95,
-      "disc": 23,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O desconto real de 23% face ao preço de mercado habitual em retalhistas oficiais (37,95€) traduz uma poupança moderada, ficando abaixo do limiar de 35% necessá…",
-      "url": "https://www.amazon.es/dp/B0DJDPMS13"
-    },
     {
       "ts": 1798266957,
       "channel": "Descontos AINANAS",
@@ -20975,6 +20971,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 12,19€ apresenta um desconto real de cerca de 17% face à mediana de mercado (aprox. 14,61€), situando-se abaixo dos restantes retalhista…",
       "url": "https://www.amazon.es/dp/B0C6VZRTT2"
+    },
+    {
+      "ts": 1798277469,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184820",
+      "produto": "Rimmel London Base de Maquilhagem Match Perfection SPF 20, Pack de 2 unidades (30ml cada)",
+      "promo": 9.76,
+      "market": 10.48,
+      "disc": 7,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 9,76 € pelo pack de duas unidades representa um desconto de cerca de 39% face à mediana dos preços de mercado encontrados em retalhistas…",
+      "url": "https://www.amazon.es/dp/B0HTS27M35"
     }
   ],
   "stage1_usage": {
@@ -20989,7 +20998,8 @@
       1798276852.673644,
       1798276866.817612,
       1798277090.3052175,
-      1798277100.4249852
+      1798277100.4249852,
+      1798277469.1835375
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21135,8 +21145,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 25,
-        "evaluated": 18,
+        "seen": 27,
+        "evaluated": 19,
         "published": 2
       }
     },
@@ -21466,9 +21476,9 @@
       "e2_rejected": 14,
       "e2_batches": 20,
       "e2_batches_vision": 2,
-      "rej_low_disc": 17,
+      "rej_low_disc": 18,
       "rej_no_sources": 12,
-      "rej_dup": 14,
+      "rej_dup": 15,
       "rej_local": 4,
       "amz_eu_checked": 4,
       "model_errors": {
