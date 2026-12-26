@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290591",
-    "bilbiamtengarsada/290592",
-    "descontosAinanas/184027",
     "descontosAinanas/184028",
     "chollometro/91015",
     "bilbiamtengarsada/290593",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/184893",
     "descontosAinanas/184894",
     "chollometro/91151",
-    "chollometro/91152"
+    "chollometro/91152",
+    "descontosAinanas/184895",
+    "descontosAinanas/184896",
+    "descontosAinanas/184897"
   ],
   "alerted_items": {
     "asin:B0GLJ483QY": {
@@ -3389,6 +3389,14 @@
     "asin:B08WCV89ZV": {
       "ts": 1798297547,
       "price": 9.99
+    },
+    "asin:B0H634CFSV": {
+      "ts": 1798297861,
+      "price": 914.77
+    },
+    "asin:B0FPFZQS79": {
+      "ts": 1798297922,
+      "price": 17.07
     }
   },
   "evaluated_fingerprints": [
@@ -8588,6 +8596,49 @@
       "ts": 1798297547.0749233,
       "channel": "Chollometro",
       "post_id": "chollometro/91152"
+    },
+    {
+      "tokens": [
+        "smartphone",
+        "google",
+        "pixel",
+        "11",
+        "pro",
+        "512gb",
+        "gemini",
+        "bateria",
+        "30",
+        "horas"
+      ],
+      "codes": [
+        "512gb"
+      ],
+      "strong_codes": [],
+      "price": 914.77,
+      "ts": 1798297861.727464,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184896"
+    },
+    {
+      "tokens": [
+        "calendario",
+        "advento",
+        "dinossauros",
+        "okyuk",
+        "2026",
+        "16",
+        "14",
+        "carros",
+        "brincar"
+      ],
+      "codes": [
+        "2026"
+      ],
+      "strong_codes": [],
+      "price": 17.07,
+      "ts": 1798297922.489603,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184897"
     }
   ],
   "pending_verify": {},
@@ -8646,7 +8697,8 @@
       1798290844.6834192,
       1798294051.7665532,
       1798295542.4184444,
-      1798297637.3336675
+      1798297637.3336675,
+      1798297970.7026317
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -8681,6 +8733,11 @@
     },
     "gemini-3.6-flash": {
       "ts": 1798286545,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.8-flash": {
+      "ts": 1798297970,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -10181,7 +10238,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 250
+      "2026-12-26": 254
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10217,7 +10274,7 @@
       "2026-12-23": 80,
       "2026-12-24": 55,
       "2026-12-25": 72,
-      "2026-12-26": 16
+      "2026-12-26": 18
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -10233,7 +10290,7 @@
       "2026-12-23": 299,
       "2026-12-24": 260,
       "2026-12-25": 249,
-      "2026-12-26": 106
+      "2026-12-26": 107
     },
     "vinted": {
       "2026-12-13": 6,
@@ -10246,13 +10303,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B001419S9S": [
-      {
-        "ts": 1797884352,
-        "p": 20.02,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B003H1CWPU": [
       {
         "ts": 1797884368,
@@ -21077,37 +21127,25 @@
         "p": 9.99,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0H634CFSV": [
+      {
+        "ts": 1798297861,
+        "p": 914.77,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0FPFZQS79": [
+      {
+        "ts": 1798297922,
+        "p": 17.07,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798289777,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291472",
-      "produto": "Mattel Masters of the Universe Castelo de Grayskull Vintage",
-      "promo": 94.53,
-      "market": 93.0,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 94,53 € está alinhado com o valor praticado por outros retalhistas no mercado, representando um desconto insignificante face à mediana d…",
-      "url": "https://www.amazon.es/dp/B0FDH1WBJK"
-    },
-    {
-      "ts": 1798289808,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291474",
-      "produto": "Nescafé Dolce Gusto Espresso Intenso Café em cápsulas, 180 unidades (2x packs de 90 un.)",
-      "promo": 38.73,
-      "market": 54.0,
-      "disc": 28,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto de cerca de 28% face ao preço de referência habitual na Amazon, mas a ausência de retalhistas independentes suficientes na evidê…",
-      "url": "https://www.amazon.es/dp/B07SLLTPHD"
-    },
     {
       "ts": 1798289897,
       "channel": "Dezcontos.pt",
@@ -21276,6 +21314,32 @@
       "stage": "2.ª auditoria",
       "reason": "A 9.99 € face à mediana de mercado de 13.56 € em 5 referências validadas (9.60 € – 17.95 €), garantindo 26% de desconto real (poupança de 3.57 €).",
       "url": "https://www.amazon.es/dp/B08WCV89ZV"
+    },
+    {
+      "ts": 1798297922,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184897",
+      "produto": "OKYUK Calendário do Advento de Dinossauros 2026 (16 dinossauros, 14 carros, mapa-mundo)",
+      "promo": 17.07,
+      "market": 25.66,
+      "disc": 33,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O produto apresenta um desconto real de 33% face ao preço habitual de referência, cumprindo o limiar exigido para a categoria. [Bloqueado Python: apenas 1 font…",
+      "url": "https://www.amazon.es/dp/B0FPFZQS79"
+    },
+    {
+      "ts": 1798297971,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184896",
+      "produto": "Google Pixel 11 Pro 512GB (1 unidade)",
+      "promo": 914.77,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes fiáveis para validar o preço de mercado; a evidência contém apenas a loja oficial Google e uma referência com preço…",
+      "url": "https://www.amazon.es/dp/B0H634CFSV"
     }
   ],
   "stage1_usage": {
@@ -21393,7 +21457,9 @@
       1798295483.8647928,
       1798296058.366894,
       1798296358.6375916,
-      1798297547.0748768
+      1798297547.0748768,
+      1798297861.7274237,
+      1798297922.4895651
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21401,7 +21467,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798296053,
+      "ts": 1798297885,
       "reason": "erro 432"
     }
   },
@@ -21539,8 +21605,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 101,
-        "evaluated": 52,
+        "seen": 104,
+        "evaluated": 54,
         "published": 9,
         "super_published": 4
       }
@@ -21865,15 +21931,15 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 86,
-      "e2_audited": 86,
+      "e1_candidates": 87,
+      "e2_audited": 87,
       "e2_approved": 44,
-      "e2_rejected": 42,
-      "e2_batches": 53,
+      "e2_rejected": 43,
+      "e2_batches": 54,
       "e2_batches_vision": 17,
       "rej_low_disc": 55,
-      "rej_no_sources": 48,
-      "rej_dup": 61,
+      "rej_no_sources": 50,
+      "rej_dup": 62,
       "rej_local": 12,
       "amz_eu_checked": 12,
       "model_errors": {
@@ -21881,11 +21947,12 @@
           "429": 6
         },
         "gemini-4-hydrogen": {
-          "5xx": 23,
+          "5xx": 24,
           "to": 3
         },
         "gemini-3.8-flash": {
-          "5xx": 26
+          "5xx": 26,
+          "429": 1
         },
         "gemini-3.6-flash": {
           "429": 1,
