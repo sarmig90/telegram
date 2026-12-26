@@ -5111,3 +5111,35 @@
 22:11:30 | INFO | [Descontos AINANAS] Sem novas publicações.
 22:11:31 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:11:31 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 22:15:47 WET (#52016690648) =====
+22:15:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:15:47 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:15:47 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:15:47 | INFO | [PortugalGeek] Sem novas publicações.
+22:15:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:15:48 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184977 (ASIN=B09XJJDZ8V, modelo=gemini-3.1-flash-lite)...
+22:15:53 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [235/900 hoje, 5064 mês]
+22:15:53 | INFO | Pesquisa web [tinysearch] 'Chinelos Havaianas Top Brasil unissexo preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [454 hoje, 11044 mês]
+22:15:55 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (12.0 EUR vs mediana 18.74 EUR, -36%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:15:55 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184978 (ASIN=B0G543R389, modelo=gemini-3.1-flash-lite)...
+22:15:57 | INFO | Pesquisa web [tinysearch] 'Estojo triplo Safta Jurassic World para criança preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [455 hoje, 11045 mês]
+22:16:05 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (5.08 EUR vs mediana 12.43 EUR, -59%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:16:05 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184979 (ASIN=B0G2P4QHG1, modelo=gemini-3.1-flash-lite)...
+22:16:11 | INFO | Pesquisa web [tinysearch] 'Figura Star Wars The Black Series IG-11 Nevarro Marshal 15 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [456 hoje, 11046 mês]
+22:16:18 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (20.32 EUR vs mediana 31.49 EUR, -35%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:16:18 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:16:18 | INFO | [Chollometro] Sem novas publicações.
+22:16:21 | INFO | Pesquisa reviews [tinysearch] 'Chinelos Havaianas Top Brasil, 1 par review pros cons problemas' -> 10 resultado(s) [457 hoje, 11047 mês]
+22:16:23 | INFO | Pesquisa reviews [tinysearch] 'Estojo triplo Safta Jurassic World (Castanho review pros cons problemas' -> 10 resultado(s) [458 hoje, 11048 mês]
+22:16:25 | INFO | Pesquisa reviews [tinysearch] 'Hasbro Star Wars The Black Series IG-11 (Nevarro review pros cons problemas' -> 10 resultado(s) [459 hoje, 11049 mês]
+22:16:25 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:16:25 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:16:25 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:16:25 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:16:25 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+22:16:25 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+22:16:34 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Chinelos Havaianas Top Brasil unissexo, 1 par — Preço promocional de 12,00 EUR fica 36% abaixo da mediana de mercado de 17,95 EUR, cumprindo o limiar de desconto real >= 35% com fontes independentes. [Bloqueado Python (2.ª auditoria): mediana real 17.95 EUR -> -33%]
+22:16:34 | INFO | Justificação reconciliada em Python (desconto no texto (61%) difere do cabeçalho (58%)): Estojo triplo Safta Jurassic World castanho, 1 unidade
+22:16:37 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (16/200 hoje)): Estojo triplo Safta Jurassic World castanho, 1 unidade (-58% / 6.99 EUR)
+22:16:37 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Figura Star Wars The Black Series IG-11 Nevarro Marshal, 15 cm, 1 unidade — Preço promocional de 20,32 EUR fica 33% abaixo da mediana de mercado de 29,94 EUR, cumprindo o limiar de desconto real >= 35% com fontes independentes. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
