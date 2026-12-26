@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290650",
     "descontosAinanas/184074",
     "bilbiamtengarsada/290651",
     "bilbiamtengarsada/290652",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291543",
     "bilbiamtengarsada/291544",
     "bilbiamtengarsada/291545",
-    "bilbiamtengarsada/291546"
+    "bilbiamtengarsada/291546",
+    "chollometro/91166"
   ],
   "alerted_items": {
     "asin:B0BGQ8FVJ3": {
@@ -3529,6 +3529,10 @@
     "asin:B0FDL86MKL": {
       "ts": 1798320991,
       "price": 19.31
+    },
+    "url:chollometro.com/ofertas/3-cajas-de-regalo-iluminadas-2131878": {
+      "ts": 1798321582,
+      "price": 11.99
     }
   },
   "evaluated_fingerprints": [
@@ -9216,6 +9220,19 @@
       "ts": 1798320991.0057473,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291546"
+    },
+    {
+      "tokens": [
+        "cajas",
+        "regalo",
+        "iluminadas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 11.99,
+      "ts": 1798321582.465088,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91166"
     }
   ],
   "pending_verify": {},
@@ -9307,7 +9324,8 @@
       1798319796.5589626,
       1798320193.9798272,
       1798320412.4978461,
-      1798320996.294278
+      1798320996.294278,
+      1798321585.620218
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -9357,6 +9375,11 @@
     },
     "gemini-4-hydrogen": {
       "ts": 1798300900,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.5-flash-lite": {
+      "ts": 1798321580,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -11027,7 +11050,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 441
+      "2026-12-26": 444
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11063,7 +11086,7 @@
       "2026-12-23": 80,
       "2026-12-24": 55,
       "2026-12-25": 72,
-      "2026-12-26": 52
+      "2026-12-26": 54
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -11079,7 +11102,7 @@
       "2026-12-23": 299,
       "2026-12-24": 260,
       "2026-12-25": 249,
-      "2026-12-26": 222
+      "2026-12-26": 224
     },
     "vinted": {
       "2026-12-13": 6,
@@ -21952,24 +21975,18 @@
         "p": 19.31,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "url:chollometro.com/ofertas/3-cajas-de-regalo-iluminadas-2131878": [
+      {
+        "ts": 1798321582,
+        "p": 11.99,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798319756,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184962",
-      "produto": "Conjunto de 10 pincéis Pelikan (Starter-Set)",
-      "promo": 7.12,
-      "market": 10.33,
-      "disc": 31,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto de 31% face ao preço anterior na Amazon, mas não existem retalhistas independentes suficientes na evidência para validação cruza…",
-      "url": "https://www.amazon.es/dp/B07B525WBT"
-    },
     {
       "ts": 1798319799,
       "channel": "Descontos AINANAS",
@@ -22151,6 +22168,19 @@
       "stage": "2.ª auditoria",
       "reason": "Embora o preço promocional de 19,31€ seja inferior ao preço de retalho (39,90€), a falta de histórico de preço verificado (CamelCamelCamel/Keepa) e a ausência…",
       "url": "https://www.amazon.es/dp/B0FDL86MKL"
+    },
+    {
+      "ts": 1798321587,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91166",
+      "produto": "Conjunto de 3 caixas de presente iluminadas LED (genérico)",
+      "promo": 11.99,
+      "market": 40.0,
+      "disc": 70,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes suficientes (apenas 1 retalhista válido encontrado, exigem-se >= 2) e ausência de histórico de preço verificado par…",
+      "url": "https://www.chollometro.com/ofertas/3-cajas-de-regalo-iluminadas-2131878?utm_source=telegram&utm_medium=social&utm_content=chollometro"
     }
   ],
   "stage1_usage": {
@@ -22382,14 +22412,15 @@
       1798320991.0057037
     ],
     "gemini-3.1-flash-lite": [
-      1798306379.363603
+      1798306379.363603,
+      1798321582.4650452
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798320679,
+      "ts": 1798321564,
       "reason": "erro 432"
     }
   },
@@ -22590,8 +22621,8 @@
         "published": 1
       },
       "2026-12-26": {
-        "seen": 30,
-        "evaluated": 10,
+        "seen": 31,
+        "evaluated": 11,
         "published": 3,
         "super_published": 2
       }
@@ -22853,14 +22884,14 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 146,
-      "e2_audited": 146,
+      "e1_candidates": 147,
+      "e2_audited": 147,
       "e2_approved": 72,
-      "e2_rejected": 74,
-      "e2_batches": 89,
+      "e2_rejected": 75,
+      "e2_batches": 90,
       "e2_batches_vision": 17,
       "rej_low_disc": 90,
-      "rej_no_sources": 96,
+      "rej_no_sources": 97,
       "rej_dup": 96,
       "rej_local": 20,
       "amz_eu_checked": 26,
@@ -22887,7 +22918,8 @@
           "to": 1
         },
         "gemini-3.5-flash-lite": {
-          "5xx": 1
+          "5xx": 1,
+          "429": 1
         }
       }
     }
