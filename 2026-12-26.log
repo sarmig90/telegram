@@ -4800,3 +4800,52 @@
 21:16:36 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 21:16:39 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Jack & Jones Calças Original Baggy para homem — Rejeitado por falta de histórico de preço na Amazon (historico_amazon_na_evidencia: false) e apenas 1 retalhista independente claro (About You) para o modelo específico 'Original Baggy' a preço cheio; a presença de outlets a preços inferiores ou similares invalida a perceção de 'imperdível' sem confirmação de disponibilidade e preço base real.
 21:16:41 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (59/95 hoje)): Fato de treino Under Armour UA Knit para homem (-36% / 21.39 EUR)
+
+===== RUN 2026-12-26 21:20:55 WET (#52010330220) =====
+21:20:55 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:20:56 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291538 (ASIN=B0FC7V761X, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+21:21:14 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [205/900 hoje, 5034 mês]
+21:21:14 | INFO | Pesquisa web [tinysearch] 'Columbia Hikebound II Casaco impermeável para homem preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [417 hoje, 11007 mês]
+21:21:14 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:21:14 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:21:26 | INFO | TinyFetch: 2/3 URL(s) lidos -> 0 preço(s) extraído(s) [207/900 hoje, 5036 mês]
+21:21:26 | INFO | Pesquisa web [ddgs] 'Columbia Hikebound II Casaco impermeável para homem preço Portugal Espanha' -> 5 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [44 hoje, 1632 mês]
+21:21:29 | WARNING | Erro na pesquisa ddgs (Columbia Hikebound II Casaco impermeável preço): No results found.
+21:21:29 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+21:21:31 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (56.88 EUR vs mediana 85.24 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:21:32 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291539 (ASIN=B07QJCSH82, modelo=gemini-3.5-flash-lite)...
+21:21:35 | INFO | Pesquisa web [tinysearch] 'Marcilla Gran Aroma Café moído natural 500 g x 3 preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [418 hoje, 11008 mês]
+21:21:42 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Marcilla Café moído natural Gran Aroma 500 g x 3 — O preço promocional de 20,21€ para o pack de 3 unidades representa um desconto de 25% face à mediana dos preços de mercado (26,85€), não atingindo o patamar de imperdível. [Bloqueado Python: teto média 90d 30.03 EUR (lojas 36.51 EUR) -> -33%]
+21:21:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291540 (ASIN=B0GPRN62TC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+21:21:45 | INFO | Pesquisa web [tinysearch] 'Nike Run Defy Sapatilhas de corrida em estrada para homem preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [419 hoje, 11009 mês]
+21:22:04 | INFO | Amazon EU [B0GPRN62TC]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 45.72 € [210/900 hoje, 5039 mês]
+21:22:04 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Nike Run Defy | Sapatilhas de corrida em estrada para homem — O preço promocional de 45,72€ na Amazon apresenta um desconto real de 24% face ao valor habitual de mercado de 59,99€ praticado em Portugal, não atingindo o patamar de imperdível. [Bloqueado Python: mediana real 59.99 EUR -> -24%]
+21:22:04 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:22:04 | INFO | [PortugalGeek] Sem novas publicações.
+21:22:05 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:22:05 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184965 (ASIN=B0D45M9VZQ, modelo=gemini-3.5-flash-lite)...
+21:22:11 | INFO | Pesquisa web [tinysearch] 'Projetor de histórias Little Tikes Story Dream Machine com 3 preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [420 hoje, 11010 mês]
+21:22:15 | INFO | Pesquisa web [ddgs] 'Projetor de histórias Little Tikes Story Dream Machine com 3 preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 3/2 lojas indep. relevantes) [45 hoje, 1633 mês]
+21:22:23 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Little Tikes Story Dream Machine (Kit de início com projetor, 3 contos e 1 personagem) — O preço promocional na Amazon é ligeiramente superior ao valor praticado por outros retalhistas no mercado, pelo que não constitui uma oportunidade de poupança real. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+21:22:23 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184966 (ASIN=B0C3766XMC, modelo=gemini-3.5-flash-lite)...
+21:22:27 | INFO | Pesquisa web [tinysearch] 'Fritadeira a ar Petra Dual de 7 6 litros com preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [421 hoje, 11011 mês]
+21:22:30 | INFO | Pesquisa web [tinysearch] 'Fritadeira a ar Petra Dual de 7 6 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [422 hoje, 11012 mês]
+21:22:38 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Fritadeira a ar Petra Dual PT5196GWVDE 7,6 L (1 unidade) — O desconto real face ao preço habitual verificado na evidência é inferior a 20%, não preenchendo os critérios para ser considerado imperdível.
+21:22:38 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184967 (ASIN=B0GPDB9DHW, modelo=gemini-3.5-flash-lite)...
+21:22:41 | INFO | Pesquisa web [tinysearch] 'Caneca Patrulha Pata 3D 500ml com forma de personagem e preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [423 hoje, 11013 mês]
+21:22:48 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Kids Licensing Caneca Patrulha Pata 3D 500ml — Apesar de o preço promocional parecer atrativo face ao valor riscado, a falta de preços suficientes em retalhistas independentes na evidência impede a validação rigorosa do desconto real.
+21:22:49 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:22:50 | INFO | [Chollometro] A avaliar chollometro/91165 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+21:22:52 | INFO | Pesquisa web [tinysearch] 'Promo si gastas en artículos seleccionados preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [424 hoje, 11014 mês]
+21:22:59 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [212/900 hoje, 5041 mês]
+21:22:59 | INFO | Pesquisa web [ddgs] 'Promo si gastas en artículos seleccionados preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [46 hoje, 1634 mês]
+21:23:03 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [213/900 hoje, 5042 mês]
+21:23:03 | INFO | Pesquisa web [ddgs] 'Promo si gastas en artículos preço' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [47 hoje, 1635 mês]
+21:23:11 | INFO | [Chollometro] Rejeitado (gemini-3.5-flash-lite | baixa): Promoção genérica Amazon: 5€ de desconto em gastos de 15€ em artigos selecionados — Trata-se de uma campanha promocional genérica aplicável a uma seleção de artigos na Amazon.es e não de um produto específico, impossibilitando a comparação direta de preços em retalhistas independentes.
+21:23:13 | INFO | Pesquisa reviews [tinysearch] 'Columbia Casaco impermeável Hikebound II Homem review pros cons problemas' -> 9 resultado(s) [425 hoje, 11015 mês]
+21:23:13 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:23:13 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:23:13 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:23:13 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:23:13 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+21:23:15 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Columbia Casaco impermeável Hikebound II Homem — O preço promocional de 56,88 € representa um desconto real de 25% face à mediana de mercado de 76,27 € (baseada em 3 registos independentes). Embora o desconto não atinja os 35% ideais, o preço está abaixo do mínimo encontrado em retalhistas independentes (66,49 €), validando a oportunidade. [Bloqueado Python (2.ª auditoria): mediana real 66.49 EUR -> -14%]
