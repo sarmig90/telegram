@@ -2027,3 +2027,61 @@
 10:23:12 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
 10:23:12 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 10:23:13 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Sapatos de caminhada Adidas Terrex Anylander Mulher (1 par) — O preço promocional de 43,29€ representa uma poupança real de 16,71€ face à mediana de mercado de 60,00€, validando a relação qualidade/preço da marca Adidas Terrex. [Bloqueado Python (2.ª auditoria): mediana real 61.50 EUR -> -30%]
+
+===== RUN 2026-12-26 10:25:37 WET (#51934400845) =====
+10:25:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:25:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291444 (ASIN=B0BKQ7LLMY, modelo=gemini-3.5-flash-lite)...
+10:25:41 | INFO | Pesquisa web [tinysearch] 'Helly Hansen Ridgeline Gorro de malha para homem preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [137 hoje, 10727 mês]
+10:25:42 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+10:25:42 | INFO | Pesquisa web [exa] 'Helly Hansen Ridgeline Gorro de malha para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [25/45 hoje, 789 mês]
+10:25:46 | INFO | Justificação reconciliada em Python (desconto no texto (50%) difere do cabeçalho (28%)): Helly Hansen Ridgeline Beanie, Gorro de malha para homem (1…
+10:25:46 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (16.48 EUR vs mediana 22.77 EUR, -28%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:25:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291445 (ASIN=B08ZMPDR6F, modelo=gemini-3.5-flash-lite)...
+10:25:50 | INFO | Pesquisa web [tinysearch] 'Dolce Gabbana Dolce Rose Eau de toilette feminina 50 ml preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [138 hoje, 10728 mês]
+10:25:58 | INFO | Justificação reconciliada em Python (desconto no texto (42%) difere do cabeçalho (22%)): Dolce & Gabbana Dolce Rose Eau de Toilette feminina, 50 ml
+10:25:58 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (48.07 EUR vs mediana 61.49 EUR, -22%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:25:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291446 (ASIN=B0GWQY6HY6, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:26:01 | INFO | Pesquisa web [tinysearch] 'L'OCCITANE Verbena Leite corporal hidratante 250 ml preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [139 hoje, 10729 mês]
+10:26:09 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (19.29 EUR vs mediana 27.44 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:26:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291447 (ASIN=B0G62VRGL3, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:26:13 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [42/900 hoje, 4871 mês]
+10:26:13 | INFO | Pesquisa web [tinysearch] 'Blink Video Doorbell 2K Videoporteiro sem fios com bateria e preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [140 hoje, 10730 mês]
+10:26:13 | INFO | Pesquisa web [exa] 'Blink Video Doorbell 2K Videoporteiro sem fios com bateria e preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 0/2 lojas indep. relevantes) [26/45 hoje, 790 mês]
+10:26:16 | WARNING | Erro na pesquisa ddgs (Blink Video Doorbell 2K Videoporteiro sem fios com bateria e preço Portugal Espanha): No results found.
+10:26:17 | INFO | Pesquisa Google Shopping [serpapi] 'Blink Video Doorbell 2K Videoporteiro sem fios com bateria e' -> 3 loja(s) (3 independentes, 2/8 hoje, 122 mês)
+10:26:25 | WARNING | API Gemini indisponível (503 em 2.2s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+10:26:34 | INFO | Justificação reconciliada em Python (desconto no texto (41%) difere do cabeçalho (29%)): Blink Video Doorbell 2K+ com Sync Module Core
+10:26:34 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (35.57 EUR vs mediana 49.99 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:26:35 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291448 (ASIN=B0C68TBGVN, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:26:58 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [45/900 hoje, 4874 mês]
+10:26:58 | INFO | Pesquisa web [tinysearch] 'Nike Court Air Zoom Lite 3 Sapatilhas de ténis para preço Portugal Espanha' -> 4 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [141 hoje, 10731 mês]
+10:27:19 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [46/900 hoje, 4875 mês]
+10:27:19 | INFO | Pesquisa web [tinysearch] 'Nike Court Air Zoom Lite 3 Sapatilhas de preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [142 hoje, 10732 mês]
+10:27:28 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [49/900 hoje, 4878 mês]
+10:27:28 | INFO | Pesquisa web [exa] 'Nike Court Air Zoom Lite 3 Sapatilhas de ténis para preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [27/45 hoje, 791 mês]
+10:27:35 | INFO | Justificação reconciliada em Python (desconto no texto (38%) difere do cabeçalho (44%)): Nike Court Air Zoom Lite 3 Sapatilhas para Mulher (Tamanho…
+10:27:35 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (26.25 EUR vs mediana 46.97 EUR, -44%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:27:36 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:27:36 | INFO | [PortugalGeek] Sem novas publicações.
+10:27:37 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:27:37 | INFO | [Descontos AINANAS] Sem novas publicações.
+10:27:37 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:27:37 | INFO | [Chollometro] Sem novas publicações.
+10:27:40 | INFO | Pesquisa reviews [tinysearch] 'Helly Hansen Ridgeline Beanie, Gorro de malha para review pros cons problemas' -> 10 resultado(s) [143 hoje, 10733 mês]
+10:27:45 | INFO | Pesquisa reviews [tinysearch] 'Dolce & Gabbana Dolce Rose Eau de Toilette review pros cons problemas' -> 3 resultado(s) [144 hoje, 10734 mês]
+10:27:47 | INFO | Pesquisa reviews [tinysearch] 'L'Occitane Leite de Corpo Verveine review pros cons problemas' -> 10 resultado(s) [145 hoje, 10735 mês]
+10:27:47 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-helium (thinking=LOW)...
+10:27:47 | WARNING | Quota diária (RPD) esgotada em gemini-helium — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+10:27:47 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:28:32 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+10:28:32 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+10:29:15 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+10:29:15 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+10:29:46 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Helly Hansen Ridgeline Beanie, Gorro de malha para homem (1 unidade) — O preço promocional de 16,48 € representa um desconto real de 53% face à mediana de mercado de 34,90 € apurada em lojas da especialidade. Trata-se de uma excelente relação qualidade/preço para um gorro da Helly Hansen. [Bloqueado Python (2.ª auditoria): teto média 90d 22.77 EUR (lojas 34.90 EUR) -> -28%]
+10:29:46 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Dolce & Gabbana Dolce Rose Eau de Toilette feminina, 50 ml — O valor em promoção de 48,07 € equivale a uma redução real de 42% em relação à mediana de mercado de 82,50 €. Boa oportunidade num perfume de marca de luxo. [Bloqueado Python (2.ª auditoria): teto média 90d 61.49 EUR (lojas 82.50 EUR) -> -22%]
+10:29:49 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (5/16 hoje)): L'Occitane Leite de Corpo Verveine 250 ml (-29% / 7.71 EUR)
+10:29:52 | INFO | Pesquisa reviews [tinysearch] 'Blink Video Doorbell 2K+ com Sync Module Core review pros cons problemas' -> 10 resultado(s) [146 hoje, 10736 mês]
+10:29:54 | INFO | Pesquisa reviews [tinysearch] 'Nike Court Air Zoom Lite 3 Sapatilhas para review pros cons problemas' -> 10 resultado(s) [147 hoje, 10737 mês]
+10:29:54 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+10:30:03 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (6/16 hoje)): Blink Video Doorbell 2K+ com Sync Module Core (-29% / 14.42 EUR)
+10:30:05 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (6/16 hoje)): Nike Court Air Zoom Lite 3 Sapatilhas para Mulher (Tamanho 39) (-25% / 8.7 EUR)
