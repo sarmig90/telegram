@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290522",
-    "bilbiamtengarsada/290523",
     "bilbiamtengarsada/290524",
     "bilbiamtengarsada/290525",
     "bilbiamtengarsada/290526",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/291383",
     "bilbiamtengarsada/291384",
     "bilbiamtengarsada/291385",
-    "bilbiamtengarsada/291386"
+    "bilbiamtengarsada/291386",
+    "bilbiamtengarsada/291387",
+    "bilbiamtengarsada/291388"
   ],
   "alerted_items": {
     "asin:B00JLZZ19K": {
@@ -3376,6 +3376,14 @@
     "asin:B0FC2W6FS3": {
       "ts": 1798243575,
       "price": 30.49
+    },
+    "asin:B00E8IDXCC": {
+      "ts": 1798243853,
+      "price": 14.02
+    },
+    "asin:B0D7PV5KNZ": {
+      "ts": 1798243863,
+      "price": 13.63
     }
   },
   "evaluated_fingerprints": [
@@ -8763,6 +8771,48 @@
       "ts": 1798243575.7455335,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291385"
+    },
+    {
+      "tokens": [
+        "similar",
+        "azul",
+        "pepe",
+        "jeans",
+        "eggo",
+        "long",
+        "t-shirt",
+        "preta",
+        "manga",
+        "comprida"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.02,
+      "ts": 1798243853.6546924,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291387"
+    },
+    {
+      "tokens": [
+        "fisher-price",
+        "puppy",
+        "perfection",
+        "tapete",
+        "atividades",
+        "gigante",
+        "bebe",
+        "91",
+        "107",
+        "cm"
+      ],
+      "codes": [
+        "107"
+      ],
+      "strong_codes": [],
+      "price": 13.63,
+      "ts": 1798243863.4003477,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291388"
     }
   ],
   "pending_verify": {},
@@ -8814,7 +8864,8 @@
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
       1798243353.5658653,
-      1798243581.700395
+      1798243581.700395,
+      1798243867.2905962
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -10198,7 +10249,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 11
+      "2026-12-26": 14
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10260,20 +10311,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0BZ55G28D": [
-      {
-        "ts": 1797860148,
-        "p": 10.61,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B00AKFFXUW": [
-      {
-        "ts": 1797860158,
-        "p": 19.31,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FRV2D8QG": [
       {
         "ts": 1797860497,
@@ -21113,37 +21150,25 @@
         "p": 30.49,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B00E8IDXCC": [
+      {
+        "ts": 1798243853,
+        "p": 14.02,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0D7PV5KNZ": [
+      {
+        "ts": 1798243863,
+        "p": 13.63,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798241187,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184793",
-      "produto": "Jack & Jones Hoodie e fecho Jjebradley para homem",
-      "promo": 23.2,
-      "market": 34.99,
-      "disc": 34,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apenas foi encontrada uma fonte independente de mercado (Fortestore a 34,99€), impedindo a classificação com confiança alta por falta de um segundo retalhista…",
-      "url": "https://www.amazon.es/dp/B0C7HDP32L"
-    },
-    {
-      "ts": 1798241197,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291357",
-      "produto": "Amazon Kindle Scribe 11\" 64 GB com Caneta Premium",
-      "promo": 406.6,
-      "market": 569.99,
-      "disc": 29,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O desconto real de 29% face ao preço de referência da Amazon.es (569,99 €) não atinge o limiar de 35% exigido para oferta imperdível sem mínimo histórico compr…",
-      "url": "https://www.amazon.es/dp/B0FC254WQH"
-    },
     {
       "ts": 1798241486,
       "channel": "Dezcontos.pt",
@@ -21312,6 +21337,32 @@
       "stage": "2.ª auditoria",
       "reason": "O preço de 30,49€ é ligeiramente inferior ao mínimo histórico comprovado (30,68€) e representa um desconto de 34% face à mediana de mercado, cumprindo o critér…",
       "url": "https://www.amazon.es/dp/B0FC2W6FS3"
+    },
+    {
+      "ts": 1798243853,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291387",
+      "produto": "Pepe Jeans Eggo Long N M T-shirt de manga comprida para homem",
+      "promo": 14.02,
+      "market": 30.49,
+      "disc": 54,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do desconto anunciado face ao preço de referência, a ausência de pelo menos duas fontes independentes válidas na evidência impede a validação rigorosa d…",
+      "url": "https://www.amazon.es/dp/B00E8IDXCC"
+    },
+    {
+      "ts": 1798243868,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291388",
+      "produto": "Fisher-Price Puppy Perfection | Tapete de atividades gigante para bebé, 91 x 107 cm (1 un…",
+      "promo": 13.63,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de evidência de preço de mercado para o modelo específico 'Puppy Perfection' (91x107 cm). As fontes encontradas referem variantes diferente…",
+      "url": "https://www.amazon.es/dp/B0D7PV5KNZ"
     }
   ],
   "stage1_usage": {
@@ -21553,7 +21604,9 @@
       1798243325.0610259,
       1798243343.0108426,
       1798243565.6209476,
-      1798243575.7454858
+      1798243575.7454858,
+      1798243853.6546507,
+      1798243863.400303
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21627,8 +21680,8 @@
         "super_published": 24
       },
       "2026-12-26": {
-        "seen": 7,
-        "evaluated": 6,
+        "seen": 9,
+        "evaluated": 8,
         "published": 4,
         "super_published": 1
       }
@@ -22008,13 +22061,14 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 5,
-      "e2_audited": 5,
+      "e1_candidates": 6,
+      "e2_audited": 6,
       "e2_approved": 4,
-      "e2_batches": 2,
+      "e2_rejected": 2,
+      "e2_batches": 3,
       "rej_low_disc": 2,
       "rej_dup": 1,
-      "e2_rejected": 1
+      "rej_no_sources": 2
     }
   }
 }
