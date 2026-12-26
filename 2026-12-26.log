@@ -3356,3 +3356,38 @@
 15:55:37 | INFO | [Descontos AINANAS] Sem novas publicações.
 15:55:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 15:55:38 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 16:01:09 WET (#51972035203) =====
+16:01:09 | INFO | [Manual] A avaliar mensagem 127 (Encaminhado (Descontos Bilbicos 🇵🇹🔥), ASIN=B0H4MBBDGC)...
+16:01:30 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [110/900 hoje, 4939 mês]
+16:01:30 | INFO | Pesquisa web [tinysearch] 'Ateroll Aquecedor elétrico de baixo consumo 1500 W com oscilação preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/3 lojas indep. relevantes) [258 hoje, 10848 mês]
+16:01:30 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+16:01:30 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+16:01:34 | WARNING | Erro na pesquisa ddgs (Ateroll Aquecedor elétrico de baixo consumo 1500 W com oscilação preço Portugal Espanha): No results found.
+16:01:35 | INFO | Pesquisa Google Shopping [serpapi] 'Ateroll Aquecedor elétrico de baixo consumo 1500 W com oscilação' -> 6 loja(s) (5 independentes, 3/8 hoje, 123 mês)
+16:01:40 | INFO | Pesquisa reviews [tinysearch] 'Ateroll | Aquecedor cerâmico elétrico 1500W com oscilação review pros cons problemas' -> 8 resultado(s) [259 hoje, 10849 mês]
+16:01:40 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+16:01:40 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+16:01:40 | WARNING | Quota diária (RPD) esgotada em gemini-4-hydrogen — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+16:01:40 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:01:40 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:01:40 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+16:01:42 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+16:01:45 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'De'Longhi HEC1220 preço Portugal' -> 10 resultado(s) (0 PDP com preço, 0 PDP sem preço) [260 hoje, 10850 mês]
+16:01:47 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'De'Longhi HEC1220 amazon.es' -> 10 resultado(s) (0 PDP com preço, 0 PDP sem preço) [261 hoje, 10851 mês]
+16:01:49 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Rowenta Comfort Heat CO4020 preço Portugal' -> 10 resultado(s) (1 PDP com preço, 0 PDP sem preço) [262 hoje, 10852 mês]
+16:01:56 | INFO | [Manual] Vinted 'Ateroll radiateur céramique | Ateroll calefactor cerámico' (tipo=-) -> 1 anúncio(s) bruto(s), 0 pré-filtrado(s), 0 válido(s) [1/10 hoje, 21 mês]
+16:01:57 | INFO | [Manual] Resposta enviada (aprovado=False | gemini-3.5-flash-lite): Ateroll Aquecedor cerâmico elétrico 1500W com oscilação de 75° (1 unidade)
+16:01:57 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:01:57 | INFO | [Dezcontos.pt] Sem novas publicações.
+16:01:58 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:01:58 | INFO | [PortugalGeek] Sem novas publicações.
+16:01:58 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+16:01:58 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184910 (ASIN=B0GZ32CH84, modelo=gemini-3.5-flash-lite)...
+16:02:07 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://omeujardim.pt/passadeira-eletrica-dobravel-motor-500w-com-5-programas-e-tela-lcd-164x70x125cm-preto -> https://omeujardim.pt/passadeiras/
+16:02:07 | INFO | Pesquisa web [tinysearch] 'Passadeira dobrável HOMETRO 5 em 1 com inclinação de preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [263 hoje, 10853 mês]
+16:02:15 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): HOMETRO Passadeira dobrável 5 em 1 com inclinação 9% — A falta de pelo menos duas fontes independentes externas para o modelo HOMETRO impede a confirmação rigorosa do preço de mercado habitual, resultando numa confiança baixa.
+16:02:15 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:02:16 | INFO | [Chollometro] A avaliar chollometro/91154 (ASIN=B0DJC3YHJP, modelo=gemini-3.5-flash-lite)...
+16:02:19 | INFO | Pesquisa web [tinysearch] 'HeroQuest First Light de Avalon Hill preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [264 hoje, 10854 mês]
+16:02:26 | INFO | [Chollometro] Rejeitado (gemini-3.5-flash-lite | alta): Avalon Hill HeroQuest First Light (El Despertar), 1 unidade — O preço promocional de 22.49€ apresenta um desconto real de cerca de 42% face à mediana dos retalhistas independentes, constituindo uma excelente oportunidade para este jogo de tabuleiro. [Bloqueado Python: teto média 90d 31.41 EUR (lojas 39.95 EUR) -> -28%]
