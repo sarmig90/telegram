@@ -5361,3 +5361,42 @@
 23:15:46 | INFO | [Descontos AINANAS] Sem novas publicações.
 23:15:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 23:15:47 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 23:20:48 WET (#52024071357) =====
+23:20:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:20:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291559 (ASIN=B08ZDKNQQN, modelo=gemini-3.1-flash-lite)...
+23:20:53 | INFO | Pesquisa web [tinysearch] 'Joma Elite VIII Calças desportivas para homem preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [474 hoje, 11064 mês]
+23:20:55 | INFO | Justificação reconciliada em Python (desconto no texto (60%) difere do cabeçalho (55%)): Joma Elite VIII Calças desportivas para homem (1 unidade)
+23:20:55 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (12.19 EUR vs mediana 26.94 EUR, -55%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:20:56 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291560 (ASIN=B0987R7G4V, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:20:59 | INFO | Pesquisa web [tinysearch] 'Star Wars 3451726 Mala de cabine 38 x 55 x preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [475 hoje, 11065 mês]
+23:21:09 | INFO | Amazon EU [B0987R7G4V]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 58.41 € [246/900 hoje, 5075 mês]
+23:21:09 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Mala de cabine Star Wars 3451726 (38 x 55 x 20 cm) — O preço promocional está alinhado com o mercado, sendo inclusive superior ao praticado por outros retalhistas em Portugal, não configurando uma oportunidade imperdível. [Bloqueado Python: mediana real 55.29 EUR -> +6%]
+23:21:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291561 (ASIN=B006ZL3QRM, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:21:13 | INFO | Pesquisa web [tinysearch] 'NRS Healthcare M14686 Lets Go Andarilho para interiores preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [476 hoje, 11066 mês]
+23:21:13 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+23:21:13 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+23:21:20 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [248/900 hoje, 5077 mês]
+23:21:20 | INFO | Pesquisa web [ddgs] 'NRS Healthcare M14686 Lets Go Andarilho para interiores preço Portugal Espanha' -> 4 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [65 hoje, 1653 mês]
+23:21:29 | WARNING | Erro na pesquisa ddgs (NRS Healthcare M14686 Lets Go preço): error sending request for url (https://www.mojeek.com/search?q=NRS+Healthcare+M14686+Lets+Go+pre%C3%A7o) > operation timed out
+23:21:29 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+23:21:36 | INFO | Justificação reconciliada em Python (desconto no texto (40%) difere do cabeçalho (44%)): NRS Healthcare M14686 Lets Go (Andarilho de interior)
+23:21:36 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (145.4 EUR vs mediana 257.48 EUR, -44%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:21:36 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:21:36 | INFO | [PortugalGeek] Sem novas publicações.
+23:21:37 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:21:37 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:21:37 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:21:37 | INFO | [Chollometro] Sem novas publicações.
+23:21:39 | INFO | Pesquisa reviews [tinysearch] 'Joma Elite VIII Calças desportivas para homem review pros cons problemas' -> 2 resultado(s) [477 hoje, 11067 mês]
+23:21:42 | INFO | Pesquisa reviews [tinysearch] 'NRS Healthcare M14686 Lets Go (Andarilho de interior review pros cons problemas' -> 10 resultado(s) [478 hoje, 11068 mês]
+23:21:42 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+23:21:42 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:21:42 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:21:42 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:21:42 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+23:21:42 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+23:21:51 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Joma Elite VIII Calças desportivas para homem (1 unidade) — O desconto de 55% face à média de 90 dias (26,94 EUR) é real, mas a única loja externa vende um modelo diferente (calções, não calças longas), pelo que não há preço de mercado válido para o mesmo produto e a confiança é baixa.
+23:21:51 | INFO | Justificação reconciliada em Python (desconto no texto (51%) difere do cabeçalho (44%)): NRS Healthcare M14686 Lets Go (Andarilho de interior, 1 uni…
+23:21:54 | INFO | Amazon EU [B006ZL3QRM]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 145.40 € [251/900 hoje, 5080 mês]
+23:21:59 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (20/200 hoje)): NRS Healthcare M14686 Lets Go (Andarilho de interior, 1 unidade) (-44% / 112.08 EUR)
