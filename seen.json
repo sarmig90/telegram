@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290536",
     "bilbiamtengarsada/290537",
     "bilbiamtengarsada/290538",
     "descontosAinanas/183970",
@@ -2005,7 +2004,8 @@
     "chollometro/91138",
     "descontosAinanas/184802",
     "descontosAinanas/184803",
-    "chollometro/91139"
+    "chollometro/91139",
+    "descontosAinanas/184804"
   ],
   "alerted_items": {
     "asin:B0DJDRBY6R": {
@@ -2275,6 +2275,10 @@
     "asin:B0GDGPJL22": {
       "ts": 1798271777,
       "price": 37.19
+    },
+    "asin:B0G1ZCBMC5": {
+      "ts": 1798273360,
+      "price": 4.56
     }
   },
   "evaluated_items": {
@@ -3342,6 +3346,10 @@
     "asin:B0F6YQFXKY": {
       "ts": 1798271771,
       "price": 16.59
+    },
+    "asin:B0G1ZCBMC5": {
+      "ts": 1798273255,
+      "price": 4.56
     }
   },
   "evaluated_fingerprints": [
@@ -8455,6 +8463,24 @@
       "ts": 1798271771.679176,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184803"
+    },
+    {
+      "tokens": [
+        "figura",
+        "acao",
+        "marvel",
+        "spidey",
+        "his",
+        "amazing",
+        "friends",
+        "cm"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 4.56,
+      "ts": 1798273255.951562,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184804"
     }
   ],
   "pending_verify": {},
@@ -8481,7 +8507,8 @@
       1798245973.027843,
       1798246552.1660867,
       1798268988.4186127,
-      1798271774.0708897
+      1798271774.0708897,
+      1798273354.5445533
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -9842,6 +9869,25 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184802",
       "produto": "Pepe Jeans Camisola com capuz para homem (1 unidade)"
+    },
+    {
+      "tokens": [
+        "hasbro",
+        "marvel",
+        "spidey",
+        "his",
+        "amazing",
+        "friends",
+        "figura",
+        "cm"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 4.56,
+      "ts": 1798273360.012646,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184804",
+      "produto": "Hasbro Marvel Spidey and His Amazing Friends Figura 7,6 cm (1 unidade)"
     }
   ],
   "tg_update_offset": 162590784,
@@ -9883,7 +9929,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 56
+      "2026-12-26": 58
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20785,6 +20831,13 @@
         "p": 16.59,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0G1ZCBMC5": [
+      {
+        "ts": 1798273255,
+        "p": 4.56,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -20987,7 +21040,9 @@
     }
   ],
   "stage1_usage": {
-    "gemini-3.5-flash-lite": [],
+    "gemini-3.5-flash-lite": [
+      1798273255.9515047
+    ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -21132,9 +21187,9 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 10,
-        "evaluated": 8,
-        "published": 1
+        "seen": 11,
+        "evaluated": 9,
+        "published": 2
       }
     },
     "chollometro": {
@@ -21454,11 +21509,11 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 22,
-      "e2_audited": 22,
-      "e2_approved": 12,
+      "e1_candidates": 23,
+      "e2_audited": 23,
+      "e2_approved": 13,
       "e2_rejected": 10,
-      "e2_batches": 15,
+      "e2_batches": 16,
       "rej_low_disc": 10,
       "rej_no_sources": 10,
       "rej_dup": 8,
@@ -21467,6 +21522,15 @@
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
           "429": 2
+        },
+        "gemini-4-hydrogen": {
+          "5xx": 1
+        },
+        "gemini-3.8-flash": {
+          "5xx": 1
+        },
+        "gemini-3.6-flash": {
+          "5xx": 1
         }
       }
     }
