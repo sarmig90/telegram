@@ -278,3 +278,32 @@
 00:41:47 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Used 748, Requested 751. Please try again in 29.94s. Need more tokens…
 00:41:47 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 00:41:51 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Educa Puzzle 500 peças Paraíso Tropical (Ref. 15512), 1 unidade — Mediana dos retalhistas independentes: 9,47 EUR; desconto real de 28% face ao preço promocional de 6,59 EUR, sem histórico de preço Amazon necessário por existirem 2 fontes independentes válidas. [Bloqueado Python (2.ª auditoria): mediana real 9.47 EUR -> -30%]
+
+===== RUN 2026-12-26 00:45:46 WET (#51872818294) =====
+00:45:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:45:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291403 (ASIN=B0GGBQMR8W, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+00:45:50 | INFO | Pesquisa web [tinysearch] 'Calvin Klein Casual Roller Buckle LV04D7098G Cinto castanho para homem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [39 hoje, 10629 mês]
+00:45:50 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:45:50 | INFO | Pesquisa web [exa] 'Calvin Klein Casual Roller Buckle LV04D7098G Cinto castanho para homem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [5/45 hoje, 769 mês]
+00:45:54 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.32 EUR vs mediana 50.73 EUR, -60%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+00:45:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291404 (ASIN=B00X9W8Y18, modelo=gemini-3.5-flash-lite)...
+00:45:59 | INFO | Pesquisa web [tinysearch] 'L'Oréal Paris Men Expert Power Age Creme facial reafirmante 50 preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [40 hoje, 10630 mês]
+00:46:06 | INFO | Justificação reconciliada em Python (desconto no texto (60%) difere do cabeçalho (34%)): L'Oréal Paris Men Expert Power Age Creme facial reafirmante…
+00:46:06 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.65 EUR vs mediana 10.11 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+00:46:07 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:46:07 | INFO | [PortugalGeek] Sem novas publicações.
+00:46:07 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:46:07 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:46:07 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:46:07 | INFO | [Chollometro] Sem novas publicações.
+00:46:10 | INFO | Pesquisa reviews [tinysearch] 'Calvin Klein Cinto Casual Roller Buckle 40 mm review pros cons problemas' -> 10 resultado(s) [41 hoje, 10631 mês]
+00:46:13 | INFO | Pesquisa reviews [tinysearch] 'L'Oréal Paris Men Expert Power Age Creme facial review pros cons problemas' -> 10 resultado(s) [42 hoje, 10632 mês]
+00:46:13 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:46:13 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:46:13 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:46:13 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+00:46:13 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+00:46:16 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://goccia.shop/products/cinta-calvin-klein-casual-roller-buckle-40mm-nero-argento-lv04d7098g -> https://goccia.shop/products/cinta-calvin-klein-casual-roller-buckle-40mm-nero-argento-lv04d7098g
+00:46:17 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (9/95 hoje)): Calvin Klein Cinto Casual Roller Buckle 40 mm LV04D7098G (Castanho) (-59% / 29.58 EUR)
+00:46:17 | INFO | Justificação reconciliada em Python (desconto no texto (45%) difere do cabeçalho (34%)): L'Oréal Paris Men Expert Power Age Creme facial reafirmante…
+00:46:17 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): L'Oréal Paris Men Expert Power Age Creme facial reafirmante, 50 ml — A 6.65 € face ao teto da média 90 dias de 10.11 € (mediana em 2 referências: 14.51 €), garantindo 34% de desconto real (poupança de 3.46 €).
