@@ -2140,3 +2140,47 @@
 10:40:45 | INFO | [Descontos AINANAS] Sem novas publicações.
 10:40:46 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 10:40:46 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 10:45:45 WET (#51936565482) =====
+10:45:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:45:45 | INFO | [Dezcontos.pt] Sem novas publicações.
+10:45:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:45:45 | INFO | [PortugalGeek] Sem novas publicações.
+10:45:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:45:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184852 (ASIN=B00BXVHHQ0, modelo=gemini-3.5-flash-lite)...
+10:45:54 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [53/900 hoje, 4882 mês]
+10:45:54 | INFO | Pesquisa web [tinysearch] 'Barritas energéticas CLIF Crunchy Peanut Butter pack de 12 de preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [151 hoje, 10741 mês]
+10:45:58 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [54/900 hoje, 4883 mês]
+10:45:58 | INFO | Pesquisa web [tinysearch] 'Barritas energéticas CLIF Crunchy Peanut Butter de 12 preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [152 hoje, 10742 mês]
+10:45:58 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+10:45:59 | INFO | Pesquisa web [exa] 'Barritas energéticas CLIF Crunchy Peanut Butter de 12 preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [29/45 hoje, 793 mês]
+10:46:01 | WARNING | API Gemini indisponível (503 em 1.6s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+10:46:11 | INFO | Justificação reconciliada em Python (desconto no texto (36%) difere do cabeçalho (38%)): Clif Bar, Barritas Energéticas Crunchy Peanut Butter, Pack…
+10:46:11 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (19.12 EUR vs mediana 30.9 EUR, -38%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:46:11 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184853 (ASIN=B0D9HN2S4N, modelo=gemini-3.5-flash-lite)...
+10:46:17 | INFO | Pesquisa web [tinysearch] 'Calções de banho Quiksilver Everyday Solid Volley para homem preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [153 hoje, 10743 mês]
+10:46:18 | INFO | Pesquisa web [exa] 'Calções de banho Quiksilver Everyday Solid Volley para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [30/45 hoje, 794 mês]
+10:46:26 | INFO | Justificação reconciliada em Python (desconto no texto (40%) difere do cabeçalho (43%)): Calções de banho Quiksilver Everyday Solid Volley 15"
+10:46:26 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (17.79 EUR vs mediana 31.0 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:46:27 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:46:29 | INFO | [Chollometro] A avaliar chollometro/91144 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+10:46:32 | INFO | Pesquisa web [tinysearch] 'Taza Minecraft Creeper 3D preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [154 hoje, 10744 mês]
+10:46:39 | INFO | [Chollometro] Candidato aprovado no crivo Python (8.75 EUR vs mediana 20.95 EUR, -58%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:46:41 | INFO | Pesquisa reviews [tinysearch] 'Stor, Taza Minecraft Creeper 3D review pros cons problemas' -> 10 resultado(s) [155 hoje, 10745 mês]
+10:46:41 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+10:46:41 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:47:26 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+10:47:26 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+10:47:28 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+10:47:28 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+10:48:10 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (alta): Stor, Taza Minecraft Creeper 3D 440 ml — O preço em promoção de 8.75€ resulta num desconto real de apenas 12% face à mediana de mercado de 9.95€ calculada a partir de 5 lojas independentes. Não atinge o limiar mínimo para ser considerada imperdível.
+10:48:13 | INFO | Pesquisa reviews [tinysearch] 'Clif Bar, Barritas Energéticas Crunchy Peanut Butter review pros cons problemas' -> 10 resultado(s) [156 hoje, 10746 mês]
+10:48:15 | INFO | Pesquisa reviews [tinysearch] 'Calções de banho Quiksilver Everyday Solid Volley 15 review pros cons problemas' -> 8 resultado(s) [157 hoje, 10747 mês]
+10:48:15 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+10:49:00 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+10:49:00 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+10:49:00 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1063. The request's expected output tokens exceed the enforc…
+10:49:00 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+10:49:09 | INFO | Justificação reconciliada em Python (desconto no texto (30%) difere do cabeçalho (38%)): Clif Bar Crunchy Peanut Butter, pack 12x68g
+10:49:13 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (5/200 hoje)): Clif Bar Crunchy Peanut Butter, pack 12x68g (-38% / 11.78 EUR)
+10:49:13 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Calções de banho Quiksilver Everyday Solid Volley 15" — Preço promocional de 17,79€ fica 26% abaixo da mediana de mercado de 24,09€ para os mesmos calções, sem condições de compra. [Bloqueado Python (2.ª auditoria): mediana real 27.05 EUR -> -34%]
