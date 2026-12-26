@@ -904,3 +904,75 @@
 2026-12-26 19:45:16 [INFO]   [Detalhe #11219518394] fotos encontradas: 4 -> selecionadas: 4 | descrição: 13 chars
 2026-12-26 19:45:22 [INFO]   [IA gemini+visão · 4 fotos] #11219518394 'Camisa Sacoor' (15.00 € | -64%) -> approved=False score=5 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | Camisa Sacoor Brothers em tamanho L com abotoamento correto e bom estado visível, aprovada condicionalmente com score 7 por omissão de medidas e etiqueta de composição.
 2026-12-26 19:45:22 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 16 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
+2026-12-26 20:10:33 [INFO] ========== RUN 2026-12-26 20:10:33 (WET) ==========
+2026-12-26 20:10:33 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-26 20:10:33 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-26 20:10:35 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 20:10:35 [INFO]   [Detalhe #11324528257] fotos encontradas: 2 -> selecionadas: 2 | descrição: 37 chars
+2026-12-26 20:10:35 [INFO]   [SKIP pré-IA] #11324528257 (Jersey Lacoste Hombre): cobertura fotográfica insuficiente (2 fotos)
+2026-12-26 20:10:36 [INFO]   [Detalhe #11323849191] fotos encontradas: 4 -> selecionadas: 4 | descrição: 29 chars
+2026-12-26 20:10:37 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-26 20:10:40 [INFO]   [IA gemini+visão · 4 fotos] #11323849191 'Lacoste Sweatpants' (15.00 € | -67%) -> approved=True score=7 | Calças Lacoste em poliéster confirmado por etiqueta, tamanho FR 5 (US L) compatível com o perfil. Estado limpo nas fotos frente/costas e preço à porta adequado, sem medidas exatas registadas.
+2026-12-26 20:10:41 [INFO]   [Detalhe #11323951740] fotos encontradas: 8 -> selecionadas: 8 | descrição: 89 chars
+2026-12-26 20:10:47 [INFO]   [IA gemini+visão · 8 fotos] #11323951740 'Jersey Lacoste' (16.00 € | -65%) -> approved=False score=4 [P:60 C:68 cm] [GATE: etiqueta de coleção antiga/vintage; peito fora do intervalo (60 cm; alvo 53–58 cm)] | Jersey Lacoste com etiqueta de distribuidor antigo (Basi S.A.) e aspeto vintage, apresentando também uma largura de peito excessiva (60 cm) face ao padrão rigoroso e bainha inferior irregular.
+2026-12-26 20:10:47 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-26 20:10:48 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 20:10:49 [INFO]   [Detalhe #11324504809] fotos encontradas: 4 -> selecionadas: 4 | descrição: 15 chars
+2026-12-26 20:10:55 [WARNING] IA 'gemini' falhou em #11324504809: Expecting property name enclosed in double quotes: line 5 column 3 (char 61)
+2026-12-26 20:10:55 [WARNING] Groq sem modelo de visão detetado; modelos ativos na conta (11): allam-2-7b, canopylabs/orpheus-arabic-saudi, canopylabs/orpheus-v1-english, meta-llama/llama-prompt-guard-2-22m, meta-llama/llama-prompt-guard-2-86m, openai/gpt-oss-120b, openai/gpt-oss-20b, openai/gpt-oss-safeguard-20b, qwen/qwen3.8-27b, whisper-large-v3, whisper-large-v3-turbo
+2026-12-26 20:10:55 [WARNING] IA 'groq' (visão) falhou em #11324504809: Sem modelo de visão ativo na Groq.
+2026-12-26 20:11:16 [WARNING] IA 'openrouter' (visão) falhou em #11324504809: 503 Server Error: Service Unavailable for url: https://openrouter.ai/api/v1/chat/completions
+2026-12-26 20:11:16 [INFO]   [IA fallback] #11324504809 'Jersey Massimo Dutti. Talla L.' (14.00 € | -66%) -> approved=False score=5 | Sem auditoria visual disponível (todos os modelos de visão falharam nesta tentativa).
+2026-12-26 20:11:17 [INFO]   [Detalhe #11322774286] fotos encontradas: 3 -> selecionadas: 3 | descrição: 16 chars
+2026-12-26 20:11:22 [INFO]   [IA gemini+visão · 3 fotos] #11322774286 'Pantalon massimo dutti 42' (25.00 € | -45%) -> approved=False score=4 | Peça em algodão confirmada por etiqueta interior com tamanho 42, mas o preço total à porta excede o teto máximo admissível para calças básicas da marca.
+2026-12-26 20:11:22 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-26 20:11:23 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 20:11:23 [INFO]   [Detalhe #11004406444] fotos encontradas: 10 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 112 chars
+2026-12-26 20:11:32 [INFO]   [IA gemini+visão · 8 fotos] #11004406444 'Camisola Homem Mike Davis' (20.00 € | -54%) -> approved=False score=4 [GATE: algodão/básico acima do teto (25.20 € > 24 €); etiqueta de composição ausente/ilegível acima de 15 € (25.20 €)] | A etiqueta interior mostra instruções de lavagem e símbolos, mas a composição exata em percentagens de fibras não é legível de forma nítida na fotografia de cuidados. Além disso, o preço total à porta de 25,20 € excede o teto máximo de 24,00 € para malhas e camisas básicas.
+2026-12-26 20:11:32 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-26 20:11:33 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 20:11:33 [INFO]   [Detalhe #11324401202] fotos encontradas: 4 -> selecionadas: 4 | descrição: 67 chars
+2026-12-26 20:11:39 [INFO]   [IA gemini+visão · 4 fotos] #11324401202 'Camisa Polo Ralph Lauren' (12.00 € | -73%) -> approved=False score=3 [GATE: sem fotografia completa das costas da peça; colarinho na etiqueta fora de L (47; aceite apenas 41–42); tamanho na etiqueta incompatível com L masculino; etiqueta de coleção antiga/vintage; etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | Peça rejeitada por apresentar etiqueta vintage 'Polo by Ralph Lauren' e colarinho 18 1/2 (inelegível e excessivamente grande para os limites permitidos). Adicionalmente, falta a fotografia das costas e a composição não é legível.
+2026-12-26 20:11:40 [INFO]   [Detalhe #11324474470] fotos encontradas: 4 -> selecionadas: 4 | descrição: 768 chars
+2026-12-26 20:11:45 [INFO]   [IA gemini+visão · 4 fotos] #11324474470 'Polo Ralph Lauren Grigia Uomo/Unisex Tag' (15.00 € | -68%) -> approved=False score=4 [GATE: polo (lista negra); etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | A peça anunciada é um polo de manga curta/t-shirt com bolso (violando a regra absoluta contra polos), e a etiqueta interior de composição está desbotada e ilegível. Rejeitado de imediato por se tratar de um polo.
+2026-12-26 20:11:45 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-26 20:11:46 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 20:11:46 [INFO]   [Detalhe #11324482672] fotos encontradas: 5 -> selecionadas: 5 | descrição: 69 chars
+2026-12-26 20:11:53 [INFO]   [IA gemini+visão · 5 fotos] #11324482672 'Camisa Gant' (12.00 € | -69%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; padrão proibido/datado; etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | Camisa Gant com padrão de riscas verticais finas de escritório tipo anos 2000 (disallowed_pattern = true) e falta de fotografia das costas, motivando a rejeição imediata apesar do preço aceitável e bom estado aparente.
+2026-12-26 20:11:54 [INFO]   [Detalhe #11324387666] fotos encontradas: 3 -> selecionadas: 3 | descrição: 47 chars
+2026-12-26 20:12:00 [INFO]   [IA gemini+visão · 3 fotos] #11324387666 'Camisa Gant' (12.00 € | -69%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; padrão proibido/datado; etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | Rejeitado por apresentar um padrão de riscas verticais finas de escritório e por faltar a fotografia das costas e a etiqueta de composição legível.
+2026-12-26 20:12:00 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-26 20:12:00 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 20:12:01 [INFO]   [Detalhe #11324380732] fotos encontradas: 10 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 522 chars
+2026-12-26 20:12:08 [INFO]   [IA gemini+visão · 8 fotos] #11324380732 'Chemise tommy hilfiger homme avec poche ' (12.99 € | -66%) -> approved=False score=4 [P:64 C:80 cm] [GATE: padrão proibido/datado; peito fora do intervalo (64 cm; alvo 53–58 cm); etiqueta de composição ausente/ilegível acima de 15 € (17.84 €)] | Peça rejeitada de imediato por apresentar um padrão proibido (xadrez miúdo / vichy) e medidas excessivamente largas no peito e comprimento para o perfil exigido.
+2026-12-26 20:12:09 [INFO]   [Detalhe #11324494572] fotos encontradas: 6 -> selecionadas: 6 | descrição: 7 chars
+2026-12-26 20:12:15 [INFO]   [IA gemini+visão · 6 fotos] #11324494572 'Camisa Tommy Hilfiger' (15.00 € | -62%) -> approved=False score=5 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | Camisa Hilfiger Denim em bom estado visual geral, com tamanho L visível na etiqueta e preço atrativo à porta. O material não é legível nas fotos e faltam medidas exatas, mas cumpre os critérios para aprovação condicional.
+2026-12-26 20:12:15 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-26 20:12:16 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 20:12:17 [INFO]   [Detalhe #11321324372] fotos encontradas: 3 -> selecionadas: 3 | descrição: 18 chars
+2026-12-26 20:12:22 [INFO]   [IA gemini+visão · 3 fotos] #11321324372 'Veste uniqlo' (15.00 € | -56%) -> approved=False score=5 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | Casaco sherpa Uniqlo em bom estado aparente, com tamanho L visível e preço justo à porta, mas sem medidas nem etiqueta de composição legível.
+2026-12-26 20:12:22 [INFO]   [Detalhe #11321447527] fotos encontradas: 6 -> selecionadas: 6 | descrição: 115 chars
+2026-12-26 20:12:29 [INFO]   [IA gemini+visão · 6 fotos] #11321447527 'Short beige Uniqlo J.W Anderson' (15.00 € | -56%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino] | A etiqueta interior confirma 100% algodão e o tamanho L, mas a etiqueta de tamanho indica W33-36, o que viola o limite inferior W34 exigido. O preço à porta de 19.95 € é aceitável, mas a peça é rejeitada por incompatibilidade na cintura.
+2026-12-26 20:12:29 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-26 20:12:30 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 20:12:30 [INFO]   [Detalhe #11295538844] fotos encontradas: 6 -> selecionadas: 6 | descrição: 39 chars
+2026-12-26 20:12:37 [INFO]   [IA gemini+visão · 6 fotos] #11295538844 'Camisa Lion Of Porches' (15.00 € | -64%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | Camisa Lion of Porches sem fotografia das costas visível, sem medidas e sem etiqueta de composição legível. O preço à porta de ~19.95 € é excessivo perante a incerteza total de tamanho real, composição de materiais e ausência de vistas traseiras.
+2026-12-26 20:12:37 [INFO]   [Detalhe #11210727339] fotos encontradas: 2 -> selecionadas: 2 | descrição: 22 chars
+2026-12-26 20:12:37 [INFO]   [SKIP pré-IA] #11210727339 (Pullover Lion of Porches): cobertura fotográfica insuficiente (2 fotos)
+2026-12-26 20:12:38 [INFO]   [Detalhe #11280674706] fotos encontradas: 5 -> selecionadas: 5 | descrição: 406 chars
+2026-12-26 20:12:43 [INFO]   [IA gemini+visão · 5 fotos] #11280674706 'Camisa Lion of Porches às riscas verdes ' (17.00 € | -60%) -> approved=False score=4 [GATE: padrão proibido/datado; etiqueta de composição ausente/ilegível acima de 15 € (22.05 €)] | Peça rejeitada por apresentar padrão de riscas verticais finas de escritório, enquadrado nos padrões datados da lista negra, e por falta de fotografia da etiqueta de composição.
+2026-12-26 20:12:43 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-26 20:12:44 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 20:12:44 [INFO]   [Detalhe #11295552877] fotos encontradas: 3 -> selecionadas: 3 | descrição: 33 chars
+2026-12-26 20:12:44 [INFO]   [SKIP pós-detalhe] #11295552877 (Camisa Sacoor): palavra excluída (slim fit)
+2026-12-26 20:12:45 [INFO]   [Detalhe #11219494683] fotos encontradas: 4 -> selecionadas: 4 | descrição: 13 chars
+2026-12-26 20:12:51 [INFO]   [IA gemini+visão · 4 fotos] #11219494683 'Camisa Sacoor' (15.00 € | -64%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino; padrão proibido/datado; etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | Rejeitado por apresentar um corte Slim Fit estreito numa etiqueta L ambígua e riscas verticais finas de escritório datadas, sem medidas nem etiqueta de composição legível.
+2026-12-26 20:12:51 [INFO]   [Detalhe #11219984441] fotos encontradas: 2 -> selecionadas: 2 | descrição: 13 chars
+2026-12-26 20:12:51 [INFO]   [SKIP pré-IA] #11219984441 (Camisa Sacoor): cobertura fotográfica insuficiente (2 fotos)
+2026-12-26 20:12:51 [INFO]   [Detalhe #11252148888] fotos encontradas: 2 -> selecionadas: 2 | descrição: 304 chars
+2026-12-26 20:12:51 [INFO]   [SKIP pré-IA] #11252148888 (Gola alta Sacoor Brothers cinzenta ): cobertura fotográfica insuficiente (2 fotos)
+2026-12-26 20:12:52 [INFO]   [Detalhe #11245468998] fotos encontradas: 20 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 215 chars
+2026-12-26 20:12:52 [INFO]   [SKIP pós-detalhe] #11245468998 (Camisa desigual de homem da Sacoor): palavra excluída (defeito)
+2026-12-26 20:12:52 [INFO]   [Detalhe #11309369563] fotos encontradas: 4 -> selecionadas: 4 | descrição: 51 chars
+2026-12-26 20:12:58 [INFO]   [IA gemini+visão · 4 fotos] #11309369563 'Camisa Sacoor riscas laranja' (19.00 € | -56%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino; padrão proibido/datado; algodão/básico acima do teto (24.15 € > 24 €); etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (24.15 €)] | Camisa Sacoor rejeitada devido ao corte Slim Fit restrito e à presença de riscas verticais finas duvidosas, sem medidas exatas nem etiqueta de composição legível.
+2026-12-26 20:12:59 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 17 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
