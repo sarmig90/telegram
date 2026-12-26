@@ -4423,3 +4423,35 @@
 19:50:47 | INFO | [Descontos AINANAS] Sem novas publicações.
 19:50:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 19:50:48 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 19:55:38 WET (#52000307944) =====
+19:55:38 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:55:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291522 (ASIN=B07XZ7YGTM, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:55:40 | INFO | Pesquisa web [tinysearch] 'Tiger MUS56-CL Atril de música dobrável com bolsa multicolor preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [376 hoje, 10966 mês]
+19:55:40 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:55:40 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:55:45 | INFO | Pesquisa web [ddgs] 'Tiger MUS56-CL Atril de música dobrável com bolsa multicolor preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [40 hoje, 1628 mês]
+19:55:57 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [168/900 hoje, 4997 mês]
+19:55:57 | INFO | Pesquisa web [ddgs] 'Tiger MUS56-CL Atril de música preço' -> 5 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [41 hoje, 1629 mês]
+19:55:57 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+19:55:59 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (12.52 EUR vs mediana 19.99 EUR, -37%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:56:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291523 (ASIN=B00NDNDN5A, modelo=gemini-3.5-flash-lite)...
+19:56:09 | INFO | TinyFetch: 1/2 URL(s) lidos -> 0 preço(s) extraído(s) [169/900 hoje, 4998 mês]
+19:56:09 | INFO | Pesquisa web [tinysearch] 'Beurer FC 95 Escova elétrica de limpeza facial com 4 preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [377 hoje, 10967 mês]
+19:56:18 | WARNING | Erro na pesquisa ddgs (Beurer FC 95 Escova elétrica de limpeza facial com 4 preço Portugal Espanha): error sending request for url (https://www.mojeek.com/search?q=Beurer+FC+95+Escova+el%C3%A9trica+de+limpeza+facial+com+4+pre%C3%A7o+Portugal+Espanha) > operation timed out
+19:56:21 | INFO | Pesquisa histórico Amazon [tinysearch] 'B00NDNDN5A camelcamelcamel keepa savemoney historico precio amazon.es' -> 3 resultados (0 histórico, 0 retalhistas) [378 hoje, 10968 mês]
+19:56:29 | WARNING | Erro na pesquisa ddgs (B00NDNDN5A camelcamelcamel keepa savemoney historico precio amazon.es): error sending request for url (https://www.mojeek.com/search?q=B00NDNDN5A+camelcamelcamel+keepa+savemoney+historico+precio+amazon.es) > operation timed out
+19:56:37 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Beurer FC 95 Escova elétrica de limpeza facial com 4 cabeças — Apesar de o preço promocional apresentar um desconto teórico de 36% face à média de 90 dias indicada, a oferta carece de histórico verificado em plataformas externas e de retalhistas independentes suficientes na evidência.
+19:56:37 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:56:37 | INFO | [PortugalGeek] Sem novas publicações.
+19:56:38 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:56:38 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:56:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:56:38 | INFO | [Chollometro] Sem novas publicações.
+19:56:40 | INFO | Pesquisa reviews [tinysearch] 'Tiger MUS56-CL Atril de música dobrável com bolsa, review pros cons problemas' -> 3 resultado(s) [379 hoje, 10969 mês]
+19:56:40 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:56:40 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:56:40 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:56:40 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:56:40 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:56:42 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Tiger MUS56-CL Atril de música dobrável com bolsa, multicolor — Embora o desconto de 37% face ao preço de referência da Amazon seja significativo, a ausência de retalhistas independentes (como lojas musicais locais ou comparadores externos) impede a validação robusta do preço de mercado real, exigindo rejeição por falta de fontes fiáveis independentes.
