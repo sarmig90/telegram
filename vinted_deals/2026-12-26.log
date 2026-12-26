@@ -442,3 +442,56 @@
 2026-12-26 14:45:41 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
 2026-12-26 14:45:42 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
 2026-12-26 14:45:42 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 12 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
+2026-12-26 15:14:39 [INFO] ========== RUN 2026-12-26 15:14:39 (WET) ==========
+2026-12-26 15:14:39 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-26 15:14:39 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-26 15:14:40 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 15:14:40 [INFO] Queda relevante de preço em #11321115473: 30.00 € -> 25.00 €
+2026-12-26 15:14:40 [INFO]   [Detalhe #11320795121] fotos encontradas: 3 -> selecionadas: 3 | descrição: 137 chars
+2026-12-26 15:14:41 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-26 15:14:46 [INFO]   [IA gemini+visão · 3 fotos] #11320795121 'Jersey lacoste' (14.00 € | -68%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; tamanho na etiqueta incompatível com L masculino; etiqueta de coleção antiga/vintage; etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (18.90 €)] | Rejeitado por apresentar etiqueta vintage e desfasamento no tamanho anunciado, além da ausência total de fotografia das costas e de medidas fidedignas.
+2026-12-26 15:14:47 [INFO]   [Detalhe #11321477040] fotos encontradas: 4 -> selecionadas: 4 | descrição: 22 chars
+2026-12-26 15:14:53 [INFO]   [IA gemini+visão · 4 fotos] #11321477040 'Shirt lacoste' (15.00 € | -67%) -> approved=False score=4 [GATE: numeração Lacoste na etiqueta fora de T5 (T6); tamanho na etiqueta incompatível com L masculino; etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | Rejeitado por incompatibilidade de tamanho: a etiqueta indica Lacoste FR 6 / US L, o que equivale a um XL/XXL, ultrapassando o limite máximo estrito de FR 5 para o perfil do comprador.
+2026-12-26 15:14:53 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-26 15:14:54 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 15:14:55 [INFO]   [Detalhe #11321231038] fotos encontradas: 4 -> selecionadas: 4 | descrição: 120 chars
+2026-12-26 15:15:01 [INFO]   [IA gemini+visão · 4 fotos] #11321231038 'Jersey de canalé Massimo Dutti marrón' (18.00 € | -58%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; etiqueta de tamanho não visível nas fotos] | Rejeitado por ausência de fotografia das costas e falta de medidas oficiais, apesar de a etiqueta interior confirmar a composição em algodão e liocel.
+2026-12-26 15:15:02 [INFO]   [Detalhe #11316370742] fotos encontradas: 7 -> selecionadas: 7 | descrição: 347 chars
+2026-12-26 15:15:09 [INFO]   [IA gemini+visão · 7 fotos] #11316370742 'Camicia / Sovracamicia Massimo Dutti in ' (22.99 € | -48%) -> approved=False score=4 [GATE: peça de senhora mal categorizada; algodão/básico acima do teto (28.34 € > 24 €); etiqueta de composição ausente/ilegível acima de 15 € (28.34 €)] | Peça rejeitada por indícios claros de artigo feminino Massimo Dutti, identificável pela etiqueta de gola em tecido claro com letras douradas e aba de tamanho com equivalência 'MEX G', apesar do preço atrativo e bom estado visual.
+2026-12-26 15:15:09 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-26 15:15:10 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 15:15:10 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-26 15:15:11 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 15:15:11 [INFO]   [Detalhe #11321254763] fotos encontradas: 11 -> selecionadas: 8 (2 primeiras + 6 últimas/fita métrica) | descrição: 208 chars
+2026-12-26 15:15:20 [INFO]   [IA gemini+visão · 8 fotos] #11321254763 'Polo by Ralph Lauren Taille L' (12.00 € | -73%) -> approved=False score=3 [P:56 C:70 O:50 cm] [GATE: polo (lista negra); etiqueta de coleção antiga/vintage] | Peça rejeitada de imediato por se tratar de um polo (lista negra absoluta) e apresentar uma etiqueta vintage com a menção 'Polo by Ralph Lauren', além de desbotamento visível na última foto.
+2026-12-26 15:15:21 [INFO]   [Detalhe #11321256546] fotos encontradas: 5 -> selecionadas: 5 | descrição: 904 chars
+2026-12-26 15:15:21 [INFO]   [SKIP pós-detalhe] #11321256546 (Polo Ralph Lauren homme rose frambo): tipo de peça excluído (polo)
+2026-12-26 15:15:21 [INFO]   [Detalhe #11321210881] fotos encontradas: 5 -> selecionadas: 5 | descrição: 311 chars
+2026-12-26 15:15:28 [INFO]   [IA gemini+visão · 5 fotos] #11321210881 'Polo Ralph Lauren maglione arancione cot' (14.00 € | -70%) -> approved=False score=4 [P:58 C:69 O:51 cm] [GATE: etiqueta de composição ausente/ilegível acima de 15 € (18.90 €)] | Peça rejeitada devido à presença de um furo visível no tecido (manga/punho), violando a regra de zero danos estruturais. Apesar do tamanho correto e preço atrativo, o defeito inviabiliza a aprovação.
+2026-12-26 15:15:28 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-26 15:15:29 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 15:15:29 [INFO]   [Detalhe #11321260615] fotos encontradas: 8 -> selecionadas: 8 | descrição: 147 chars
+2026-12-26 15:15:37 [INFO]   [IA gemini+visão · 8 fotos] #11321260615 'Maglione Gant' (18.00 € | -58%) -> approved=True score=7 | Malha Gant em 100% algodão confirmada por etiqueta interior nítida, com tamanho L visível e excelente estado geral. Preço à porta de 23,10 € dentro do teto, aprovada com score 7 por omissão de medidas físicas na descrição.
+2026-12-26 15:15:38 [INFO]   [Detalhe #11320293497] fotos encontradas: 4 -> selecionadas: 4 | descrição: 70 chars
+2026-12-26 15:15:44 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-26 15:16:10 [WARNING] Gemini (gemini-3.1-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-26 15:16:13 [INFO]   [IA gemini+visão · 4 fotos] #11320293497 'Camisola decote em bico Gant' (20.00 € | -54%) -> approved=False score=5 [GATE: algodão/básico acima do teto (25.20 € > 24 €); etiqueta de composição ausente/ilegível acima de 15 € (25.20 €)] | A peça apresenta-se em bom estado visual, com etiqueta de marca moderna e tamanho L visível. O preço à porta está dentro do limite aceitável, mas a ausência de medidas e de etiqueta de composição limita a nota a 7.
+2026-12-26 15:16:13 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-26 15:16:14 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 15:16:15 [INFO]   [Detalhe #11321496764] fotos encontradas: 2 -> selecionadas: 2 | descrição: 34 chars
+2026-12-26 15:16:15 [INFO]   [SKIP pré-IA] #11321496764 (Short bain Tommy Hilfiger): cobertura fotográfica insuficiente (2 fotos)
+2026-12-26 15:16:16 [INFO]   [Detalhe #11321453959] fotos encontradas: 3 -> selecionadas: 3 | descrição: 963 chars
+2026-12-26 15:16:35 [INFO]   [IA gemini+visão · 3 fotos] #11321453959 'Sweat à capuche / Hoodie Tommy Hilfiger ' (12.00 € | -68%) -> approved=False score=5 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | Hoodie Tommy Hilfiger em bom estado geral aparente nas fotos completas de frente e costas, com tamanho L visível na etiqueta de gola. Preço à porta atrativo face ao valor de mercado, aprovado com nota 7 devido à ausência de medidas físicas e etiqueta de composição legível.
+2026-12-26 15:16:36 [INFO]   [Detalhe #11156381102] fotos encontradas: 8 -> selecionadas: 8 | descrição: 4 chars
+2026-12-26 15:16:45 [INFO]   [IA gemini+visão · 8 fotos] #11156381102 'Chemise Tommy Hilfiger custom fit bleu c' (13.00 € | -66%) -> approved=False score=4 [P:58 C:78 cm] [GATE: sem fotografia completa das costas da peça; tamanho na etiqueta incompatível com L masculino; padrão proibido/datado; etiqueta de composição ausente/ilegível acima de 15 € (17.85 €)] | Rejeitado por incompatibilidade de tamanho de colarinho (16 1/2 equivale a 42-43 em colarinho americano, excedendo o limite estrito para 41-42), presença de padrão xadrez miúdo proibido e falta de foto das costas.
+2026-12-26 15:16:45 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-26 15:16:46 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 15:16:47 [INFO]   [Detalhe #11321392942] fotos encontradas: 3 -> selecionadas: 3 | descrição: 12 chars
+2026-12-26 15:16:54 [INFO]   [IA gemini+visão · 3 fotos] #11321392942 'Pantalon uniqlo taille M' (10.00 € | -67%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L masculino] | Peça rejeitada por incompatibilidade de tamanho: a etiqueta indica tamanho L (175/88A) com cintura 84-92 cm, ficando abaixo do mínimo exigido para o perfil de W34-W36.
+2026-12-26 15:16:55 [INFO]   [Detalhe #11321487333] fotos encontradas: 6 -> selecionadas: 6 | descrição: 389 chars
+2026-12-26 15:17:02 [INFO]   [IA gemini+visão · 6 fotos] #11321487333 'Piumino Uniqlo lungo antivento idrorepel' (11.90 € | -63%) -> approved=False score=4 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (16.70 €)] | Casaco exterior Uniqlo em tamanho L com fotos completas de frente e costas, mas falta a etiqueta de composição legível e medidas reais. O preço está dentro do teto, mas a ausência de confirmação do material impede a aprovação.
+2026-12-26 15:17:02 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-26 15:17:03 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 15:17:03 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-26 15:17:04 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 15:17:06 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 12 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
