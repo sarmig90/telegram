@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184065",
     "descontosAinanas/184066",
     "chollometro/91021",
     "bilbiamtengarsada/290636",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291536",
     "chollometro/91163",
     "descontosAinanas/184956",
-    "chollometro/91164"
+    "chollometro/91164",
+    "descontosAinanas/184957"
   ],
   "alerted_items": {
     "asin:B0FXXRMYL7": {
@@ -3481,6 +3481,10 @@
     "asin:B07D3Z1S7H": {
       "ts": 1798316750,
       "price": 26.49
+    },
+    "asin:B07G9YTBC1": {
+      "ts": 1798318551,
+      "price": 16.21
     }
   },
   "evaluated_fingerprints": [
@@ -8983,6 +8987,22 @@
       "ts": 1798316750.0911212,
       "channel": "Chollometro",
       "post_id": "chollometro/91163"
+    },
+    {
+      "tokens": [
+        "protetores",
+        "mamilo",
+        "adesivos",
+        "go",
+        "nipless",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.21,
+      "ts": 1798318551.361161,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184957"
     }
   ],
   "pending_verify": {},
@@ -10742,7 +10762,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 401
+      "2026-12-26": 402
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21657,24 +21677,18 @@
         "p": 26.49,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B07G9YTBC1": [
+      {
+        "ts": 1798318551,
+        "p": 16.21,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798311351,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184942",
-      "produto": "Grinalda de Natal iluminada 2,7m com 220 pontas e 30 LEDs (ASIN B015I0KSXK)",
-      "promo": 19.3,
-      "market": 24.99,
-      "disc": 23,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O desconto real face à mediana de mercado ronda os 23%, ficando abaixo do limiar de 35% exigido para classificar a oferta como imperdível.",
-      "url": "https://www.amazon.es/dp/B015I0KSXK"
-    },
     {
       "ts": 1798311378,
       "channel": "Descontos AINANAS",
@@ -21856,6 +21870,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço de 379,16 € fica substancialmente abaixo da mediana praticada por retalhistas independentes (439,00 €), traduzindo-se num excelente desconto face ao va…",
       "url": "https://www.amazon.es/dp/B0BXLJ936Z"
+    },
+    {
+      "ts": 1798318551,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184957",
+      "produto": "Go Nipless Protetores de mamilo adesivos para mulher",
+      "promo": 16.21,
+      "market": 19.26,
+      "disc": 16,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O desconto anunciado é de cerca de 16%, não atingindo o patamar mínimo exigido para ser considerado uma oportunidade imperdível.",
+      "url": "https://www.amazon.es/dp/B07G9YTBC1"
     }
   ],
   "stage1_usage": {
@@ -22060,7 +22087,8 @@
       1798316088.6162777,
       1798316457.5941138,
       1798316482.5925758,
-      1798316750.0910745
+      1798316750.0910745,
+      1798318551.3611116
     ],
     "gemini-3.1-flash-lite": [
       1798306379.363603
@@ -22208,8 +22236,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 163,
-        "evaluated": 83,
+        "seen": 164,
+        "evaluated": 84,
         "published": 12,
         "super_published": 5
       }
@@ -22541,7 +22569,7 @@
       "e2_batches": 82,
       "e2_batches_vision": 17,
       "rej_low_disc": 83,
-      "rej_no_sources": 83,
+      "rej_no_sources": 84,
       "rej_dup": 96,
       "rej_local": 19,
       "amz_eu_checked": 25,
