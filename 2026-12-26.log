@@ -4327,3 +4327,39 @@
 19:20:48 | INFO | [Descontos AINANAS] Sem novas publicações.
 19:20:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 19:20:48 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 19:25:40 WET (#51996777235) =====
+19:25:40 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:25:40 | INFO | [Dezcontos.pt] Sem novas publicações.
+19:25:41 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:25:41 | INFO | [PortugalGeek] Sem novas publicações.
+19:25:41 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:25:41 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184954 (ASIN=B0C2CWFHJQ, modelo=gemini-3.5-flash-lite)...
+19:25:46 | INFO | Pesquisa web [tinysearch] 'Óleo facial Revolution Pro Milagroso nutritivo e reafirmante com colagénio preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [372 hoje, 10962 mês]
+19:25:49 | INFO | Justificação reconciliada em Python (desconto no texto (33%) difere do cabeçalho (35%)): Revolution Pro Óleo Facial Miracle Vegan Pro-Collagen 30 ml
+19:25:49 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (9.15 EUR vs mediana 13.99 EUR, -35%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:25:49 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184955 (ASIN=B010LSZ7UI, modelo=gemini-3.5-flash-lite)...
+19:26:24 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+19:26:24 | INFO | Pesquisa web [tinysearch] 'Capa protetora Brabantia Essential para estendal rotativo resistente às intempéries preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [373 hoje, 10963 mês]
+19:26:24 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:26:24 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:26:47 | INFO | TinyFetch: 1/3 URL(s) lidos -> 1 preço(s) extraído(s) [167/900 hoje, 4996 mês]
+19:26:47 | INFO | Pesquisa web [ddgs] 'Capa protetora Brabantia Essential para estendal rotativo resistente às intempéries preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [39 hoje, 1627 mês]
+19:26:54 | INFO | Justificação reconciliada em Python (desconto no texto (47%) difere do cabeçalho (30%)): Brabantia Capa protetora para estendal rotativo Essential (…
+19:26:54 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (12.0 EUR vs mediana 17.26 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:26:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:26:55 | INFO | [Chollometro] Sem novas publicações.
+19:26:57 | INFO | Pesquisa reviews [tinysearch] 'Brabantia Capa protetora para estendal rotativo Essential (Ref. review pros cons problemas' -> 10 resultado(s) [374 hoje, 10964 mês]
+19:26:57 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:26:57 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:26:57 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:26:57 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:26:57 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:26:59 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Brabantia Capa protetora para estendal rotativo Essential (Ref. 425400) — O preço promocional de 12,00€ é ligeiramente superior ao encontrado na dibbs.pt (11,99€) e inferior ao da agal.pt (12,92€), resultando num desconto real de apenas 7% face à mediana de mercado, pelo que não cumpre o critério de desconto >= 35% para ser considerado imperdível, apesar da confiança alta na verificação do preço. [Bloqueado Python (2.ª auditoria): mediana real 12.46 EUR -> -4%]
+19:27:01 | INFO | Pesquisa reviews [tinysearch] 'Revolution Pro Óleo Facial Miracle Vegan Pro-Collagen review pros cons problemas' -> 10 resultado(s) [375 hoje, 10965 mês]
+19:27:01 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:27:01 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:27:01 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:27:01 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:27:02 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (33%)): Revolution Pro Óleo Facial Miracle Vegan Pro-Collagen 30 ml
+19:27:02 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Revolution Pro Óleo Facial Miracle Vegan Pro-Collagen 30 ml — A 9.15 € face à mediana de mercado de 13.62 € em 2 referências validadas (13.25 € – 13.99 €), garantindo 33% de desconto real (poupança de 4.47 €).
