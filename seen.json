@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306601",
-    "portugalgeek/306602",
-    "descontosAinanas/184006",
     "portugalgeek/306603",
     "portugalgeek/306604",
     "portugalgeek/306605",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/184857",
     "descontosAinanas/184858",
     "descontosAinanas/184859",
-    "chollometro/91145"
+    "chollometro/91145",
+    "descontosAinanas/184860",
+    "descontosAinanas/184861",
+    "descontosAinanas/184862"
   ],
   "alerted_items": {
     "asin:B0CTKKYG3B": {
@@ -3494,6 +3494,10 @@
     "asin:B08XLZ15Q5": {
       "ts": 1798283209,
       "price": 57.93
+    },
+    "asin:B0CFLMRYGG": {
+      "ts": 1798283471,
+      "price": 9.46
     }
   },
   "evaluated_fingerprints": [
@@ -9148,6 +9152,24 @@
       "ts": 1798283209.3228076,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184859"
+    },
+    {
+      "tokens": [
+        "quadro",
+        "desenho",
+        "magnetico",
+        "aituitui",
+        "dinossauros",
+        "zonas",
+        "cor",
+        "carimbos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.46,
+      "ts": 1798283471.0260024,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184861"
     }
   ],
   "pending_verify": {},
@@ -10814,7 +10836,7 @@
       "2026-12-23": 45,
       "2026-12-24": 45,
       "2026-12-25": 45,
-      "2026-12-26": 35
+      "2026-12-26": 36
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -10833,7 +10855,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 164
+      "2026-12-26": 165
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10869,7 +10891,7 @@
       "2026-12-23": 80,
       "2026-12-24": 55,
       "2026-12-25": 72,
-      "2026-12-26": 6
+      "2026-12-26": 8
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -10898,27 +10920,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B08XZJDPT6": [
-      {
-        "ts": 1797875199,
-        "p": 13.49,
-        "ch": "Chollometro"
-      }
-    ],
-    "asin:B09KNP6P7B": [
-      {
-        "ts": 1797875480,
-        "p": 21.35,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B08M19SLDM": [
-      {
-        "ts": 1797875751,
-        "p": 10.91,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0HQNN6FDF": [
       {
         "ts": 1797876384,
@@ -21758,24 +21759,18 @@
         "p": 57.93,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0CFLMRYGG": [
+      {
+        "ts": 1798283471,
+        "p": 9.46,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798279859,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291440",
-      "produto": "Western Digital WD Blue WD5000AAKX 500GB 3,5\" SATA",
-      "promo": 24.39,
-      "market": 25.0,
-      "disc": 2,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 24,39€ apresenta um desconto real de 46% face ao valor praticado no retalho nacional (Worten a 45,00€), configurando uma excelente oport…",
-      "url": "https://www.amazon.es/dp/B07LC3THKV"
-    },
     {
       "ts": 1798280075,
       "channel": "Dezcontos.pt",
@@ -21957,6 +21952,19 @@
       "stage": "2.ª auditoria",
       "reason": "O produto tem grande qualidade, contudo o valor em promoção (10,16 €) representa um desconto real de apenas 19% face à mediana de mercado de 12,55 €, ficando a…",
       "url": "https://www.amazon.es/dp/B0GSWPXFX1"
+    },
+    {
+      "ts": 1798283471,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184861",
+      "produto": "AiTuiTui Quadro de desenho magnético de dinossauros (B0CFLMRYGG)",
+      "promo": 9.46,
+      "market": 14.99,
+      "disc": 37,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O produto é de marca genérica/branca da Amazon sem presença suficiente em retalhistas independentes para validação rigorosa de mercado, pelo que a confiança é…",
+      "url": "https://www.amazon.es/dp/B0CFLMRYGG"
     }
   ],
   "stage1_usage": {
@@ -22021,7 +22029,8 @@
       1798282548.0099437,
       1798283152.6973925,
       1798283164.6565218,
-      1798283209.322773
+      1798283209.322773,
+      1798283471.0259645
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22029,7 +22038,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798283138,
+      "ts": 1798283451,
       "reason": "erro 432"
     }
   },
@@ -22167,8 +22176,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 66,
-        "evaluated": 31,
+        "seen": 69,
+        "evaluated": 32,
         "published": 3
       }
     },
@@ -22499,8 +22508,8 @@
       "e2_batches": 38,
       "e2_batches_vision": 13,
       "rej_low_disc": 38,
-      "rej_no_sources": 25,
-      "rej_dup": 45,
+      "rej_no_sources": 26,
+      "rej_dup": 47,
       "rej_local": 7,
       "amz_eu_checked": 7,
       "model_errors": {
