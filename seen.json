@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306647",
     "portugalgeek/306648",
     "portugalgeek/306649",
     "portugalgeek/306650",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184906",
     "descontosAinanas/184907",
     "descontosAinanas/184908",
-    "descontosAinanas/184909"
+    "descontosAinanas/184909",
+    "chollometro/91153"
   ],
   "alerted_items": {
     "asin:B0C32RSP93": {
@@ -3385,6 +3385,10 @@
     "asin:B09BBK9NRD": {
       "ts": 1798298157,
       "price": 10.27
+    },
+    "url:chollometro.com/ofertas/mr-wonderful-libreta-con-notas-adhesivas-y-pegatinas-echale-ganas-y-bien-de-pegatinas-5-blocs-de-notas-adhesivas-con-50-hojas-cada-uno-2131503": {
+      "ts": 1798299956,
+      "price": 5.45
     }
   },
   "evaluated_fingerprints": [
@@ -8583,6 +8587,22 @@
       "ts": 1798298157.2049417,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184898"
+    },
+    {
+      "tokens": [
+        "libreta",
+        "mr",
+        "wonderful",
+        "notas",
+        "adhesivas",
+        "pegatinas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 5.45,
+      "ts": 1798299956.7654557,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91153"
     }
   ],
   "pending_verify": {},
@@ -8642,7 +8662,8 @@
       1798294051.7665532,
       1798295542.4184444,
       1798297637.3336675,
-      1798297970.7026317
+      1798297970.7026317,
+      1798300002.7242942
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -10162,7 +10183,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 255
+      "2026-12-26": 257
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21051,24 +21072,18 @@
         "p": 10.27,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "url:chollometro.com/ofertas/mr-wonderful-libreta-con-notas-adhesivas-y-pegatinas-echale-ganas-y-bien-de-pegatinas-5-blocs-de-notas-adhesivas-con-50-hojas-cada-uno-2131503": [
+      {
+        "ts": 1798299956,
+        "p": 5.45,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798290346,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291475",
-      "produto": "Ateroll Aquecedor elétrico cerâmico 1500W com oscilação de 75°",
-      "promo": 37.37,
-      "market": 42.99,
-      "disc": 13,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 37,37 € é ligeiramente inferior à referência da PcComponentes (42,99 €), mas não atinge um desconto real suficiente para ser considerado…",
-      "url": "https://www.amazon.es/dp/B0H4MBBDGC"
-    },
     {
       "ts": 1798290419,
       "channel": "Descontos AINANAS",
@@ -21250,6 +21265,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto anunciado de 32%, a oferta não possui o mínimo de duas fontes independentes exigidas na evidência para validar com segurança o preço de merc…",
       "url": "https://www.amazon.es/dp/B09BBK9NRD"
+    },
+    {
+      "ts": 1798300003,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91153",
+      "produto": "Mr. Wonderful Libreta con notas adhesivas y pegatinas \"Échale ganas\" (5 blocs de 50 folha…",
+      "promo": 5.45,
+      "market": 6.95,
+      "disc": 22,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Apenas uma fonte independente válida encontrada (campus.es a 6.95 EUR), insuficiente para validar o desconto de forma robusta (exige-se >= 2 fontes independent…",
+      "url": "https://www.chollometro.com/ofertas/mr-wonderful-libreta-con-notas-adhesivas-y-pegatinas-echale-ganas-y-bien-de-pegatinas-5-blocs-de-notas-adhesivas-con-50-hojas-cada-uno-2131503?utm_source=telegram&utm_medium=social&utm"
     }
   ],
   "stage1_usage": {
@@ -21370,7 +21398,8 @@
       1798297547.0748768,
       1798297861.7274237,
       1798297922.4895651,
-      1798298157.204897
+      1798298157.204897,
+      1798299956.7654154
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21579,8 +21608,8 @@
         "published": 1
       },
       "2026-12-26": {
-        "seen": 17,
-        "evaluated": 4,
+        "seen": 18,
+        "evaluated": 5,
         "published": 1,
         "super_published": 1
       }
@@ -21842,14 +21871,14 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 87,
-      "e2_audited": 87,
+      "e1_candidates": 88,
+      "e2_audited": 88,
       "e2_approved": 44,
-      "e2_rejected": 43,
-      "e2_batches": 54,
+      "e2_rejected": 44,
+      "e2_batches": 55,
       "e2_batches_vision": 17,
       "rej_low_disc": 55,
-      "rej_no_sources": 51,
+      "rej_no_sources": 52,
       "rej_dup": 73,
       "rej_local": 12,
       "amz_eu_checked": 12,
@@ -21858,7 +21887,7 @@
           "429": 6
         },
         "gemini-4-hydrogen": {
-          "5xx": 24,
+          "5xx": 25,
           "to": 3
         },
         "gemini-3.8-flash": {
