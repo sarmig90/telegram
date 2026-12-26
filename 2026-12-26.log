@@ -174,3 +174,36 @@
 00:26:05 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 00:26:06 | INFO | Justificação reconciliada em Python (desconto no texto (21%) difere do cabeçalho (42%)): Calvin Klein Archive Jersey Tee T-shirt de manga curta para…
 00:26:09 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (6/95 hoje)): Calvin Klein Archive Jersey Tee T-shirt de manga curta para mulher (Ref. LV047B224G), 1 unidade (-42% / 12.44 EUR)
+
+===== RUN 2026-12-26 00:31:12 WET (#51871155063) =====
+00:31:12 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:31:12 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291395 (ASIN=B0GFB1BJ1K, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+00:31:19 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger Chest Graphic Pack de 2 t-shirts de corte preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [25 hoje, 10615 mês]
+00:31:22 | INFO | Justificação reconciliada em Python (desconto no texto (60%) difere do cabeçalho (52%)): Tommy Hilfiger Chest Graphic, Pack de 2 t-shirts de corte r…
+00:31:22 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.64 EUR vs mediana 42.93 EUR, -52%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+00:31:22 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291396 (ASIN=B091CDV27F, modelo=gemini-3.5-flash-lite)...
+00:31:28 | INFO | Pesquisa web [tinysearch] 'Veet Pasta de Açúcar Pasta depilatória com aroma a flor preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [26 hoje, 10616 mês]
+00:31:36 | INFO | Justificação reconciliada em Python (desconto no texto (44%) difere do cabeçalho (41%)): Veet Pasta de Açúcar | Pasta depilatória com aroma a flor d…
+00:31:36 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.28 EUR vs mediana 10.64 EUR, -41%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+00:31:37 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:31:37 | INFO | [PortugalGeek] Sem novas publicações.
+00:31:37 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:31:37 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:31:37 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:31:37 | INFO | [Chollometro] Sem novas publicações.
+00:31:40 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger Chest Graphic review pros cons problemas' -> 10 resultado(s) [27 hoje, 10617 mês]
+00:31:40 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:31:40 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:31:40 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:31:40 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+00:31:40 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+00:31:40 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1629. The request's expected output tokens exceed the enforc…
+00:31:40 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+00:31:44 | INFO | Justificação reconciliada em Python (desconto no texto (61%) difere do cabeçalho (52%)): Tommy Hilfiger Chest Graphic, Pack de 2 t-shirts de corte r…
+00:31:49 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (1/200 hoje)): Tommy Hilfiger Chest Graphic, Pack de 2 t-shirts de corte regular para homem (Tamanho L) (-52% / 22.29 EUR)
+00:31:54 | INFO | Pesquisa reviews [tinysearch] 'Veet Pasta de Açúcar | Pasta depilatória com review pros cons problemas' -> 3 resultado(s) [28 hoje, 10618 mês]
+00:31:54 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:31:54 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:31:54 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+00:31:54 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+00:31:58 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Veet Pasta de Açúcar Pasta depilatória aroma flor de baunilha 250 ml — Preço promocional de 6,28 EUR representa desconto real de 44% face aos 11,29 EUR da ohfeliz.pt, mas confiança é baixa por falta de histórico de preço Amazon verificado e de segundo retalhista independente para o mesmo produto.
