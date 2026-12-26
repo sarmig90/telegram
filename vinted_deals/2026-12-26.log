@@ -50,3 +50,57 @@
 2026-12-26 08:55:47 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
 2026-12-26 08:55:48 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
 2026-12-26 08:55:50 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 13 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
+2026-12-26 09:50:07 [INFO] ========== RUN 2026-12-26 09:50:07 (WET) ==========
+2026-12-26 09:50:07 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-26 09:50:07 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-26 09:50:08 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 09:50:08 [INFO]   [Detalhe #11318648307] fotos encontradas: 5 -> selecionadas: 5 | descrição: 130 chars
+2026-12-26 09:50:10 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-26 09:50:12 [INFO]   [IA gemini+visão · 5 fotos] #11318648307 'Pullover lacoste' (14.00 € | -68%) -> approved=False score=4 [P:52 C:71 cm] [GATE: sem fotografia completa das costas da peça; peito fora do intervalo (52 cm; alvo 53–58 cm); etiqueta de composição ausente/ilegível acima de 15 € (18.90 €)] | Peça rejeitada devido à ausência de fotografia das costas e de etiqueta de composição legível, além de o peito medido estar ligeiramente abaixo do mínimo exigido de 53 cm.
+2026-12-26 09:50:13 [INFO]   [Detalhe #11318265162] fotos encontradas: 6 -> selecionadas: 6 | descrição: 258 chars
+2026-12-26 09:50:19 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-26 09:50:21 [INFO]   [IA gemini+visão · 6 fotos] #11318265162 'Felpa Lacoste' (17.90 € | -62%) -> approved=False score=3 | Peça rejeitada por pertencer à linha 'Lacoste Sport', que consta na lista negra de exclusão do sistema. Apesar de o tamanho FR 5 ser compatível, a sub-marca é um critério de rejeição automática.
+2026-12-26 09:50:21 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-26 09:50:22 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 09:50:22 [INFO]   [Detalhe #11318589109] fotos encontradas: 3 -> selecionadas: 3 | descrição: 121 chars
+2026-12-26 09:50:28 [INFO]   [IA gemini+visão · 3 fotos] #11318589109 'Sudadera Massimo Dutti granate talla L' (12.00 € | -69%) -> approved=False score=5 [GATE: etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | Sweatshirt Massimo Dutti em bom estado aparente, com frente e costas visíveis. Preço competitivo à porta, mas falta confirmar a etiqueta de composição e as medidas exatas.
+2026-12-26 09:50:29 [INFO]   [Detalhe #11318578696] fotos encontradas: 7 -> selecionadas: 7 | descrição: 456 chars
+2026-12-26 09:50:36 [INFO]   [IA gemini+visão · 7 fotos] #11318578696 'Camisa vaquera Massimo Dutti' (18.00 € | -58%) -> approved=False score=1 [GATE: peça de senhora mal categorizada; tamanho na etiqueta incompatível com L masculino] | Peça de senhora identificada (abotoamento feminino e etiqueta EUR 42 / MEX 32 de senhora da Massimo Dutti), além de utilizar uma foto de IA/modelo de estúdio na primeira imagem e tamanho incompatível com o perfil masculino.
+2026-12-26 09:50:36 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-26 09:50:37 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 09:50:37 [INFO]   [Detalhe #11195656148] fotos encontradas: 3 -> selecionadas: 3 | descrição: 13 chars
+2026-12-26 09:50:42 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-26 09:50:44 [INFO]   [IA gemini+visão · 3 fotos] #11195656148 'Casaco Mike Davis' (20.00 € | -54%) -> approved=False score=4 [GATE: etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (25.20 €)] | O anúncio não apresenta qualquer etiqueta de tamanho ou de composição legível, impossibilitando a verificação da adequação ao perfil. Além disso, não foram fornecidas medidas, o que é obrigatório para peças de vestuário exterior sem etiqueta de tamanho confirmada.
+2026-12-26 09:50:45 [INFO]   [Detalhe #11186385559] fotos encontradas: 3 -> selecionadas: 3 | descrição: 246 chars
+2026-12-26 09:50:50 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-26 09:50:50 [WARNING] Gemini (gemini-3.5-flash-lite) despromovido para o fim da fila nesta execução (2 falhas HTTP 503).
+2026-12-26 09:50:51 [INFO]   [IA gemini+visão · 3 fotos] #11186385559 'Sweatshirt Mike Davis Cinzenta com Capuz' (20.00 € | -54%) -> approved=False score=4 [GATE: algodão/básico acima do teto (25.20 € > 24 €); etiqueta de tamanho não visível nas fotos; etiqueta de composição ausente/ilegível acima de 15 € (25.20 €)] | A peça não apresenta etiqueta de tamanho nem de composição legível, impossibilitando a verificação da adequação ao perfil. O preço total à porta excede o limite estabelecido para peças sem confirmação de medidas e materiais.
+2026-12-26 09:50:51 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-26 09:50:53 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 09:50:53 [INFO]   [Detalhe #11318672279] fotos encontradas: 4 -> selecionadas: 4 | descrição: 28 chars
+2026-12-26 09:51:00 [INFO]   [IA gemini+visão · 4 fotos] #11318672279 'Polo Ralph Lauren' (12.00 € | -73%) -> approved=False score=1 [GATE: polo (lista negra); etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | Peça rejeitada por ser um polo, categoria incluída na lista negra absoluta de vestuário masculino para este auditor.
+2026-12-26 09:51:00 [INFO]   [Detalhe #11296221859] fotos encontradas: 8 -> selecionadas: 8 | descrição: 290 chars
+2026-12-26 09:51:09 [INFO]   [IA gemini+visão · 8 fotos] #11296221859 'Polo Ralph Lauren rouge Logo bleu brodé ' (14.00 € | -70%) -> approved=False score=5 [GATE: polo (lista negra)] | Peça rejeitada por ser um polo, categoria incluída na lista negra de exclusão automática. Apesar do bom estado aparente e da confirmação de material, a política de auditoria proíbe a aprovação de qualquer polo.
+2026-12-26 09:51:09 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-26 09:51:10 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 09:51:11 [INFO]   [Detalhe #11318595848] fotos encontradas: 6 -> selecionadas: 6 | descrição: 38 chars
+2026-12-26 09:51:37 [INFO]   [IA gemini+visão · 6 fotos] #11318595848 'Chemise Gant' (15.00 € | -64%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L ('M'); tamanho na etiqueta incompatível com L masculino; etiqueta de composição ausente/ilegível acima de 15 € (19.95 €)] | A peça é um tamanho M, o que é incompatível com o requisito de tamanho L masculino. Além disso, não foram fornecidas medidas nem a etiqueta de composição está legível.
+2026-12-26 09:51:37 [INFO]   [Detalhe #11318430659] fotos encontradas: 8 -> selecionadas: 8 | descrição: 252 chars
+2026-12-26 09:51:46 [INFO]   [IA gemini+visão · 8 fotos] #11318430659 'Camicia firmata Gant originale' (17.00 € | -60%) -> approved=False score=1 [GATE: camisa de manga curta; padrão proibido/datado; etiqueta de composição ausente/ilegível acima de 15 € (22.05 €)] | A peça é uma camisa de botões de manga curta, o que constitui um critério de rejeição imediata segundo as regras de auditoria. Adicionalmente, apresenta um padrão xadrez (Madras) proibido.
+2026-12-26 09:51:46 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-26 09:51:47 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 09:51:47 [INFO]   [Detalhe #11318642701] fotos encontradas: 4 -> selecionadas: 4 | descrição: 294 chars
+2026-12-26 09:51:54 [INFO]   [IA gemini+visão · 4 fotos] #11318642701 'Tommy Hilfiger – Chemise homme à motifs ' (12.00 € | -68%) -> approved=False score=5 [GATE: padrão proibido/datado; etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | A peça apresenta um padrão geométrico repetitivo que se enquadra na categoria de padrões datados/proibidos. Além disso, não foram fornecidas medidas nem a etiqueta de composição, impedindo a validação da qualidade do material e do ajuste real.
+2026-12-26 09:51:54 [INFO]   [Detalhe #11318546294] fotos encontradas: 4 -> selecionadas: 4 | descrição: 255 chars
+2026-12-26 09:52:00 [INFO]   [IA gemini+visão · 4 fotos] #11318546294 'Pull Tommy Hilfiger blanc écru – Col ron' (12.00 € | -68%) -> approved=False score=5 [GATE: etiqueta de composição ausente/ilegível acima de 15 € (16.80 €)] | Peça em bom estado visual, com etiqueta de tamanho L/G visível. O preço à porta está dentro do limite, mas a composição exata não é legível nas fotos, pelo que a nota é limitada.
+2026-12-26 09:52:00 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-26 09:52:01 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 09:52:01 [INFO]   [Detalhe #11318569157] fotos encontradas: 3 -> selecionadas: 3 | descrição: 45 chars
+2026-12-26 09:52:08 [INFO]   [IA gemini+visão · 3 fotos] #11318569157 'Pantalon Uniqlo' (13.00 € | -60%) -> approved=False score=5 [GATE: sem fotografia completa das costas da peça] | A peça apresenta etiqueta de composição legível e tamanho L, mas não foram fornecidas fotografias das costas completas, impossibilitando a verificação de desgaste ou danos estruturais na parte posterior.
+2026-12-26 09:52:09 [INFO]   [Detalhe #11318656743] fotos encontradas: 5 -> selecionadas: 5 | descrição: 315 chars
+2026-12-26 09:52:16 [INFO]   [IA gemini+visão · 5 fotos] #11318656743 'Fluffy Yarn Fleece Full-Zip Jacket Uniql' (15.00 € | -56%) -> approved=True score=7 | Peça em bom estado visual, com etiqueta de tamanho e composição legíveis. O preço à porta está dentro do teto estabelecido para a marca.
+2026-12-26 09:52:16 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-26 09:52:17 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 09:52:17 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-26 09:52:18 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-26 09:52:19 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 14 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
