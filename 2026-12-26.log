@@ -1392,3 +1392,25 @@
 08:25:53 | INFO | [Descontos AINANAS] Sem novas publicações.
 08:25:54 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:25:56 | INFO | [Chollometro] Ignorado (duplicado entre canais — já avaliado em Descontos AINANAS / descontosAinanas/184707): chollometro/91140
+
+===== RUN 2026-12-26 08:30:56 WET (#51922085579) =====
+08:30:56 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:30:56 | INFO | [Dezcontos.pt] Sem novas publicações.
+08:30:56 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:30:56 | INFO | [PortugalGeek] Sem novas publicações.
+08:30:57 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:30:57 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184805 (ASIN=B0DK343TD8, modelo=gemini-3.5-flash-lite)...
+08:31:00 | INFO | Pesquisa web [tinysearch] 'Casaco comprido Tommy Hilfiger Padded Nylon Quilted para mulher preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [59 hoje, 10649 mês]
+08:31:00 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+08:31:01 | INFO | Pesquisa web [exa] 'Casaco comprido Tommy Hilfiger Padded Nylon Quilted para mulher preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [10/45 hoje, 774 mês]
+08:31:03 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Casaco Tommy Hilfiger Padded Nylon Quilted para mulher (ref. WW0WW46448) — O preço promocional de 55,31€ fica consideravelmente abaixo do valor praticado por retalhistas independentes (mediana superior a 116€), traduzindo-se num desconto real muito atrativo para um casaco da marca. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+08:31:04 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184806 (ASIN=B0GLR3LC89, modelo=gemini-3.5-flash-lite)...
+08:31:18 | INFO | TinyFetch: 2/3 URL(s) lidos -> 2 preço(s) extraído(s) [23/900 hoje, 4852 mês]
+08:31:18 | INFO | Pesquisa web [tinysearch] 'Projetor laser Hisense C3 Trichroma 4K com 2500 lúmenes Dolby preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [60 hoje, 10650 mês]
+08:31:26 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (995.18 EUR vs mediana 1419.26 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:31:27 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:31:27 | INFO | [Chollometro] Sem novas publicações.
+08:31:30 | INFO | Pesquisa reviews [tinysearch] 'Projetor Laser Hisense C3 Trichroma 4K review pros cons problemas' -> 10 resultado(s) [61 hoje, 10651 mês]
+08:31:30 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:32:08 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (29%)): Projetor Laser Hisense C3 Trichroma 4K (1 unidade)
+08:32:08 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Projetor Laser Hisense C3 Trichroma 4K (1 unidade) — A 995.18 € face à mediana de mercado de 1399.60 € em 3 referências validadas (1149.00 € – 1499.99 €), garantindo 29% de desconto real (poupança de 404.42 €).
