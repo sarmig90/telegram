@@ -3188,3 +3188,37 @@
 15:07:17 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 15:07:18 | INFO | Justificação reconciliada em Python (desconto no texto (23%) difere do cabeçalho (26%)): Funko Pop! Harry Potter con la Piedra Filosofal Nº 132 (1 u…
 15:07:18 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (alta): Funko Pop! Harry Potter con la Piedra Filosofal Nº 132 (1 un.) — A 9.99 € face à mediana de mercado de 13.56 € em 5 referências validadas (9.60 € – 17.95 €), garantindo 26% de desconto real (poupança de 3.57 €).
+
+===== RUN 2026-12-26 15:10:47 WET (#51966105391) =====
+15:10:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:10:47 | INFO | [Dezcontos.pt] Sem novas publicações.
+15:10:47 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:10:47 | INFO | [PortugalGeek] Sem novas publicações.
+15:10:48 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+15:10:48 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GF3F7VC8): descontosAinanas/184895
+15:10:49 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184896 (ASIN=B0H634CFSV, modelo=gemini-3.5-flash-lite)...
+15:10:54 | INFO | Pesquisa web [tinysearch] 'Smartphone Google Pixel 11 Pro 512GB com Gemini bateria para preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [251 hoje, 10841 mês]
+15:10:58 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://castroelectronica.pt/en/product/smartphone-google-pixel-11-pro-5g-63-16gb512gb-dual-sim-obsidiana -> https://castroelectronica.pt/en/product/smartphone-google-pixel-11-pro-5g-63-16gb512gb-dual-sim-obsidiana
+15:10:59 | INFO | Pesquisa web [tinysearch] 'Smartphone Google Pixel 11 Pro 512GB com Gemini preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [252 hoje, 10842 mês]
+15:11:01 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (914.77 EUR vs mediana 1199.0 EUR, -24%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:11:01 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184897 (ASIN=B0FPFZQS79, modelo=gemini-3.5-flash-lite)...
+15:11:05 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://br.shein.com/Dinosaur-Advent-Calendar-Gift-Box-24-Slot-Countdown-Punch-Out-Toy-Collectible-Flat-Hanging-Ornament-2D-Acrylic-Decor-Can-Be-Hung-On-Christmas-Tree-Wreath-Fireplace-Backpack-Wallet-Surprise-Christmas-Gift-Design-Holiday-Decoration-Christmas-Gift-Filler-Collectible-Party-Favor-Suitable-For-Various-Home-Decor-p-582100293.html -> https://br.shein.com/risk/challenge?captcha_type=903&redirection=https%3A%2F%2Fbr.shein.com%2FDinosaur-Advent-Calendar-Gift-Box-24-Slot-Countdown-Punch-Out-Toy-Collectible-Flat-Hanging-Ornament-2D-Acrylic-Decor-Can-Be-Hung-On-Christmas-Tree-Wreath-Fireplace-Backpack-Wallet-Surprise-Christmas-Gift-Design-Holiday-Decoration-Christmas-Gift-Filler-Collectible-Party-Favor-Suitable-For-Various-Home-Decor-p-582100293.html&risk-id=E4983471343873360513
+15:11:25 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+15:11:25 | INFO | Pesquisa web [tinysearch] 'Calendário do Advento de Dinossauros OKYUK 2026 com 16 dinossauros preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [253 hoje, 10843 mês]
+15:11:25 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+15:11:25 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+15:11:31 | INFO | Pesquisa web [ddgs] 'Calendário do Advento de Dinossauros OKYUK 2026 com 16 dinossauros preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [17 hoje, 1605 mês]
+15:11:51 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [107/900 hoje, 4936 mês]
+15:11:51 | INFO | Pesquisa web [ddgs] 'Calendário do Advento de Dinossauros preço' -> 5 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [18 hoje, 1606 mês]
+15:12:02 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): OKYUK Calendário do Advento de Dinossauros 2026 (16 dinossauros, 14 carros, mapa-mundo) — O produto apresenta um desconto real de 33% face ao preço habitual de referência, cumprindo o limiar exigido para a categoria. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+15:12:03 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:12:03 | INFO | [Chollometro] Sem novas publicações.
+15:12:05 | INFO | Pesquisa reviews [tinysearch] 'Google Pixel 11 Pro 512GB review pros cons problemas' -> 10 resultado(s) [254 hoje, 10844 mês]
+15:12:05 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+15:12:05 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+15:12:50 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+15:12:50 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+15:12:50 | WARNING | Quota diária (RPD) esgotada em gemini-3.8-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+15:12:50 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:12:50 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+15:12:51 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Google Pixel 11 Pro 512GB (1 unidade) — Rejeitado por falta de fontes independentes fiáveis para validar o preço de mercado; a evidência contém apenas a loja oficial Google e uma referência com preço anómalo (150€) que não é crível para um Pixel 11 Pro 512GB.
