@@ -3304,3 +3304,25 @@
 15:40:46 | INFO | [Descontos AINANAS] Sem novas publicações.
 15:40:46 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 15:40:46 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 15:45:47 WET (#51970239436) =====
+15:45:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:45:47 | INFO | [Dezcontos.pt] Sem novas publicações.
+15:45:47 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:45:47 | INFO | [PortugalGeek] Sem novas publicações.
+15:45:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+15:45:47 | INFO | [Descontos AINANAS] Sem novas publicações.
+15:45:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:45:49 | INFO | [Chollometro] A avaliar chollometro/91153 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+15:45:53 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://mrwonderful.com/products/agenda-mr-wonderful-2026-27-semanal-extragrande-haz-que-cada-dia-cuente -> https://mrwonderful.com/products/agenda-mr-wonderful-2026-27-semanal-extragrande-haz-que-cada-dia-cuente
+15:45:53 | INFO | Pesquisa web [tinysearch] 'Libreta Mr Wonderful con notas adhesivas y pegatinas preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [256 hoje, 10846 mês]
+15:45:56 | INFO | Justificação reconciliada em Python (desconto no texto (58%) difere do cabeçalho (61%)): Mr. Wonderful Libreta con notas adhesivas y pegatinas "Écha…
+15:45:56 | INFO | [Chollometro] Candidato aprovado no crivo Python (5.45 EUR vs mediana 13.95 EUR, -61%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:45:58 | INFO | Pesquisa reviews [tinysearch] 'Mr. Wonderful Libreta con notas adhesivas y pegatinas review pros cons problemas' -> 8 resultado(s) [257 hoje, 10847 mês]
+15:45:58 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+15:45:58 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+15:46:42 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+15:46:42 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+15:46:42 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:46:42 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+15:46:43 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (baixa): Mr. Wonderful Libreta con notas adhesivas y pegatinas "Échale ganas" (5 blocs de 50 folhas) — Apenas uma fonte independente válida encontrada (campus.es a 6.95 EUR), insuficiente para validar o desconto de forma robusta (exige-se >= 2 fontes independentes para ofertas Amazon sem histórico). O desconto real face à mediana de mercado é de ~22%, abaixo do limiar de 35% para aprovação automática.
