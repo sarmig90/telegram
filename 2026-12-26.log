@@ -1283,3 +1283,29 @@
 07:50:42 | INFO | [Descontos AINANAS] Sem novas publicações.
 07:50:42 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 07:50:42 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 07:55:50 WET (#51918350073) =====
+07:55:50 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+07:55:50 | INFO | [Dezcontos.pt] Sem novas publicações.
+07:55:50 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+07:55:50 | INFO | [PortugalGeek] Sem novas publicações.
+07:55:51 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+07:55:51 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184802 (ASIN=B0GDGPJL22, modelo=gemini-3.5-flash-lite)...
+07:55:57 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [21/900 hoje, 4850 mês]
+07:55:57 | INFO | Pesquisa web [tinysearch] 'Camisola com capuz Pepe Jeans para homem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [54 hoje, 10644 mês]
+07:55:57 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+07:55:57 | INFO | Pesquisa web [exa] 'Camisola com capuz Pepe Jeans para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [9/45 hoje, 773 mês]
+07:55:59 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (37.19 EUR vs mediana 70.14 EUR, -47%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+07:56:00 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184803 (ASIN=B0F6YQFXKY, modelo=gemini-3.5-flash-lite)...
+07:56:04 | INFO | Pesquisa web [tinysearch] 'Calças de treino PUMA teamLIGA preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [55 hoje, 10645 mês]
+07:56:11 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): PUMA Calças de treino teamLIGA (1 unidade) — A oferta apresenta um desconto considerável face ao preço habitual de retalho, mas não existem retalhistas independentes suficientes na evidência para validar a alta confiança de mercado.
+07:56:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+07:56:12 | INFO | [Chollometro] Sem novas publicações.
+07:56:14 | INFO | Pesquisa reviews [tinysearch] 'Pepe Jeans Sweatshirt com capuz para homem review pros cons problemas' -> 10 resultado(s) [56 hoje, 10646 mês]
+07:56:14 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+07:56:14 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+07:56:14 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+07:56:14 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+07:56:14 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+07:56:15 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (37%)): Pepe Jeans Camisola com capuz para homem (1 unidade)
+07:56:17 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (12/95 hoje)): Pepe Jeans Camisola com capuz para homem (1 unidade) (-37% / 22.26 EUR)
