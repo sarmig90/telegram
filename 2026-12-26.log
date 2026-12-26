@@ -3062,3 +3062,27 @@
 14:25:38 | INFO | [Descontos AINANAS] Sem novas publicações.
 14:25:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:25:38 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91150
+
+===== RUN 2026-12-26 14:30:59 WET (#51961497484) =====
+14:30:59 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:30:59 | INFO | [Dezcontos.pt] Sem novas publicações.
+14:31:00 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:31:00 | INFO | [PortugalGeek] Sem novas publicações.
+14:31:00 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:31:00 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184889 (ASIN=B0CN4RC7F4, modelo=gemini-3.5-flash-lite)...
+14:31:21 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [102/900 hoje, 4931 mês]
+14:31:21 | INFO | Pesquisa web [tinysearch] 'Escova secadora Shark SmoothStyle seca dá volume e alisa cabelo preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [245 hoje, 10835 mês]
+14:31:23 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (61.46 EUR vs mediana 114.0 EUR, -46%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:31:24 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B08B3TD9QG): descontosAinanas/184890
+14:31:24 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:31:24 | INFO | [Chollometro] Sem novas publicações.
+14:31:27 | INFO | Pesquisa reviews [tinysearch] 'Escova secadora Shark SmoothStyle HT202EU / HT212EU review pros cons problemas' -> 10 resultado(s) [246 hoje, 10836 mês]
+14:31:27 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:31:27 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+14:32:11 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+14:32:11 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+14:32:22 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+14:32:22 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:32:22 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+14:32:27 | INFO | Amazon EU [B0CN4RC7F4]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 61.46 € [105/900 hoje, 4934 mês]
+14:32:29 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (28/95 hoje)): Escova secadora Shark SmoothStyle HT202EU / HT212EU (1 unidade) (-46% / 52.54 EUR)
