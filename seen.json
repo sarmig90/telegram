@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184035",
-    "descontosAinanas/184037",
     "bilbiamtengarsada/290594",
     "bilbiamtengarsada/290595",
     "bilbiamtengarsada/290596",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184915",
     "chollometro/91156",
     "descontosAinanas/184916",
-    "descontosAinanas/184917"
+    "descontosAinanas/184917",
+    "descontosAinanas/184918",
+    "descontosAinanas/184919"
   ],
   "alerted_items": {
     "asin:B0C32RSP93": {
@@ -3397,6 +3397,14 @@
     "asin:B0DYF2LVBN": {
       "ts": 1798305367,
       "price": 7.78
+    },
+    "asin:B0716KVMX8": {
+      "ts": 1798305659,
+      "price": 12.7
+    },
+    "asin:B0FH7PGKC9": {
+      "ts": 1798305696,
+      "price": 6.0
     }
   },
   "evaluated_fingerprints": [
@@ -8642,6 +8650,44 @@
       "ts": 1798305367.8760118,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184917"
+    },
+    {
+      "tokens": [
+        "jogo",
+        "observacao",
+        "educa",
+        "lince",
+        "70",
+        "imagens",
+        "jogadores",
+        "partir"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.7,
+      "ts": 1798305659.5644128,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184918"
+    },
+    {
+      "tokens": [
+        "figura",
+        "acao",
+        "star",
+        "wars",
+        "actionverse",
+        "zeb",
+        "orrelios",
+        "11",
+        "cm",
+        "acessorios"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 6.0,
+      "ts": 1798305696.9278433,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184919"
     }
   ],
   "pending_verify": {},
@@ -8704,7 +8750,8 @@
       1798297970.7026317,
       1798300002.7242942,
       1798300900.676892,
-      1798300902.064974
+      1798300902.064974,
+      1798305701.669526
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -10230,7 +10277,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 266
+      "2026-12-26": 269
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10266,7 +10313,7 @@
       "2026-12-23": 80,
       "2026-12-24": 55,
       "2026-12-25": 72,
-      "2026-12-26": 18
+      "2026-12-26": 20
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -10282,7 +10329,7 @@
       "2026-12-23": 299,
       "2026-12-24": 260,
       "2026-12-25": 249,
-      "2026-12-26": 110
+      "2026-12-26": 111
     },
     "vinted": {
       "2026-12-13": 6,
@@ -10296,13 +10343,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0F93B4XZH": [
-      {
-        "ts": 1797885084,
-        "p": 20.27,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B07BCP4B35": [
       {
         "ts": 1797885102,
@@ -21127,37 +21167,25 @@
         "p": 7.78,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0716KVMX8": [
+      {
+        "ts": 1798305659,
+        "p": 12.7,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0FH7PGKC9": [
+      {
+        "ts": 1798305696,
+        "p": 6.0,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798290846,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291481",
-      "produto": "AXE Desodorizante Leather & Cookies Spray 150ml (Pack de 12 unidades)",
-      "promo": 29.49,
-      "market": 36.96,
-      "disc": 20,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 29,49€ é superior ao preço encontrado na Alcampo (27,24€ para a mesma quantidade de 12 unidades), resultando num 'desconto' negativo fac…",
-      "url": "https://www.amazon.es/dp/B08R9R2CSJ"
-    },
-    {
-      "ts": 1798291548,
-      "channel": "Chollometro",
-      "post_id": "chollometro/91148",
-      "produto": "Lavadora Samsung 9 kg fundo reducido WW90FG3M05TWEC",
-      "promo": 300.99,
-      "market": 419.9,
-      "disc": 28,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 300,99€ apresenta um desconto real de cerca de 28% face ao retalho, ficando abaixo da média habitual de mercado, mas não atingindo os 35…",
-      "url": "https://www.chollometro.com/ofertas/samsung-lavadora-fondo-reducido-9kg-clasea-ww90fg3m05twec-carga-frontalprograma-de-vaporquickwashlavado-de-tambormotor-digital-inverter-2131452?utm_source=telegram&utm_medium=social&ut"
-    },
     {
       "ts": 1798293979,
       "channel": "Descontos AINANAS",
@@ -21326,6 +21354,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar de o desconto anunciado parecer atrativo face ao preço de referência, a ausência de pelo menos dois retalhistas independentes na evidência impede a vali…",
       "url": "https://www.amazon.es/dp/B0DYF2LVBN"
+    },
+    {
+      "ts": 1798305696,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184919",
+      "produto": "Hasbro Star Wars ActionVerse Zeb Orrelios 11 cm",
+      "promo": 6.0,
+      "market": 10.16,
+      "disc": 41,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A figura de ação Star Wars ActionVerse Zeb Orrelios encontra-se a 6,00€, registando um desconto real de 41% face ao preço habitual de mercado de 10,16€. [Bloqu…",
+      "url": "https://www.amazon.es/dp/B0FH7PGKC9"
+    },
+    {
+      "ts": 1798305702,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184918",
+      "produto": "Educa Jogo Lince 70 Imagens (1 unidade)",
+      "promo": 12.7,
+      "market": 17.99,
+      "disc": 29,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "A 12.70 € face à mediana de mercado de 17.99 € em 3 referências validadas (14.67 € – 17.99 €), garantindo 29% de desconto real (poupança de 5.29 €).",
+      "url": "https://www.amazon.es/dp/B0716KVMX8"
     }
   ],
   "stage1_usage": {
@@ -21452,7 +21506,9 @@
       1798300935.217929,
       1798300946.3604727,
       1798301146.691248,
-      1798305367.8759708
+      1798305367.8759708,
+      1798305659.5643697,
+      1798305696.927803
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21460,7 +21516,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798300890,
+      "ts": 1798305672,
       "reason": "erro 432"
     }
   },
@@ -21598,8 +21654,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 124,
-        "evaluated": 58,
+        "seen": 126,
+        "evaluated": 60,
         "published": 9,
         "super_published": 4
       }
@@ -21924,14 +21980,14 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 88,
-      "e2_audited": 88,
+      "e1_candidates": 89,
+      "e2_audited": 89,
       "e2_approved": 44,
-      "e2_rejected": 44,
-      "e2_batches": 55,
+      "e2_rejected": 45,
+      "e2_batches": 56,
       "e2_batches_vision": 17,
-      "rej_low_disc": 56,
-      "rej_no_sources": 55,
+      "rej_low_disc": 57,
+      "rej_no_sources": 56,
       "rej_dup": 78,
       "rej_local": 14,
       "amz_eu_checked": 12,
