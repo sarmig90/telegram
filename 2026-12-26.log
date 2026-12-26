@@ -4767,3 +4767,36 @@
 21:10:57 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 21:10:57 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 21:10:58 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): LEGO Botanicals Girassóis 40524 (191 Peças) — O preço promocional de 10,16€ representa um desconto real de 32% face à mediana de mercado de 14,99€. Embora não atinja o limiar de 35%, o valor absoluto é excecionalmente baixo para o produto, justificando a aprovação como oportunidade de compra forte. [Bloqueado Python (2.ª auditoria): mediana real 14.99 EUR -> -32%]
+
+===== RUN 2026-12-26 21:15:46 WET (#52009742849) =====
+21:15:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:15:46 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:15:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:15:46 | INFO | [PortugalGeek] Sem novas publicações.
+21:15:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:15:47 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184962 (ASIN=B07B525WBT, modelo=gemini-3.5-flash-lite)...
+21:15:53 | INFO | Pesquisa web [tinysearch] 'Conjunto de 10 pincéis Pelikan com formatos redondos planos e preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [411 hoje, 11001 mês]
+21:15:56 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Conjunto de 10 pincéis Pelikan (Starter-Set) — A oferta apresenta um desconto de 31% face ao preço anterior na Amazon, mas não existem retalhistas independentes suficientes na evidência para validação cruzada do preço de mercado.
+21:15:56 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184963 (ASIN=B0FWKXGD5R, modelo=gemini-3.5-flash-lite)...
+21:15:59 | INFO | Pesquisa web [tinysearch] 'Calças Jack Jones Original para homem corte baggy preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [412 hoje, 11002 mês]
+21:15:59 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:15:59 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:16:03 | INFO | Pesquisa web [ddgs] 'Calças Jack Jones Original para homem corte baggy preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [42 hoje, 1630 mês]
+21:16:07 | INFO | Pesquisa web [ddgs] 'Calças Jack Jones Original para preço' -> 6 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [43 hoje, 1631 mês]
+21:16:15 | INFO | Justificação reconciliada em Python (desconto no texto (70%) difere do cabeçalho (68%)): Jack & Jones Calças Original Baggy para homem
+21:16:15 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (14.54 EUR vs mediana 44.99 EUR, -68%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:16:16 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184964 (ASIN=B0C5F63C2L, modelo=gemini-3.5-flash-lite)...
+21:16:20 | INFO | Pesquisa web [tinysearch] 'Fato de treino Under Armour UA Knit para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [413 hoje, 11003 mês]
+21:16:28 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (38.6 EUR vs mediana 61.5 EUR, -37%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:16:29 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:16:29 | INFO | [Chollometro] Sem novas publicações.
+21:16:32 | INFO | Reforço 2.ª auditoria [tinysearch] 'Jack Jones Calças Original Baggy para homem preço Portugal Espanha' -> 1 resultado(s) (1 com preço, 1 indep., 0 hist.) [414 hoje, 11004 mês]
+21:16:33 | INFO | Pesquisa reviews [tinysearch] 'Jack & Jones Calças Original Baggy para homem review pros cons problemas' -> 10 resultado(s) [415 hoje, 11005 mês]
+21:16:36 | INFO | Pesquisa reviews [tinysearch] 'Fato de treino Under Armour UA Knit para review pros cons problemas' -> 9 resultado(s) [416 hoje, 11006 mês]
+21:16:36 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:16:36 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:16:36 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:16:36 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:16:36 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+21:16:39 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Jack & Jones Calças Original Baggy para homem — Rejeitado por falta de histórico de preço na Amazon (historico_amazon_na_evidencia: false) e apenas 1 retalhista independente claro (About You) para o modelo específico 'Original Baggy' a preço cheio; a presença de outlets a preços inferiores ou similares invalida a perceção de 'imperdível' sem confirmação de disponibilidade e preço base real.
+21:16:41 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (59/95 hoje)): Fato de treino Under Armour UA Knit para homem (-36% / 21.39 EUR)
