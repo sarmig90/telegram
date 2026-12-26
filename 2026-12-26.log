@@ -207,3 +207,34 @@
 00:31:54 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
 00:31:54 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 00:31:58 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Veet Pasta de Açúcar Pasta depilatória aroma flor de baunilha 250 ml — Preço promocional de 6,28 EUR representa desconto real de 44% face aos 11,29 EUR da ohfeliz.pt, mas confiança é baixa por falta de histórico de preço Amazon verificado e de segundo retalhista independente para o mesmo produto.
+
+===== RUN 2026-12-26 00:35:36 WET (#51871686462) =====
+00:35:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:35:36 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291397 (ASIN=B0CPGL6F86, modelo=gemini-3.5-flash-lite)...
+00:35:48 | INFO | Pesquisa web [tinysearch] 'Columbia Pouring Adventure III Casaco impermeável para homem preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [29 hoje, 10619 mês]
+00:35:50 | INFO | Justificação reconciliada em Python (desconto no texto (57%) difere do cabeçalho (47%)): Columbia Pouring Adventure III Casaco impermeável para home…
+00:35:50 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (42.9 EUR vs mediana 80.99 EUR, -47%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+00:35:50 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/291330): bilbiamtengarsada/291398
+00:35:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291399 (ASIN=B0CQG26293, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+00:35:57 | INFO | Pesquisa web [tinysearch] 'Gohanny 3 pares de meias de futebol antiderrapantes e respiráveis preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [30 hoje, 10620 mês]
+00:35:57 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:35:57 | INFO | Pesquisa web [exa] 'Gohanny 3 pares de meias de futebol antiderrapantes e respiráveis preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [3/45 hoje, 767 mês]
+00:36:07 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (10.39 EUR vs mediana 17.57 EUR, -41%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+00:36:07 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:36:07 | INFO | [PortugalGeek] Sem novas publicações.
+00:36:07 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:36:07 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:36:08 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:36:08 | INFO | [Chollometro] Sem novas publicações.
+00:36:10 | INFO | Pesquisa reviews [tinysearch] 'Columbia Pouring Adventure III Casaco impermeável para homem review pros cons problemas' -> 9 resultado(s) [31 hoje, 10621 mês]
+00:36:13 | INFO | Pesquisa reviews [tinysearch] 'Gohanny | 3 pares de meias de futebol review pros cons problemas' -> 10 resultado(s) [32 hoje, 10622 mês]
+00:36:13 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:36:13 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:36:13 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:36:13 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+00:36:13 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+00:36:15 | INFO | Justificação reconciliada em Python (desconto no texto (57%) difere do cabeçalho (47%)): Columbia Pouring Adventure III Casaco impermeável para home…
+00:36:29 | INFO | Amazon EU [B0CPGL6F86]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 42.90 € [9/900 hoje, 4838 mês]
+00:36:31 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (7/95 hoje)): Columbia Pouring Adventure III Casaco impermeável para homem (Tamanho M) (-47% / 38.09 EUR)
+00:36:31 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (2 lojas indep., -41%): Gohanny | 3 pares de meias de futebol antiderrapantes e respiráveis para homem
+00:36:32 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (7/95 hoje)): Gohanny | 3 pares de meias de futebol antiderrapantes e respiráveis para homem (-41% / 7.18 EUR)
