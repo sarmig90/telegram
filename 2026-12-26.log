@@ -4899,3 +4899,31 @@
 21:27:41 | INFO | [Descontos AINANAS] Ignorado (filtro local): descontosAinanas/184970
 21:27:42 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:27:42 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-26 21:31:09 WET (#52011515264) =====
+21:31:09 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:31:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291543 (ASIN=B0H9RFMVXL, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+21:31:17 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [217/900 hoje, 5046 mês]
+21:31:17 | INFO | Pesquisa web [tinysearch] 'BISOUSOX Pack de 3 pares de meias de caminhada em preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [433 hoje, 11023 mês]
+21:31:19 | INFO | Pesquisa web [tinysearch] 'BISOUSOX de 3 pares de meias de caminhada preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [434 hoje, 11024 mês]
+21:31:19 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:31:19 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:31:25 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [218/900 hoje, 5047 mês]
+21:31:25 | INFO | Pesquisa web [ddgs] 'BISOUSOX Pack de 3 pares de meias de caminhada em preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 3/2 lojas indep. relevantes) [52 hoje, 1640 mês]
+21:31:28 | INFO | Justificação reconciliada em Python (desconto no texto (40%) difere do cabeçalho (22%)): BISOUSOX Pack de 3 pares de meias de caminhada em lã merino…
+21:31:28 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (10.33 EUR vs mediana 13.25 EUR, -22%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:31:29 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:31:29 | INFO | [PortugalGeek] Sem novas publicações.
+21:31:29 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:31:29 | INFO | [Descontos AINANAS] Sem novas publicações.
+21:31:29 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:31:29 | INFO | [Chollometro] Sem novas publicações.
+21:31:31 | INFO | Pesquisa reviews [tinysearch] 'BISOUSOX Pack de 3 pares de meias de review pros cons problemas' -> 9 resultado(s) [435 hoje, 11025 mês]
+21:31:31 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:31:31 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:31:31 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:31:31 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:31:31 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+21:31:31 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1284. The request's expected output tokens exceed the enforc…
+21:31:31 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+21:31:39 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (12/200 hoje)): BISOUSOX Pack de 3 pares de meias de caminhada em lã merino para homem (-66% / 19.62 EUR)
