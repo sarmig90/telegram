@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290624",
-    "bilbiamtengarsada/290625",
     "descontosAinanas/184051",
     "bilbiamtengarsada/290626",
     "bilbiamtengarsada/290627",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184946",
     "descontosAinanas/184947",
     "descontosAinanas/184948",
-    "chollometro/91161"
+    "chollometro/91161",
+    "descontosAinanas/184949",
+    "descontosAinanas/184950"
   ],
   "alerted_items": {
     "asin:B0BRYGJSWK": {
@@ -2325,10 +2325,6 @@
     "url:amazon.es/amazonprime": {
       "ts": 1798281349,
       "price": 13.24
-    },
-    "asin:B0GDJJRLQZ": {
-      "ts": 1798225561,
-      "price": 14.08
     },
     "asin:B0FTZ8JYJP": {
       "ts": 1798225870,
@@ -3506,30 +3502,13 @@
     "asin:B07SBS14T3": {
       "ts": 1798311716,
       "price": 4.18
+    },
+    "asin:B0G4FYJTSD": {
+      "ts": 1798312263,
+      "price": 9.51
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "bratz",
-        "sassy",
-        "stampede",
-        "cloe",
-        "boneca",
-        "moda",
-        "colecionavel",
-        "estilo",
-        "cowgirl",
-        "roupa",
-        "acessorios"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 14.08,
-      "ts": 1798225561.259391,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291336"
-    },
     {
       "tokens": [
         "adidas",
@@ -9141,6 +9120,19 @@
       "ts": 1798311716.987923,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184948"
+    },
+    {
+      "tokens": [
+        "relogio",
+        "oidea",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.51,
+      "ts": 1798312263.6174335,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184950"
     }
   ],
   "pending_verify": {},
@@ -10895,7 +10887,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 370
+      "2026-12-26": 371
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21810,24 +21802,18 @@
         "p": 4.18,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0G4FYJTSD": [
+      {
+        "ts": 1798312263,
+        "p": 9.51,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798308420,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291517",
-      "produto": "Samsung Galaxy Buds3 FE",
-      "promo": 100.64,
-      "market": 120.97,
-      "disc": 17,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "A 100.64 € face à mediana de mercado de 120.97 € em 3 referências validadas (119.99 € – 139.99 €), garantindo 17% de desconto real (poupança de 20.33 €).",
-      "url": "https://www.amazon.es/dp/B0FLQ8H3T8"
-    },
     {
       "ts": 1798308736,
       "channel": "Dezcontos.pt",
@@ -22009,6 +21995,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real de 33% face à mediana de mercado (6,29€) não atinge o limiar de 35% exigido para aprovação automática, embora o preço seja competitivo.",
       "url": "https://www.amazon.es/dp/B07SBS14T3"
+    },
+    {
+      "ts": 1798312263,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184950",
+      "produto": "Relógio OIDEA para mulher",
+      "promo": 9.51,
+      "market": 16.25,
+      "disc": 41,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A marca OIDEA enquadra-se na categoria de marcas genéricas/sem presença comercial consolidada em retalhistas independentes na evidência, impedindo uma auditori…",
+      "url": "https://www.amazon.es/dp/B0G4FYJTSD"
     }
   ],
   "stage1_usage": {
@@ -22196,7 +22195,8 @@
       1798311378.0726805,
       1798311394.1703596,
       1798311704.3174877,
-      1798311716.9878826
+      1798311716.9878826,
+      1798312263.61739
     ],
     "gemini-3.1-flash-lite": [
       1798306379.363603
@@ -22344,8 +22344,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 155,
-        "evaluated": 80,
+        "seen": 157,
+        "evaluated": 81,
         "published": 12,
         "super_published": 5
       }
@@ -22677,8 +22677,8 @@
       "e2_batches": 73,
       "e2_batches_vision": 17,
       "rej_low_disc": 77,
-      "rej_no_sources": 79,
-      "rej_dup": 88,
+      "rej_no_sources": 80,
+      "rej_dup": 89,
       "rej_local": 18,
       "amz_eu_checked": 17,
       "model_errors": {
