@@ -2410,3 +2410,49 @@
 11:34:47 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Used 771, Requested 636. Please try again in 24.42s. Need more tokens…
 11:34:47 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 11:34:52 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): NYX Professional Makeup Ultimate Shadow Palette Utopia (40 tons) — Desconto real de 35% face à mediana de 39,95 EUR em retalhistas independentes, mas confiança baixa por ausência de histórico de preço Amazon e reviews conclusivas do modelo.
+
+===== RUN 2026-12-26 11:35:36 WET (#51941947678) =====
+11:35:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:35:37 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291454 (ASIN=B0D2KVRH66, modelo=gemini-3.5-flash-lite)...
+11:35:43 | INFO | Pesquisa web [tinysearch] 'PUMA Carina 3.0 Sapatilhas casuais para mulher preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [181 hoje, 10771 mês]
+11:35:43 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+11:35:44 | INFO | Pesquisa web [exa] 'PUMA Carina 3.0 Sapatilhas casuais para mulher preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [41/45 hoje, 805 mês]
+11:35:46 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (30.49 EUR vs mediana 50.48 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:35:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291455 (ASIN=B0CQTM5G4R, modelo=gemini-3.5-flash-lite)...
+11:35:49 | INFO | Pesquisa web [tinysearch] 'Lindt LINDOR Caixa com cerca de 16 bombons de chocolate preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [182 hoje, 10772 mês]
+11:35:56 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Lindt LINDOR Caixa de Coração de Chocolate de Leite 200 g (Pack de 3 unidades) — Apesar do desconto de 33% face ao preço riscado indicado na imagem, não existem pelo menos dois preços em retalhistas independentes na evidência para validar o valor de mercado de forma rigorosa.
+11:35:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291456 (ASIN=B09L5SNZ6N, modelo=gemini-3.5-flash-lite)...
+11:36:02 | INFO | Pesquisa web [tinysearch] 'Vichy Liftactiv Pigment Specialist B3 Sérum facial antimanchas 30 ml preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [183 hoje, 10773 mês]
+11:36:09 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (30.45 EUR vs mediana 39.99 EUR, -24%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:36:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291457 (ASIN=B0FGY6KRR6, modelo=gemini-3.5-flash-lite)...
+11:36:12 | INFO | Pesquisa web [tinysearch] 'Desigual Half Logo Venecia 4.0 Mala a tiracolo em cinzento-azulada preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [184 hoje, 10774 mês]
+11:36:18 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Desigual Mala a tiracolo Half Logo Venecia 4.0 — O preço promocional na Amazon (60,55 €) é superior ao valor praticado no retalho nacional (59,95 €), não configurando qualquer desconto real.
+11:36:19 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:36:19 | INFO | [PortugalGeek] Sem novas publicações.
+11:36:19 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:36:20 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184870 (ASIN=B0FXVF6NPV, modelo=gemini-3.5-flash-lite)...
+11:36:22 | INFO | Pesquisa web [tinysearch] 'Pack de 25 conjuntos de uniforme clínico MISEMIYA unissexo preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [185 hoje, 10775 mês]
+11:36:25 | INFO | Pesquisa web [tinysearch] 'de 25 conjuntos de uniforme clínico MISEMIYA unissexo preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [186 hoje, 10776 mês]
+11:36:26 | INFO | Pesquisa web [exa] 'Pack de 25 conjuntos de uniforme clínico MISEMIYA unissexo preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [42/45 hoje, 806 mês]
+11:36:34 | WARNING | Erro na pesquisa ddgs (Pack de 25 conjuntos de uniforme clínico MISEMIYA unissexo preço Portugal Espanha): error sending request for url (https://www.mojeek.com/search?q=Pack+de+25+conjuntos+de+uniforme+cl%C3%ADnico+MISEMIYA+unissexo+pre%C3%A7o+Portugal+Espanha) > operation timed out
+11:36:42 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): MISEMIYA, Pack de 25 conjuntos de uniforme clínico unissexo — O preço promocional de 12,20€ para um pack de 25 uniformes clínicos constitui claramente um erro de preço na Amazon (corresponde ao valor unitário), sendo altamente provável que a encomenda seja cancelada pelo vendedor.
+11:36:42 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184871 (ASIN=B0952Y2RLS, modelo=gemini-3.5-flash-lite)...
+11:36:46 | INFO | Pesquisa web [tinysearch] 'Faca infantil Zwilling Twinny com lâmina arredondada e proteção para preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [187 hoje, 10777 mês]
+11:36:54 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (12.07 EUR vs mediana 29.95 EUR, -60%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:36:54 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:36:54 | INFO | [Chollometro] Sem novas publicações.
+11:36:56 | INFO | Pesquisa reviews [tinysearch] 'PUMA Sapatilhas casuais para mulher Carina 3.0 review pros cons problemas' -> 2 resultado(s) [188 hoje, 10778 mês]
+11:36:57 | INFO | Pesquisa reviews [tinysearch] 'Vichy Liftactiv Pigment Specialist B3 Sérum facial antimanchas review pros cons problemas' -> 10 resultado(s) [189 hoje, 10779 mês]
+11:36:59 | INFO | Pesquisa reviews [tinysearch] 'Zwilling Faca infantil Twinny 10 cm review pros cons problemas' -> 10 resultado(s) [190 hoje, 10780 mês]
+11:36:59 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:36:59 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:37:44 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+11:37:44 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:38:27 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+11:38:27 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:39:11 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+11:39:11 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+11:39:15 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): PUMA Sapatilhas casuais para mulher Carina 3.0 — O preço promocional de 30,49 € é inferior ao preço mais baixo encontrado em retalhistas independentes (32,95 € na Zalando.es), representando uma poupança real face ao mercado atual, embora o desconto face à mediana (40,95 €) seja de 25%. [Bloqueado Python (2.ª auditoria): mediana real 46.48 EUR -> -34%]
+11:39:15 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Vichy Liftactiv Pigment Specialist B3 Sérum facial antimanchas, 30 ml — O preço promocional de 30,45 € é ligeiramente superior ao mínimo encontrado (29,75 € na Pharmashop.es), mas inferior à mediana de mercado (39,99 €), oferecendo uma boa relação qualidade/preço para um produto de dermocosmética de referência. [Bloqueado Python (2.ª auditoria): mediana real 39.99 EUR -> -24%]
+11:39:15 | INFO | Justificação reconciliada em Python (desconto no texto (47%) difere do cabeçalho (60%)): Zwilling Faca infantil Twinny 10 cm
+11:39:17 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (23/95 hoje)): Zwilling Faca infantil Twinny 10 cm (-60% / 17.88 EUR)
