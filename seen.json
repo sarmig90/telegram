@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184055",
-    "bilbiamtengarsada/290628",
     "descontosAinanas/184056",
     "descontosAinanas/184057",
     "descontosAinanas/184058",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184953",
     "descontosAinanas/184954",
     "descontosAinanas/184955",
-    "chollometro/91162"
+    "chollometro/91162",
+    "bilbiamtengarsada/291522",
+    "bilbiamtengarsada/291523"
   ],
   "alerted_items": {
     "asin:B0FXXRMYL7": {
@@ -3394,6 +3394,14 @@
     "asin:B010LSZ7UI": {
       "ts": 1798313214,
       "price": 12.0
+    },
+    "asin:B07XZ7YGTM": {
+      "ts": 1798314959,
+      "price": 12.52
+    },
+    "asin:B00NDNDN5A": {
+      "ts": 1798314997,
+      "price": 30.49
     }
   },
   "evaluated_fingerprints": [
@@ -8595,6 +8603,47 @@
       "ts": 1798313214.5363111,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184955"
+    },
+    {
+      "tokens": [
+        "tiger",
+        "mus56-cl",
+        "atril",
+        "musica",
+        "dobravel",
+        "bolsa",
+        "multicolor"
+      ],
+      "codes": [
+        "mus56-cl"
+      ],
+      "strong_codes": [
+        "mus56-cl"
+      ],
+      "price": 12.52,
+      "ts": 1798314959.7985454,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291522"
+    },
+    {
+      "tokens": [
+        "beurer",
+        "fc",
+        "95",
+        "escova",
+        "eletrica",
+        "limpeza",
+        "facial",
+        "cabecas",
+        "recarregavel",
+        "resistente"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 30.49,
+      "ts": 1798314997.0027347,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291523"
     }
   ],
   "pending_verify": {},
@@ -8674,7 +8723,8 @@
       1798309941.369643,
       1798311723.4372132,
       1798313217.9737387,
-      1798313221.5431745
+      1798313221.5431745,
+      1798315000.8310928
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -10208,7 +10258,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 375
+      "2026-12-26": 379
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10244,7 +10294,7 @@
       "2026-12-23": 80,
       "2026-12-24": 55,
       "2026-12-25": 72,
-      "2026-12-26": 39
+      "2026-12-26": 41
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -10260,7 +10310,7 @@
       "2026-12-23": 299,
       "2026-12-24": 260,
       "2026-12-25": 249,
-      "2026-12-26": 167
+      "2026-12-26": 169
     },
     "vinted": {
       "2026-12-13": 6,
@@ -21123,37 +21173,25 @@
         "p": 12.0,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B07XZ7YGTM": [
+      {
+        "ts": 1798314959,
+        "p": 12.52,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B00NDNDN5A": [
+      {
+        "ts": 1798314997,
+        "p": 30.49,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798309313,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184936",
-      "produto": "Soutien Bresdk Jelly sem aros para mulher, 1 unidade",
-      "promo": 13.2,
-      "market": 23.37,
-      "disc": 44,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Trata-se de uma marca genérica/dropshipping sem presença comercial verificada em retalhistas independentes suficientes na evidência, impossibilitando a validaç…",
-      "url": "https://www.amazon.es/dp/B0HHJFHCT5"
-    },
-    {
-      "ts": 1798309329,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184934",
-      "produto": "Sapatilhas Reebok Court LXS para homem, 1 par",
-      "promo": 34.36,
-      "market": 65.0,
-      "disc": 47,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 34,36€ representa um desconto real de 47% face ao preço de mercado de 65,00€ na loja oficial Reebok, superando o limiar de 35%. [Bloquea…",
-      "url": "https://www.amazon.es/dp/B0G26QRLHP"
-    },
     {
       "ts": 1798309890,
       "channel": "Descontos AINANAS",
@@ -21322,6 +21360,32 @@
       "stage": "2.ª auditoria",
       "reason": "A 9.15 € face à mediana de mercado de 13.62 € em 2 referências validadas (13.25 € – 13.99 €), garantindo 33% de desconto real (poupança de 4.47 €).",
       "url": "https://www.amazon.es/dp/B0C2CWFHJQ"
+    },
+    {
+      "ts": 1798314997,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291523",
+      "produto": "Beurer FC 95 Escova elétrica de limpeza facial com 4 cabeças",
+      "promo": 30.49,
+      "market": 47.49,
+      "disc": 36,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o preço promocional apresentar um desconto teórico de 36% face à média de 90 dias indicada, a oferta carece de histórico verificado em plataformas ex…",
+      "url": "https://www.amazon.es/dp/B00NDNDN5A"
+    },
+    {
+      "ts": 1798315002,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291522",
+      "produto": "Tiger MUS56-CL Atril de música dobrável com bolsa, multicolor",
+      "promo": 12.52,
+      "market": 19.99,
+      "disc": 37,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Embora o desconto de 37% face ao preço de referência da Amazon seja significativo, a ausência de retalhistas independentes (como lojas musicais locais ou compa…",
+      "url": "https://www.amazon.es/dp/B07XZ7YGTM"
     }
   ],
   "stage1_usage": {
@@ -21512,7 +21576,9 @@
       1798311716.9878826,
       1798312263.61739,
       1798313149.2615018,
-      1798313214.5362647
+      1798313214.5362647,
+      1798314959.7985094,
+      1798314997.0026946
     ],
     "gemini-3.1-flash-lite": [
       1798306379.363603
@@ -21522,7 +21588,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798313184,
+      "ts": 1798314940,
       "reason": "erro 432"
     }
   },
@@ -21593,8 +21659,8 @@
         "super_published": 24
       },
       "2026-12-26": {
-        "seen": 142,
-        "evaluated": 128,
+        "seen": 144,
+        "evaluated": 130,
         "published": 47,
         "super_published": 20
       }
@@ -21986,14 +22052,14 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 126,
-      "e2_audited": 126,
+      "e1_candidates": 127,
+      "e2_audited": 127,
       "e2_approved": 61,
-      "e2_rejected": 65,
-      "e2_batches": 75,
+      "e2_rejected": 66,
+      "e2_batches": 76,
       "e2_batches_vision": 17,
       "rej_low_disc": 79,
-      "rej_no_sources": 80,
+      "rej_no_sources": 82,
       "rej_dup": 93,
       "rej_local": 18,
       "amz_eu_checked": 17,
