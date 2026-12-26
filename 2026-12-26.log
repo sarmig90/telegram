@@ -1172,3 +1172,22 @@
 07:05:39 | INFO | [Descontos AINANAS] Sem novas publicações.
 07:05:39 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 07:05:40 | INFO | [Chollometro] Ignorado (já avaliado asin:B0CSP1YQHN): chollometro/91136
+
+===== RUN 2026-12-26 07:09:33 WET (#51913532527) =====
+07:09:33 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+07:09:33 | INFO | [Dezcontos.pt] Sem novas publicações.
+07:09:33 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+07:09:33 | INFO | [PortugalGeek] Sem novas publicações.
+07:09:33 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+07:09:34 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184800 (ASIN=B09GRZF6VP, modelo=gemini-3.5-flash-lite)...
+07:09:42 | INFO | Pesquisa web [tinysearch] 'Azeite virgem extra La Española 3L obtido exclusivamente por processos preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [51 hoje, 10641 mês]
+07:09:45 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (12.96 EUR vs mediana 17.29 EUR, -25%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+07:09:45 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+07:09:45 | INFO | [Chollometro] Sem novas publicações.
+07:09:48 | INFO | Pesquisa reviews [tinysearch] 'Azeite virgem extra La Española garrafão review pros cons problemas' -> 7 resultado(s) [52 hoje, 10642 mês]
+07:09:48 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+07:09:48 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+07:09:48 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+07:09:48 | INFO | Pool: gemini-3.6-flash no teto diário (16/16) — a avançar.
+07:09:48 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+07:09:50 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Azeite virgem extra La Española 3L — O preço promocional de 12,96€ é inferior à mediana de mercado calculada (15,735€), mas a evidência de retalhistas independentes é limitada a duas lojas com preços significativamente mais altos, sugerindo que o preço da Amazon pode ser a norma para esta marca específica ou que as lojas PT têm margens elevadas. Sem histórico de preço verificado na Amazon (CamelCamelCamel/Keepa) e com apenas 2 fontes independentes que não confirmam um desconto real face ao preço habitual da marca (que parece ser ~13€), não é possível validar um desconto de 49% face a um PVPR inflacionado. A confiança é baixa devido à falta de histórico de preço robusto e à discrepância entre o preço Amazon e o das grandes superfícies PT.
