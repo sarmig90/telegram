@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290543",
-    "bilbiamtengarsada/290544",
     "bilbiamtengarsada/290545",
     "bilbiamtengarsada/290546",
     "bilbiamtengarsada/290547",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184809",
     "descontosAinanas/184810",
     "descontosAinanas/184811",
-    "descontosAinanas/184812"
+    "descontosAinanas/184812",
+    "descontosAinanas/184813",
+    "chollometro/91141"
   ],
   "alerted_items": {
     "asin:B07283YK9D": {
@@ -2277,10 +2277,6 @@
     "asin:B0FTNT5N3S": {
       "ts": 1798193152,
       "price": 32.94
-    },
-    "asin:B0D2LMV6B3": {
-      "ts": 1798188942,
-      "price": 61.99
     },
     "asin:B0B5ZR6NSD": {
       "ts": 1798189272,
@@ -3342,32 +3338,13 @@
     "asin:B0DCVRMG8S": {
       "ts": 1798275345,
       "price": 23.37
+    },
+    "asin:B086WZ8BP9": {
+      "ts": 1798275708,
+      "price": 69.11
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "barra",
-        "som",
-        "tcl",
-        "2.0",
-        "100w",
-        "dolby",
-        "atmos",
-        "dts",
-        "virtual",
-        "liga-se"
-      ],
-      "codes": [
-        "2.0",
-        "100w"
-      ],
-      "strong_codes": [],
-      "price": 61.99,
-      "ts": 1798188942.2445943,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184610"
-    },
     {
       "tokens": [
         "vestido",
@@ -8439,6 +8416,29 @@
       "ts": 1798275345.2436788,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184812"
+    },
+    {
+      "tokens": [
+        "lampada",
+        "luz",
+        "diurna",
+        "beurer",
+        "tl",
+        "45",
+        "compacta",
+        "10",
+        "000",
+        "lux",
+        "temperaturas"
+      ],
+      "codes": [
+        "000"
+      ],
+      "strong_codes": [],
+      "price": 69.11,
+      "ts": 1798275708.0969937,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184813"
     }
   ],
   "pending_verify": {},
@@ -8466,7 +8466,8 @@
       1798246552.1660867,
       1798268988.4186127,
       1798271774.0708897,
-      1798273354.5445533
+      1798273354.5445533,
+      1798275781.2465684
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -9836,7 +9837,7 @@
       "2026-12-23": 45,
       "2026-12-24": 45,
       "2026-12-25": 45,
-      "2026-12-26": 11
+      "2026-12-26": 12
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -9855,7 +9856,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 64
+      "2026-12-26": 66
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -9918,13 +9919,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GPXHSCPH": [
-      {
-        "ts": 1797864063,
-        "p": 222.62,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0BNQCPHZ2": [
       {
         "ts": 1797864665,
@@ -20764,24 +20758,18 @@
         "p": 23.37,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B086WZ8BP9": [
+      {
+        "ts": 1798275708,
+        "p": 69.11,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798245711,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291402",
-      "produto": "Educa Puzzle 500 peças Paraíso Tropical (Ref. 15512), 1 unidade",
-      "promo": 6.59,
-      "market": 9.47,
-      "disc": 30,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Mediana dos retalhistas independentes: 9,47 EUR; desconto real de 28% face ao preço promocional de 6,59 EUR, sem histórico de preço Amazon necessário por exist…",
-      "url": "https://www.amazon.es/dp/B00B7MNZQG"
-    },
     {
       "ts": 1798245977,
       "channel": "Dezcontos.pt",
@@ -20963,6 +20951,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O desconto real face à mediana dos retalhistas independentes é de apenas 6%, ficando muito abaixo dos 35% exigidos para tornar a oferta imperdível. [Bloqueado…",
       "url": "https://www.amazon.es/dp/B0DCVRMG8S"
+    },
+    {
+      "ts": 1798275782,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184813",
+      "produto": "Beurer Lâmpada de luz diurna TL 45 compacta (1 unidade)",
+      "promo": 69.11,
+      "market": 103.22,
+      "disc": 33,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "A 69.11 € face à mediana de mercado de 103.22 € em 4 referências validadas (91.95 € – 114.75 €), garantindo 33% de desconto real (poupança de 34.11 €).",
+      "url": "https://www.amazon.es/dp/B086WZ8BP9"
     }
   ],
   "stage1_usage": {
@@ -20972,7 +20973,8 @@
       1798273886.8689337,
       1798274756.858264,
       1798274773.349526,
-      1798275345.2436378
+      1798275345.2436378,
+      1798275708.0969524
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -20980,7 +20982,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798275342,
+      "ts": 1798275697,
       "reason": "erro 432"
     }
   },
@@ -21118,8 +21120,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 19,
-        "evaluated": 14,
+        "seen": 20,
+        "evaluated": 15,
         "published": 2
       }
     },
@@ -21180,7 +21182,7 @@
         "published": 1
       },
       "2026-12-26": {
-        "seen": 5
+        "seen": 6
       }
     },
     "portugalgeek": {
@@ -21440,28 +21442,31 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 24,
-      "e2_audited": 24,
+      "e1_candidates": 25,
+      "e2_audited": 25,
       "e2_approved": 13,
-      "e2_rejected": 11,
-      "e2_batches": 17,
+      "e2_rejected": 12,
+      "e2_batches": 18,
       "e2_batches_vision": 1,
-      "rej_low_disc": 13,
+      "rej_low_disc": 14,
       "rej_no_sources": 12,
       "rej_dup": 12,
-      "rej_local": 3,
+      "rej_local": 4,
       "amz_eu_checked": 4,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
           "429": 2
         },
         "gemini-4-hydrogen": {
-          "5xx": 1
+          "5xx": 2
         },
         "gemini-3.8-flash": {
-          "5xx": 1
+          "5xx": 2
         },
         "gemini-3.6-flash": {
+          "5xx": 2
+        },
+        "gemini-helium": {
           "5xx": 1
         }
       }
