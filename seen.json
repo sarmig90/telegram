@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290638",
     "descontosAinanas/184067",
     "descontosAinanas/184068",
     "descontosAinanas/184069",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184958",
     "descontosAinanas/184959",
     "descontosAinanas/184960",
-    "descontosAinanas/184961"
+    "descontosAinanas/184961",
+    "bilbiamtengarsada/291537"
   ],
   "alerted_items": {
     "asin:B09HTTM2G9": {
@@ -3481,6 +3481,10 @@
     "asin:B07CHTTJ8B": {
       "ts": 1798319146,
       "price": 16.53
+    },
+    "asin:B0CTH5826C": {
+      "ts": 1798319453,
+      "price": 10.16
     }
   },
   "evaluated_fingerprints": [
@@ -8976,6 +8980,26 @@
       "ts": 1798319146.5201492,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184961"
+    },
+    {
+      "tokens": [
+        "lego",
+        "botanicals",
+        "girassois",
+        "40524",
+        "conjunto",
+        "construcao"
+      ],
+      "codes": [
+        "40524"
+      ],
+      "strong_codes": [
+        "40524"
+      ],
+      "price": 10.16,
+      "ts": 1798319453.1955132,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291537"
     }
   ],
   "pending_verify": {},
@@ -9062,7 +9086,8 @@
       1798315936.0415123,
       1798316487.6440728,
       1798316752.1409225,
-      1798318928.8358006
+      1798318928.8358006,
+      1798319457.3108537
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -10739,7 +10764,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 408
+      "2026-12-26": 410
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10805,13 +10830,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DWF4GPYK": [
-      {
-        "ts": 1797902194,
-        "p": 42.68,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FPXD6XW2": [
       {
         "ts": 1797902454,
@@ -21661,24 +21679,18 @@
         "p": 16.53,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0CTH5826C": [
+      {
+        "ts": 1798319453,
+        "p": 10.16,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798311724,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184948",
-      "produto": "Creme sem enxaguamento Garnier Fructis Hidra Caracóis 400ml",
-      "promo": 4.18,
-      "market": 6.29,
-      "disc": 34,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O desconto real de 33% face à mediana de mercado (6,29€) não atinge o limiar de 35% exigido para aprovação automática, embora o preço seja competitivo.",
-      "url": "https://www.amazon.es/dp/B07SBS14T3"
-    },
     {
       "ts": 1798312263,
       "channel": "Descontos AINANAS",
@@ -21860,6 +21872,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 16,53€ apresenta um desconto real de 34% face ao valor habitual praticado no mercado (mediana de 24,10€), sendo uma excelente oportunida…",
       "url": "https://www.amazon.es/dp/B07CHTTJ8B"
+    },
+    {
+      "ts": 1798319458,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291537",
+      "produto": "LEGO Botanicals Girassóis 40524 (191 Peças)",
+      "promo": 10.16,
+      "market": 14.99,
+      "disc": 32,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 10,16€ representa um desconto real de 32% face à mediana de mercado de 14,99€. Embora não atinja o limiar de 35%, o valor absoluto é exc…",
+      "url": "https://www.amazon.es/dp/B0CTH5826C"
     }
   ],
   "stage1_usage": {
@@ -22069,7 +22094,8 @@
       1798318880.2339404,
       1798318907.7551928,
       1798318920.8789768,
-      1798319146.5201046
+      1798319146.5201046,
+      1798319453.1954718
     ],
     "gemini-3.1-flash-lite": [
       1798306379.363603
@@ -22150,8 +22176,8 @@
         "super_published": 24
       },
       "2026-12-26": {
-        "seen": 157,
-        "evaluated": 141,
+        "seen": 158,
+        "evaluated": 142,
         "published": 53,
         "super_published": 23
       }
@@ -22543,13 +22569,13 @@
       }
     },
     "2026-12-26": {
-      "e1_candidates": 137,
-      "e2_audited": 137,
+      "e1_candidates": 138,
+      "e2_audited": 138,
       "e2_approved": 69,
-      "e2_rejected": 68,
-      "e2_batches": 83,
+      "e2_rejected": 69,
+      "e2_batches": 84,
       "e2_batches_vision": 17,
-      "rej_low_disc": 85,
+      "rej_low_disc": 86,
       "rej_no_sources": 85,
       "rej_dup": 96,
       "rej_local": 19,
