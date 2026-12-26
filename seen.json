@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306648",
-    "portugalgeek/306649",
     "portugalgeek/306650",
     "portugalgeek/306651",
     "portugalgeek/306652",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184907",
     "descontosAinanas/184908",
     "descontosAinanas/184909",
-    "chollometro/91153"
+    "chollometro/91153",
+    "descontosAinanas/184910",
+    "chollometro/91154"
   ],
   "alerted_items": {
     "asin:B0C32RSP93": {
@@ -3389,6 +3389,14 @@
     "url:chollometro.com/ofertas/mr-wonderful-libreta-con-notas-adhesivas-y-pegatinas-echale-ganas-y-bien-de-pegatinas-5-blocs-de-notas-adhesivas-con-50-hojas-cada-uno-2131503": {
       "ts": 1798299956,
       "price": 5.45
+    },
+    "asin:B0GZ32CH84": {
+      "ts": 1798300935,
+      "price": 188.74
+    },
+    "asin:B0DJC3YHJP": {
+      "ts": 1798300946,
+      "price": 22.49
     }
   },
   "evaluated_fingerprints": [
@@ -8603,6 +8611,35 @@
       "ts": 1798299956.7654557,
       "channel": "Chollometro",
       "post_id": "chollometro/91153"
+    },
+    {
+      "tokens": [
+        "passadeira",
+        "dobravel",
+        "hometro",
+        "inclinacao"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 188.74,
+      "ts": 1798300935.2180052,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184910"
+    },
+    {
+      "tokens": [
+        "heroquest",
+        "first",
+        "light",
+        "avalon",
+        "hill"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 22.49,
+      "ts": 1798300946.3605218,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91154"
     }
   ],
   "pending_verify": {},
@@ -8663,7 +8700,9 @@
       1798295542.4184444,
       1798297637.3336675,
       1798297970.7026317,
-      1798300002.7242942
+      1798300002.7242942,
+      1798300900.676892,
+      1798300902.064974
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -8703,6 +8742,11 @@
     },
     "gemini-3.8-flash": {
       "ts": 1798297970,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-4-hydrogen": {
+      "ts": 1798300900,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -10141,10 +10185,11 @@
       "produto": "Escova secadora Shark SmoothStyle HT202EU / HT212EU (1 unidade)"
     }
   ],
-  "tg_update_offset": 162590784,
+  "tg_update_offset": 162590785,
   "serpapi_usage": [
     1798278151.449709,
-    1798280777.9868808
+    1798280777.9868808,
+    1798300895.0661945
   ],
   "search_usage": {
     "exa": {
@@ -10183,7 +10228,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 257
+      "2026-12-26": 264
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10201,7 +10246,7 @@
       "2026-12-23": 8,
       "2026-12-24": 8,
       "2026-12-25": 8,
-      "2026-12-26": 2
+      "2026-12-26": 3
     },
     "ddgs": {
       "2026-12-11": 111,
@@ -10235,7 +10280,7 @@
       "2026-12-23": 299,
       "2026-12-24": 260,
       "2026-12-25": 249,
-      "2026-12-26": 107
+      "2026-12-26": 110
     },
     "vinted": {
       "2026-12-13": 6,
@@ -10244,7 +10289,8 @@
       "2026-12-16": 2,
       "2026-12-18": 2,
       "2026-12-20": 1,
-      "2026-12-22": 4
+      "2026-12-22": 4,
+      "2026-12-26": 1
     }
   },
   "channel_price_history": {
@@ -21072,37 +21118,25 @@
         "p": 5.45,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0GZ32CH84": [
+      {
+        "ts": 1798300935,
+        "p": 188.74,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0DJC3YHJP": [
+      {
+        "ts": 1798300946,
+        "p": 22.49,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798290419,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184883",
-      "produto": "Prozis, campanha de ofertas por escalões com cupão AINANAS",
-      "promo": 30.0,
-      "market": 30.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Trata-se de uma campanha promocional genérica de ofertas por escalões e cupão de desconto direto numa marca própria, sem dados de preços de mercado externos su…",
-      "url": "https://www.prozis.com/pt/pt/prozis/protein-granola-chocolate-e-avela-275-g?utm_campaign=pship&amp;utm_source=pship&amp;ot=AFFBLO193"
-    },
-    {
-      "ts": 1798290444,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291478",
-      "produto": "Colon Gel Activo Detergente líquido para a roupa, 2x 100 doses (200 doses / 9,6 L)",
-      "promo": 27.02,
-      "market": 29.71,
-      "disc": 9,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Com a embalagem de 68 doses disponível a 7,29 € (equivalente a 21,44 € por 200 doses), a mediana de mercado fica nos 29,71 €, resultando em apenas 9% de descon…",
-      "url": "https://www.amazon.es/dp/B0FBGL4SZK"
-    },
     {
       "ts": 1798290660,
       "channel": "Dezcontos.pt",
@@ -21271,6 +21305,32 @@
       "stage": "2.ª auditoria",
       "reason": "Apenas uma fonte independente válida encontrada (campus.es a 6.95 EUR), insuficiente para validar o desconto de forma robusta (exige-se >= 2 fontes independent…",
       "url": "https://www.chollometro.com/ofertas/mr-wonderful-libreta-con-notas-adhesivas-y-pegatinas-echale-ganas-y-bien-de-pegatinas-5-blocs-de-notas-adhesivas-con-50-hojas-cada-uno-2131503?utm_source=telegram&utm_medium=social&utm"
+    },
+    {
+      "ts": 1798300935,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184910",
+      "produto": "HOMETRO Passadeira dobrável 5 em 1 com inclinação 9%",
+      "promo": 188.74,
+      "market": 274.62,
+      "disc": 31,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A falta de pelo menos duas fontes independentes externas para o modelo HOMETRO impede a confirmação rigorosa do preço de mercado habitual, resultando numa conf…",
+      "url": "https://www.amazon.es/dp/B0GZ32CH84"
+    },
+    {
+      "ts": 1798300946,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91154",
+      "produto": "Avalon Hill HeroQuest First Light (El Despertar), 1 unidade",
+      "promo": 22.49,
+      "market": 31.41,
+      "disc": 28,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 22.49€ apresenta um desconto real de cerca de 42% face à mediana dos retalhistas independentes, constituindo uma excelente oportunidade…",
+      "url": "https://www.amazon.es/dp/B0DJC3YHJP"
     }
   ],
   "stage1_usage": {
@@ -21392,7 +21452,10 @@
       1798297861.7274237,
       1798297922.4895651,
       1798298157.204897,
-      1798299956.7654154
+      1798299956.7654154,
+      1798300897.299349,
+      1798300935.217929,
+      1798300946.3604727
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21400,7 +21463,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798297885,
+      "ts": 1798300890,
       "reason": "erro 432"
     }
   },
@@ -21538,8 +21601,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 116,
-        "evaluated": 55,
+        "seen": 117,
+        "evaluated": 56,
         "published": 9,
         "super_published": 4
       }
@@ -21601,8 +21664,8 @@
         "published": 1
       },
       "2026-12-26": {
-        "seen": 18,
-        "evaluated": 5,
+        "seen": 19,
+        "evaluated": 6,
         "published": 1,
         "super_published": 1
       }
@@ -21870,8 +21933,8 @@
       "e2_rejected": 44,
       "e2_batches": 55,
       "e2_batches_vision": 17,
-      "rej_low_disc": 55,
-      "rej_no_sources": 52,
+      "rej_low_disc": 56,
+      "rej_no_sources": 53,
       "rej_dup": 73,
       "rej_local": 12,
       "amz_eu_checked": 12,
@@ -21881,7 +21944,8 @@
         },
         "gemini-4-hydrogen": {
           "5xx": 25,
-          "to": 3
+          "to": 3,
+          "429": 1
         },
         "gemini-3.8-flash": {
           "429": 1,
