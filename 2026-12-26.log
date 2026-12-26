@@ -3967,3 +3967,42 @@
 18:03:04 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1285. The request's expected output tokens exceed the enforc…
 18:03:04 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 18:03:11 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Auniq Grinalda luminosa LED de Natal para exterior, 10 m, 432 luzes — O desconto de 76% face aos 40,65 EUR é elevado, mas não existem preços de retalhistas independentes para validar o preço habitual nem histórico de preço Amazon, pelo que a confiança é baixa.
+
+===== RUN 2026-12-26 18:05:40 WET (#51987081821) =====
+18:05:40 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:05:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291515 (ASIN=B0GK9B4CLC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:05:45 | INFO | Pesquisa web [tinysearch] 'Vaseline Cocoa Bálsamo labial com manteiga de cacau 12 de preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [335 hoje, 10925 mês]
+18:05:47 | INFO | Justificação reconciliada em Python (desconto no texto (48%) difere do cabeçalho (40%)): Vaseline Lip Therapy Cocoa Butter, Pack 12x 20 g
+18:05:47 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (12.39 EUR vs mediana 20.73 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:05:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291516 (ASIN=B07CFGZXPK, modelo=gemini-3.5-flash-lite)...
+18:05:51 | INFO | Pesquisa web [tinysearch] 'JACK JONES Calças cargo de corte slim para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [336 hoje, 10926 mês]
+18:06:00 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (25.51 EUR vs mediana 49.99 EUR, -49%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:06:01 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291517 (ASIN=B0FLQ8H3T8, modelo=gemini-3.5-flash-lite)...
+18:06:04 | INFO | Pesquisa web [tinysearch] 'Samsung Galaxy Buds3 FE Auriculares sem fios de ouvido aberto preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [337 hoje, 10927 mês]
+18:06:14 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (100.64 EUR vs mediana 130.48 EUR, -23%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:06:14 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291518 (ASIN=B0H6JWM5MG, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:06:19 | INFO | Pesquisa web [tinysearch] 'Samsung Bespoke AI WF90H09C4ST2 Máquina de lavar roupa de 9 preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [338 hoje, 10928 mês]
+18:06:41 | INFO | Amazon EU [B0H6JWM5MG]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 710.56 € [148/900 hoje, 4977 mês]
+18:06:41 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Samsung Bespoke AI WF90H09C4ST2 Máquina de lavar roupa de 9 kg — O preço promocional de 710,56 € fixa-se abaixo do mínimo habitual de mercado em retalhistas nacionais, constituindo uma excelente oportunidade para este modelo topo de gama. [Bloqueado Python: mediana real 769.45 EUR -> -8%]
+18:06:41 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:06:41 | INFO | [PortugalGeek] Sem novas publicações.
+18:06:41 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:06:42 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FDL3PC6Z): descontosAinanas/184928
+18:06:42 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0G2N9K1KV): descontosAinanas/184929
+18:06:42 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:06:42 | INFO | [Chollometro] Sem novas publicações.
+18:06:45 | INFO | Pesquisa reviews [tinysearch] 'Vaseline Lip Therapy Cocoa Butter review pros cons problemas' -> 10 resultado(s) [339 hoje, 10929 mês]
+18:06:47 | INFO | Pesquisa reviews [tinysearch] 'JACK & JONES Calças cargo de corte slim review pros cons problemas' -> 9 resultado(s) [340 hoje, 10930 mês]
+18:06:55 | INFO | Pesquisa reviews [tinysearch] 'Samsung Galaxy Buds3 FE review pros cons problemas' -> 3 resultado(s) [341 hoje, 10931 mês]
+18:06:55 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:06:55 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:06:55 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:06:55 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:06:55 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+18:06:58 | INFO | Justificação reconciliada em Python (desconto no texto (48%) difere do cabeçalho (40%)): Vaseline Lip Therapy Cocoa Butter, Pack 12x 20 g
+18:06:58 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (2 lojas indep., -40%): Vaseline Lip Therapy Cocoa Butter, Pack 12x 20 g
+18:07:00 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (44/95 hoje)): Vaseline Lip Therapy Cocoa Butter, Pack 12x 20 g (-40% / 8.34 EUR)
+18:07:00 | INFO | Justificação reconciliada em Python (desconto no texto (29%) difere do cabeçalho (27%)): JACK & JONES Calças cargo de corte slim para homem (1 unida…
+18:07:00 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): JACK & JONES Calças cargo de corte slim para homem (1 unidade) — A 25.51 € face à mediana de mercado de 34.99 € em 3 referências validadas (27.00 € – 35.95 €), garantindo 27% de desconto real (poupança de 9.48 €).
+18:07:00 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (17%)): Samsung Galaxy Buds3 FE
+18:07:00 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Samsung Galaxy Buds3 FE — A 100.64 € face à mediana de mercado de 120.97 € em 3 referências validadas (119.99 € – 139.99 €), garantindo 17% de desconto real (poupança de 20.33 €).
