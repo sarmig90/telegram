@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290586",
     "bilbiamtengarsada/290587",
     "descontosAinanas/184026",
     "bilbiamtengarsada/290588",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184888",
     "chollometro/91150",
     "descontosAinanas/184889",
-    "descontosAinanas/184890"
+    "descontosAinanas/184890",
+    "descontosAinanas/184891"
   ],
   "alerted_items": {
     "asin:B0GD18LFNN": {
@@ -3421,6 +3421,10 @@
     "asin:B0CN4RC7F4": {
       "ts": 1798295483,
       "price": 61.46
+    },
+    "asin:B0099M2IQY": {
+      "ts": 1798296058,
+      "price": 38.03
     }
   },
   "evaluated_fingerprints": [
@@ -8796,6 +8800,20 @@
       "ts": 1798295483.864839,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184889"
+    },
+    {
+      "tokens": [
+        "relogio",
+        "casio",
+        "collection",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 38.03,
+      "ts": 1798296058.3669355,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184891"
     }
   ],
   "pending_verify": {},
@@ -10410,7 +10428,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 246
+      "2026-12-26": 247
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10446,7 +10464,7 @@
       "2026-12-23": 80,
       "2026-12-24": 55,
       "2026-12-25": 72,
-      "2026-12-26": 15
+      "2026-12-26": 16
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -21299,24 +21317,18 @@
         "p": 61.46,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0099M2IQY": [
+      {
+        "ts": 1798296058,
+        "p": 38.03,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798287941,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184880",
-      "produto": "ZOYIDOUX Pack de 5 peças para vinho com saca-rolhas elétrico",
-      "promo": 28.45,
-      "market": 34.9,
-      "disc": 18,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O desconto real face ao mercado português situa-se nos 18%, ficando abaixo do limiar necessário para ser considerado imperdível.",
-      "url": "https://www.amazon.es/dp/B0CJ5TQDRQ"
-    },
     {
       "ts": 1798288893,
       "channel": "Descontos AINANAS",
@@ -21498,6 +21510,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 47,37€ apresenta um desconto real de cerca de 41% face ao valor habitual de mercado verificado na Wrangler e comparadores. [Bloqueado Py…",
       "url": "https://www.amazon.es/dp/B0CSDPLNMK"
+    },
+    {
+      "ts": 1798296058,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184891",
+      "produto": "Casio Collection AE-1200WHD-1AVEF",
+      "promo": 38.03,
+      "market": 46.48,
+      "disc": 18,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 18% face ao preço anterior na Amazon, mas a ausência de retalhistas independentes suficientes na evidência impede a atribuiçã…",
+      "url": "https://www.amazon.es/dp/B0099M2IQY"
     }
   ],
   "stage1_usage": {
@@ -21612,7 +21637,8 @@
       1798293979.0440376,
       1798293991.7654366,
       1798294853.672557,
-      1798295483.8647928
+      1798295483.8647928,
+      1798296058.366894
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21620,7 +21646,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798290705,
+      "ts": 1798296053,
       "reason": "erro 432"
     }
   },
@@ -21758,8 +21784,8 @@
         "super_published": 7
       },
       "2026-12-26": {
-        "seen": 97,
-        "evaluated": 50,
+        "seen": 98,
+        "evaluated": 51,
         "published": 9,
         "super_published": 4
       }
@@ -22091,7 +22117,7 @@
       "e2_batches": 52,
       "e2_batches_vision": 17,
       "rej_low_disc": 53,
-      "rej_no_sources": 47,
+      "rej_no_sources": 48,
       "rej_dup": 59,
       "rej_local": 11,
       "amz_eu_checked": 12,
