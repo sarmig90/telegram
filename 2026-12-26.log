@@ -1575,3 +1575,32 @@
 09:22:26 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Sapatilhas Geox Spherica EC12 para homem (1 par) — A 70.34 € face à mediana de mercado de 91.00 € em 3 referências validadas (86.50 € – 92.62 €), garantindo 23% de desconto real (poupança de 20.66 €).
 09:22:26 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (33%)): Hasbro Transformers Studio Series Blitzwing Leader Class 17…
 09:22:26 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Hasbro Transformers Studio Series Blitzwing Leader Class 17,5cm — A 43.70 € face à mediana de mercado de 65.25 € em 2 referências validadas (64.99 € – 65.52 €), garantindo 33% de desconto real (poupança de 21.55 €).
+
+===== RUN 2026-12-26 09:24:39 WET (#51927836993) =====
+09:24:39 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:24:39 | INFO | [Dezcontos.pt] Sem novas publicações.
+09:24:39 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:24:39 | INFO | [PortugalGeek] Sem novas publicações.
+09:24:39 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:24:40 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FQW36N9V): descontosAinanas/184817
+09:24:40 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184818 (ASIN=B0C6VZRTT2, modelo=gemini-3.5-flash-lite)...
+09:24:47 | INFO | Pesquisa web [tinysearch] 'Figura Funko Pop Harley Quinn Animated Series com 9 5cm preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [71 hoje, 10661 mês]
+09:24:50 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Funko Pop! Heroes Harley Quinn Animated Series #494, 9,5cm — O preço promocional de 12,19€ apresenta um desconto real de cerca de 17% face à mediana de mercado (aprox. 14,61€), situando-se abaixo dos restantes retalhistas independentes mas sem atingir os critérios exigidos para uma oportunidade imperdível. [Bloqueado Python: mediana real 14.77 EUR -> -17%]
+09:24:50 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:24:51 | INFO | [Chollometro] A avaliar chollometro/91142 (ASIN=B0DPB9F4K1, modelo=gemini-3.5-flash-lite)...
+09:24:53 | INFO | Pesquisa web [tinysearch] 'Gorra DC Shoes Cap Star vintage preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [72 hoje, 10662 mês]
+09:25:00 | INFO | Justificação reconciliada em Python (desconto no texto (59%) difere do cabeçalho (61%)): DC Shoes Gorra Cap Star vintage, 1 unidade
+09:25:00 | INFO | [Chollometro] Candidato aprovado no crivo Python (10.99 EUR vs mediana 28.27 EUR, -61%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:25:02 | INFO | Pesquisa reviews [tinysearch] 'DC Shoes Gorra Cap Star vintage review pros cons problemas' -> 10 resultado(s) [73 hoje, 10663 mês]
+09:25:02 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:25:07 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+09:25:07 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:25:50 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+09:25:50 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:25:54 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:25:54 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+09:25:55 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:25:55 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+09:25:56 | INFO | Justificação reconciliada em Python (desconto no texto (48%) difere do cabeçalho (59%)): DC Shoes Gorra Cap Star vintage, 1 unidade
+09:25:56 | INFO | [Chollometro] Contradição recuperada na 2.ª auditoria (5 lojas indep., -59%): DC Shoes Gorra Cap Star vintage, 1 unidade
+09:25:59 | INFO | [Chollometro] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (15/95 hoje)): DC Shoes Gorra Cap Star vintage, 1 unidade (-59% / 15.56 EUR)
