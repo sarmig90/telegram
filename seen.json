@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306629",
     "chollometro/91012",
     "descontosAinanas/184011",
     "descontosAinanas/184012",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291463",
     "bilbiamtengarsada/291464",
     "bilbiamtengarsada/291465",
-    "bilbiamtengarsada/291466"
+    "bilbiamtengarsada/291466",
+    "bilbiamtengarsada/291467"
   ],
   "alerted_items": {
     "asin:B0FDFLQFT4": {
@@ -3453,6 +3453,10 @@
     "asin:B09CLJ7C46": {
       "ts": 1798285886,
       "price": 39.59
+    },
+    "asin:B0G36L96J8": {
+      "ts": 1798286145,
+      "price": 88.94
     }
   },
   "evaluated_fingerprints": [
@@ -9018,6 +9022,23 @@
       "ts": 1798285886.5385969,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291466"
+    },
+    {
+      "tokens": [
+        "north",
+        "face",
+        "base",
+        "camp",
+        "saco",
+        "ginasio",
+        "31"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 88.94,
+      "ts": 1798286145.1678727,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291467"
     }
   ],
   "pending_verify": {},
@@ -10585,7 +10606,7 @@
       "2026-12-23": 534,
       "2026-12-24": 523,
       "2026-12-25": 436,
-      "2026-12-26": 204
+      "2026-12-26": 205
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10637,7 +10658,7 @@
       "2026-12-23": 299,
       "2026-12-24": 260,
       "2026-12-25": 249,
-      "2026-12-26": 73
+      "2026-12-26": 76
     },
     "vinted": {
       "2026-12-13": 6,
@@ -21489,24 +21510,18 @@
         "p": 39.59,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0G36L96J8": [
+      {
+        "ts": 1798286145,
+        "p": 88.94,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798284749,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291453",
-      "produto": "JYX T10 Coluna portátil de karaoke Bluetooth com 2 microfones sem fios (1 unidade)",
-      "promo": 124.02,
-      "market": 171.76,
-      "disc": 28,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O desconto anunciado face à média de 90 dias é de 28%, não atingindo os 35% exigidos e sem evidência suficiente de retalhistas independentes.",
-      "url": "https://www.amazon.es/dp/B0GTNXT5CV"
-    },
     {
       "ts": 1798284763,
       "channel": "Descontos AINANAS",
@@ -21688,6 +21703,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 39,59€ apresenta um desconto real de cerca de 22% face à mediana de mercado de 50,78€, constituindo um excelente valor para esta fragrân…",
       "url": "https://www.amazon.es/dp/B09CLJ7C46"
+    },
+    {
+      "ts": 1798286147,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291467",
+      "produto": "The North Face Base Camp Duffel XS (Saco de ginásio 31 L)",
+      "promo": 88.94,
+      "market": 107.47,
+      "disc": 17,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional na Amazon alinha-se com os valores praticados por retalhistas especializados como a Deporvillage, representando um desconto real de cerca d…",
+      "url": "https://www.amazon.es/dp/B0G36L96J8"
     }
   ],
   "stage1_usage": {
@@ -21777,7 +21805,8 @@
       1798285598.363611,
       1798285853.6479893,
       1798285872.3778436,
-      1798285886.538562
+      1798285886.538562,
+      1798286145.1678307
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21856,8 +21885,8 @@
         "super_published": 24
       },
       "2026-12-26": {
-        "seen": 87,
-        "evaluated": 75,
+        "seen": 88,
+        "evaluated": 76,
         "published": 30,
         "super_published": 15
       }
@@ -22255,11 +22284,11 @@
       "e2_rejected": 38,
       "e2_batches": 45,
       "e2_batches_vision": 16,
-      "rej_low_disc": 45,
+      "rej_low_disc": 46,
       "rej_no_sources": 36,
       "rej_dup": 53,
       "rej_local": 8,
-      "amz_eu_checked": 7,
+      "amz_eu_checked": 8,
       "model_errors": {
         "groq:qwen/qwen3.8-27b": {
           "429": 5
