@@ -4995,3 +4995,35 @@
 21:46:25 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 21:46:25 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 21:46:27 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (baixa): Conjunto de 3 caixas de presente iluminadas LED (genérico) — Rejeitado por falta de fontes independentes suficientes (apenas 1 retalhista válido encontrado, exigem-se >= 2) e ausência de histórico de preço verificado para a oferta Amazon, impedindo a validação do desconto real face ao mercado.
+
+===== RUN 2026-12-26 21:50:45 WET (#52013803267) =====
+21:50:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:50:45 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:50:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:50:45 | INFO | [PortugalGeek] Sem novas publicações.
+21:50:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:50:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184972 (ASIN=B0DDL5RXKW, modelo=gemini-3.1-flash-lite)...
+21:50:50 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://educateka.es/producto/minecraft-jbuilders-biomes-junior -> https://educateka.es/producto/minecraft-jbuilders-biomes-junior
+21:50:51 | INFO | Pesquisa web [tinysearch] 'Jogo de tabuleiro Ravensburger Minecraft Junior Builders Biomes para 2 preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [445 hoje, 11035 mês]
+21:50:53 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (37%)): Ravensburger Minecraft Junior Builders & Biomes (1 unidade)
+21:50:53 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (22.15 EUR vs mediana 34.99 EUR, -37%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:50:54 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184973 (ASIN=B07SZ93PMM, modelo=gemini-3.1-flash-lite)...
+21:50:56 | INFO | Pesquisa web [tinysearch] 'Jogo cooperativo de cartas Kosmos The Crew À Procura do preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [446 hoje, 11036 mês]
+21:51:01 | INFO | Pesquisa web [tinysearch] 'Jogo cooperativo de cartas Kosmos The Crew À preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [447 hoje, 11037 mês]
+21:51:01 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:51:01 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:51:04 | WARNING | Erro na pesquisa ddgs (Jogo cooperativo de cartas Kosmos The Crew À Procura do preço Portugal Espanha): No results found.
+21:51:12 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Kosmos, Jogo de cartas The Crew: À Procura do 9.º Planeta (1 unidade) — O preço promocional de 4,79€ representa um desconto superior a 70% face ao valor de mercado praticado em lojas especializadas em Portugal, tornando-se uma oportunidade excecional.
+21:51:12 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GTNXT5CV): descontosAinanas/184974
+21:51:12 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0DK9BS89J): descontosAinanas/184975
+21:51:13 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:51:13 | INFO | [Chollometro] Sem novas publicações.
+21:51:15 | INFO | Pesquisa reviews [tinysearch] 'Ravensburger Minecraft Junior Builders & Biomes review pros cons problemas' -> 10 resultado(s) [448 hoje, 11038 mês]
+21:51:15 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:51:15 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:51:15 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:51:15 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:51:15 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+21:51:15 | WARNING | Quota diária (TPD) esgotada em Groq (qwen/qwen3.8-27b) — failover imediato. Detalhe API: Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199288, Requested 3201. Please try again in 17m55.248s. Need more tokens?…
+21:51:15 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+21:51:20 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Ravensburger Minecraft Junior Builders & Biomes (1 unidade) — Preço promocional de 22,15 EUR fica 29% abaixo da mediana de retalhistas independentes (31,25 EUR), sem depender do PVPR riscado do post. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
