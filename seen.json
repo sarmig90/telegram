@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290686",
-    "bilbiamtengarsada/290687",
     "portugalgeek/306695",
     "portugalgeek/306696",
     "descontosAinanas/184082",
@@ -2005,7 +2003,9 @@
     "chollometro/91171",
     "chollometro/91172",
     "chollometro/91173",
-    "descontosAinanas/184990"
+    "descontosAinanas/184990",
+    "descontosAinanas/184991",
+    "descontosAinanas/184992"
   ],
   "alerted_items": {
     "asin:B0G1ZCBMC5": {
@@ -2291,6 +2291,10 @@
     "asin:B0BG3B6NQJ": {
       "ts": 1798353096,
       "price": 18.98
+    },
+    "asin:B0HDLM434Q": {
+      "ts": 1798359374,
+      "price": 71.15
     }
   },
   "evaluated_items": {
@@ -3417,6 +3421,10 @@
     "asin:B0G95G83ZL": {
       "ts": 1798359055,
       "price": 30.39
+    },
+    "asin:B0HDLM434Q": {
+      "ts": 1798359351,
+      "price": 71.15
     }
   },
   "evaluated_fingerprints": [
@@ -8715,6 +8723,33 @@
       "ts": 1798359055.111994,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184990"
+    },
+    {
+      "tokens": [
+        "secador",
+        "cabelo",
+        "ionico",
+        "faszin",
+        "motor",
+        "110.000rpm",
+        "fluxo",
+        "50m/s",
+        "200",
+        "milhoes"
+      ],
+      "codes": [
+        "110.000rpm",
+        "50m/s",
+        "200"
+      ],
+      "strong_codes": [
+        "110.000rpm",
+        "50m/s"
+      ],
+      "price": 71.15,
+      "ts": 1798359351.7672231,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184992"
     }
   ],
   "pending_verify": {},
@@ -8746,7 +8781,9 @@
     "nvidia:qwen/qwen4-35b-a3b": [],
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": [],
-    "gemini-helium": [],
+    "gemini-helium": [
+      1798359354.6434681
+    ],
     "sambanova:gemma-4-31B-it": [
       1798353089.3315568
     ]
@@ -10175,6 +10212,28 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184986",
       "produto": "T-shirt GANT Reg Shield (Ref: 2003184-433), 1 unidade"
+    },
+    {
+      "tokens": [
+        "faszin",
+        "secador",
+        "cabelo",
+        "ionico",
+        "110.000rpm",
+        "acessorios",
+        "magneticos"
+      ],
+      "codes": [
+        "110.000rpm"
+      ],
+      "strong_codes": [
+        "110.000rpm"
+      ],
+      "price": 71.15,
+      "ts": 1798359374.1359165,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184992",
+      "produto": "Faszin Secador de cabelo iónico 110.000rpm com 3 acessórios magnéticos"
     }
   ],
   "tg_update_offset": 162590785,
@@ -10200,7 +10259,7 @@
       "2026-12-24": 45,
       "2026-12-25": 45,
       "2026-12-26": 45,
-      "2026-12-27": 3
+      "2026-12-27": 4
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -10220,7 +10279,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 18
+      "2026-12-27": 20
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10275,7 +10334,7 @@
       "2026-12-24": 260,
       "2026-12-25": 249,
       "2026-12-26": 268,
-      "2026-12-27": 6
+      "2026-12-27": 9
     },
     "vinted": {
       "2026-12-13": 6,
@@ -10289,13 +10348,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/bZ6CuM": [
-      {
-        "ts": 1797934769,
-        "p": 7.06,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/NVIF4T": [
       {
         "ts": 1797934784,
@@ -21130,6 +21182,13 @@
         "p": 30.39,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0HDLM434Q": [
+      {
+        "ts": 1798359351,
+        "p": 71.15,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -21333,7 +21392,8 @@
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
-      1798359055.1119602
+      1798359055.1119602,
+      1798359351.767096
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21341,7 +21401,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798359050,
+      "ts": 1798359348,
       "reason": "erro 432"
     }
   },
@@ -21489,10 +21549,10 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 8,
-        "evaluated": 6,
-        "published": 1,
-        "super_published": 1
+        "seen": 10,
+        "evaluated": 7,
+        "published": 2,
+        "super_published": 2
       }
     },
     "chollometro": {
@@ -21858,17 +21918,17 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 7,
-      "e2_audited": 7,
-      "e2_approved": 1,
+      "e1_candidates": 8,
+      "e2_audited": 8,
+      "e2_approved": 2,
       "e2_rejected": 6,
-      "e2_batches": 6,
-      "e2_batches_vision": 1,
+      "e2_batches": 7,
+      "e2_batches_vision": 2,
       "rej_low_disc": 6,
       "rej_no_sources": 4,
-      "rej_dup": 2,
+      "rej_dup": 3,
       "rej_local": 4,
-      "amz_eu_checked": 1,
+      "amz_eu_checked": 2,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
           "err": 2
