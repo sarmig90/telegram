@@ -1,0 +1,39 @@
+{
+  "timezone": "Europe/Lisbon",
+  "gemini_models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+  ],
+  "chunk_pages": 8,
+  "chunk_delay_seconds": 4,
+  "warmup_days": 28,
+  "history_window_days": 90,
+  "min_history_observations": 3,
+  "min_drop_vs_hist_min_pct": 15,
+  "min_drop_vs_hist_median_pct": 25,
+  "bazar_min_price_eur": 25.0,
+  "max_alerts_per_flyer": 8,
+  "alert_destination": "private",
+  "send_ingestion_digest": true,
+  "notify_discovery_failures": true,
+  "chains": {
+    "lidl": {
+      "name": "Lidl",
+      "enabled": true,
+      "max_flyers_per_run": 2,
+      "index_urls": [
+        "https://www.lidl.pt/c/folhetos/s10017843",
+        "https://www.lidl.pt/l/pt/folheto"
+      ]
+    },
+    "continente": {
+      "name": "Continente",
+      "enabled": true,
+      "max_flyers_per_run": 2,
+      "index_urls": [
+        "https://www.continente.pt/folhetos/",
+        "https://folhetos.continente.pt/"
+      ]
+    }
+  }
+}
