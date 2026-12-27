@@ -80,10 +80,17 @@ jobs:
           TEST_NOTIFY: ${{ github.event.inputs.test_notify || 'false' }}
         run: .venv/bin/python monitor.py
 
-      - name: Guardar seen.json
+      - name: Guardar seen.json e monitor_feedback.json
         run: |
           set -e
-          if git diff --quiet seen.json; then
+          HAS_CHANGES=0
+          if ! git diff --quiet seen.json 2>/dev/null; then
+            HAS_CHANGES=1
+          fi
+          if [ -f monitor_feedback.json ] && [ -n "$(git status --porcelain monitor_feedback.json)" ]; then
+            HAS_CHANGES=1
+          fi
+          if [ "$HAS_CHANGES" -eq 0 ]; then
             exit 0
           fi
 
@@ -92,6 +99,11 @@ jobs:
 
           cp seen.json /tmp/seen_local.json
           git show HEAD:seen.json > /tmp/seen_base.json 2>/dev/null || rm -f /tmp/seen_base.json
+          if [ -f monitor_feedback.json ]; then
+            cp monitor_feedback.json /tmp/fb_local.json
+          else
+            rm -f /tmp/fb_local.json
+          fi
 
           merge_seen() {
             if [ -f /tmp/seen_base.json ] && [ -f seen.json ] && cmp -s /tmp/seen_base.json seen.json; then
@@ -302,28 +314,81 @@ jobs:
           PY
           }
 
+          merge_feedback() {
+            if [ ! -f /tmp/fb_local.json ]; then
+              return 0
+            fi
+            if [ ! -f monitor_feedback.json ]; then
+              cp /tmp/fb_local.json monitor_feedback.json
+              return 0
+            fi
+            .venv/bin/python - <<'PY'
+          import json
+          from pathlib import Path
+
+          rem = json.loads(Path("monitor_feedback.json").read_text(encoding="utf-8"))
+          loc = json.loads(Path("/tmp/fb_local.json").read_text(encoding="utf-8"))
+
+          pend = dict(rem.get("pending_alerts") or {})
+          for k, v in (loc.get("pending_alerts") or {}).items():
+              prev = pend.get(k)
+              if prev is None or str((v or {}).get("sent_at") or "") >= str((prev or {}).get("sent_at") or ""):
+                  pend[k] = v
+          if len(pend) > 250:
+              pend = dict(sorted(pend.items(), key=lambda kv: str((kv[1] or {}).get("sent_at") or ""), reverse=True)[:250])
+
+          fb_by_id = {}
+          for row in (rem.get("feedback") or []) + (loc.get("feedback") or []):
+              if not isinstance(row, dict):
+                  continue
+              rk = str(row.get("item_id") or "")
+              if not rk:
+                  continue
+              prev = fb_by_id.get(rk)
+              if prev is None or str(row.get("recorded_at") or "") >= str(prev.get("recorded_at") or ""):
+                  fb_by_id[rk] = row
+          fb_sorted = sorted(fb_by_id.values(), key=lambda x: str(x.get("recorded_at") or ""))[-500:]
+
+          Path("monitor_feedback.json").write_text(
+              json.dumps({"pending_alerts": pend, "feedback": fb_sorted}, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8",
+          )
+          PY
+          }
+
+          stage_state_files() {
+            git add seen.json
+            if [ -f monitor_feedback.json ]; then
+              git add monitor_feedback.json
+            fi
+          }
+
           pushed=false
           for attempt in 1 2 3; do
             if [ "$attempt" -eq 1 ]; then
-              git add seen.json
-              git commit -m "chore: atualizar seen.json"
+              stage_state_files
+              if ! git diff --cached --quiet; then
+                git commit -m "chore: atualizar seen.json e monitor_feedback.json"
+              fi
               if ! git pull --rebase origin main; then
                 git rebase --abort || true
                 git fetch origin main
                 git reset --hard origin/main
                 merge_seen
-                if ! git diff --quiet seen.json; then
-                  git add seen.json
-                  git commit -m "chore: atualizar seen.json (merge)"
+                merge_feedback
+                stage_state_files
+                if ! git diff --cached --quiet; then
+                  git commit -m "chore: atualizar seen.json e monitor_feedback.json (merge)"
                 fi
               fi
             else
               git fetch origin main
               git reset --hard origin/main
               merge_seen
-              if ! git diff --quiet seen.json; then
-                git add seen.json
-                git commit -m "chore: atualizar seen.json (merge)"
+              merge_feedback
+              stage_state_files
+              if ! git diff --cached --quiet; then
+                git commit -m "chore: atualizar seen.json e monitor_feedback.json (merge)"
               fi
             fi
 
@@ -331,11 +396,11 @@ jobs:
               pushed=true
               break
             fi
-            echo "Push do seen.json falhou na tentativa $attempt — a repetir..."
+            echo "Push do seen.json/monitor_feedback.json falhou na tentativa $attempt — a repetir..."
             sleep 2
           done
 
-          rm -f /tmp/seen_local.json /tmp/seen_base.json
+          rm -f /tmp/seen_local.json /tmp/seen_base.json /tmp/fb_local.json
           if [ "$pushed" != "true" ]; then
             echo "Falha ao fazer push do seen.json após 3 tentativas." >&2
             exit 1
