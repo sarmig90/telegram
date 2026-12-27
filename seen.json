@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184133",
     "descontosAinanas/184134",
     "descontosAinanas/184135",
     "descontosAinanas/184136",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291668",
     "descontosAinanas/185071",
     "chollometro/91183",
-    "descontosAinanas/185072"
+    "descontosAinanas/185072",
+    "descontosAinanas/185073"
   ],
   "alerted_items": {
     "asin:B0DCLGDLN2": {
@@ -3536,6 +3536,10 @@
     "asin:B008VPNVCU": {
       "ts": 1798379455,
       "price": 9.14
+    },
+    "asin:B09DV311WW": {
+      "ts": 1798380085,
+      "price": 26.61
     }
   },
   "evaluated_fingerprints": [
@@ -9319,6 +9323,22 @@
       "ts": 1798379455.380996,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185072"
+    },
+    {
+      "tokens": [
+        "cinto",
+        "tommy",
+        "hilfiger",
+        "new",
+        "aly",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 26.61,
+      "ts": 1798380085.2021277,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185073"
     }
   ],
   "pending_verify": {},
@@ -10932,7 +10952,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 240
+      "2026-12-27": 241
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21881,24 +21901,18 @@
         "p": 9.14,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09DV311WW": [
+      {
+        "ts": 1798380085,
+        "p": 26.61,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798372844,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291664",
-      "produto": "MAXGROOM Máquina de barbear elétrica de lâminas com 3 cabeças flutuantes",
-      "promo": 19.3,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de fontes independentes: a evidência contém apenas preços de outras marcas (Braun, Skull Shaver) ou produtos MAXGROOM diferentes (aparador…",
-      "url": "https://www.amazon.es/dp/B0HFHLQG5V"
-    },
     {
       "ts": 1798373150,
       "channel": "Descontos AINANAS",
@@ -22080,6 +22094,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de evidência de preço de mercado independente para a marca/modelo específico (Juboos). A pesquisa retornou apenas marcas diferentes (Radian…",
       "url": "https://www.amazon.es/dp/B0FQCK3ZM8"
+    },
+    {
+      "ts": 1798380085,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185073",
+      "produto": "Cinto Tommy Hilfiger New Aly para homem (1 unidade)",
+      "promo": 26.61,
+      "market": 30.38,
+      "disc": 12,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O cinto apresenta um preço promocional de 26,61€, significativamente abaixo dos valores praticados no mercado por retalhistas independentes (habitualmente a ro…",
+      "url": "https://www.amazon.es/dp/B09DV311WW"
     }
   ],
   "stage1_usage": {
@@ -22221,7 +22248,8 @@
       1798379182.8607275,
       1798379212.6754615,
       1798379226.3427942,
-      1798379455.380956
+      1798379455.380956,
+      1798380085.202077
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22379,8 +22407,8 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 90,
-        "evaluated": 62,
+        "seen": 91,
+        "evaluated": 63,
         "published": 7,
         "super_published": 4
       }
@@ -22756,7 +22784,7 @@
       "e2_rejected": 30,
       "e2_batches": 36,
       "e2_batches_vision": 14,
-      "rej_low_disc": 48,
+      "rej_low_disc": 49,
       "rej_no_sources": 63,
       "rej_low_qual": 2,
       "rej_dup": 35,
