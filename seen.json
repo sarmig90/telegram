@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184178",
-    "descontosAinanas/184179",
-    "chollometro/91042",
-    "descontosAinanas/184180",
     "descontosAinanas/184181",
     "chollometro/91043",
     "descontosAinanas/184182",
@@ -2005,7 +2001,11 @@
     "descontosAinanas/185122",
     "descontosAinanas/185123",
     "descontosAinanas/185124",
-    "descontosAinanas/185125"
+    "descontosAinanas/185125",
+    "descontosAinanas/185126",
+    "descontosAinanas/185127",
+    "descontosAinanas/185128",
+    "descontosAinanas/185129"
   ],
   "alerted_items": {
     "asin:B0CZF5SY8D": {
@@ -3534,6 +3534,10 @@
     "asin:B0F43LSML7": {
       "ts": 1798395349,
       "price": 15.24
+    },
+    "asin:B0HCB36G1N": {
+      "ts": 1798395653,
+      "price": 10.16
     }
   },
   "evaluated_fingerprints": [
@@ -9378,6 +9382,22 @@
       "ts": 1798394771.458252,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185122"
+    },
+    {
+      "tokens": [
+        "camisa",
+        "dormir",
+        "litherday",
+        "manga",
+        "comprida",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.16,
+      "ts": 1798395653.9504387,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185126"
     }
   ],
   "pending_verify": {},
@@ -10924,7 +10944,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 348
+      "2026-12-27": 349
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21868,24 +21888,18 @@
         "p": 71.15,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0HCB36G1N": [
+      {
+        "ts": 1798395653,
+        "p": 10.16,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798386140,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185104",
-      "produto": "Tommy Hilfiger T-shirt Classic Fit para homem, 1 unidade",
-      "promo": 18.08,
-      "market": 26.52,
-      "disc": 32,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "[Bloqueado Python (2.ª auditoria): mediana real 26.52 EUR -> -32%]",
-      "url": "https://www.amazon.es/dp/B0788BN22X"
-    },
     {
       "ts": 1798386951,
       "channel": "Descontos AINANAS",
@@ -22067,6 +22081,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de fontes independentes válidas para o mesmo produto e quantidade. A evidência apresentada refere-se a marcas concorrentes (Medicube) ou va…",
       "url": "https://www.amazon.es/dp/B0HF82K5YM"
+    },
+    {
+      "ts": 1798395653,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185126",
+      "produto": "Litherday Camisa de dormir de manga comprida para mulher (1 unidade)",
+      "promo": 10.16,
+      "market": 23.37,
+      "disc": 57,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A falta de preços concorrentes independentes válidos na evidência para o mesmo modelo impede a validação rigorosa do mercado, apesar do desconto anunciado face…",
+      "url": "https://www.amazon.es/dp/B0HCB36G1N"
     }
   ],
   "stage1_usage": {
@@ -22271,7 +22298,8 @@
       1798394163.1242235,
       1798394204.5647144,
       1798394754.3969593,
-      1798394771.4582124
+      1798394771.4582124,
+      1798395653.950392
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22429,8 +22457,8 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 142,
-        "evaluated": 100,
+        "seen": 146,
+        "evaluated": 101,
         "published": 10,
         "super_published": 4
       }
@@ -22808,9 +22836,9 @@
       "e2_batches": 51,
       "e2_batches_vision": 14,
       "rej_low_disc": 68,
-      "rej_no_sources": 95,
+      "rej_no_sources": 96,
       "rej_low_qual": 2,
-      "rej_dup": 49,
+      "rej_dup": 52,
       "rej_local": 20,
       "amz_eu_checked": 29,
       "model_errors": {
