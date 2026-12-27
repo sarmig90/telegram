@@ -322,3 +322,53 @@
 2026-12-27 13:32:26 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
 2026-12-27 13:32:27 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
 2026-12-27 13:32:27 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 14 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
+2026-12-27 14:17:00 [INFO] ========== RUN 2026-12-27 14:17:00 (WET) ==========
+2026-12-27 14:17:00 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-27 14:17:00 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-27 14:17:01 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:17:02 [INFO]   [Detalhe #11331635020] fotos: 4/4 selecionadas | descrição: 240 chars
+2026-12-27 14:17:03 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-27 14:17:08 [INFO]   [IA gemini+visão · 4/4 fotos] #11331635020 'Chemise Lacoste Blanche Taille L 143' (13.18 € | -70%) -> approved=False score=2 [P:62 C:76 cm] [GATE: etiqueta interior de composição ausente ou ilegível; defeito visível, desgaste ou desbotamento; camisa de manga curta; colarinho na etiqueta fora de L (43; aceite apenas 41–42); tamanho na etiqueta incompatível com L masculino; peito fora do intervalo (62 cm; alvo 53–58 cm)] | Peça rejeitada por violação múltipla das regras: colarinho tamanho 43 (acima do limite máximo de 42) e manga curta (rejeição automática). Adicionalmente, falta etiqueta interior de composição legível e o algodão branco apresenta sinais visíveis de desgaste/amarelamento.
+2026-12-27 14:17:09 [INFO]   [Detalhe #11331164057] fotos: 3/3 selecionadas | descrição: 31 chars
+2026-12-27 14:17:17 [INFO]   [IA gemini+visão · 3/3 fotos] #11331164057 'Chemise Lacoste Fit' (15.00 € | -67%) -> approved=False score=1 [GATE: etiqueta interior de composição ausente ou ilegível; defeito visível, desgaste ou desbotamento; colarinho na etiqueta fora de L (39; aceite apenas 41–42); tamanho na etiqueta incompatível com L masculino] | Peça rejeitada por violar o limite estrito de colarinho (tamanho 39 é inferior a 41/42) e apresentar desgaste visível com desbotamento nas costuras do colarinho.
+2026-12-27 14:17:17 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-27 14:17:18 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:17:18 [INFO]   [Detalhe #11331613238] fotos: 8/8 selecionadas | descrição: 53 chars
+2026-12-27 14:17:30 [INFO]   [IA gemini+visão · 8/8 fotos] #11331613238 'Lot 2 chemises Massimo Dutti taille L' (12.00 € | -69%) -> approved=False score=3 [GATE: etiqueta interior de composição ausente ou ilegível] | Rejeitado por ausência de fotografia legível da etiqueta interior de composição e por se tratar de um lote de duas peças sem nenhuma medida física confirmada.
+2026-12-27 14:17:31 [INFO]   [Detalhe #11331556192] fotos: 10/11 selecionadas (5 primeiras + 5 últimas/etiquetas/fita métrica) | descrição: 403 chars
+2026-12-27 14:17:41 [INFO]   [IA gemini+visão · 10/11 fotos] #11331556192 'Camicia fantasia Massimo Dutti' (15.00 € | -64%) -> approved=False score=4 [P:51 C:73 O:42 cm] [GATE: sem fotografia completa das costas da peça; colarinho na etiqueta fora de L (40; aceite apenas 41–42); tamanho na etiqueta incompatível com L ('M'); tamanho na etiqueta incompatível com L masculino; peito fora do intervalo (51 cm; alvo 53–58 cm)] | Camisa 100% algodão Massimo Dutti com tamanho de colarinho 40 incompatível com o perfil alvo e largura de peito inferior ao limite mínimo de 53 cm.
+2026-12-27 14:17:41 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-27 14:17:42 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:17:43 [INFO]   [Detalhe #11299708539] fotos: 6/6 selecionadas | descrição: 120 chars
+2026-12-27 14:17:51 [INFO]   [IA gemini+visão · 6/6 fotos] #11299708539 'Man Cardigan Mike Davis L Lã merino' (15.00 € | -64%) -> approved=False score=4 [GATE: lã/caxemira sem medidas acima de 17 € (19.95 €); parte de cima maioritariamente sintética (50%)] | Cardigan Mike Davis em tamanho L com composição mista confirmada em etiqueta. Reprovado devido à ausência total de medidas físicas nas fotografias e descrição, violando o travão anti-inflação.
+2026-12-27 14:17:51 [INFO]   [Detalhe #11282247270] fotos: 5/5 selecionadas | descrição: 37 chars
+2026-12-27 14:18:00 [INFO]   [IA gemini+visão · 5/5 fotos] #11282247270 'camisa Mike Davis' (15.00 € | -64%) -> approved=False score=3 [GATE: padrão proibido/datado] | Peça nova com etiqueta e composição mista de linho e algodão, mas rejeitada devido ao padrão xadrez multicolorido/madras, considerado de baixa rotação e proibido pelas regras estéticas.
+2026-12-27 14:18:00 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-27 14:18:01 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:18:02 [INFO]   [Detalhe #11330887345] fotos: 7/7 selecionadas | descrição: 740 chars
+2026-12-27 14:18:10 [INFO]   [IA gemini+visão · 7/7 fotos] #11330887345 'Polo Ralph Lauren Slim Fit homme – Bleu ' (12.00 € | -73%) -> approved=False score=1 [GATE: polo (lista negra)] | Peça rejeitada automaticamente por pertencer à lista negra absoluta de polos. Apesar de cumprir os requisitos visuais e de etiqueta, a categoria de polos (manga curta ou comprida) é estritamente proibida.
+2026-12-27 14:18:11 [INFO]   [Detalhe #11331609728] fotos: 5/5 selecionadas | descrição: 675 chars
+2026-12-27 14:18:18 [INFO]   [IA gemini+visão · 5/5 fotos] #11331609728 'Polo Ralph Lauren uomo azzurra con logo ' (12.00 € | -73%) -> approved=False score=1 [GATE: etiqueta interior de composição ausente ou ilegível; polo (lista negra)] | Peça rejeitada de imediato por pertencer à lista negra absoluta de polos, violando a regra de exclusão desta categoria de vestuário.
+2026-12-27 14:18:18 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-27 14:18:19 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:18:20 [INFO]   [Detalhe #11330251179] fotos: 7/7 selecionadas | descrição: 640 chars
+2026-12-27 14:18:28 [INFO]   [IA gemini+visão · 7/7 fotos] #11330251179 'Felpa GANT Sportswear con cappuccio gial' (15.00 € | -64%) -> approved=False score=4 [GATE: defeito visível, desgaste ou desbotamento] | Peça rejeitada devido a sinais evidentes de desbotamento e desgaste no algodão amarelo escuro (visível nas costuras, bainha e punhos), além da ausência de medidas físicas e nota máxima limitada pelo travão anti-inflação.
+2026-12-27 14:18:29 [INFO]   [Detalhe #11330770089] fotos: 10/11 selecionadas (5 primeiras + 5 últimas/etiquetas/fita métrica) | descrição: 998 chars
+2026-12-27 14:18:29 [INFO]   [SKIP pós-detalhe] #11330770089 (Pull crewneck GANT vert kaki gros l): pré-filtro ruído (\by2k\b)
+2026-12-27 14:18:29 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-27 14:18:30 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:18:30 [INFO]   [Detalhe #11331329724] fotos: 7/7 selecionadas | descrição: 58 chars
+2026-12-27 14:18:38 [INFO]   [IA gemini+visão · 7/7 fotos] #11331329724 'Lot de 2 pulls Tommy Hilfiger L' (12.00 € | -68%) -> approved=False score=3 [P:50 C:60 O:45 cm] [GATE: defeito visível, desgaste ou desbotamento; peito fora do intervalo (50 cm; alvo 53–58 cm); comprimento fora do intervalo (60 cm; alvo 69–80 cm)] | Lote rejeitado devido a medidas reais totalmente incompatíveis com o perfil (peito de 50 cm e comprimento de 60 cm estão muito abaixo dos limites de 53–58 cm e 69–80 cm), além de indícios visíveis de desgaste nos canelados e lote de duas peças em que a cinzenta tem 35% de nylon.
+2026-12-27 14:18:39 [INFO]   [Detalhe #11331404309] fotos: 6/6 selecionadas | descrição: 200 chars
+2026-12-27 14:18:48 [INFO]   [IA gemini+visão · 6/6 fotos] #11331404309 'Blauwe trui katoen met v hals maat L Tom' (12.95 € | -66%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; defeito visível, desgaste ou desbotamento] | Rejeitado devido à ausência de fotografia completa das costas e ao evidente desbotamento no algodão escuro visível junto às costuras e ombros, apesar do preço à porta de ~17.80 € e composição confirmada em 100% algodão.
+2026-12-27 14:18:48 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-27 14:18:48 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:18:49 [INFO]   [Detalhe #11331615846] fotos: 3/3 selecionadas | descrição: 135 chars
+2026-12-27 14:18:56 [INFO]   [IA gemini+visão · 3/3 fotos] #11331615846 'Sweat, Uniqlo gris–blanc taille L' (10.00 € | -67%) -> approved=False score=4 [GATE: etiqueta interior de composição ausente ou ilegível; defeito visível, desgaste ou desbotamento] | Rejeitado por ausência de etiqueta de composição legível (a foto mostra apenas tamanho e códigos, sem percentagens de fibras) e por apresentar desgaste visível na gola e bainhas com o tecido cansado e deformado. Nota 4 pelo preço aceitável mas falhas eliminatórias de integridade e honestidade visual.
+2026-12-27 14:18:56 [INFO]   [Detalhe #11331581282] fotos: 4/4 selecionadas | descrição: 37 chars
+2026-12-27 14:19:05 [INFO]   [IA gemini+visão · 4/4 fotos] #11331581282 'Pantalon Smart Uniqlo' (12.00 € | -63%) -> approved=False score=3 [GATE: sem fotografia completa das costas da peça; defeito visível, desgaste ou desbotamento; tamanho na etiqueta incompatível com L masculino; calças com sintéticos >= 30% (71%)] | Peça rejeitada por excesso de conteúdo sintético (71%) superior ao limite de 30% para calças, falta de fotografia completa das costas e presença de pelos e sujidade visíveis no tecido preto.
+2026-12-27 14:19:05 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-27 14:19:06 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:19:06 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-27 14:19:07 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:19:07 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 13 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
