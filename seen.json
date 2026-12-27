@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290685",
     "bilbiamtengarsada/290686",
     "bilbiamtengarsada/290687",
     "portugalgeek/306695",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/184989",
     "chollometro/91171",
     "chollometro/91172",
-    "chollometro/91173"
+    "chollometro/91173",
+    "descontosAinanas/184990"
   ],
   "alerted_items": {
     "asin:B0G1ZCBMC5": {
@@ -3413,6 +3413,10 @@
     "asin:B01M0IQUYI": {
       "ts": 1798355480,
       "price": 15.93
+    },
+    "asin:B0G95G83ZL": {
+      "ts": 1798359055,
+      "price": 30.39
     }
   },
   "evaluated_fingerprints": [
@@ -8695,6 +8699,22 @@
       "ts": 1798355480.589411,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184989"
+    },
+    {
+      "tokens": [
+        "sapatilhas",
+        "geox",
+        "junior",
+        "perth",
+        "boy",
+        "menino"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 30.39,
+      "ts": 1798359055.111994,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184990"
     }
   ],
   "pending_verify": {},
@@ -8713,7 +8733,8 @@
       1798329692.7720456,
       1798329977.4395282,
       1798330265.7328007,
-      1798355483.4094872
+      1798355483.4094872,
+      1798359156.0603774
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -10179,7 +10200,7 @@
       "2026-12-24": 45,
       "2026-12-25": 45,
       "2026-12-26": 45,
-      "2026-12-27": 2
+      "2026-12-27": 3
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -10199,7 +10220,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 16
+      "2026-12-27": 18
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21102,24 +21123,18 @@
         "p": 15.93,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0G95G83ZL": [
+      {
+        "ts": 1798359055,
+        "p": 30.39,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798328152,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291567",
-      "produto": "Playboy Keep It Real Eau de Toilette para mulher, 100 ml",
-      "promo": 13.16,
-      "market": 9.95,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço de 13,16 EUR está 22% abaixo da mediana de retalhistas independentes (16,91 EUR) e abaixo da média de 90 dias indicada (17,74 EUR), configurando mínimo h…",
-      "url": "https://www.amazon.es/dp/B0DH521S85"
-    },
     {
       "ts": 1798328485,
       "channel": "Dezcontos.pt",
@@ -21301,17 +21316,32 @@
       "stage": "2.ª auditoria",
       "reason": "Os preços encontrados em retalhistas independentes (tiendanimal.pt, miscota.es) parecem ser também promocionais (1.69€ e 0.98€ por unidade), o que impede a val…",
       "url": "https://www.amazon.es/dp/B01M0IQUYI"
+    },
+    {
+      "ts": 1798359157,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184990",
+      "produto": "Geox, Sapatilhas Junior Perth Boy (Modelo J367RE), 1 unidade",
+      "promo": 30.39,
+      "market": 42.81,
+      "disc": 29,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 30,39€ está abaixo da mediana de mercado (39,99€), representando uma poupança real de 9,60€ (24%). Embora o desconto face à mediana seja…",
+      "url": "https://www.amazon.es/dp/B0G95G83ZL"
     }
   ],
   "stage1_usage": {
-    "gemini-3.5-flash-lite": [],
+    "gemini-3.5-flash-lite": [
+      1798359055.1119602
+    ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798353075,
+      "ts": 1798359050,
       "reason": "erro 432"
     }
   },
@@ -21459,8 +21489,8 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 7,
-        "evaluated": 5,
+        "seen": 8,
+        "evaluated": 6,
         "published": 1,
         "super_published": 1
       }
@@ -21828,20 +21858,32 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 6,
-      "e2_audited": 6,
+      "e1_candidates": 7,
+      "e2_audited": 7,
       "e2_approved": 1,
-      "e2_rejected": 5,
-      "e2_batches": 5,
+      "e2_rejected": 6,
+      "e2_batches": 6,
       "e2_batches_vision": 1,
-      "rej_low_disc": 5,
+      "rej_low_disc": 6,
       "rej_no_sources": 4,
       "rej_dup": 2,
       "rej_local": 4,
       "amz_eu_checked": 1,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 1
+          "err": 2
+        },
+        "gemini-helium": {
+          "5xx": 1
+        },
+        "gemini-4-hydrogen": {
+          "5xx": 1
+        },
+        "gemini-3.8-flash": {
+          "5xx": 1
+        },
+        "gemini-3.6-flash": {
+          "5xx": 1
         }
       }
     }
