@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290789",
     "bilbiamtengarsada/290790",
     "bilbiamtengarsada/290791",
     "bilbiamtengarsada/290792",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185094",
     "bilbiamtengarsada/291692",
     "bilbiamtengarsada/291693",
-    "chollometro/91187"
+    "chollometro/91187",
+    "descontosAinanas/185095"
   ],
   "alerted_items": {
     "url:chollometro.com/ofertas/sudadera-deportiva-joma-faraon-2131638": {
@@ -3702,6 +3702,10 @@
     "asin:B0C5QXJQ5G": {
       "ts": 1798385224,
       "price": 16.68
+    },
+    "asin:B0C783YNW7": {
+      "ts": 1798385503,
+      "price": 192.13
     }
   },
   "evaluated_fingerprints": [
@@ -10137,6 +10141,28 @@
       "ts": 1798385224.7175474,
       "channel": "Chollometro",
       "post_id": "chollometro/91187"
+    },
+    {
+      "tokens": [
+        "pack",
+        "pecas",
+        "action",
+        "cam",
+        "dji",
+        "osmo",
+        "4k/120fps",
+        "sensor"
+      ],
+      "codes": [
+        "4k/120fps"
+      ],
+      "strong_codes": [
+        "4k/120fps"
+      ],
+      "price": 192.13,
+      "ts": 1798385503.038715,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185095"
     }
   ],
   "pending_verify": {},
@@ -11962,7 +11988,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 312
+      "2026-12-27": 315
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12017,7 +12043,7 @@
       "2026-12-24": 260,
       "2026-12-25": 249,
       "2026-12-26": 268,
-      "2026-12-27": 186
+      "2026-12-27": 188
     },
     "vinted": {
       "2026-12-13": 6,
@@ -22896,24 +22922,18 @@
         "p": 16.68,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0C783YNW7": [
+      {
+        "ts": 1798385503,
+        "p": 192.13,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798383311,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185085",
-      "produto": "ECOVACS Deebot T90S Pro Omni",
-      "promo": 507.25,
-      "market": 529.0,
-      "disc": 4,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 507,25€ na Amazon.es fica abaixo da mediana de mercado (~529€) face aos retalhistas independentes e representa um desconto real de 38% f…",
-      "url": "https://www.amazon.es/dp/B0H94KQLMJ"
-    },
     {
       "ts": 1798383331,
       "channel": "Dezcontos.pt",
@@ -23095,6 +23115,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O pack de 7 unidades custa 16.68€ na Amazon, face a cerca de 20.93€ comprando individualmente em superfícies comerciais em Portugal (2.99€ cada embalagem de 33…",
       "url": "https://www.amazon.es/dp/B0C5QXJQ5G"
+    },
+    {
+      "ts": 1798385503,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185095",
+      "produto": "DJI Osmo Action 4 (Pack de 3 peças)",
+      "promo": 192.13,
+      "market": 242.95,
+      "disc": 21,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um preço de 192,13€ face ao valor anterior de 242,95€ (21% de desconto), mas a ausência de preços de referência em retalhistas independentes…",
+      "url": "https://www.amazon.es/dp/B0C783YNW7"
     }
   ],
   "stage1_usage": {
@@ -23276,7 +23309,8 @@
       1798384915.9944575,
       1798385165.6110506,
       1798385193.8991535,
-      1798385224.7175071
+      1798385224.7175071,
+      1798385503.0386786
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23284,7 +23318,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798385153,
+      "ts": 1798385493,
       "reason": "erro 432"
     }
   },
@@ -23434,8 +23468,8 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 112,
-        "evaluated": 77,
+        "seen": 113,
+        "evaluated": 78,
         "published": 8,
         "super_published": 4
       }
@@ -23813,7 +23847,7 @@
       "e2_batches": 47,
       "e2_batches_vision": 14,
       "rej_low_disc": 60,
-      "rej_no_sources": 82,
+      "rej_no_sources": 83,
       "rej_low_qual": 2,
       "rej_dup": 42,
       "rej_local": 15,
