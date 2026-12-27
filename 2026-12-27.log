@@ -3230,3 +3230,36 @@
 14:52:04 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
 14:52:04 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 14:52:06 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Old Spice La Roja Campeones, Pack de 4 x 150 ml — A evidência de pesquisa apenas contém preços para variantes diferentes (Captain, Original, Cold) e não para o modelo específico 'La Roja Campeones'. Sem preços de mercado independentes para a mesma variante, é impossível validar o desconto real ou a média de 90 dias, pelo que a oferta é rejeitada por falta de dados verificáveis.
+
+===== RUN 2026-12-27 14:54:39 WET (#52126003330) =====
+14:54:39 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:54:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291678 (ASIN=B07JQ8P8NH, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:54:42 | INFO | Pesquisa web [tinysearch] 'JACK JONES Jpstmarco Bowie Noos Calças chino para homem preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [276 hoje, 11374 mês]
+14:54:43 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+14:54:43 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:54:51 | INFO | Pesquisa web [ddgs] 'JACK JONES Jpstmarco Bowie Noos Calças chino para homem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [53 hoje, 1715 mês]
+14:54:53 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.97 EUR vs mediana 26.13 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:54:53 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:54:53 | INFO | [PortugalGeek] Sem novas publicações.
+14:54:54 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:54:54 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0F8QFPDY8): descontosAinanas/185084
+14:54:54 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185085 (ASIN=B0H94KQLMJ, modelo=gemini-3.5-flash-lite)...
+14:54:56 | INFO | Pesquisa web [tinysearch] 'Robot aspirador e esfregona ECOVACS T90S Pro Omni com sucção preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [277 hoje, 11375 mês]
+14:55:11 | INFO | Amazon EU [B0H94KQLMJ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 507.25 € [164/900 hoje, 5261 mês]
+14:55:11 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): ECOVACS Deebot T90S Pro Omni — O preço promocional de 507,25€ na Amazon.es fica abaixo da mediana de mercado (~529€) face aos retalhistas independentes e representa um desconto real de 38% face ao PVPR de 799€. [Bloqueado Python: mediana real 529.00 EUR -> -4%]
+14:55:12 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185086 (ASIN=B0F3XZV9P8, modelo=gemini-3.5-flash-lite)...
+14:55:16 | INFO | Pesquisa web [tinysearch] 'Ferro a vapor Braun TexStyle 1 com 1900W golpe de preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [278 hoje, 11376 mês]
+14:55:24 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (20.32 EUR vs mediana 28.89 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:55:24 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:55:24 | INFO | [Chollometro] Sem novas publicações.
+14:55:26 | INFO | Pesquisa reviews [tinysearch] 'JACK & JONES Jpstmarco Bowie Noos Calças Chino review pros cons problemas' -> 10 resultado(s) [279 hoje, 11377 mês]
+14:55:28 | INFO | Pesquisa reviews [tinysearch] 'Ferro a vapor Braun TexStyle 1 SI1029BL review pros cons problemas' -> 1 resultado(s) [280 hoje, 11378 mês]
+14:55:28 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:55:28 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:55:28 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:55:28 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:55:28 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (2 imagem(ns))...
+14:55:28 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+14:55:28 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+14:55:31 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): JACK & JONES Jpstmarco Bowie Noos Calças Chino para Homem (1 unidade) — O preço promocional de 15,97€ representa um desconto real de 35% face à mediana de mercado de 24,45€. O texto indica 'Preço mínimo histórico', validando a condição de mínimo histórico comprovado. [Bloqueado Python (2.ª auditoria): mediana real 19.38 EUR -> -18%]
+14:55:31 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Ferro a vapor Braun TexStyle 1 SI1029BL, 1 unidade — O desconto real é de 27% face à mediana de 27,90€, não atingindo o limiar de 35% exigido para aprovação sem mínimo histórico comprovado. Além disso, o Hipermercado.pt já vende a 20,06€, tornando a oferta da Amazon menos competitiva.
