@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184233",
     "descontosAinanas/184234",
     "bilbiamtengarsada/290870",
     "descontosAinanas/184235",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291769",
     "bilbiamtengarsada/291770",
     "descontosAinanas/185155",
-    "descontosAinanas/185156"
+    "descontosAinanas/185156",
+    "bilbiamtengarsada/291771"
   ],
   "alerted_items": {
     "asin:B0C5F63C2L": {
@@ -2325,10 +2325,6 @@
     "asin:B0BYDWFYHV": {
       "ts": 1798367779,
       "price": 3.82
-    },
-    "asin:B0CTH5826C": {
-      "ts": 1798319453,
-      "price": 10.16
     },
     "asin:B07B525WBT": {
       "ts": 1798319756,
@@ -3764,29 +3760,13 @@
     "asin:B09GG7VD4N": {
       "ts": 1798405569,
       "price": 28.27
+    },
+    "asin:B0GQPXFFQS": {
+      "ts": 1798405862,
+      "price": 28.41
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "lego",
-        "botanicals",
-        "girassois",
-        "40524",
-        "conjunto",
-        "construcao"
-      ],
-      "codes": [
-        "40524"
-      ],
-      "strong_codes": [
-        "40524"
-      ],
-      "price": 10.16,
-      "ts": 1798319453.1955132,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291537"
-    },
     {
       "tokens": [
         "conjunto",
@@ -10475,6 +10455,25 @@
       "ts": 1798405569.5599282,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291769"
+    },
+    {
+      "tokens": [
+        "oral-b",
+        "sensitive",
+        "clean",
+        "pack",
+        "12",
+        "cabecas",
+        "substituicao",
+        "escova",
+        "eletrica"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 28.41,
+      "ts": 1798405862.1631172,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291771"
     }
   ],
   "pending_verify": {},
@@ -10522,7 +10521,8 @@
       1798404431.2601633,
       1798405153.2722247,
       1798405437.374256,
-      1798405575.6724126
+      1798405575.6724126,
+      1798405865.4396012
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -12201,7 +12201,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 484
+      "2026-12-27": 486
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23140,24 +23140,18 @@
         "p": 28.27,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GQPXFFQS": [
+      {
+        "ts": 1798405862,
+        "p": 28.41,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798404381,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291751",
-      "produto": "Solupharm Solução multifunções para lentes de contacto moles, Pack 2 x 360 ml",
-      "promo": 7.88,
-      "market": 17.43,
-      "disc": 55,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço promocional de 7,88€ representa um desconto de 55% face ao preço de mercado de 17,43€, superando largamente o critério de 35% para ofertas imperdíveis.…",
-      "url": "https://www.amazon.es/dp/B01BHPM2HK"
-    },
     {
       "ts": 1798404427,
       "channel": "Dezcontos.pt",
@@ -23339,6 +23333,19 @@
       "stage": "2.ª auditoria",
       "reason": "Não foram encontradas ofertas de retalhistas independentes para o mesmo produto; impossibilidade de validar desconto.",
       "url": "https://www.amazon.es/dp/B0DPG3MNQV"
+    },
+    {
+      "ts": 1798405867,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291771",
+      "produto": "Oral‑B Sensitive Clean, Pack de 12 cabeças de substituição",
+      "promo": 28.41,
+      "market": 34.99,
+      "disc": 19,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "A única fonte independente indica 34,99 € para o mesmo pack de 12, resultando numa poupança de 6,58 € (≈19 %). Não há histórico de preço inferior nem desconto…",
+      "url": "https://www.amazon.es/dp/B0GQPXFFQS"
     }
   ],
   "stage1_usage": {
@@ -23627,7 +23634,8 @@
       1798405413.8743563,
       1798405429.4946785,
       1798405543.778315,
-      1798405569.5598855
+      1798405569.5598855,
+      1798405862.163075
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -23713,8 +23721,8 @@
         "super_published": 26
       },
       "2026-12-27": {
-        "seen": 192,
-        "evaluated": 164,
+        "seen": 193,
+        "evaluated": 165,
         "published": 48,
         "super_published": 25
       }
@@ -24158,14 +24166,14 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 128,
-      "e2_audited": 128,
+      "e1_candidates": 129,
+      "e2_audited": 129,
       "e2_approved": 64,
-      "e2_rejected": 63,
-      "e2_batches": 78,
+      "e2_rejected": 64,
+      "e2_batches": 79,
       "e2_batches_vision": 14,
       "rej_low_disc": 100,
-      "rej_no_sources": 123,
+      "rej_no_sources": 124,
       "rej_low_qual": 7,
       "rej_dup": 78,
       "rej_local": 22,
@@ -24174,7 +24182,7 @@
       "ss_private_sent": 1,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 55
+          "err": 56
         },
         "gemini-helium": {
           "429": 1,
