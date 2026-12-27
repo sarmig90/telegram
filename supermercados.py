@@ -8,9 +8,9 @@ import re
 import statistics
 import time
 import unicodedata
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import httpx
@@ -76,13 +76,39 @@ UNIT_TOKEN_RE = re.compile(
     r"^(?:\d+(?:[.,]\d+)?(?:x\d+(?:[.,]\d+)?)?(?:kg|g|gr|mg|l|lt|ml|cl|dl|un|uds|doses?|lavagens?|caps?|rolos?|pcs)?|\d+x)$",
     re.IGNORECASE,
 )
-PDF_URL_RE = re.compile(r"https?://[^\s\"'<>\\]+\.pdf(?:\?[^\s\"'<>\\]*)?", re.IGNORECASE)
-LIDL_FLYER_SLUG_RE = re.compile(
-    r"https?://(?:www\.)?lidl\.pt/l/pt/folheto/([A-Za-z0-9._-]+)",
+
+PDF_URL_RE = re.compile(r"https?://[^\s\"'<>\\()]+?\.pdf(?:\?[^\s\"'<>\\()]*)?", re.IGNORECASE)
+NON_FLYER_PDF_RE = re.compile(
+    r"(?:intermediacao|credito|regulamento|termos|condicoes|privacidade|cookies|"
+    r"reclamacoes|contrato|politica|ficha[-_ ]?tecnica|declaracao|estatuto|"
+    r"relatorio|manual|instrucoes|garantia|fatura|recibo|alergenios|nutricional|"
+    r"tabela[-_ ]?de[-_ ]?precos|comissoes|seguro|rgpd|gdpr|compliance|codigo[-_ ]?etica|"
+    r"ic_ch_|financiamento|cartao[-_ ]?universo|certificado|sustentabilidade|recrutamento)",
     re.IGNORECASE,
 )
-CONTINENTE_FLYER_LINK_RE = re.compile(
-    r"https?://(?:folhetos\.continente\.pt|view\.publitas\.com/continente[^\s\"'<>\\]*|www\.continente\.pt/folhetos/[^\s\"'<>\\]+)",
+LIDL_FLYER_SLUG_RE = re.compile(
+    r"(?:https?://(?:www\.)?lidl\.pt)?/l/pt/folhetos?/([A-Za-z0-9._-]{4,})",
+    re.IGNORECASE,
+)
+LIDL_JSON_SLUG_RE = re.compile(
+    r'"(?:flyerUrlIdentifier|flyer_identifier|flyerIdentifier)"\s*:\s*"([A-Za-z0-9._-]{4,})"',
+    re.IGNORECASE,
+)
+LIDL_RESERVED_SLUGS = frozenset(
+    {"view", "page", "index", "all", "embed", "flyer", "flyers", "folheto", "folhetos", "ar", "pt"}
+)
+LIDL_NAV_FOLHETO_RE = re.compile(
+    r'(?:https?://(?:www\.)?lidl\.pt)?/(?:c|l/pt)/[A-Za-z0-9/_-]*folhet[A-Za-z0-9/_-]*',
+    re.IGNORECASE,
+)
+VIEWER_EMBED_URL_RE = re.compile(
+    r"https?://[^\s\"'<>\\()]*(?:publitas\.com|ipaper\.io|issuu\.com|flipsnack\.com|"
+    r"shopfully|tjek\.com|leaflets\.schwarz|flippingbook|zmags\.com|yumpu\.com|"
+    r"folhetos\.continente\.pt|continente\.pt/folhetos/[A-Za-z0-9._/-]+)[^\s\"'<>\\()]*",
+    re.IGNORECASE,
+)
+CONTINENTE_REL_FLYER_RE = re.compile(
+    r'["\'](/folhetos/[A-Za-z0-9._/-]{3,})["\']',
     re.IGNORECASE,
 )
 
@@ -198,6 +224,17 @@ def send_telegram(
         log.warning("Telegram sendMessage erro %d: %s", resp.status_code, resp.text[:200])
 
 
+def is_valid_flyer_pdf_url(url: str) -> bool:
+    """Rejeita PDFs institucionais/legais (intermediação de crédito, regulamentos, termos, etc.)."""
+    s = str(url or "").strip()
+    if not s.startswith(("http://", "https://")):
+        return False
+    unq = unquote(s)
+    if NON_FLYER_PDF_RE.search(normalize_text(unq)):
+        return False
+    return True
+
+
 def normalize_unit_measurement(qty_value: float, qty_unit: str) -> tuple[float, str]:
     """Normaliza quantidade e unidade para base determinística: kg, L, dose ou un."""
     val = to_float(qty_value, 0.0)
@@ -286,7 +323,6 @@ def normalize_extracted_item(raw: dict, chain: str, flyer_id: str, obs_date: str
     if norm_qty <= 0:
         norm_qty, unit_type = 1.0, "un"
 
-    # Guardrail against impossible unit prices caused by malformed quantities
     unit_price = round(eff_eur / norm_qty, 3)
     if unit_price <= 0 or unit_price > 2000.0:
         norm_qty, unit_type = 1.0, "un"
@@ -320,29 +356,40 @@ def normalize_extracted_item(raw: dict, chain: str, flyer_id: str, obs_date: str
     }
 
 
-def fetch_page_text_or_tinyfetch(http: httpx.Client, url: str) -> str:
-    """Lê HTML direto via httpx e recua para TinyFetch se bloqueado por 403/429/JS."""
+def fetch_direct_html(http: httpx.Client, url: str) -> tuple[str, str]:
+    """Devolve (html_text, final_url) ou ('', url) se falhar."""
     try:
         resp = http.get(url, timeout=15)
-        if resp.status_code == 200 and len(resp.text) > 500:
-            return resp.text
-        log.info("Leitura direta de %s devolveu HTTP %d — a tentar TinyFetch.", url, resp.status_code)
+        if resp.status_code == 200 and len(resp.text) > 200:
+            return resp.text, str(resp.url)
+        log.info("Leitura direta de %s devolveu HTTP %d.", url, resp.status_code)
     except Exception as exc:
-        log.info("Leitura direta de %s falhou (%s) — a tentar TinyFetch.", url, exc)
+        log.info("Leitura direta de %s falhou (%s).", url, exc)
+    return "", url
 
+
+def fetch_tinyfetch_text(http: httpx.Client, url: str, fmt: str = "markdown") -> str:
     if not TINYSEARCH_API_KEY:
         return ""
     try:
         tf_resp = http.post(
             "https://api.fetch.tinyfish.ai",
             headers={"X-API-Key": TINYSEARCH_API_KEY, "Content-Type": "application/json"},
-            json={"urls": [url], "format": "markdown", "ttl": 0},
+            json={"urls": [url], "format": fmt, "ttl": 0},
             timeout=25,
         )
         if tf_resp.status_code == 200:
             results = (tf_resp.json() or {}).get("results") or []
             if results and isinstance(results[0], dict):
-                return str(results[0].get("text") or results[0].get("markdown") or results[0].get("content") or "")
+                return str(
+                    results[0].get("html")
+                    or results[0].get("text")
+                    or results[0].get("markdown")
+                    or results[0].get("content")
+                    or ""
+                )
+        else:
+            log.info("TinyFetch (%s) devolveu HTTP %d para %s.", fmt, tf_resp.status_code, url)
     except Exception as exc:
         log.warning("TinyFetch falhou para %s: %s", url, exc)
     return ""
@@ -380,7 +427,97 @@ def search_flyer_urls(http: httpx.Client, query: str) -> list[str]:
                     urls.append(u)
         except Exception as exc:
             log.warning("DDGS falhou para '%s': %s", query, exc)
+    log.info("Pesquisa folhetos '%s' -> %d URL(s): %s", query, len(urls), urls[:4])
     return urls
+
+
+def _extract_lidl_slugs_from_text(content: str) -> list[tuple[str, str]]:
+    found: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    cleaned = content.replace("\\/", "/")
+
+    for m in LIDL_FLYER_SLUG_RE.finditer(cleaned):
+        slug = m.group(1).strip("/.,;\"'")
+        if not slug or slug.lower() in LIDL_RESERVED_SLUGS or slug in seen:
+            continue
+        seen.add(slug)
+        found.append((slug, f"https://www.lidl.pt/l/pt/folheto/{slug}/view/flyer/page/1"))
+
+    for m in LIDL_JSON_SLUG_RE.finditer(cleaned):
+        slug = m.group(1).strip("/.,;\"'")
+        if not slug or slug.lower() in LIDL_RESERVED_SLUGS or slug in seen:
+            continue
+        seen.add(slug)
+        found.append((slug, f"https://www.lidl.pt/l/pt/folheto/{slug}/view/flyer/page/1"))
+
+    return found
+
+
+def _collect_lidl_api_flyers(http: httpx.Client, max_flyers: int) -> list[dict]:
+    """Tenta consultar diretamente os endpoints JSON públicos da plataforma Schwarz Leaflets para Lidl PT."""
+    endpoints = [
+        "https://endpoints.leaflets.schwarz/v4/flyers?region_id=0&region_code=0&client_id=LIDL_PT",
+        "https://endpoints.leaflets.schwarz/v4/flyers?client_id=LIDL_PT",
+        "https://endpoints.leaflets.schwarz/v4/flyers?country=PT&client_id=LIDL_PT",
+    ]
+    flyers: list[dict] = []
+    seen_pdfs: set[str] = set()
+
+    for ep in endpoints:
+        try:
+            resp = http.get(ep, timeout=15)
+            if resp.status_code != 200:
+                log.info("[Lidl] API %s devolveu HTTP %d.", ep, resp.status_code)
+                continue
+            data = resp.json()
+            raw_list = []
+            if isinstance(data, list):
+                raw_list = data
+            elif isinstance(data, dict):
+                for key in ("flyers", "items", "data", "results"):
+                    if isinstance(data.get(key), list):
+                        raw_list = data[key]
+                        break
+            for item in raw_list:
+                if not isinstance(item, dict):
+                    continue
+                f_obj = item.get("flyer") if isinstance(item.get("flyer"), dict) else item
+                pdf_u = str(f_obj.get("pdfUrl") or f_obj.get("pdf_url") or "").strip()
+                slug = str(
+                    f_obj.get("flyerUrlIdentifier")
+                    or f_obj.get("flyer_identifier")
+                    or f_obj.get("slug")
+                    or ""
+                ).strip()
+                page_u = (
+                    f"https://www.lidl.pt/l/pt/folheto/{slug}/view/flyer/page/1"
+                    if slug
+                    else "https://www.lidl.pt/l/pt/folheto"
+                )
+                if not pdf_u and slug:
+                    resolved = _resolve_lidl_slug_to_flyer(http, slug, page_u)
+                    if resolved and resolved["pdf_url"] not in seen_pdfs:
+                        seen_pdfs.add(resolved["pdf_url"])
+                        flyers.append(resolved)
+                elif is_valid_flyer_pdf_url(pdf_u) and pdf_u not in seen_pdfs:
+                    seen_pdfs.add(pdf_u)
+                    flyers.append(
+                        {
+                            "chain": "lidl",
+                            "title": str(f_obj.get("title") or f_obj.get("name") or slug or "Folheto Lidl").strip(),
+                            "page_url": page_u,
+                            "pdf_url": pdf_u,
+                            "valid_from": str(f_obj.get("startDate") or f_obj.get("offerStartDate") or "")[:10],
+                            "valid_to": str(f_obj.get("endDate") or f_obj.get("offerEndDate") or "")[:10],
+                        }
+                    )
+                if len(flyers) >= max_flyers:
+                    return flyers
+            if flyers:
+                return flyers
+        except Exception as exc:
+            log.info("[Lidl] API %s falhou: %s", ep, exc)
+    return flyers
 
 
 def _resolve_lidl_slug_to_flyer(http: httpx.Client, slug: str, page_url: str) -> dict | None:
@@ -394,7 +531,7 @@ def _resolve_lidl_slug_to_flyer(http: httpx.Client, slug: str, page_url: str) ->
             data = resp.json() or {}
             flyer = data.get("flyer") if isinstance(data.get("flyer"), dict) else data
             pdf_url = str(flyer.get("pdfUrl") or flyer.get("pdf_url") or "").strip()
-            if pdf_url.startswith(("http://", "https://")):
+            if is_valid_flyer_pdf_url(pdf_url):
                 return {
                     "chain": "lidl",
                     "title": str(flyer.get("title") or flyer.get("name") or slug).strip(),
@@ -403,55 +540,109 @@ def _resolve_lidl_slug_to_flyer(http: httpx.Client, slug: str, page_url: str) ->
                     "valid_from": str(flyer.get("startDate") or flyer.get("offerStartDate") or "")[:10],
                     "valid_to": str(flyer.get("endDate") or flyer.get("offerEndDate") or "")[:10],
                 }
+        else:
+            log.info("[Lidl] endpoints.leaflets.schwarz/v4/flyer devolveu HTTP %d para '%s'.", resp.status_code, slug)
     except Exception as exc:
         log.info("Endpoint leaflets.schwarz falhou para slug '%s': %s", slug, exc)
 
-    # Fallback: parse HTML/TinyFetch of the flyer page for any embedded .pdf link
-    page_txt = fetch_page_text_or_tinyfetch(http, page_url)
-    pdfs = PDF_URL_RE.findall(page_txt)
-    if pdfs:
-        return {
-            "chain": "lidl",
-            "title": slug.replace("-", " ").strip(),
-            "page_url": page_url,
-            "pdf_url": pdfs[0],
-            "valid_from": "",
-            "valid_to": "",
-        }
+    for fetcher in (lambda: fetch_direct_html(http, page_url)[0], lambda: fetch_tinyfetch_text(http, page_url)):
+        txt = fetcher()
+        if not txt:
+            continue
+        pdfs = [u for u in PDF_URL_RE.findall(txt.replace("\\/", "/")) if is_valid_flyer_pdf_url(u)]
+        if pdfs:
+            return {
+                "chain": "lidl",
+                "title": slug.replace("-", " ").strip(),
+                "page_url": page_url,
+                "pdf_url": pdfs[0],
+                "valid_from": "",
+                "valid_to": "",
+            }
     return None
 
 
 def discover_lidl_flyers(http: httpx.Client, chain_cfg: dict) -> list[dict]:
     max_flyers = max(1, int(chain_cfg.get("max_flyers_per_run", 2) or 2))
-    index_urls = chain_cfg.get("index_urls") or [
-        "https://www.lidl.pt/c/folhetos/s10017843",
-        "https://www.lidl.pt/l/pt/folheto",
-    ]
+
+    # 1. Try direct Schwarz Leaflets JSON API first (fast, zero HTML fragility)
+    api_flyers = _collect_lidl_api_flyers(http, max_flyers)
+    if api_flyers:
+        log.info("[Lidl] Encontrados %d folheto(s) via API Schwarz Leaflets.", len(api_flyers))
+        return api_flyers
+
+    # 2. Crawl index URLs (direct HTML + forced TinyFetch JS render when direct HTML finds 0 slugs)
+    index_urls = list(
+        chain_cfg.get("index_urls")
+        or [
+            "https://www.lidl.pt/l/pt/folheto",
+            "https://www.lidl.pt/",
+        ]
+    )
     seen_slugs: list[tuple[str, str]] = []
     direct_pdfs: list[str] = []
+    visited: set[str] = set()
 
-    for idx_url in index_urls:
-        content = fetch_page_text_or_tinyfetch(http, idx_url)
-        if not content:
-            continue
-        for m in LIDL_FLYER_SLUG_RE.finditer(content):
-            slug = m.group(1).strip("/")
-            full_u = m.group(0)
-            if slug and not any(s == slug for s, _ in seen_slugs):
+    def _scan_text(txt: str, src_label: str) -> int:
+        added = 0
+        if not txt:
+            return 0
+        for slug, full_u in _extract_lidl_slugs_from_text(txt):
+            if not any(s == slug for s, _ in seen_slugs):
                 seen_slugs.append((slug, full_u))
-        for pdf_u in PDF_URL_RE.findall(content):
-            if pdf_u not in direct_pdfs:
+                added += 1
+        for pdf_u in PDF_URL_RE.findall(txt.replace("\\/", "/")):
+            if is_valid_flyer_pdf_url(pdf_u) and pdf_u not in direct_pdfs:
                 direct_pdfs.append(pdf_u)
+                added += 1
+        if added:
+            log.info("[Lidl] Encontrados %d candidato(s) em %s.", added, src_label)
+        return added
 
+    extra_nav_pages: list[str] = []
+    for idx_url in index_urls:
+        if idx_url in visited:
+            continue
+        visited.add(idx_url)
+        raw_html, final_u = fetch_direct_html(http, idx_url)
+        visited.add(final_u)
+        hits = _scan_text(raw_html, f"HTML direto ({final_u})")
+        if raw_html and hits == 0:
+            for m_nav in LIDL_NAV_FOLHETO_RE.finditer(raw_html.replace("\\/", "/")):
+                nav_u = urljoin("https://www.lidl.pt", m_nav.group(0).rstrip("/.,;\"'"))
+                if nav_u not in visited and nav_u not in extra_nav_pages:
+                    extra_nav_pages.append(nav_u)
+        if hits == 0:
+            tf_txt = fetch_tinyfetch_text(http, final_u, fmt="markdown")
+            _scan_text(tf_txt, f"TinyFetch ({final_u})")
+            if tf_txt and not seen_slugs:
+                for m_nav in LIDL_NAV_FOLHETO_RE.finditer(tf_txt):
+                    nav_u = urljoin("https://www.lidl.pt", m_nav.group(0).rstrip("/.,;\"'"))
+                    if nav_u not in visited and nav_u not in extra_nav_pages:
+                        extra_nav_pages.append(nav_u)
+
+    for nav_u in extra_nav_pages[:3]:
+        if seen_slugs or direct_pdfs:
+            break
+        visited.add(nav_u)
+        raw_html, final_u = fetch_direct_html(http, nav_u)
+        if _scan_text(raw_html, f"Nav HTML ({final_u})") == 0:
+            _scan_text(fetch_tinyfetch_text(http, final_u, fmt="markdown"), f"Nav TinyFetch ({final_u})")
+
+    # 3. Web search fallback (inspect returned lidl.pt pages as well)
     if not seen_slugs and not direct_pdfs:
-        for u in search_flyer_urls(http, "Lidl Portugal folheto semanal lidl.pt/l/pt/folheto"):
-            m = LIDL_FLYER_SLUG_RE.search(u)
-            if m:
-                slug = m.group(1).strip("/")
-                if slug and not any(s == slug for s, _ in seen_slugs):
-                    seen_slugs.append((slug, u))
-            elif u.lower().endswith(".pdf") and u not in direct_pdfs:
-                direct_pdfs.append(u)
+        search_urls = search_flyer_urls(http, "Lidl Portugal folheto semanal pdf")
+        for u in search_urls:
+            _scan_text(u, "TinySearch URL")
+        if not seen_slugs and not direct_pdfs:
+            for u in search_urls[:3]:
+                if "lidl.pt" in u.lower() and u not in visited:
+                    visited.add(u)
+                    raw_html, final_u = fetch_direct_html(http, u)
+                    if _scan_text(raw_html, f"Search HTML ({final_u})") == 0:
+                        _scan_text(fetch_tinyfetch_text(http, final_u, fmt="markdown"), f"Search TinyFetch ({final_u})")
+                    if seen_slugs or direct_pdfs:
+                        break
 
     flyers: list[dict] = []
     seen_pdfs: set[str] = set()
@@ -479,59 +670,151 @@ def discover_lidl_flyers(http: httpx.Client, chain_cfg: dict) -> list[dict]:
                 }
             )
 
+    if not flyers:
+        log.warning(
+            "[Lidl] Diagnóstico descoberta: slugs=%s | nav_pages=%s | direct_pdfs=%s",
+            [s for s, _ in seen_slugs[:5]],
+            extra_nav_pages[:5],
+            direct_pdfs[:5],
+        )
     return flyers
 
 
 def _extract_pdf_from_continente_page(http: httpx.Client, page_url: str) -> str:
-    content = fetch_page_text_or_tinyfetch(http, page_url)
-    if not content:
-        return ""
-    pdfs = PDF_URL_RE.findall(content)
-    if pdfs:
-        return pdfs[0]
-    m_dl = re.search(r"[\"']([^\"']*download_pdf[^\"']*)[\"']", content, re.IGNORECASE)
-    if m_dl:
-        return urljoin(page_url, html.unescape(m_dl.group(1)))
-    if "publitas.com" in page_url.lower() or "folhetos.continente.pt" in page_url.lower():
-        soup = BeautifulSoup(content, "html.parser")
-        for a in soup.select("a[href]"):
-            href = str(a.get("href") or "").strip()
-            if ".pdf" in href.lower() or "download" in href.lower():
-                cand = urljoin(page_url, href)
-                if cand.startswith(("http://", "https://")):
+    for fetcher in (
+        lambda: fetch_direct_html(http, page_url)[0],
+        lambda: fetch_tinyfetch_text(http, page_url, fmt="markdown"),
+    ):
+        content = fetcher()
+        if not content:
+            continue
+        cleaned = content.replace("\\/", "/")
+        pdfs = [u for u in PDF_URL_RE.findall(cleaned) if is_valid_flyer_pdf_url(u)]
+        if pdfs:
+            return pdfs[0]
+
+        m_dl = re.search(r'["\']([^"\']*(?:download_pdf|pdfUrl|pdf_url)[^"\']*)["\']', cleaned, re.IGNORECASE)
+        if m_dl:
+            cand = urljoin(page_url, html.unescape(m_dl.group(1)))
+            if is_valid_flyer_pdf_url(cand):
+                return cand
+
+        if "<" in content and ">" in content:
+            soup = BeautifulSoup(content, "html.parser")
+            for tag in soup.select("a[href], iframe[src]"):
+                raw_attr = str(tag.get("href") or tag.get("src") or "").strip()
+                if not raw_attr:
+                    continue
+                cand = urljoin(page_url, raw_attr)
+                if cand.lower().endswith(".pdf") and is_valid_flyer_pdf_url(cand):
                     return cand
+                if "download_pdf" in cand.lower() and is_valid_flyer_pdf_url(cand):
+                    return cand
+
+        # Publitas viewer pages expose /pdf or data.json with pdfUrl
+        if "publitas.com" in page_url.lower():
+            base_pub = page_url.split("?", 1)[0].rstrip("/")
+            if "/page/" in base_pub:
+                base_pub = base_pub.split("/page/", 1)[0]
+            try:
+                r_data = http.get(f"{base_pub}/data.json", timeout=10)
+                if r_data.status_code == 200:
+                    d_json = r_data.json() or {}
+                    p_u = str(d_json.get("pdfUrl") or d_json.get("pdf_url") or "").strip()
+                    if is_valid_flyer_pdf_url(p_u):
+                        return p_u
+            except Exception:
+                pass
     return ""
+
+
+def _extract_continente_candidates(content: str, base_url: str) -> tuple[list[str], list[str]]:
+    pdfs: list[str] = []
+    sub_pages: list[str] = []
+    if not content:
+        return pdfs, sub_pages
+
+    cleaned = content.replace("\\/", "/")
+    for pdf_u in PDF_URL_RE.findall(cleaned):
+        if is_valid_flyer_pdf_url(pdf_u) and pdf_u not in pdfs:
+            pdfs.append(pdf_u)
+
+    for m in VIEWER_EMBED_URL_RE.finditer(cleaned):
+        u = html.unescape(m.group(0)).rstrip(".,);]>\"'")
+        if u.rstrip("/") != base_url.rstrip("/") and u not in sub_pages:
+            sub_pages.append(u)
+
+    for m in CONTINENTE_REL_FLYER_RE.finditer(cleaned):
+        rel = html.unescape(m.group(1)).rstrip(".,);]>\"'")
+        full_u = urljoin(base_url, rel)
+        if full_u.rstrip("/") != base_url.rstrip("/") and full_u not in sub_pages:
+            sub_pages.append(full_u)
+
+    if "<" in content and ">" in content:
+        soup = BeautifulSoup(content, "html.parser")
+        for iframe in soup.select("iframe[src], iframe[data-src]"):
+            src_u = str(iframe.get("src") or iframe.get("data-src") or "").strip()
+            if src_u:
+                full_u = urljoin(base_url, src_u)
+                if full_u.startswith(("http://", "https://")) and full_u not in sub_pages:
+                    sub_pages.append(full_u)
+
+    return pdfs, sub_pages
 
 
 def discover_continente_flyers(http: httpx.Client, chain_cfg: dict) -> list[dict]:
     max_flyers = max(1, int(chain_cfg.get("max_flyers_per_run", 2) or 2))
-    index_urls = chain_cfg.get("index_urls") or [
-        "https://www.continente.pt/folhetos/",
-        "https://folhetos.continente.pt/",
-    ]
+    index_urls = list(
+        chain_cfg.get("index_urls")
+        or [
+            "https://www.continente.pt/folhetos/",
+        ]
+    )
     direct_pdfs: list[tuple[str, str]] = []
     sub_pages: list[str] = []
+    visited: set[str] = set()
 
     for idx_url in index_urls:
-        content = fetch_page_text_or_tinyfetch(http, idx_url)
-        if not content:
+        if idx_url in visited:
             continue
-        for pdf_u in PDF_URL_RE.findall(content):
-            if not any(p == pdf_u for p, _ in direct_pdfs):
-                direct_pdfs.append((pdf_u, idx_url))
-        for m in CONTINENTE_FLYER_LINK_RE.finditer(content):
-            u = m.group(0).rstrip(".,);]>\"'")
-            if u.rstrip("/") != idx_url.rstrip("/") and u not in sub_pages:
-                sub_pages.append(u)
+        visited.add(idx_url)
+        raw_html, final_u = fetch_direct_html(http, idx_url)
+        visited.add(final_u)
+
+        p_html, s_html = _extract_continente_candidates(raw_html, final_u)
+        for p in p_html:
+            if not any(x == p for x, _ in direct_pdfs):
+                direct_pdfs.append((p, final_u))
+        for s in s_html:
+            if s not in visited and s not in sub_pages:
+                sub_pages.append(s)
+
+        # Force TinyFetch JS render if raw HTML had no real flyer PDFs or viewer embeds
+        if not direct_pdfs and not sub_pages:
+            log.info("[Continente] HTML direto sem links de folheto válidos em %s — a renderizar com TinyFetch.", final_u)
+            tf_txt = fetch_tinyfetch_text(http, final_u, fmt="markdown")
+            p_tf, s_tf = _extract_continente_candidates(tf_txt, final_u)
+            for p in p_tf:
+                if not any(x == p for x, _ in direct_pdfs):
+                    direct_pdfs.append((p, final_u))
+            for s in s_tf:
+                if s not in visited and s not in sub_pages:
+                    sub_pages.append(s)
 
     if not direct_pdfs and not sub_pages:
-        for u in search_flyer_urls(http, "Continente folheto semanal pdf continente.pt"):
-            if u.lower().endswith(".pdf"):
-                if not any(p == u for p, _ in direct_pdfs):
-                    direct_pdfs.append((u, u))
-            elif any(dom in u.lower() for dom in ("continente.pt", "publitas.com")):
-                if u not in sub_pages:
-                    sub_pages.append(u)
+        for q in (
+            "view.publitas.com continente folheto",
+            "Continente folheto semanal pdf Portugal",
+        ):
+            for u in search_flyer_urls(http, q):
+                if u.lower().endswith(".pdf") and is_valid_flyer_pdf_url(u):
+                    if not any(p == u for p, _ in direct_pdfs):
+                        direct_pdfs.append((u, u))
+                elif any(dom in u.lower() for dom in ("publitas.com", "continente.pt/folhetos", "folhetos.continente.pt")):
+                    if u not in visited and u not in sub_pages:
+                        sub_pages.append(u)
+            if direct_pdfs or sub_pages:
+                break
 
     flyers: list[dict] = []
     seen_pdfs: set[str] = set()
@@ -555,8 +838,11 @@ def discover_continente_flyers(http: httpx.Client, chain_cfg: dict) -> list[dict
     for sub_u in sub_pages[: max_flyers * 3]:
         if len(flyers) >= max_flyers:
             break
+        if sub_u in visited:
+            continue
+        visited.add(sub_u)
         pdf_u = _extract_pdf_from_continente_page(http, sub_u)
-        if pdf_u and pdf_u not in seen_pdfs:
+        if pdf_u and is_valid_flyer_pdf_url(pdf_u) and pdf_u not in seen_pdfs:
             seen_pdfs.add(pdf_u)
             flyers.append(
                 {
@@ -569,6 +855,12 @@ def discover_continente_flyers(http: httpx.Client, chain_cfg: dict) -> list[dict
                 }
             )
 
+    if not flyers:
+        log.warning(
+            "[Continente] Diagnóstico descoberta: direct_pdfs=%s | sub_pages=%s",
+            [p for p, _ in direct_pdfs[:5]],
+            sub_pages[:6],
+        )
     return flyers
 
 
@@ -776,7 +1068,6 @@ def evaluate_anomaly(
     if cur_unit_p <= 0:
         return None
 
-    # Deduplicate prior observations by (date, chain) keeping the lowest price per day/chain
     by_day: dict[tuple[str, str], float] = {}
     for po in prior_observations:
         if not isinstance(po, dict):
@@ -847,7 +1138,6 @@ def record_item_observation(history: dict, item: dict) -> None:
 
     obs = item["obs"]
     obs_list = entry.setdefault("observations", [])
-    # Avoid duplicate observation for same flyer_id
     for i, existing in enumerate(obs_list):
         if isinstance(existing, dict) and existing.get("flyer_id") == obs["flyer_id"]:
             if to_float(obs["effective_unit_price"], 0.0) < to_float(existing.get("effective_unit_price"), 99999.0):
@@ -977,8 +1267,13 @@ def run_supermarkets() -> None:
         warmup_total,
     )
 
-    models = [str(m).strip() for m in (cfg.get("gemini_models") or ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]) if str(m).strip()]
+    models = [
+        str(m).strip()
+        for m in (cfg.get("gemini_models") or ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"])
+        if str(m).strip()
+    ]
     chunk_pages = max(2, int(cfg.get("chunk_pages", 8) or 8))
+    min_flyer_pages = max(1, int(cfg.get("min_flyer_pages", 4) or 4))
     delay_s = max(0.0, to_float(cfg.get("chunk_delay_seconds", 4), 4.0))
     bazar_min_eur = to_float(cfg.get("bazar_min_price_eur", 25.0), 25.0)
     alert_dest = str(cfg.get("alert_destination") or "private").strip().lower()
@@ -1013,8 +1308,8 @@ def run_supermarkets() -> None:
                         }
                     ]
                 elif chain_key == "lidl":
-                    m_slug = LIDL_FLYER_SLUG_RE.search(MANUAL_PDF_URL)
-                    resolved = _resolve_lidl_slug_to_flyer(http, m_slug.group(1), MANUAL_PDF_URL) if m_slug else None
+                    slugs = _extract_lidl_slugs_from_text(MANUAL_PDF_URL)
+                    resolved = _resolve_lidl_slug_to_flyer(http, slugs[0][0], MANUAL_PDF_URL) if slugs else None
                     flyers = [resolved] if resolved else []
                 else:
                     pdf_u = _extract_pdf_from_continente_page(http, MANUAL_PDF_URL)
@@ -1057,6 +1352,9 @@ def run_supermarkets() -> None:
 
             for flyer in flyers:
                 pdf_url = flyer["pdf_url"]
+                if not MANUAL_PDF_URL and not is_valid_flyer_pdf_url(pdf_url):
+                    log.info("[%s] PDF institucional ignorado: %s", chain_label, pdf_url)
+                    continue
                 pdf_bytes = download_pdf_bytes(http, pdf_url)
                 if not pdf_bytes:
                     continue
@@ -1067,6 +1365,16 @@ def run_supermarkets() -> None:
                     continue
 
                 total_pages, pdf_chunks = split_pdf_into_chunks(pdf_bytes, pages_per_chunk=chunk_pages)
+                if not MANUAL_PDF_URL and total_pages < min_flyer_pages:
+                    log.info(
+                        "[%s] PDF descartado (%d pág. < mínimo %d pág.): %s",
+                        chain_label,
+                        total_pages,
+                        min_flyer_pages,
+                        pdf_url,
+                    )
+                    continue
+
                 log.info(
                     "[%s] Novo folheto '%s' (%d pág., %d blocos, %.1f MB) — a extrair com Gemini...",
                     chain_label,
@@ -1104,6 +1412,14 @@ def run_supermarkets() -> None:
                 extracted_items = list(dedup_by_key.values())
                 log.info("[%s] Total normalizado neste folheto: %d artigos únicos.", chain_label, len(extracted_items))
 
+                if not extracted_items:
+                    log.warning(
+                        "[%s] PDF sem artigos promocionais extraídos (%s) — não gravado no histórico.",
+                        chain_label,
+                        pdf_url,
+                    )
+                    continue
+
                 anomalies: list[dict] = []
                 bazar_highlights: list[dict] = []
 
@@ -1132,7 +1448,6 @@ def run_supermarkets() -> None:
                     }
                     changed = True
 
-                # Send private ingestion digest whenever a new flyer is processed
                 if cfg.get("send_ingestion_digest", True) and admin_ids:
                     digest_html = format_ingestion_digest_html(
                         chain_label=chain_label,
@@ -1154,7 +1469,6 @@ def run_supermarkets() -> None:
                             button_url=flyer.get("page_url") or pdf_url,
                         )
 
-                # Send anomaly alerts (post-warmup)
                 if anomalies and not warmup_active:
                     anomalies.sort(key=lambda a: (-a["drop_vs_min_pct"], -a["drop_vs_median_pct"]))
                     max_alerts = max(1, int(cfg.get("max_alerts_per_flyer", 8) or 8))
