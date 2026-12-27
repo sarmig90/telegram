@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/91026",
-    "bilbiamtengarsada/290688",
     "bilbiamtengarsada/290689",
     "bilbiamtengarsada/290690",
     "portugalgeek/306697",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/184992",
     "descontosAinanas/184993",
     "descontosAinanas/184994",
-    "chollometro/91174"
+    "chollometro/91174",
+    "descontosAinanas/184995",
+    "descontosAinanas/184996"
   ],
   "alerted_items": {
     "asin:B0DPB9F4K1": {
@@ -3413,6 +3413,10 @@
     "asin:B0HDLM434Q": {
       "ts": 1798359351,
       "price": 71.15
+    },
+    "asin:B07JZ29RYY": {
+      "ts": 1798360265,
+      "price": 18.07
     }
   },
   "evaluated_fingerprints": [
@@ -8720,6 +8724,20 @@
       "ts": 1798359351.7672231,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/184992"
+    },
+    {
+      "tokens": [
+        "gorro",
+        "columbia",
+        "bugaboo",
+        "unissexo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 18.07,
+      "ts": 1798360265.056219,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184996"
     }
   ],
   "pending_verify": {},
@@ -10230,7 +10248,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 20
+      "2026-12-27": 21
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21133,24 +21151,18 @@
         "p": 71.15,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B07JZ29RYY": [
+      {
+        "ts": 1798360265,
+        "p": 18.07,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798328485,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291569",
-      "produto": "Chanson D'Eau Coco Body Mist 75 ml",
-      "promo": 3.43,
-      "market": 5.03,
-      "disc": 32,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Preço promocional de 3,43 EUR representa desconto de 71% face aos 11,90 EUR da idivia.com, abaixo da média de 90 dias de 5,03 EUR. No entanto, sem histórico de…",
-      "url": "https://www.amazon.es/dp/B0F493F1W9"
-    },
     {
       "ts": 1798328485,
       "channel": "Dezcontos.pt",
@@ -21332,12 +21344,26 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional de 30,39€ está abaixo da mediana de mercado (39,99€), representando uma poupança real de 9,60€ (24%). Embora o desconto face à mediana seja…",
       "url": "https://www.amazon.es/dp/B0G95G83ZL"
+    },
+    {
+      "ts": 1798360265,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184996",
+      "produto": "Gorro Columbia Bugaboo unissexo",
+      "promo": 18.07,
+      "market": 24.95,
+      "disc": 28,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 18,07€ compara com os 24,95€ praticados na Zalando.pt, resultando num desconto real de cerca de 28% que não atinge o limiar de imperdíve…",
+      "url": "https://www.amazon.es/dp/B07JZ29RYY"
     }
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
       1798359055.1119602,
-      1798359351.767096
+      1798359351.767096,
+      1798360265.0561774
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21493,8 +21519,8 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 12,
-        "evaluated": 7,
+        "seen": 14,
+        "evaluated": 8,
         "published": 2,
         "super_published": 2
       }
@@ -21868,9 +21894,9 @@
       "e2_rejected": 6,
       "e2_batches": 7,
       "e2_batches_vision": 2,
-      "rej_low_disc": 6,
+      "rej_low_disc": 7,
       "rej_no_sources": 4,
-      "rej_dup": 5,
+      "rej_dup": 6,
       "rej_local": 5,
       "amz_eu_checked": 2,
       "model_errors": {
