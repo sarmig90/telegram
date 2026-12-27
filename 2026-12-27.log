@@ -2319,3 +2319,45 @@
 11:21:35 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
 11:21:35 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 11:21:49 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Rapid ALU740 PRO Agrafador e pregador 2 em 1 — Apesar de a imagem indicar uma média de 90 dias de 32,55€ (44% de desconto potencial), a evidência de pesquisa não inclui retalhistas independentes com o modelo exato Rapid ALU740 PRO, impossibilitando a confirmação da oferta com elevada confiança.
+
+===== RUN 2026-12-27 11:22:09 WET (#52100787632) =====
+11:22:09 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:22:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291651 (ASIN=B07TX5M1XJ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:22:15 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [108/900 hoje, 5205 mês]
+11:22:15 | INFO | Pesquisa web [tinysearch] 'Sleep Philosophy True North by Cozy Jogo de lençóis de preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [182 hoje, 11280 mês]
+11:22:18 | INFO | Pesquisa web [tinysearch] 'Sleep Philosophy True North by Cozy Jogo de preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [183 hoje, 11281 mês]
+11:22:18 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+11:22:18 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+11:22:21 | WARNING | Erro na pesquisa ddgs (Sleep Philosophy True North by Cozy Jogo de lençóis de preço Portugal Espanha): No results found.
+11:22:21 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+11:22:26 | INFO | Pesquisa histórico Amazon [tinysearch] 'B07TX5M1XJ camelcamelcamel keepa savemoney historico precio amazon.es' -> 5 resultados (0 histórico, 0 retalhistas) [184 hoje, 11282 mês]
+11:22:28 | INFO | Pesquisa histórico Amazon [ddgs] 'B07TX5M1XJ camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [23 hoje, 1685 mês]
+11:22:31 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Sleep Philosophy True North by Cozy, jogo de lençóis de flanela 100% algodão, 4 peças, tamanho Queen — Apesar de a imagem indicar uma média de 90 dias de 61,21€ e um desconto aparente de 35%, a evidência web não inclui histórico de preços validado em plataformas independentes (CamelCamelCamel/Keepa) nem comparadores de mercado para este ASIN, resultando numa confiança baixa.
+11:22:31 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291652 (ASIN=B07P6GXY45, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:22:39 | INFO | Pesquisa web [tinysearch] 'Joma Combi T-shirt desportiva de manga comprida para homem respirável preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [185 hoje, 11283 mês]
+11:22:53 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [111/900 hoje, 5208 mês]
+11:22:53 | INFO | Pesquisa web [ddgs] 'Joma Combi T-shirt desportiva de manga comprida para homem respirável preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [24 hoje, 1686 mês]
+11:22:59 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.74 EUR vs mediana 14.22 EUR, -60%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:23:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291653 (ASIN=B0DSQWCXM4, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:23:07 | INFO | Pesquisa web [tinysearch] 'TOM TAILOR 1047570 Camisola de malha bicolor para homem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [186 hoje, 11284 mês]
+11:23:10 | WARNING | Erro na pesquisa ddgs (TOM TAILOR 1047570 Camisola de malha bicolor para homem preço Portugal Espanha): No results found.
+11:23:10 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+11:23:17 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (17.34 EUR vs mediana 35.99 EUR, -52%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:23:17 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/291652): bilbiamtengarsada/291654
+11:23:18 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:23:18 | INFO | [PortugalGeek] Sem novas publicações.
+11:23:18 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:23:18 | INFO | [Descontos AINANAS] Sem novas publicações.
+11:23:18 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:23:18 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91179
+11:23:20 | INFO | Pesquisa reviews [tinysearch] 'Joma Combi T-shirt desportiva de manga comprida para review pros cons problemas' -> 10 resultado(s) [187 hoje, 11285 mês]
+11:23:23 | INFO | Pesquisa reviews [tinysearch] 'TOM TAILOR 1047570 Camisola de malha bicolor para review pros cons problemas' -> 10 resultado(s) [188 hoje, 11286 mês]
+11:23:23 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+11:24:08 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+11:24:08 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:24:52 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+11:24:52 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:24:56 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:24:56 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:25:42 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (5/16 hoje)): Joma Combi T-shirt desportiva de manga comprida para homem - 1 unidade (-52% / 6.21 EUR)
+11:25:46 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (5/16 hoje)): TOM TAILOR 1047570 Camisola de malha bicolor para homem - 1 unidade (-54% / 20.15 EUR)
