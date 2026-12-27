@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290811",
-    "bilbiamtengarsada/290812",
     "bilbiamtengarsada/290813",
     "bilbiamtengarsada/290814",
     "bilbiamtengarsada/290815",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185109",
     "descontosAinanas/185110",
     "chollometro/91192",
-    "descontosAinanas/185111"
+    "descontosAinanas/185111",
+    "descontosAinanas/185112",
+    "descontosAinanas/185113"
   ],
   "alerted_items": {
     "url:chollometro.com/ofertas/sudadera-deportiva-joma-faraon-2131638": {
@@ -3746,6 +3746,10 @@
     "asin:B09V81J949": {
       "ts": 1798391453,
       "price": 8.19
+    },
+    "asin:B0FX5T9LLJ": {
+      "ts": 1798392058,
+      "price": 13.2
     }
   },
   "evaluated_fingerprints": [
@@ -10361,6 +10365,24 @@
       "ts": 1798391453.5394504,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185111"
+    },
+    {
+      "tokens": [
+        "pack",
+        "locomotivas",
+        "fisher-price",
+        "thomas",
+        "os",
+        "seus",
+        "amigos",
+        "diesel"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 13.2,
+      "ts": 1798392058.9747796,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185112"
     }
   ],
   "pending_verify": {},
@@ -12218,7 +12240,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 334
+      "2026-12-27": 336
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23162,24 +23184,18 @@
         "p": 8.19,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FX5T9LLJ": [
+      {
+        "ts": 1798392058,
+        "p": 13.2,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798385165,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291692",
-      "produto": "Winsor & Newton ProMarker Metallic | Conjunto de 2 marcadores metálicos (Gold + Silver)",
-      "promo": 7.53,
-      "market": 8.63,
-      "disc": 13,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O desconto real face à média de 90 dias apresentada é de apenas 13%, não atingindo o patamar mínimo exigido de 35% para ser considerado imperdível.",
-      "url": "https://www.amazon.es/dp/B07RH31JTW"
-    },
     {
       "ts": 1798385193,
       "channel": "Dezcontos.pt",
@@ -23361,6 +23377,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional é de 8,19€ face a uma média recente de 10,14€ (19% de desconto), mas a ausência de retalhistas independentes comparáveis na evidência imped…",
       "url": "https://www.amazon.es/dp/B09V81J949"
+    },
+    {
+      "ts": 1798392058,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185112",
+      "produto": "Fisher-Price Thomas e os Seus Amigos Pack de 3 Locomotivas (Thomas, Diesel e James)",
+      "promo": 13.2,
+      "market": 20.32,
+      "disc": 35,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 13,20€ apresenta um desconto de 35% face ao valor habitual de 20,32€, mas a falta de 2 retalhistas independentes na evidência impede a v…",
+      "url": "https://www.amazon.es/dp/B0FX5T9LLJ"
     }
   ],
   "stage1_usage": {
@@ -23556,7 +23585,8 @@
       1798390557.589342,
       1798390876.4188454,
       1798390888.886226,
-      1798391453.539415
+      1798391453.539415,
+      1798392058.9747381
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23714,8 +23744,8 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 128,
-        "evaluated": 91,
+        "seen": 130,
+        "evaluated": 92,
         "published": 10,
         "super_published": 4
       }
@@ -24093,9 +24123,9 @@
       "e2_batches": 50,
       "e2_batches_vision": 14,
       "rej_low_disc": 64,
-      "rej_no_sources": 90,
+      "rej_no_sources": 91,
       "rej_low_qual": 2,
-      "rej_dup": 44,
+      "rej_dup": 45,
       "rej_local": 20,
       "amz_eu_checked": 27,
       "model_errors": {
