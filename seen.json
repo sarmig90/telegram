@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290824",
-    "bilbiamtengarsada/290825",
     "bilbiamtengarsada/290826",
     "descontosAinanas/184199",
     "descontosAinanas/184200",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185149",
     "descontosAinanas/185150",
     "chollometro/91196",
-    "bilbiamtengarsada/291694"
+    "bilbiamtengarsada/291694",
+    "bilbiamtengarsada/291695",
+    "bilbiamtengarsada/291696"
   ],
   "alerted_items": {
     "asin:B0CXY7HBYM": {
@@ -3550,6 +3550,10 @@
     "asin:B0HBQ28VLZ": {
       "ts": 1798400153,
       "price": 22.2
+    },
+    "asin:B0DPXVJGNW": {
+      "ts": 1798400466,
+      "price": 105.02
     }
   },
   "evaluated_fingerprints": [
@@ -9415,6 +9419,28 @@
       "ts": 1798400153.5095112,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291694"
+    },
+    {
+      "tokens": [
+        "presonus",
+        "eris",
+        "3.5bt",
+        "gen",
+        "colunas",
+        "estudio",
+        "bluetooth",
+        "50"
+      ],
+      "codes": [
+        "3.5bt"
+      ],
+      "strong_codes": [
+        "3.5bt"
+      ],
+      "price": 105.02,
+      "ts": 1798400466.247388,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291696"
     }
   ],
   "pending_verify": {},
@@ -9489,7 +9515,8 @@
       1798396305.5076282,
       1798397163.4305189,
       1798399304.223233,
-      1798399572.0798023
+      1798399572.0798023,
+      1798400469.6935692
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -11003,7 +11030,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 376
+      "2026-12-27": 378
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11073,13 +11100,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B09WCVZZJN": [
-      {
-        "ts": 1797961023,
-        "p": 11.16,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FKNCHSHC": [
       {
         "ts": 1797961260,
@@ -21959,24 +21979,18 @@
         "p": 22.2,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DPXVJGNW": [
+      {
+        "ts": 1798400466,
+        "p": 105.02,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798395951,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185131",
-      "produto": "Molde para tronco de Natal ScrapCooking conjunto com 3 peças (B016M8B1KQ)",
-      "promo": 9.47,
-      "market": 11.5,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 9,47€ na Amazon.es está alinhado com o mercado, apresentando um desconto real de 31% face ao preço habitual de 13,71€. [Bloqueado Python…",
-      "url": "https://www.amazon.es/dp/B016M8B1KQ"
-    },
     {
       "ts": 1798396025,
       "channel": "Descontos AINANAS",
@@ -22158,6 +22172,19 @@
       "stage": "2.ª auditoria",
       "reason": "Sem preços de mercado comparáveis, não é possível validar o desconto nem a relação qualidade/preço.",
       "url": "https://www.amazon.es/dp/B0HBQ28VLZ"
+    },
+    {
+      "ts": 1798400471,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291696",
+      "produto": "PreSonus Eris 3.5BT Gen 2 | Par de colunas de estúdio Bluetooth",
+      "promo": 105.02,
+      "market": 141.3,
+      "disc": 26,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional (105,02€) está abaixo da mediana de mercado (127,00€), representando um desconto real de ~17%. Não cumpre o limiar de 35% para 'imperdivel'…",
+      "url": "https://www.amazon.es/dp/B0DPXVJGNW"
     }
   ],
   "stage1_usage": {
@@ -22381,7 +22408,8 @@
       1798399294.061118,
       1798399552.6252444,
       1798399569.2514567,
-      1798400153.5094695
+      1798400153.5094695,
+      1798400466.2473497
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22466,8 +22494,8 @@
         "super_published": 26
       },
       "2026-12-27": {
-        "seen": 117,
-        "evaluated": 105,
+        "seen": 119,
+        "evaluated": 106,
         "published": 35,
         "super_published": 20
       }
@@ -22911,21 +22939,21 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 96,
-      "e2_audited": 96,
+      "e1_candidates": 97,
+      "e2_audited": 97,
       "e2_approved": 50,
-      "e2_rejected": 46,
-      "e2_batches": 58,
+      "e2_rejected": 47,
+      "e2_batches": 59,
       "e2_batches_vision": 14,
-      "rej_low_disc": 74,
+      "rej_low_disc": 75,
       "rej_no_sources": 105,
       "rej_low_qual": 2,
-      "rej_dup": 59,
+      "rej_dup": 60,
       "rej_local": 21,
       "amz_eu_checked": 30,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 37
+          "err": 38
         },
         "gemini-helium": {
           "429": 1,
