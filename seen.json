@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184247",
     "descontosAinanas/184248",
     "descontosAinanas/184249",
     "bilbiamtengarsada/290897",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185178",
     "descontosAinanas/185179",
     "chollometro/91201",
-    "chollometro/91202"
+    "chollometro/91202",
+    "bilbiamtengarsada/291788"
   ],
   "alerted_items": {
     "asin:B0DL72GC7D": {
@@ -2307,6 +2307,10 @@
     "asin:B0C7HDKYYM": {
       "ts": 1798406860,
       "price": 13.97
+    },
+    "asin:B0FWKV1R4V": {
+      "ts": 1798411268,
+      "price": 25.41
     }
   },
   "evaluated_items": {
@@ -3706,6 +3710,10 @@
     "asin:B0052AXWWG": {
       "ts": 1798410966,
       "price": 33.74
+    },
+    "asin:B0FWKV1R4V": {
+      "ts": 1798411258,
+      "price": 25.41
     }
   },
   "evaluated_fingerprints": [
@@ -10297,6 +10305,24 @@
       "ts": 1798410966.1476486,
       "channel": "Chollometro",
       "post_id": "chollometro/91202"
+    },
+    {
+      "tokens": [
+        "jack",
+        "jones",
+        "jpstpaul",
+        "flake",
+        "cargo",
+        "noos",
+        "calcas",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 25.41,
+      "ts": 1798411258.4186652,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291788"
     }
   ],
   "pending_verify": {},
@@ -10355,7 +10381,8 @@
       1798409870.0475404,
       1798409880.1823854,
       1798410022.6349955,
-      1798410969.3340392
+      1798410969.3340392,
+      1798411264.2799225
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -11913,6 +11940,23 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291781",
       "produto": "Jack & Jones Zip Hoodie Plain, 1 unidade"
+    },
+    {
+      "tokens": [
+        "jack",
+        "jones",
+        "jpstpaul",
+        "flake",
+        "cargo",
+        "noos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 25.41,
+      "ts": 1798411268.2233624,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291788",
+      "produto": "Jack & Jones JPSTPAUL FLAKE CARGO NOOS (1 unidade)"
     }
   ],
   "tg_update_offset": 162590788,
@@ -11965,7 +12009,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 528
+      "2026-12-27": 530
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12035,13 +12079,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0F2FG5VCP": [
-      {
-        "ts": 1797972060,
-        "p": 24.67,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FDGYHR5X": [
       {
         "ts": 1797972070,
@@ -22926,6 +22963,13 @@
         "p": 33.74,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0FWKV1R4V": [
+      {
+        "ts": 1798411258,
+        "p": 25.41,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -23437,7 +23481,8 @@
       1798409954.3528903,
       1798409998.6380286,
       1798410018.2171357,
-      1798410966.1476
+      1798410966.1476,
+      1798411258.4186199
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -23523,9 +23568,9 @@
         "super_published": 26
       },
       "2026-12-27": {
-        "seen": 209,
-        "evaluated": 179,
-        "published": 51,
+        "seen": 210,
+        "evaluated": 180,
+        "published": 52,
         "super_published": 27
       }
     },
@@ -23968,11 +24013,11 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 141,
-      "e2_audited": 141,
-      "e2_approved": 67,
+      "e1_candidates": 142,
+      "e2_audited": 142,
+      "e2_approved": 68,
       "e2_rejected": 73,
-      "e2_batches": 87,
+      "e2_batches": 88,
       "e2_batches_vision": 14,
       "rej_low_disc": 111,
       "rej_no_sources": 132,
@@ -23984,7 +24029,7 @@
       "ss_private_sent": 1,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 63
+          "err": 64
         },
         "gemini-helium": {
           "429": 1,
