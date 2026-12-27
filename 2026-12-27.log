@@ -3149,3 +3149,48 @@
 14:42:04 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
 14:42:04 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 14:42:06 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Taurus Amazing AF1701D Fritadeira de ar quente 5,5 L — A pesquisa de mercado apenas retornou preços para modelos diferentes (Air Fry Digital 7S, 5S, Compact XL), não permitindo validar o preço habitual do AF1701D. Sem fontes independentes para o modelo específico, não é possível confirmar a solidez do desconto nem a relação qualidade/preço real face ao mercado.
+
+===== RUN 2026-12-27 14:45:57 WET (#52124922155) =====
+14:45:57 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:45:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291675 (ASIN=B0BSLN77DW, modelo=gemini-3.5-flash-lite)...
+14:46:00 | INFO | Pesquisa web [tinysearch] 'TOM TAILOR Denim 1037653 T-shirt para homem preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [264 hoje, 11362 mês]
+14:46:02 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.68 EUR vs mediana 16.25 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:46:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291676 (ASIN=B0C2NKJ224, modelo=gemini-3.5-flash-lite)...
+14:46:10 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [152/900 hoje, 5249 mês]
+14:46:10 | INFO | Pesquisa web [tinysearch] 'Marc Jacobs The Snapshot Mala a tiracolo em algodão multicolor preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [265 hoje, 11363 mês]
+14:46:11 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+14:46:11 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:46:19 | WARNING | Erro na pesquisa ddgs (Marc Jacobs The Snapshot Mala a tiracolo em algodão multicolor preço Portugal Espanha): error sending request for url (https://www.mojeek.com/search?q=Marc+Jacobs+The+Snapshot+Mala+a+tiracolo+em+algod%C3%A3o+multicolor+pre%C3%A7o+Portugal+Espanha) > operation timed out
+14:46:28 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Marc Jacobs The Snapshot Mala a tiracolo em algodão multicolor — O preço promocional de 142,98 € fica muito abaixo dos valores praticados no mercado (mediana superior a 400 €), traduzindo-se num desconto real superior a 63% face à referência habitual. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+14:46:29 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:46:29 | INFO | [PortugalGeek] Sem novas publicações.
+14:46:29 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:46:30 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185078 (ASIN=B07KWPDJ3B, modelo=gemini-3.5-flash-lite)...
+14:46:40 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [154/900 hoje, 5251 mês]
+14:46:40 | INFO | Pesquisa web [tinysearch] 'Calças de TOM TAILOR Alexa Slim para mulher preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [266 hoje, 11364 mês]
+14:46:55 | INFO | TinyFetch: 1/2 URL(s) lidos -> 1 preço(s) extraído(s) [155/900 hoje, 5252 mês]
+14:46:55 | INFO | Pesquisa web [ddgs] 'Calças de TOM TAILOR Alexa Slim para mulher preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [50 hoje, 1712 mês]
+14:47:03 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (8.56 EUR vs mediana 52.36 EUR, -84%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:47:04 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185079 (ASIN=B0H7XXFR3R, modelo=gemini-3.5-flash-lite)...
+14:47:09 | INFO | Pesquisa web [tinysearch] 'Pack de 8 marcadores STABILO Pen 68 Metallic KPop Demon preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [267 hoje, 11365 mês]
+14:47:17 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Stabilo Pack de 8 marcadores Pen 68 Metallic KPop Demon Hunters Golden (estojo metálico) — O preço promocional de 15,20 € fica abaixo dos valores praticados no mercado externo (mínimo de 17,10 €), traduzindo-se num desconto real de cerca de 16% face à média. [Bloqueado Python: mediana real 18.00 EUR -> -16%]
+14:47:18 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185080 (ASIN=B0C2Q6GG66, modelo=gemini-3.5-flash-lite)...
+14:47:24 | INFO | Pesquisa web [tinysearch] 'Pack de lâminas de depilação Gillette Venus Comfortglide Spa Breeze preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [268 hoje, 11366 mês]
+14:47:32 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Gillette Venus Comfortglide Spa Breeze (1 cabo + 6 recargas) — O preço promocional de 19,81€ apresenta um desconto real de cerca de 10% face ao habitual na Notino (21,90€), existindo opções mais baratas noutros retalhistas independentes. [Bloqueado Python: mediana real 19.25 EUR -> +3%]
+14:47:33 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:47:33 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91185
+14:47:35 | INFO | Pesquisa reviews [tinysearch] 'Tom Tailor Calças de ganga Alexa Slim para review pros cons problemas' -> 10 resultado(s) [269 hoje, 11367 mês]
+14:47:35 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:47:35 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:47:35 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:47:35 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:47:35 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+14:47:35 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+14:47:35 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+14:47:37 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Tom Tailor Calças de ganga Alexa Slim para mulher (1 unidade) — O preço promocional de 8,56€ representa um desconto real de ~82% face à mediana de mercado de 48,49€ (Zalando). Embora a marca seja de moda fast-fashion, o preço é extremamente baixo, indicando oportunidade de liquidação válida. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
+14:47:39 | INFO | Pesquisa reviews [tinysearch] 'TOM TAILOR Denim 1037653 | T-shirt para homem review pros cons problemas' -> 10 resultado(s) [270 hoje, 11368 mês]
+14:47:39 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:47:39 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:47:39 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:47:39 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+14:47:43 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (24/95 hoje)): TOM TAILOR Denim 1037653 | T-shirt para homem (1 unidade) (-38% / 5.81 EUR)
