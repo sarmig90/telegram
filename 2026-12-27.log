@@ -5420,3 +5420,35 @@
 22:10:46 | INFO | [Descontos AINANAS] Sem novas publicações.
 22:10:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:10:47 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-27 22:15:45 WET (#52179734159) =====
+22:15:45 | INFO | [Manual] A avaliar mensagem 135 (Encaminhado (Descontos Bilbicos 🇵🇹🔥), ASIN=B09GG7VD4N)...
+22:15:51 | INFO | Pesquisa web [tinysearch] 'Di4 Steamclean Multi 10 Max Limpeza a vapor multifunções 10 preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/3 lojas indep. relevantes) [516 hoje, 11614 mês]
+22:15:52 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+22:15:52 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+22:15:55 | WARNING | Erro na pesquisa ddgs (Di4 Steamclean Multi 10 Max Limpeza a vapor multifunções 10 preço Portugal Espanha): No results found.
+22:15:55 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+22:15:58 | INFO | Pesquisa histórico Amazon [tinysearch] 'B09GG7VD4N camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [517 hoje, 11615 mês]
+22:16:01 | WARNING | Erro na pesquisa ddgs (B09GG7VD4N camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+22:16:03 | INFO | [Manual] Etapa 1 devolveu confiança baixa — a reforçar pesquisa (ddgs+google_shopping) para 'Di4 Steamclean Multi 10 Max, 1500W'...
+22:16:06 | INFO | Pesquisa web [ddgs] 'Di4 Steamclean Multi 10 Max 1500W preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 0/3 lojas indep. relevantes) [110 hoje, 1772 mês]
+22:16:09 | INFO | Pesquisa web [ddgs] 'Di4 Steamclean Multi 10 Max preço' -> 6 resultados (1 com preço | acumulado: 0/3 lojas indep. relevantes) [111 hoje, 1773 mês]
+22:16:09 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+22:16:11 | INFO | Pesquisa histórico Amazon [ddgs] 'B09GG7VD4N camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [112 hoje, 1774 mês]
+22:16:56 | WARNING | Modelo gemini-3.1-flash-lite indisponível (504 após 44.9s) na Etapa 1 — failover imediato no pool.
+22:17:41 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 44.5s) na Etapa 1 — failover imediato no pool.
+22:17:41 | WARNING | API Gemini indisponível (503 em 0.5s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+22:17:50 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.5s) na Etapa 1 — failover imediato no pool.
+22:17:50 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+22:17:53 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Polti Vaporetto Smart 10 preço Portugal' -> 10 resultado(s) (2 PDP com preço, 0 PDP sem preço) [518 hoje, 11616 mês]
+22:17:55 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Rowenta Steam & Go X‑Press 1500 preço Portugal' -> 10 resultado(s) (2 PDP com preço, 1 PDP sem preço) [519 hoje, 11617 mês]
+22:18:00 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+22:18:00 | INFO | [Manual] Validação semântica Vinted (groq:openai/gpt-oss-120b): 0/1 candidato(s) confirmado(s).
+22:18:00 | INFO | [Manual] Vinted 'Di4 Steamclean Multi 10 Max' (tipo=-) -> 1 anúncio(s) bruto(s), 1 pré-filtrado(s), 0 válido(s) [3/10 hoje, 24 mês]
+22:18:00 | INFO | [Manual] Resposta enviada (aprovado=False | gemini-3.1-flash-lite): Di4 Steamclean Multi 10 Max, 1500W
+22:18:01 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:18:01 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:18:01 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:18:01 | INFO | [PortugalGeek] Sem novas publicações.
+22:18:01 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:18:02 | WARNING | Sem modelos disponíveis na Etapa 1 — progresso guardado; restantes posts ficam para a próxima execução.
