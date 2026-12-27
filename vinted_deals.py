@@ -93,6 +93,7 @@ MAX_DOOR_PRICE_POLO = float(os.getenv("MAX_DOOR_PRICE_POLO") or "20.0")
 MAX_DOOR_PRICE_UNIQLO_BASIC = float(os.getenv("MAX_DOOR_PRICE_UNIQLO_BASIC") or "20.0")
 MAX_DOOR_PRICE_GENERAL = float(os.getenv("MAX_DOOR_PRICE_GENERAL") or "24.0")
 MAX_DOOR_PRICE_WOOL_NO_MEAS = float(os.getenv("MAX_DOOR_PRICE_WOOL_NO_MEAS") or "17.0")
+MAX_DOOR_PRICE_NO_CARE_OR_BACK = float(os.getenv("MAX_DOOR_PRICE_NO_CARE_OR_BACK") or "20.0")
 MAX_ALERT_PHOTOS = max(1, min(10, int(os.getenv("MAX_ALERT_PHOTOS") or "10")))
 AUDIT_IMAGE_MAX_DIM = int(os.getenv("AUDIT_IMAGE_MAX_DIM") or "768")
 AUDIT_IMAGE_QUALITY = int(os.getenv("AUDIT_IMAGE_QUALITY") or "80")
@@ -162,7 +163,7 @@ GLOBAL_BLACKLIST_WORDS = (
     "para peças", "caixa vazia", "réplica", "replica", "imitação", "imitacao",
     "falso", "fake", "estragado", "rasgado", "queimado", "manchado", "descosido",
     "super slim", "body fit", "extra slim", "muscle fit", "skinny fit",
-    "decote em v", "gola em v", "gola v", "v-neck", "v neck", "col v", "cuello pico",
+    "decote em v", "gola em v", "gola v", "v-neck", "v neck", "col v", "col en v", "cuello pico",
     "loungewear", "pijama", "pyjama", "sleepwear", "homewear",
     "100% acrílico", "100% acrilico", "100% acrylic", "100% acrylique",
     "calvin klein slim",
@@ -205,20 +206,25 @@ PERFIL DO COMPRADOR
 - Medidas de referência (peça plana — limites físicos rígidos):
   - Partes de cima (`top` — malhas, camisas, sweatshirts, polos): peito axila a axila 53–58 cm (ideal 53–56 cm; rejeitar < 53 ou > 58); comprimento total 69–80 cm (rejeitar < 69 ou > 80); ombros >= 42 cm (ideal >= 44 cm).
   - Casacos exteriores (`outerwear` — blusões, bombers, acolchoados, blazers): peito exterior 56–63 cm (rejeitar < 56 ou > 63); comprimento nas costas >= 68 cm (rejeitar < 68).
-  - Calças (`pants`): comprimento lateral (`outseam_cm`) >= 104 cm (rejeitar < 104); cintura plana (`waist_flat_cm`) compatível com W34–W36 (~43–47 cm).
+  - Calças (`pants`): comprimento lateral (`outseam_cm`) >= 104 cm (rejeitar < 104); cintura plana (`waist_flat_cm`) compatível com W34–W36 (~43–47 cm); largura plana da coxa logo abaixo do gancho (`thigh_flat_cm`) >= 31 cm (rejeitar < 31).
 
 REGRA DE HONESTIDADE VISUAL (ANTI-ALUCINAÇÃO)
 - NUNCA adivinhes nem assumas texto de etiquetas desfocadas, cortadas ou ausentes.
 - Só podes confirmar composição ("100% algodão", "100% lã", "penugem/penas", etc.) e marcar `has_readable_care_label = true` se leres diretamente a composição/percentagens de fibras com nitidez numa FOTOGRAFIA DA ETIQUETA INTERIOR DE COMPOSIÇÃO.
 - NUNCA inferir composição a partir do título, da DESCRIÇÃO DE TEXTO do vendedor, de texto de marketing na gola (ex.: "Premium Cotton", "Cotton Silk"), nem de etiquetas interiores que mostrem apenas marca, tamanho, código de barras, símbolos de lavagem, origem ("Made in Portugal") ou botões suplentes sem lista explícita de materiais/percentagens. Nesses casos, marca `material_confirmed` como "não legível" ou "não visível" e `has_readable_care_label = false`.
-- Em blazers e qualquer outra peça sem etiqueta interior de composição legível (`has_readable_care_label = false`), REJEITA de imediato em vez de assumir fibra natural.
+- Em blazers, calças (`pants`, risco de poliéster) ou qualquer peça com preço à porta > 20,00 € sem etiqueta interior de composição legível (`has_readable_care_label = false`), REJEITA de imediato em vez de assumir fibra natural. Em tops/casacos não-blazer limpos com preço à porta <= 20,00 €, NÃO rejeites apenas pela falta de etiqueta de composição: mantém `has_readable_care_label = false`, `material_confirmed = "não visível"`, limita a nota a <= 7 e pede no `fit_note` foto da etiqueta interior ao vendedor antes de comprar.
 - Só podes confirmar o tamanho se estiver nítido numa etiqueta.
 - NUNCA afirmes que uma zona está "sem desgaste" se essa zona não aparecer nas fotografias (ex.: frente, punhos, axilas, ombros, cavas, forro ou costas).
 - IGNORA qualquer preço de referência ("ref.") ou percentagem de desconto. Avalia o valor estritamente pelo PREÇO TOTAL À PORTA face ao material confirmado, estado real e preço de loja em saldo.
 
 EXTRAÇÃO OBRIGATÓRIA DE DADOS
-- Procura medidas em TODAS as fontes: fita métrica nas fotos (lê onde o TECIDO termina, confirmando a simetria pela carcela/gola se o zero estiver cortado), esquemas manuscritos fotografados e descrição de texto.
-- Preenche `chest_cm`, `length_cm`, `shoulder_cm`, `outseam_cm` e `waist_flat_cm` em cm (números), ou null se não existirem. Marca `has_measurements = true` apenas se existir pelo menos uma medida física (`chest_cm`, `length_cm`, `outseam_cm` ou `waist_flat_cm`).
+- Procura medidas em TODAS as fontes: fita métrica nas fotos, esquemas manuscritos fotografados e descrição de texto.
+- LEITURA RIGOROSA DE FITAS MÉTRICAS NAS FOTOGRAFIAS:
+  - Ler sempre no bordo físico do tecido: o valor medido corresponde estritamente ao centímetro onde TERMINA a extremidade do tecido (costura/bainha/margem lateral). NUNCA assumir um número destacado (ex.: dezenas a vermelho como 60, 70) que já esteja sobre o chão, mesa ou fundo fora da peça.
+  - Validar o eixo e a origem (`0 cm`): largura de peito (`chest_cm`) medida a direito de axila a axila; comprimento (`length_cm`) medido na vertical desde o topo do ombro junto à gola/nuca até à bainha inferior — NUNCA em diagonal nem a partir do bico de um decote em V.
+  - Dúvida = medida não confirmada: se o ponto `0 cm`, a extremidade do tecido ou os números exatos estiverem cortados, desfocados, sobreexpostos ou em ângulo oblíquo, devolve `null` nesse campo (não estimar nem dar como confirmada), acionando automaticamente o travão `score <= 7`.
+  - Sinal de encolhimento em malhas: em camisolas de malha natural (algodão/caxemira, lã, merino), cruza a leitura da fita com a silhueta geral; tronco visualmente curto/quadrado face ao comprimento das mangas é indicador de encolhimento vertical e deve ser penalizado/rejeitado se `length_cm < 69`.
+- Preenche `chest_cm`, `length_cm`, `shoulder_cm`, `outseam_cm`, `waist_flat_cm` e `thigh_flat_cm` (largura plana da coxa logo abaixo do gancho em calças, especialmente corte Slim) em cm (números), ou null se não existirem. Marca `has_measurements = true` apenas se existir pelo menos uma medida física (`chest_cm`, `length_cm`, `outseam_cm`, `waist_flat_cm` ou `thigh_flat_cm`).
 - Extrai `synthetic_pct` (inteiro 0–100 com a soma de fibras sintéticas como poliéster, nylon/poliamida, acrílico, elastano lidas na etiqueta interior), ou null se não legível.
 - Inspeciona SEMPRE etiquetas secundárias de data/fabrico (ex.: `6/13`, `8/08`, `04/14`, `FA19`, `2022`, códigos de ano/estação) e preenche `production_year` (inteiro de 4 dígitos, ex.: 2008, 2013, 2014, 2022), ou null se não constar nas fotos.
 - Extrai SEMPRE o tamanho exato visível na etiqueta sem o reinterpretar:
@@ -238,7 +244,7 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 
 1. TAMANHO REAL, MANGA CURTA OU MEDIDAS INCOMPATÍVEIS (PRIORIDADE MÁXIMA)
 - Tamanho na etiqueta, título ou descrição fora de L masculino (MARCAR `label_size_mismatch = true`): XS, S, M, XL, XXL, S/M, M/L, L/XL, XL/XXL (com ou sem espaços/traços); camisas com colarinho <= 40 ou >= 43 (43, 44, 45, 46 = rejeição imediata; aceitar APENAS 41 ou 42); Lacoste numérica <= 4 ou >= 6 (aceitar APENAS 5).
-- Calças (`pants`): tamanho fora de W34–W36 — rejeitar SEMPRE PT/ES/FR <= 42 (ex.: 42 = W32 em Sacoor Brothers/Massimo Dutti) ou >= 48; IT <= 48 ou >= 54; W <= 33 ou >= 37; entreperna L30 ou bainha encurtada; `outseam_cm` < 104.
+- Calças (`pants`): tamanho fora de W34–W36 — rejeitar SEMPRE PT/ES/FR <= 42 (ex.: 42 = W32 em Sacoor Brothers/Massimo Dutti) ou >= 48; IT <= 48 ou >= 54; W <= 33 ou >= 37; entreperna L30 ou bainha encurtada; `outseam_cm` < 104; `thigh_flat_cm` < 31 (coxa demasiado estreita para perfil W34–W36 / 86 kg).
 - Camisas de botões de manga curta (MARCAR `is_short_sleeve_shirt = true`): rejeição imediata.
 - `top`: `chest_cm` < 53 ou > 58; `length_cm` < 69 ou > 80; `shoulder_cm` < 42.
 - `outerwear` (casacos): `chest_cm` < 56 ou > 63; `length_cm` < 68.
@@ -253,7 +259,7 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 
 3. COLEÇÕES ANTIGAS / VINTAGE (MARCAR `is_old_collection = true`)
 - Qualquer peça com `production_year` conhecido anterior a 2020 (ex.: etiquetas de data `8/08`, `6/13`, `04/14`, `2018`, `2019`) -> REJEIÇÃO IMEDIATA.
-- Tommy Hilfiger antiga: sub-etiqueta cursiva "Premium Cotton", vivo turquesa no interior da gola ou etiqueta larga antiga com "L/G" estampado por baixo -> REJEITAR.
+- Tommy Hilfiger antiga: marcar `is_old_collection = true` quando aparecer o triângulo interior às riscas diagonais com sub-etiqueta de tecido separada por baixo (ex.: "Cotton Cashmere", "Pima Cotton", "Premium Cotton"), vivo turquesa no interior da gola, etiqueta larga antiga com "L/G" estampado ou etiqueta interior de cuidados com o URL `www.tommy.com`, sempre que não exista etiqueta secundária de data a confirmar fabrico >= 2020 -> REJEITAR.
 - Uniqlo antiga: casacos Ultra Light Down em nylon muito brilhante/envernizado de gerações antigas -> REJEITAR.
 - Ralph Lauren antiga: etiqueta "Polo by Ralph Lauren" (com "by"), "Polo Retail Europe / London", "Northern Mariana Islands", ou etiqueta pequena lateral separada com o tamanho. Aprova apenas etiquetas modernas ("Polo Ralph Lauren" sem "by").
 - Gant antiga: etiqueta preta vertical "GANT CARE" com botões suplentes cosidos, etiqueta interior "Made in Great Britain", ou etiquetas antigas com corte largo/quadrado.
@@ -262,7 +268,8 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 
 4. FOTOS DE IA, COBERTURA INCOMPLETA, ETIQUETA AUSENTE OU ESTRUTURA ESCONDIDA
 - Ignora totalmente fotos de IA / Virtual Try-On / modelo de estúdio genérico.
-- Exige pelo menos 1 fotografia REAL, nítida e COMPLETA da FRENTE (`has_full_front = true`), 1 fotografia REAL e COMPLETA das COSTAS (`has_full_back = true`) e 1 fotografia nítida da ETIQUETA INTERIOR DE COMPOSIÇÃO (`has_readable_care_label = true`). Se faltar qualquer uma -> REJEITAR.
+- Exige SEMPRE pelo menos 1 fotografia REAL, nítida e COMPLETA da FRENTE (`has_full_front = true`) — se faltar -> REJEITAR.
+- Exige fotografia completa das COSTAS (`has_full_back = true`) e ETIQUETA INTERIOR DE COMPOSIÇÃO (`has_readable_care_label = true`) como critério obrigatório de rejeição em **blazers**, **calças (`pants`)** e peças com **preço à porta > 20,00 €**. Em tops/casacos não-blazer com **preço à porta <= 20,00 €**, frente completa, sem defeitos/desgaste e sem sinais de sintético barato, a falta de etiqueta de composição e/ou foto das costas NÃO é rejeição fatal: aprova apenas com nota máxima **7/10** (`score <= 7`) e aviso explícito no `fit_note` para pedir essas fotos ao vendedor antes de comprar.
 - Rejeita (marcando também `has_visible_defect_or_fade = true` se ocultar estrutura/desgaste): peça só dobrada; mangas dobradas por cima da frente escondendo punhos e silhueta; peças enfiadas em manequins pequenos com a bainha recolhida/dobrada; fotos desfocadas, forte contraluz ou peça demasiado amarrotada.
 
 5. INTEGRIDADE, DESGASTE, ALGODÃO ESCURO E DANOS (MARCAR `has_visible_defect_or_fade = true`)
@@ -270,7 +277,7 @@ Rejeita de imediato perante QUALQUER um destes sinais:
 - Qualquer rasgão, furo, fio puxado, remendo ou costura descosida/aberta — INCLUINDO em bolsos interiores e forros.
 - Manchas, nódoas, marcas circulares ou sujidade suspeita junto a punhos, golas, axilas ou frente.
 - Defeitos fotografados em grande plano ou assinalados graficamente (círculos, setas ou marcações na foto).
-- Algodão escuro ou lavado (preto, azul-marinho, azul escuro) desbotado, com aspeto acinzentado ou esbranquiçamento visível nas costuras, ombros, cavas, golas, canelados, carcela ou punhos.
+- Algodão ou malha escura (preto, azul-marinho, azul escuro): nos planos aproximados de tecido, sinalizar aspeto acinzentado/lavado, esbranquiçamento visível nas costuras, ombros, cavas, golas, canelados, carcela ou punhos, ou borboto/felpa excessiva como desgaste em `has_visible_defect_or_fade = true`.
 - Etiquetas interiores excessivamente enrugadas, enroladas, desfiadas ou desbotadas que contradigam o estado anunciado.
 - Bainha inferior ou punhos ondulados, alargados, flácidos ou sem elasticidade; colarinho deformado ou tecido cansado; lã feltrada/compactada ou com borboto visível (especialmente lambswool); pelos agarrados em excesso.
 
@@ -291,7 +298,7 @@ TETOS RÍGIDOS DE PREÇO À PORTA (INEGOCIÁVEIS) E CALIBRAÇÃO (ANTI-INFLAÇÃ
   - Polos: estritamente <= 20,00 € (além de integrarem a lista negra absoluta).
   - Malhas 100% lã / merino / caxemira SEM medidas completas: estritamente <= 17,00 € (> 17,00 € -> `approved = false`).
   - Baixa rotação (cores vivas/chamativas ou grafismos): desconta 1–2 pontos e teto <= 18,00 €.
-- Travão anti-inflação de nota (OBRIGATÓRIO): NUNCA atribuas nota >= 8 se faltar QUALQUER medida física crítica (`chest_cm` ou `length_cm` em `top`/`outerwear`; `outseam_cm` ou `waist_flat_cm` em `pants`), MESMO QUANDO A PEÇA É NOVA COM ETIQUETAS (nota máxima 7 sem medidas físicas confirmadas).
+- Travão anti-inflação de nota (OBRIGATÓRIO): NUNCA atribuas nota >= 8 se faltar QUALQUER medida física crítica (`chest_cm` ou `length_cm` em `top`/`outerwear`; `outseam_cm` ou `waist_flat_cm` em `pants`, e também `thigh_flat_cm` em calças de corte Slim no título, descrição ou etiqueta) OU se faltar etiqueta interior de composição (`has_readable_care_label = false`) ou foto completa das costas (`has_full_back = false`), MESMO QUANDO A PEÇA É NOVA COM ETIQUETAS (nota máxima 7).
 - Cortes Regular largos (Gant Regular L, RL Classic): limita a nota a <= 7 e avisa no `fit_note` para confirmar axila a axila.
 
 RIGOR NAS MEDIDAS E NO CAMPO `fit_note` (Ação/Medidas)
@@ -300,7 +307,7 @@ RIGOR NAS MEDIDAS E NO CAMPO `fit_note` (Ação/Medidas)
 - Em camisas compridas dentro do limite (78 <= `length_cm` <= 80), avisa que o comprimento favorece uso por dentro das calças.
 - Sempre que faltarem medidas, exige explicitamente no `fit_note` AMBOS os eixos críticos:
   - Em `top` e `outerwear` (especialmente bombers e casacos de ganga): **largura de axila a axila E comprimento total nas costas**.
-  - Em `pants`: **cintura plana E comprimento lateral (outseam)**.
+  - Em `pants`: **cintura plana E comprimento lateral (outseam)**; quando `thigh_flat_cm` faltar (especialmente em corte Slim), exigir explicitamente a confirmação da **largura plana da coxa logo abaixo do gancho (mínimo 31 cm)**, além de cintura plana e `outseam` caso também faltem.
 - Só aprova (`approved = true`) se `score >= 7` e ZERO critérios de rejeição forem violados.
 
 FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL)
@@ -333,8 +340,9 @@ FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL)
   "shoulder_cm": number | null,
   "outseam_cm": number | null,
   "waist_flat_cm": number | null,
+  "thigh_flat_cm": number | null,
   "verdict": "Resumo direto em 1-2 frases: material confirmado apenas pela etiqueta interior, tamanho exato na etiqueta, estado das zonas visíveis, avaliação do preço à porta (sem referir ref.) e motivo objetivo da nota.",
-  "fit_note": "Nota prática em 1-2 frases: medidas extraídas (se houver), risco de corte/encolhimento/largura (ex.: ombros >= 49 cm em Regular Fit) e pedido explícito dos dois eixos críticos (axila a axila E comprimento nas costas em tops/casacos; cintura plana E outseam em calças) quando faltarem.",
+  "fit_note": "Nota prática em 1-2 frases: medidas extraídas (se houver), risco de corte/encolhimento/largura (ex.: ombros >= 49 cm em Regular Fit) e pedido explícito das medidas críticas em falta (axila a axila E comprimento nas costas em tops/casacos; cintura plana, outseam E largura plana da coxa logo abaixo do gancho com mínimo 31 cm em calças).",
   "styling_note": "Se approved = true, 1 frase curta e concreta (máx. 160 car.) com as cores que melhor combinam (ex.: calças/chinos, sobreposição, calçado) e os estilos adequados (ex.: smart casual, escritório, casual limpo). Se approved = false, devolve string vazia ""."
 }"""
 
@@ -2270,6 +2278,15 @@ MASSIMO_WOMENS_LABEL_PATTERN = re.compile(
     r"\bmex\s*(?:g|30)\b",
     re.IGNORECASE,
 )
+SLIM_FIT_PATTERN = re.compile(
+    r"\bslim(?:\s*[-\s]?fit)?\b",
+    re.IGNORECASE,
+)
+MIN_PANTS_THIGH_FLAT_CM = 31.0
+BLAZER_PATTERN = re.compile(
+    r"\b(?:blazer|americana|sport\s*coat)\b",
+    re.IGNORECASE,
+)
 
 
 def _to_int(value: Any) -> int | None:
@@ -3417,6 +3434,7 @@ def apply_audit_gates(
     )
     outseam = _parse_opt_cm(audit.get("outseam_cm"))
     waist_flat = _parse_opt_cm(audit.get("waist_flat_cm"))
+    thigh_flat = _parse_opt_cm(audit.get("thigh_flat_cm"))
 
     has_full_front = _parse_opt_bool(
         audit.get("has_full_front")
@@ -3479,9 +3497,18 @@ def apply_audit_gates(
     size_hay = " ".join(p for p in (title_l, size_l, desc_l) if p)
     text_hay = " ".join(p for p in (title_l, desc_l) if p)
 
-    has_meas = any(v is not None for v in (chest, length, outseam, waist_flat))
+    pants_cut_hay = " ".join(
+        p for p in (title_l, desc_l, size_l, raw_label.lower(), pants_label_size.lower()) if p
+    )
+    is_slim_pants = (category == "pants") and bool(SLIM_FIT_PATTERN.search(pants_cut_hay))
+
+    has_meas = any(v is not None for v in (chest, length, outseam, waist_flat, thigh_flat))
     if category == "pants":
-        has_critical_meas = (outseam is not None) and (waist_flat is not None)
+        has_critical_meas = (
+            (outseam is not None)
+            and (waist_flat is not None)
+            and ((not is_slim_pants) or (thigh_flat is not None))
+        )
     else:
         has_critical_meas = (chest is not None) and (length is not None)
 
@@ -3510,6 +3537,7 @@ def apply_audit_gates(
     audit["shoulders_cm"] = shoulder
     audit["outseam_cm"] = outseam
     audit["waist_flat_cm"] = waist_flat
+    audit["thigh_flat_cm"] = thigh_flat
     audit["pants_label_size"] = pants_label_size or None
     audit["pants_waist_w_equiv"] = pants_waist_w_equiv
     audit["has_measurements"] = has_meas
@@ -3552,14 +3580,22 @@ def apply_audit_gates(
     if door_price > MAX_DOOR_PRICE_GENERAL:
         reasons.append(f"preço à porta acima do teto geral ({door_price:.2f} € > {MAX_DOOR_PRICE_GENERAL:.2f} €)")
 
-    # 2. Cobertura visual e etiqueta interior de composição obrigatória
+    # 2. Cobertura visual e etiqueta interior de composição
+    # Rejeição obrigatória em blazers, calças (risco de poliéster) e peças > MAX_DOOR_PRICE_NO_CARE_OR_BACK;
+    # nos restantes tops/casacos limpos <= 20,00 € à porta, aplica travão score <= 7 + aviso em Ação/Medidas.
+    is_blazer = bool(BLAZER_PATTERN.search(text_hay))
+    require_strict_care_and_back = (
+        is_blazer
+        or (category == "pants")
+        or (door_price > MAX_DOOR_PRICE_NO_CARE_OR_BACK)
+    )
     if photo_count is not None and photo_count <= 2:
         reasons.append(f"cobertura fotográfica insuficiente ({photo_count} fotos)")
     if has_full_front is not True:
         reasons.append("sem fotografia completa da frente da peça")
-    if has_full_back is not True:
+    if has_full_back is not True and require_strict_care_and_back:
         reasons.append("sem fotografia completa das costas da peça")
-    if not care_ok:
+    if not care_ok and require_strict_care_and_back:
         reasons.append("etiqueta interior de composição ausente ou ilegível")
     if size_tag_visible is False and door_price > 15:
         reasons.append("etiqueta de tamanho não visível nas fotos")
@@ -3573,6 +3609,13 @@ def apply_audit_gates(
         audit["is_womenswear_suspected"] = True
         audit["is_womens_item"] = True
         reasons.append(f"etiqueta Massimo Dutti de senhora ({raw_label!r}; homem L usa MEX 40 / 185/104A)")
+    if (
+        "www.tommy.com" in text_hay
+        and (production_year is None or production_year < 2020)
+    ):
+        is_old_collection = True
+        audit["is_old_collection"] = True
+        audit["is_vintage_label"] = True
     if is_old_collection is True:
         reasons.append("coleção antiga/vintage")
     if production_year is not None and production_year < 2020:
@@ -3647,6 +3690,11 @@ def apply_audit_gates(
     elif category == "pants":
         if outseam is not None and outseam < 104:
             reasons.append(f"comprimento lateral curto ({outseam:g} cm; mínimo 104 cm)")
+        if thigh_flat is not None and thigh_flat < MIN_PANTS_THIGH_FLAT_CM:
+            reasons.append(
+                f"coxa demasiado estreita para perfil W34–W36 / 86 kg "
+                f"({thigh_flat:g} cm; mínimo {MIN_PANTS_THIGH_FLAT_CM:g} cm)"
+            )
 
     # 7. Aplicação dos resultados e travão anti-inflação de nota
     score = int(audit.get("score") or 5)
@@ -3656,6 +3704,8 @@ def apply_audit_gates(
             cap_missing.append("sem outseam")
         if waist_flat is None:
             cap_missing.append("sem cintura plana")
+        if is_slim_pants and thigh_flat is None:
+            cap_missing.append("sem largura da coxa (Slim)")
     else:
         if chest is None:
             cap_missing.append("sem peito")
@@ -3663,6 +3713,8 @@ def apply_audit_gates(
             cap_missing.append("sem comprimento")
     if not care_ok:
         cap_missing.append("etiqueta composição ilegível/ausente")
+    if has_full_back is not True:
+        cap_missing.append("sem foto completa das costas")
 
     score_capped = False
     if cap_missing and score > 7:
@@ -3685,6 +3737,42 @@ def apply_audit_gates(
         audit["audit_gate_triggered"] = False
         audit["audit_gate_reasons"] = []
         audit["score_cap_reasons"] = cap_missing if score_capped else []
+        fit_notes_to_add: list[str] = []
+        existing_fit = str(audit.get("fit_note") or "").strip()
+        existing_fit_l = existing_fit.lower()
+
+        if category == "pants" and thigh_flat is None:
+            if "coxa" not in existing_fit_l and "thigh" not in existing_fit_l:
+                fit_notes_to_add.append(
+                    "Confirmar largura plana da coxa logo abaixo do gancho (mínimo 31 cm)."
+                )
+
+        missing_care_warn = (not care_ok) and (
+            "etiqueta" not in existing_fit_l and "composição" not in existing_fit_l and "composicao" not in existing_fit_l
+        )
+        missing_back_warn = (has_full_back is not True) and (
+            "costas" not in existing_fit_l and "traseira" not in existing_fit_l
+        )
+        if missing_care_warn and missing_back_warn:
+            fit_notes_to_add.append(
+                "Pedir foto da etiqueta de composição e das costas ao vendedor antes de comprar."
+            )
+        elif missing_care_warn:
+            fit_notes_to_add.append(
+                "Pedir foto da etiqueta de composição ao vendedor antes de comprar."
+            )
+        elif missing_back_warn:
+            fit_notes_to_add.append(
+                "Pedir foto completa das costas ao vendedor antes de comprar."
+            )
+
+        if fit_notes_to_add:
+            extra_warn = " ".join(fit_notes_to_add)
+            if existing_fit:
+                max_prefix = max(0, 300 - len(extra_warn) - 1)
+                audit["fit_note"] = f"{existing_fit[:max_prefix].rstrip()} {extra_warn}".strip()
+            else:
+                audit["fit_note"] = extra_warn[:300]
 
     return audit
 
@@ -3822,6 +3910,7 @@ def _format_audit(
         "shoulders_cm": shoulder_val,
         "outseam_cm": _parse_opt_cm(parsed.get("outseam_cm")),
         "waist_flat_cm": _parse_opt_cm(parsed.get("waist_flat_cm")),
+        "thigh_flat_cm": _parse_opt_cm(parsed.get("thigh_flat_cm")),
         "verdict": verdict,
         "fit_note": fit_note,
         "styling_note": styling_note,
@@ -3886,6 +3975,7 @@ def _empty_rejected_audit(
         "shoulders_cm": None,
         "outseam_cm": None,
         "waist_flat_cm": None,
+        "thigh_flat_cm": None,
         "verdict": verdict,
         "fit_note": fit_note,
         "styling_note": "",
@@ -4044,6 +4134,55 @@ def select_winning_deals(
     return winners, discarded
 
 
+def drain_round_robin_audit_queues(
+    watch_queues: list[dict[str, Any]],
+    evaluate_fn: Any,
+    max_per_watch: int = MAX_AI_AUDITS_PER_WATCH,
+    max_global: int = MAX_AI_AUDITS_PER_RUN,
+) -> int:
+    """
+    Consome candidatos em fila global round-robin com teto `max_per_watch` (default: 4)
+    por pesquisa e teto global `max_global` (default: 18).
+    Em modo Direto evita prender marcas a `18 // 9 = 2`, permitindo que marcas com mais
+    novidades consumam as auditorias deixadas livres por marcas sem candidatos.
+    `evaluate_fn(watch, item)` devolve True se consumiu 1 auditoria IA, False se houve skip pré-IA.
+    """
+    total_audits = 0
+    queues_state = [
+        {
+            "watch": wq["watch"],
+            "candidates": list(wq.get("candidates") or []),
+            "idx": 0,
+            "audits_used": 0,
+        }
+        for wq in watch_queues
+    ]
+
+    while total_audits < max_global:
+        progressed = False
+        for entry in queues_state:
+            if total_audits >= max_global:
+                break
+            if entry["audits_used"] >= max_per_watch:
+                continue
+            cands = entry["candidates"]
+            while (
+                entry["idx"] < len(cands)
+                and entry["audits_used"] < max_per_watch
+                and total_audits < max_global
+            ):
+                item = cands[entry["idx"]]
+                entry["idx"] += 1
+                if bool(evaluate_fn(entry["watch"], item)):
+                    entry["audits_used"] += 1
+                    total_audits += 1
+                    progressed = True
+                    break  # 1 auditoria IA por pesquisa em cada ronda
+        if not progressed:
+            break
+    return total_audits
+
+
 def main() -> None:
     global QUOTA
     file_log_handler = setup_daily_file_logger()
@@ -4075,11 +4214,14 @@ def main() -> None:
     total_scraped = 0
     watches_processed = 0
     approved_pool: list[dict[str, Any]] = []
+    watch_queues: list[dict[str, Any]] = []
 
     log.info(
-        "Modo: %s | Marcas/corrida (fallback): %d | Proxies gratuitos: %s (teto/dia: %d, hoje: %d) | Tokens Apify: %d (teto/dia: %d, hoje: %d) | Cursor: %d/%d",
+        "Modo: %s | Marcas/corrida (fallback): %d | Auditorias IA: até %d/marca (fila global %d) | Proxies gratuitos: %s (teto/dia: %d, hoje: %d) | Tokens Apify: %d (teto/dia: %d, hoje: %d) | Cursor: %d/%d",
         SCRAPER_MODE,
         MAX_WATCHES_PER_RUN,
+        MAX_AI_AUDITS_PER_WATCH,
+        MAX_AI_AUDITS_PER_RUN,
         ", ".join(active_free_proxies) if active_free_proxies else "nenhum",
         MAX_FREE_PROXY_CALLS_PER_DAY,
         get_today_free_proxy_calls(seen),
@@ -4090,11 +4232,8 @@ def main() -> None:
         total_w,
     )
 
+    # Fase 1: recolha das pesquisas e filtragem determinística a $0
     for w_idx in ordered_indices:
-        if ai_audits_used >= MAX_AI_AUDITS_PER_RUN:
-            log.info("Teto global de auditorias IA atingido; restantes pesquisas ficam para o próximo ciclo.")
-            break
-
         watch = watches[w_idx]
         wname = watch.get("name", watch.get("id", "watch"))
         log.info("A pesquisar [%d/%d]: %s", w_idx + 1, total_w, wname)
@@ -4190,139 +4329,151 @@ def main() -> None:
                 float(x["price"]),
             )
         )
+        if candidates:
+            watch_queues.append({"watch": watch, "candidates": candidates})
 
-        used_direct_this_watch = (free_proxy_calls_this_run == 0 and apify_calls_this_run == 0)
-        if used_direct_this_watch and total_w > MAX_WATCHES_PER_RUN:
-            watch_audit_limit = min(MAX_AI_AUDITS_PER_WATCH, max(1, MAX_AI_AUDITS_PER_RUN // total_w))
-        else:
-            watch_audit_limit = MAX_AI_AUDITS_PER_WATCH
+    # Fase 2: fila global round-robin (até MAX_AI_AUDITS_PER_WATCH por marca e MAX_AI_AUDITS_PER_RUN no total)
+    evaluated_vids_this_run: set[str] = set()
 
-        watch_audits = 0
-        for item in candidates:
-            if watch_audits >= watch_audit_limit or ai_audits_used >= MAX_AI_AUDITS_PER_RUN:
-                break
+    def _evaluate_candidate(watch: dict[str, Any], item: dict[str, Any]) -> bool:
+        nonlocal ai_audits_used
+        vid = item["vinted_id"]
+        if vid in evaluated_vids_this_run:
+            return False
+        evaluated_vids_this_run.add(vid)
 
-            vid = item["vinted_id"]
-            price = float(item["price"])
-            seen[vid] = {"ts": iso_now(), "price": price, "watch": watch.get("id", "")}
+        price = float(item["price"])
+        ref = float(watch.get("market_ref_price") or 0)
+        seen[vid] = {"ts": iso_now(), "price": price, "watch": watch.get("id", "")}
 
-            prev_size = (item.get("size") or "").strip()
-            item = enrich_item_details(item)
-            if not _is_valid_size_value(item.get("size") or "") and _is_valid_size_value(prev_size):
-                item["size"] = prev_size
-            has_valid_size = _is_valid_size_value(item.get("size") or "")
-            ok_post, reason_post = passes_deterministic_filters(
-                watch, item, strict_metadata=has_valid_size
-            )
-            if not ok_post:
-                log.info(
-                    "  [SKIP pós-detalhe] #%s (%s): %s",
-                    vid,
-                    item["title"][:35],
-                    reason_post,
-                )
-                continue
-
-            item_brand_for_skip = str(item.get("brand") or watch.get("name") or "")
-            item_desc_for_skip = str(item.get("description") or "")
-            item_size_for_skip = str(item.get("size") or "")
-            item_door_price = calculate_landed_cost(price)
-            found_photos_count = int(item.get("total_photos_found") or len(item.get("photo_urls") or []))
-            skip_pre_ai = should_skip_before_ai(
-                title=item.get("title") or "",
-                brand=item_brand_for_skip,
-                photo_count=found_photos_count,
-                description=item_desc_for_skip,
-                size=item_size_for_skip,
-                door_price=item_door_price,
-            )
-            if skip_pre_ai:
-                log.info(
-                    "  [SKIP pré-IA] #%s (%s): %s",
-                    vid,
-                    item["title"][:35],
-                    skip_pre_ai,
-                )
-                continue
-
-            photo_cache: dict[str, bytes] = {}
-            photos_bytes = download_item_photos(item, cache_by_url=photo_cache)
-            skip_after_dl = should_skip_before_ai(
-                title=item.get("title") or "",
-                brand=item_brand_for_skip,
-                photo_count=len(photos_bytes),
-                description=item_desc_for_skip,
-                size=item_size_for_skip,
-                door_price=item_door_price,
-            )
-            if skip_after_dl:
-                log.info(
-                    "  [SKIP pré-IA] #%s (%s): %s",
-                    vid,
-                    item["title"][:35],
-                    skip_after_dl,
-                )
-                continue
-
-            if ai_audits_used > 0 and AI_PACE_SECONDS > 0:
-                time.sleep(AI_PACE_SECONDS)
-
-            audit = audit_deal_with_ai(watch, item, photos_bytes)
-            ai_audits_used += 1
-            watch_audits += 1
-
-            disc = calculate_discount_pct(price, ref)
-            n_fotos = int(audit.get("photos_analyzed") or 0)
-            n_fotos_total = int(audit.get("photos_total") or found_photos_count or n_fotos)
-            foto_str = f" · {n_fotos}/{n_fotos_total} foto" if n_fotos_total == 1 else f" · {n_fotos}/{n_fotos_total} fotos"
-            meas_bits = []
-            if audit.get("chest_cm") is not None:
-                meas_bits.append(f"P:{audit['chest_cm']:g}")
-            if audit.get("length_cm") is not None:
-                meas_bits.append(f"C:{audit['length_cm']:g}")
-            shoulder_log = audit.get("shoulder_cm") if audit.get("shoulder_cm") is not None else audit.get("shoulders_cm")
-            if shoulder_log is not None:
-                meas_bits.append(f"O:{shoulder_log:g}")
-            if audit.get("outseam_cm") is not None:
-                meas_bits.append(f"Ext:{audit['outseam_cm']:g}")
-            if audit.get("waist_flat_cm") is not None:
-                meas_bits.append(f"Cint:{audit['waist_flat_cm']:g}")
-            meas_str = f" [{' '.join(meas_bits)} cm]" if meas_bits else ""
-            gate_reasons = audit.get("audit_gate_reasons") or []
-            cap_reasons = audit.get("score_cap_reasons") or []
-            if audit.get("audit_gate_triggered"):
-                gate_tag = f" [GATE: {'; '.join(gate_reasons)}]"
-            elif cap_reasons:
-                gate_tag = f" [CAP<=7: {', '.join(cap_reasons)}]"
-            else:
-                gate_tag = ""
+        prev_size = (item.get("size") or "").strip()
+        item = enrich_item_details(item)
+        if not _is_valid_size_value(item.get("size") or "") and _is_valid_size_value(prev_size):
+            item["size"] = prev_size
+        has_valid_size = _is_valid_size_value(item.get("size") or "")
+        ok_post, reason_post = passes_deterministic_filters(
+            watch, item, strict_metadata=has_valid_size
+        )
+        if not ok_post:
             log.info(
-                "  [IA %s%s%s] #%s %r (%.2f € | -%.0f%%) -> approved=%s score=%d%s%s | %s",
-                audit["source"],
-                "+visão" if audit["used_vision"] else "",
-                foto_str if n_fotos > 0 else "",
+                "  [SKIP pós-detalhe] #%s (%s): %s",
                 vid,
-                item["title"][:40],
-                price,
-                disc * 100,
-                audit["approved"],
-                audit["score"],
-                meas_str,
-                gate_tag,
-                audit["verdict"],
+                item["title"][:35],
+                reason_post,
             )
+            return False
 
-            if audit["approved"] and audit["score"] >= MIN_AI_SCORE:
-                approved_pool.append(
-                    {
-                        "watch": watch,
-                        "item": item,
-                        "audit": audit,
-                        "photo_bytes": photos_bytes[0] if photos_bytes else None,
-                        "photo_cache": photo_cache,
-                        "discount_pct": disc,
-                    }
-                )
+        item_brand_for_skip = str(item.get("brand") or watch.get("name") or "")
+        item_desc_for_skip = str(item.get("description") or "")
+        item_size_for_skip = str(item.get("size") or "")
+        item_door_price = calculate_landed_cost(price)
+        found_photos_count = int(item.get("total_photos_found") or len(item.get("photo_urls") or []))
+        skip_pre_ai = should_skip_before_ai(
+            title=item.get("title") or "",
+            brand=item_brand_for_skip,
+            photo_count=found_photos_count,
+            description=item_desc_for_skip,
+            size=item_size_for_skip,
+            door_price=item_door_price,
+        )
+        if skip_pre_ai:
+            log.info(
+                "  [SKIP pré-IA] #%s (%s): %s",
+                vid,
+                item["title"][:35],
+                skip_pre_ai,
+            )
+            return False
+
+        photo_cache: dict[str, bytes] = {}
+        photos_bytes = download_item_photos(item, cache_by_url=photo_cache)
+        skip_after_dl = should_skip_before_ai(
+            title=item.get("title") or "",
+            brand=item_brand_for_skip,
+            photo_count=len(photos_bytes),
+            description=item_desc_for_skip,
+            size=item_size_for_skip,
+            door_price=item_door_price,
+        )
+        if skip_after_dl:
+            log.info(
+                "  [SKIP pré-IA] #%s (%s): %s",
+                vid,
+                item["title"][:35],
+                skip_after_dl,
+            )
+            return False
+
+        if ai_audits_used > 0 and AI_PACE_SECONDS > 0:
+            time.sleep(AI_PACE_SECONDS)
+
+        audit = audit_deal_with_ai(watch, item, photos_bytes)
+        ai_audits_used += 1
+
+        disc = calculate_discount_pct(price, ref)
+        n_fotos = int(audit.get("photos_analyzed") or 0)
+        n_fotos_total = int(audit.get("photos_total") or found_photos_count or n_fotos)
+        foto_str = f" · {n_fotos}/{n_fotos_total} foto" if n_fotos_total == 1 else f" · {n_fotos}/{n_fotos_total} fotos"
+        meas_bits = []
+        if audit.get("chest_cm") is not None:
+            meas_bits.append(f"P:{audit['chest_cm']:g}")
+        if audit.get("length_cm") is not None:
+            meas_bits.append(f"C:{audit['length_cm']:g}")
+        shoulder_log = audit.get("shoulder_cm") if audit.get("shoulder_cm") is not None else audit.get("shoulders_cm")
+        if shoulder_log is not None:
+            meas_bits.append(f"O:{shoulder_log:g}")
+        if audit.get("outseam_cm") is not None:
+            meas_bits.append(f"Ext:{audit['outseam_cm']:g}")
+        if audit.get("waist_flat_cm") is not None:
+            meas_bits.append(f"Cint:{audit['waist_flat_cm']:g}")
+        if audit.get("thigh_flat_cm") is not None:
+            meas_bits.append(f"Coxa:{audit['thigh_flat_cm']:g}")
+        meas_str = f" [{' '.join(meas_bits)} cm]" if meas_bits else ""
+        gate_reasons = audit.get("audit_gate_reasons") or []
+        cap_reasons = audit.get("score_cap_reasons") or []
+        if audit.get("audit_gate_triggered"):
+            gate_tag = f" [GATE: {'; '.join(gate_reasons)}]"
+        elif cap_reasons:
+            gate_tag = f" [CAP<=7: {', '.join(cap_reasons)}]"
+        else:
+            gate_tag = ""
+        log.info(
+            "  [IA %s%s%s] [%s] #%s %r (%.2f € | -%.0f%%) -> approved=%s score=%d%s%s | %s",
+            audit["source"],
+            "+visão" if audit["used_vision"] else "",
+            foto_str if n_fotos > 0 else "",
+            watch.get("id") or watch.get("name", "")[:18],
+            vid,
+            item["title"][:40],
+            price,
+            disc * 100,
+            audit["approved"],
+            audit["score"],
+            meas_str,
+            gate_tag,
+            audit["verdict"],
+        )
+
+        if audit["approved"] and audit["score"] >= MIN_AI_SCORE:
+            approved_pool.append(
+                {
+                    "watch": watch,
+                    "item": item,
+                    "audit": audit,
+                    "photo_bytes": photos_bytes[0] if photos_bytes else None,
+                    "photo_cache": photo_cache,
+                    "discount_pct": disc,
+                }
+            )
+        return True
+
+    if watch_queues:
+        drain_round_robin_audit_queues(
+            watch_queues,
+            _evaluate_candidate,
+            max_per_watch=MAX_AI_AUDITS_PER_WATCH,
+            max_global=MAX_AI_AUDITS_PER_RUN,
+        )
 
     if watches_processed > 0:
         set_watch_cursor(seen, start_cursor + watches_processed, total_w)
