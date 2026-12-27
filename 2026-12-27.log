@@ -17,3 +17,34 @@
 00:01:32 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 00:01:32 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 00:01:33 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): HaoVrisn Brinquedo Montessori de madeira para empilhar e classificar (1 unidade) — Rejeitado por falta de fontes independentes fiáveis para validar o preço de mercado do modelo específico; as evidências apresentadas referem-se a outras marcas (Janod) ou agregadores genéricos, impossibilitando a verificação do desconto real.
+
+===== RUN 2026-12-27 00:05:35 WET (#52029056228) =====
+00:05:35 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:05:36 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291579 (ASIN=B0B9Q2N52L, modelo=gemini-3.1-flash-lite)...
+00:05:38 | INFO | Pesquisa web [tinysearch] 'Masters of the Universe MOTU Origins He-Man Figura de ação preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [3 hoje, 11101 mês]
+00:05:41 | INFO | Justificação reconciliada em Python (desconto no texto (35%) difere do cabeçalho (55%)): Mattel Masters of the Universe Origins Snake Armor He-Man,…
+00:05:41 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (10.16 EUR vs mediana 22.35 EUR, -55%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:05:41 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291580 (ASIN=B0GLDN1WJM, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:05:44 | INFO | Pesquisa web [tinysearch] 'Fajiabao Banco de martelar Montessori 4 em 1 em madeira preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [4 hoje, 11102 mês]
+00:05:44 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:05:45 | INFO | Pesquisa web [exa] 'Fajiabao Banco de martelar Montessori 4 em 1 em madeira preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [1/45 hoje, 810 mês]
+00:05:52 | INFO | Pesquisa web [ddgs] 'Fajiabao Banco de martelar Montessori 4 em 1 em madeira preço Portugal Espanha' -> 3 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [1 hoje, 1663 mês]
+00:05:55 | WARNING | Erro na pesquisa ddgs (Fajiabao Banco de martelar Montessori preço): No results found.
+00:05:56 | INFO | Pesquisa Google Shopping [serpapi] 'Fajiabao Banco de martelar Montessori 4 em 1 em madeira' -> 5 loja(s) (4 independentes, 1/8 hoje, 129 mês)
+00:06:03 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Fajiabao Banco de martelar Montessori 4 em 1 em madeira — O preço promocional de 20,27€ não constitui um mínimo histórico real, uma vez que existem retalhistas como a BebéCenter a comercializar o produto por 17,80€. O desconto face à mediana de mercado é insuficiente para classificar a oferta como imperdível. [Bloqueado Python: mediana real 21.15 EUR -> -4%]
+00:06:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291581 (ASIN=B08H97WTBL, modelo=gemini-3.1-flash-lite)...
+00:06:05 | INFO | Pesquisa web [tinysearch] 'PlayStation Estação de carregamento DualSense Carregador para comandos sem fios preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [5 hoje, 11103 mês]
+00:06:12 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Sony PlayStation 5 DualSense Charging Station (1 unidade) — Embora o preço seja competitivo face ao mercado nacional, o desconto real de 20% não atinge o limiar de 35% necessário para ser classificado como imperdível.
+00:06:12 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:06:12 | INFO | [PortugalGeek] Sem novas publicações.
+00:06:13 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:06:13 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:06:13 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:06:13 | INFO | [Chollometro] Sem novas publicações.
+00:06:17 | INFO | Pesquisa reviews [tinysearch] 'Mattel Masters of the Universe Origins Snake Armor review pros cons problemas' -> 10 resultado(s) [6 hoje, 11104 mês]
+00:06:17 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:06:17 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:06:17 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:06:17 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:06:17 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+00:06:18 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Mattel Masters of the Universe Origins Snake Armor He-Man, 1 unidade — Rejeitado por falta de fontes independentes suficientes para a variante específica (Snake Armor) e desconto real de 31% (inferior ao limiar de 35%) face ao preço de mercado validado (14,76€).
