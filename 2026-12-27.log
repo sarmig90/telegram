@@ -4907,3 +4907,14 @@
 20:47:11 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
 20:47:11 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 20:47:12 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): BenQ MOBIUZ EX271, 27 polegadas, Full HD, 180Hz, 1 unidade — Sem fontes externas válidas, o preço habitual não pode ser verificado; o desconto aparente de 45% baseia‑se apenas na Amazon, que está excluída por regra. [Bloqueado Python: relação qualidade/preço baixa — Monitor de entrada com resolução Full HD; boa taxa de refrescamento mas limitado para 27" face a concorrentes QHD.]
+
+===== RUN 2026-12-27 20:50:51 WET (#52169602267) =====
+20:50:51 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:50:52 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0C94XL5T7): bilbiamtengarsada/291755
+20:50:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291756 (ASIN=B0FH4MZ5G9, modelo=gemini-3.1-flash-lite)...
+20:50:55 | INFO | Pesquisa web [tinysearch] 'Jack Jones Casaco para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [451 hoje, 11549 mês]
+20:51:41 | WARNING | Modelo gemini-3.1-flash-lite indisponível (504 após 44.9s) na Etapa 1 — failover imediato no pool.
+20:52:25 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 44.5s) na Etapa 1 — failover imediato no pool.
+20:52:26 | WARNING | API Gemini indisponível (503 em 0.8s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+20:52:34 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.5s) na Etapa 1 — failover imediato no pool.
+20:52:34 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
