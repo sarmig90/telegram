@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "portugalgeek/306713",
     "portugalgeek/306714",
     "portugalgeek/306715",
     "descontosAinanas/184117",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185057",
     "bilbiamtengarsada/291663",
     "descontosAinanas/185058",
-    "descontosAinanas/185059"
+    "descontosAinanas/185059",
+    "bilbiamtengarsada/291664"
   ],
   "alerted_items": {
     "asin:B07J9Y8XST": {
@@ -2318,10 +2318,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0G36L96J8": {
-      "ts": 1798286145,
-      "price": 88.94
-    },
     "asin:B0FR2TF2BP": {
       "ts": 1798286477,
       "price": 305.96
@@ -3568,26 +3564,13 @@
     "asin:B09169GVQW": {
       "ts": 1798372678,
       "price": 14.56
+    },
+    "asin:B0HFHLQG5V": {
+      "ts": 1798372706,
+      "price": 19.3
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "north",
-        "face",
-        "base",
-        "camp",
-        "saco",
-        "ginasio",
-        "31"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 88.94,
-      "ts": 1798286145.1678727,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291467"
-    },
     {
       "tokens": [
         "samsung",
@@ -9466,6 +9449,24 @@
       "ts": 1798372678.0794039,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185058"
+    },
+    {
+      "tokens": [
+        "maxgroom",
+        "maquina",
+        "barbear",
+        "eletrica",
+        "laminas",
+        "homem",
+        "cabecas",
+        "flutuantes"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 19.3,
+      "ts": 1798372706.856086,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291664"
     }
   ],
   "pending_verify": {},
@@ -9513,7 +9514,8 @@
       1798368860.6675763,
       1798369471.1327722,
       1798370089.5623875,
-      1798372589.7690609
+      1798372589.7690609,
+      1798372843.5487862
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -11127,7 +11129,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 214
+      "2026-12-27": 216
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11197,20 +11199,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FTP1N3H4": [
-      {
-        "ts": 1797945981,
-        "p": 26.96,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0HCT2R9PV": [
-      {
-        "ts": 1797946297,
-        "p": 21.42,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0G4CNSZ35": [
       {
         "ts": 1797946310,
@@ -22090,24 +22078,18 @@
         "p": 14.56,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0HFHLQG5V": [
+      {
+        "ts": 1798372706,
+        "p": 19.3,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798370161,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291647",
-      "produto": "Oral-B Pro-Clean Pulsar Escovas de dentes elétricas a pilhas, Pack 2 unidades",
-      "promo": 8.12,
-      "market": 12.18,
-      "disc": 33,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 8,12 € para o pack de 2 unidades fica abaixo da média visualizada, mas existem alternativas unitárias mais baratas no mercado nacional (…",
-      "url": "https://www.amazon.es/dp/B0FZWYY949"
-    },
     {
       "ts": 1798370392,
       "channel": "Descontos AINANAS",
@@ -22289,6 +22271,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um desconto de 38% face ao preço anterior na Amazon, mas a evidência de pesquisa web não contém pelo menos dois retalhistas independentes pa…",
       "url": "https://www.amazon.es/dp/B09169GVQW"
+    },
+    {
+      "ts": 1798372844,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291664",
+      "produto": "MAXGROOM Máquina de barbear elétrica de lâminas com 3 cabeças flutuantes",
+      "promo": 19.3,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes: a evidência contém apenas preços de outras marcas (Braun, Skull Shaver) ou produtos MAXGROOM diferentes (aparador…",
+      "url": "https://www.amazon.es/dp/B0HFHLQG5V"
     }
   ],
   "stage1_usage": {
@@ -22413,7 +22408,8 @@
       1798372259.810412,
       1798372554.1531553,
       1798372665.5280297,
-      1798372678.0793502
+      1798372678.0793502,
+      1798372706.8560467
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22498,8 +22494,8 @@
         "super_published": 26
       },
       "2026-12-27": {
-        "seen": 86,
-        "evaluated": 78,
+        "seen": 87,
+        "evaluated": 79,
         "published": 26,
         "super_published": 16
       }
@@ -22940,35 +22936,35 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 59,
-      "e2_audited": 59,
+      "e1_candidates": 60,
+      "e2_audited": 60,
       "e2_approved": 32,
-      "e2_rejected": 27,
-      "e2_batches": 32,
+      "e2_rejected": 28,
+      "e2_batches": 33,
       "e2_batches_vision": 14,
       "rej_low_disc": 44,
-      "rej_no_sources": 52,
+      "rej_no_sources": 53,
       "rej_low_qual": 2,
       "rej_dup": 31,
       "rej_local": 12,
       "amz_eu_checked": 16,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 12
+          "err": 13
         },
         "gemini-helium": {
-          "5xx": 19,
+          "5xx": 20,
           "to": 3
         },
         "gemini-4-hydrogen": {
-          "5xx": 17,
+          "5xx": 18,
           "to": 1
         },
         "gemini-3.8-flash": {
-          "5xx": 18
+          "5xx": 19
         },
         "gemini-3.6-flash": {
-          "5xx": 9,
+          "5xx": 10,
           "to": 2
         },
         "groq:qwen/qwen3.8-27b": {
