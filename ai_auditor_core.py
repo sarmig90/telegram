@@ -18,7 +18,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-import requests
+try:
+    import requests
+except ImportError:  # pragma: no cover
+    requests = None  # type: ignore[assignment]
 
 try:
     from PIL import Image
@@ -325,6 +328,8 @@ class MultiProviderAIClient:
         thinking_level: str | None = None,
         max_photos: int = 10,
     ) -> tuple[str, int]:
+        if requests is None:
+            raise RuntimeError("Biblioteca requests não instalada.")
         selected = _pick_head_tail(photos_bytes, max_photos)
         parts: list[dict[str, Any]] = [{"text": user_prompt}]
         for pb in selected:
@@ -406,6 +411,8 @@ class MultiProviderAIClient:
         temperature: float = 0.15,
         max_photos: int = 5,
     ) -> tuple[str, int]:
+        if requests is None:
+            raise RuntimeError("Biblioteca requests não instalada.")
         endpoints = {
             "groq": ("https://api.groq.com/openai/v1/chat/completions", 55),
             "openrouter": ("https://openrouter.ai/api/v1/chat/completions", int(self.config.get("openrouter_timeout_seconds") or 95)),
@@ -774,6 +781,138 @@ def build_vinted_system_prompt(
     return "\n\n".join(blocks)
 
 
+
+_DEAL_CATEGORY_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    (
+        "consumables",
+        (
+            "fralda", "fraldas", "panal", "panales", "toalhita", "toallita", "dodot", "pampers",
+            "detergente", "amaciador", "suavizante", "lixivia", "pastilha", "pastillas", "capsula",
+            "capsulas", "nespresso", "dolce gusto", "delta q", "cafe", "azeite", "aceite", "proteina",
+            "whey", "creatina", "colagenio", "suplemento", "vitamina", "magnesio", "omega", "shampoo",
+            "champo", "gel de banho", "desodorizante", "creme", "protetor solar", "pasta de dentes",
+            "lamina", "laminas", "gillette", "papel higienico", "racao", "pienso", "pilhas",
+            "fairy", "ariel", "persil", "skip", "finish", "somat", "vanish", "oral-b recarga",
+        ),
+    ),
+    (
+        "watches_fashion",
+        (
+            "relogio", "reloj", "watch", "seiko", "casio", "g-shock", "citizen", "tissot", "orient",
+            "garmin", "smartwatch", "perfume", "eau de parfum", "eau de toilette", "edp", "edt",
+            "parfum", "colonia", "tenis", "sapatilha", "zapatilla", "sapato", "bota", "casaco",
+            "camisa", "camisola", "polo", "calcas", "jeans", "nike", "adidas", "asics", "new balance",
+            "puma", "skechers", "levis", "tommy hilfiger", "ralph lauren", "lacoste", "gant",
+            "boss", "armani", "michael kors", "fossil", "diesel", "guess", "mala", "mochila", "samsonite",
+        ),
+    ),
+    (
+        "home_tools",
+        (
+            "robot aspirador", "aspirador", "roborock", "dreame", "roomba", "ecovacs", "dyson",
+            "air fryer", "fritadeira", "freidora", "cosori", "ninja", "maquina de cafe", "cafeteira",
+            "delonghi", "krups", "philips", "braun", "rowenta", "tefal", "karcher", "lavadora",
+            "maquina de lavar", "frigorifico", "micro-ondas", "forno", "desumidificador", "aquecedor",
+            "berbequim", "aparafusadora", "taladro", "makita", "bosch", "dewalt", "einhell", "parkside",
+            "ferramenta", "herramienta", "colchao", "almofada", "panela", "frigideira", "lego",
+        ),
+    ),
+    (
+        "electronics",
+        (
+            "portatil", "laptop", "macbook", "notebook", "monitor", "ssd", "nvme", "ram", "ddr5",
+            "ddr4", "placa grafica", "rtx", "rx ", "processador", "ryzen", "intel core", "teclado",
+            "rato", "mouse", "auscultadores", "auriculares", "headphones", "earbuds", "airpods",
+            "sony wh-", "sony wf-", "bose", "sennheiser", "jbl", "colunas", "soundbar", "televisao",
+            "smart tv", "oled", "qled", "smartphone", "telemovel", "iphone", "galaxy", "pixel",
+            "xiaomi", "poco", "redmi", "tablet", "ipad", "kindle", "kobo", "playstation", "ps5",
+            "xbox", "nintendo", "switch", "steam deck", "router", "mesh", "wifi", "powerbank",
+            "carregador gan", "ugreen", "anker", "logitech", "razer", "corsair", "gopro", "camara",
+        ),
+    ),
+)
+
+_DEAL_CATEGORY_RULES_STAGE1: dict[str, str] = {
+    "consumables": (
+        "REGRAS MODULARES DA CATEGORIA (CONSUMÍVEIS / SUPERMERCADO / BEBÉ): "
+        "normaliza obrigatoriamente o preço por unidade/cápsula/fralda/litro/kg/lavagem; "
+        "nunca compares um pack múltiplo ou formato familiar com uma unidade isolada; "
+        "em 'Subscreva e Poupe' / 'Leve 2', usa o total real da compra obrigatória e compara com formatos normais em PT."
+    ),
+    "electronics": (
+        "REGRAS MODULARES DA CATEGORIA (ELETRÓNICA / INFORMÁTICA / GAMING): "
+        "confirma SKU/modelo exato, geração/ano, capacidade (RAM/SSD/GB/polegadas) e variante (Wi-Fi vs LTE, OLED vs LCD); "
+        "em portáteis e teclados da Amazon.es, alerta em `condicoes` se o layout for espanhol (ES) e nunca compares com versões de gama/memória superior."
+    ),
+    "watches_fashion": (
+        "REGRAS MODULARES DA CATEGORIA (RELÓGIOS / PERFUMES / MODA): "
+        "em perfumes confirma concentração exata (EDP vs EDT vs Parfum) e volume (50/100/200 ml); "
+        "em relógios distingue marcas relojoeiras técnicas (Seiko, Citizen, Casio, Orient, Tissot) de fashion watches licenciados com PVP inflacionado; "
+        "em vestuário/calçado indica em `condicoes` se o desconto só se aplica a tamanhos/cores específicos."
+    ),
+    "home_tools": (
+        "REGRAS MODULARES DA CATEGORIA (CASA / ELETRODOMÉSTICOS / FERRAMENTAS): "
+        "confirma acessórios críticos incluídos — em ferramentas distingue 'só corpo / bare tool' de kit com bateria e carregador; "
+        "em robots aspiradores confirma se inclui base de auto-esvaziamento/lavagem; "
+        "em pequenos eletrodomésticos valida capacidade exata (litros/watts/bar) na referência de mercado."
+    ),
+    "general": (
+        "REGRAS MODULARES DA CATEGORIA (GERAL): "
+        "confirma referência exata, variante, acessórios incluídos e quantidade total na mesma base entre o preço promocional e os retalhistas externos."
+    ),
+}
+
+_DEAL_CATEGORY_RULES_STAGE2: dict[str, str] = {
+    "consumables": (
+        "CHECKLIST FASE 2 (CONSUMÍVEIS): tenta refutar a normalização — verifica se o nº de unidades/doses/ml "
+        "do post é realmente igual ao dos retalhistas citados e se o preço unitário é genuinamente abaixo de campanhas habituais em supermercados PT."
+    ),
+    "electronics": (
+        "CHECKLIST FASE 2 (ELETRÓNICA): tenta refutar o modelo — verifica se a referência das lojas externas não é uma geração mais recente, "
+        "mais armazenamento/RAM ou versão Pro/Max; penaliza hardware obsoleto em `valor_compra` e assinala teclado ES em `condicoes`."
+    ),
+    "watches_fashion": (
+        "CHECKLIST FASE 2 (RELÓGIOS / PERFUMES / MODA): tenta refutar o valor — verifica EDP vs EDT e ml exatos; "
+        "marca `valor_compra = 'baixo'` em fashion watches sobrevalorizados mesmo com grande desconto sobre PVPR."
+    ),
+    "home_tools": (
+        "CHECKLIST FASE 2 (CASA / FERRAMENTAS): tenta refutar o bundle — rejeita se o preço promocional for 'só corpo / sem bateria' "
+        "ou versão sem base comparada contra kit completo nos retalhistas."
+    ),
+    "general": (
+        "CHECKLIST FASE 2 (GERAL): tenta refutar equivalência de modelo/variante/quantidade e verifica se o PVPR não está artificialmente inflacionado."
+    ),
+}
+
+
+def detect_deal_category(text: str) -> str:
+    """Classifica uma publicação/produto de desconto numa categoria modular."""
+    raw_low = (text or "").lower()
+    for acc_from, acc_to in (
+        ("á", "a"), ("à", "a"), ("â", "a"), ("ã", "a"),
+        ("é", "e"), ("ê", "e"), ("í", "i"),
+        ("ó", "o"), ("ô", "o"), ("õ", "o"),
+        ("ú", "u"), ("ç", "c"), ("ñ", "n"),
+    ):
+        raw_low = raw_low.replace(acc_from, acc_to)
+
+    scores: dict[str, int] = {}
+    for cat, kws in _DEAL_CATEGORY_KEYWORDS:
+        hits = sum(1 for kw in kws if kw in raw_low)
+        if hits > 0:
+            scores[cat] = hits
+    if not scores:
+        return "general"
+    return max(scores.items(), key=lambda kv: kv[1])[0]
+
+
+def build_deal_category_rules(category: str, stage: int = 1) -> str:
+    """Devolve o bloco modular de regras para a categoria e fase (1 ou 2) do Monitor de Descontos."""
+    cat = category if category in _DEAL_CATEGORY_RULES_STAGE1 else "general"
+    if stage >= 2:
+        return _DEAL_CATEGORY_RULES_STAGE2[cat]
+    return _DEAL_CATEGORY_RULES_STAGE1[cat]
+
 def build_deal_monitor_system_prompt(
     channel_name: str = "",
     category_hint: str = "",
@@ -843,7 +982,11 @@ FP_REASON_LABELS: dict[str, str] = {
     "old": "Coleção antiga",
     "fade": "Desgaste/defeito",
     "fit": "Corte/tamanho",
-    "price": "Preço/valor",
+    "price": "Preço/PVP falso",
+    "model": "Modelo/variante errado",
+    "qual": "Qualidade baixa",
+    "cond": "Condições/portes",
+    "stock": "Esgotado/expirado",
 }
 
 
