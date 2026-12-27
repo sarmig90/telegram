@@ -798,6 +798,88 @@ def invoke_ai_json(
     return None, "fallback"
 
 
+_BUNDLE_TITLE_KEYWORD_RE = re.compile(
+    r"\b(?:lotes?|packs?|kits?|bundles?|lot)\b|\bconjunto\s+de\s+\d+\b",
+    re.IGNORECASE,
+)
+_BUNDLE_MULTI_ITEM_RE = re.compile(
+    r"\b(?:[2-9]|[1-9]\d)\s*(?:artigos|pares|blazers|camisas|camisolas|cal[çc]as|"
+    r"polos|t[\s-]?shirts|tshirts|sweats|sweatshirts|casacos|sapatos|botas|botins|"
+    r"sapatilhas|vestidos|saias|cal[çc][õo]es|malhas|tops|blusas)\b",
+    re.IGNORECASE,
+)
+_BUNDLE_PIECES_RE = re.compile(r"\b(?:[2-9]|[1-9]\d)\s*pe[çc]as\b", re.IGNORECASE)
+_SINGLE_SET_EXEMPT_RE = re.compile(
+    r"\b(?:fato|terno|pijama|pyjama|biqu[íi]ni|bikini|fato\s+de\s+treino|tracksuit)\b",
+    re.IGNORECASE,
+)
+_BUNDLE_DESC_RE = re.compile(
+    r"\blote\s+(?:de|composto|com)\b|"
+    r"\b(?:pack|kit|bundle)\s+(?:de|com)\s+\d+\b|"
+    r"\bcomposto\s+por\s*:\s*(?:\r?\n)?\s*[-•*]|"
+    r"\binclui\s+(?:[2-9]|[1-9]\d)\s*(?:pe[çc]as|artigos|pares)\b",
+    re.IGNORECASE,
+)
+
+
+def _pl(n: int, singular: str, plural: str) -> str:
+    return f"{n} {singular if n == 1 else plural}"
+
+
+def is_bundle_item(item: dict[str, Any]) -> bool:
+    """Deteta se um anúncio já representa um lote/pack de múltiplos artigos."""
+    if item.get("is_bundle") is True:
+        return True
+    title = str(item.get("title") or "").strip()
+    desc = str(item.get("description") or "").strip()
+
+    if _BUNDLE_TITLE_KEYWORD_RE.search(title):
+        return True
+    if _BUNDLE_MULTI_ITEM_RE.search(title):
+        return True
+    if _BUNDLE_PIECES_RE.search(title) and not _SINGLE_SET_EXEMPT_RE.search(title):
+        return True
+    if desc and _BUNDLE_DESC_RE.search(desc):
+        return True
+    return False
+
+
+def _validate_seo_title(candidate: str, item: dict[str, Any], bundle_flag: bool) -> str:
+    """Valida o título SEO devolvido pela IA para evitar perda de contexto em lotes."""
+    clean = re.sub(r"\s+", " ", (candidate or "").strip())
+    if not clean:
+        return ""
+    if len(clean) > 65:
+        cut = clean[:65].rsplit(" ", 1)[0].strip()
+        clean = cut if len(cut) >= 25 else clean[:65].strip()
+
+    if bundle_flag:
+        if not _BUNDLE_TITLE_KEYWORD_RE.search(clean) and not _BUNDLE_MULTI_ITEM_RE.search(clean):
+            log.info(
+                "Título SEO rejeitado para lote #%s (%r): perdeu indicador de lote.",
+                item.get("internal_id"),
+                clean,
+            )
+            return ""
+        # Evita injeção de cor única da ficha Vinted (ex.: "Vermelho") num lote multicor
+        raw_color = str(item.get("color") or "").strip().lower()
+        orig_text = f"{item.get('title') or ''} {item.get('description') or ''}".lower()
+        if raw_color and not any(k in raw_color for k in ("multi", "várias", "varias")):
+            color_tokens = [t for t in re.findall(r"[a-zà-ÿ]+", raw_color) if len(t) >= 4]
+            if color_tokens:
+                stem = color_tokens[0][: max(4, len(color_tokens[0]) - 1)]
+                if stem not in orig_text and re.search(rf"\b{re.escape(stem)}[a-zà-ÿ]*\b", clean.lower()):
+                    log.info(
+                        "Título SEO rejeitado para lote #%s (%r): forçou cor única (%r) ausente do anúncio.",
+                        item.get("internal_id"),
+                        clean,
+                        raw_color,
+                    )
+                    return ""
+
+    return clean
+
+
 # =============================================================================
 # 4. AUDITORIA VISUAL + LEITURA DE ETIQUETAS (VISÃO IA)
 # =============================================================================
@@ -816,15 +898,23 @@ def audit_item_vision(item: dict[str, Any]) -> bool:
     if not imgs:
         return False
 
+    bundle_hint = ""
+    if is_bundle_item(item):
+        bundle_hint = (
+            "NOTA: Este anúncio já é um LOTE com múltiplas peças/modelos. Se as fotos mostrarem cores diferentes, "
+            'devolve "Multicolor" em detected_color (NUNCA apenas a cor da primeira foto) e uma categoria geral em detected_category.\n'
+        )
+
     prompt = (
         "Analisa estas fotos (Foto 1 = capa atual; Foto 2 = segunda foto, se existir) de um artigo à venda na Vinted.\n"
         f"Título atual: {item.get('title')!r}\n"
-        f"Dados já conhecidos: marca={item.get('brand')!r}, tamanho={item.get('size')!r}, cor={item.get('color')!r}\n\n"
+        f"Dados já conhecidos: marca={item.get('brand')!r}, tamanho={item.get('size')!r}, cor={item.get('color')!r}\n"
+        f"{bundle_hint}\n"
         "Devolve APENAS JSON válido:\n"
         "{\n"
         '  "detected_brand": "marca lida na etiqueta/logótipo ou string vazia se não for clara",\n'
         '  "detected_size": "tamanho lido na etiqueta ou string vazia",\n'
-        '  "detected_color": "cor principal em português (ex.: Rosa velho, Azul marinho) ou vazio",\n'
+        '  "detected_color": "cor principal em português (ex.: Rosa velho, Azul marinho, Multicolor) ou vazio",\n'
         '  "detected_category": "tipo de peça específico em português (ex.: Blazer estruturado, Sapatilhas) ou vazio",\n'
         '  "cover_quality": "good ou improve",\n'
         '  "cover_tip": "se improve, 1 conselho concreto e curto (máx. 14 palavras, ex.: retirar tomada do fundo / usar luz natural); se good, vazio",\n'
@@ -1201,11 +1291,15 @@ def benchmark_stagnant_items(state: dict[str, Any]) -> list[dict[str, Any]]:
 def ai_plan_bundles(state: dict[str, Any], force_all_active: bool = False) -> list[dict[str, Any]]:
     now = now_utc()
     candidates: list[dict[str, Any]] = []
+    skipped_existing_bundles = 0
 
     for internal_id, item in state["items"].items():
         if item["status"] not in ("ACTIVE", "BUNDLE"):
             continue
         if item["status"] == "ACTIVE" and item.get("min_price") is None:
+            continue
+        if is_bundle_item(item):
+            skipped_existing_bundles += 1
             continue
 
         listed_dt = parse_iso(item.get("listed_at")) or now
@@ -1243,6 +1337,12 @@ def ai_plan_bundles(state: dict[str, Any], force_all_active: bool = False) -> li
             }
         )
 
+    if skipped_existing_bundles:
+        log.info(
+            "Excluído(s) %d artigo(s) que já são lotes da avaliação de novos lotes.",
+            skipped_existing_bundles,
+        )
+
     if len(candidates) < 2:
         log.info("Menos de 2 artigos elegíveis para avaliação de lotes (%d).", len(candidates))
         return []
@@ -1251,6 +1351,7 @@ def ai_plan_bundles(state: dict[str, Any], force_all_active: bool = False) -> li
         "És um gestor de vendas na Vinted Portugal. Analisa estes artigos parados ou de baixo valor e decide "
         "EXATAMENTE quais artigos devem sair de venda individual e ser agrupados em cada lote (2 a 5 peças por lote).\n\n"
         "REGRAS RÍGIDAS:\n"
+        "0. NUNCA agrupes anúncios que já sejam lotes, packs, kits ou conjuntos de várias peças — apenas artigos individuais.\n"
         "1. Só cria um lote quando as peças forem REALMENTE compatíveis para o mesmo comprador "
         "(ex.: mesmo género/utilizador — mulher, homem, criança/bebé — e tamanhos compatíveis ou mesma categoria/estação).\n"
         "2. NUNCA mistures peças incompatíveis (ex.: roupa de bebé com roupa de adulto, ou tamanho XS com XL) só para fazer número.\n"
@@ -1287,7 +1388,12 @@ def ai_plan_bundles(state: dict[str, Any], force_all_active: bool = False) -> li
         clean_ids = []
         for x in raw_ids:
             sid = str(x).lstrip("#").strip()
-            if sid in eligible_ids and sid not in used_ids and sid not in clean_ids:
+            if (
+                sid in eligible_ids
+                and sid not in used_ids
+                and sid not in clean_ids
+                and not is_bundle_item(items_map[sid])
+            ):
                 clean_ids.append(sid)
         clean_ids = clean_ids[:5]
         if len(clean_ids) < 2:
@@ -1333,53 +1439,79 @@ def ai_plan_bundles(state: dict[str, Any], force_all_active: bool = False) -> li
 
 
 def ai_draft_relist_copy(item: dict[str, Any], title_only: bool = False) -> dict[str, str]:
+    bundle_flag = is_bundle_item(item)
     info = {
         "title": item.get("title") or "",
+        "description": (item.get("description") or "").strip()[:500],
+        "is_bundle": bundle_flag,
         "brand": item.get("brand") or "",
         "size": item.get("size") or "",
         "condition": item.get("condition") or "",
-        "color": item.get("color") or "",
+        "color": "" if (bundle_flag and "multi" not in (item.get("color") or "").lower()) else (item.get("color") or ""),
         "category": item.get("category") or "",
         "price_eur": item.get("current_price"),
     }
+
+    if bundle_flag:
+        title_rules = (
+            "- ATENÇÃO: Este anúncio é um LOTE com várias peças/modelos/cores/marcas. Os campos `brand`, `color` e `category` "
+            "da Vinted só guardam 1 valor e podem estar incompletos — dá prioridade absoluta ao `title` atual e à `description`.\n"
+            "- Título SEO para lote: formato `Lote + Categoria geral + Género (se aplicável) + Tamanho + Marcas reais` "
+            "(ex.: `Lote Calçado Mulher 40 Zara Stradivarius`), sem emojis, máx. 65 caracteres.\n"
+            "- NUNCA removas a palavra `Lote` (ou `Pack`/`Kit`), NUNCA descartes marcas secundárias do título/descrição e "
+            "NUNCA forces uma cor única (ex.: `Vermelho`) quando o lote tem peças de cores diferentes.\n"
+            "- Se o título atual já estiver claro e completo para pesquisa, podes devolvê-lo igual ou com pequenos ajustes de concisão."
+        )
+    else:
+        title_rules = (
+            "- Título SEO: formato limpo `Marca + Tipo + Detalhe + Cor + Tamanho` (sem emojis, máx. 65 caracteres), "
+            "usando apenas os dados conhecidos e preservando detalhes relevantes do título atual.\n"
+            "- Respeita rigorosamente a concordância de género e número em português de Portugal "
+            "(ex.: `Sapatos Vermelhos`, `Calças Pretas`, `Botas Castanhas`, `Camisola Azul` — NUNCA `Sapatos Vermelho`)."
+        )
+
     if title_only:
         prompt = (
             "Este anúncio na Vinted Portugal tem 0 favoritos. Melhora o título para SEO de pesquisa "
-            "usando apenas os dados fornecidos (formato `Marca + Tipo + Detalhe + Cor + Tamanho`, sem emojis, máx. 65 caracteres, sem inventar factos).\n"
+            "usando apenas os dados fornecidos, sem inventar factos.\n"
+            "Regras:\n"
+            f"{title_rules}\n"
             'Devolve APENAS JSON: {"seo_title": "..."}\n\n'
             f"Dados:\n{json.dumps(info, ensure_ascii=False)}"
         )
         parsed, pname = invoke_ai_json(prompt)
         if isinstance(parsed, dict) and parsed.get("seo_title"):
-            return {"seo_title": str(parsed["seo_title"]).strip(), "description": "", "source": pname}
+            clean_title = _validate_seo_title(str(parsed["seo_title"]), item, bundle_flag)
+            return {"seo_title": clean_title, "description": "", "source": pname}
         return {"seo_title": "", "description": "", "source": "none"}
 
     prompt = (
-        "Cria um título SEO otimizado e uma descrição pronta a colar para republicar este artigo na Vinted Portugal.\n"
+        "Cria um título SEO otimizado e uma descrição pronta a colar para republicar este anúncio na Vinted Portugal.\n"
         "Regras:\n"
         "- NÃO inventes factos (composição, medidas exatas, defeitos ou etiqueta) que não estejam nos dados.\n"
-        "- Título: formato limpo `Marca + Tipo + Detalhe + Cor + Tamanho` (sem emojis, máx. 65 caracteres), usando apenas os dados conhecidos.\n"
+        f"{title_rules}\n"
         "- Descrição: texto natural, objetivo e curto em português de Portugal (3-5 linhas) com os dados conhecidos e nota de envio rápido em 24h/48h. Não incluas placeholders como [inserir] nem hashtags spam.\n"
         'Devolve APENAS JSON: {"seo_title": "...", "description": "..."}\n\n'
-        f"Dados do artigo:\n{json.dumps(info, ensure_ascii=False)}"
+        f"Dados do anúncio:\n{json.dumps(info, ensure_ascii=False)}"
     )
     parsed, pname = invoke_ai_json(prompt)
     if isinstance(parsed, dict) and parsed.get("description"):
         log.info("Texto de republicação gerado por IA (%s) para #%s.", pname, item.get("internal_id"))
+        clean_title = _validate_seo_title(str(parsed.get("seo_title") or ""), item, bundle_flag)
         return {
-            "seo_title": str(parsed.get("seo_title") or "").strip(),
+            "seo_title": clean_title,
             "description": str(parsed.get("description") or "").strip(),
             "source": pname,
         }
 
     parts = [item.get("title") or "Artigo"]
-    if item.get("brand"):
+    if item.get("brand") and not bundle_flag:
         parts.append(f"Marca: {item['brand']}.")
     if item.get("size"):
         parts.append(f"Tamanho: {item['size']}.")
     if item.get("condition"):
         parts.append(f"Estado: {item['condition']}.")
-    if item.get("color"):
+    if item.get("color") and not bundle_flag:
         parts.append(f"Cor: {item['color']}.")
     parts.append("Envio rápido e bem embalado. Qualquer dúvida ou pedido de medidas, envia mensagem.")
     return {"seo_title": "", "description": "\n".join(parts), "source": "template"}
@@ -2489,45 +2621,53 @@ def send_daily_briefing(
     zombies = plan["zombies"]
     total_actions = len(offers) + len(drops) + len(bundles) + len(relists) + len(zombies)
 
-    mov_parts = [f"+{report.get('new_favs_total', 0)} favs (em {report.get('new_favs_items', 0)} artigos)"]
+    fav_total = int(report.get("new_favs_total", 0))
+    fav_items = int(report.get("new_favs_items", 0))
+    mov_parts = [f"+{_pl(fav_total, 'fav', 'favs')} (em {_pl(fav_items, 'artigo', 'artigos')})"]
     if report["marked_sold"]:
-        mov_parts.append(f"💰 {len(report['marked_sold'])} vendido(s)")
+        mov_parts.append(f"💰 {_pl(len(report['marked_sold']), 'vendido', 'vendidos')}")
     if report["matched_relists"]:
-        mov_parts.append(f"🔄 {len(report['matched_relists'])} emparelhado(s)")
+        mov_parts.append(f"🔄 {_pl(len(report['matched_relists']), 'emparelhado', 'emparelhados')}")
     if report["new_ids"]:
-        mov_parts.append(f"🆕 {len(report['new_ids'])} novo(s)")
+        mov_parts.append(f"🆕 {_pl(len(report['new_ids']), 'novo', 'novos')}")
 
     lines = [
         f"<b>📊 LEITURA DIÁRIA VINTED — {now.strftime('%d/%m')}</b>",
-        f"• <b>Armário:</b> {len(active)} ativos | {total_val:.2f} € listados (chão IA: {total_min:.2f} €)",
+        f"• <b>Armário:</b> {_pl(len(active), 'ativo', 'ativos')} | {total_val:.2f} € listados (chão IA: {total_min:.2f} €)",
         f"• <b>Últimas 24h:</b> {' · '.join(mov_parts)}",
-        f"• <b>Sem tração (0 fav ≥ 5d):</b> {stagnant} artigo(s) | <b>Cadência hoje:</b> {plan['relist_limit']} relists ({html.escape(plan['cadence_label'])})",
+        f"• <b>Sem tração (0 fav ≥ 5d):</b> {_pl(stagnant, 'artigo', 'artigos')} | <b>Cadência hoje:</b> {_pl(plan['relist_limit'], 'relist', 'relists')} ({html.escape(plan['cadence_label'])})",
     ]
 
     for bm in benchmarks:
         status_txt = f"chão ajustado → {bm['new_min']:.2f} €" if bm["adjusted"] else "preço dentro do mercado"
         lines.append(
             f"• <b>Benchmark mercado #{bm['internal_id']}:</b> mediana {bm['median']:.2f} € "
-            f"(P25: {bm['p25']:.2f} € em {bm['count']} anúncios) → {status_txt}"
+            f"(P25: {bm['p25']:.2f} € em {_pl(bm['count'], 'anúncio', 'anúncios')}) → {status_txt}"
         )
 
     lines.append("")
     if total_actions == 0:
         eta = plan.get("next_action_in_days")
-        eta_note = f" Próxima janela prevista em ~{eta} dia(s)." if eta else ""
+        eta_note = f" Próxima janela prevista em ~{_pl(eta, 'dia', 'dias')}." if eta else ""
         lines.append(f"<b>Ações hoje:</b> Nenhuma — deixa os anúncios maturar na janela atual.{eta_note}")
     else:
         lines.append(f"<b>Ações a tomar hoje ({total_actions} — por ordem de prioridade):</b>")
+        action_lines: list[str] = []
         if offers:
-            lines.append(f"1. 💬 <b>Oferta privada (novos favoritos):</b> {len(offers)}")
+            action_lines.append(f"💬 <b>Oferta privada (novos favoritos):</b> {len(offers)}")
         if drops:
-            lines.append(f"2. 📉 <b>Baixar preço público:</b> {len(drops)}")
+            action_lines.append(f"📉 <b>Baixar preço público:</b> {len(drops)}")
         if bundles:
-            lines.append(f"3. 📦 <b>Criar lote (IA):</b> {len(bundles)}")
+            action_lines.append(f"📦 <b>Criar lote (IA):</b> {len(bundles)}")
         if relists:
-            lines.append(f"4. 🔄 <b>Republicar:</b> {len(relists)} (de {plan['relists_backlog']} elegíveis)")
+            action_lines.append(
+                f"🔄 <b>Republicar:</b> {len(relists)} "
+                f"(de {_pl(plan['relists_backlog'], 'elegível', 'elegíveis')})"
+            )
         if zombies:
-            lines.append(f"5. 🗑️ <b>Corte de stock morto (zombies):</b> {len(zombies)}")
+            action_lines.append(f"🗑️ <b>Corte de stock morto (zombies):</b> {len(zombies)}")
+        for pos_act, act_txt in enumerate(action_lines, start=1):
+            lines.append(f"{pos_act}. {act_txt}")
 
     if now.weekday() == 6:
         lines.append(build_weekly_report_section(state, now))
