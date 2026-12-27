@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184126",
     "chollometro/91037",
     "descontosAinanas/184127",
     "descontosAinanas/184128",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185066",
     "descontosAinanas/185067",
     "descontosAinanas/185068",
-    "chollometro/91181"
+    "chollometro/91181",
+    "descontosAinanas/185069"
   ],
   "alerted_items": {
     "asin:B0F8KXGZRV": {
@@ -3568,6 +3568,10 @@
     "url:chollometro.com/ofertas/gafas-de-sol-hombre-polarizadas-gafas-sol-deportivas-para-correr-pesca-conducer-ciclismo-golf-running-vi367-2132474": {
       "ts": 1798375603,
       "price": 6.99
+    },
+    "asin:B093VKCSKC": {
+      "ts": 1798375858,
+      "price": 5.33
     }
   },
   "evaluated_fingerprints": [
@@ -9491,6 +9495,27 @@
       "ts": 1798375603.4810693,
       "channel": "Chollometro",
       "post_id": "chollometro/91181"
+    },
+    {
+      "tokens": [
+        "necessaire",
+        "kiko",
+        "milano",
+        "mini",
+        "pochette",
+        "transparente",
+        "compacto",
+        "design",
+        "multifuncional",
+        "te",
+        "permite"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 5.33,
+      "ts": 1798375858.7404242,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185069"
     }
   ],
   "pending_verify": {},
@@ -9539,7 +9564,8 @@
       1798369471.1327722,
       1798370089.5623875,
       1798372589.7690609,
-      1798372843.5487862
+      1798372843.5487862,
+      1798376008.2349417
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -11135,7 +11161,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 224
+      "2026-12-27": 226
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11173,7 +11199,7 @@
       "2026-12-24": 55,
       "2026-12-25": 72,
       "2026-12-26": 74,
-      "2026-12-27": 39
+      "2026-12-27": 40
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -22084,24 +22110,18 @@
         "p": 6.99,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B093VKCSKC": [
+      {
+        "ts": 1798375858,
+        "p": 5.33,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798371180,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185050",
-      "produto": "Zuru My Mini Pet Série 1, Pack de 2 figuras surpresa",
-      "promo": 17.78,
-      "market": 17.88,
-      "disc": 1,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 17,78€ é praticamente idêntico ao praticado por outros retalhistas (17,77€), pelo que o desconto real face ao mercado é nulo, apesar de…",
-      "url": "https://www.amazon.es/dp/B0GFDYCDYG"
-    },
     {
       "ts": 1798371655,
       "channel": "Dezcontos.pt",
@@ -22283,6 +22303,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Trata-se de um produto de marca genérica/desconhecida na Amazon sem histórico de preço verificado e sem o mínimo de duas fontes independentes válidas para vali…",
       "url": "https://www.chollometro.com/ofertas/gafas-de-sol-hombre-polarizadas-gafas-sol-deportivas-para-correr-pesca-conducer-ciclismo-golf-running-vi367-2132474?utm_source=telegram&utm_medium=social&utm_content=chollometro"
+    },
+    {
+      "ts": 1798376009,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185069",
+      "produto": "KIKO Milano Mini Pochette Transparente (1 unidade)",
+      "promo": 5.33,
+      "market": 5.24,
+      "disc": -2,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 5,33€ é superior ao preço de venda direta da marca (5,24€), resultando num 'desconto' negativo de -2%. Não cumpre o critério de desconto…",
+      "url": "https://www.amazon.es/dp/B093VKCSKC"
     }
   ],
   "stage1_usage": {
@@ -22415,7 +22448,8 @@
       1798374362.1949773,
       1798374388.280935,
       1798375575.9116871,
-      1798375603.481024
+      1798375603.481024,
+      1798375858.7403831
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22423,7 +22457,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798375559,
+      "ts": 1798375849,
       "reason": "erro 432"
     }
   },
@@ -22573,8 +22607,8 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 86,
-        "evaluated": 58,
+        "seen": 87,
+        "evaluated": 59,
         "published": 6,
         "super_published": 4
       }
@@ -22943,35 +22977,35 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 60,
-      "e2_audited": 60,
+      "e1_candidates": 61,
+      "e2_audited": 61,
       "e2_approved": 32,
-      "e2_rejected": 28,
-      "e2_batches": 33,
+      "e2_rejected": 29,
+      "e2_batches": 34,
       "e2_batches_vision": 14,
       "rej_low_disc": 45,
-      "rej_no_sources": 59,
+      "rej_no_sources": 60,
       "rej_low_qual": 2,
       "rej_dup": 34,
       "rej_local": 13,
       "amz_eu_checked": 16,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 13
+          "err": 14
         },
         "gemini-helium": {
-          "5xx": 20,
+          "5xx": 21,
           "to": 3
         },
         "gemini-4-hydrogen": {
-          "5xx": 18,
+          "5xx": 19,
           "to": 1
         },
         "gemini-3.8-flash": {
-          "5xx": 19
+          "5xx": 20
         },
         "gemini-3.6-flash": {
-          "5xx": 10,
+          "5xx": 11,
           "to": 2
         },
         "groq:qwen/qwen3.8-27b": {
