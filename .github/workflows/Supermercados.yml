@@ -1,0 +1,120 @@
+name: Monitor Supermercados
+
+on:
+  schedule:
+    - cron: "30 8 * * *"
+  workflow_dispatch:
+    inputs:
+      chain:
+        description: "Cadeia a verificar (all, lidl ou continente)"
+        required: false
+        default: "all"
+        type: choice
+        options:
+          - all
+          - lidl
+          - continente
+      pdf_url:
+        description: "URL opcional de folheto/PDF direto para teste manual"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "Modo teste (não grava histórico nem envia alertas públicos)"
+        required: false
+        default: false
+        type: boolean
+      force_alerts:
+        description: "Ignorar período de calibração de 28 dias nesta execução"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monitor-supermercados
+  cancel-in-progress: false
+
+jobs:
+  check-supermarkets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Configurar Python
+        id: setup-python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache .venv_super
+        id: cache-venv-super
+        uses: actions/cache@v4
+        with:
+          path: .venv_super
+          key: venv-super-${{ runner.os }}-${{ runner.arch }}-py${{ steps.setup-python.outputs.python-version || '3.12.16' }}-v1
+
+      - name: Instalar dependências
+        if: steps.cache-venv-super.outputs.cache-hit != 'true'
+        run: |
+          python -m venv .venv_super
+          .venv_super/bin/pip install --upgrade pip
+          .venv_super/bin/pip install httpx beautifulsoup4 google-genai ddgs pypdf
+
+      - name: Executar monitor de supermercados
+        env:
+          PYTHONUTF8: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TINYSEARCH_API_KEY: ${{ secrets.TINYSEARCH_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ADMIN_USER_ID: ${{ secrets.TELEGRAM_ADMIN_USER_ID }}
+          SUPER_CHAIN: ${{ github.event.inputs.chain || 'all' }}
+          MANUAL_PDF_URL: ${{ github.event.inputs.pdf_url || '' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          FORCE_ALERTS: ${{ github.event.inputs.force_alerts || 'false' }}
+        run: .venv_super/bin/python supermercados.py
+
+      - name: Guardar supermercados_history.json
+        run: |
+          set -e
+          if [ ! -f supermercados_history.json ]; then
+            exit 0
+          fi
+          if git diff --quiet supermercados_history.json && git ls-files --error-unmatch supermercados_history.json >/dev/null 2>&1; then
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          cp supermercados_history.json /tmp/super_hist_local.json
+          pushed=false
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/super_hist_local.json supermercados_history.json
+            git add supermercados_history.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(supermercados): atualizar histórico de folhetos"
+            fi
+            if git push origin main; then
+              pushed=true
+              break
+            fi
+            echo "Push de supermercados_history.json falhou na tentativa $attempt — a repetir..."
+            sleep 2
+          done
+
+          rm -f /tmp/super_hist_local.json
+          if [ "$pushed" != "true" ]; then
+            echo "Falha ao fazer push de supermercados_history.json após 3 tentativas." >&2
+            exit 1
+          fi
