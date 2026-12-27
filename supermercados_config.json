@@ -2,11 +2,12 @@
   "timezone": "Europe/Lisbon",
   "gemini_models": [
     "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite"
+    "gemini-3.1-flash-lite",
+    "gemini-3.6-flash"
   ],
   "chunk_pages": 8,
   "min_flyer_pages": 4,
-  "chunk_delay_seconds": 4,
+  "chunk_delay_seconds": 5,
   "warmup_days": 28,
   "history_window_days": 90,
   "min_history_observations": 3,
@@ -23,8 +24,8 @@
       "enabled": true,
       "max_flyers_per_run": 2,
       "index_urls": [
-        "https://www.lidl.pt/l/pt/folheto",
-        "https://www.lidl.pt/"
+        "https://www.lidl.pt/",
+        "https://www.lidl.pt/l/pt/folheto"
       ]
     },
     "continente": {
