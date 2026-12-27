@@ -4585,3 +4585,59 @@
 20:08:52 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1482. The request's expected output tokens exceed the enforc…
 20:08:52 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 20:08:53 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Mister Tee Los Angeles Wording T-shirt para homem, 1 unidade — O preço promocional de 11,17 € representa 44 % de desconto face ao preço habitual médio de 15,99 €, dentro do limite de 35 % exigido. [Bloqueado Python (2.ª auditoria): mediana real 14.44 EUR -> -23%]
+
+===== RUN 2026-12-27 20:10:49 WET (#52164818077) =====
+20:10:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:10:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291719 (ASIN=B0DTKSWXYW, modelo=gemini-3.1-flash-lite)...
+20:10:53 | INFO | Pesquisa web [tinysearch] 'BOSS Sandy Med Mala tote média para mulher preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [406 hoje, 11504 mês]
+20:11:06 | INFO | Amazon EU [B0DTKSWXYW]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 97.29 € [275/900 hoje, 5372 mês]
+20:11:06 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): BOSS Sandy Med, mala tote média para mulher — O preço de 97,29€ representa um desconto de cerca de 27% face à média dos preços de mercado encontrados (132,45€), posicionando-se abaixo da média de 90 dias indicada. [Bloqueado Python: mediana real 132.45 EUR -> -27%]
+20:11:06 | INFO | [Dezcontos.pt] Ignorado (cooldown alerta asin:B0GFB66RG7): bilbiamtengarsada/291720
+20:11:07 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291721 (ASIN=B0DM94FS9G, modelo=gemini-3.1-flash-lite)...
+20:11:14 | INFO | Pesquisa web [tinysearch] 'Twisted Minds Artic Pro Series 27 Monitor Full HD de preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [407 hoje, 11505 mês]
+20:11:21 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Twisted Minds Artic Pro Series 27" (180Hz, Full HD, Fast IPS) — Embora o desconto face à média de 90 dias seja de 36%, a falta de retalhistas independentes ativos com stock para o modelo exato de 180Hz impede a validação rigorosa do preço de mercado atual.
+20:11:22 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291722 (ASIN=B001G61H7M, modelo=gemini-3.1-flash-lite)...
+20:11:32 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [276/900 hoje, 5373 mês]
+20:11:32 | INFO | Pesquisa web [tinysearch] 'De'Longhi HCM2030 Aquecedor elétrico de água preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [408 hoje, 11506 mês]
+20:11:32 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+20:11:32 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+20:11:56 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+20:11:56 | INFO | Pesquisa web [ddgs] 'De'Longhi HCM2030 Aquecedor elétrico de água preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [86 hoje, 1748 mês]
+20:12:13 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [279/900 hoje, 5376 mês]
+20:12:13 | INFO | Pesquisa web [ddgs] 'De'Longhi HCM2030 Aquecedor elétrico de preço' -> 5 resultados (2 com preço | acumulado: 3/2 lojas indep. relevantes) [87 hoje, 1749 mês]
+20:12:37 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (49.82 EUR vs mediana 68.76 EUR, -28%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:12:37 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291723 (ASIN=B07CZL6Z7Z, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:12:41 | INFO | Pesquisa web [tinysearch] 'Wet n Wild Pincel de maquilhagem para blush preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [409 hoje, 11507 mês]
+20:12:51 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (1.6 EUR vs mediana 3.61 EUR, -56%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:12:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291724 (ASIN=B0G52CSTNN, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:12:53 | INFO | Pesquisa web [tinysearch] 'Lexibook Barbie C45BBLXB Calculadora de bolso rosa preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [410 hoje, 11508 mês]
+20:12:58 | INFO | Pesquisa web [ddgs] 'Lexibook Barbie C45BBLXB Calculadora de bolso rosa preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [88 hoje, 1750 mês]
+20:13:05 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.22 EUR vs mediana 9.14 EUR, -32%, gemini-3.1-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+20:13:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291725 (ASIN=B0DTHRY488, modelo=gemini-3.1-flash-lite)...
+20:13:14 | INFO | Pesquisa web [tinysearch] 'HUGO Grail Sport Relógio analógico multifunções de quartzo para homem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [411 hoje, 11509 mês]
+20:13:24 | INFO | Amazon EU [B0DTHRY488]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 138.30 € [282/900 hoje, 5379 mês]
+20:13:24 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Relógio HUGO Grail Sport (Ref. 1530400), 1 unidade — O preço de 138,30€ representa um desconto de cerca de 32% face à média dos retalhistas independentes (202,55€). [Bloqueado Python: mediana real 202.55 EUR -> -32%]
+20:13:24 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291726 (ASIN=B0CN3XWPML, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:13:27 | INFO | Pesquisa web [tinysearch] 'Columbia Basin Trail III Full Zip Casaco de lã polar preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [412 hoje, 11510 mês]
+20:13:34 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Columbia Basin Trail III Full Zip (Casaco polar homem) — Embora o preço seja inferior à média de 90 dias (30% de desconto), existem retalhistas no mercado (Idealo) com preços inferiores (desde 28,99€), pelo que não constitui um mínimo histórico absoluto. [Bloqueado Python: mediana real 44.37 EUR -> -22%]
+20:13:35 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:13:35 | INFO | [PortugalGeek] Sem novas publicações.
+20:13:35 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:13:35 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:13:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:13:36 | INFO | [Chollometro] Sem novas publicações.
+20:13:39 | INFO | Pesquisa reviews [tinysearch] 'De'Longhi HCM2030, Aquecedor Convector 2000W review pros cons problemas' -> 10 resultado(s) [413 hoje, 11511 mês]
+20:13:44 | INFO | Pesquisa reviews [tinysearch] 'Wet n Wild Pincel de maquilhagem para blush review pros cons problemas' -> 10 resultado(s) [414 hoje, 11512 mês]
+20:13:47 | INFO | Pesquisa reviews [tinysearch] 'Lexibook Barbie C45BBLXB Calculadora de bolso rosa review pros cons problemas' -> 1 resultado(s) [415 hoje, 11513 mês]
+20:13:47 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:13:47 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:13:47 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:13:47 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:13:47 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (3 imagem(ns))...
+20:13:47 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+20:13:47 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+20:13:47 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforc…
+20:13:47 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+20:13:50 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): De'Longhi HCM2030 Convector 2000W, 1 unidade — Desconto de 27 % face à média de mercado (≈74,5 €); sem histórico de preço mínimo comprovado.
+20:13:51 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (12/95 hoje)): Wet n Wild Pincel de maquilhagem para blush, 1 unidade (-46% / 1.39 EUR)
+20:13:51 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Lexibook Barbie C45BBLXB Calculadora de bolso rosa, 1 unidade — Desconto de 32 % face à média de mercado (≈17,9 €); falta de histórico de preço mínimo impede validar como imperdível.
