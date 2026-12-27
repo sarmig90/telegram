@@ -833,3 +833,55 @@
 2026-12-27 17:49:25 [INFO]   [Detalhe #11334551845] fotos: 7/7 selecionadas | descrição: 116 chars
 2026-12-27 17:49:31 [INFO]   [IA gemini+visão · 7/7 fotos] [tommy_hilfiger_homem_L] #11334551845 'Chemise blanche Tommy Hilfiger taille L' (15.00 € | -62%) -> approved=False score=3 [GATE: defeito visível, desgaste ou desbotamento] | A peça apresenta defeitos visíveis (manchas no colarinho e ombro) e falta a etiqueta de composição legível, violando as regras de integridade.
 2026-12-27 17:49:31 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 16 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
+2026-12-27 18:17:43 [INFO] ========== RUN 2026-12-27 18:17:43 (WET) ==========
+2026-12-27 18:17:43 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Auditorias IA: até 4/marca (fila global 18) | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-27 18:17:43 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-27 18:17:44 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 18:17:44 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-27 18:17:45 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 18:17:45 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-27 18:17:46 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 18:17:46 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-27 18:17:47 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 18:17:47 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-27 18:17:48 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 18:17:48 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-27 18:17:49 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 18:17:49 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-27 18:17:50 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 18:17:50 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-27 18:17:51 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 18:17:51 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-27 18:17:52 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 18:17:52 [INFO]   [Detalhe #11334762466] fotos: 4/4 selecionadas | descrição: 32 chars
+2026-12-27 18:17:53 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-27 18:17:56 [INFO]   [IA gemini+visão · 4/4 fotos] [ralph_lauren_homem_L] #11334762466 'Polo Ralph Lauren' (12.00 € | -73%) -> approved=False score=1 [GATE: defeito visível, desgaste ou desbotamento; coleção antiga/vintage; polo (lista negra)] | Peça rejeitada por pertencer à lista negra absoluta de polos e possuir etiqueta 'Polo by' de coleção antiga.
+2026-12-27 18:17:57 [INFO]   [Detalhe #11334755669] fotos: 6/6 selecionadas | descrição: 151 chars
+2026-12-27 18:18:05 [INFO]   [IA gemini+visão · 6/6 fotos] [tommy_hilfiger_homem_L] #11334755669 'Pull Tommy Hilfiger Gris en coton Homme ' (12.00 € | -68%) -> approved=False score=4 [GATE: padrão proibido/datado] | Peça rejeitada por apresentar padrão proibido (argyle), falta de etiqueta de composição legível e ausência de medidas fiáveis.
+2026-12-27 18:18:06 [INFO]   [Detalhe #11334740035] fotos: 3/3 selecionadas | descrição: 14 chars
+2026-12-27 18:18:12 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-27 18:18:47 [WARNING] Gemini (gemini-3.1-flash-lite) falhou por rede/timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=35)
+2026-12-27 18:18:49 [INFO]   [IA gemini+visão · 3/3 fotos] [uniqlo_homem_L] #11334740035 'Pantalon uniqlo comme neuf' (10.00 € | -67%) -> approved=False score=4 [GATE: calças com sintéticos >= 30% (96%)] | As calças excedem o limite de 30% de conteúdo sintético (96% sintético) e não possuem as medidas físicas obrigatórias para validação de corte e tamanho.
+2026-12-27 18:18:50 [INFO]   [Detalhe #11319990166] fotos: 5/5 selecionadas | descrição: 461 chars
+2026-12-27 18:18:56 [INFO]   [IA gemini+visão · 5/5 fotos] [sacoor_homem_L] #11319990166 'Casaco Sacoor Azul' (17.50 € | -59%) -> approved=False score=6 | Casaco Sacoor em tamanho L com etiqueta de composição legível, mas sem medidas físicas confirmadas em fita métrica.
+2026-12-27 18:18:57 [INFO]   [Detalhe #11335116731] fotos: 9/9 selecionadas | descrição: 480 chars
+2026-12-27 18:18:57 [INFO]   [SKIP pós-detalhe] #11335116731 (Sweat Polo Ralph Lauren New York R.): pré-filtro ruído (\bvintage\b)
+2026-12-27 18:18:58 [INFO]   [Detalhe #11334848055] fotos: 2/2 selecionadas | descrição: 40 chars
+2026-12-27 18:18:58 [INFO]   [SKIP pré-IA] #11334848055 (Polo ralph lauren large slim fit): cobertura fotográfica insuficiente (2 fotos)
+2026-12-27 18:18:59 [INFO]   [Detalhe #11335081225] fotos: 3/3 selecionadas | descrição: 10 chars
+2026-12-27 18:19:04 [INFO]   [IA gemini+visão · 3/3 fotos] [ralph_lauren_homem_L] #11335081225 'polo ralph lauren di lino' (17.00 € | -64%) -> approved=False score=1 [GATE: sem fotografia completa das costas da peça; etiqueta interior de composição ausente ou ilegível; camisa de manga curta; tamanho na etiqueta incompatível com L ('M(12/14)'); tamanho na etiqueta incompatível com L masculino] | Rejeitado por se tratar de uma camisa de manga curta e de tamanho júnior (M 12/14), desadequado ao perfil.
+2026-12-27 18:19:05 [INFO]   [Detalhe #11334608747] fotos: 8/8 selecionadas | descrição: 423 chars
+2026-12-27 18:19:14 [INFO]   [IA gemini+visão · 8/8 fotos] [tommy_hilfiger_homem_L] #11334608747 'Felpa Tommy Hilfiger Uomo Blu Navy Tagli' (12.99 € | -66%) -> approved=False score=4 [P:61 C:69 O:47 cm] [GATE: defeito visível, desgaste ou desbotamento; peito fora do intervalo (61 cm; alvo 53–58 cm)] | Peça rejeitada devido a aspeto desbotado/acinzentado generalizado na malha azul-marinho e falta de fotografia completa das costas.
+2026-12-27 18:19:15 [INFO]   [Detalhe #11335035938] fotos: 6/6 selecionadas | descrição: 646 chars
+2026-12-27 18:19:21 [INFO]   [IA gemini+visão · 6/6 fotos] [uniqlo_homem_L] #11335035938 'Piumino ultraleggero Uniqlo bicolore (ar' (15.00 € | -56%) -> approved=False score=4 [GATE: peça de senhora mal categorizada ou suspeita; coleção antiga/vintage; tamanho na etiqueta incompatível com L ('M'); tamanho na etiqueta incompatível com L masculino] | Rejeitado por indícios de artigo de senhora (código e gola com aba), tamanho M inadequado, falta de foto das costas e aspeto de coleção antiga com brilho excessivo.
+2026-12-27 18:19:22 [INFO]   [Detalhe #11335099923] fotos: 2/2 selecionadas | descrição: 10 chars
+2026-12-27 18:19:22 [INFO]   [SKIP pré-IA] #11335099923 (polo ralph lauren): cobertura fotográfica insuficiente (2 fotos)
+2026-12-27 18:19:22 [INFO]   [Detalhe #11334857863] fotos: 4/4 selecionadas | descrição: 76 chars
+2026-12-27 18:19:28 [INFO]   [IA gemini+visão · 4/4 fotos] [ralph_lauren_homem_L] #11334857863 'Maglia Ralph Lauren' (18.00 € | -63%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; defeito visível, desgaste ou desbotamento; coleção antiga/vintage] | Peça rejeitada devido a pertencer a coleção antiga ('Polo by Ralph Lauren'), apresentar sinais de desbotamento na malha e falta de foto das costas.
+2026-12-27 18:19:29 [INFO]   [Detalhe #11335103005] fotos: 3/3 selecionadas | descrição: 90 chars
+2026-12-27 18:19:48 [INFO]   [IA gemini+visão · 3/3 fotos] [tommy_hilfiger_homem_L] #11335103005 'Felpa Tommy Hilfiger' (15.00 € | -62%) -> approved=False score=5 [GATE: sem fotografia completa da frente da peça] | Artigo rejeitado por falta de fotografia completa das costas, ausência de etiqueta de composição legível e falta total de medidas físicas.
+2026-12-27 18:19:49 [INFO]   [Detalhe #11334703945] fotos: 3/3 selecionadas | descrição: 355 chars
+2026-12-27 18:19:49 [INFO]   [SKIP pós-detalhe] #11334703945 (Sweat Loose fit Uniqlo Gris L): pré-filtro ruído (\by2k\b)
+2026-12-27 18:19:49 [INFO]   [Detalhe #11334977531] fotos: 9/9 selecionadas | descrição: 898 chars
+2026-12-27 18:19:57 [INFO]   [IA gemini+visão · 9/9 fotos] [tommy_hilfiger_homem_L] #11334977531 'Maglione Uomo Tommy Hilfiger Taglia XXL ' (15.00 € | -62%) -> approved=False score=1 [GATE: coleção antiga/vintage; ano de fabrico anterior a 2020 (2015); tamanho na etiqueta incompatível com L ('XXL'); tamanho na etiqueta incompatível com L masculino] | Peça rejeitada por pertencer a uma coleção antiga (2015) e por ser de tamanho XXL, incompatível com o perfil L.
+2026-12-27 18:19:57 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 10 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
