@@ -1,0 +1,1075 @@
+import importlib.util
+import os
+import sys
+import types
+import unittest
+
+sys.dont_write_bytecode = True
+
+
+def _load_vinted_deals():
+    stub = types.ModuleType("api_quota_tracker")
+
+    class _DummyQuota:
+        def __init__(self, *a, **kw):
+            pass
+
+        def get_today_apify_calls(self, *a, **kw):
+            return 0
+
+        def should_send_daily_summary(self, *a, **kw):
+            return False
+
+        def record_ai(self, *a, **kw):
+            pass
+
+        def record_direct(self, *a, **kw):
+            pass
+
+        def save(self):
+            pass
+
+    stub.QuotaTracker = _DummyQuota
+    stub.fetch_apify_limits = lambda token: None
+    sys.modules["api_quota_tracker"] = stub
+
+    os.environ.setdefault("VINTED_BOT_TOKEN", "123:test")
+    os.environ.setdefault("TELEGRAM_CHAT_ID", "12345")
+    os.environ.setdefault("APIFY_API_TOKEN", "ap_test")
+    os.environ.setdefault("GEMINI_API_KEY", "gem_test")
+    os.environ["DRY_RUN"] = "true"
+
+    spec = importlib.util.spec_from_file_location("vinted_deals_under_test", "vinted_deals.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+vd = _load_vinted_deals()
+
+
+def _valid_audit(**overrides):
+    base = {
+        "approved": True,
+        "score": 8,
+        "category": "top",
+        "material_confirmed": "100% algodão",
+        "synthetic_pct": 0,
+        "size_tag_visible": True,
+        "label_size_raw": "L",
+        "collar_size_eu": None,
+        "lacoste_size_num": None,
+        "pants_label_size": None,
+        "pants_waist_w_equiv": None,
+        "label_size_mismatch": False,
+        "has_readable_care_label": True,
+        "has_full_front": True,
+        "has_full_back": True,
+        "production_year": 2023,
+        "is_old_collection": False,
+        "has_visible_defect_or_fade": False,
+        "is_womenswear_suspected": False,
+        "is_polo": False,
+        "is_short_sleeve_shirt": False,
+        "disallowed_pattern": False,
+        "has_measurements": True,
+        "chest_cm": 56.0,
+        "length_cm": 73.0,
+        "shoulder_cm": 45.0,
+        "outseam_cm": None,
+        "waist_flat_cm": None,
+        "thigh_flat_cm": None,
+        "verdict": "100% algodão confirmado na etiqueta interior, tamanho L nítido, sem defeitos.",
+        "fit_note": "Medidas dentro do alvo (56 cm peito, 73 cm comprimento).",
+        "styling_note": "Combina com chinos bege ou ganga escura; ideal para smart casual.",
+    }
+    base.update(overrides)
+    return base
+
+
+class TestVintedDealsAuditHardening(unittest.TestCase):
+    def test_photo_selection_10_photos_includes_9_and_10_and_caption_pair(self):
+        urls = [f"https://images1.vinted.net/t/item/f800/photo_{i:02d}.jpg" for i in range(1, 11)]
+        self.assertEqual(vd.MAX_AUDIT_PHOTOS, 10)
+        selected_10 = vd.select_audit_photo_urls(urls)
+        self.assertEqual(len(selected_10), 10)
+        self.assertIn(urls[8], selected_10)  # 9.ª foto (etiqueta de data)
+        self.assertIn(urls[9], selected_10)  # 10.ª foto (fita métrica)
+        self.assertEqual(len(selected_10), len(set(selected_10)))
+
+        selected_8 = vd.select_audit_photo_urls(urls, max_photos=8)
+        self.assertEqual(selected_8, urls[:4] + urls[-4:])
+        self.assertIn(urls[8], selected_8)
+        self.assertIn(urls[9], selected_8)
+        self.assertEqual(len(selected_8), len(set(selected_8)))
+
+        raw_bytes = [f"img_{i}".encode() for i in range(1, 11)]
+        self.assertEqual(vd._pick_head_tail_bytes(raw_bytes, 8), raw_bytes[:4] + raw_bytes[-4:])
+
+        watch = {"name": "Gant — Geral (Homem · L)", "market_ref_price": 55}
+        item = {
+            "vinted_id": "101",
+            "title": "Camisola Gant algodão L",
+            "brand": "Gant",
+            "size": "L",
+            "condition": "Muito bom",
+            "price": 14.0,
+            "url": "https://www.vinted.pt/items/101",
+        }
+        audit_8_10 = vd._format_audit(
+            _valid_audit(),
+            source="gemini",
+            used_vision=True,
+            photos_analyzed=8,
+            photos_total=10,
+            door_price=18.90,
+            brand="Gant",
+            title=item["title"],
+            photo_count=8,
+        )
+        cap = vd._build_deal_caption(watch, item, audit_8_10, rank=1, total_sent=1, total_approved=1)
+        self.assertIn("8/10 fotos", cap)
+
+        audit_10_10 = vd._format_audit(
+            _valid_audit(),
+            source="gemini",
+            used_vision=True,
+            photos_analyzed=10,
+            photos_total=10,
+            door_price=18.90,
+            brand="Gant",
+            title=item["title"],
+            photo_count=10,
+        )
+        cap_10 = vd._build_deal_caption(watch, item, audit_10_10, rank=1, total_sent=1, total_approved=1)
+        self.assertIn("10/10 fotos", cap_10)
+
+    def test_price_cap_25_20_rejected_for_jacket_and_pants(self):
+        for title, cat, extra in (
+            ("Casaco Gant acolchoado azul-marinho L", "outerwear", {"chest_cm": 59.0, "length_cm": 71.0}),
+            ("Chinos Massimo Dutti bege 44", "pants", {"chest_cm": None, "length_cm": None, "shoulder_cm": None, "outseam_cm": 107.0, "waist_flat_cm": 44.0, "pants_label_size": "44", "pants_waist_w_equiv": 34}),
+        ):
+            brand = "Gant" if "Gant" in title else "Massimo Dutti"
+            skip = vd.should_skip_before_ai(
+                title=title,
+                brand=brand,
+                photo_count=6,
+                door_price=25.20,
+            )
+            self.assertIsNotNone(skip, title)
+            self.assertIn("24.00 €", skip)
+
+            res = vd.apply_audit_gates(
+                _valid_audit(category=cat, score=9, **extra),
+                door_price=25.20,
+                brand=brand,
+                title=title,
+                photo_count=6,
+            )
+            self.assertFalse(res["approved"])
+            self.assertLessEqual(res["score"], 5)
+            self.assertTrue(any("teto geral" in r for r in res["audit_gate_reasons"]))
+
+    def test_price_caps_polo_and_uniqlo_before_ai(self):
+        self.assertIsNotNone(
+            vd.should_skip_before_ai(title="Polo Lacoste azul T5", brand="Lacoste", photo_count=5, door_price=20.50)
+        )
+        self.assertIsNotNone(
+            vd.should_skip_before_ai(title="Camisola Uniqlo algodão L", brand="Uniqlo", photo_count=5, door_price=21.00)
+        )
+        self.assertIsNone(
+            vd.should_skip_before_ai(title="Camisola Uniqlo algodão L", brand="Uniqlo", photo_count=5, door_price=19.50)
+        )
+
+    def test_ambiguous_size_with_spaces_rejected_in_title_size_desc(self):
+        r1 = vd.should_skip_before_ai(
+            title="Tommy Hilfiger sweater Size L / XL",
+            brand="Tommy Hilfiger",
+            photo_count=5,
+            door_price=18.0,
+        )
+        self.assertIsNotNone(r1)
+        self.assertIn("ambíguo", r1)
+
+        r2 = vd.should_skip_before_ai(
+            title="Camisola Gant azul",
+            brand="Gant",
+            photo_count=5,
+            size="M - L",
+            door_price=18.0,
+        )
+        self.assertIsNotNone(r2)
+
+        r3 = vd.should_skip_before_ai(
+            title="Camisola Gant azul L",
+            brand="Gant",
+            photo_count=5,
+            description="Serve XL / XXL ou S / M.",
+            door_price=18.0,
+        )
+        self.assertIsNotNone(r3)
+
+    def test_polaire_fleece_pile_sweatpants_and_synthetic_pants_rejected(self):
+        r_fleece = vd.should_skip_before_ai(
+            title="Veste Polaire Uniqlo homme L Crazy Fleece",
+            brand="Uniqlo",
+            photo_count=6,
+            door_price=18.0,
+        )
+        self.assertIsNotNone(r_fleece)
+        self.assertIn("desportiva/sintética", r_fleece)
+
+        r_sweatpants = vd.should_skip_before_ai(
+            title="Lacoste Sweatpants homem L",
+            brand="Lacoste",
+            photo_count=6,
+            door_price=19.0,
+        )
+        self.assertIsNotNone(r_sweatpants)
+
+        for term in (
+            "sweatpants", "jogging", "jogger", "trackpants", "tracksuit",
+            "survêtement", "fato de treino", "calções", "shorts",
+            "heattech", "polar", "polaire", "fleece", "pile",
+        ):
+            r = vd.should_skip_before_ai(
+                title=f"Uniqlo {term} homem L",
+                brand="Uniqlo",
+                photo_count=5,
+                door_price=15.0,
+            )
+            self.assertIsNotNone(r, f"Devia rejeitar {term!r}")
+
+        res_poly = vd.apply_audit_gates(
+            _valid_audit(
+                category="pants",
+                material_confirmed="100% poliéster",
+                synthetic_pct=100,
+                pants_label_size="44",
+                pants_waist_w_equiv=34,
+                chest_cm=None,
+                length_cm=None,
+                shoulder_cm=None,
+                outseam_cm=108.0,
+                waist_flat_cm=44.5,
+            ),
+            door_price=18.0,
+            brand="Massimo Dutti",
+            title="Calças Massimo Dutti azul-marinho 44",
+            photo_count=5,
+        )
+        self.assertFalse(res_poly["approved"])
+        self.assertTrue(any("sintéticos >= 30%" in r for r in res_poly["audit_gate_reasons"]))
+
+    def test_sacoor_pants_42_rejected_and_44_new_without_measurements_capped_at_7(self):
+        skip_42 = vd.should_skip_before_ai(
+            title="Calças Sacoor Brothers tamanho 42 novas com etiquetas",
+            brand="Sacoor Brothers",
+            size="42",
+            photo_count=6,
+            door_price=20.0,
+        )
+        self.assertIsNotNone(skip_42)
+        self.assertIn("42", skip_42)
+
+        res_42_hallucinated = vd.apply_audit_gates(
+            _valid_audit(
+                category="pants",
+                score=9,
+                material_confirmed="98% algodão, 2% elastano",
+                synthetic_pct=2,
+                label_size_raw="42",
+                pants_label_size="42",
+                pants_waist_w_equiv=34,  # alucinação da IA
+                chest_cm=None,
+                length_cm=None,
+                shoulder_cm=None,
+                outseam_cm=None,
+                waist_flat_cm=None,
+            ),
+            door_price=20.0,
+            brand="Sacoor Brothers",
+            title="Calças Sacoor Brothers tamanho 42 novas com etiquetas",
+            size="42",
+            photo_count=6,
+        )
+        self.assertFalse(res_42_hallucinated["approved"])
+        self.assertLessEqual(res_42_hallucinated["score"], 5)
+
+        res_32 = vd.apply_audit_gates(
+            _valid_audit(
+                category="pants",
+                score=8,
+                material_confirmed="100% algodão",
+                synthetic_pct=0,
+                pants_label_size="42",
+                pants_waist_w_equiv=32,
+                chest_cm=None,
+                length_cm=None,
+                shoulder_cm=None,
+                outseam_cm=107.0,
+                waist_flat_cm=42.0,
+            ),
+            door_price=20.0,
+            brand="Sacoor Brothers",
+            title="Calças Sacoor Brothers azul",
+            photo_count=6,
+        )
+        self.assertFalse(res_32["approved"])
+        self.assertTrue(any("W32" in r for r in res_32["audit_gate_reasons"]))
+
+        skip_44 = vd.should_skip_before_ai(
+            title="Calças Sacoor Brothers tamanho 44 novas com etiquetas",
+            brand="Sacoor Brothers",
+            size="44",
+            photo_count=6,
+            door_price=20.0,
+        )
+        self.assertIsNone(skip_44)
+
+        res_44_no_meas = vd.apply_audit_gates(
+            _valid_audit(
+                category="pants",
+                score=9,
+                material_confirmed="98% algodão, 2% elastano",
+                synthetic_pct=2,
+                label_size_raw="44",
+                pants_label_size="44",
+                pants_waist_w_equiv=34,
+                has_measurements=False,
+                chest_cm=None,
+                length_cm=None,
+                shoulder_cm=None,
+                outseam_cm=None,
+                waist_flat_cm=None,
+            ),
+            door_price=20.0,
+            brand="Sacoor Brothers",
+            title="Calças Sacoor Brothers tamanho 44 novas com etiquetas",
+            size="44",
+            photo_count=6,
+        )
+        self.assertTrue(res_44_no_meas["approved"])
+        self.assertEqual(res_44_no_meas["score"], 7)
+        self.assertIn("sem outseam", res_44_no_meas["score_cap_reasons"])
+        self.assertIn("sem cintura plana", res_44_no_meas["score_cap_reasons"])
+
+        res_44_no_waist = vd.apply_audit_gates(
+            _valid_audit(
+                category="pants",
+                score=9,
+                material_confirmed="98% algodão, 2% elastano",
+                synthetic_pct=2,
+                pants_label_size="44",
+                pants_waist_w_equiv=34,
+                chest_cm=None,
+                length_cm=None,
+                shoulder_cm=None,
+                outseam_cm=108.0,
+                waist_flat_cm=None,
+            ),
+            door_price=20.0,
+            brand="Sacoor Brothers",
+            title="Calças Sacoor Brothers 44",
+            size="44",
+            photo_count=6,
+        )
+        self.assertTrue(res_44_no_waist["approved"])
+        self.assertEqual(res_44_no_waist["score"], 7)
+        self.assertIn("sem cintura plana", res_44_no_waist["score_cap_reasons"])
+
+    def test_pants_size_matrix_eu_inches_italian(self):
+        for title, sz in (
+            ("Chinos Massimo Dutti 40", "40"),
+            ("Chinos Massimo Dutti 42", "42"),
+            ("Chinos Massimo Dutti 48", "48"),
+            ("Pantaloni Gant IT 48", "IT 48"),
+            ("Pantaloni Gant IT 54", "IT 54"),
+            ("Calças Gant W32 L32", "W32"),
+            ("Calças Gant W33 L32", "W33"),
+            ("Calças Gant W37 L32", "W37"),
+            ("Calças Ralph Lauren 32/32", "32/32"),
+        ):
+            err = vd.should_skip_before_ai(title=title, size=sz, brand="Gant", photo_count=5, door_price=18.0)
+            self.assertIsNotNone(err, f"Devia rejeitar {(title, sz)}")
+
+        for title, sz in (
+            ("Chinos Massimo Dutti 44", "44"),
+            ("Chinos Massimo Dutti 46", "46"),
+            ("Pantaloni Gant IT 50", "IT 50"),
+            ("Pantaloni Gant IT 52", "IT 52"),
+            ("Calças Gant W34 L32", "W34/L32"),
+            ("Calças Gant W35 L34", "W35"),
+            ("Calças Gant W36 L34", "W36"),
+            ("Chinos Gant bege (42 cm cintura)", "44"),
+        ):
+            err = vd.should_skip_before_ai(title=title, size=sz, brand="Gant", photo_count=5, door_price=18.0)
+            self.assertIsNone(err, f"Não devia rejeitar {(title, sz)}: {err}")
+
+        self.assertIsNone(
+            vd.should_skip_before_ai(
+                title="Camisa de ganga Gant tamanho 42",
+                brand="Gant",
+                size="42",
+                photo_count=5,
+                door_price=19.0,
+            )
+        )
+
+    def test_shirt_length_84_rejected(self):
+        res_84 = vd.apply_audit_gates(
+            _valid_audit(category="top", chest_cm=56.0, length_cm=84.0),
+            door_price=19.0,
+            brand="Ralph Lauren",
+            title="Camisa Oxford Ralph Lauren azul L",
+            photo_count=6,
+        )
+        self.assertFalse(res_84["approved"])
+        self.assertTrue(any("69–80 cm" in r for r in res_84["audit_gate_reasons"]))
+
+        res_68 = vd.apply_audit_gates(
+            _valid_audit(category="top", chest_cm=56.0, length_cm=68.0),
+            door_price=19.0,
+            brand="Gant",
+            title="Camisola Gant algodão L",
+            photo_count=6,
+        )
+        self.assertFalse(res_68["approved"])
+
+        res_80 = vd.apply_audit_gates(
+            _valid_audit(category="top", chest_cm=56.0, length_cm=80.0),
+            door_price=19.0,
+            brand="Ralph Lauren",
+            title="Camisa Oxford Ralph Lauren azul L",
+            photo_count=6,
+        )
+        self.assertTrue(res_80["approved"])
+
+    def test_old_years_2008_2013_defect_fade_and_unreadable_care_label(self):
+        for yr in (2008, 2013):
+            res_old = vd.apply_audit_gates(
+                _valid_audit(production_year=yr, is_old_collection=False),
+                door_price=16.0,
+                brand="Tommy Hilfiger",
+                title="Camisola Tommy Hilfiger algodão L",
+                photo_count=6,
+            )
+            self.assertFalse(res_old["approved"])
+            self.assertTrue(res_old["is_old_collection"])
+            self.assertTrue(any(str(yr) in r for r in res_old["audit_gate_reasons"]))
+
+        res_defect = vd.apply_audit_gates(
+            _valid_audit(has_visible_defect_or_fade=True),
+            door_price=16.0,
+            brand="Gant",
+            title="Sweatshirt Gant azul-marinho L",
+            photo_count=6,
+        )
+        self.assertFalse(res_defect["approved"])
+        self.assertTrue(any("defeito" in r for r in res_defect["audit_gate_reasons"]))
+
+        res_nocare = vd.apply_audit_gates(
+            _valid_audit(has_readable_care_label=False, material_confirmed="não legível"),
+            door_price=13.50,
+            brand="Massimo Dutti",
+            title="Blazer Massimo Dutti azul L",
+            photo_count=6,
+        )
+        self.assertFalse(res_nocare["approved"])
+        self.assertTrue(any("composição" in r for r in res_nocare["audit_gate_reasons"]))
+
+        res_womens = vd.apply_audit_gates(
+            _valid_audit(category="outerwear", chest_cm=58.0, length_cm=70.0, is_womenswear_suspected=True),
+            door_price=22.0,
+            brand="Uniqlo",
+            title="Blusão acolchoado Uniqlo L",
+            photo_count=6,
+        )
+        self.assertFalse(res_womens["approved"])
+        self.assertTrue(any("senhora" in r for r in res_womens["audit_gate_reasons"]))
+
+    def test_existing_rules_and_prompt_clauses_preserved(self):
+        self.assertIsNotNone(vd.should_skip_before_ai("Uniqlo UT KAWS sweatshirt L", brand="Uniqlo", door_price=15.0))
+        self.assertIsNotNone(vd.should_skip_before_ai("Camisa Gant manga curta L", brand="Gant", door_price=15.0))
+        self.assertIsNotNone(vd.should_skip_before_ai("Camisa Gant tamanho 43", brand="Gant", door_price=15.0))
+        self.assertIsNotNone(vd.should_skip_before_ai("Pull Lacoste T6 azul", brand="Lacoste", door_price=15.0))
+        self.assertIsNone(vd.should_skip_before_ai("Camisa Gant tamanho 42", brand="Gant", photo_count=5, door_price=20.0))
+        self.assertIsNone(vd.should_skip_before_ai("Pull Lacoste T5 azul", brand="Lacoste", photo_count=5, door_price=22.0))
+
+        for snippet in (
+            "PT/ES/FR",
+            "42 (ou <= 42) = W32",
+            "IT 48",
+            "IT 50 = W34",
+            "8/08",
+            "Crazy Fleece",
+            "pants_label_size",
+            "pants_waist_w_equiv",
+            "waist_flat_cm",
+            "ombros, cavas",
+            "MESMO QUANDO A PEÇA É NOVA COM ETIQUETAS",
+        ):
+            self.assertIn(snippet, vd.AUDITOR_SYSTEM_PROMPT)
+
+
+    def test_knit_tape_measure_short_length_65_rejected(self):
+        # Cenário da fita métrica onde o tecido termina nos 65 cm (e o 70 vermelho está no fundo)
+        res = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=9,
+                chest_cm=54.0,
+                length_cm=65.0,
+            ),
+            door_price=19.95,
+            brand="Tommy Hilfiger",
+            title="Pull Tommy Hilfiger coton cachemire L",
+            photo_count=9,
+        )
+        self.assertFalse(res["approved"])
+        self.assertLessEqual(res["score"], 5)
+        self.assertTrue(res["audit_gate_triggered"])
+        self.assertTrue(any("69–80 cm" in r for r in res["audit_gate_reasons"]))
+
+    def test_tommy_cotton_cashmere_and_url_old_collection_rejected(self):
+        # Marcador Cotton Cashmere / www.tommy.com sem confirmação de production_year >= 2020
+        res = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=9,
+                production_year=None,
+                is_old_collection=True,
+                chest_cm=55.0,
+                length_cm=71.0,
+            ),
+            door_price=19.95,
+            brand="Tommy Hilfiger",
+            title="Pull Tommy Hilfiger Cotton Cashmere L",
+            description="Etiqueta interior com www.tommy.com",
+            photo_count=9,
+        )
+        self.assertFalse(res["approved"])
+        self.assertLessEqual(res["score"], 5)
+        self.assertTrue(res["is_old_collection"])
+        self.assertTrue(any("coleção antiga" in r for r in res["audit_gate_reasons"]))
+
+    def test_slim_pants_narrow_thigh_29_rejected(self):
+        # Calças Slim W34/L34 com waist=45, outseam=105 e thigh=29 -> rejeitadas (< 31.0 cm)
+        res = vd.apply_audit_gates(
+            _valid_audit(
+                category="pants",
+                score=9,
+                label_size_raw="W34/L34",
+                pants_label_size="W34/L34",
+                pants_waist_w_equiv=34,
+                chest_cm=None,
+                length_cm=None,
+                shoulder_cm=None,
+                waist_flat_cm=45.0,
+                outseam_cm=105.0,
+                thigh_flat_cm=29.0,
+            ),
+            door_price=21.0,
+            brand="Gant",
+            title="Calças Gant Slim W34/L34 bege",
+            size="W34/L34",
+            photo_count=6,
+        )
+        self.assertFalse(res["approved"])
+        self.assertLessEqual(res["score"], 5)
+        self.assertEqual(res["thigh_flat_cm"], 29.0)
+        self.assertTrue(any("coxa demasiado estreita" in r for r in res["audit_gate_reasons"]))
+
+    def test_slim_pants_missing_thigh_capped_at_7_with_fit_warning(self):
+        # Calças Slim W34/L34 com waist=45, outseam=105 e thigh=None -> aprovadas com score <= 7 + aviso de coxa
+        res = vd._format_audit(
+            _valid_audit(
+                category="pants",
+                score=9,
+                label_size_raw="W34/L34",
+                pants_label_size="W34/L34",
+                pants_waist_w_equiv=34,
+                chest_cm=None,
+                length_cm=None,
+                shoulder_cm=None,
+                waist_flat_cm=45.0,
+                outseam_cm=105.0,
+                thigh_flat_cm=None,
+                fit_note="Cintura plana 45 cm e outseam 105 cm confirmados.",
+            ),
+            source="gemini",
+            used_vision=True,
+            photos_analyzed=6,
+            photos_total=6,
+            door_price=21.0,
+            brand="Gant",
+            title="Calças Gant Slim W34/L34 bege",
+            default_item_type="pants",
+            photo_count=6,
+            size="W34/L34",
+        )
+        self.assertTrue(res["approved"])
+        self.assertLessEqual(res["score"], 7)
+        self.assertEqual(res["score"], 7)
+        self.assertIn("sem largura da coxa (Slim)", res["score_cap_reasons"])
+        self.assertIn("coxa", res["fit_note"].lower())
+        self.assertIn("31 cm", res["fit_note"].lower())
+
+        # Verifica cláusulas novas no SYSTEM_PROMPT
+        for snippet in (
+            "LEITURA RIGOROSA DE FITAS MÉTRICAS",
+            "dezenas a vermelho",
+            "bico de um decote em V",
+            "Cotton Cashmere",
+            "Pima Cotton",
+            "www.tommy.com",
+            "borboto/felpa excessiva",
+            '"thigh_flat_cm": number | null',
+            "largura plana da coxa logo abaixo do gancho (mínimo 31 cm)",
+        ):
+            self.assertIn(snippet, vd.AUDITOR_SYSTEM_PROMPT)
+
+    def test_care_label_and_back_photo_soft_cap_under_20_and_strict_above_or_blazer_pants(self):
+        # 1. Top limpo <= 20 € à porta sem etiqueta de composição -> aprovado com score=7 + aviso
+        res_no_care = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=9,
+                has_readable_care_label=False,
+                material_confirmed="não visível",
+                chest_cm=54.0,
+                length_cm=70.0,
+                fit_note="Medidas confirmadas (54x70 cm).",
+            ),
+            door_price=19.95,
+            brand="Tommy Hilfiger",
+            title="Pull Tommy Hilfiger ras-de-cou L",
+            photo_count=8,
+        )
+        self.assertTrue(res_no_care["approved"])
+        self.assertEqual(res_no_care["score"], 7)
+        self.assertIn("etiqueta composição ilegível/ausente", res_no_care["score_cap_reasons"])
+        self.assertIn("etiqueta de composição", res_no_care["fit_note"].lower())
+
+        # 2. Top limpo <= 20 € à porta sem foto completa das costas -> aprovado com score=7 + aviso
+        res_no_back = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=9,
+                has_full_back=False,
+                chest_cm=55.0,
+                length_cm=72.0,
+                fit_note="Medidas confirmadas.",
+            ),
+            door_price=18.90,
+            brand="Gant",
+            title="Camisola Gant algodão L",
+            photo_count=5,
+        )
+        self.assertTrue(res_no_back["approved"])
+        self.assertEqual(res_no_back["score"], 7)
+        self.assertIn("sem foto completa das costas", res_no_back["score_cap_reasons"])
+        self.assertIn("costas", res_no_back["fit_note"].lower())
+
+        # 3. Top > 20 € à porta sem etiqueta de composição -> REJEITADO
+        res_over_20 = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=9,
+                has_readable_care_label=False,
+                material_confirmed="não visível",
+                chest_cm=55.0,
+                length_cm=72.0,
+            ),
+            door_price=21.50,
+            brand="Gant",
+            title="Camisola Gant algodão L",
+            photo_count=6,
+        )
+        self.assertFalse(res_over_20["approved"])
+        self.assertLessEqual(res_over_20["score"], 5)
+        self.assertTrue(any("composição" in r for r in res_over_20["audit_gate_reasons"]))
+
+        # 4. Calças <= 20 € à porta sem etiqueta de composição -> REJEITADAS (risco de poliéster)
+        res_pants_no_care = vd.apply_audit_gates(
+            _valid_audit(
+                category="pants",
+                score=8,
+                has_readable_care_label=False,
+                material_confirmed="não visível",
+                pants_label_size="44",
+                pants_waist_w_equiv=34,
+                chest_cm=None,
+                length_cm=None,
+                shoulder_cm=None,
+                waist_flat_cm=44.5,
+                outseam_cm=106.0,
+                thigh_flat_cm=32.0,
+            ),
+            door_price=18.00,
+            brand="Massimo Dutti",
+            title="Chinos Massimo Dutti bege 44",
+            size="44",
+            photo_count=6,
+        )
+        self.assertFalse(res_pants_no_care["approved"])
+        self.assertTrue(any("composição" in r for r in res_pants_no_care["audit_gate_reasons"]))
+
+        # 5. Blazer <= 20 € à porta sem foto das costas -> REJEITADO
+        res_blazer_no_back = vd.apply_audit_gates(
+            _valid_audit(
+                category="outerwear",
+                score=8,
+                has_full_back=False,
+                chest_cm=58.0,
+                length_cm=72.0,
+            ),
+            door_price=16.00,
+            brand="Sacoor Brothers",
+            title="Blazer Sacoor Brothers azul L",
+            photo_count=5,
+        )
+        self.assertFalse(res_blazer_no_back["approved"])
+        self.assertTrue(any("costas" in r for r in res_blazer_no_back["audit_gate_reasons"]))
+
+        # 6. Frente incompleta continua a ser rejeição fatal mesmo <= 20 €
+        res_no_front = vd.apply_audit_gates(
+            _valid_audit(category="top", score=8, has_full_front=False),
+            door_price=14.00,
+            brand="Gant",
+            title="Camisola Gant azul L",
+            photo_count=5,
+        )
+        self.assertFalse(res_no_front["approved"])
+        self.assertTrue(any("frente" in r for r in res_no_front["audit_gate_reasons"]))
+
+    def test_global_round_robin_audit_queue_uses_all_18_audits_up_to_4_per_watch(self):
+        # 9 marcas: 4 vazias + 5 com 5 candidatos cada (inclui 1 skip pré-IA na marca 0)
+        queues = []
+        for w in range(9):
+            cands = []
+            if w in (0, 2, 4, 6, 8):
+                for j in range(5):
+                    cands.append({"vinted_id": f"{w}_{j}", "skip": (w == 0 and j == 0)})
+            queues.append({"watch": {"id": f"w{w}", "name": f"Watch {w}"}, "candidates": cands})
+
+        audited_order = []
+        per_watch_counts = {}
+
+        def _eval(watch, item):
+            if item.get("skip"):
+                return False
+            audited_order.append((watch["id"], item["vinted_id"]))
+            per_watch_counts[watch["id"]] = per_watch_counts.get(watch["id"], 0) + 1
+            return True
+
+        used = vd.drain_round_robin_audit_queues(queues, _eval, max_per_watch=4, max_global=18)
+        self.assertEqual(used, 18)
+        self.assertEqual(per_watch_counts, {"w0": 4, "w2": 4, "w4": 4, "w6": 3, "w8": 3})
+        # Primeira ronda audita 1 de cada marca ativa antes de passar à 2.ª ronda
+        self.assertEqual([w for w, _ in audited_order[:5]], ["w0", "w2", "w4", "w6", "w8"])
+        # Skip pré-IA em w0_0 não fez w0 perder a sua vez na 1.ª ronda
+        self.assertEqual(audited_order[0], ("w0", "0_1"))
+
+        # 9 marcas todas com 4 candidatos -> 2 por marca = 18 (nenhuma marca fica a 0)
+        full_queues = [
+            {"watch": {"id": f"m{w}"}, "candidates": [{"vinted_id": f"{w}_{j}"} for j in range(4)]}
+            for w in range(9)
+        ]
+        counts_full = {}
+        used_full = vd.drain_round_robin_audit_queues(
+            full_queues,
+            lambda w, it: counts_full.__setitem__(w["id"], counts_full.get(w["id"], 0) + 1) or True,
+            max_per_watch=4,
+            max_global=18,
+        )
+        self.assertEqual(used_full, 18)
+        self.assertTrue(all(v == 2 for v in counts_full.values()))
+        self.assertEqual(len(counts_full), 9)
+
+    def test_french_col_en_v_blocked_by_global_blacklist(self):
+        watch = {
+            "id": "th",
+            "name": "Tommy Hilfiger",
+            "max_landed_price": 24.0,
+            "market_ref_price": 52.0,
+            "allowed_sizes": ["L"],
+            "min_condition": "Muito bom",
+        }
+        item = {
+            "vinted_id": "999",
+            "title": "Pull Tommy Hilfiger coton cachemire col en V noir Homme taille L",
+            "description": "",
+            "brand": "Tommy Hilfiger",
+            "size": "L",
+            "condition": "Muito bom",
+            "price": 15.0,
+            "url": "https://www.vinted.pt/items/999",
+        }
+        ok, reason = vd.passes_deterministic_filters(watch, item)
+        self.assertFalse(ok)
+        self.assertIn("col en v", reason)
+
+    def test_step1_evidence_first_schema_order_and_adaptive_1280px_encoding(self):
+        for prompt_txt in (
+            vd.AUDITOR_SYSTEM_PROMPT,
+            vd.build_vinted_system_prompt(brand="Tommy Hilfiger", category="top", stage=1),
+            vd.build_vinted_system_prompt(brand="Gant", category="pants", stage=2),
+        ):
+            idx_care = prompt_txt.index('"care_label_literal"')
+            idx_tape = prompt_txt.index('"tape_reading_evidence"')
+            idx_def = prompt_txt.index('"defect_check"')
+            idx_age = prompt_txt.index('"age_markers_found"')
+            idx_score = prompt_txt.rindex('"score"')
+            idx_app = prompt_txt.rindex('"approved"')
+            self.assertLess(idx_care, idx_score)
+            self.assertLess(idx_tape, idx_score)
+            self.assertLess(idx_def, idx_score)
+            self.assertLess(idx_age, idx_score)
+            self.assertLess(idx_score, idx_app)
+
+        import io
+        from PIL import Image
+
+        buf = io.BytesIO()
+        Image.new("RGB", (2000, 1500), color=(30, 50, 90)).save(buf, format="JPEG", quality=95)
+        raw_bytes = buf.getvalue()
+
+        low_b = vd.encode_jpeg_bytes(raw_bytes, max_dim=768, quality=80)
+        hi_b = vd.encode_jpeg_bytes(raw_bytes, max_dim=1280, quality=88)
+        with Image.open(io.BytesIO(low_b)) as im_low, Image.open(io.BytesIO(hi_b)) as im_hi:
+            self.assertEqual(max(im_low.size), 768)
+            self.assertEqual(max(im_hi.size), 1280)
+
+        item = {"photo_urls": ["https://images1.vinted.net/t/item/f1024/a.jpg"]}
+        hi_list = vd.build_stage2_highres_photos(
+            item,
+            raw_cache_by_url={"https://images1.vinted.net/t/item/f1024/a.jpg": raw_bytes},
+            fallback_photos=[low_b],
+        )
+        self.assertEqual(len(hi_list), 1)
+        with Image.open(io.BytesIO(hi_list[0])) as im_s2:
+            self.assertEqual(max(im_s2.size), 1280)
+
+    def test_step1_and_2_two_stage_funnel_adversarial_rejection_confirmation_and_fallback(self):
+        import json
+        from unittest import mock
+
+        watch = {"id": "th", "name": "Tommy Hilfiger — Geral (Homem · L)", "market_ref_price": 52.0}
+        item = {
+            "vinted_id": "55501",
+            "title": "Pull Tommy Hilfiger coton L",
+            "brand": "Tommy Hilfiger",
+            "size": "L",
+            "condition": "Muito bom",
+            "price": 15.0,
+            "description": "",
+            "url": "https://www.vinted.pt/items/55501",
+            "photo_urls": ["https://images1.vinted.net/t/a.jpg"] * 5,
+            "total_photos_found": 5,
+        }
+        photos = [b"fake_jpg"] * 5
+
+        s1_reject_json = json.dumps(_valid_audit(approved=False, score=4, has_visible_defect_or_fade=True))
+        pipe_a = vd.TwoStageAuditPipeline(max_stage2_per_run=4, stage2_enabled=True, min_stage1_score=7)
+        with mock.patch.object(vd, "call_gemini", return_value=(s1_reject_json, True, 5)),              mock.patch.object(vd, "run_stage2_verification") as m_s2:
+            out_a = vd.audit_deal_with_ai(watch, item, photos, pipeline=pipe_a)
+            self.assertFalse(out_a["approved"])
+            self.assertEqual(out_a["stage2_status"], "skipped_rejected")
+            m_s2.assert_not_called()
+
+        s1_ok_json = json.dumps(_valid_audit(approved=True, score=9, chest_cm=54.0, length_cm=70.0))
+        s2_refuted = vd._format_audit(
+            _valid_audit(approved=False, score=4, chest_cm=54.0, length_cm=65.0, tape_reading_evidence="Tecido termina nos 65 cm"),
+            source="gemini-3.8-flash",
+            used_vision=True,
+            photos_analyzed=5,
+            door_price=19.95,
+            brand="Tommy Hilfiger",
+            title=item["title"],
+            photo_count=5,
+        )
+        s2_refuted["stage2_model"] = "gemini-3.8-flash"
+        pipe_b = vd.TwoStageAuditPipeline(max_stage2_per_run=4, stage2_enabled=True, min_stage1_score=7)
+        with mock.patch.object(vd, "call_gemini", return_value=(s1_ok_json, True, 5)),              mock.patch.object(vd, "run_stage2_verification", return_value=s2_refuted) as m_s2:
+            out_b = vd.audit_deal_with_ai(watch, item, photos, pipeline=pipe_b)
+            self.assertFalse(out_b["approved"])
+            self.assertLessEqual(out_b["score"], 5)
+            self.assertEqual(out_b["stage2_status"], "rejected")
+            self.assertEqual(out_b["stage2_model"], "gemini-3.8-flash")
+            m_s2.assert_called_once()
+
+        s2_confirmed = vd._format_audit(
+            _valid_audit(approved=True, score=8, chest_cm=54.0, length_cm=71.0),
+            source="gemini-3.8-flash",
+            used_vision=True,
+            photos_analyzed=5,
+            door_price=19.95,
+            brand="Tommy Hilfiger",
+            title=item["title"],
+            photo_count=5,
+        )
+        s2_confirmed["stage2_model"] = "gemini-3.8-flash"
+        pipe_c = vd.TwoStageAuditPipeline(max_stage2_per_run=4, stage2_enabled=True, min_stage1_score=7)
+        with mock.patch.object(vd, "call_gemini", return_value=(s1_ok_json, True, 5)),              mock.patch.object(vd, "run_stage2_verification", return_value=s2_confirmed):
+            out_c = vd.audit_deal_with_ai(watch, item, photos, pipeline=pipe_c)
+            self.assertTrue(out_c["approved"])
+            self.assertEqual(out_c["score"], 8)
+            self.assertEqual(out_c["stage2_status"], "confirmed")
+            cap_c = vd._build_deal_caption(watch, item, out_c, rank=1, total_sent=1, total_approved=1)
+            self.assertIn("✓ gemini-3.8-flash", cap_c)
+
+        pipe_d = vd.TwoStageAuditPipeline(max_stage2_per_run=4, stage2_enabled=True, min_stage1_score=7)
+        with mock.patch.object(vd, "call_gemini", return_value=(s1_ok_json, True, 5)),              mock.patch.object(vd, "run_stage2_verification", return_value=None):
+            out_d = vd.audit_deal_with_ai(watch, item, photos, pipeline=pipe_d)
+            self.assertTrue(out_d["approved"])
+            self.assertEqual(out_d["score"], 7)
+            self.assertEqual(out_d["stage2_status"], "unavailable")
+
+    def test_step2_shared_core_filters_json_vision_pool_and_modular_prompts(self):
+        import ai_auditor_core as core
+
+        cfg = core.load_shared_ai_config("filters.json")
+        self.assertIn("gemini-3.5-flash-lite", cfg["stage1_models"])
+        self.assertIn("gemini-3.8-flash", cfg["verifier_models"])
+        self.assertIn("sambanova:gemma-4-31B-it", cfg["verifier_models"])
+
+        client = core.MultiProviderAIClient(
+            config=cfg,
+            api_keys={
+                "gemini": "gem_k",
+                "groq": "grq_k",
+                "sambanova": "smb_k",
+                "nvidia": "nv_k",
+                "openrouter": "or_k",
+            },
+        )
+        vis_pool = client.build_verifier_pool(require_vision=True)
+        self.assertIn("gemini-3.8-flash", vis_pool)
+        self.assertIn("sambanova:gemma-4-31B-it", vis_pool)
+        self.assertIn("nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", vis_pool)
+        self.assertNotIn("groq:openai/gpt-oss-120b", vis_pool)
+        self.assertNotIn("groq:qwen/qwen3.8-27b", vis_pool)
+
+        p_tommy = core.build_vinted_system_prompt(brand="Tommy Hilfiger", category="top", stage=1)
+        self.assertIn("TOMMY HILFIGER", p_tommy)
+        self.assertIn("www.tommy.com", p_tommy)
+        self.assertNotIn("MASSIMO DUTTI", p_tommy)
+        self.assertNotIn("IT 50 = W34", p_tommy)
+
+        p_gant_pants = core.build_vinted_system_prompt(brand="Gant", category="pants", stage=2)
+        self.assertIn("GANT", p_gant_pants)
+        self.assertIn("thigh_flat_cm", p_gant_pants)
+        self.assertIn("ADVOGADO DO DIABO", p_gant_pants)
+        self.assertNotIn("Camisas por colarinho", p_gant_pants)
+
+        p_deals = core.build_deal_monitor_system_prompt(
+            channel_name="Chollometro",
+            category_hint="Eletrónica",
+            filters_cfg=cfg["raw"],
+            stage=2,
+        )
+        self.assertIn("Chollometro", p_deals)
+        self.assertIn("35%", p_deals)
+        self.assertIn("product_exact_model", p_deals)
+        self.assertLess(p_deals.index('"hidden_conditions"'), p_deals.index('"approved"'))
+
+    def test_step3_feedback_store_callbacks_and_slash_feedback_non_destructive(self):
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as tmpd:
+            fb_path = Path(tmpd) / "fb.json"
+            store = vd.FeedbackStore(fb_path)
+            store.register_alert(
+                "77701",
+                {
+                    "brand": "Tommy Hilfiger",
+                    "category": "top",
+                    "title": "Pull Tommy L",
+                    "door_price": 19.95,
+                    "score": 8,
+                    "stage1_model": "gemini-3.5-flash-lite",
+                    "stage2_model": "gemini-3.8-flash",
+                    "stage2_status": "confirmed",
+                },
+            )
+            store.register_alert(
+                "77702",
+                {
+                    "brand": "Gant",
+                    "category": "pants",
+                    "title": "Chinos Gant Slim W34",
+                    "door_price": 21.0,
+                    "score": 7,
+                    "stage1_model": "gemini-3.5-flash-lite",
+                    "stage2_model": "gemini-3.8-flash",
+                    "stage2_status": "confirmed",
+                },
+            )
+
+            seen = {}
+            fake_updates = [
+                {
+                    "update_id": 100,
+                    "callback_query": {
+                        "id": "cq_other",
+                        "from": {"id": 12345},
+                        "data": "sold:42",
+                        "message": {"chat": {"id": 12345}, "message_id": 10},
+                    },
+                },
+                {
+                    "update_id": 101,
+                    "callback_query": {
+                        "id": "cq_1",
+                        "from": {"id": 12345},
+                        "data": "vdfb:good:ok:77701",
+                        "message": {"chat": {"id": 12345}, "message_id": 11, "text": "Avaliar achado #77701"},
+                    },
+                },
+                {
+                    "update_id": 102,
+                    "callback_query": {
+                        "id": "cq_2",
+                        "from": {"id": 12345},
+                        "data": "vdfb:fp:meas:77702",
+                        "message": {"chat": {"id": 12345}, "message_id": 12, "text": "Avaliar achado #77702"},
+                    },
+                },
+                {
+                    "update_id": 103,
+                    "message": {
+                        "chat": {"id": 12345},
+                        "text": "/feedback",
+                    },
+                },
+            ]
+
+            sent_texts = []
+            with mock.patch.object(vd, "tg_post", return_value=fake_updates),                  mock.patch.object(vd, "send_text_message", side_effect=lambda txt, **kw: sent_texts.append(txt)):
+                count = vd.process_telegram_log_commands(seen, feedback_store=store)
+
+            self.assertEqual(count, 3)
+            self.assertNotIn(100, seen["_meta"]["handled_log_update_ids"])
+            self.assertIn(101, seen["_meta"]["handled_log_update_ids"])
+            self.assertIn(102, seen["_meta"]["handled_log_update_ids"])
+            self.assertIn(103, seen["_meta"]["handled_log_update_ids"])
+
+            metrics = store.get_metrics()
+            self.assertEqual(metrics["total"], 2)
+            self.assertEqual(metrics["good"], 1)
+            self.assertEqual(metrics["fp"], 1)
+            self.assertEqual(metrics["precision_pct"], 50.0)
+            self.assertEqual(metrics["fp_reasons"], {"meas": 1})
+            self.assertTrue(sent_texts and "50.0%" in sent_texts[0])
+
+            store.save()
+            reloaded = vd.FeedbackStore(fb_path)
+            golden = reloaded.export_golden_cases()
+            self.assertEqual(len(golden), 2)
+            self.assertTrue(any(g["item_id"] == "77702" and not g["expected_approved"] for g in golden))
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

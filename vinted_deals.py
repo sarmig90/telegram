@@ -26,6 +26,16 @@ except ImportError:
     cffi_requests = None
 
 from api_quota_tracker import QuotaTracker, fetch_apify_limits
+from ai_auditor_core import (
+    FP_REASON_LABELS,
+    FeedbackStore,
+    MultiProviderAIClient,
+    TwoStageAuditPipeline,
+    build_vinted_system_prompt,
+    encode_jpeg_bytes,
+    encode_photo_batch,
+    load_shared_ai_config,
+)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -74,11 +84,16 @@ MAX_FREE_PROXY_CALLS_PER_DAY = int(os.getenv("MAX_FREE_PROXY_CALLS_PER_DAY") or 
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
 GROQ_API_KEY = (os.getenv("GROQ_API_KEY") or "").strip()
 OPENROUTER_API_KEY = (os.getenv("OPENROUTER_API_KEY") or "").strip()
+SAMBANOVA_API_KEY = (os.getenv("SAMBANOVA_API_KEY") or "").strip()
+NVIDIA_API_KEY = (os.getenv("NVIDIA_API_KEY") or "").strip()
 AI_GEMINI_MODEL = (os.getenv("AI_GEMINI_MODEL") or "").strip()
 AI_GROQ_MODEL = (os.getenv("AI_GROQ_MODEL") or "").strip()
 
 WATCHES_FILE = Path(os.getenv("WATCHES_FILE") or "vinted_watches.json")
 SEEN_FILE = Path(os.getenv("SEEN_FILE") or "vinted_deals_seen.json")
+FILTERS_FILE = Path(os.getenv("FILTERS_FILE") or "filters.json")
+FEEDBACK_FILE = Path(os.getenv("FEEDBACK_FILE") or "vinted_deals_feedback.json")
+SHARED_AI_CONFIG = load_shared_ai_config(FILTERS_FILE)
 
 ESTIMATED_SHIPPING_EUR = float(os.getenv("ESTIMATED_SHIPPING_EUR") or "3.50")
 MIN_DISCOUNT_PCT = float(os.getenv("MIN_DISCOUNT_PCT") or "0.35")
@@ -97,6 +112,11 @@ MAX_DOOR_PRICE_NO_CARE_OR_BACK = float(os.getenv("MAX_DOOR_PRICE_NO_CARE_OR_BACK
 MAX_ALERT_PHOTOS = max(1, min(10, int(os.getenv("MAX_ALERT_PHOTOS") or "10")))
 AUDIT_IMAGE_MAX_DIM = int(os.getenv("AUDIT_IMAGE_MAX_DIM") or "768")
 AUDIT_IMAGE_QUALITY = int(os.getenv("AUDIT_IMAGE_QUALITY") or "80")
+STAGE2_VERIFIER_ENABLED = (os.getenv("STAGE2_VERIFIER_ENABLED") or "true").lower() == "true"
+MAX_STAGE2_VERIFICATIONS_PER_RUN = max(0, int(os.getenv("MAX_STAGE2_VERIFICATIONS_PER_RUN") or "4"))
+STAGE2_IMAGE_MAX_DIM = int(os.getenv("STAGE2_IMAGE_MAX_DIM") or "1280")
+STAGE2_IMAGE_QUALITY = int(os.getenv("STAGE2_IMAGE_QUALITY") or "88")
+USE_MODULAR_PROMPTS = (os.getenv("USE_MODULAR_PROMPTS") or "true").lower() == "true"
 AI_TEMPERATURE = max(0.1, min(0.2, float(os.getenv("AI_TEMPERATURE") or "0.15")))
 ENRICH_ITEM_DETAILS = (os.getenv("ENRICH_ITEM_DETAILS") or "true").lower() == "true"
 ENRICH_ITEM_VIA_PROXY = (os.getenv("ENRICH_ITEM_VIA_PROXY") or "false").lower() == "true"
@@ -310,10 +330,12 @@ RIGOR NAS MEDIDAS E NO CAMPO `fit_note` (Ação/Medidas)
   - Em `pants`: **cintura plana E comprimento lateral (outseam)**; quando `thigh_flat_cm` faltar (especialmente em corte Slim), exigir explicitamente a confirmação da **largura plana da coxa logo abaixo do gancho (mínimo 31 cm)**, além de cintura plana e `outseam` caso também faltem.
 - Só aprova (`approved = true`) se `score >= 7` e ZERO critérios de rejeição forem violados.
 
-FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL)
+FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL — PREENCHE FACTOS E EVIDÊNCIAS ANTES DE DECIDIR `score` E `approved`)
 {
-  "approved": boolean,
-  "score": integer (1 a 10),
+  "care_label_literal": "Transcrição literal da composição/percentagens lidas na foto da etiqueta interior (ou '' se ausente/ilegível)",
+  "tape_reading_evidence": "Leitura literal do ponto 0 cm e do bordo físico do tecido na fita métrica (ou '' se sem fita)",
+  "defect_check": "Observação objetiva das zonas visíveis (gola, punhos, costuras, malha escura, borboto, manchas) e zonas não visíveis",
+  "age_markers_found": "Marcadores de ano/coleção lidos nas etiquetas (ex.: '2022', 'www.tommy.com', 'Cotton Cashmere', '6/13', ou '')",
   "category": "top" | "outerwear" | "pants",
   "material_confirmed": "string (ex.: '100% algodão', '100% lã merino', 'penugem e penas', 'não legível', 'não visível')",
   "synthetic_pct": integer | null,
@@ -343,7 +365,9 @@ FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL)
   "thigh_flat_cm": number | null,
   "verdict": "Resumo direto em 1-2 frases: material confirmado apenas pela etiqueta interior, tamanho exato na etiqueta, estado das zonas visíveis, avaliação do preço à porta (sem referir ref.) e motivo objetivo da nota.",
   "fit_note": "Nota prática em 1-2 frases: medidas extraídas (se houver), risco de corte/encolhimento/largura (ex.: ombros >= 49 cm em Regular Fit) e pedido explícito das medidas críticas em falta (axila a axila E comprimento nas costas em tops/casacos; cintura plana, outseam E largura plana da coxa logo abaixo do gancho com mínimo 31 cm em calças).",
-  "styling_note": "Se approved = true, 1 frase curta e concreta (máx. 160 car.) com as cores que melhor combinam (ex.: calças/chinos, sobreposição, calçado) e os estilos adequados (ex.: smart casual, escritório, casual limpo). Se approved = false, devolve string vazia ""."
+  "styling_note": "Se approved = true, 1 frase curta e concreta (máx. 160 car.) com as cores que melhor combinam (ex.: calças/chinos, sobreposição, calçado) e os estilos adequados (ex.: smart casual, escritório, casual limpo). Se approved = false, devolve string vazia "".",
+  "score": integer (1 a 10 — atribuído APÓS os factos acima),
+  "approved": boolean (decisão final baseada nos factos acima)
 }"""
 
 _GEMINI_MODELS_CACHE: list[str] | None = None
@@ -366,6 +390,8 @@ def _active_secret_values() -> list[str]:
         GEMINI_API_KEY,
         GROQ_API_KEY,
         OPENROUTER_API_KEY,
+        SAMBANOVA_API_KEY,
+        NVIDIA_API_KEY,
         ZENROWS_API_KEY,
         SCRAPINGANT_API_KEY,
         SCRAPEDO_API_KEY,
@@ -410,6 +436,10 @@ _DIRECT_DETAIL_BLOCKED = False
 _EXHAUSTED_FREE_SCRAPERS: set[str] = set()
 _APIFY_TOKEN_HEALTH: dict[str, bool] = {}
 QUOTA: QuotaTracker | None = None
+FEEDBACK_STORE: FeedbackStore | None = None
+_SHARED_AI_CLIENT: MultiProviderAIClient | None = None
+_STAGE2_PIPELINE: TwoStageAuditPipeline | None = None
+_LAST_AI_MODEL_USED: str = ""
 
 
 def _parse_int_header(headers: Any, key: str) -> int | None:
@@ -854,26 +884,60 @@ def _mark_handled_log_update_id(seen: dict[str, dict[str, Any]], update_id: int)
     seen["_meta"] = meta
 
 
-def process_telegram_log_commands(seen: dict[str, dict[str, Any]]) -> int:
+_FEEDBACK_CMD_RE = re.compile(r"^/feedback(?:@[A-Za-z0-9_]+)?\s*$", re.IGNORECASE)
+
+
+def _answer_callback_quiet(callback_query_id: str, text: str) -> None:
+    if DRY_RUN:
+        return
+    try:
+        tg_post("answerCallbackQuery", payload={"callback_query_id": callback_query_id, "text": text[:180]})
+    except Exception:
+        pass
+
+
+def _edit_feedback_bar_quiet(chat_id: int, message_id: int, text: str) -> None:
+    if DRY_RUN:
+        return
+    try:
+        tg_post(
+            "editMessageText",
+            payload={
+                "chat_id": chat_id,
+                "message_id": message_id,
+                "text": text[:4096],
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True,
+            },
+        )
+    except Exception:
+        pass
+
+
+def process_telegram_log_commands(
+    seen: dict[str, dict[str, Any]],
+    feedback_store: FeedbackStore | None = None,
+) -> int:
     """
-    Lê comandos `/log` pendentes via `getUpdates` em MODO NÃO DESTRUTIVO (sem `offset`),
-    para nunca consumir cliques de botões nem comandos do `vinted_clearance.py`.
-    Suporta chat direto/grupo (`message`) e canal (`channel_post`).
+    Lê comandos `/log`, `/feedback` e cliques nos botões `vdfb:*` via `getUpdates`
+    em MODO NÃO DESTRUTIVO (sem `offset`), para nunca consumir cliques nem comandos
+    do `vinted_clearance.py`.
     """
+    fb_store = feedback_store if feedback_store is not None else FEEDBACK_STORE
     try:
         updates = tg_post(
             "getUpdates",
             payload={
                 "timeout": 0,
                 "limit": 100,
-                "allowed_updates": ["message", "channel_post"],
+                "allowed_updates": ["message", "channel_post", "callback_query"],
             },
         )
     except Exception as exc:
         if "409" in str(exc):
             log.info("getUpdates ignorado (HTTP 409 — outro processo a ler updates neste instante).")
         else:
-            log.warning("Falha ao verificar comandos /log no Telegram: %s", exc)
+            log.warning("Falha ao verificar comandos /log e feedback no Telegram: %s", exc)
         return 0
 
     if not isinstance(updates, list):
@@ -892,6 +956,60 @@ def process_telegram_log_commands(seen: dict[str, dict[str, Any]]) -> int:
         if uid in handled_ids:
             continue
 
+        cq = upd.get("callback_query")
+        if isinstance(cq, dict):
+            cb_data = str(cq.get("data") or "").strip()
+            if not cb_data.startswith("vdfb:"):
+                continue
+            sender_id = (cq.get("from") or {}).get("id")
+            msg_obj = cq.get("message") or {}
+            chat_id_raw = (msg_obj.get("chat") or {}).get("id")
+            try:
+                cid = int(chat_id_raw)
+            except (TypeError, ValueError):
+                cid = None
+            try:
+                sid = int(sender_id)
+            except (TypeError, ValueError):
+                sid = None
+            if (cid not in LOG_ALLOWED_CHAT_IDS) and (sid not in LOG_ALLOWED_CHAT_IDS):
+                continue
+
+            parts = cb_data.split(":")
+            if len(parts) < 4:
+                continue
+            _, verdict_tok, reason_tok, vid = parts[0], parts[1], parts[2], parts[3]
+            _mark_handled_log_update_id(seen, uid)
+            handled_ids.add(uid)
+            processed += 1
+
+            if fb_store is not None:
+                entry = fb_store.record_feedback(
+                    item_id=vid,
+                    verdict=verdict_tok,
+                    reason=reason_tok,
+                    user_id=sid,
+                )
+                lbl = FP_REASON_LABELS.get(entry["reason"], entry["reason"])
+                icon = "✅" if entry["verdict"] == "good" else "❌"
+                _answer_callback_quiet(str(cq.get("id") or ""), f"{icon} Registado: {lbl}")
+                msg_id = msg_obj.get("message_id")
+                if cid is not None and msg_id is not None and str(msg_obj.get("text") or "").startswith("Avaliar achado"):
+                    _edit_feedback_bar_quiet(
+                        cid,
+                        int(msg_id),
+                        f"{icon} <b>Feedback registado (#{html.escape(vid)}):</b> {html.escape(lbl)}",
+                    )
+                log.info(
+                    "Feedback registado para #%s: verdict=%s reason=%s (marca=%s, modelo=%s)",
+                    vid,
+                    entry["verdict"],
+                    entry["reason"],
+                    entry.get("brand"),
+                    entry.get("stage2_model") or entry.get("stage1_model"),
+                )
+            continue
+
         msg = upd.get("message") or upd.get("channel_post")
         if not isinstance(msg, dict):
             continue
@@ -905,6 +1023,19 @@ def process_telegram_log_commands(seen: dict[str, dict[str, Any]]) -> int:
             continue
 
         text = str(msg.get("text") or "").strip()
+
+        if _FEEDBACK_CMD_RE.match(text):
+            _mark_handled_log_update_id(seen, uid)
+            handled_ids.add(uid)
+            processed += 1
+            if fb_store is not None:
+                send_text_message(
+                    fb_store.build_telegram_summary_html("Precisão da Auditoria IA — Radar Vinted"),
+                    chat_id=cid,
+                    disable_notification=True,
+                )
+            continue
+
         parsed = parse_log_command(text)
         if parsed is None:
             continue
@@ -972,11 +1103,17 @@ def _build_deal_caption(
 
     n_photos = int(audit.get("photos_analyzed") or 0)
     n_photos_total = max(n_photos, int(audit.get("photos_total") or n_photos))
+    s2_status = str(audit.get("stage2_status") or "")
+    s2_model = str(audit.get("stage2_model") or "")
+    if s2_status == "confirmed" and s2_model:
+        src_lbl = f"✓ {s2_model}"
+    else:
+        src_lbl = str(audit.get("source") or "ia")
     if n_photos > 0:
         photo_lbl = f"{n_photos}/{n_photos_total} foto" if n_photos_total == 1 else f"{n_photos}/{n_photos_total} fotos"
-        audit_meta = f"{audit['source']} · {photo_lbl}"
+        audit_meta = f"{src_lbl} · {photo_lbl}"
     else:
-        audit_meta = audit["source"]
+        audit_meta = src_lbl
 
     title_txt = _truncate_text(str(item.get("title") or "").strip(), 140)
     head = (
@@ -1102,9 +1239,22 @@ def send_deal_alert(
         max_plain_chars=1020,
     )
 
+    vid = str(item.get("vinted_id") or "")
+    feedback_rows = [
+        [
+            {"text": "✅ Bom", "callback_data": f"vdfb:good:ok:{vid}"},
+            {"text": "❌ Falso +", "callback_data": f"vdfb:fp:fp:{vid}"},
+        ],
+        [
+            {"text": "📏 Medida", "callback_data": f"vdfb:fp:meas:{vid}"},
+            {"text": "🕰️ Antigo", "callback_data": f"vdfb:fp:old:{vid}"},
+            {"text": "🎨 Desgaste", "callback_data": f"vdfb:fp:fade:{vid}"},
+        ],
+    ]
     reply_markup = {
         "inline_keyboard": [
-            [{"text": "🛒 Abrir na Vinted", "url": item["url"]}]
+            [{"text": "🛒 Abrir na Vinted", "url": item["url"]}],
+            *feedback_rows,
         ]
     }
 
@@ -1133,7 +1283,7 @@ def send_deal_alert(
                     pb,
                     "image/jpeg",
                 )
-            tg_post(
+            album_res = tg_post(
                 "sendMediaGroup",
                 payload={
                     "chat_id": str(CHAT_ID),
@@ -1141,6 +1291,20 @@ def send_deal_alert(
                 },
                 files=files_payload,
             )
+            try:
+                bar_payload: dict[str, Any] = {
+                    "chat_id": CHAT_ID,
+                    "text": f"Avaliar achado <b>#{html.escape(vid)}</b> ({html.escape(str(item.get('brand') or watch.get('name') or '')[:32])} · IA {audit['score']}/10):",
+                    "parse_mode": "HTML",
+                    "disable_web_page_preview": True,
+                    "disable_notification": True,
+                    "reply_markup": {"inline_keyboard": feedback_rows},
+                }
+                if isinstance(album_res, list) and album_res and isinstance(album_res[0], dict) and album_res[0].get("message_id"):
+                    bar_payload["reply_to_message_id"] = album_res[0]["message_id"]
+                tg_post("sendMessage", payload=bar_payload)
+            except Exception as fb_exc:
+                log.debug("Aviso não crítico ao enviar barra de feedback para #%s: %s", vid, fb_exc)
             return
         except Exception as exc:
             log.warning(
@@ -2924,26 +3088,37 @@ def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
 # =============================================================================
 # 6. AUDITORIA VISUAL CÉTICA & RIGOROSA (VISÃO OBRIGATÓRIA PARA APROVAR)
 # =============================================================================
-def download_jpeg(url: str) -> bytes | None:
+def download_raw_image(url: str) -> bytes | None:
     if not url:
         return None
     try:
         r = requests.get(url, headers=HTTP_HEADERS, timeout=20)
         r.raise_for_status()
-        with Image.open(io.BytesIO(r.content)) as img:
-            rgb = img.convert("RGB")
-            rgb.thumbnail((AUDIT_IMAGE_MAX_DIM, AUDIT_IMAGE_MAX_DIM))
-            out = io.BytesIO()
-            rgb.save(out, format="JPEG", quality=AUDIT_IMAGE_QUALITY, optimize=True)
-            return out.getvalue()
+        return r.content
     except Exception as exc:
         log.debug("Falha ao descarregar imagem %s: %s", url[:60], exc)
+        return None
+
+
+def download_jpeg(
+    url: str,
+    max_dim: int = AUDIT_IMAGE_MAX_DIM,
+    quality: int = AUDIT_IMAGE_QUALITY,
+) -> bytes | None:
+    raw = download_raw_image(url)
+    if not raw:
+        return None
+    try:
+        return encode_jpeg_bytes(raw, max_dim=max_dim, quality=quality)
+    except Exception as exc:
+        log.debug("Falha ao codificar imagem %s: %s", url[:60], exc)
         return None
 
 
 def download_item_photos(
     item: dict[str, Any],
     cache_by_url: dict[str, bytes] | None = None,
+    raw_cache_by_url: dict[str, bytes] | None = None,
 ) -> list[bytes]:
     raw_urls = item.get("photo_urls") or ([item["cover_url"]] if item.get("cover_url") else [])
     urls = select_audit_photo_urls(raw_urls, max_photos=MAX_AUDIT_PHOTOS)
@@ -2951,12 +3126,43 @@ def download_item_photos(
     for u in urls:
         b = cache_by_url.get(u) if cache_by_url is not None else None
         if b is None:
-            b = download_jpeg(u)
+            raw = raw_cache_by_url.get(u) if raw_cache_by_url is not None else None
+            if raw is None:
+                raw = download_raw_image(u)
+                if raw and raw_cache_by_url is not None:
+                    raw_cache_by_url[u] = raw
+            if raw:
+                try:
+                    b = encode_jpeg_bytes(raw, max_dim=AUDIT_IMAGE_MAX_DIM, quality=AUDIT_IMAGE_QUALITY)
+                except Exception as exc:
+                    log.debug("Falha ao codificar imagem %s: %s", u[:60], exc)
+                    b = None
             if b and cache_by_url is not None:
                 cache_by_url[u] = b
         if b:
             imgs.append(b)
     return imgs
+
+
+def build_stage2_highres_photos(
+    item: dict[str, Any],
+    raw_cache_by_url: dict[str, bytes] | None = None,
+    fallback_photos: list[bytes] | None = None,
+) -> list[bytes]:
+    """Re-codifica em alta resolução (1280px q=88) a partir dos bytes originais já em memória (0 pedidos HTTP extra)."""
+    if raw_cache_by_url:
+        raw_urls = item.get("photo_urls") or ([item["cover_url"]] if item.get("cover_url") else [])
+        urls = select_audit_photo_urls(raw_urls, max_photos=MAX_AUDIT_PHOTOS)
+        raw_list = [raw_cache_by_url[u] for u in urls if u in raw_cache_by_url]
+        if raw_list:
+            hi_res = encode_photo_batch(
+                raw_list,
+                max_dim=STAGE2_IMAGE_MAX_DIM,
+                quality=STAGE2_IMAGE_QUALITY,
+            )
+            if hi_res:
+                return hi_res
+    return list(fallback_photos or [])
 
 
 def download_alert_photos(
@@ -3056,7 +3262,7 @@ def _record_gemini_transient_failure(model: str, reason: str) -> None:
         )
 
 
-def call_gemini(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool, int]:
+def call_gemini(user_prompt: str, photos_bytes: list[bytes], system_prompt: str | None = None) -> tuple[str, bool, int]:
     available = _ordered_available_gemini_models()
     if not available:
         raise RuntimeError("Todos os modelos Gemini atingiram quota (429) nesta execução.")
@@ -3084,7 +3290,7 @@ def call_gemini(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool,
                     "Content-Type": "application/json",
                 },
                 json={
-                    "systemInstruction": {"parts": [{"text": AUDITOR_SYSTEM_PROMPT}]},
+                    "systemInstruction": {"parts": [{"text": system_prompt or AUDITOR_SYSTEM_PROMPT}]},
                     "contents": [{"parts": parts}],
                     "generationConfig": {
                         "temperature": AI_TEMPERATURE,
@@ -3120,6 +3326,8 @@ def call_gemini(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool,
                 QUOTA.record_ai("gemini", model, ok=True, tokens=tokens)
             _GEMINI_TRANSIENT_FAILS[model] = 0
             _DEGRADED_GEMINI_MODELS.discard(model)
+            global _LAST_AI_MODEL_USED
+            _LAST_AI_MODEL_USED = model
             text = "".join(p.get("text", "") for p in body["candidates"][0]["content"]["parts"])
             return text, bool(selected_photos), len(selected_photos)
         except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as exc:
@@ -3150,7 +3358,7 @@ def get_groq_models() -> list[str]:
     return _GROQ_MODELS_CACHE
 
 
-def call_groq_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool, int]:
+def call_groq_vision(user_prompt: str, photos_bytes: list[bytes], system_prompt: str | None = None) -> tuple[str, bool, int]:
     if not photos_bytes:
         raise RuntimeError("Sem fotografia para auditoria visual na Groq.")
 
@@ -3206,7 +3414,7 @@ def call_groq_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, 
             "model": model,
             "temperature": AI_TEMPERATURE,
             "messages": [
-                {"role": "system", "content": AUDITOR_SYSTEM_PROMPT},
+                {"role": "system", "content": system_prompt or AUDITOR_SYSTEM_PROMPT},
                 {"role": "user", "content": user_content},
             ],
         },
@@ -3227,10 +3435,12 @@ def call_groq_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, 
     tokens = int((data.get("usage") or {}).get("total_tokens") or 0)
     if QUOTA:
         QUOTA.record_ai("groq", model, ok=True, tokens=tokens, rpd_remaining=rpd_rem, rpd_limit=rpd_lim)
+    global _LAST_AI_MODEL_USED
+    _LAST_AI_MODEL_USED = f"groq:{model}"
     return data["choices"][0]["message"]["content"], True, len(selected_photos)
 
 
-def call_openrouter_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple[str, bool, int]:
+def call_openrouter_vision(user_prompt: str, photos_bytes: list[bytes], system_prompt: str | None = None) -> tuple[str, bool, int]:
     if not photos_bytes:
         raise RuntimeError("Sem fotografia para auditoria visual no OpenRouter.")
 
@@ -3263,7 +3473,7 @@ def call_openrouter_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple
                 "model": model,
                 "temperature": AI_TEMPERATURE,
                 "messages": [
-                    {"role": "system", "content": AUDITOR_SYSTEM_PROMPT},
+                    {"role": "system", "content": system_prompt or AUDITOR_SYSTEM_PROMPT},
                     {"role": "user", "content": user_content},
                 ],
             },
@@ -3286,6 +3496,8 @@ def call_openrouter_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple
         tokens = int((data.get("usage") or {}).get("total_tokens") or 0)
         if QUOTA:
             QUOTA.record_ai("openrouter", model, ok=True, tokens=tokens)
+        global _LAST_AI_MODEL_USED
+        _LAST_AI_MODEL_USED = f"openrouter:{model}"
         return data["choices"][0]["message"]["content"], True, len(batch)
 
     assert last_resp is not None
@@ -3867,6 +4079,10 @@ def _format_audit(
     )
 
     audit = {
+        "care_label_literal": str(parsed.get("care_label_literal") or "").strip()[:200],
+        "tape_reading_evidence": str(parsed.get("tape_reading_evidence") or "").strip()[:200],
+        "defect_check": str(parsed.get("defect_check") or "").strip()[:220],
+        "age_markers_found": str(parsed.get("age_markers_found") or "").strip()[:160],
         "approved": approved,
         "score": score,
         "category": str(raw_cat or "").strip().lower(),
@@ -3940,6 +4156,10 @@ def _empty_rejected_audit(
 ) -> dict[str, Any]:
     cat = _normalize_category(default_item_type)
     return {
+        "care_label_literal": "",
+        "tape_reading_evidence": "",
+        "defect_check": "",
+        "age_markers_found": "",
         "approved": False,
         "score": score,
         "category": cat,
@@ -3986,11 +4206,139 @@ def _empty_rejected_audit(
         "audit_gate_triggered": False,
         "audit_gate_reasons": [],
         "score_cap_reasons": [],
+        "stage1_model": source,
+        "stage1_score": score,
+        "stage2_model": None,
+        "stage2_status": "skipped_rejected",
     }
 
 
+def _get_shared_ai_client() -> MultiProviderAIClient:
+    global _SHARED_AI_CLIENT
+    if _SHARED_AI_CLIENT is None:
+        _SHARED_AI_CLIENT = MultiProviderAIClient(
+            config=SHARED_AI_CONFIG,
+            api_keys={
+                "gemini": GEMINI_API_KEY,
+                "groq": GROQ_API_KEY,
+                "openrouter": OPENROUTER_API_KEY,
+                "sambanova": SAMBANOVA_API_KEY,
+                "nvidia": NVIDIA_API_KEY,
+            },
+            quota_tracker=QUOTA,
+            demote_after_5xx=GEMINI_DEMOTE_AFTER_5XX,
+        )
+    else:
+        _SHARED_AI_CLIENT.quota = QUOTA
+    return _SHARED_AI_CLIENT
+
+
+def _get_stage2_pipeline() -> TwoStageAuditPipeline:
+    global _STAGE2_PIPELINE
+    if _STAGE2_PIPELINE is None:
+        _STAGE2_PIPELINE = TwoStageAuditPipeline(
+            max_stage2_per_run=MAX_STAGE2_VERIFICATIONS_PER_RUN,
+            stage2_enabled=STAGE2_VERIFIER_ENABLED,
+            min_stage1_score=MIN_AI_SCORE,
+        )
+    return _STAGE2_PIPELINE
+
+
+def build_stage2_adversarial_prompt(
+    watch: dict[str, Any],
+    item: dict[str, Any],
+    stage1_audit: dict[str, Any],
+    num_photos: int,
+) -> str:
+    base = build_item_audit_prompt(watch, item, num_photos)
+    s1_summary = {
+        "stage1_model": stage1_audit.get("stage1_model") or stage1_audit.get("source"),
+        "stage1_score": stage1_audit.get("score"),
+        "category": stage1_audit.get("category"),
+        "material_confirmed": stage1_audit.get("material_confirmed"),
+        "care_label_literal": stage1_audit.get("care_label_literal"),
+        "tape_reading_evidence": stage1_audit.get("tape_reading_evidence"),
+        "chest_cm": stage1_audit.get("chest_cm"),
+        "length_cm": stage1_audit.get("length_cm"),
+        "shoulder_cm": stage1_audit.get("shoulder_cm"),
+        "outseam_cm": stage1_audit.get("outseam_cm"),
+        "waist_flat_cm": stage1_audit.get("waist_flat_cm"),
+        "thigh_flat_cm": stage1_audit.get("thigh_flat_cm"),
+        "production_year": stage1_audit.get("production_year"),
+        "age_markers_found": stage1_audit.get("age_markers_found"),
+        "verdict": stage1_audit.get("verdict"),
+    }
+    return (
+        f"{base}\n\n"
+        "=== PRÉ-APROVAÇÃO DA FASE 1 (TENTA REFUTAR EM ALTA RESOLUÇÃO 1280px) ===\n"
+        f"{json.dumps(s1_summary, ensure_ascii=False)}\n\n"
+        "Reinspeciona cuidadosamente as fotos em alta resolução (fita métrica no bordo físico do tecido, "
+        "etiqueta interior literal, marcadores de coleção antiga e desgaste em tecido escuro) e devolve o JSON final."
+    )
+
+
+def run_stage2_verification(
+    watch: dict[str, Any],
+    item: dict[str, Any],
+    stage1_audit: dict[str, Any],
+    stage2_photos: list[bytes],
+    door_price: float,
+    brand: str,
+    title: str,
+    description: str,
+    size: str,
+    photos_total: int,
+) -> dict[str, Any] | None:
+    """Executa a Fase 2 (Juiz Sénior / Advogado do Diabo) com modelos de `filters.json` e fotos a 1280px."""
+    if not stage2_photos:
+        return None
+    client = _get_shared_ai_client()
+    verifier_pool = client.build_verifier_pool(require_vision=True)
+    if not verifier_pool:
+        return None
+
+    cat = str(stage1_audit.get("category") or _infer_item_type(item))
+    sys_prompt = build_vinted_system_prompt(brand=brand, title=title, category=cat, stage=2)
+    user_prompt = build_stage2_adversarial_prompt(watch, item, stage1_audit, len(stage2_photos))
+    thinking_lvl = SHARED_AI_CONFIG.get("verifier_thinking_level") or None
+
+    parsed, model_label, n_sent = client.invoke_json_pool(
+        model_specs=verifier_pool,
+        system_prompt=sys_prompt,
+        user_prompt=user_prompt,
+        photos_bytes=stage2_photos,
+        temperature=AI_TEMPERATURE,
+        thinking_level=thinking_lvl,
+        max_photos_gemini=MAX_AUDIT_PHOTOS,
+        max_photos_other=min(MAX_AUDIT_PHOTOS, 5),
+    )
+    if not isinstance(parsed, dict) or "approved" not in parsed:
+        return None
+
+    res = _format_audit(
+        parsed,
+        source=model_label,
+        used_vision=True,
+        photos_analyzed=n_sent,
+        door_price=door_price,
+        brand=brand,
+        title=title,
+        default_item_type=cat,
+        photo_count=len(stage2_photos),
+        photos_total=photos_total,
+        description=description,
+        size=size,
+    )
+    res["stage2_model"] = model_label
+    return res
+
+
 def audit_deal_with_ai(
-    watch: dict[str, Any], item: dict[str, Any], photos_bytes: list[bytes]
+    watch: dict[str, Any],
+    item: dict[str, Any],
+    photos_bytes: list[bytes],
+    raw_photos_cache: dict[str, bytes] | None = None,
+    pipeline: TwoStageAuditPipeline | None = None,
 ) -> dict[str, Any]:
     default_item_type = _infer_item_type(item)
     if not photos_bytes:
@@ -4009,80 +4357,114 @@ def audit_deal_with_ai(
     description = str(item.get("description") or "")
     size = str(item.get("size") or "")
     photos_total = int(item.get("total_photos_found") or len(photos_bytes))
-
-    if GEMINI_API_KEY:
-        try:
-            raw, used_vis, n_sent = call_gemini(user_prompt, photos_bytes)
-            parsed = extract_json_payload(raw)
-            if isinstance(parsed, dict) and "approved" in parsed:
-                return _format_audit(
-                    parsed,
-                    "gemini",
-                    used_vis,
-                    photos_analyzed=n_sent,
-                    door_price=door_price,
-                    brand=brand,
-                    title=title,
-                    default_item_type=default_item_type,
-                    photo_count=len(photos_bytes),
-                    photos_total=photos_total,
-                    description=description,
-                    size=size,
-                )
-        except Exception as exc:
-            log.warning("IA 'gemini' falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
-
-    if GROQ_API_KEY:
-        try:
-            raw, used_vis, n_sent = call_groq_vision(user_prompt, photos_bytes)
-            parsed = extract_json_payload(raw)
-            if isinstance(parsed, dict) and "approved" in parsed:
-                return _format_audit(
-                    parsed,
-                    "groq",
-                    used_vis,
-                    photos_analyzed=n_sent,
-                    door_price=door_price,
-                    brand=brand,
-                    title=title,
-                    default_item_type=default_item_type,
-                    photo_count=len(photos_bytes),
-                    photos_total=photos_total,
-                    description=description,
-                    size=size,
-                )
-        except Exception as exc:
-            log.warning("IA 'groq' (visão) falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
-
-    if OPENROUTER_API_KEY:
-        try:
-            raw, used_vis, n_sent = call_openrouter_vision(user_prompt, photos_bytes)
-            parsed = extract_json_payload(raw)
-            if isinstance(parsed, dict) and "approved" in parsed:
-                return _format_audit(
-                    parsed,
-                    "openrouter",
-                    used_vis,
-                    photos_analyzed=n_sent,
-                    door_price=door_price,
-                    brand=brand,
-                    title=title,
-                    default_item_type=default_item_type,
-                    photo_count=len(photos_bytes),
-                    photos_total=photos_total,
-                    description=description,
-                    size=size,
-                )
-        except Exception as exc:
-            log.warning("IA 'openrouter' (visão) falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
-
-    return _empty_rejected_audit(
-        default_item_type=default_item_type,
-        score=5,
-        verdict="Sem auditoria visual disponível (todos os modelos de visão falharam nesta tentativa).",
-        fit_note="Rejeitado por evidência insuficiente — não aprovar sem validação visual da foto.",
-        source="fallback",
+    stage1_sys_prompt = (
+        build_vinted_system_prompt(brand=brand, title=title, category=default_item_type, stage=1)
+        if USE_MODULAR_PROMPTS
+        else AUDITOR_SYSTEM_PROMPT
     )
+
+    def _run_stage1() -> dict[str, Any]:
+        if GEMINI_API_KEY:
+            try:
+                raw, used_vis, n_sent = call_gemini(user_prompt, photos_bytes, system_prompt=stage1_sys_prompt)
+                parsed = extract_json_payload(raw)
+                if isinstance(parsed, dict) and "approved" in parsed:
+                    out = _format_audit(
+                        parsed,
+                        "gemini",
+                        used_vis,
+                        photos_analyzed=n_sent,
+                        door_price=door_price,
+                        brand=brand,
+                        title=title,
+                        default_item_type=default_item_type,
+                        photo_count=len(photos_bytes),
+                        photos_total=photos_total,
+                        description=description,
+                        size=size,
+                    )
+                    out["stage1_model"] = _LAST_AI_MODEL_USED or "gemini"
+                    return out
+            except Exception as exc:
+                log.warning("IA 'gemini' falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
+
+        if GROQ_API_KEY:
+            try:
+                raw, used_vis, n_sent = call_groq_vision(user_prompt, photos_bytes, system_prompt=stage1_sys_prompt)
+                parsed = extract_json_payload(raw)
+                if isinstance(parsed, dict) and "approved" in parsed:
+                    out = _format_audit(
+                        parsed,
+                        "groq",
+                        used_vis,
+                        photos_analyzed=n_sent,
+                        door_price=door_price,
+                        brand=brand,
+                        title=title,
+                        default_item_type=default_item_type,
+                        photo_count=len(photos_bytes),
+                        photos_total=photos_total,
+                        description=description,
+                        size=size,
+                    )
+                    out["stage1_model"] = _LAST_AI_MODEL_USED or "groq"
+                    return out
+            except Exception as exc:
+                log.warning("IA 'groq' (visão) falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
+
+        if OPENROUTER_API_KEY:
+            try:
+                raw, used_vis, n_sent = call_openrouter_vision(user_prompt, photos_bytes, system_prompt=stage1_sys_prompt)
+                parsed = extract_json_payload(raw)
+                if isinstance(parsed, dict) and "approved" in parsed:
+                    out = _format_audit(
+                        parsed,
+                        "openrouter",
+                        used_vis,
+                        photos_analyzed=n_sent,
+                        door_price=door_price,
+                        brand=brand,
+                        title=title,
+                        default_item_type=default_item_type,
+                        photo_count=len(photos_bytes),
+                        photos_total=photos_total,
+                        description=description,
+                        size=size,
+                    )
+                    out["stage1_model"] = _LAST_AI_MODEL_USED or "openrouter"
+                    return out
+            except Exception as exc:
+                log.warning("IA 'openrouter' (visão) falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
+
+        return _empty_rejected_audit(
+            default_item_type=default_item_type,
+            score=5,
+            verdict="Sem auditoria visual disponível (todos os modelos de visão falharam nesta tentativa).",
+            fit_note="Rejeitado por evidência insuficiente — não aprovar sem validação visual da foto.",
+            source="fallback",
+        )
+
+    def _run_stage2(s1_audit: dict[str, Any]) -> dict[str, Any] | None:
+        hi_res_photos = build_stage2_highres_photos(
+            item,
+            raw_cache_by_url=raw_photos_cache,
+            fallback_photos=photos_bytes,
+        )
+        return run_stage2_verification(
+            watch=watch,
+            item=item,
+            stage1_audit=s1_audit,
+            stage2_photos=hi_res_photos,
+            door_price=door_price,
+            brand=brand,
+            title=title,
+            description=description,
+            size=size,
+            photos_total=photos_total,
+        )
+
+    pipe = pipeline if pipeline is not None else _get_stage2_pipeline()
+    return pipe.run(stage1_fn=_run_stage1, stage2_fn=_run_stage2)
 
 
 # =============================================================================
@@ -4184,12 +4566,18 @@ def drain_round_robin_audit_queues(
 
 
 def main() -> None:
-    global QUOTA
+    global QUOTA, FEEDBACK_STORE, _STAGE2_PIPELINE
     file_log_handler = setup_daily_file_logger()
     QUOTA = QuotaTracker(
         script_name="vinted_deals",
         apify_token=APIFY_TOKEN,
         dry_run=DRY_RUN,
+    )
+    FEEDBACK_STORE = FeedbackStore(FEEDBACK_FILE)
+    _STAGE2_PIPELINE = TwoStageAuditPipeline(
+        max_stage2_per_run=MAX_STAGE2_VERIFICATIONS_PER_RUN,
+        stage2_enabled=STAGE2_VERIFIER_ENABLED,
+        min_stage1_score=MIN_AI_SCORE,
     )
 
     watches = load_watches()
@@ -4386,7 +4774,12 @@ def main() -> None:
             return False
 
         photo_cache: dict[str, bytes] = {}
-        photos_bytes = download_item_photos(item, cache_by_url=photo_cache)
+        raw_photo_cache: dict[str, bytes] = {}
+        photos_bytes = download_item_photos(
+            item,
+            cache_by_url=photo_cache,
+            raw_cache_by_url=raw_photo_cache,
+        )
         skip_after_dl = should_skip_before_ai(
             title=item.get("title") or "",
             brand=item_brand_for_skip,
@@ -4407,7 +4800,12 @@ def main() -> None:
         if ai_audits_used > 0 and AI_PACE_SECONDS > 0:
             time.sleep(AI_PACE_SECONDS)
 
-        audit = audit_deal_with_ai(watch, item, photos_bytes)
+        audit = audit_deal_with_ai(
+            watch,
+            item,
+            photos_bytes,
+            raw_photos_cache=raw_photo_cache,
+        )
         ai_audits_used += 1
 
         disc = calculate_discount_pct(price, ref)
@@ -4496,6 +4894,33 @@ def main() -> None:
             total_sent=len(winners),
             total_approved=len(ranked),
         )
+        if FEEDBACK_STORE is not None:
+            it_w = w["item"]
+            au_w = w["audit"]
+            FEEDBACK_STORE.register_alert(
+                str(it_w["vinted_id"]),
+                {
+                    "brand": str(it_w.get("brand") or w["watch"].get("name") or ""),
+                    "category": au_w.get("category") or "",
+                    "title": str(it_w.get("title") or ""),
+                    "url": str(it_w.get("url") or ""),
+                    "door_price": calculate_landed_cost(float(it_w["price"])),
+                    "score": au_w.get("score"),
+                    "stage1_model": au_w.get("stage1_model") or au_w.get("source"),
+                    "stage2_model": au_w.get("stage2_model") or "",
+                    "stage2_status": au_w.get("stage2_status") or "",
+                    "evidence": {
+                        "care_label_literal": au_w.get("care_label_literal") or "",
+                        "tape_reading_evidence": au_w.get("tape_reading_evidence") or "",
+                        "age_markers_found": au_w.get("age_markers_found") or "",
+                        "chest_cm": au_w.get("chest_cm"),
+                        "length_cm": au_w.get("length_cm"),
+                        "waist_flat_cm": au_w.get("waist_flat_cm"),
+                        "outseam_cm": au_w.get("outseam_cm"),
+                        "thigh_flat_cm": au_w.get("thigh_flat_cm"),
+                    },
+                },
+            )
 
     for idx, d in enumerate(discarded, start=len(winners) + 1):
         log.info(
@@ -4539,7 +4964,7 @@ def main() -> None:
     if SEND_TODAY_LOG:
         send_daily_log_to_chat(target_day=local_now().date(), errors_only=False)
 
-    process_telegram_log_commands(seen)
+    process_telegram_log_commands(seen, feedback_store=FEEDBACK_STORE)
     pruned = prune_old_daily_logs()
     if pruned > 0:
         log.info("Limpeza de logs: %d ficheiro(s) antigo(s) removido(s) (> %d dias).", pruned, LOG_RETENTION_DAYS)
@@ -4547,6 +4972,8 @@ def main() -> None:
     if not DRY_RUN:
         save_seen(seen)
         QUOTA.save()
+        if FEEDBACK_STORE is not None:
+            FEEDBACK_STORE.save()
 
     if file_log_handler is not None:
         file_log_handler.flush()
