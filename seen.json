@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184187",
     "descontosAinanas/184188",
     "descontosAinanas/184189",
     "descontosAinanas/184190",
@@ -2005,7 +2004,8 @@
     "chollometro/91193",
     "descontosAinanas/185134",
     "descontosAinanas/185135",
-    "descontosAinanas/185136"
+    "descontosAinanas/185136",
+    "chollometro/91194"
   ],
   "alerted_items": {
     "asin:B0CXY7HBYM": {
@@ -3538,6 +3538,10 @@
     "asin:B0CK1V24GW": {
       "ts": 1798396868,
       "price": 7.92
+    },
+    "asin:B0C94XL5T7": {
+      "ts": 1798397160,
+      "price": 0.92
     }
   },
   "evaluated_fingerprints": [
@@ -9372,6 +9376,22 @@
       "ts": 1798396868.1491525,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185136"
+    },
+    {
+      "tokens": [
+        "balsamo",
+        "labial",
+        "lip",
+        "smacker",
+        "coca-cola",
+        "cherry"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 0.92,
+      "ts": 1798397160.2469814,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91194"
     }
   ],
   "pending_verify": {},
@@ -9442,7 +9462,8 @@
       1798390560.8722014,
       1798394782.532758,
       1798396028.4635332,
-      1798396305.5076282
+      1798396305.5076282,
+      1798397163.4305189
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -10938,7 +10959,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 360
+      "2026-12-27": 362
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21887,24 +21908,18 @@
         "p": 11.68,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0C94XL5T7": [
+      {
+        "ts": 1798397160,
+        "p": 0.92,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798391453,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185111",
-      "produto": "Pack de 10 sacos de lavagem BillyBath (1 extra grande, 3 grandes, 3 médios e 3 pequenos)",
-      "promo": 8.19,
-      "market": 10.14,
-      "disc": 19,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional é de 8,19€ face a uma média recente de 10,14€ (19% de desconto), mas a ausência de retalhistas independentes comparáveis na evidência imped…",
-      "url": "https://www.amazon.es/dp/B09V81J949"
-    },
     {
       "ts": 1798392058,
       "channel": "Descontos AINANAS",
@@ -22086,6 +22101,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 12,80€ (com Subscreva e Poupe) é superior ao preço de referência da própria marca de 10,00€, não constituindo um desconto real.",
       "url": "https://www.amazon.es/dp/B0HG1BPDB5"
+    },
+    {
+      "ts": 1798397165,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91194",
+      "produto": "Lip Smacker Bálsamo Labial Coca-Cola Cherry 4 g",
+      "promo": 0.92,
+      "market": 1.3,
+      "disc": 29,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real calculado face à média de 90 dias (1.30€) é de 29%, abaixo do limiar de 35% para aprovação automática. Não há histórico comprovado de mínimo in…",
+      "url": "https://www.amazon.es/dp/B0C94XL5T7"
     }
   ],
   "stage1_usage": {
@@ -22297,7 +22325,8 @@
       1798396025.4073734,
       1798396273.0182285,
       1798396301.9563787,
-      1798396868.1491177
+      1798396868.1491177,
+      1798397160.2469358
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22524,8 +22553,8 @@
         "super_published": 2
       },
       "2026-12-27": {
-        "seen": 24,
-        "evaluated": 5,
+        "seen": 25,
+        "evaluated": 6,
         "published": 2,
         "super_published": 1
       }
@@ -22827,13 +22856,13 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 92,
-      "e2_audited": 92,
+      "e1_candidates": 93,
+      "e2_audited": 93,
       "e2_approved": 49,
-      "e2_rejected": 43,
-      "e2_batches": 54,
+      "e2_rejected": 44,
+      "e2_batches": 55,
       "e2_batches_vision": 14,
-      "rej_low_disc": 69,
+      "rej_low_disc": 70,
       "rej_no_sources": 99,
       "rej_low_qual": 2,
       "rej_dup": 53,
@@ -22841,7 +22870,7 @@
       "amz_eu_checked": 29,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 33
+          "err": 34
         },
         "gemini-helium": {
           "429": 1,
