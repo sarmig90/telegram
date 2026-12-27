@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290806",
     "bilbiamtengarsada/290808",
     "bilbiamtengarsada/290809",
     "descontosAinanas/184172",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185106",
     "chollometro/91189",
     "chollometro/91190",
-    "chollometro/91191"
+    "chollometro/91191",
+    "descontosAinanas/185108"
   ],
   "alerted_items": {
     "url:chollometro.com/ofertas/sudadera-deportiva-joma-faraon-2131638": {
@@ -2343,6 +2343,10 @@
     "asin:B0D228DLMN": {
       "ts": 1798385864,
       "price": 40.85
+    },
+    "asin:B0GFB66RG7": {
+      "ts": 1798390569,
+      "price": 42.58
     }
   },
   "evaluated_items": {
@@ -3730,6 +3734,10 @@
     },
     "url:s.ort.pt/list/w/a7mYIBy5KevqlhwttY3gYQ": {
       "ts": 1798387541
+    },
+    "asin:B0GFB66RG7": {
+      "ts": 1798390557,
+      "price": 42.58
     }
   },
   "evaluated_fingerprints": [
@@ -10293,6 +10301,21 @@
       "ts": 1798387541.1572866,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185106"
+    },
+    {
+      "tokens": [
+        "sapatilhas",
+        "tommy",
+        "hilfiger",
+        "court",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 42.58,
+      "ts": 1798390557.589387,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185108"
     }
   ],
   "pending_verify": {},
@@ -10358,7 +10381,8 @@
       1798383807.0903697,
       1798384349.059387,
       1798384595.959432,
-      1798386136.0016344
+      1798386136.0016344,
+      1798390560.8722014
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -12081,6 +12105,22 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185096",
       "produto": "Fanttik S1, 1 unidade"
+    },
+    {
+      "tokens": [
+        "tommy",
+        "hilfiger",
+        "sapatilhas",
+        "court",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 42.58,
+      "ts": 1798390569.3311112,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185108",
+      "produto": "Tommy Hilfiger Sapatilhas Court para homem (1 unidade)"
     }
   ],
   "tg_update_offset": 162590787,
@@ -12133,7 +12173,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 329
+      "2026-12-27": 331
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12188,7 +12228,7 @@
       "2026-12-24": 260,
       "2026-12-25": 249,
       "2026-12-26": 268,
-      "2026-12-27": 203
+      "2026-12-27": 206
     },
     "vinted": {
       "2026-12-13": 6,
@@ -23077,6 +23117,13 @@
         "p": 64.96,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0GFB66RG7": [
+      {
+        "ts": 1798390557,
+        "p": 42.58,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -23467,7 +23514,8 @@
       1798386109.1960652,
       1798386128.2019033,
       1798386948.1212387,
-      1798387541.1572502
+      1798387541.1572502,
+      1798390557.589342
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23625,9 +23673,9 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 124,
-        "evaluated": 87,
-        "published": 9,
+        "seen": 125,
+        "evaluated": 88,
+        "published": 10,
         "super_published": 4
       }
     },
@@ -23997,21 +24045,21 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 87,
-      "e2_audited": 87,
-      "e2_approved": 46,
+      "e1_candidates": 88,
+      "e2_audited": 88,
+      "e2_approved": 47,
       "e2_rejected": 41,
-      "e2_batches": 49,
+      "e2_batches": 50,
       "e2_batches_vision": 14,
       "rej_low_disc": 63,
       "rej_no_sources": 88,
       "rej_low_qual": 2,
       "rej_dup": 44,
       "rej_local": 19,
-      "amz_eu_checked": 26,
+      "amz_eu_checked": 27,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 28
+          "err": 29
         },
         "gemini-helium": {
           "429": 1,
