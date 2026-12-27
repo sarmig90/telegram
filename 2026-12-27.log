@@ -5000,3 +5000,69 @@
 20:59:26 | WARNING | Groq com limite temporário 429 em openai/gpt-oss-120b — failover imediato. Detalhe API: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4745, Requested 4719. Please try again in 10.98s. Need more tokens? U…
 20:59:26 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 20:59:33 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Maybelline New York Instant Eraser Corretor Verde (1 unidade) — Preço promocional de 5,41 EUR está 22% abaixo do preço de mercado independente mais baixo (6,98 EUR na Primor), mas não atinge o limiar de 35% nem é comprovado como mínimo histórico com desconto >= 20%.
+
+===== RUN 2026-12-27 21:01:10 WET (#52170810139) =====
+21:01:10 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:01:11 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291766 (ASIN=B0CJ4Z23LK, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+21:01:17 | INFO | TinyFetch: 1/2 URL(s) lidos -> 0 preço(s) extraído(s) [320/900 hoje, 5417 mês]
+21:01:17 | INFO | Pesquisa web [tinysearch] 'ZOYIDOUX ABS2 Aerador elétrico de vinho recarregável com doseador e preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [470 hoje, 11568 mês]
+21:01:17 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:01:17 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:01:21 | INFO | Pesquisa web [ddgs] 'ZOYIDOUX ABS2 Aerador elétrico de vinho recarregável com doseador e preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [99 hoje, 1761 mês]
+21:01:47 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+21:01:47 | INFO | Pesquisa web [ddgs] 'ZOYIDOUX ABS2 Aerador elétrico de preço' -> 4 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [100 hoje, 1762 mês]
+21:01:47 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+21:01:49 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): ZOYIDOUX ABS2 Aerador elétrico de vinho recarregável (1 unidade) — Embora o preço de 12,19€ seja o mais baixo encontrado, o desconto real face ao preço de mercado habitual (média dos retalhistas independentes) é de apenas 11%, não atingindo o limiar de 20% para ser considerado imperdível. [Bloqueado Python: mediana real 14.22 EUR -> -14%]
+21:01:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291767 (ASIN=B082855JTF, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+21:01:53 | INFO | Pesquisa web [tinysearch] 'Quiksilver Everyday Volley 15 Calções de banho para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [471 hoje, 11569 mês]
+21:02:00 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.17 EUR vs mediana 25.69 EUR, -57%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:02:01 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:02:01 | INFO | [PortugalGeek] Sem novas publicações.
+21:02:01 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:02:01 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185152 (ASIN=B07MFKSV51, modelo=gemini-3.1-flash-lite)...
+21:02:08 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://pt.shein.com/Sofa-Covers-c-3495.html -> https://pt.shein.com/risk/challenge?captcha_type=909&redirection=https%3A%2F%2Fpt.shein.com%2FSofa-Covers-c-3495.html&risk-id=E4984372810668231553
+21:02:13 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [322/900 hoje, 5419 mês]
+21:02:13 | INFO | Pesquisa web [tinysearch] 'Capa para sofá chaise longue Textilhome Malu braço direito reversível preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [472 hoje, 11570 mês]
+21:02:20 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (30.56 EUR vs mediana 60.61 EUR, -50%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:02:21 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185153 (ASIN=B0FCLKSZ4D, modelo=gemini-3.1-flash-lite)...
+21:02:25 | INFO | Pesquisa web [tinysearch] 'Soutien Triumph Amourette Charm para mulher preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [473 hoje, 11571 mês]
+21:02:33 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (23.67 EUR vs mediana 52.45 EUR, -55%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:02:33 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185154 (ASIN=B0G1TZV65K, modelo=gemini-3.1-flash-lite)...
+21:02:50 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [324/900 hoje, 5421 mês]
+21:02:50 | INFO | Pesquisa web [tinysearch] 'Figura colecionável Star Wars The Black Series Droids Soldado de preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [474 hoje, 11572 mês]
+21:03:06 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [326/900 hoje, 5423 mês]
+21:03:06 | INFO | Pesquisa web [tinysearch] 'Figura colecionável Star Wars The Black Series Droids preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [475 hoje, 11573 mês]
+21:03:09 | INFO | Pesquisa web [ddgs] 'Figura colecionável Star Wars The Black Series Droids Soldado de preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [101 hoje, 1763 mês]
+21:03:22 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [329/900 hoje, 5426 mês]
+21:03:22 | INFO | Pesquisa web [ddgs] 'Figura colecionável Star Wars The Black Series Droids preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [102 hoje, 1764 mês]
+21:03:25 | INFO | Pesquisa web [ddgs] 'Figura colecionável Star Wars The preço' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [103 hoje, 1765 mês]
+21:03:33 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Hasbro Star Wars The Black Series Droids - Imperial Stormtrooper (15 cm) — O preço promocional de 19,30€ é inferior à média de mercado de 24,67€, representando uma poupança real de cerca de 22%. [Bloqueado Python: mediana real 24.67 EUR -> -22%]
+21:03:34 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:03:35 | INFO | [Chollometro] A avaliar chollometro/91199 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+21:03:42 | INFO | Pesquisa web [tinysearch] 'Pato TUBBZ Matrix Trinity 9 cm preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [476 hoje, 11574 mês]
+21:03:49 | INFO | [Chollometro] Candidato aprovado no crivo Python (6.66 EUR vs mediana 22.97 EUR, -71%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:03:52 | INFO | Pesquisa reviews [tinysearch] 'Quiksilver Everyday Volley 15 review pros cons problemas' -> 7 resultado(s) [477 hoje, 11575 mês]
+21:03:55 | INFO | Pesquisa reviews [tinysearch] 'Capa para sofá chaise longue Textilhome Malu, braço review pros cons problemas' -> 9 resultado(s) [478 hoje, 11576 mês]
+21:03:56 | INFO | Pesquisa reviews [tinysearch] 'Soutien Triumph Amourette Charm (unidade review pros cons problemas' -> 10 resultado(s) [479 hoje, 11577 mês]
+21:03:56 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:03:56 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:03:56 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:03:56 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:03:56 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (3 imagem(ns))...
+21:03:57 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+21:03:57 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+21:03:57 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+21:04:05 | WARNING | Erro em sendPhoto ([Errno 104] Connection reset by peer) — a recuar para sendMessage.
+21:04:06 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (21/95 hoje)): Quiksilver Everyday Volley 15, 1 unidade (-54% / 12.92 EUR)
+21:04:06 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Textilhome Malu capa para sofá chaise longue braço direito, 1 unidade — Preço habitual ~44,23 €, desconto real 31 % (13,67 €), abaixo do limiar de 35 % exigido para ser considerado imperdível.
+21:04:11 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (21/95 hoje)): Triumph Amourette Charm soutien, 1 unidade (-53% / 26.28 EUR)
+21:04:12 | INFO | Pesquisa reviews [tinysearch] 'Figura colecionável TUBBZ The Matrix Trinity (First Edition), review pros cons problemas' -> 10 resultado(s) [480 hoje, 11578 mês]
+21:04:12 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:04:12 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:04:12 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:04:12 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:04:12 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+21:04:12 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+21:04:13 | WARNING | Groq com limite temporário 429 em openai/gpt-oss-120b — failover imediato. Detalhe API: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4577, Requested 3723. Please try again in 2.25s. Need more tokens? Up…
+21:04:13 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+21:04:28 | INFO | [Chollometro] ALERTA 1 FONTE enviado no privado (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (2/200 hoje)): Figura colecionável TUBBZ The Matrix Trinity (First Edition), 9 cm, 1 unidade (-74% / 19.29 EUR)
