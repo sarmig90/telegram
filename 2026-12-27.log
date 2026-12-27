@@ -4874,3 +4874,36 @@
 20:43:46 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
 20:43:46 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 20:43:47 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Mattel Wicked Glinda Boneca com bolha flutuante, 1 unidade — Não foram identificados preços de retalhistas independentes; a média de 90 dias indicada (16,3 €) não tem suporte documental.
+
+===== RUN 2026-12-27 20:45:47 WET (#52169005048) =====
+20:45:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:45:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291751 (ASIN=B01BHPM2HK, modelo=gemini-3.1-flash-lite)...
+20:45:51 | INFO | Pesquisa web [tinysearch] 'Solupharm Solução multifunções para lentes de contacto moles 2 x preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [447 hoje, 11545 mês]
+20:46:21 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Solupharm Solução multifunções para lentes de contacto moles, Pack 2 x 360 ml — O preço promocional de 7,88€ representa um desconto de 55% face ao preço de mercado de 17,43€, superando largamente o critério de 35% para ofertas imperdíveis. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+20:46:21 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291752 (ASIN=B0DXNTYHND, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:46:24 | INFO | Pesquisa web [tinysearch] 'BenQ MOBIUZ EX271 Monitor gaming branco de 27 polegadas Full preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [448 hoje, 11546 mês]
+20:46:32 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (119.56 EUR vs mediana 219.0 EUR, -45%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:46:32 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291753 (ASIN=B0C7CYDN2N, modelo=gemini-3.1-flash-lite)...
+20:46:36 | INFO | Pesquisa web [tinysearch] 'Ao mais baixo do último ano preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [449 hoje, 11547 mês]
+20:46:37 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+20:46:37 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+20:46:55 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [308/900 hoje, 5405 mês]
+20:46:55 | INFO | Pesquisa web [ddgs] 'Ao mais baixo do último ano preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [97 hoje, 1759 mês]
+20:46:59 | WARNING | Erro na pesquisa ddgs (Ao mais baixo do último preço): No results found.
+20:47:07 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Samsung RB38C675DSA/EF, Frigorífico combinado 390L, Inox — Embora o desconto face à média de 90 dias seja de 25%, a ausência de preços de retalhistas independentes na evidência impede a validação rigorosa do preço de mercado.
+20:47:07 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:47:07 | INFO | [PortugalGeek] Sem novas publicações.
+20:47:07 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:47:08 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0GKQ916RR): descontosAinanas/185151
+20:47:08 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:47:08 | INFO | [Chollometro] Sem novas publicações.
+20:47:11 | INFO | Pesquisa reviews [tinysearch] 'Monitor Gaming BenQ MOBIUZ EX271, 27 polegadas, FHD, review pros cons problemas' -> 10 resultado(s) [450 hoje, 11548 mês]
+20:47:11 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:47:11 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:47:11 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:47:11 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:47:11 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+20:47:11 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+20:47:11 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+20:47:11 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+20:47:12 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): BenQ MOBIUZ EX271, 27 polegadas, Full HD, 180Hz, 1 unidade — Sem fontes externas válidas, o preço habitual não pode ser verificado; o desconto aparente de 45% baseia‑se apenas na Amazon, que está excluída por regra. [Bloqueado Python: relação qualidade/preço baixa — Monitor de entrada com resolução Full HD; boa taxa de refrescamento mas limitado para 27" face a concorrentes QHD.]
