@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290853",
-    "bilbiamtengarsada/290854",
     "bilbiamtengarsada/290855",
     "chollometro/91050",
     "bilbiamtengarsada/290856",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/291742",
     "bilbiamtengarsada/291743",
     "bilbiamtengarsada/291744",
-    "bilbiamtengarsada/291745"
+    "bilbiamtengarsada/291745",
+    "bilbiamtengarsada/291746",
+    "bilbiamtengarsada/291747"
   ],
   "alerted_items": {
     "asin:B07W3MH86T": {
@@ -3672,6 +3672,10 @@
     "asin:B0GB3JB4R9": {
       "ts": 1798403479,
       "price": 12.28
+    },
+    "asin:B0D35ZDMYP": {
+      "ts": 1798403786,
+      "price": 9.04
     }
   },
   "evaluated_fingerprints": [
@@ -10021,6 +10025,30 @@
       "ts": 1798403479.452682,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291745"
+    },
+    {
+      "tokens": [
+        "kiko",
+        "milano",
+        "unlimited",
+        "double",
+        "touch",
+        "batom",
+        "liquido",
+        "longa",
+        "duracao",
+        "tom",
+        "108",
+        "vermelho-groselha"
+      ],
+      "codes": [
+        "108"
+      ],
+      "strong_codes": [],
+      "price": 9.04,
+      "ts": 1798403786.5321732,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291746"
     }
   ],
   "pending_verify": {},
@@ -10062,7 +10090,8 @@
       1798402683.2743013,
       1798402899.1767757,
       1798403219.541589,
-      1798403514.3797503
+      1798403514.3797503,
+      1798403790.108077
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -11651,7 +11680,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 441
+      "2026-12-27": 443
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11689,7 +11718,7 @@
       "2026-12-24": 55,
       "2026-12-25": 72,
       "2026-12-26": 74,
-      "2026-12-27": 93
+      "2026-12-27": 94
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -11706,7 +11735,7 @@
       "2026-12-24": 260,
       "2026-12-25": 249,
       "2026-12-26": 268,
-      "2026-12-27": 298
+      "2026-12-27": 304
     },
     "vinted": {
       "2026-12-13": 6,
@@ -22595,24 +22624,18 @@
         "p": 12.28,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0D35ZDMYP": [
+      {
+        "ts": 1798403786,
+        "p": 9.04,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798402404,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291725",
-      "produto": "Relógio HUGO Grail Sport (Ref. 1530400), 1 unidade",
-      "promo": 138.3,
-      "market": 202.55,
-      "disc": 32,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço de 138,30€ representa um desconto de cerca de 32% face à média dos retalhistas independentes (202,55€). [Bloqueado Python: mediana real 202.55 EUR -> -…",
-      "url": "https://www.amazon.es/dp/B0DTHRY488"
-    },
     {
       "ts": 1798402414,
       "channel": "Dezcontos.pt",
@@ -22794,6 +22817,19 @@
       "stage": "2.ª auditoria",
       "reason": "Ausência de preços comparáveis impede confirmar desconto real; possível sobrevalorização. [Bloqueado Python: relação qualidade/preço baixa — Sem evidência de p…",
       "url": "https://www.amazon.es/dp/B0GB3JB4R9"
+    },
+    {
+      "ts": 1798403791,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291746",
+      "produto": "KIKO Milano Unlimited Double Touch Batom líquido 1 unidade",
+      "promo": 9.04,
+      "market": 11.99,
+      "disc": 25,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Preço habitual ~12,00 €, poupança ≈2,96 € (≈25 %). Desconto abaixo do limiar de 35 % e não há histórico mínimo comprovado.",
+      "url": "https://www.amazon.es/dp/B0D35ZDMYP"
     }
   ],
   "stage1_usage": {
@@ -23060,14 +23096,15 @@
       1798403213.418079,
       1798403442.141222,
       1798403464.1837974,
-      1798403479.4526474
+      1798403479.4526474,
+      1798403786.5321286
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798403453,
+      "ts": 1798403752,
       "reason": "erro 432"
     }
   },
@@ -23144,8 +23181,8 @@
         "super_published": 26
       },
       "2026-12-27": {
-        "seen": 168,
-        "evaluated": 145,
+        "seen": 170,
+        "evaluated": 146,
         "published": 44,
         "super_published": 22
       }
@@ -23589,21 +23626,21 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 115,
-      "e2_audited": 115,
+      "e1_candidates": 116,
+      "e2_audited": 116,
       "e2_approved": 59,
-      "e2_rejected": 56,
-      "e2_batches": 70,
+      "e2_rejected": 57,
+      "e2_batches": 71,
       "e2_batches_vision": 14,
       "rej_low_disc": 93,
-      "rej_no_sources": 114,
+      "rej_no_sources": 115,
       "rej_low_qual": 6,
-      "rej_dup": 70,
+      "rej_dup": 71,
       "rej_local": 22,
       "amz_eu_checked": 39,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 49
+          "err": 50
         },
         "gemini-helium": {
           "429": 1,
