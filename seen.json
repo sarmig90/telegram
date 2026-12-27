@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290810",
     "bilbiamtengarsada/290811",
     "bilbiamtengarsada/290812",
     "bilbiamtengarsada/290813",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185108",
     "descontosAinanas/185109",
     "descontosAinanas/185110",
-    "chollometro/91192"
+    "chollometro/91192",
+    "descontosAinanas/185111"
   ],
   "alerted_items": {
     "url:chollometro.com/ofertas/sudadera-deportiva-joma-faraon-2131638": {
@@ -3746,6 +3746,10 @@
     "asin:B00X9TZ0RC": {
       "ts": 1798390888,
       "price": 7.69
+    },
+    "asin:B09V81J949": {
+      "ts": 1798391453,
+      "price": 8.19
     }
   },
   "evaluated_fingerprints": [
@@ -10364,6 +10368,25 @@
       "ts": 1798390888.8862906,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185110"
+    },
+    {
+      "tokens": [
+        "pack",
+        "10",
+        "sacos",
+        "lavagem",
+        "billybath",
+        "fecho",
+        "oculto",
+        "malha",
+        "fina"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 8.19,
+      "ts": 1798391453.5394504,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185111"
     }
   ],
   "pending_verify": {},
@@ -12221,7 +12244,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 333
+      "2026-12-27": 334
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23165,24 +23188,18 @@
         "p": 7.69,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09V81J949": [
+      {
+        "ts": 1798391453,
+        "p": 8.19,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798384915,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185092",
-      "produto": "Escova de sanita MSV Maonie com suporte",
-      "promo": 12.19,
-      "market": 20.28,
-      "disc": 40,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um preço promocional de 12,19€ face aos 20,28€ anteriores, mas faltam retalhistas independentes comparáveis na evidência para validação robu…",
-      "url": "https://www.amazon.es/dp/B0FV2TXXH7"
-    },
     {
       "ts": 1798385165,
       "channel": "Dezcontos.pt",
@@ -23364,6 +23381,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 7,69€ (com Subscreva e Poupe) compara favoravelmente com a mediana de mercado de 12,05€, traduzindo-se num desconto real de 36%. [Bloque…",
       "url": "https://www.amazon.es/dp/B00X9TZ0RC"
+    },
+    {
+      "ts": 1798391453,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185111",
+      "produto": "Pack de 10 sacos de lavagem BillyBath (1 extra grande, 3 grandes, 3 médios e 3 pequenos)",
+      "promo": 8.19,
+      "market": 10.14,
+      "disc": 19,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional é de 8,19€ face a uma média recente de 10,14€ (19% de desconto), mas a ausência de retalhistas independentes comparáveis na evidência imped…",
+      "url": "https://www.amazon.es/dp/B09V81J949"
     }
   ],
   "stage1_usage": {
@@ -23558,7 +23588,8 @@
       1798387541.1572502,
       1798390557.589342,
       1798390876.4188454,
-      1798390888.886226
+      1798390888.886226,
+      1798391453.539415
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23716,8 +23747,8 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 127,
-        "evaluated": 90,
+        "seen": 128,
+        "evaluated": 91,
         "published": 10,
         "super_published": 4
       }
@@ -24095,7 +24126,7 @@
       "e2_batches": 50,
       "e2_batches_vision": 14,
       "rej_low_disc": 64,
-      "rej_no_sources": 89,
+      "rej_no_sources": 90,
       "rej_low_qual": 2,
       "rej_dup": 44,
       "rej_local": 20,
