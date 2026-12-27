@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290681",
     "portugalgeek/306690",
     "descontosAinanas/184081",
     "bilbiamtengarsada/290682",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291580",
     "bilbiamtengarsada/291581",
     "bilbiamtengarsada/291582",
-    "descontosAinanas/184983"
+    "descontosAinanas/184983",
+    "descontosAinanas/184984"
   ],
   "alerted_items": {
     "asin:B0GDGPJL22": {
@@ -3421,6 +3421,10 @@
     "asin:B0H4RVWSDS": {
       "ts": 1798330263,
       "price": 22.82
+    },
+    "asin:B003TOODPW": {
+      "ts": 1798334759,
+      "price": 59.76
     }
   },
   "evaluated_fingerprints": [
@@ -8714,6 +8718,27 @@
       "ts": 1798330263.0314856,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291582"
+    },
+    {
+      "tokens": [
+        "paelheira",
+        "bra",
+        "efficient",
+        "revestimento",
+        "antiaderente",
+        "fundo",
+        "difusor",
+        "eficiente",
+        "asas",
+        "amoviveis",
+        "compativel"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 59.76,
+      "ts": 1798334759.2608225,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184984"
     }
   ],
   "pending_verify": {},
@@ -10255,7 +10280,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 8
+      "2026-12-27": 9
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21163,24 +21188,18 @@
         "p": 22.82,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B003TOODPW": [
+      {
+        "ts": 1798334759,
+        "p": 59.76,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798327599,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291563",
-      "produto": "VulTech CC45-1C, carregador de rede GaN 45W, 1 unidade",
-      "promo": 10.28,
-      "market": 12.48,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço atual de 10,28€ representa um mínimo histórico real face aos retalhistas europeus consultados, que situam o valor habitual entre 12,29€ e 12,48€. Embor…",
-      "url": "https://www.amazon.es/dp/B0F3PGB383"
-    },
     {
       "ts": 1798327641,
       "channel": "Dezcontos.pt",
@@ -21362,6 +21381,19 @@
       "stage": "2.ª auditoria",
       "reason": "A 22.82 € face à mediana de mercado de 26.99 € em 2 referências validadas (24.99 € – 28.99 €), garantindo 15% de desconto real (poupança de 4.17 €).",
       "url": "https://www.amazon.es/dp/B0H4RVWSDS"
+    },
+    {
+      "ts": 1798334759,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/184984",
+      "produto": "Paelheira BRA Efficient (modelo base)",
+      "promo": 59.76,
+      "market": 35.0,
+      "disc": -71,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 59,76€ é significativamente superior aos preços praticados por retalhistas independentes, que oscilam entre os 27,99€ e os 35,00€.",
+      "url": "https://www.amazon.es/dp/B003TOODPW"
     }
   ],
   "stage1_usage": {
@@ -21633,7 +21665,8 @@
       1798329941.1854296,
       1798329963.2774477,
       1798329972.4993925,
-      1798330263.0314388
+      1798330263.0314388,
+      1798334759.26078
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -21788,7 +21821,8 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 1
+        "seen": 2,
+        "evaluated": 1
       }
     },
     "chollometro": {
@@ -22156,7 +22190,7 @@
       "e2_rejected": 3,
       "e2_batches": 3,
       "rej_low_disc": 3,
-      "rej_no_sources": 2,
+      "rej_no_sources": 3,
       "rej_dup": 1
     }
   }
