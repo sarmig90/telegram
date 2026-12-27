@@ -999,3 +999,28 @@
 07:05:41 | INFO | [Descontos AINANAS] Sem novas publicações.
 07:05:41 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 07:05:41 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91170
+
+===== RUN 2026-12-27 07:10:44 WET (#52073276103) =====
+07:10:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+07:10:44 | INFO | [Dezcontos.pt] Sem novas publicações.
+07:10:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+07:10:45 | INFO | [PortugalGeek] Sem novas publicações.
+07:10:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+07:10:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184988 (ASIN=B0GXKRP7FM, modelo=gemini-3.1-flash-lite)...
+07:10:51 | INFO | Pesquisa web [tinysearch] 'Televisão TCL 75Q7D Pro de 75 polegadas com Mini LED preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [14 hoje, 11112 mês]
+07:11:08 | INFO | Amazon EU [B0GXKRP7FM]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 1082.79 € [6/900 hoje, 5103 mês]
+07:11:08 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Televisão TCL 75Q7D Pro 75 polegadas — O preço promocional de 1082,79€ é significativamente inferior à média de mercado (aprox. 1372€), representando um desconto real superior a 20% num modelo recente, o que justifica a classificação de imperdível. [Bloqueado Python: mediana real 1341.95 EUR -> -19%]
+07:11:08 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/184989 (ASIN=B01M0IQUYI, modelo=gemini-3.1-flash-lite)...
+07:11:13 | INFO | Pesquisa web [tinysearch] 'Alimento húmido para gatos Lily s Kitchen biológico patê de preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [15 hoje, 11113 mês]
+07:11:20 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (15.93 EUR vs mediana 28.12 EUR, -43%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+07:11:21 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+07:11:21 | INFO | [Chollometro] Sem novas publicações.
+07:11:22 | INFO | Pesquisa reviews [tinysearch] 'Lily's Kitchen Organic Patê para gatos review pros cons problemas' -> 10 resultado(s) [16 hoje, 11114 mês]
+07:11:22 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+07:11:22 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+07:11:22 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+07:11:22 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+07:11:22 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+07:11:23 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+07:11:23 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+07:11:26 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Lily's Kitchen Organic Patê para gatos, Pack 19x85g — Os preços encontrados em retalhistas independentes (tiendanimal.pt, miscota.es) parecem ser também promocionais (1.69€ e 0.98€ por unidade), o que impede a validação de um preço de mercado habitual sólido para calcular um desconto real conservador. O preço promocional de 15.93€ é baixo, mas a falta de referência de preço normal clara e as reviews mistas sobre a formulação levam a uma rejeição por cautela.
