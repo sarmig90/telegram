@@ -5066,3 +5066,36 @@
 21:04:13 | WARNING | Groq com limite temporário 429 em openai/gpt-oss-120b — failover imediato. Detalhe API: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4577, Requested 3723. Please try again in 2.25s. Need more tokens? Up…
 21:04:13 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 21:04:28 | INFO | [Chollometro] ALERTA 1 FONTE enviado no privado (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (2/200 hoje)): Figura colecionável TUBBZ The Matrix Trinity (First Edition), 9 cm, 1 unidade (-74% / 19.29 EUR)
+
+===== RUN 2026-12-27 21:05:38 WET (#52171380426) =====
+21:05:38 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:05:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291768 (ASIN=B0DPG3MNQV, modelo=gemini-3.1-flash-lite)...
+21:05:41 | INFO | Pesquisa web [tinysearch] 'Quiksilver Salt Water Sweatshirt sem capuz para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [481 hoje, 11579 mês]
+21:05:43 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (27.96 EUR vs mediana 46.75 EUR, -40%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:05:44 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291769 (ASIN=B09GG7VD4N, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+21:05:53 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [330/900 hoje, 5427 mês]
+21:05:53 | INFO | Pesquisa web [tinysearch] 'Di4 Steamclean Multi 10 Max Limpeza a vapor multifunções 10 preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [482 hoje, 11580 mês]
+21:05:53 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:05:53 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:05:58 | INFO | Pesquisa web [ddgs] 'Di4 Steamclean Multi 10 Max Limpeza a vapor multifunções 10 preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [104 hoje, 1766 mês]
+21:06:02 | INFO | Pesquisa web [ddgs] 'Di4 Steamclean Multi 10 Max preço' -> 6 resultados (2 com preço | acumulado: 3/2 lojas indep. relevantes) [105 hoje, 1767 mês]
+21:06:09 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (28.27 EUR vs mediana 62.81 EUR, -55%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:06:09 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B09GG7VD4N): bilbiamtengarsada/291770
+21:06:10 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:06:10 | INFO | [PortugalGeek] Sem novas publicações.
+21:06:10 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:06:10 | INFO | [Descontos AINANAS] Sem novas publicações.
+21:06:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:06:11 | INFO | [Chollometro] Sem novas publicações.
+21:06:13 | INFO | Pesquisa reviews [tinysearch] 'Quiksilver Salt Water Sweatshirt (sem capuz review pros cons problemas' -> 10 resultado(s) [483 hoje, 11581 mês]
+21:06:15 | INFO | Pesquisa reviews [tinysearch] 'Di4 Steamclean Multi 10 Max (1500W, 10 em review pros cons problemas' -> 9 resultado(s) [484 hoje, 11582 mês]
+21:06:15 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:06:15 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:06:15 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:06:15 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:06:15 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (2 imagem(ns))...
+21:06:15 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+21:06:15 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+21:06:15 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+21:06:17 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Quiksilver Salt Water Sweatshirt sem capuz, 1 unidade — Não foram encontradas ofertas de retalhistas independentes para o mesmo produto; impossibilidade de validar desconto.
+21:06:21 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (22/95 hoje)): Di4 Steamclean Multi 10 Max (1500W, 10 em 1), 1 unidade (-50% / 28.73 EUR)
