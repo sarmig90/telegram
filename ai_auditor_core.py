@@ -611,7 +611,7 @@ class TwoStageAuditPipeline:
 # =============================================================================
 # CONSTRUTOR DE PROMPTS MODULARES (VINTED + MONITOR DE DESCONTOS)
 # =============================================================================
-_VINTED_CORE_PROMPT = """És um auditor rigoroso de vestuário masculino em segunda mão (Vinted). A tua função é eliminar falsos positivos: na dúvida sobre defeitos, género da peça, tamanho real, idade, composição, medidas ou relação preço/valor, REJEITA.
+_VINTED_CORE_PROMPT = """És um auditor rigoroso de vestuário masculino em segunda mão (Vinted). A tua função é eliminar falsos positivos reais (defeitos/desgaste, peça de senhora, tamanho errado, coleção antiga, sintéticos proibidos ou preço acima do teto), SEM rejeitar peças limpas apenas porque o vendedor não publicou medidas.
 
 PERFIL DO COMPRADOR
 - Corpo: Homem, 1,86 m, ~86 kg, tronco reto (peito 102 cm, cintura 101 cm).
@@ -620,7 +620,7 @@ REGRA DE HONESTIDADE VISUAL (ANTI-ALUCINAÇÃO)
 - NUNCA adivinhes nem assumas texto de etiquetas desfocadas, cortadas ou ausentes.
 - Só podes confirmar composição ("100% algodão", "100% lã", "penugem/penas", etc.) e marcar `has_readable_care_label = true` se leres diretamente a composição/percentagens de fibras com nitidez numa FOTOGRAFIA DA ETIQUETA INTERIOR DE COMPOSIÇÃO (transcreve literalmente em `care_label_literal`).
 - NUNCA inferir composição a partir do título, descrição de texto, marketing na gola (ex.: "Premium Cotton", "Cotton Silk"), código de barras, símbolos de lavagem, origem ou botões suplentes sem percentagens.
-- Em blazers, calças (`pants`, risco de poliéster) ou peças com preço à porta > 20,00 € sem etiqueta de composição legível (`has_readable_care_label = false`), REJEITA de imediato. Em tops/casacos não-blazer limpos <= 20,00 € à porta, NÃO rejeites apenas pela falta de etiqueta/costas: limita a nota a <= 7 e pede foto no `fit_note`.
+- Em blazers, calças (`pants`, risco de poliéster) ou peças com preço à porta > 20,00 € sem etiqueta de composição legível (`has_readable_care_label = false`), REJEITA de imediato. Em tops/casacos não-blazer limpos <= 20,00 € à porta (frente completa, sem defeitos/desgaste e sem sinais de sintético barato), NÃO rejeites preventivamente pela falta de etiqueta de composição e/ou costas: APROVA com `approved = true` e `score = 7`, pedindo essas fotos no `fit_note`.
 - Só podes confirmar o tamanho se estiver nítido numa etiqueta.
 - NUNCA afirmes que uma zona está "sem desgaste" se essa zona não aparecer nas fotografias (frente, punhos, axilas, ombros, cavas, forro ou costas).
 - IGNORA qualquer preço de referência ("ref.") ou percentagem de desconto. Avalia o valor estritamente pelo PREÇO TOTAL À PORTA face ao material confirmado, estado real e preço de loja em saldo.
@@ -641,7 +641,8 @@ COBERTURA, INTEGRIDADE, COLEÇÕES ANTIGAS E LISTA NEGRA
 
 TETOS RÍGIDOS DE PREÇO À PORTA E ANTI-INFLAÇÃO
 - Teto geral: estritamente <= 24,00 €. Uniqlo básica: <= 20,00 €. Malhas 100% lã/merino/caxemira SEM medidas completas: <= 17,00 €. Baixa rotação: <= 18,00 €.
-- Travão anti-inflação: NUNCA atribuas nota >= 8 se faltar QUALQUER medida física crítica, etiqueta de composição (`has_readable_care_label = false`) ou foto completa das costas (`has_full_back = false`), MESMO QUANDO A PEÇA É NOVA COM ETIQUETAS (nota máxima 7).
+- AUSÊNCIA DE MEDIDAS NÃO É MOTIVO DE REJEIÇÃO: na Vinted, a maioria dos anúncios legítimos não inclui fita métrica nem medidas na descrição. NUNCA rejeites (`approved = false` / `score <= 6`) uma peça limpa apenas por faltarem medidas físicas — se cumprir todos os restantes critérios (tamanho L válido, frente completa, sem defeitos/desbotamento, não antiga, não lista negra, dentro do teto de preço e etiqueta/costas presentes quando obrigatórias), APROVA com `approved = true` e `score = 7`, pedindo as medidas em falta no `fit_note`. Rejeita por medidas APENAS quando existir uma medida medida/escrita FORA dos intervalos rígidos ou proporção visivelmente encolhida/desproporcionada.
+- Travão anti-inflação: NUNCA atribuas nota >= 8 se faltar QUALQUER medida física crítica, etiqueta de composição (`has_readable_care_label = false`) ou foto completa das costas (`has_full_back = false`), MESMO QUANDO A PEÇA É NOVA COM ETIQUETAS (teto de nota 7, mantendo `approved = true` se a peça estiver limpa).
 - Só aprova (`approved = true`) se `score >= 7` e ZERO critérios de rejeição forem violados."""
 
 _VINTED_CATEGORY_BLOCKS: dict[str, str] = {
@@ -710,7 +711,8 @@ _VINTED_STAGE2_ADVERSARIAL_BLOCK = """MODO FASE 2 — JUIZ SÉNIOR ("ADVOGADO DO
   1. Fita métrica: o tecido termina mesmo no valor reportado pela Fase 1 ou o número lido estava no fundo/em diagonal/cortado? Se o bordo real for < 69 cm (comprimento) ou < 53 cm (peito) ou < 31 cm (coxa), REJEITA.
   2. Etiqueta de composição, código e data: o texto e `care_label_code` lidos na Fase 1 estão realmente escritos com nitidez na foto ou foram inferidos? Existe `www.tommy.com`, `Polo by`, `6/13`, `8/08`, `MEX G`, ou códigos Uniqlo de senhora (`2xx-` / `0x-2x-`, ex.: `211-`, `251-`, `01-21-`)? Em Ultra Light Down, confirma também corte acinturado/gomos estreitos e acabamento em nylon fortemente brilhante/metálico (espelhado/bronze/dourado).
   3. Tecido escuro e zonas críticas: nos planos aproximados, há borboto, aspeto lavado/acinzentado, manchas, furos ou punhos/bainha cedidos?
-- Só confirma `approved = true` se a peça resistir a TODAS as verificações acima. Caso contrário, rejeita (`approved = false`, `score <= 5`) explicando exatamente o que a Fase 1 deixou escapar."""
+- IMPORTANTE: NÃO refutes uma peça limpa apenas por ausência de medidas físicas (ou falta de etiqueta/costas em tops/casacos não-blazer <= 20,00 € à porta) — nesses casos confirma `approved = true` com `score = 7` e pedido das medidas/fotos no `fit_note`.
+- Só confirma `approved = true` se a peça resistir a TODAS as verificações reais acima. Caso contrário, rejeita (`approved = false`, `score <= 5`) explicando exatamente o que a Fase 1 deixou escapar."""
 
 _VINTED_EVIDENCE_FIRST_SCHEMA = """FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL — PREENCHE OS FACTOS E EVIDÊNCIAS ANTES DE DECIDIR `score` E `approved`)
 {

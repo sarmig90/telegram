@@ -207,7 +207,7 @@ PRE_AI_NOISE_PATTERNS = (
     r"\bvintage\b",
 )
 
-AUDITOR_SYSTEM_PROMPT = """És um auditor rigoroso de vestuário masculino em segunda mão (Vinted). A tua função é eliminar falsos positivos: na dúvida sobre defeitos, género da peça, tamanho real, idade, composição, medidas ou relação preço/valor, REJEITA.
+AUDITOR_SYSTEM_PROMPT = """És um auditor rigoroso de vestuário masculino em segunda mão (Vinted). A tua função é eliminar falsos positivos reais (defeitos/desgaste, peça de senhora, tamanho errado, coleção antiga, sintéticos proibidos ou preço acima do teto), SEM rejeitar peças limpas apenas porque o vendedor não publicou medidas.
 
 PERFIL DO COMPRADOR
 - Corpo: Homem, 1,86 m, ~86 kg, tronco reto (peito 102 cm, cintura 101 cm).
@@ -232,7 +232,7 @@ REGRA DE HONESTIDADE VISUAL (ANTI-ALUCINAÇÃO)
 - NUNCA adivinhes nem assumas texto de etiquetas desfocadas, cortadas ou ausentes.
 - Só podes confirmar composição ("100% algodão", "100% lã", "penugem/penas", etc.) e marcar `has_readable_care_label = true` se leres diretamente a composição/percentagens de fibras com nitidez numa FOTOGRAFIA DA ETIQUETA INTERIOR DE COMPOSIÇÃO.
 - NUNCA inferir composição a partir do título, da DESCRIÇÃO DE TEXTO do vendedor, de texto de marketing na gola (ex.: "Premium Cotton", "Cotton Silk"), nem de etiquetas interiores que mostrem apenas marca, tamanho, código de barras, símbolos de lavagem, origem ("Made in Portugal") ou botões suplentes sem lista explícita de materiais/percentagens. Nesses casos, marca `material_confirmed` como "não legível" ou "não visível" e `has_readable_care_label = false`.
-- Em blazers, calças (`pants`, risco de poliéster) ou qualquer peça com preço à porta > 20,00 € sem etiqueta interior de composição legível (`has_readable_care_label = false`), REJEITA de imediato em vez de assumir fibra natural. Em tops/casacos não-blazer limpos com preço à porta <= 20,00 €, NÃO rejeites apenas pela falta de etiqueta de composição: mantém `has_readable_care_label = false`, `material_confirmed = "não visível"`, limita a nota a <= 7 e pede no `fit_note` foto da etiqueta interior ao vendedor antes de comprar.
+- Em blazers, calças (`pants`, risco de poliéster) ou qualquer peça com preço à porta > 20,00 € sem etiqueta interior de composição legível (`has_readable_care_label = false`), REJEITA de imediato em vez de assumir fibra natural. Em tops/casacos não-blazer limpos com preço à porta <= 20,00 €, NÃO rejeites preventivamente pela falta de etiqueta de composição e/ou costas: mantém `has_readable_care_label = false`, `material_confirmed = "não visível"`, APROVA com `approved = true` e `score = 7` e pede no `fit_note` foto da etiqueta interior/costas ao vendedor antes de comprar.
 - Só podes confirmar o tamanho se estiver nítido numa etiqueta.
 - NUNCA afirmes que uma zona está "sem desgaste" se essa zona não aparecer nas fotografias (ex.: frente, punhos, axilas, ombros, cavas, forro ou costas).
 - IGNORA qualquer preço de referência ("ref.") ou percentagem de desconto. Avalia o valor estritamente pelo PREÇO TOTAL À PORTA face ao material confirmado, estado real e preço de loja em saldo.
@@ -324,7 +324,8 @@ TETOS RÍGIDOS DE PREÇO À PORTA (INEGOCIÁVEIS) E CALIBRAÇÃO (ANTI-INFLAÇÃ
   - Polos: estritamente <= 20,00 € (além de integrarem a lista negra absoluta).
   - Malhas 100% lã / merino / caxemira SEM medidas completas: estritamente <= 17,00 € (> 17,00 € -> `approved = false`).
   - Baixa rotação (cores vivas/chamativas ou grafismos): desconta 1–2 pontos e teto <= 18,00 €.
-- Travão anti-inflação de nota (OBRIGATÓRIO): NUNCA atribuas nota >= 8 se faltar QUALQUER medida física crítica (`chest_cm` ou `length_cm` em `top`/`outerwear`; `outseam_cm` ou `waist_flat_cm` em `pants`, e também `thigh_flat_cm` em calças de corte Slim no título, descrição ou etiqueta) OU se faltar etiqueta interior de composição (`has_readable_care_label = false`) ou foto completa das costas (`has_full_back = false`), MESMO QUANDO A PEÇA É NOVA COM ETIQUETAS (nota máxima 7).
+- AUSÊNCIA DE MEDIDAS NÃO É MOTIVO DE REJEIÇÃO: na Vinted, a maioria dos anúncios legítimos não inclui medidas. NUNCA rejeites (`approved = false` / `score <= 6`) uma peça limpa apenas por faltarem medidas físicas — se não violar nenhum critério de rejeição, APROVA com `approved = true` e `score = 7`, pedindo as medidas em falta no `fit_note`. Rejeita por medidas APENAS quando existir uma medida medida/escrita FORA dos intervalos rígidos ou proporção visivelmente encolhida/desproporcionada.
+- Travão anti-inflação de nota (OBRIGATÓRIO): NUNCA atribuas nota >= 8 se faltar QUALQUER medida física crítica (`chest_cm` ou `length_cm` em `top`/`outerwear`; `outseam_cm` ou `waist_flat_cm` em `pants`, e também `thigh_flat_cm` em calças de corte Slim no título, descrição ou etiqueta) OU se faltar etiqueta interior de composição (`has_readable_care_label = false`) ou foto completa das costas (`has_full_back = false`), MESMO QUANDO A PEÇA É NOVA COM ETIQUETAS (teto de nota 7, mantendo `approved = true` se a peça estiver limpa).
 - Cortes Regular largos (Gant Regular L, RL Classic): limita a nota a <= 7 e avisa no `fit_note` para confirmar axila a axila.
 
 RIGOR NAS MEDIDAS E NO CAMPO `fit_note` (Ação/Medidas)
@@ -2262,20 +2263,23 @@ UT_PATTERN = re.compile(r"\b(ut|kaws|warhol)\b", re.IGNORECASE)
 SHIRT_WORDS = ("camisa", "chemise", "camicia", "overhemd", "hemd", "shirt")
 NON_POLO_WORDS = (
     "camisa", "chemise", "camicia", "overhemd", "hemd", "shirt",
-    "pull", "pullover", "jersey", "camisola", "malha", "maglione",
-    "sweater", "suéter", "sueter", "trui", "sweat", "sweatshirt",
-    "sudadera", "felpa", "hoodie", "casaco", "veste", "cazadora",
-    "chaqueta", "jacket", "coat", "doudoune", "parka", "blazer",
-    "sobrecamisa", "overshirt", "gilet", "cardigan", "calças",
-    "calcas", "pantalon", "pantalones", "pantaloni", "trousers",
-    "chinos", "jeans",
+    "t-shirt", "tshirt", "tee", "camiseta", "maglietta",
+    "pull", "pullover", "jersey", "camisola", "malha", "maglione", "maglia",
+    "sweater", "suéter", "sueter", "trui", "tricot", "maille",
+    "sweat", "sweatshirt", "sudadera", "felpa", "hoodie",
+    "casaco", "veste", "vest", "cazadora", "chaqueta", "jacket", "coat",
+    "blouson", "manteau", "abrigo", "sobretudo", "trench", "anorak",
+    "bomber", "giacca", "giubbotto", "doudoune", "parka", "blazer",
+    "sobrecamisa", "overshirt", "surchemise", "gilet", "colete", "cardigan",
+    "calças", "calcas", "pantalon", "pantalones", "pantaloni", "trousers",
+    "chinos", "chino", "jeans", "vaquero", "vaqueros", "bermuda", "bermudas",
 )
 SHORT_SLEEVE_PATTERN = re.compile(
     r"\b(manga\s+curta|manches?\s+courtes?|manga\s+corta|manic(?:a|he)\s+cort[ae]|short\s+sleeves?)\b",
     re.IGNORECASE,
 )
 BAD_COLLAR_PATTERN = re.compile(
-    r"\b(?:taglia|taille|talla|tamanho|size|col|colarinho|tg\.?)\s*(?:3[6-9]|40|4[3-9]|50)\b",
+    r"\b(?:taglia|taille|talla|tamanho|size|col|colarinho|tg\.?|t\.?)\s*(?:3[6-9]|40|4[3-9]|50)\b",
     re.IGNORECASE,
 )
 BAD_LACOSTE_SIZE_PATTERN = re.compile(
@@ -2560,14 +2564,25 @@ _EXPLICIT_POLO_PHRASES = (
 )
 
 
+_LEADING_POLO_RL_RE = re.compile(
+    r"^\s*polo\s+(?:by\s+)?ralph\s+lauren\b",
+    re.IGNORECASE,
+)
+
+
 def _is_polo_listing(title: str, description: str = "") -> bool:
     """
     Deteta anúncios de polos sem gerar falsos positivos na marca 'Polo Ralph Lauren'
     (ex.: 'Camisa Polo Ralph Lauren' ou 'Pull Polo Ralph Lauren' continuam a passar).
+    Anúncios cujo título começa por 'Polo Ralph Lauren ...' sem indicar qualquer outro
+    tipo de peça (camisa, pull, sweat, casaco, calças, etc.) no título nem na descrição
+    são tratados como polos para evitar desperdício de auditorias IA.
     """
-    title_clean = _POLO_BRAND_PHRASES_RE.sub(" ", (title or "").lower())
+    title_raw = (title or "").lower()
+    desc_raw = (description or "").lower()
+    title_clean = _POLO_BRAND_PHRASES_RE.sub(" ", title_raw)
     title_clean = _POLO_NECK_RE.sub(" ", title_clean)
-    desc_clean = _POLO_BRAND_PHRASES_RE.sub(" ", (description or "").lower())
+    desc_clean = _POLO_BRAND_PHRASES_RE.sub(" ", desc_raw)
     desc_clean = _POLO_NECK_RE.sub(" ", desc_clean)
 
     if any(p in title_clean for p in _EXPLICIT_POLO_PHRASES):
@@ -2576,9 +2591,16 @@ def _is_polo_listing(title: str, description: str = "") -> bool:
     if re.search(r"(?<![0-9a-zà-ÿ])polos?(?![0-9a-zà-ÿ])", title_clean):
         return True
 
+    has_non_polo_type = any(_contains_term(title_clean, w) for w in NON_POLO_WORDS) or (
+        bool(desc_clean) and any(_contains_term(desc_clean, w) for w in NON_POLO_WORDS)
+    )
+
     if desc_clean and any(p in desc_clean for p in _EXPLICIT_POLO_PHRASES):
-        if not any(_contains_term(title_clean, w) for w in NON_POLO_WORDS):
+        if not has_non_polo_type:
             return True
+
+    if _LEADING_POLO_RL_RE.search(title_raw) and not has_non_polo_type:
+        return True
 
     return False
 

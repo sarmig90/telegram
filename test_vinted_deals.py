@@ -1207,5 +1207,78 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
             self.assertIn("efeito espelhado", p_txt)
             self.assertLess(p_txt.index('"care_label_code"'), p_txt.rindex('"score"'))
 
+    def test_bare_polo_ralph_lauren_and_lacoste_t44_blocked_before_ai_and_missing_meas_prompt_guidance(self):
+        # 1. Títulos "Polo Ralph Lauren ..." sem outra categoria de peça devem ser filtrados antes da IA
+        watch_rl = {
+            "id": "rl",
+            "name": "Ralph Lauren — Geral (Homem · L)",
+            "max_landed_price": 24.0,
+            "market_ref_price": 55.0,
+            "allowed_sizes": ["L"],
+            "min_condition": "Muito bom",
+        }
+        for polo_title in (
+            "Polo Ralph Lauren homme",
+            "Polo Ralph Lauren Blanc Homme Taille L",
+            "Polo Ralph lauren Blu",
+        ):
+            ok, reason = vd.passes_deterministic_filters(
+                watch_rl,
+                {
+                    "vinted_id": "1",
+                    "title": polo_title,
+                    "description": "",
+                    "brand": "Ralph Lauren",
+                    "size": "L",
+                    "condition": "Muito bom",
+                    "price": 15.0,
+                    "url": "https://www.vinted.pt/items/1",
+                },
+            )
+            self.assertFalse(ok, f"Devia bloquear polo RL: {polo_title!r}")
+            self.assertIn("polo", reason.lower())
+
+        # Mas peças não-polo da marca "Polo Ralph Lauren" continuam a passar
+        for non_polo_title, desc in (
+            ("Camisa Polo Ralph Lauren azul L", ""),
+            ("Pull Polo Ralph Lauren algodão L", ""),
+            ("Polo Ralph Lauren azul L", "Camisola de algodão em ótimo estado"),
+            ("Chemise Ralph Lauren", ""),
+        ):
+            ok, reason = vd.passes_deterministic_filters(
+                watch_rl,
+                {
+                    "vinted_id": "2",
+                    "title": non_polo_title,
+                    "description": desc,
+                    "brand": "Ralph Lauren",
+                    "size": "L",
+                    "condition": "Muito bom",
+                    "price": 15.0,
+                    "url": "https://www.vinted.pt/items/2",
+                },
+            )
+            self.assertTrue(ok, f"Não devia bloquear {non_polo_title!r}: {reason}")
+
+        # 2. Chemise Lacoste T44 bloqueada no pré-filtro (poupa chamada à IA)
+        skip_t44 = vd.should_skip_before_ai(
+            title="Chemise Lacoste T44",
+            brand="Lacoste",
+            photo_count=6,
+            door_price=16.80,
+        )
+        self.assertIsNotNone(skip_t44)
+
+        # 3. Prompts (monolítico + Fase 1 + Fase 2) deixam explícito que ausência de medidas NÃO é rejeição
+        for p_txt in (
+            vd.AUDITOR_SYSTEM_PROMPT,
+            vd.build_vinted_system_prompt(brand="Tommy Hilfiger", category="top", stage=1),
+            vd.build_vinted_system_prompt(brand="Mike Davis", category="top", stage=1),
+        ):
+            self.assertIn("AUSÊNCIA DE MEDIDAS NÃO É MOTIVO DE REJEIÇÃO", p_txt)
+            self.assertIn("APROVA com `approved = true` e `score = 7`", p_txt)
+        p_s2 = vd.build_vinted_system_prompt(brand="Tommy Hilfiger", category="top", stage=2)
+        self.assertIn("NÃO refutes uma peça limpa apenas por ausência de medidas", p_s2)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
