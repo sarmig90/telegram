@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184128",
     "descontosAinanas/184129",
     "descontosAinanas/184130",
     "portugalgeek/306716",
@@ -2005,7 +2004,8 @@
     "chollometro/91181",
     "descontosAinanas/185069",
     "descontosAinanas/185070",
-    "chollometro/91182"
+    "chollometro/91182",
+    "bilbiamtengarsada/291665"
   ],
   "alerted_items": {
     "asin:B0DCLGDLN2": {
@@ -3504,6 +3504,10 @@
     "url:chollometro.com/ofertas/juguete-excavadora-teledirigido-rotacion-de-680-11-canales-rc-recargable-sonido-y-luz-24-ghz-2132218": {
       "ts": 1798377961,
       "price": 22.99
+    },
+    "asin:B00CGPMLDG": {
+      "ts": 1798378859,
+      "price": 6.61
     }
   },
   "evaluated_fingerprints": [
@@ -9177,6 +9181,28 @@
       "ts": 1798377961.1200666,
       "channel": "Chollometro",
       "post_id": "chollometro/91182"
+    },
+    {
+      "tokens": [
+        "fanola",
+        "nourishing",
+        "mascara",
+        "reestruturante",
+        "cabelo",
+        "seco",
+        "1500",
+        "ml"
+      ],
+      "codes": [
+        "1500"
+      ],
+      "strong_codes": [
+        "1500"
+      ],
+      "price": 6.61,
+      "ts": 1798378859.792921,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291665"
     }
   ],
   "pending_verify": {},
@@ -10741,7 +10767,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 229
+      "2026-12-27": 230
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21690,24 +21716,18 @@
         "p": 22.99,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B00CGPMLDG": [
+      {
+        "ts": 1798378859,
+        "p": 6.61,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798372010,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185054",
-      "produto": "FAOKZE Vaso térmico para cereais To-Go 730ml",
-      "promo": 11.31,
-      "market": 16.25,
-      "disc": 30,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto apresenta um desconto de 30% face ao preço anterior na Amazon, mas não existem preços suficientes em retalhistas independentes na evidência para vali…",
-      "url": "https://www.amazon.es/dp/B0CFL6HW5V"
-    },
     {
       "ts": 1798372259,
       "channel": "Descontos AINANAS",
@@ -21889,6 +21909,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 22.99€ fica consideravelmente abaixo da média habitual de mercado situada em cerca de 43.50€, traduzindo-se num desconto real de 47% val…",
       "url": "https://www.chollometro.com/ofertas/juguete-excavadora-teledirigido-rotacion-de-680-11-canales-rc-recargable-sonido-y-luz-24-ghz-2132218?utm_source=telegram&utm_medium=social&utm_content=chollometro"
+    },
+    {
+      "ts": 1798378859,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291665",
+      "produto": "Fanola Nourishing Máscara reestruturante para cabelo seco 1500 ml",
+      "promo": 6.61,
+      "market": 8.13,
+      "disc": 19,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 6,61 € bate a média recente de mercado (8,13 €) e as alternativas encontradas (desde 7,83 €), representando um desconto real de 26% num…",
+      "url": "https://www.amazon.es/dp/B00CGPMLDG"
     }
   ],
   "stage1_usage": {
@@ -22024,7 +22057,8 @@
       1798375603.481024,
       1798375858.7403831,
       1798376143.4170587,
-      1798377961.1200285
+      1798377961.1200285,
+      1798378859.792878
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22109,8 +22143,8 @@
         "super_published": 26
       },
       "2026-12-27": {
-        "seen": 87,
-        "evaluated": 79,
+        "seen": 88,
+        "evaluated": 80,
         "published": 26,
         "super_published": 16
       }
@@ -22558,7 +22592,7 @@
       "e2_rejected": 29,
       "e2_batches": 34,
       "e2_batches_vision": 14,
-      "rej_low_disc": 46,
+      "rej_low_disc": 47,
       "rej_no_sources": 61,
       "rej_low_qual": 2,
       "rej_dup": 34,
