@@ -247,6 +247,7 @@ EXTRAÇÃO OBRIGATÓRIA DE DADOS
 - Preenche `chest_cm`, `length_cm`, `shoulder_cm`, `outseam_cm`, `waist_flat_cm` e `thigh_flat_cm` (largura plana da coxa logo abaixo do gancho em calças, especialmente corte Slim) em cm (números), ou null se não existirem. Marca `has_measurements = true` apenas se existir pelo menos uma medida física (`chest_cm`, `length_cm`, `outseam_cm`, `waist_flat_cm` ou `thigh_flat_cm`).
 - Extrai `synthetic_pct` (inteiro 0–100 com a soma de fibras sintéticas como poliéster, nylon/poliamida, acrílico, elastano lidas na etiqueta interior), ou null se não legível.
 - Inspeciona SEMPRE etiquetas secundárias de data/fabrico (ex.: `6/13`, `8/08`, `04/14`, `FA19`, `2022`, códigos de ano/estação) e preenche `production_year` (inteiro de 4 dígitos, ex.: 2008, 2013, 2014, 2022), ou null se não constar nas fotos.
+- Extrai `care_label_code` (`string | null`): lê o código principal no topo da etiqueta interior de cuidados/composição (ex.: `"211-411xxx"`, `"311-450xxx"`, `"01-21-xxxx"`). Devolve `null` se não existir foto da etiqueta ou se os caracteres não forem claramente legíveis — NUNCA estimar nem completar dígitos.
 - Extrai SEMPRE o tamanho exato visível na etiqueta sem o reinterpretar:
   - `label_size_raw`: texto exato da etiqueta (ex.: "L", "M", "XL", "42", "43", "T5", "36x34") ou null se ilegível.
   - `collar_size_eu`: número inteiro do colarinho (36 a 50) se visível na etiqueta ou título de uma camisa (ex.: 41, 42, 43, 44), ou null.
@@ -273,14 +274,19 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 2. PEÇA DE SENHORA MAL CATEGORIZADA (MARCAR `is_womenswear_suspected = true`)
 - Camisas (qualquer marca): verifica SEMPRE o sentido do abotoamento na fotografia frontal (confirmando que a foto não está espelhada) — se a carcela do lado esquerdo da imagem se sobrepuser à do lado direito (lado direito sobre lado esquerdo em quem veste), é abotoamento FEMININO -> REJEITAR.
 - Massimo Dutti de senhora: etiqueta de gola em tecido claro/cru/branco com letras pretas OU aba de tamanho com "MEX G" / "MEX 30" (a linha masculina usa etiquetas escuras azul-marinho/pretas e equivalência "MEX 40" / "185/104A" no tamanho L) -> REJEITAR.
-- Uniqlo de senhora: código na etiqueta de composição iniciado por "2" (ex.: 251-, 241-) OU etiqueta de gola em tira preta horizontal larga com pequena aba de tamanho pendurada por baixo (homem usa códigos iniciados por "3", ex.: 351-, e etiqueta quadrada compacta).
-- Casacos acolchoados/penas e blusões: painéis laterais cintados/acinturados (costuras laterais que estreitam na cintura), fecho com puxador do lado feminino ou silhueta/manequim claramente de senhora -> REJEITAR.
+- Uniqlo — código da etiqueta e corte feminino (`is_womenswear_suspected`):
+  - Ler sempre as linhas de código no topo da etiqueta interior da Uniqlo e preencher `care_label_code` (ou `null` se desfocado/cortado — nunca estimar nem completar dígitos).
+  - Na codificação habitual da marca, prefixos iniciados por `2xx-` (ex.: `211-...`, `251-...`, `241-...`) ou blocos `0x-2x-` (ex.: `01-21-...`) costumam identificar Senhora, enquanto `3xx-` (ex.: `311-...`, `351-...`) ou `0x-3x-` costumam identificar Homem. Se o código apontar para linha feminina, marcar `is_womenswear_suspected = true`. Etiqueta de gola em tira preta horizontal larga com pequena aba de tamanho pendurada por baixo (homem usa etiqueta quadrada compacta) também indica Senhora.
+  - Mesmo com etiqueta ilegível (`care_label_code = null`), marcar `is_womenswear_suspected = true` quando um blusão acolchoado/penas exibir silhueta acinturada com leve abertura na anca, painéis/costuras laterais curvas, gomos horizontais estreitos ou bolsos embutidos em costura curva (em vez do corte reto/quadrado e gomos mais largos habituais em Homem).
+- Casacos acolchoados/penas e blusões (qualquer marca): painéis laterais cintados/acinturados (costuras laterais que estreitam na cintura), gomos horizontais estreitos de corte feminino, fecho com puxador do lado feminino ou silhueta/manequim claramente de senhora -> REJEITAR.
 - Qualquer marca: decote redondo aberto com canelado fino, ombros estreitos face ao cabide, mangas muito estreitas, corpo acinturado ou curto.
 
 3. COLEÇÕES ANTIGAS / VINTAGE (MARCAR `is_old_collection = true`)
 - Qualquer peça com `production_year` conhecido anterior a 2020 (ex.: etiquetas de data `8/08`, `6/13`, `04/14`, `2018`, `2019`) -> REJEIÇÃO IMEDIATA.
 - Tommy Hilfiger antiga: marcar `is_old_collection = true` quando aparecer o triângulo interior às riscas diagonais com sub-etiqueta de tecido separada por baixo (ex.: "Cotton Cashmere", "Pima Cotton", "Premium Cotton"), vivo turquesa no interior da gola, etiqueta larga antiga com "L/G" estampado ou etiqueta interior de cuidados com o URL `www.tommy.com`, sempre que não exista etiqueta secundária de data a confirmar fabrico >= 2020 -> REJEITAR.
-- Uniqlo antiga: casacos Ultra Light Down em nylon muito brilhante/envernizado de gerações antigas -> REJEITAR.
+- Casacos Ultra Light Down — brilho metálico e coleções antigas (`is_old_collection`):
+  - Marcar `is_old_collection = true` e REJEITAR nos casacos Ultra Light Down (Uniqlo ou equivalentes) com nylon fortemente brilhante ou efeito espelhado, sobretudo em tons metálicos (bronze, castanho-dourado, cinza-prateado brilhante), típicos de gerações anteriores à transição para acabamentos mate/semi-mate e com menor versatilidade numa rotação sóbria.
+  - Penalizar também a estética quando o acabamento brilhante/metálico comprometer a integração com roupa casual neutra, mesmo que o enchimento (ex.: 90% penugem / 10% penas) e o estado de conservação sejam bons.
 - Ralph Lauren antiga: etiqueta "Polo by Ralph Lauren" (com "by"), "Polo Retail Europe / London", "Northern Mariana Islands", ou etiqueta pequena lateral separada com o tamanho. Aprova apenas etiquetas modernas ("Polo Ralph Lauren" sem "by").
 - Gant antiga: etiqueta preta vertical "GANT CARE" com botões suplentes cosidos, etiqueta interior "Made in Great Britain", ou etiquetas antigas com corte largo/quadrado.
 - Lacoste antiga: remendo cosido na base da carcela com "Modèle déposé" / crocodilo / "Lacoste" em cursivo, ou etiqueta quadrada antiga com botões suplentes cosidos diretamente na etiqueta de composição.
@@ -333,6 +339,7 @@ RIGOR NAS MEDIDAS E NO CAMPO `fit_note` (Ação/Medidas)
 FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL — PREENCHE FACTOS E EVIDÊNCIAS ANTES DE DECIDIR `score` E `approved`)
 {
   "care_label_literal": "Transcrição literal da composição/percentagens lidas na foto da etiqueta interior (ou '' se ausente/ilegível)",
+  "care_label_code": "string | null (código principal lido no topo da etiqueta interior de cuidados/composição, ex.: '211-411xxx', '311-450xxx', '01-21-xxxx'; devolver null se não existir foto da etiqueta ou se os caracteres não forem claramente legíveis — nunca estimar nem completar dígitos)",
   "tape_reading_evidence": "Leitura literal do ponto 0 cm e do bordo físico do tecido na fita métrica (ou '' se sem fita)",
   "defect_check": "Observação objetiva das zonas visíveis (gola, punhos, costuras, malha escura, borboto, manchas) e zonas não visíveis",
   "age_markers_found": "Marcadores de ano/coleção lidos nas etiquetas (ex.: '2022', 'www.tommy.com', 'Cotton Cashmere', '6/13', ou '')",
@@ -2442,6 +2449,10 @@ MASSIMO_WOMENS_LABEL_PATTERN = re.compile(
     r"\bmex\s*(?:g|30)\b",
     re.IGNORECASE,
 )
+UNIQLO_WOMENS_CARE_CODE_PATTERN = re.compile(
+    r"(?:^|\s)(?:2\d{2}-\d{5,6}|0\d-2\d-[A-Z0-9]{2,})(?:\b|\()",
+    re.IGNORECASE,
+)
 SLIM_FIT_PATTERN = re.compile(
     r"\bslim(?:\s*[-\s]?fit)?\b",
     re.IGNORECASE,
@@ -3687,6 +3698,12 @@ def apply_audit_gates(
     if raw_label.lower() in ("null", "none", "n/a", "na", "-"):
         raw_label = ""
 
+    raw_care_code_val = audit.get("care_label_code")
+    care_label_code_str = "" if raw_care_code_val is None else str(raw_care_code_val).strip()[:64]
+    if care_label_code_str.lower() in ("null", "none", "n/a", "na", "-"):
+        care_label_code_str = ""
+    care_label_code = care_label_code_str or None
+
     pants_label_val = audit.get("pants_label_size")
     pants_label_size = "" if pants_label_val is None else str(pants_label_val).strip()
     if pants_label_size.lower() in ("null", "none", "n/a", "na", "-"):
@@ -3763,6 +3780,7 @@ def apply_audit_gates(
     audit["is_polo"] = is_polo
     audit["is_short_sleeve_shirt"] = is_short_sleeve_shirt
     audit["label_size_raw"] = raw_label or None
+    audit["care_label_code"] = care_label_code
     audit["collar_size_eu"] = collar_eu
     audit["lacoste_size_num"] = lacoste_num
     audit["label_size_mismatch"] = label_size_mismatch
@@ -3821,6 +3839,15 @@ def apply_audit_gates(
         audit["is_womenswear_suspected"] = True
         audit["is_womens_item"] = True
         reasons.append(f"etiqueta Massimo Dutti de senhora ({raw_label!r}; homem L usa MEX 40 / 185/104A)")
+    if ("uniqlo" in brand_l) and care_label_code and UNIQLO_WOMENS_CARE_CODE_PATTERN.search(care_label_code):
+        is_womenswear_suspected = True
+        audit["is_womenswear_suspected"] = True
+        audit["is_womens_item"] = True
+        uniqlo_code_reason = (
+            f"Possível peça de senhora pela codificação da etiqueta Uniqlo (care_label_code={care_label_code})"
+        )
+        reasons.append(uniqlo_code_reason)
+        log.info("  [GATE Uniqlo] %s", uniqlo_code_reason)
     if (
         "www.tommy.com" in text_hay
         and (production_year is None or production_year < 2020)
@@ -4080,6 +4107,12 @@ def _format_audit(
 
     audit = {
         "care_label_literal": str(parsed.get("care_label_literal") or "").strip()[:200],
+        "care_label_code": (
+            str(parsed.get("care_label_code")).strip()[:64]
+            if parsed.get("care_label_code") is not None
+            and str(parsed.get("care_label_code")).strip().lower() not in ("", "null", "none", "n/a", "na", "-")
+            else None
+        ),
         "tape_reading_evidence": str(parsed.get("tape_reading_evidence") or "").strip()[:200],
         "defect_check": str(parsed.get("defect_check") or "").strip()[:220],
         "age_markers_found": str(parsed.get("age_markers_found") or "").strip()[:160],
@@ -4157,6 +4190,7 @@ def _empty_rejected_audit(
     cat = _normalize_category(default_item_type)
     return {
         "care_label_literal": "",
+        "care_label_code": None,
         "tape_reading_evidence": "",
         "defect_check": "",
         "age_markers_found": "",
@@ -4257,6 +4291,7 @@ def build_stage2_adversarial_prompt(
         "category": stage1_audit.get("category"),
         "material_confirmed": stage1_audit.get("material_confirmed"),
         "care_label_literal": stage1_audit.get("care_label_literal"),
+        "care_label_code": stage1_audit.get("care_label_code"),
         "tape_reading_evidence": stage1_audit.get("tape_reading_evidence"),
         "chest_cm": stage1_audit.get("chest_cm"),
         "length_cm": stage1_audit.get("length_cm"),
@@ -4911,6 +4946,7 @@ def main() -> None:
                     "stage2_status": au_w.get("stage2_status") or "",
                     "evidence": {
                         "care_label_literal": au_w.get("care_label_literal") or "",
+                        "care_label_code": au_w.get("care_label_code"),
                         "tape_reading_evidence": au_w.get("tape_reading_evidence") or "",
                         "age_markers_found": au_w.get("age_markers_found") or "",
                         "chest_cm": au_w.get("chest_cm"),

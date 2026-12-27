@@ -1071,5 +1071,141 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
             self.assertEqual(len(golden), 2)
             self.assertTrue(any(g["item_id"] == "77702" and not g["expected_approved"] for g in golden))
 
+    def test_uniqlo_care_label_code_211_womens_rejected_and_logged(self):
+        with self.assertLogs(vd.log, level="INFO") as cm:
+            res = vd.apply_audit_gates(
+                _valid_audit(
+                    category="outerwear",
+                    score=8,
+                    material_confirmed="90% penugem, 10% penas",
+                    care_label_code="211-411234",
+                    chest_cm=58.0,
+                    length_cm=70.0,
+                    is_womenswear_suspected=False,
+                    is_old_collection=False,
+                ),
+                door_price=22.50,
+                brand="Uniqlo",
+                title="Casaco Uniqlo Ultra Light Down L",
+                default_item_type="outerwear",
+                photo_count=8,
+            )
+        self.assertFalse(res["approved"])
+        self.assertTrue(res["is_womenswear_suspected"])
+        self.assertEqual(res["care_label_code"], "211-411234")
+        self.assertTrue(
+            any(
+                "Possível peça de senhora pela codificação da etiqueta Uniqlo (care_label_code=211-411234)" in r
+                for r in res["audit_gate_reasons"]
+            )
+        )
+        self.assertTrue(any("211-411234" in line for line in cm.output))
+
+    def test_uniqlo_care_label_code_01_21_womens_rejected(self):
+        res = vd.apply_audit_gates(
+            _valid_audit(
+                category="outerwear",
+                score=8,
+                material_confirmed="90% penugem, 10% penas",
+                care_label_code="01-21-8F001A",
+                chest_cm=58.0,
+                length_cm=70.0,
+                is_womenswear_suspected=False,
+                is_old_collection=False,
+            ),
+            door_price=22.50,
+            brand="Uniqlo",
+            title="Casaco Uniqlo Ultra Light Down L",
+            default_item_type="outerwear",
+            photo_count=8,
+        )
+        self.assertFalse(res["approved"])
+        self.assertTrue(res["is_womenswear_suspected"])
+        self.assertEqual(res["care_label_code"], "01-21-8F001A")
+        self.assertTrue(
+            any("care_label_code=01-21-8F001A" in r for r in res["audit_gate_reasons"])
+        )
+
+    def test_uniqlo_care_label_code_311_mens_matte_valid_measurements_approved(self):
+        res = vd.apply_audit_gates(
+            _valid_audit(
+                category="outerwear",
+                score=8,
+                material_confirmed="90% penugem, 10% penas",
+                care_label_code="311-450123",
+                chest_cm=59.0,
+                length_cm=70.0,
+                is_womenswear_suspected=False,
+                is_old_collection=False,
+            ),
+            door_price=22.50,
+            brand="Uniqlo",
+            title="Casaco Uniqlo Ultra Light Down mate L",
+            default_item_type="outerwear",
+            photo_count=8,
+        )
+        self.assertTrue(res["approved"])
+        self.assertFalse(res["is_womenswear_suspected"])
+        self.assertEqual(res["care_label_code"], "311-450123")
+        self.assertFalse(res["audit_gate_triggered"])
+
+    def test_uniqlo_unreadable_care_label_code_but_womenswear_silhouette_rejected(self):
+        res = vd.apply_audit_gates(
+            _valid_audit(
+                category="outerwear",
+                score=8,
+                material_confirmed="90% penugem, 10% penas",
+                care_label_code=None,
+                chest_cm=58.0,
+                length_cm=70.0,
+                is_womenswear_suspected=True,
+                is_old_collection=False,
+            ),
+            door_price=19.50,
+            brand="Uniqlo",
+            title="Casaco Uniqlo Ultra Light Down L",
+            default_item_type="outerwear",
+            photo_count=7,
+        )
+        self.assertFalse(res["approved"])
+        self.assertTrue(res["is_womenswear_suspected"])
+        self.assertIsNone(res["care_label_code"])
+        self.assertTrue(any("senhora" in r.lower() for r in res["audit_gate_reasons"]))
+
+    def test_uniqlo_ultra_light_down_shiny_bronze_old_collection_rejected(self):
+        res = vd.apply_audit_gates(
+            _valid_audit(
+                category="outerwear",
+                score=8,
+                material_confirmed="90% penugem, 10% penas",
+                care_label_code="311-429001",
+                chest_cm=59.0,
+                length_cm=70.0,
+                is_womenswear_suspected=False,
+                is_old_collection=True,
+            ),
+            door_price=21.00,
+            brand="Uniqlo",
+            title="Casaco Uniqlo Ultra Light Down bronze L",
+            default_item_type="outerwear",
+            photo_count=8,
+        )
+        self.assertFalse(res["approved"])
+        self.assertTrue(res["is_old_collection"])
+        self.assertTrue(any("coleção antiga" in r.lower() for r in res["audit_gate_reasons"]))
+
+        # Verifica também que ambos os prompts (monolítico e modular Uniqlo) incluem as novas cláusulas e schema
+        for p_txt in (
+            vd.AUDITOR_SYSTEM_PROMPT,
+            vd.build_vinted_system_prompt(brand="Uniqlo", title="Casaco Ultra Light Down", category="outerwear", stage=1),
+            vd.build_vinted_system_prompt(brand="Uniqlo", title="Casaco Ultra Light Down", category="outerwear", stage=2),
+        ):
+            self.assertIn('"care_label_code"', p_txt)
+            self.assertIn("2xx-", p_txt)
+            self.assertIn("0x-2x-", p_txt)
+            self.assertIn("gomos horizontais estreitos", p_txt)
+            self.assertIn("efeito espelhado", p_txt)
+            self.assertLess(p_txt.index('"care_label_code"'), p_txt.rindex('"score"'))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -654,7 +654,8 @@ _VINTED_CATEGORY_BLOCKS: dict[str, str] = {
 - Se faltarem medidas, pedir no `fit_note` AMBOS: **axila a axila E comprimento total nas costas**.""",
     "outerwear": """REGRAS ESPECÍFICAS DA CATEGORIA: CASACOS EXTERIORES (`outerwear`)
 - Tamanho alvo: L masculino. Rejeitar XS, S, M, XL, XXL, S/M, M/L, L/XL, XL/XXL (`label_size_mismatch = true`).
-- Casacos de senhora: painéis laterais cintados/acinturados, puxador do fecho no lado feminino ou silhueta/manequim feminino -> `is_womenswear_suspected = true` e REJEITAR.
+- Casacos de senhora: mesmo com etiqueta ilegível (`care_label_code = null`), marcar `is_womenswear_suspected = true` e REJEITAR quando um blusão acolchoado/penas exibir silhueta acinturada com leve abertura na anca, painéis/costuras laterais curvas, gomos horizontais estreitos, bolsos embutidos em costura curva (em vez do corte reto/quadrado e gomos mais largos habituais em Homem), puxador do fecho no lado feminino ou silhueta/manequim feminino.
+- Casacos Ultra Light Down (Uniqlo ou equivalentes): marcar `is_old_collection = true` e REJEITAR perante nylon fortemente brilhante ou efeito espelhado, sobretudo em tons metálicos (bronze, castanho-dourado, cinza-prateado brilhante), típicos de gerações anteriores à transição para acabamentos mate/semi-mate; penalizar também a estética quando o brilho metálico comprometer a integração com roupa casual neutra, mesmo com bom enchimento (ex.: 90% penugem / 10% penas) e bom estado.
 - Em blazers sem etiqueta interior de composição legível (`has_readable_care_label = false`) ou sem costas completas -> REJEITAR. Em blusões acolchoados, exterior em nylon/poliéster é normal.
 - Medidas rígidas (`outerwear`): `chest_cm` 56–63 cm (rejeitar < 56 ou > 63); `length_cm` >= 68 cm (rejeitar < 68).
 - Se faltarem medidas, pedir no `fit_note` AMBOS: **axila a axila E comprimento total nas costas**.""",
@@ -690,8 +691,14 @@ _VINTED_BRAND_BLOCKS: dict[str, str] = {
 - Atenção a cortes Slim Fit estreitos no peito/cintura; rejeitar Slim Fit justo.
 - Calças PT/ES 42 = W32 -> REJEITAR (aceitar apenas 44–46).""",
     "uniqlo": """MARCADORES ESPECÍFICOS DA MARCA: UNIQLO
-- Peça de senhora (`is_womenswear_suspected = true` -> REJEITAR): código de composição iniciado por "2" (ex.: 251-, 241-) ou tira preta horizontal larga com aba de tamanho pendurada (homem usa "3", ex.: 351-, e etiqueta quadrada compacta).
-- Coleção antiga (`is_old_collection = true`): Ultra Light Down em nylon muito brilhante/envernizado.
+- Código da etiqueta interior (`care_label_code`) e peça de senhora (`is_womenswear_suspected = true` -> REJEITAR):
+  - Ler sempre as linhas de código no topo da etiqueta interior da Uniqlo e preencher `care_label_code` (ex.: "211-411xxx", "311-450xxx", "01-21-xxxx"), ou `null` se desfocado/cortado — nunca estimar nem completar dígitos.
+  - Na codificação habitual da marca, prefixos iniciados por `2xx-` (ex.: `211-...`, `251-...`, `241-...`) ou blocos `0x-2x-` (ex.: `01-21-...`) costumam identificar Senhora, enquanto `3xx-` (ex.: `311-...`, `351-...`) ou `0x-3x-` costumam identificar Homem. Se o código apontar para linha feminina, marcar `is_womenswear_suspected = true`.
+  - Etiqueta de gola em tira preta horizontal larga com aba de tamanho pendurada (homem usa etiqueta quadrada compacta) também indica Senhora.
+  - Mesmo com etiqueta ilegível (`care_label_code = null`), marcar `is_womenswear_suspected = true` quando um blusão acolchoado/penas exibir silhueta acinturada com leve abertura na anca, painéis/costuras laterais curvas, gomos horizontais estreitos ou bolsos embutidos em costura curva (em vez do corte reto/quadrado e gomos mais largos habituais em Homem).
+- Casacos Ultra Light Down — brilho metálico e coleções antigas (`is_old_collection = true`):
+  - Marcar `is_old_collection = true` nos casacos Ultra Light Down com nylon fortemente brilhante ou efeito espelhado, sobretudo em tons metálicos (bronze, castanho-dourado, cinza-prateado brilhante), típicos de gerações anteriores à transição para acabamentos mate/semi-mate e com menor versatilidade numa rotação sóbria.
+  - Penalizar também a estética quando o acabamento brilhante/metálico comprometer a integração com roupa casual neutra, mesmo que o enchimento (ex.: 90% penugem / 10% penas) e o estado de conservação sejam bons.
 - Lista negra: camisas Uniqlo, linha Uniqlo UT (KAWS, Warhol, anime/cultura pop), Heattech, Fleece/Polaire. Teto Uniqlo básica: <= 20,00 € à porta.""",
     "calvin klein": """MARCADORES ESPECÍFICOS DA MARCA: CALVIN KLEIN
 - Lista negra: camisas Calvin Klein Slim Fit e peças com logótipos gigantes.""",
@@ -701,13 +708,14 @@ _VINTED_STAGE2_ADVERSARIAL_BLOCK = """MODO FASE 2 — JUIZ SÉNIOR ("ADVOGADO DO
 - Recebeste um anúncio PRÉ-APROVADO pela triagem (Fase 1). A tua missão é TENTAR REFUTAR essa aprovação com máximo ceticismo visual.
 - Reinspeciona ao detalhe em alta resolução:
   1. Fita métrica: o tecido termina mesmo no valor reportado pela Fase 1 ou o número lido estava no fundo/em diagonal/cortado? Se o bordo real for < 69 cm (comprimento) ou < 53 cm (peito) ou < 31 cm (coxa), REJEITA.
-  2. Etiqueta de composição e data: o texto lido na Fase 1 está realmente escrito com nitidez na foto ou foi inferido? Existe `www.tommy.com`, `Polo by`, `6/13`, `8/08`, `MEX G`, `251-`?
+  2. Etiqueta de composição, código e data: o texto e `care_label_code` lidos na Fase 1 estão realmente escritos com nitidez na foto ou foram inferidos? Existe `www.tommy.com`, `Polo by`, `6/13`, `8/08`, `MEX G`, ou códigos Uniqlo de senhora (`2xx-` / `0x-2x-`, ex.: `211-`, `251-`, `01-21-`)? Em Ultra Light Down, confirma também corte acinturado/gomos estreitos e acabamento em nylon fortemente brilhante/metálico (espelhado/bronze/dourado).
   3. Tecido escuro e zonas críticas: nos planos aproximados, há borboto, aspeto lavado/acinzentado, manchas, furos ou punhos/bainha cedidos?
 - Só confirma `approved = true` se a peça resistir a TODAS as verificações acima. Caso contrário, rejeita (`approved = false`, `score <= 5`) explicando exatamente o que a Fase 1 deixou escapar."""
 
 _VINTED_EVIDENCE_FIRST_SCHEMA = """FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL — PREENCHE OS FACTOS E EVIDÊNCIAS ANTES DE DECIDIR `score` E `approved`)
 {
   "care_label_literal": "Transcrição literal da composição/percentagens lidas na foto da etiqueta interior (ou string vazia '' se ausente/ilegível)",
+  "care_label_code": "string | null (código principal lido no topo da etiqueta interior de cuidados/composição, ex.: '211-411xxx', '311-450xxx', '01-21-xxxx'; devolver null se não existir foto da etiqueta ou se os caracteres não forem claramente legíveis — nunca estimar nem completar dígitos)",
   "tape_reading_evidence": "Leitura literal do ponto 0 cm e do bordo físico do tecido na fita métrica (ou '' se sem fita)",
   "defect_check": "Observação objetiva das zonas visíveis (gola, punhos, costuras, malha escura, borboto, manchas) e zonas não visíveis",
   "age_markers_found": "Marcadores de ano/coleção lidos nas etiquetas (ex.: '2022', 'www.tommy.com', 'Cotton Cashmere', '6/13', ou '')",
