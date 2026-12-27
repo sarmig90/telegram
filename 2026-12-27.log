@@ -5110,3 +5110,25 @@
 21:09:10 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B001ANZG28): descontosAinanas/185156
 21:09:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:09:11 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-27 21:10:56 WET (#52172012119) =====
+21:10:56 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:10:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291771 (ASIN=B0GQPXFFQS, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+21:10:59 | INFO | Pesquisa web [tinysearch] 'Oral-B Sensitive Clean Pack de 12 cabeças de substituição para preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [485 hoje, 11583 mês]
+21:11:02 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (28.41 EUR vs mediana 38.78 EUR, -27%, gemini-3.1-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+21:11:02 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:11:02 | INFO | [PortugalGeek] Sem novas publicações.
+21:11:02 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:11:02 | INFO | [Descontos AINANAS] Sem novas publicações.
+21:11:03 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:11:03 | INFO | [Chollometro] Sem novas publicações.
+21:11:05 | INFO | Pesquisa reviews [tinysearch] 'Oral-B Sensitive Clean review pros cons problemas' -> 10 resultado(s) [486 hoje, 11584 mês]
+21:11:05 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:11:05 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:11:05 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:11:05 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:11:05 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+21:11:05 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+21:11:05 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+21:11:05 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+21:11:07 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Oral‑B Sensitive Clean, Pack de 12 cabeças de substituição — A única fonte independente indica 34,99 € para o mesmo pack de 12, resultando numa poupança de 6,58 € (≈19 %). Não há histórico de preço inferior nem desconto ≥35 %.
