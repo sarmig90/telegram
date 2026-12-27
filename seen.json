@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290801",
-    "bilbiamtengarsada/290803",
     "bilbiamtengarsada/290804",
     "bilbiamtengarsada/290805",
     "bilbiamtengarsada/290806",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185103",
     "descontosAinanas/185104",
     "chollometro/91188",
-    "descontosAinanas/185105"
+    "descontosAinanas/185105",
+    "descontosAinanas/185106",
+    "chollometro/91189"
   ],
   "alerted_items": {
     "url:chollometro.com/ofertas/sudadera-deportiva-joma-faraon-2131638": {
@@ -2349,14 +2349,6 @@
     "asin:B0HDVQ56LG": {
       "ts": 1798309890,
       "price": 5.47
-    },
-    "asin:B0GZ32CH84": {
-      "ts": 1798300935,
-      "price": 188.74
-    },
-    "asin:B0DJC3YHJP": {
-      "ts": 1798300946,
-      "price": 22.49
     },
     "url:s.ort.pt/list/w/KinSJ1DnPVEgncgn9892OmSw": {
       "ts": 1798301146
@@ -3738,38 +3730,12 @@
     "asin:B075L9TDYL": {
       "ts": 1798386948,
       "price": 64.96
+    },
+    "url:s.ort.pt/list/w/a7mYIBy5KevqlhwttY3gYQ": {
+      "ts": 1798387541
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "passadeira",
-        "dobravel",
-        "hometro",
-        "inclinacao"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 188.74,
-      "ts": 1798300935.2180052,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184910"
-    },
-    {
-      "tokens": [
-        "heroquest",
-        "first",
-        "light",
-        "avalon",
-        "hill"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 22.49,
-      "ts": 1798300946.3605218,
-      "channel": "Chollometro",
-      "post_id": "chollometro/91154"
-    },
     {
       "tokens": [
         "sabado",
@@ -10330,6 +10296,19 @@
       "ts": 1798386948.1212761,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185105"
+    },
+    {
+      "tokens": [
+        "domingo",
+        "27",
+        "dezembro"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": null,
+      "ts": 1798387541.1572866,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185106"
     }
   ],
   "pending_verify": {},
@@ -12170,7 +12149,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 328
+      "2026-12-27": 329
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23122,19 +23101,6 @@
     {
       "ts": 1798384351,
       "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291683",
-      "produto": "CAMBOFOTO Mini Tripé para telemóvel e câmara com rótula 360°",
-      "promo": 10.16,
-      "market": 13.47,
-      "disc": 25,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de histórico de preço verificado (CamelCamelCamel/Keepa) e por a evidência de mercado mostrar preços muito próximos do promocional (10.95€)…",
-      "url": "https://www.amazon.es/dp/B0G69HFPV3"
-    },
-    {
-      "ts": 1798384351,
-      "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291686",
       "produto": "Maybelline New York Lifter Gloss, tom 029 Toast, 5.4 ml",
       "promo": 5.35,
@@ -23313,6 +23279,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 64,96€ é superior aos preços praticados por retalhistas nacionais como a Auchan e o KuantoKusta, não constituindo um verdadeiro desconto…",
       "url": "https://www.amazon.es/dp/B075L9TDYL"
+    },
+    {
+      "ts": 1798387541,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185106",
+      "produto": "Lista genérica de ofertas/eventos diversos",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A publicação refere-se a uma lista agregada de 58 ofertas genéricas e não a um produto específico com preço auditável.",
+      "url": "https://s.ort.pt/list/w/a7mYIBy5KevqlhwttY3gYQ"
     }
   ],
   "stage1_usage": {
@@ -23503,7 +23482,8 @@
       1798386097.549529,
       1798386109.1960652,
       1798386128.2019033,
-      1798386948.1212387
+      1798386948.1212387,
+      1798387541.1572502
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23661,8 +23641,8 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 123,
-        "evaluated": 86,
+        "seen": 124,
+        "evaluated": 87,
         "published": 9,
         "super_published": 4
       }
@@ -23730,7 +23710,7 @@
         "super_published": 2
       },
       "2026-12-27": {
-        "seen": 19,
+        "seen": 20,
         "evaluated": 5,
         "published": 2,
         "super_published": 1
@@ -24040,10 +24020,10 @@
       "e2_batches": 49,
       "e2_batches_vision": 14,
       "rej_low_disc": 63,
-      "rej_no_sources": 87,
+      "rej_no_sources": 88,
       "rej_low_qual": 2,
       "rej_dup": 44,
-      "rej_local": 16,
+      "rej_local": 17,
       "amz_eu_checked": 26,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
