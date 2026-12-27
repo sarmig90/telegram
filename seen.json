@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184173",
-    "bilbiamtengarsada/290816",
     "bilbiamtengarsada/290817",
     "bilbiamtengarsada/290818",
     "bilbiamtengarsada/290819",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185113",
     "descontosAinanas/185114",
     "descontosAinanas/185115",
-    "descontosAinanas/185116"
+    "descontosAinanas/185116",
+    "descontosAinanas/185117",
+    "descontosAinanas/185118"
   ],
   "alerted_items": {
     "asin:B0FHKLTSS6": {
@@ -2329,10 +2329,6 @@
     "asin:B0BYDWFYHV": {
       "ts": 1798367779,
       "price": 3.82
-    },
-    "asin:B092C8F1BQ": {
-      "ts": 1798307176,
-      "price": 18.81
     },
     "asin:B0CKWGQMNP": {
       "ts": 1798307451,
@@ -3646,28 +3642,13 @@
     "asin:B0FRGKQ62N": {
       "ts": 1798393593,
       "price": 50.82
+    },
+    "asin:B00FFY6MAS": {
+      "ts": 1798393866,
+      "price": 5.54
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "gocan",
-        "cesto",
-        "roupa",
-        "corda",
-        "algodao",
-        "83",
-        "55",
-        "35",
-        "cm"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 18.81,
-      "ts": 1798307176.1360097,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291499"
-    },
     {
       "tokens": [
         "manscaped",
@@ -9884,6 +9865,28 @@
       "ts": 1798393593.6126049,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185116"
+    },
+    {
+      "tokens": [
+        "fita",
+        "multiusos",
+        "pattex",
+        "power",
+        "tape",
+        "5m",
+        "impermeavel",
+        "resistente",
+        "17kg",
+        "volta"
+      ],
+      "codes": [
+        "17kg"
+      ],
+      "strong_codes": [],
+      "price": 5.54,
+      "ts": 1798393866.5112262,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185117"
     }
   ],
   "pending_verify": {},
@@ -11615,7 +11618,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 341
+      "2026-12-27": 342
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11670,7 +11673,7 @@
       "2026-12-24": 260,
       "2026-12-25": 249,
       "2026-12-26": 268,
-      "2026-12-27": 214
+      "2026-12-27": 217
     },
     "vinted": {
       "2026-12-13": 6,
@@ -11685,13 +11688,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0H712PNDS": [
-      {
-        "ts": 1797957683,
-        "p": 5.58,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B091J3B31V": [
       {
         "ts": 1797957956,
@@ -22566,24 +22562,18 @@
         "p": 50.82,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B00FFY6MAS": [
+      {
+        "ts": 1798393866,
+        "p": 5.54,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798385830,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185097",
-      "produto": "Casaco Helly Hansen Halifax Crew Midlayer para homem (Tamanho L)",
-      "promo": 104.34,
-      "market": 159.99,
-      "disc": 35,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O casaco Helly Hansen Halifax Crew está disponível por 104,34€, apresentando um desconto real de 35% face ao preço de referência de mercado de 159,99€. [Bloque…",
-      "url": "https://www.amazon.es/dp/B0FDR2N42R"
-    },
     {
       "ts": 1798385844,
       "channel": "Descontos AINANAS",
@@ -22765,6 +22755,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 50,82€ compara favoravelmente com a referência de mercado em torno de 68,94€, representando um desconto real de 26%. [Bloqueado Python:…",
       "url": "https://www.amazon.es/dp/B0FRGKQ62N"
+    },
+    {
+      "ts": 1798393866,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185117",
+      "produto": "Pattex Fita Multiusos Power Tape 5m",
+      "promo": 5.54,
+      "market": 5.25,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 5,54€ na Amazon.es é superior à mediana dos preços de mercado encontrados (5,26€), não constituindo um desconto real face aos retalhista…",
+      "url": "https://www.amazon.es/dp/B00FFY6MAS"
     }
   ],
   "stage1_usage": {
@@ -22964,7 +22967,8 @@
       1798392058.9747381,
       1798392686.304078,
       1798393276.8834503,
-      1798393593.6125731
+      1798393593.6125731,
+      1798393866.5111823
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23122,8 +23126,8 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 133,
-        "evaluated": 95,
+        "seen": 135,
+        "evaluated": 96,
         "published": 10,
         "super_published": 4
       }
@@ -23500,10 +23504,10 @@
       "e2_rejected": 41,
       "e2_batches": 50,
       "e2_batches_vision": 14,
-      "rej_low_disc": 66,
+      "rej_low_disc": 67,
       "rej_no_sources": 92,
       "rej_low_qual": 2,
-      "rej_dup": 45,
+      "rej_dup": 46,
       "rej_local": 20,
       "amz_eu_checked": 28,
       "model_errors": {
