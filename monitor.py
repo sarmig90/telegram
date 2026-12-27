@@ -1,5 +1,4 @@
 import base64
-import hashlib
 import html
 import json
 import logging
@@ -19,12 +18,6 @@ from ddgs import DDGS
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
-from ai_auditor_core import (
-    FP_REASON_LABELS,
-    FeedbackStore,
-    build_deal_category_rules,
-    detect_deal_category,
-)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -88,8 +81,6 @@ class DailyRunLogHandler(logging.Handler):
 
 SEEN_PATH = Path("seen.json")
 FILTERS_PATH = Path("filters.json")
-MONITOR_FEEDBACK_PATH = Path(os.environ.get("MONITOR_FEEDBACK_PATH", "monitor_feedback.json"))
-MONITOR_FEEDBACK_STORE: FeedbackStore | None = None
 MAX_SEEN_IDS = 2000
 MAX_FINGERPRINTS = 500
 MAX_CHANNEL_HISTORY_KEYS = 1500
@@ -2734,6 +2725,25 @@ def truncate_smart_utf16(text: str, max_units: int, suffix: str = "…") -> str:
     return cleaned + suffix
 
 
+BARE_DOMAIN_TLD_RE = re.compile(
+    r"(?<![/@\w])([A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*)"
+    r"\.((?:co|com|org|net)\.[a-z]{2}|pt|es|com|eu|de|fr|it|nl|be|uk|net|org|io|shop|store|tv|me|gg)\b",
+    re.IGNORECASE,
+)
+
+
+def _neutralize_bare_domains(text: str) -> str:
+    """Insere ZWSP antes dos pontos em domínios soltos para impedir o Telegram de criar links falsos para a homepage."""
+    s = str(text or "")
+    if not s or "." not in s:
+        return s
+    return BARE_DOMAIN_TLD_RE.sub(lambda m: m.group(0).replace(".", "​."), s)
+
+
+def _esc_tg_text(text: str) -> str:
+    return html.escape(_neutralize_bare_domains(text))
+
+
 def get_run_url() -> str:
     gh_server = os.environ.get("GITHUB_SERVER_URL", "").rstrip("/")
     gh_repo = os.environ.get("GITHUB_REPOSITORY", "").strip("/")
@@ -2785,52 +2795,11 @@ def unwrap_affiliate_url(url: str) -> str:
     return cur
 
 
-def make_feedback_item_key(raw_id: str) -> str:
-    """Gera chave curta estável (<= 16 chars) para caber no limite de 64 bytes de callback_data do Telegram."""
-    clean = str(raw_id or "").strip()
-    if not clean:
-        clean = str(int(time.time()))
-    return hashlib.sha1(clean.encode("utf-8")).hexdigest()[:12]
-
-
-def build_monitor_feedback_rows(fb_key: str, detailed: bool = False) -> list[list[dict]]:
-    rows: list[list[dict]] = [
-        [
-            {"text": "✅ Boa", "callback_data": f"mdfb:good:ok:{fb_key}"},
-            {"text": "❌ Falso +", "callback_data": f"mdfb:fp:fp:{fb_key}"},
-        ]
-    ]
-    if detailed:
-        rows.append(
-            [
-                {"text": "💸 Preço/PVP", "callback_data": f"mdfb:fp:price:{fb_key}"},
-                {"text": "📦 Modelo", "callback_data": f"mdfb:fp:model:{fb_key}"},
-                {"text": "👎 Qualidade", "callback_data": f"mdfb:fp:qual:{fb_key}"},
-            ]
-        )
-    return rows
-
-
-def answer_callback_query_quiet(http: httpx.Client, callback_query_id: str, text: str) -> None:
-    if not callback_query_id:
-        return
-    api_base = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
-    try:
-        http.post(
-            f"{api_base}/answerCallbackQuery",
-            json={"callback_query_id": callback_query_id, "text": text[:180]},
-            timeout=10,
-        )
-    except Exception:
-        pass
-
-
 def build_tg_keyboard(
     deal_url: str = "",
     tg_url: str = "",
     run_url: str = "",
     is_error: bool = False,
-    extra_rows: list[list[dict]] | None = None,
 ) -> dict | None:
     rows: list[list[dict]] = []
     row1: list[dict] = []
@@ -2846,10 +2815,6 @@ def build_tg_keyboard(
         rows.append(row1)
     if _valid_http_url(run_url) and run_url != deal_url:
         rows.append([{"text": "Ver log", "url": run_url}])
-    if extra_rows:
-        for er in extra_rows:
-            if isinstance(er, list) and er:
-                rows.append(er)
     return {"inline_keyboard": rows} if rows else None
 
 
@@ -2863,13 +2828,10 @@ def send_telegram(
     is_error: bool = False,
     chat_id: str | int | None = None,
     reply_to_message_id: int | None = None,
-    extra_keyboard_rows: list[list[dict]] | None = None,
 ) -> None:
     api_base = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
     target_chat_id = str(chat_id) if chat_id is not None else TELEGRAM_CHAT_ID
-    reply_markup = build_tg_keyboard(
-        deal_url, tg_url, run_url, is_error=is_error, extra_rows=extra_keyboard_rows
-    )
+    reply_markup = build_tg_keyboard(deal_url, tg_url, run_url, is_error=is_error)
     reply_params = (
         {"message_id": int(reply_to_message_id), "allow_sending_without_reply": True}
         if reply_to_message_id
@@ -2979,7 +2941,7 @@ def fetch_telegram_updates(http: httpx.Client, offset: int) -> list[dict]:
     params: dict = {
         "timeout": 0,
         "limit": 20,
-        "allowed_updates": json.dumps(["message", "callback_query"]),
+        "allowed_updates": json.dumps(["message"]),
     }
     if offset > 0:
         params["offset"] = offset
@@ -3161,6 +3123,7 @@ def parse_own_approved_channel_alert(msg: dict, raw_text: str) -> dict | None:
     """Deteta e extrai dados de um alerta '✅ COMPENSA' ou '🔥 IMPERDÍVEL' já auditado pelo próprio canal."""
     if not raw_text:
         return None
+    raw_text = raw_text.replace("\u200b", "")
     lines = [ln.strip() for ln in raw_text.splitlines()]
     non_empty = [ln for ln in lines if ln]
     if not non_empty:
@@ -3444,7 +3407,7 @@ def fetch_posts(http: httpx.Client, channel_cfg: dict) -> list[dict]:
 def normalize_text(s: str) -> str:
     nfkd = unicodedata.normalize("NFKD", s)
     stripped = "".join(ch for ch in nfkd if not unicodedata.combining(ch))
-    return stripped.lower().replace("\ufe0f", "")
+    return stripped.lower().replace("\ufe0f", "").replace("\u200b", "")
 
 
 def normalize_store_name(name: str) -> str:
@@ -5420,7 +5383,7 @@ def extract_store_links(
 
             is_hist_dom = is_amazon_history_domain(url)
             is_cat_url, pdp_s = _url_product_page_signals(url)
-            if (is_cat_url or pdp_s <= 0) and not is_hist_dom:
+            if (is_cat_url or pdp_s < 2) and not is_hist_dom:
                 continue
 
             rel_hits = 0
@@ -5438,7 +5401,7 @@ def extract_store_links(
                 rel_hits = dist_hits * 2 + (1 if brand_hit else 0) + min(all_hits, 3)
 
             reg_prio = _url_region_priority(url)
-            candidates.append(((0, prio, reg_prio, -rel_hits, -pdp_s), dedup_key, label, url))
+            candidates.append(((0, prio, reg_prio, -pdp_s, -rel_hits), dedup_key, label, url))
 
         candidates.sort(key=lambda item: item[0])
         out: list[dict] = []
@@ -5484,7 +5447,7 @@ def get_store_links(
             continue
         if not is_amazon_history_domain(url):
             is_cat_u, pdp_u = _url_product_page_signals(url)
-            if is_cat_u or pdp_u <= 0:
+            if is_cat_u or pdp_u < 2:
                 continue
         if url in seen_urls:
             continue
@@ -5502,13 +5465,33 @@ def get_store_links(
     return out[:max_links]
 
 
+HTML_CANONICAL_HREF_RE = re.compile(
+    r"""<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["'](https?://[^"'\s>]+)["']"""
+    r"""|<link\b[^>]*\bhref=["'](https?://[^"'\s>]+)["'][^>]*\brel=["']canonical["']""",
+    re.IGNORECASE,
+)
+HTML_PRODUCT_MARKUP_RE = re.compile(
+    r"""(?:"@type"\s*:\s*(?:"Product"|\[[^\]]*"Product"))"""
+    r"""|(?:itemtype=["']https?://schema\.org/Product["'])"""
+    r"""|(?:property=["']og:type["'][^>]*content=["'](?:og:)?product["'])"""
+    r"""|(?:content=["'](?:og:)?product["'][^>]*property=["']og:type["'])"""
+    r"""|(?:property=["']product:price:amount["'])""",
+    re.IGNORECASE,
+)
+HTML_LISTING_MARKUP_RE = re.compile(
+    r"""(?:"@type"\s*:\s*(?:"(?:CollectionPage|SearchResultsPage)"|\[[^\]]*"(?:CollectionPage|SearchResultsPage)"))"""
+    r"""|(?:itemtype=["']https?://schema\.org/(?:CollectionPage|SearchResultsPage)["'])""",
+    re.IGNORECASE,
+)
+
+
 def verify_store_links_before_send(
     http: httpx.Client,
     search_meta: dict | None,
     verdict: dict | None = None,
     max_links: int = 5,
 ) -> list[dict]:
-    """Valida e canonicaliza links de lojas antes de enviar ao Telegram (resolve 301/302 e descarta 404/soft-404/categorias)."""
+    """Valida e canonicaliza links de lojas antes de enviar ao Telegram (resolve 301/302 e descarta 404/soft-404/categorias/coleções)."""
     links = get_store_links(search_meta, max_links=max_links, verdict=verdict)
     if not links:
         return []
@@ -5536,11 +5519,12 @@ def verify_store_links_before_send(
                 elif code == 200:
                     final_url = unwrap_direct_store_url(str(resp.url)) or url
                     final_host = urlparse(final_url).netloc.lower()
+                    pdp_f = 0
                     if not final_host or is_non_retailer_host(final_host):
                         keep = False
                     else:
                         is_cat_f, pdp_f = _url_product_page_signals(final_url)
-                        if is_cat_f or pdp_f <= 0:
+                        if is_cat_f or pdp_f < 2:
                             keep = False
                     if keep and "text/html" in str(resp.headers.get("content-type") or "").lower():
                         chunks: list[str] = []
@@ -5548,13 +5532,26 @@ def verify_store_links_before_send(
                         for chunk in resp.iter_text():
                             chunks.append(chunk)
                             read_len += len(chunk)
-                            if read_len >= 32768:
+                            if read_len >= 131072:
                                 break
                         head_html = "".join(chunks)
                         m_title = re.search(r"<title[^>]*>(.*?)</title>", head_html, re.IGNORECASE | re.DOTALL)
                         if m_title:
                             t_clean = html.unescape(" ".join(m_title.group(1).split()))
                             if t_clean and SOFT_404_TITLE_RE.search(t_clean):
+                                keep = False
+                        if keep:
+                            m_canon = HTML_CANONICAL_HREF_RE.search(head_html)
+                            if m_canon:
+                                canon_u = unwrap_direct_store_url(html.unescape(m_canon.group(1) or m_canon.group(2) or ""))
+                                if _valid_http_url(canon_u):
+                                    is_cat_c, pdp_c = _url_product_page_signals(canon_u)
+                                    if is_cat_c or pdp_c < 2:
+                                        keep = False
+                        if keep:
+                            has_prod = bool(HTML_PRODUCT_MARKUP_RE.search(head_html))
+                            has_list = bool(HTML_LISTING_MARKUP_RE.search(head_html))
+                            if has_list and not has_prod:
                                 keep = False
         except Exception:
             # Timeout / WAF / network glitch on a valid store -> keep cleaned URL
@@ -7334,8 +7331,6 @@ def evaluate_deal_single(
                 f"Histórico de preço Amazon verificado na evidência: {'SIM' if has_amz_hist else 'NÃO'}"
             )
     signal_banner = ("\n".join(banner_parts) + "\n") if banner_parts else ""
-    deal_category = detect_deal_category(f"{post.get('text', '')} {final_url}")
-    category_rules_block = build_deal_category_rules(deal_category, stage=1)
 
     prompt = f"""Atua como analista de preços rigoroso e cético para o mercado português (Amazon.es e retalho em Portugal). A publicação pode estar em português ou espanhol; responde sempre em português de Portugal.
 
@@ -7369,27 +7364,25 @@ Protocolo obrigatório de auditoria:
      a) desconto real >= {min_disc}%;
      b) mínimo histórico genuíno E desconto real >= {hist_low_min_disc}%.
    - Coerência obrigatória: se existirem >= {min_sources} fontes externas válidas e o desconto calculado cumprir a via (a) ou (b) sem motivo de rejeição, define obrigatoriamente `"confianca": "alta"` e `"imperdivel": true`.
-4. {category_rules_block}
 
-Responde APENAS com JSON válido (sem markdown nem texto fora do JSON — preenche primeiro os FACTOS, preços e verificação de modelo/quantidade e só decide `confianca` e `imperdivel` no fim):
+Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
 {{
+  "imperdivel": <true ou false>,
+  "confianca": "alta | baixa",
+  "minimo_historico_real": <true ou false>,
   "produto": "Marca, modelo exato e quantidade total (ex.: 2x ou Pack 100 un.)",
-  "verificacao_modelo_quantidade": "Confirmação objetiva de que os retalhistas externos correspondem ao mesmo modelo/variante e à mesma quantidade total (ou discrepância encontrada).",
   "preco_promo_eur": 0.0,
+  "preco_mercado_habitual_eur": 0.0,
   "precos_mercado_encontrados": [
     {{"loja": "Nome da loja ou comparador", "preco_eur": 0.0}}
   ],
+  "poupanca_eur": 0.0,
+  "desconto_real_pct": 0,
   "media_90d_eur": 0.0,
   "notas_imagem": "",
   "condicoes": "Nenhuma",
   "fontes": "Lojas/comparadores verificados e respetivos preços (indicar se multiplicados para igualar quantidade)",
-  "preco_mercado_habitual_eur": 0.0,
-  "poupanca_eur": 0.0,
-  "desconto_real_pct": 0,
-  "justificacao": "1 a 2 frases diretas e objetivas com os números encontrados.",
-  "minimo_historico_real": <true ou false>,
-  "confianca": "alta | baixa",
-  "imperdivel": <true ou false>
+  "justificacao": "1 a 2 frases diretas e objetivas com os números encontrados."
 }}"""
 
     contents: list = [prompt]
@@ -8048,16 +8041,9 @@ def verify_deals_batch_single(
             item_payload["historico_amazon_na_evidencia"] = has_hist
         if isinstance(cand.get("amazon_eu_offer"), dict) and cand.get("amazon_eu_rescued"):
             item_payload["amazon_eu_resgatada"] = cand["amazon_eu_offer"]
-        cand_cat = detect_deal_category(f"{s1.get('produto') or ''} {cand['post']['text'][:400]}")
-        item_payload["categoria_detetada"] = cand_cat
         payload_items.append(item_payload)
 
-    batch_cats = list(dict.fromkeys(it.get("categoria_detetada", "general") for it in payload_items))
-    stage2_category_blocks = "\n".join(
-        f"- {build_deal_category_rules(cat_k, stage=2)}" for cat_k in batch_cats
-    )
-
-    prompt = f"""Atuas como auditor sénior e cético em modo Advogado do Diabo (2.ª verificação independente em lote). A tua missão é TENTAR REFUTAR a pré-aprovação da Etapa 1 em CADA oferta da lista abaixo, sem assumir que o modelo, quantidade, média 90d ou lojas externas da Etapa 1 estão corretos: confirma tanto a solidez factual do desconto como a relação qualidade/preço real da marca e do produto ao preço promocional final. Responde sempre em português de Portugal.
+    prompt = f"""Atuas como auditor sénior e cético (2.ª verificação independente em lote). Avalia de raiz CADA oferta da lista abaixo, sem assumir que a identificação da Etapa 1 está correta: confirma tanto a solidez factual do desconto como a relação qualidade/preço real da marca e do produto ao preço promocional final. Responde sempre em português de Portugal.
 
 Candidatos a auditar (JSON):
 {json.dumps(payload_items, ensure_ascii=False, indent=2)}
@@ -8079,32 +8065,29 @@ Regras obrigatórias para CADA candidato (critério estritamente percentual, sem
      a) desconto real >= {min_disc}%;
      b) mínimo histórico comprovado E desconto real >= {hist_low_min_disc}%.
    - Caso contrário, define `"imperdivel": false` (usa `"confianca": "baixa"` apenas quando faltarem fontes fiáveis ou houver dúvida no modelo/quantidade). Nunca aproves o desconto na `justificacao` deixando `"confianca": "baixa"` ou `"imperdivel": false`.
-6. Checklists modulares das categorias presentes neste lote:
-{stage2_category_blocks}
 
-Responde APENAS com JSON válido contendo TODOS os IDs enviados (preenche primeiro os FACTOS, preços externos, verificação de modelo/quantidade e qualidade/preço e só decide `confianca` e `imperdivel` no fim de cada avaliação):
+Responde APENAS com JSON válido contendo TODOS os IDs enviados:
 {{
   "avaliacoes": [
     {{
       "id": "ID exato do candidato",
+      "imperdivel": <true ou false>,
+      "confianca": "alta | baixa",
+      "minimo_historico_real": <true ou false>,
+      "valor_compra": "alto | medio | baixo | neutro",
+      "nota_qualidade": "1 frase curta e objetiva sobre qualidade/preço da marca e modelo.",
       "produto": "Marca, modelo exato e quantidade total",
-      "verificacao_modelo_quantidade": "Tentativa de refutação: confirma modelo/variante/bundle e quantidade exata face aos retalhistas (ou explica a falha encontrada).",
       "preco_promo_eur": 0.0,
+      "preco_mercado_habitual_eur": 0.0,
+      "media_90d_eur": 0.0,
       "precos_mercado_encontrados": [
         {{"loja": "Nome da loja ou comparador", "preco_eur": 0.0}}
       ],
-      "media_90d_eur": 0.0,
-      "condicoes": "Nenhuma",
-      "fontes": "Lojas/comparadores verificados e respetivos preços na mesma base",
-      "preco_mercado_habitual_eur": 0.0,
       "poupanca_eur": 0.0,
       "desconto_real_pct": 0,
-      "nota_qualidade": "1 frase curta e objetiva sobre qualidade/preço da marca e modelo.",
-      "valor_compra": "alto | medio | baixo | neutro",
-      "justificacao": "1 a 2 frases diretas e objetivas com os números validados.",
-      "minimo_historico_real": <true ou false>,
-      "confianca": "alta | baixa",
-      "imperdivel": <true ou false>
+      "condicoes": "Nenhuma",
+      "fontes": "Lojas/comparadores verificados e respetivos preços na mesma base",
+      "justificacao": "1 a 2 frases diretas e objetivas com os números validados."
     }}
   ]
 }}"""
@@ -8538,12 +8521,12 @@ def format_deal_telegram_html(
 
     def _build_plain(p: str, c: str, f: str, links: list[dict], eu_p: str, h: str, q: str, j: str) -> str:
         pl = [
-            f"{badge_plain} — {p}",
+            f"{badge_plain} — {_neutralize_bare_domains(p)}",
             price_plain,
-            f"Origem: {ch_name} | Confiança: {conf} | Condições: {c}",
+            f"Origem: {_neutralize_bare_domains(ch_name)} | Confiança: {conf} | Condições: {_neutralize_bare_domains(c)}",
         ]
         if f:
-            pl.append(f"Referências: {f}")
+            pl.append(f"Referências: {_neutralize_bare_domains(f)}")
         if links:
             pl.append(f"Lojas pesquisadas: {' · '.join(item['label'] for item in links)}")
         if eu_p:
@@ -8551,9 +8534,9 @@ def format_deal_telegram_html(
         if h:
             pl.append(f"Histórico canais: {h}")
         if q:
-            pl.append(f"Qualidade/preço: {q}")
+            pl.append(f"Qualidade/preço: {_neutralize_bare_domains(q)}")
         if j:
-            pl.extend(["", j])
+            pl.extend(["", _neutralize_bare_domains(j)])
         if show_tg_link_line:
             pl.extend(["", f"Publicação original: {tg_link_text}"])
         pl.extend(["", footer_plain])
@@ -8583,12 +8566,12 @@ def format_deal_telegram_html(
         fontes = truncate_smart_utf16(fontes, max(0, utf16_len(fontes) - _overflow()))
 
     lines = [
-        f"{badge_html} — <b>{esc(produto)}</b>",
+        f"{badge_html} — <b>{_esc_tg_text(produto)}</b>",
         price_html,
-        f"<b>Origem:</b> {esc(ch_name)} | <b>Confiança:</b> {esc(conf)} | <b>Condições:</b> {esc(cond)}",
+        f"<b>Origem:</b> {_esc_tg_text(ch_name)} | <b>Confiança:</b> {esc(conf)} | <b>Condições:</b> {_esc_tg_text(cond)}",
     ]
     if fontes:
-        lines.append(f"<b>Referências:</b> {esc(fontes)}")
+        lines.append(f"<b>Referências:</b> {_esc_tg_text(fontes)}")
     if store_links:
         links_html = " · ".join(
             f'<a href="{esc(item["url"], quote=True)}">{esc(item["label"])}</a>'
@@ -8600,9 +8583,9 @@ def format_deal_telegram_html(
     if ch_hist:
         lines.append(f"<b>Histórico canais:</b> {esc(ch_hist)}")
     if qualidade:
-        lines.append(f"<b>Qualidade/preço:</b> {esc(qualidade)}")
+        lines.append(f"<b>Qualidade/preço:</b> {_esc_tg_text(qualidade)}")
     if just:
-        lines.extend(["", esc(just)])
+        lines.extend(["", _esc_tg_text(just)])
     if show_tg_link_line:
         lines.extend(
             ["", f'<b>Publicação original:</b> <a href="{esc(norm_tg_url, quote=True)}">{esc(tg_link_text)}</a>']
@@ -8654,9 +8637,6 @@ def send_deal_alert(
         amazon_eu_alt=eu_alt,
         cfg=cfg,
     )
-    fb_key = make_feedback_item_key(f"{pid}:{verdict.get('produto', '')}")
-    channel_fb_enabled = bool((cfg or {}).get("feedback_buttons_in_channel", True))
-    fb_rows = build_monitor_feedback_rows(fb_key, detailed=False) if channel_fb_enabled else None
     send_telegram(
         http,
         html_text=html_msg,
@@ -8664,33 +8644,7 @@ def send_deal_alert(
         deal_url=final_url or post.get("url", ""),
         tg_url=post.get("tg_url", ""),
         run_url=run_url,
-        extra_keyboard_rows=fb_rows,
     )
-    if MONITOR_FEEDBACK_STORE is not None:
-        cat_snap = detect_deal_category(f"{verdict.get('produto', '')} {post.get('text', '')[:300]}")
-        MONITOR_FEEDBACK_STORE.register_alert(
-            fb_key,
-            {
-                "channel": ch_name,
-                "brand": ch_name,
-                "category": cat_snap,
-                "title": str(verdict.get("produto") or "Oferta")[:140],
-                "url": str(final_url or post.get("url", "")),
-                "door_price": to_float(verdict.get("preco_promo_eur"), 0.0),
-                "score": int(to_float(verdict.get("desconto_real_pct"), 0.0)),
-                "stage1_model": stage1_model,
-                "stage2_model": format_compact_audit_status(audit_status),
-                "stage2_status": "confirmed",
-                "evidence": {
-                    "post_id": pid,
-                    "promo_eur": to_float(verdict.get("preco_promo_eur"), 0.0),
-                    "market_eur": to_float(verdict.get("preco_mercado_habitual_eur"), 0.0),
-                    "discount_pct": int(to_float(verdict.get("desconto_real_pct"), 0.0)),
-                    "verificacao_modelo_quantidade": str(verdict.get("verificacao_modelo_quantidade") or "")[:200],
-                    "fontes": str(verdict.get("fontes") or "")[:200],
-                },
-            },
-        )
     log.info(
         "[%s] PUBLICADO NO TELEGRAM [%s] (%s | %s): %s (-%s%% / %s EUR)",
         ch_name,
@@ -8813,12 +8767,12 @@ def format_watchlist_telegram_html(
     tg_link_text = norm_tg_url.removeprefix("https://").removeprefix("http://") if has_tg_link else ""
 
     lines = [
-        f"🎯 <b>WATCHLIST</b> ({esc(rule_txt)}) — <b>{esc(produto)}</b>",
+        f"🎯 <b>WATCHLIST</b> ({esc(rule_txt)}) — <b>{_esc_tg_text(produto)}</b>",
         price_html,
-        f"<b>Origem:</b> {esc(ch_name)} | <b>Confiança:</b> {esc(conf)} | <b>Condições:</b> {esc(cond)}",
+        f"<b>Origem:</b> {_esc_tg_text(ch_name)} | <b>Confiança:</b> {esc(conf)} | <b>Condições:</b> {_esc_tg_text(cond)}",
     ]
     if fontes:
-        lines.append(f"<b>Referências:</b> {esc(fontes)}")
+        lines.append(f"<b>Referências:</b> {_esc_tg_text(fontes)}")
     if store_links:
         links_html = " · ".join(
             f'<a href="{esc(item["url"], quote=True)}">{esc(item["label"])}</a>'
@@ -8829,9 +8783,9 @@ def format_watchlist_telegram_html(
     if ch_hist:
         lines.append(f"<b>Histórico canais:</b> {esc(ch_hist)}")
     if qualidade:
-        lines.append(f"<b>Qualidade/preço:</b> {esc(qualidade)}")
+        lines.append(f"<b>Qualidade/preço:</b> {_esc_tg_text(qualidade)}")
     if just:
-        lines.extend(["", esc(just)])
+        lines.extend(["", _esc_tg_text(just)])
     if has_tg_link:
         lines.extend(
             ["", f'<b>Publicação original:</b> <a href="{esc(norm_tg_url, quote=True)}">{esc(tg_link_text)}</a>']
@@ -8860,13 +8814,15 @@ def send_watchlist_alert(
         return
     post = cand["post"]
     final_url = cand.get("final_url") or post.get("url", "")
+    s_meta = cand.get("search_meta") or {}
+    verify_store_links_before_send(http, s_meta, verdict=verdict, max_links=5)
     html_msg = format_watchlist_telegram_html(
         ch_name=cand["channel_name"],
         verdict=verdict,
         wl_match=wl_match,
         stage1_model=stage1_model,
         audit_status=audit_status,
-        search_meta=cand.get("search_meta") or {},
+        search_meta=s_meta,
         tg_url=post.get("tg_url", ""),
         channel_history_summary=str(cand.get("channel_history_summary") or ""),
     )
@@ -8958,20 +8914,20 @@ def format_single_source_telegram_html(
 
     def _build_plain(p: str, c: str, f: str, links: list[dict], h: str, q: str, j: str) -> str:
         pl = [
-            f"⚠️ 1 FONTE (revisão privada) — {p}",
+            f"⚠️ 1 FONTE (revisão privada) — {_neutralize_bare_domains(p)}",
             price_plain,
-            f"Origem: {ch_name} | Confiança: baixa (1 fonte) | Condições: {c}",
+            f"Origem: {_neutralize_bare_domains(ch_name)} | Confiança: baixa (1 fonte) | Condições: {_neutralize_bare_domains(c)}",
         ]
         if f:
-            pl.append(f"Referências: {f}")
+            pl.append(f"Referências: {_neutralize_bare_domains(f)}")
         if links:
             pl.append(f"Lojas pesquisadas: {' · '.join(item['label'] for item in links)}")
         if h:
             pl.append(f"Histórico canais: {h}")
         if q:
-            pl.append(f"Qualidade/preço: {q}")
+            pl.append(f"Qualidade/preço: {_neutralize_bare_domains(q)}")
         if j:
-            pl.extend(["", j])
+            pl.extend(["", _neutralize_bare_domains(j)])
         if show_tg_link_line:
             pl.extend(["", f"Publicação original: {tg_link_text}"])
         pl.extend(["", footer_core, hint_plain])
@@ -8994,12 +8950,12 @@ def format_single_source_telegram_html(
         just = truncate_smart_utf16(just, max(0, utf16_len(just) - _overflow()))
 
     lines = [
-        f"⚠️ <b>1 FONTE (revisão privada)</b> — <b>{esc(produto)}</b>",
+        f"⚠️ <b>1 FONTE (revisão privada)</b> — <b>{_esc_tg_text(produto)}</b>",
         price_html,
-        f"<b>Origem:</b> {esc(ch_name)} | <b>Confiança:</b> baixa (1 fonte) | <b>Condições:</b> {esc(cond)}",
+        f"<b>Origem:</b> {_esc_tg_text(ch_name)} | <b>Confiança:</b> baixa (1 fonte) | <b>Condições:</b> {_esc_tg_text(cond)}",
     ]
     if fontes:
-        lines.append(f"<b>Referências:</b> {esc(fontes)}")
+        lines.append(f"<b>Referências:</b> {_esc_tg_text(fontes)}")
     if store_links:
         links_html = " · ".join(
             f'<a href="{esc(item["url"], quote=True)}">{esc(item["label"])}</a>'
@@ -9009,9 +8965,9 @@ def format_single_source_telegram_html(
     if ch_hist:
         lines.append(f"<b>Histórico canais:</b> {esc(ch_hist)}")
     if qualidade:
-        lines.append(f"<b>Qualidade/preço:</b> {esc(qualidade)}")
+        lines.append(f"<b>Qualidade/preço:</b> {_esc_tg_text(qualidade)}")
     if just:
-        lines.extend(["", esc(just)])
+        lines.extend(["", _esc_tg_text(just)])
     if show_tg_link_line:
         lines.extend(
             ["", f'<b>Publicação original:</b> <a href="{esc(norm_tg_url, quote=True)}">{esc(tg_link_text)}</a>']
@@ -9055,7 +9011,6 @@ def send_single_source_alert(
     sent_any = False
     for admin_id in admin_ids:
         try:
-            ss_fb_key = make_feedback_item_key(f"ss:{pid}:{verdict.get('produto', '')}")
             send_telegram(
                 http,
                 html_text=html_msg,
@@ -9064,31 +9019,7 @@ def send_single_source_alert(
                 tg_url=post.get("tg_url", ""),
                 run_url=run_url,
                 chat_id=admin_id,
-                extra_keyboard_rows=build_monitor_feedback_rows(ss_fb_key, detailed=True),
             )
-            if MONITOR_FEEDBACK_STORE is not None:
-                cat_ss = detect_deal_category(f"{verdict.get('produto', '')} {post.get('text', '')[:300]}")
-                MONITOR_FEEDBACK_STORE.register_alert(
-                    ss_fb_key,
-                    {
-                        "channel": cand["channel_name"],
-                        "brand": cand["channel_name"],
-                        "category": cat_ss,
-                        "title": str(verdict.get("produto") or "Oferta")[:140],
-                        "url": str(final_url or post.get("url", "")),
-                        "door_price": to_float(verdict.get("preco_promo_eur"), 0.0),
-                        "score": int(to_float(verdict.get("desconto_real_pct"), 0.0)),
-                        "stage1_model": stage1_model,
-                        "stage2_model": format_compact_audit_status(audit_status),
-                        "stage2_status": "single_source_private",
-                        "evidence": {
-                            "post_id": pid,
-                            "promo_eur": to_float(verdict.get("preco_promo_eur"), 0.0),
-                            "market_eur": to_float(verdict.get("preco_mercado_habitual_eur"), 0.0),
-                            "discount_pct": int(to_float(verdict.get("desconto_real_pct"), 0.0)),
-                        },
-                    },
-                )
             sent_any = True
         except Exception as exc:
             log.warning("Falha ao enviar alerta 1 fonte para %s: %s", admin_id, exc)
@@ -9146,7 +9077,7 @@ def parse_bot_card_for_publish(reply_msg: dict) -> dict | None:
     """Extrai os campos de qualquer cartão do bot (⚠️ 1 FONTE, ⚠️ SEM EVIDÊNCIA SUFICIENTE, etc.) para publicar no canal."""
     if not isinstance(reply_msg, dict):
         return None
-    raw_text = (reply_msg.get("text") or reply_msg.get("caption") or "").strip()
+    raw_text = (reply_msg.get("text") or reply_msg.get("caption") or "").replace("\u200b", "").strip()
     if not raw_text:
         return None
     non_empty = [ln.strip() for ln in raw_text.splitlines() if ln.strip()]
@@ -9573,13 +9504,6 @@ def format_status_telegram_html(
             f"<b>Fila 2.ª auditoria:</b> {len(state.get('pending_verify') or {})}",
             f"<b>Histórico canais (90d):</b> {len(state.get('channel_price_history') or {})} artigos",
             f"<b>Watchlist:</b> {len(state.get('watchlist') or [])} | <b>Ignorados:</b> {len(state.get('dynamic_excludes') or [])}",
-            *(
-                f"<b>Feedback IA (/feedback):</b> {fb_m['good']}/{fb_m['total']} ({fb_m['precision_pct']:.1f}% precisão)"
-                for fb_m in [
-                    (MONITOR_FEEDBACK_STORE.get_metrics() if MONITOR_FEEDBACK_STORE is not None else {"total": 0})
-                ]
-                if fb_m.get("total", 0) > 0
-            ),
         ]
     )
     return "\n".join(lines)
@@ -9878,7 +9802,6 @@ def handle_private_command(
             "• <code>/status</code> — consumos de pesquisa, modelos e fila\n"
             "• <code>/log [ontem|erros|YYYY-MM-DD]</code> — ficheiro de log diário desde as 00:00\n"
             "• <code>/resumo</code> — últimas 5 ofertas rejeitadas e motivos\n"
-            "• <code>/feedback</code> — precisão da auditoria IA por canal e modelo\n"
             "• <code>/watch termo [preço_máx]</code> — vigiar produto no privado\n"
             "• <code>/watchlist</code> | <code>/unwatch n|termo</code> — gerir watchlist\n"
             "• <code>/ignorar termo</code> | <code>/ignorados</code> | <code>/designorar n|termo</code> — gerir exclusões\n"
@@ -9895,9 +9818,6 @@ def handle_private_command(
         return True
     elif base_cmd == "/resumo":
         reply_txt = format_resumo_telegram_html(state)
-    elif base_cmd == "/feedback":
-        fb_store = MONITOR_FEEDBACK_STORE or FeedbackStore(MONITOR_FEEDBACK_PATH)
-        reply_txt = fb_store.build_telegram_summary_html("Precisão da Auditoria IA — Monitor Ofertas")
     elif base_cmd == "/ignorar":
         term = " ".join(args_text.split()).strip()
         dyn = state.setdefault("dynamic_excludes", [])
@@ -10431,7 +10351,9 @@ URL_LOCALE_SEGMENTS = frozenset(
 URL_LISTING_SEGMENTS = frozenset(
     {
         "c", "cat", "category", "categories", "categoria", "categorias",
-        "collection", "collections", "colecao", "coleccion", "colecciones",
+        "collection", "collections", "colecao", "colecoes", "coleccion", "colecciones",
+        "linha", "linhas", "linea", "lineas", "gama", "gamas", "serie", "series",
+        "secao", "seccao", "seccion", "filter", "filters", "filtros",
         "search", "searchresult", "pesquisa", "buscar", "busqueda", "find",
         "s", "b", "w", "v", "tag", "tags", "brand", "brands", "marca", "marcas",
         "fabricante", "fabricantes", "manufacturer", "manufacturers", "marque", "marques",
@@ -10439,7 +10361,8 @@ URL_LISTING_SEGMENTS = frozenset(
         "deals", "deal", "oportunidades", "campanha", "campanhas", "campana", "campanas",
         "black-friday", "cyber-monday",
         "outlet", "saldos", "sale", "sales", "promocoes", "promociones", "ofertas",
-        "novidades", "novedades", "new-arrivals", "best-sellers", "top-vendas",
+        "novidades", "novedades", "new-arrivals", "best-sellers", "bestsellers",
+        "top-vendas", "mais-vendidos", "destaques",
         "all", "todos", "tudo", "shop", "store", "loja", "tienda",
         "online-shop", "onlineshop", "eshop", "e-shop", "webshop",
         "catalogue", "katalog", "merchandising", "univers", "universe",
@@ -10460,6 +10383,9 @@ URL_TAXONOMY_WORDS = frozenset(
         "boots", "boot", "sandals", "sapatilhas", "sapatilha", "tenis", "calcado",
         "calzado", "zapatillas", "zapatos", "botas", "chinelos", "sandalias",
         "clothing", "clothes", "apparel", "ropa", "roupa", "vestuario",
+        "lingerie", "lenceria", "soutien", "soutiens", "sujetador", "sujetadores",
+        "cuecas", "bragas", "bra", "bras", "underwear", "intimates", "corseteria",
+        "pijamas", "meias", "calcetines",
         "jackets", "jacket", "coats", "coat", "casacos", "casaco", "abrigos",
         "tshirts", "tshirt", "shirts", "shirt", "camisolas", "camisetas",
         "calcas", "pantalones", "pants", "trousers", "shorts", "hoodies",
@@ -10471,12 +10397,13 @@ URL_TAXONOMY_WORDS = frozenset(
         "frigideiras", "sartenes", "panelas", "tachos", "cookware",
         "eletrodomesticos", "electrodomesticos", "appliances", "aspiradores",
         "tecnologia", "tech", "informatica", "electronics", "eletronica",
-        "audio", "tv", "smartphones", "telemoveis", "moviles", "portateis",
+        "perifericos", "componentes", "ratos", "teclados", "monitores", "gaming",
+        "audio", "tv", "smartphones", "telemoveis", "moviles", "portateis", "portatiles",
         "auriculares", "headphones", "earbuds", "colunas", "speakers", "altavoces",
         "relogios", "relojes", "watches", "smartwatches",
         "brinquedos", "toys", "juguetes", "jogos", "games", "juegos",
         "beleza", "beauty", "belleza", "saude", "salud", "health",
-        "perfumes", "cosmetica", "higiene", "barbear", "cabelo",
+        "perfumes", "perfumaria", "cosmetica", "maquilhagem", "maquillaje", "higiene", "barbear", "cabelo",
         "bricolage", "bricolaje", "jardim", "jardin", "animais", "mascotas", "pets",
         "auto", "moto", "mercearia", "supermercado", "papelaria",
         "produtos", "productos", "products", "artigos", "articulos", "items",
@@ -10557,6 +10484,8 @@ def _url_product_page_signals(url: str) -> tuple[bool, int]:
     leaf_base = re.sub(r"\.(?:html?|php|aspx?)$", "", leaf)
     qs = parse_qs(parsed.query)
     has_search_param = any(k.lower() in URL_SEARCH_QUERY_PARAMS for k in qs)
+    leaf_words = [w for w in re.findall(r"[a-z0-9]+", normalize_text(leaf_base)) if w]
+    non_tax_leaf = [w for w in leaf_words if w not in URL_TAXONOMY_WORDS and w not in URL_LOCALE_SEGMENTS]
 
     # Hard store-specific rules for major retailers with strict PDP URL structures
     if host.startswith("decathlon."):
@@ -10603,6 +10532,60 @@ def _url_product_page_signals(url: str) -> tuple[bool, int]:
         if "/p/" in path_low:
             return False, 3
         return True, 0
+    if host == "triumph.com" or host.endswith(".triumph.com"):
+        if re.search(r"/\d{6,}\.html$", path_low) or "/p/" in path_low:
+            return False, 3
+        return True, 0
+    if host.startswith("zalando.") or ".zalando." in host:
+        if leaf.endswith(".html") and re.search(r"-[a-z0-9]*\d[a-z0-9]*(?:-[a-z0-9]{2,4})?$", leaf_base):
+            return False, 3
+        return True, 0
+    if host == "kuantokusta.pt" or host.endswith(".kuantokusta.pt"):
+        if re.search(r"/p/\d+", path_low):
+            return False, 3
+        return True, 0
+    if host.startswith("idealo.") or ".idealo." in host:
+        if re.search(r"/(?:precios|pro|preisvergleich/offersofproduct)/\d+", path_low):
+            return False, 3
+        return True, 0
+    if host.startswith("mediamarkt."):
+        if "/product/" in path_low:
+            return False, 3
+        return True, 0
+    if host.startswith("aboutyou."):
+        if "/p/" in path_low:
+            return False, 3
+        return True, 0
+    if host == "asos.com" or host.endswith(".asos.com"):
+        if re.search(r"/prd/\d+", path_low):
+            return False, 3
+        return True, 0
+    if host == "tradeinn.com" or host.endswith(".tradeinn.com"):
+        if re.search(r"/\d{5,}/p(?:/|$)", path_low):
+            return False, 3
+        return True, 0
+    if host.startswith("sephora.") or host.startswith("douglas."):
+        if "/p/" in path_low:
+            return False, 3
+        return True, 0
+    if host.startswith("notino."):
+        if re.search(r"(?:^|/)p-\d+(?:/|$)", path_low) or re.search(r"-\d{5,}$", leaf_base):
+            return False, 3
+        return True, 0
+    if host == "pcdiga.com" or host.endswith(".pcdiga.com"):
+        if len(segs) == 1 and re.search(r"\d", leaf_base) and len(leaf_base.split("-")) >= 3:
+            return False, 3
+        return True, 0
+    if host.startswith("pccomponentes."):
+        if (
+            len(segs) == 1
+            and not has_search_param
+            and leaf not in URL_LISTING_SEGMENTS
+            and len(leaf_words) >= 3
+            and len(non_tax_leaf) >= 2
+        ):
+            return False, 2
+        return True, 0
     if host.startswith("bricodepot."):
         if any(seg in ("v", "c", "cat", "categorias") for seg in segs):
             return True, 0
@@ -10613,26 +10596,18 @@ def _url_product_page_signals(url: str) -> tuple[bool, int]:
     if any(seg in ("blog", "blogs", "news", "noticias", "noticia", "artigo", "artigos", "article", "articles", "guide", "guides", "guia", "guias", "review", "reviews") for seg in segs):
         return True, 0
 
-    # Strong PDP markers
+    # Explicit unmistakable PDP path segments (evaluated before listing segments to allow Shopify /collections/x/products/y)
     pdp_strength = 0
     if extract_asin(url) or "/dp/" in path_low or "/gp/product/" in path_low:
         pdp_strength = 3
     elif any(seg in PDP_EXPLICIT_SEGMENTS for seg in segs[:-1]):
         pdp_strength = 3
-    elif re.match(r"^a\d{5,}$", leaf_base):  # Fnac /a12345678
+    elif len(segs) >= 2 and segs[-2] == "products" and len(leaf_words) >= 2 and non_tax_leaf:
         pdp_strength = 3
-    elif re.search(r"/a\d{6,}(?:/|$)", path_low):  # El Corte Ingles /A12345678
-        pdp_strength = 3
-    elif re.search(r"(?:-p-\d+|mrkean-\d+|r-p-[a-z0-9]+|-\d{5,})$", leaf_base):
-        pdp_strength = 3
-    elif re.match(r"^\d{5,}$", leaf_base) or re.match(r"^[a-z]{1,4}\d{4,}[a-z0-9-]*$", leaf_base):
-        pdp_strength = 3
-    elif leaf.endswith(".html") and (
-        re.search(r"\d", leaf_base) or len([w for w in re.split(r"[-_]+", leaf_base) if w]) >= 3
-    ):
+    elif len(segs) >= 2 and leaf == "p" and re.match(r"^\d{5,}$", segs[-2]):
         pdp_strength = 3
 
-    # Explicit listing / search / category paths when no strong PDP signal exists
+    # Explicit listing / search / category paths MUST be blocked before generic .html / numeric-id heuristics
     if pdp_strength < 3:
         if any(seg in URL_LISTING_SEGMENTS for seg in segs):
             return True, 0
@@ -10641,24 +10616,39 @@ def _url_product_page_signals(url: str) -> tuple[bool, int]:
         # Pagination query params (e.g. ?from=200&size=40)
         if "size" in {k.lower() for k in qs} and any(k.lower() in ("from", "page", "start", "offset") for k in qs):
             return True, 0
+
+    # Generic strong PDP markers (only after explicit category/search segments have been ruled out)
+    if pdp_strength == 0:
+        if re.match(r"^a\d{5,}$", leaf_base):  # Fnac /a12345678
+            pdp_strength = 3
+        elif re.search(r"/a\d{6,}(?:/|$)", path_low):  # El Corte Ingles /A12345678
+            pdp_strength = 3
+        elif re.search(r"(?:-p-\d+|mrkean-\d+|r-p-[a-z0-9]+|-\d{5,})$", leaf_base):
+            pdp_strength = 3
+        elif re.match(r"^\d{5,}$", leaf_base) or re.match(r"^[a-z]{1,4}\d{4,}[a-z0-9-]*$", leaf_base):
+            pdp_strength = 3
+        elif leaf.endswith(".html") and (
+            re.search(r"\d", leaf_base) or len([w for w in re.split(r"[-_]+", leaf_base) if w]) >= 3
+        ):
+            pdp_strength = 3
+
+    # Additional listing heuristics when no strong PDP signal exists
+    if pdp_strength < 3:
         # PrestaShop category/brand URL: single segment like /748-chupa-chups or /23006-masters-of-the-universe (no .html/.htm, pure alpha slug)
         if len(segs) == 1 and not leaf.endswith((".html", ".htm")) and re.match(r"^\d{1,6}-[a-z][a-z-]+$", leaf_base):
             return True, 0
         # Brand + brand-category URL (e.g. /under-armour/under-armour-accessories)
         if len(segs) >= 2:
             parent_words = set(re.findall(r"[a-z0-9]+", normalize_text(segs[-2])))
-            leaf_words_all = [w for w in re.findall(r"[a-z0-9]+", normalize_text(leaf_base)) if w]
             novel_leaf = [
                 w
-                for w in leaf_words_all
+                for w in leaf_words
                 if w not in parent_words and w not in URL_TAXONOMY_WORDS and w not in URL_LOCALE_SEGMENTS
             ]
             if parent_words and not novel_leaf:
                 return True, 0
         if segs[0] in ("produtos", "productos", "products") and len(segs) >= 2:
             # e.g. /produtos/cozinha/frigideiras -> category unless leaf is a rich product slug
-            leaf_words = [w for w in re.split(r"[-_]+", leaf_base) if w]
-            non_tax_leaf = [w for w in leaf_words if w not in URL_TAXONOMY_WORDS]
             if len(leaf_words) < 3 or not non_tax_leaf:
                 return True, 0
 
@@ -10675,14 +10665,13 @@ def _url_product_page_signals(url: str) -> tuple[bool, int]:
         return True, 0
 
     if pdp_strength == 0:
-        leaf_words = [w for w in re.findall(r"[a-z0-9]+", normalize_text(leaf_base)) if w]
-        non_tax_leaf = [w for w in leaf_words if w not in URL_TAXONOMY_WORDS and w not in URL_LOCALE_SEGMENTS]
+        # Trailing-slash short alpha-only directory paths (e.g. /amourette-charm/, /triumph-amourette-charm/) are collection pages
+        if raw_path_low.endswith("/") and not re.search(r"\d", leaf_base) and len(leaf_words) <= 3:
+            return True, 0
         if len(leaf_words) >= 3 and len(non_tax_leaf) >= 2:
             pdp_strength = 2
         elif len(leaf_words) >= 2 and any(any(ch.isdigit() for ch in w) for w in non_tax_leaf):
             pdp_strength = 2
-        elif len(non_tax_leaf) >= 2:
-            pdp_strength = 1
         else:
             return True, 0
 
@@ -12120,9 +12109,9 @@ def format_manual_alternatives_lines(alternatives: dict | None) -> list[str]:
             if rel:
                 meta_parts.append(rel)
 
-            head = f"• <b>{esc(prod)}</b> ({', '.join(meta_parts)})"
+            head = f"• <b>{_esc_tg_text(prod)}</b> ({', '.join(meta_parts)})"
             if motivo:
-                lines.append(f"{head} — {esc(motivo)}")
+                lines.append(f"{head} — {_esc_tg_text(motivo)}")
             else:
                 lines.append(head)
 
@@ -12182,12 +12171,12 @@ def format_manual_verdict_html(
     cond = truncate_utf16(cond, 240)
     audit_label = truncate_utf16((audit_status or "-").strip(), 140)
     lines = [
-        f"{badge} — <b>{esc(produto)}</b>",
+        f"{badge} — <b>{_esc_tg_text(produto)}</b>",
         price_line,
-        f"<b>Origem:</b> {esc(source_label)} | <b>Confiança:</b> {esc(conf)} | <b>Condições:</b> {esc(cond)}",
+        f"<b>Origem:</b> {_esc_tg_text(source_label)} | <b>Confiança:</b> {esc(conf)} | <b>Condições:</b> {_esc_tg_text(cond)}",
     ]
     if fontes:
-        lines.append(f"<b>Referências:</b> {esc(fontes)}")
+        lines.append(f"<b>Referências:</b> {_esc_tg_text(fontes)}")
     if store_links:
         links_html = " · ".join(
             f'<a href="{esc(item["url"], quote=True)}">{esc(item["label"])}</a>'
@@ -12198,9 +12187,9 @@ def format_manual_verdict_html(
     if ch_hist:
         lines.append(f"<b>Histórico canais:</b> {esc(ch_hist)}")
     if qualidade:
-        lines.append(f"<b>Qualidade/preço:</b> {esc(qualidade)}")
+        lines.append(f"<b>Qualidade/preço:</b> {_esc_tg_text(qualidade)}")
     lines.append("")
-    lines.append(esc(just))
+    lines.append(_esc_tg_text(just))
     alt_lines = format_manual_alternatives_lines(alternatives)
     if alt_lines:
         lines.extend(alt_lines)
@@ -12250,42 +12239,6 @@ def process_manual_messages(
 
     for upd in updates:
         upd_id = int(upd.get("update_id", 0) or 0)
-        cq = upd.get("callback_query")
-        if isinstance(cq, dict):
-            cb_data = str(cq.get("data") or "").strip()
-            cb_id = str(cq.get("id") or "").strip()
-            cb_sender_id = str((cq.get("from") or {}).get("id", "")).strip()
-            if cb_data.startswith("mdfb:"):
-                if cb_sender_id not in allowed_ids:
-                    answer_callback_query_quiet(http, cb_id, "Apenas o administrador pode registar feedback.")
-                else:
-                    cb_parts = cb_data.split(":")
-                    if len(cb_parts) >= 4:
-                        _, verdict_tok, reason_tok, fb_key = cb_parts[0], cb_parts[1], cb_parts[2], cb_parts[3]
-                        fb_store = MONITOR_FEEDBACK_STORE or FeedbackStore(MONITOR_FEEDBACK_PATH)
-                        entry = fb_store.record_feedback(
-                            item_id=fb_key,
-                            verdict=verdict_tok,
-                            reason=reason_tok,
-                            user_id=int(cb_sender_id) if cb_sender_id.isdigit() else None,
-                        )
-                        if MONITOR_FEEDBACK_STORE is None:
-                            fb_store.save()
-                        lbl = FP_REASON_LABELS.get(entry["reason"], entry["reason"])
-                        icon = "✅" if entry["verdict"] == "good" else "❌"
-                        answer_callback_query_quiet(http, cb_id, f"{icon} Feedback registado: {lbl}")
-                        log.info(
-                            "[Feedback] %s (%s) -> verdict=%s reason=%s | modelo=%s",
-                            entry.get("title") or fb_key,
-                            entry.get("brand"),
-                            entry["verdict"],
-                            entry["reason"],
-                            entry.get("stage2_model") or entry.get("stage1_model"),
-                        )
-            if upd_id >= offset:
-                state["tg_update_offset"] = upd_id + 1
-            continue
-
         msg = upd.get("message")
         if not isinstance(msg, dict):
             if upd_id >= offset:
@@ -12848,8 +12801,6 @@ def _run_main(
     run_url: str,
     daily_log_handler: DailyRunLogHandler | None = None,
 ) -> None:
-    global MONITOR_FEEDBACK_STORE
-    MONITOR_FEEDBACK_STORE = FeedbackStore(MONITOR_FEEDBACK_PATH)
     with httpx.Client(follow_redirects=True, headers=HEADERS) as http:
         if TEST_NOTIFY:
             test_html = (
@@ -13580,14 +13531,6 @@ def _run_main(
             raise SystemExit(1) from exc
         finally:
             save_state(state)
-            if MONITOR_FEEDBACK_STORE is not None and (
-                MONITOR_FEEDBACK_STORE.data.get("pending_alerts")
-                or MONITOR_FEEDBACK_STORE.data.get("feedback")
-            ):
-                try:
-                    MONITOR_FEEDBACK_STORE.save()
-                except Exception as fb_save_exc:
-                    log.warning("Falha ao guardar monitor_feedback.json: %s", fb_save_exc)
 
 
 if __name__ == "__main__":
