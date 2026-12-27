@@ -4330,3 +4330,26 @@
 19:30:59 | INFO | [Descontos AINANAS] Sem novas publicações.
 19:30:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 19:30:59 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-27 19:35:42 WET (#52160637002) =====
+19:35:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:35:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291694 (ASIN=B0HBQ28VLZ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:35:46 | INFO | Pesquisa web [tinysearch] 'Airlab Gelataria de Madeira Brinquedo de faz de conta para preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [375 hoje, 11473 mês]
+19:35:53 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (22.2 EUR vs mediana 30.49 EUR, -27%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+19:35:54 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:35:54 | INFO | [PortugalGeek] Sem novas publicações.
+19:35:54 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:35:54 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:35:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:35:55 | INFO | [Chollometro] Sem novas publicações.
+19:35:58 | INFO | Pesquisa reviews [tinysearch] 'Airlab Gelataria de Madeira (Brinquedo de faz de review pros cons problemas' -> 10 resultado(s) [376 hoje, 11474 mês]
+19:35:58 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:35:58 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:35:58 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:35:58 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:35:58 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+19:35:58 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+19:35:58 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:35:59 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1064. The request's expected output tokens exceed the enforc…
+19:35:59 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+19:35:59 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Airlab Gelataria de Madeira, brinquedo de faz de conta, 1 unidade — Sem preços de mercado comparáveis, não é possível validar o desconto nem a relação qualidade/preço.
