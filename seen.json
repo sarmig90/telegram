@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184221",
     "descontosAinanas/184222",
     "descontosAinanas/184223",
     "bilbiamtengarsada/290861",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291751",
     "bilbiamtengarsada/291752",
     "bilbiamtengarsada/291753",
-    "descontosAinanas/185151"
+    "descontosAinanas/185151",
+    "bilbiamtengarsada/291755"
   ],
   "alerted_items": {
     "asin:B07W3MH86T": {
@@ -11775,7 +11775,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 450
+      "2026-12-27": 451
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11845,27 +11845,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FVMFPGTX": [
-      {
-        "ts": 1797967556,
-        "p": 99.68,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B001VEJ1GS": [
-      {
-        "ts": 1797967572,
-        "p": 5.42,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0F5VQN2NR": [
-      {
-        "ts": 1797968183,
-        "p": 7.81,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0HFWNNHN1": [
       {
         "ts": 1797968210,
@@ -23295,7 +23274,7 @@
         "super_published": 26
       },
       "2026-12-27": {
-        "seen": 176,
+        "seen": 177,
         "evaluated": 150,
         "published": 44,
         "super_published": 22
@@ -23749,7 +23728,7 @@
       "rej_low_disc": 93,
       "rej_no_sources": 118,
       "rej_low_qual": 7,
-      "rej_dup": 74,
+      "rej_dup": 75,
       "rej_local": 22,
       "amz_eu_checked": 39,
       "model_errors": {
@@ -23782,13 +23761,15 @@
           "429": 1
         },
         "gemini-3.1-flash-lite": {
-          "to": 1
+          "to": 1,
+          "5xx": 1
         },
         "gemma-4-31b-it": {
-          "to": 1
+          "to": 1,
+          "5xx": 1
         },
         "gemma-4-26b-a4b-it": {
-          "5xx": 1
+          "5xx": 2
         }
       }
     }
