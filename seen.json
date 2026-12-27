@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184113",
-    "descontosAinanas/184114",
-    "chollometro/91032",
-    "bilbiamtengarsada/290729",
     "bilbiamtengarsada/290730",
     "bilbiamtengarsada/290731",
     "bilbiamtengarsada/290732",
@@ -2005,7 +2001,11 @@
     "bilbiamtengarsada/291630",
     "descontosAinanas/185024",
     "descontosAinanas/185025",
-    "descontosAinanas/185026"
+    "descontosAinanas/185026",
+    "descontosAinanas/185027",
+    "descontosAinanas/185028",
+    "descontosAinanas/185029",
+    "descontosAinanas/185030"
   ],
   "alerted_items": {
     "asin:B00BXVHHQ0": {
@@ -2629,8 +2629,8 @@
       "price": 2.84
     },
     "asin:B0BYDWFYHV": {
-      "ts": 1798306331,
-      "price": 7.14
+      "ts": 1798367779,
+      "price": 3.82
     },
     "asin:B0G59M51XZ": {
       "ts": 1798306379,
@@ -10752,7 +10752,7 @@
       "2026-12-24": 45,
       "2026-12-25": 45,
       "2026-12-26": 45,
-      "2026-12-27": 34
+      "2026-12-27": 35
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -10772,7 +10772,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 130
+      "2026-12-27": 131
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10810,7 +10810,7 @@
       "2026-12-24": 55,
       "2026-12-25": 72,
       "2026-12-26": 74,
-      "2026-12-27": 14
+      "2026-12-27": 15
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -10827,7 +10827,7 @@
       "2026-12-24": 260,
       "2026-12-25": 249,
       "2026-12-26": 268,
-      "2026-12-27": 74
+      "2026-12-27": 76
     },
     "vinted": {
       "2026-12-13": 6,
@@ -10841,13 +10841,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/5SWnA3": [
-      {
-        "ts": 1797941621,
-        "p": 16.54,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/V2rJ6D": [
       {
         "ts": 1797941635,
@@ -20173,6 +20166,11 @@
         "ts": 1798306331,
         "p": 7.14,
         "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1798367779,
+        "p": 3.82,
+        "ch": "Descontos AINANAS"
       }
     ],
     "asin:B0G59M51XZ": [
@@ -21718,19 +21716,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1798366014,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291621",
-      "produto": "Ekouaer Camisa de Noite Curta Estampada com Alças e Decote em V, 1 Unidade",
-      "promo": 11.69,
-      "market": 19.99,
-      "disc": 42,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto apresenta um desconto real de 42% face ao preço habitual de mercado de 19,99 EUR, cumprindo os critérios de imperdibilidade. [Bloqueado Python: Amazo…",
-      "url": "https://www.amazon.es/dp/B0G2PJY5BP"
-    },
-    {
       "ts": 1798366068,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185022",
@@ -21911,6 +21896,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 241,07€ bate claramente o valor habitual praticado no mercado nacional (cerca de 278€ a 280€), constituindo o melhor preço atual detetad…",
       "url": "https://www.amazon.es/dp/B0GK9XP8PQ"
+    },
+    {
+      "ts": 1798367779,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185029",
+      "produto": "Lactovit Gel de Duche Nutritivo ProLactic10 550ml (Pack de 2 unidades)",
+      "promo": 3.82,
+      "market": 5.68,
+      "disc": 33,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o desconto aparente face ao preço riscado ser de 33%, a ausência de preços em retalhistas independentes válidos na evidência impede a atribuição de c…",
+      "url": "https://www.amazon.es/dp/B0BYDWFYHV"
     }
   ],
   "stage1_usage": {
@@ -21987,7 +21985,8 @@
       1798366621.88038,
       1798366638.6751246,
       1798366654.4555662,
-      1798367478.9207022
+      1798367478.9207022,
+      1798367779.884341
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -21995,7 +21994,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798367475,
+      "ts": 1798367743,
       "reason": "erro 432"
     }
   },
@@ -22145,8 +22144,8 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 44,
-        "evaluated": 34,
+        "seen": 48,
+        "evaluated": 35,
         "published": 5,
         "super_published": 3
       }
@@ -22521,8 +22520,8 @@
       "e2_batches": 20,
       "e2_batches_vision": 8,
       "rej_low_disc": 31,
-      "rej_no_sources": 33,
-      "rej_dup": 13,
+      "rej_no_sources": 34,
+      "rej_dup": 16,
       "rej_local": 9,
       "amz_eu_checked": 10,
       "model_errors": {
