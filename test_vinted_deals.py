@@ -62,6 +62,8 @@ def _valid_audit(**overrides):
         "pants_label_size": None,
         "pants_waist_w_equiv": None,
         "label_size_mismatch": False,
+        "has_collar_label": True,
+        "composition_text": "100% algodão",
         "has_readable_care_label": True,
         "has_full_front": True,
         "has_full_back": True,
@@ -630,18 +632,20 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
             self.assertIn(snippet, vd.AUDITOR_SYSTEM_PROMPT)
 
     def test_care_label_and_back_photo_soft_cap_under_20_and_strict_above_or_blazer_pants(self):
-        # 1. Top limpo <= 20 € à porta sem etiqueta de composição -> aprovado com score=7 + aviso
+        # 1. Top limpo <= 15 € à porta sem etiqueta de composição -> aprovado com score=7 + aviso
         res_no_care = vd.apply_audit_gates(
             _valid_audit(
                 category="top",
                 score=9,
+                has_collar_label=True,
                 has_readable_care_label=False,
+                composition_text=None,
                 material_confirmed="não visível",
                 chest_cm=54.0,
                 length_cm=70.0,
                 fit_note="Medidas confirmadas (54x70 cm).",
             ),
-            door_price=19.95,
+            door_price=14.50,
             brand="Tommy Hilfiger",
             title="Pull Tommy Hilfiger ras-de-cou L",
             photo_count=8,
@@ -1279,6 +1283,175 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
             self.assertIn("APROVA com `approved = true` e `score = 7`", p_txt)
         p_s2 = vd.build_vinted_system_prompt(brand="Tommy Hilfiger", category="top", stage=2)
         self.assertIn("NÃO refutes uma peça limpa apenas por ausência de medidas", p_s2)
+
+    def test_care_label_tommy_quarter_zip_19_95_collar_only_rejected(self):
+        # 1. Quarter-zip Tommy Hilfiger a 19.95 € à porta com collar_label=True, care_label=False, composition_text=None
+        res = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=8,
+                has_collar_label=True,
+                has_readable_care_label=False,
+                composition_text=None,
+                material_confirmed="não visível",
+                chest_cm=55.0,
+                length_cm=71.0,
+            ),
+            door_price=19.95,
+            brand="Tommy Hilfiger",
+            title="Pull quarter-zip Tommy Hilfiger L",
+            photo_count=7,
+        )
+        self.assertFalse(res["approved"])
+        self.assertTrue(res["has_collar_label"])
+        self.assertFalse(res["has_readable_care_label"])
+        self.assertIsNone(res["composition_text"])
+        self.assertTrue(
+            any(
+                "Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €)" in r
+                for r in res["audit_gate_reasons"]
+            )
+        )
+
+    def test_care_label_gant_sweatshirt_19_95_contradictory_text_forces_false_and_rejects(self):
+        # 2. Sweatshirt Gant a 19.95 € onde a IA devolve has_readable_care_label=True e composition_text="100% algodão",
+        #    mas resumo ou ação mencionam ausência/pedido de foto da etiqueta de composição
+        for field_overrides in (
+            {
+                "verdict": "Sweatshirt Gant L em bom estado.",
+                "fit_note": "Confirmar medidas; pede ao vendedor foto da etiqueta interior de composição.",
+            },
+            {
+                "verdict": "Sweatshirt Gant L limpa, mas falta foto legível da etiqueta de composição.",
+                "fit_note": "Pedir axila a axila e comprimento nas costas.",
+            },
+            {
+                "summary": "Sweatshirt Gant L limpa.",
+                "action_measures": "Pedir foto da etiqueta de composição ao vendedor.",
+            },
+        ):
+            res = vd.apply_audit_gates(
+                _valid_audit(
+                    category="top",
+                    score=8,
+                    has_collar_label=True,
+                    has_readable_care_label=True,
+                    composition_text="100% algodão",
+                    material_confirmed="100% algodão",
+                    **field_overrides,
+                ),
+                door_price=19.95,
+                brand="Gant",
+                title="Sweatshirt Gant azul-marinho L",
+                photo_count=6,
+            )
+            self.assertFalse(res["has_readable_care_label"], field_overrides)
+            self.assertFalse(res["approved"], field_overrides)
+            self.assertTrue(
+                any("acima de 15,00 € à porta (preco_a_porta=19.95 €)" in r for r in res["audit_gate_reasons"]),
+                field_overrides,
+            )
+
+    def test_care_label_19_95_missing_or_no_pct_composition_text_forces_false_and_rejects(self):
+        # 3. Peça a 19.95 € com has_readable_care_label=True mas composition_text=None ou sem '%'
+        for bad_comp in (None, "", "algodão", "cotton", "não legível"):
+            res = vd.apply_audit_gates(
+                _valid_audit(
+                    category="top",
+                    score=8,
+                    has_collar_label=True,
+                    has_readable_care_label=True,
+                    composition_text=bad_comp,
+                    material_confirmed="100% algodão",
+                ),
+                door_price=19.95,
+                brand="Gant",
+                title="Sweatshirt Gant L",
+                photo_count=6,
+            )
+            self.assertFalse(res["has_readable_care_label"], f"bad_comp={bad_comp!r}")
+            self.assertFalse(res["approved"], f"bad_comp={bad_comp!r}")
+            self.assertTrue(
+                any("acima de 15,00 € à porta (preco_a_porta=19.95 €)" in r for r in res["audit_gate_reasons"]),
+                f"bad_comp={bad_comp!r}",
+            )
+
+    def test_care_label_14_50_missing_caps_score_at_7_and_rejects_in_strict_mode(self):
+        # 4. Peça a 14.50 € à porta com has_readable_care_label=False -> score <= 7 + pedido de foto (ou approved=False em modo estrito)
+        res_soft = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=9,
+                has_collar_label=True,
+                has_readable_care_label=False,
+                composition_text=None,
+                material_confirmed="não visível",
+                fit_note="Medidas confirmadas (56x73 cm).",
+            ),
+            door_price=14.50,
+            brand="Gant",
+            title="Sweatshirt Gant L",
+            photo_count=6,
+            strict_care_label_under_15=False,
+        )
+        self.assertTrue(res_soft["approved"])
+        self.assertLessEqual(res_soft["score"], 7)
+        self.assertEqual(res_soft["score"], 7)
+        self.assertIn("etiqueta de composição", res_soft["fit_note"].lower())
+
+        res_strict = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=9,
+                has_collar_label=True,
+                has_readable_care_label=False,
+                composition_text=None,
+                material_confirmed="não visível",
+            ),
+            door_price=14.50,
+            brand="Gant",
+            title="Sweatshirt Gant L",
+            photo_count=6,
+            strict_care_label_under_15=True,
+        )
+        self.assertFalse(res_strict["approved"])
+        self.assertLessEqual(res_strict["score"], 5)
+
+    def test_care_label_19_95_valid_composition_and_clean_text_approved_and_prompts_updated(self):
+        # 5. Peça válida a 19.95 € com has_readable_care_label=True, composition_text="100% algodão" e texto limpo
+        res = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=8,
+                has_collar_label=True,
+                has_readable_care_label=True,
+                composition_text="100% algodão",
+                material_confirmed="100% algodão",
+                verdict="100% algodão confirmado na etiqueta interior de cuidados, tamanho L nítido e sem defeitos.",
+                fit_note="Medidas confirmadas (56 cm peito, 73 cm comprimento).",
+            ),
+            door_price=19.95,
+            brand="Gant",
+            title="Sweatshirt Gant azul-marinho L",
+            photo_count=6,
+        )
+        self.assertTrue(res["approved"])
+        self.assertTrue(res["has_readable_care_label"])
+        self.assertEqual(res["composition_text"], "100% algodão")
+        self.assertFalse(res["audit_gate_triggered"])
+
+        # Verifica atualização dos prompts (monolítico + modular Fase 1 e Fase 2)
+        for p_txt in (
+            vd.AUDITOR_SYSTEM_PROMPT,
+            vd.build_vinted_system_prompt(brand="Gant", category="top", stage=1),
+            vd.build_vinted_system_prompt(brand="Tommy Hilfiger", category="top", stage=2),
+        ):
+            self.assertIn('"has_collar_label"', p_txt)
+            self.assertIn('"composition_text"', p_txt)
+            self.assertIn("collar_label", p_txt)
+            self.assertIn("15,00 €", p_txt)
+            self.assertLess(p_txt.index('"composition_text"'), p_txt.rindex('"score"'))
+            self.assertLess(p_txt.index('"has_collar_label"'), p_txt.rindex('"score"'))
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

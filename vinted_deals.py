@@ -108,6 +108,8 @@ MAX_DOOR_PRICE_POLO = float(os.getenv("MAX_DOOR_PRICE_POLO") or "20.0")
 MAX_DOOR_PRICE_UNIQLO_BASIC = float(os.getenv("MAX_DOOR_PRICE_UNIQLO_BASIC") or "20.0")
 MAX_DOOR_PRICE_GENERAL = float(os.getenv("MAX_DOOR_PRICE_GENERAL") or "24.0")
 MAX_DOOR_PRICE_WOOL_NO_MEAS = float(os.getenv("MAX_DOOR_PRICE_WOOL_NO_MEAS") or "17.0")
+MAX_DOOR_PRICE_NO_CARE_LABEL = float(os.getenv("MAX_DOOR_PRICE_NO_CARE_LABEL") or "15.0")
+STRICT_CARE_LABEL_UNDER_15 = (os.getenv("STRICT_CARE_LABEL_UNDER_15") or "false").lower() == "true"
 MAX_DOOR_PRICE_NO_CARE_OR_BACK = float(os.getenv("MAX_DOOR_PRICE_NO_CARE_OR_BACK") or "20.0")
 MAX_ALERT_PHOTOS = max(1, min(10, int(os.getenv("MAX_ALERT_PHOTOS") or "10")))
 AUDIT_IMAGE_MAX_DIM = int(os.getenv("AUDIT_IMAGE_MAX_DIM") or "768")
@@ -230,9 +232,12 @@ PERFIL DO COMPRADOR
 
 REGRA DE HONESTIDADE VISUAL (ANTI-ALUCINAÇÃO)
 - NUNCA adivinhes nem assumas texto de etiquetas desfocadas, cortadas ou ausentes.
-- Só podes confirmar composição ("100% algodão", "100% lã", "penugem/penas", etc.) e marcar `has_readable_care_label = true` se leres diretamente a composição/percentagens de fibras com nitidez numa FOTOGRAFIA DA ETIQUETA INTERIOR DE COMPOSIÇÃO.
-- NUNCA inferir composição a partir do título, da DESCRIÇÃO DE TEXTO do vendedor, de texto de marketing na gola (ex.: "Premium Cotton", "Cotton Silk"), nem de etiquetas interiores que mostrem apenas marca, tamanho, código de barras, símbolos de lavagem, origem ("Made in Portugal") ou botões suplentes sem lista explícita de materiais/percentagens. Nesses casos, marca `material_confirmed` como "não legível" ou "não visível" e `has_readable_care_label = false`.
-- Em blazers, calças (`pants`, risco de poliéster) ou qualquer peça com preço à porta > 20,00 € sem etiqueta interior de composição legível (`has_readable_care_label = false`), REJEITA de imediato em vez de assumir fibra natural. Em tops/casacos não-blazer limpos com preço à porta <= 20,00 €, NÃO rejeites preventivamente pela falta de etiqueta de composição e/ou costas: mantém `has_readable_care_label = false`, `material_confirmed = "não visível"`, APROVA com `approved = true` e `score = 7` e pede no `fit_note` foto da etiqueta interior/costas ao vendedor antes de comprar.
+- DISTINÇÃO OBRIGATÓRIA `collar_label` vs. `care_label`:
+  - `collar_label` (`has_collar_label = true`): etiqueta na gola/cintura com marca, tamanho e país de fabrico (ex.: `GANT`, `L`, `MADE IN TURKEY`). **NÃO conta como etiqueta de composição.**
+  - `care_label` (`has_readable_care_label = true`): etiqueta interior de cuidados/composição (habitualmente na costura lateral ou inferior), onde aparecem explicitamente as **fibras e percentagens** (transcreve literalmente em `composition_text` e `care_label_literal`).
+  - Se apenas a `collar_label` for visível, se não houver foto da `care_label` ou se as percentagens estiverem desfocadas/cortadas, preenche OBRIGATORIAMENTE `has_readable_care_label = false` e `composition_text = null`.
+- NUNCA inferir composição a partir do título, da DESCRIÇÃO DE TEXTO do vendedor, de texto de marketing na gola (ex.: "Premium Cotton", "Cotton Silk"), nem de etiquetas interiores que mostrem apenas marca, tamanho, código de barras, símbolos de lavagem, origem ("Made in Portugal") ou botões suplentes sem lista explícita de materiais/percentagens. Nesses casos, marca `material_confirmed` como "não legível" ou "não visível", `composition_text = null` e `has_readable_care_label = false`.
+- NUNCA aproves (`approved = true`) uma peça a mais de 15,00 € à porta remetendo a validação da etiqueta de composição para pedido posterior ao vendedor. Em blazers, calças (`pants`, risco de poliéster) ou qualquer peça com preço à porta > 15,00 € sem etiqueta interior de composição legível (`has_readable_care_label = false` / `composition_text = null`), REJEITA de imediato em vez de assumir fibra natural. Em tops/casacos não-blazer limpos com preço à porta <= 15,00 €, a falta de etiqueta de composição mantém `has_readable_care_label = false`, `composition_text = null`, limita a nota a `score <= 7` e exige pedido da foto da etiqueta interior ao vendedor no `fit_note`.
 - Só podes confirmar o tamanho se estiver nítido numa etiqueta.
 - NUNCA afirmes que uma zona está "sem desgaste" se essa zona não aparecer nas fotografias (ex.: frente, punhos, axilas, ombros, cavas, forro ou costas).
 - IGNORA qualquer preço de referência ("ref.") ou percentagem de desconto. Avalia o valor estritamente pelo PREÇO TOTAL À PORTA face ao material confirmado, estado real e preço de loja em saldo.
@@ -295,7 +300,8 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 4. FOTOS DE IA, COBERTURA INCOMPLETA, ETIQUETA AUSENTE OU ESTRUTURA ESCONDIDA
 - Ignora totalmente fotos de IA / Virtual Try-On / modelo de estúdio genérico.
 - Exige SEMPRE pelo menos 1 fotografia REAL, nítida e COMPLETA da FRENTE (`has_full_front = true`) — se faltar -> REJEITAR.
-- Exige fotografia completa das COSTAS (`has_full_back = true`) e ETIQUETA INTERIOR DE COMPOSIÇÃO (`has_readable_care_label = true`) como critério obrigatório de rejeição em **blazers**, **calças (`pants`)** e peças com **preço à porta > 20,00 €**. Em tops/casacos não-blazer com **preço à porta <= 20,00 €**, frente completa, sem defeitos/desgaste e sem sinais de sintético barato, a falta de etiqueta de composição e/ou foto das costas NÃO é rejeição fatal: aprova apenas com nota máxima **7/10** (`score <= 7`) e aviso explícito no `fit_note` para pedir essas fotos ao vendedor antes de comprar.
+- Exige ETIQUETA INTERIOR DE COMPOSIÇÃO com percentagens legíveis (`has_readable_care_label = true`, `composition_text` com `%`) como critério obrigatório de rejeição em **blazers**, **calças (`pants`)** e qualquer peça com **preço à porta > 15,00 €** (nunca aprovar > 15,00 € remetendo a composição para pedido posterior). Em tops/casacos não-blazer limpos **<= 15,00 € à porta**, a falta de etiqueta de composição limita a nota a **7/10** (`score <= 7`) com pedido explícito no `fit_note`.
+- Exige fotografia completa das COSTAS (`has_full_back = true`) como critério obrigatório de rejeição em **blazers**, **calças (`pants`)** e peças com **preço à porta > 20,00 €** (em tops/casacos não-blazer limpos <= 20,00 € com composição confirmada, limita a nota a `score <= 7` com pedido da foto das costas no `fit_note`).
 - Rejeita (marcando também `has_visible_defect_or_fade = true` se ocultar estrutura/desgaste): peça só dobrada; mangas dobradas por cima da frente escondendo punhos e silhueta; peças enfiadas em manequins pequenos com a bainha recolhida/dobrada; fotos desfocadas, forte contraluz ou peça demasiado amarrotada.
 
 5. INTEGRIDADE, DESGASTE, ALGODÃO ESCURO E DANOS (MARCAR `has_visible_defect_or_fade = true`)
@@ -340,6 +346,7 @@ RIGOR NAS MEDIDAS E NO CAMPO `fit_note` (Ação/Medidas)
 FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL — PREENCHE FACTOS E EVIDÊNCIAS ANTES DE DECIDIR `score` E `approved`)
 {
   "care_label_literal": "Transcrição literal da composição/percentagens lidas na foto da etiqueta interior (ou '' se ausente/ilegível)",
+  "composition_text": "string | null (texto literal das fibras/percentagens lido na etiqueta interior de cuidados/composição, ex.: '100% algodão', '97% algodão, 3% elastano'; devolver null se não existir foto dessa etiqueta ou se os números/fibras não forem legíveis)",
   "care_label_code": "string | null (código principal lido no topo da etiqueta interior de cuidados/composição, ex.: '211-411xxx', '311-450xxx', '01-21-xxxx'; devolver null se não existir foto da etiqueta ou se os caracteres não forem claramente legíveis — nunca estimar nem completar dígitos)",
   "tape_reading_evidence": "Leitura literal do ponto 0 cm e do bordo físico do tecido na fita métrica (ou '' se sem fita)",
   "defect_check": "Observação objetiva das zonas visíveis (gola, punhos, costuras, malha escura, borboto, manchas) e zonas não visíveis",
@@ -354,6 +361,7 @@ FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL — PREENCHE F
   "pants_label_size": "string | null",
   "pants_waist_w_equiv": integer | null,
   "label_size_mismatch": boolean,
+  "has_collar_label": boolean,
   "has_readable_care_label": boolean,
   "has_full_front": boolean,
   "has_full_back": boolean,
@@ -2457,6 +2465,17 @@ UNIQLO_WOMENS_CARE_CODE_PATTERN = re.compile(
     r"(?:^|\s)(?:2\d{2}-\d{5,6}|0\d-2\d-[A-Z0-9]{2,})(?:\b|\()",
     re.IGNORECASE,
 )
+MISSING_CARE_LABEL_RE = re.compile(
+    r"(?:"
+    r"falta\s+(?:a\s+)?(?:foto\s+(?:leg[íi]vel\s+)?d[ae]\s+)?etiqueta(?:\s+interior)?(?:\s+de\s+(?:composi[çc][ãa]o|cuidados))?"
+    r"|sem\s+(?:foto\s+(?:leg[íi]vel\s+)?d[ae]\s+)?etiqueta(?:\s+interior)?(?:\s+de\s+(?:composi[çc][ãa]o|cuidados))?"
+    r"|aus[êe]ncia\s+d[ae]\s+etiqueta(?:\s+interior)?(?:\s+de\s+(?:composi[çc][ãa]o|cuidados))?"
+    r"|(?:pede|pedir|solicita|solicitar)(?:\s+ao\s+vendedor)?\s+(?:a\s+)?foto\s+d[ae]\s+etiqueta(?:\s+interior)?(?:\s+de\s+(?:composi[çc][ãa]o|cuidados))?"
+    r"|etiqueta(?:\s+interior)?\s+de\s+(?:composi[çc][ãa]o|cuidados)\s+(?:ausente|ileg[íi]vel|n[ãa]o\s+vis[íi]vel|em\s+falta)"
+    r")",
+    re.IGNORECASE,
+)
+COMPOSITION_PCT_RE = re.compile(r"\d{1,3}\s*%")
 SLIM_FIT_PATTERN = re.compile(
     r"\bslim(?:\s*[-\s]?fit)?\b",
     re.IGNORECASE,
@@ -3663,6 +3682,7 @@ def apply_audit_gates(
     photo_count: int | None = None,
     description: str = "",
     size: str = "",
+    strict_care_label_under_15: bool | None = None,
 ) -> dict[str, Any]:
     reasons: list[str] = []
     category = _normalize_category(
@@ -3691,6 +3711,7 @@ def apply_audit_gates(
         if "has_full_back" in audit
         else audit.get("back_photo_visible")
     )
+    has_collar_label = _parse_opt_bool(audit.get("has_collar_label"))
     has_readable_care_label = _parse_opt_bool(
         audit.get("has_readable_care_label")
         if "has_readable_care_label" in audit
@@ -3725,6 +3746,12 @@ def apply_audit_gates(
     if care_label_code_str.lower() in ("null", "none", "n/a", "na", "-"):
         care_label_code_str = ""
     care_label_code = care_label_code_str or None
+
+    raw_comp_val = audit.get("composition_text")
+    composition_text_str = "" if raw_comp_val is None else str(raw_comp_val).strip()[:200]
+    if composition_text_str.lower() in ("null", "none", "n/a", "na", "-"):
+        composition_text_str = ""
+    composition_text = composition_text_str or None
 
     pants_label_val = audit.get("pants_label_size")
     pants_label_size = "" if pants_label_val is None else str(pants_label_val).strip()
@@ -3763,7 +3790,26 @@ def apply_audit_gates(
     else:
         has_critical_meas = (chest is not None) and (length is not None)
 
-    care_ok = (has_readable_care_label is True) and (material not in UNCONFIRMED_MATERIALS)
+    # Sanitização anti-contradição de has_readable_care_label:
+    # 1) Exige composition_text não vazio com pelo menos uma percentagem de fibra (ex.: "100% algodão").
+    # 2) Se o resumo ou Ação/Medidas referirem ausência/pedido de foto da etiqueta de composição, força False.
+    has_valid_composition_pct = bool(composition_text and COMPOSITION_PCT_RE.search(composition_text))
+    if not has_valid_composition_pct:
+        has_readable_care_label = False
+    care_text_hay = " ".join(
+        str(audit.get(k) or "").strip()
+        for k in ("verdict", "fit_note", "summary", "action_measures")
+        if audit.get(k)
+    )
+    if care_text_hay and MISSING_CARE_LABEL_RE.search(care_text_hay):
+        has_readable_care_label = False
+    if not material and has_valid_composition_pct and composition_text:
+        material = composition_text.lower()
+    care_ok = (
+        (has_readable_care_label is True)
+        and has_valid_composition_pct
+        and (material not in UNCONFIRMED_MATERIALS)
+    )
     is_shirt = (category != "pants") and _is_shirt_title(title_l)
     is_lacoste = "lacoste" in brand_l or "lacoste" in title_l
     is_polo_any = (is_polo is True) or _is_polo_listing(title_l, desc_l)
@@ -3808,6 +3854,8 @@ def apply_audit_gates(
     audit["label_size_mismatch"] = label_size_mismatch
     audit["disallowed_pattern"] = disallowed_pattern
     audit["size_tag_visible"] = size_tag_visible
+    audit["has_collar_label"] = bool(has_collar_label)
+    audit["composition_text"] = composition_text
     audit["has_readable_care_label"] = care_ok
     audit["care_tag_readable"] = care_ok
     audit["has_full_front"] = bool(has_full_front)
@@ -3833,10 +3881,16 @@ def apply_audit_gates(
         reasons.append(f"preço à porta acima do teto geral ({door_price:.2f} € > {MAX_DOOR_PRICE_GENERAL:.2f} €)")
 
     # 2. Cobertura visual e etiqueta interior de composição
-    # Rejeição obrigatória em blazers, calças (risco de poliéster) e peças > MAX_DOOR_PRICE_NO_CARE_OR_BACK;
-    # nos restantes tops/casacos limpos <= 20,00 € à porta, aplica travão score <= 7 + aviso em Ação/Medidas.
+    # Etiqueta interior de composição: gate rígido acima de 15,00 € à porta (e sempre em blazers/calças ou modo estrito);
+    # <= 15,00 € em tops/casacos não-blazer limpos (modo não estrito): limita score <= 7 + exige pedido da foto em Ação/Medidas.
+    # Foto completa das costas: obrigatória em blazers, calças e peças > MAX_DOOR_PRICE_NO_CARE_OR_BACK (20,00 €).
+    strict_care_u15 = (
+        STRICT_CARE_LABEL_UNDER_15
+        if strict_care_label_under_15 is None
+        else bool(strict_care_label_under_15)
+    )
     is_blazer = bool(BLAZER_PATTERN.search(text_hay))
-    require_strict_care_and_back = (
+    require_strict_back = (
         is_blazer
         or (category == "pants")
         or (door_price > MAX_DOOR_PRICE_NO_CARE_OR_BACK)
@@ -3845,10 +3899,16 @@ def apply_audit_gates(
         reasons.append(f"cobertura fotográfica insuficiente ({photo_count} fotos)")
     if has_full_front is not True:
         reasons.append("sem fotografia completa da frente da peça")
-    if has_full_back is not True and require_strict_care_and_back:
+    if has_full_back is not True and require_strict_back:
         reasons.append("sem fotografia completa das costas da peça")
-    if not care_ok and require_strict_care_and_back:
-        reasons.append("etiqueta interior de composição ausente ou ilegível")
+    if not care_ok:
+        if door_price > MAX_DOOR_PRICE_NO_CARE_LABEL:
+            reasons.append(
+                f"Sem etiqueta interior de composição legível acima de 15,00 € à porta "
+                f"(preco_a_porta={door_price:.2f} €)"
+            )
+        elif is_blazer or (category == "pants") or strict_care_u15:
+            reasons.append("etiqueta interior de composição ausente ou ilegível")
     if size_tag_visible is False and door_price > 15:
         reasons.append("etiqueta de tamanho não visível nas fotos")
 
@@ -4111,10 +4171,18 @@ def _format_audit(
         if "has_full_back" in parsed
         else parsed.get("back_photo_visible")
     )
+    has_collar_val = _parse_opt_bool(parsed.get("has_collar_label"))
     has_care_val = _parse_opt_bool(
         parsed.get("has_readable_care_label")
         if "has_readable_care_label" in parsed
         else parsed.get("care_tag_readable")
+    )
+    raw_comp_parsed = parsed.get("composition_text")
+    comp_text_val = (
+        str(raw_comp_parsed).strip()[:200]
+        if raw_comp_parsed is not None
+        and str(raw_comp_parsed).strip().lower() not in ("", "null", "none", "n/a", "na", "-")
+        else None
     )
     is_old_val = _parse_opt_bool(
         parsed.get("is_old_collection")
@@ -4129,6 +4197,7 @@ def _format_audit(
 
     audit = {
         "care_label_literal": str(parsed.get("care_label_literal") or "").strip()[:200],
+        "composition_text": comp_text_val,
         "care_label_code": (
             str(parsed.get("care_label_code")).strip()[:64]
             if parsed.get("care_label_code") is not None
@@ -4159,6 +4228,7 @@ def _format_audit(
         ),
         "pants_waist_w_equiv": _to_int(parsed.get("pants_waist_w_equiv")),
         "label_size_mismatch": _parse_opt_bool(parsed.get("label_size_mismatch")),
+        "has_collar_label": has_collar_val,
         "has_readable_care_label": has_care_val,
         "care_tag_readable": has_care_val,
         "has_full_front": has_front_val,
@@ -4212,6 +4282,7 @@ def _empty_rejected_audit(
     cat = _normalize_category(default_item_type)
     return {
         "care_label_literal": "",
+        "composition_text": None,
         "care_label_code": None,
         "tape_reading_evidence": "",
         "defect_check": "",
@@ -4229,6 +4300,7 @@ def _empty_rejected_audit(
         "pants_label_size": None,
         "pants_waist_w_equiv": None,
         "label_size_mismatch": False,
+        "has_collar_label": False,
         "has_readable_care_label": False,
         "care_tag_readable": False,
         "has_full_front": False,
@@ -4313,6 +4385,8 @@ def build_stage2_adversarial_prompt(
         "category": stage1_audit.get("category"),
         "material_confirmed": stage1_audit.get("material_confirmed"),
         "care_label_literal": stage1_audit.get("care_label_literal"),
+        "composition_text": stage1_audit.get("composition_text"),
+        "has_collar_label": stage1_audit.get("has_collar_label"),
         "care_label_code": stage1_audit.get("care_label_code"),
         "tape_reading_evidence": stage1_audit.get("tape_reading_evidence"),
         "chest_cm": stage1_audit.get("chest_cm"),
@@ -4968,6 +5042,8 @@ def main() -> None:
                     "stage2_status": au_w.get("stage2_status") or "",
                     "evidence": {
                         "care_label_literal": au_w.get("care_label_literal") or "",
+                        "composition_text": au_w.get("composition_text"),
+                        "has_collar_label": au_w.get("has_collar_label"),
                         "care_label_code": au_w.get("care_label_code"),
                         "tape_reading_evidence": au_w.get("tape_reading_evidence") or "",
                         "age_markers_found": au_w.get("age_markers_found") or "",

@@ -618,9 +618,12 @@ PERFIL DO COMPRADOR
 
 REGRA DE HONESTIDADE VISUAL (ANTI-ALUCINAÇÃO)
 - NUNCA adivinhes nem assumas texto de etiquetas desfocadas, cortadas ou ausentes.
-- Só podes confirmar composição ("100% algodão", "100% lã", "penugem/penas", etc.) e marcar `has_readable_care_label = true` se leres diretamente a composição/percentagens de fibras com nitidez numa FOTOGRAFIA DA ETIQUETA INTERIOR DE COMPOSIÇÃO (transcreve literalmente em `care_label_literal`).
+- DISTINÇÃO OBRIGATÓRIA `collar_label` vs. `care_label`:
+  - `collar_label` (`has_collar_label = true`): etiqueta na gola/cintura com marca, tamanho e país de fabrico (ex.: `GANT`, `L`, `MADE IN TURKEY`). **NÃO conta como etiqueta de composição.**
+  - `care_label` (`has_readable_care_label = true`): etiqueta interior de cuidados/composição (habitualmente na costura lateral ou inferior), onde aparecem explicitamente as **fibras e percentagens** (transcreve literalmente em `composition_text` e `care_label_literal`).
+  - Se apenas a `collar_label` for visível, se não houver foto da `care_label` ou se as percentagens estiverem desfocadas/cortadas, preenche OBRIGATORIAMENTE `has_readable_care_label = false` e `composition_text = null`.
 - NUNCA inferir composição a partir do título, descrição de texto, marketing na gola (ex.: "Premium Cotton", "Cotton Silk"), código de barras, símbolos de lavagem, origem ou botões suplentes sem percentagens.
-- Em blazers, calças (`pants`, risco de poliéster) ou peças com preço à porta > 20,00 € sem etiqueta de composição legível (`has_readable_care_label = false`), REJEITA de imediato. Em tops/casacos não-blazer limpos <= 20,00 € à porta (frente completa, sem defeitos/desgaste e sem sinais de sintético barato), NÃO rejeites preventivamente pela falta de etiqueta de composição e/ou costas: APROVA com `approved = true` e `score = 7`, pedindo essas fotos no `fit_note`.
+- NUNCA aproves (`approved = true`) uma peça a mais de 15,00 € à porta remetendo a validação da etiqueta de composição para pedido posterior ao vendedor. Em blazers, calças (`pants`, risco de poliéster) ou qualquer peça com preço à porta > 15,00 € sem etiqueta interior de composição legível (`has_readable_care_label = false` / `composition_text = null`), REJEITA de imediato. Em tops/casacos não-blazer limpos <= 15,00 € à porta (frente completa, sem defeitos/desgaste e sem sinais de sintético barato), a falta de etiqueta de composição limita a nota a `score = 7` e exige pedido da foto no `fit_note` (para falta apenas da foto das costas, mantendo composição legível, aplica-se o mesmo limite até <= 20,00 € à porta).
 - Só podes confirmar o tamanho se estiver nítido numa etiqueta.
 - NUNCA afirmes que uma zona está "sem desgaste" se essa zona não aparecer nas fotografias (frente, punhos, axilas, ombros, cavas, forro ou costas).
 - IGNORA qualquer preço de referência ("ref.") ou percentagem de desconto. Avalia o valor estritamente pelo PREÇO TOTAL À PORTA face ao material confirmado, estado real e preço de loja em saldo.
@@ -633,7 +636,7 @@ LEITURA RIGOROSA DE FITAS MÉTRICAS NAS FOTOGRAFIAS
 - Sinal de encolhimento em malhas naturais (algodão/caxemira, lã, merino): tronco visualmente curto/quadrado face às mangas indica encolhimento vertical — rejeitar se `length_cm < 69`.
 
 COBERTURA, INTEGRIDADE, COLEÇÕES ANTIGAS E LISTA NEGRA
-- Ignora fotos de IA / Virtual Try-On / modelo genérico. Exige SEMPRE fotografia REAL, nítida e COMPLETA da FRENTE (`has_full_front = true`); fotografia das COSTAS (`has_full_back = true`) e etiqueta de composição obrigatórias em blazers, calças e peças > 20,00 € à porta.
+- Ignora fotos de IA / Virtual Try-On / modelo genérico. Exige SEMPRE fotografia REAL, nítida e COMPLETA da FRENTE (`has_full_front = true`); etiqueta interior de composição com percentagens legíveis (`has_readable_care_label = true`, `composition_text` com `%`) obrigatória em blazers, calças e qualquer peça > 15,00 € à porta; fotografia completa das COSTAS (`has_full_back = true`) obrigatória em blazers, calças e peças > 20,00 € à porta.
 - Rejeita (marcando `has_visible_defect_or_fade = true`): rasgões, furos, fios puxados, costuras abertas (incl. bolsos/forro), manchas, defeitos assinalados, algodão/malha escura (preto/azul-marinho) com aspeto acinzentado/lavado, esbranquiçamento nas costuras/ombros/cavas/golas/punhos ou borboto/felpa excessiva nos planos aproximados, bainhas/punhos ondulados, peça só dobrada ou com mangas a tapar a frente.
 - Inspeciona SEMPRE etiquetas secundárias de data/fabrico (ex.: `6/13`, `8/08`, `04/14`, `FA19`, `2022`) e preenche `production_year` (4 dígitos) e `age_markers_found`. Qualquer `production_year < 2020` -> `is_old_collection = true` e REJEIÇÃO IMEDIATA.
 - Padrões proibidos (`disallowed_pattern = true`): xadrez miúdo/vichy/gingham/quadretti/petits carreaux, xadrez madras, riscas múltiplas de escritório anos 2000, riscas finas em gola V, riscas rugby chamativas, argyle, Crazy Fleece, vintage/Y2K/Old Money.
@@ -711,12 +714,13 @@ _VINTED_STAGE2_ADVERSARIAL_BLOCK = """MODO FASE 2 — JUIZ SÉNIOR ("ADVOGADO DO
   1. Fita métrica: o tecido termina mesmo no valor reportado pela Fase 1 ou o número lido estava no fundo/em diagonal/cortado? Se o bordo real for < 69 cm (comprimento) ou < 53 cm (peito) ou < 31 cm (coxa), REJEITA.
   2. Etiqueta de composição, código e data: o texto e `care_label_code` lidos na Fase 1 estão realmente escritos com nitidez na foto ou foram inferidos? Existe `www.tommy.com`, `Polo by`, `6/13`, `8/08`, `MEX G`, ou códigos Uniqlo de senhora (`2xx-` / `0x-2x-`, ex.: `211-`, `251-`, `01-21-`)? Em Ultra Light Down, confirma também corte acinturado/gomos estreitos e acabamento em nylon fortemente brilhante/metálico (espelhado/bronze/dourado).
   3. Tecido escuro e zonas críticas: nos planos aproximados, há borboto, aspeto lavado/acinzentado, manchas, furos ou punhos/bainha cedidos?
-- IMPORTANTE: NÃO refutes uma peça limpa apenas por ausência de medidas físicas (ou falta de etiqueta/costas em tops/casacos não-blazer <= 20,00 € à porta) — nesses casos confirma `approved = true` com `score = 7` e pedido das medidas/fotos no `fit_note`.
+- IMPORTANTE: REFUTA de imediato qualquer peça > 15,00 € à porta se só houver etiqueta da gola (`collar_label`) sem foto nítida das percentagens na etiqueta interior de cuidados (`care_label` / `composition_text` com `%`). NÃO refutes uma peça limpa apenas por ausência de medidas físicas (ou falta de etiqueta de composição em tops/casacos não-blazer <= 15,00 € à porta, ou falta de costas <= 20,00 €) — nesses casos confirma `approved = true` com `score = 7` e pedido das medidas/fotos no `fit_note`.
 - Só confirma `approved = true` se a peça resistir a TODAS as verificações reais acima. Caso contrário, rejeita (`approved = false`, `score <= 5`) explicando exatamente o que a Fase 1 deixou escapar."""
 
 _VINTED_EVIDENCE_FIRST_SCHEMA = """FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL — PREENCHE OS FACTOS E EVIDÊNCIAS ANTES DE DECIDIR `score` E `approved`)
 {
   "care_label_literal": "Transcrição literal da composição/percentagens lidas na foto da etiqueta interior (ou string vazia '' se ausente/ilegível)",
+  "composition_text": "string | null (texto literal das fibras/percentagens lido na etiqueta interior de cuidados/composição, ex.: '100% algodão', '97% algodão, 3% elastano'; devolver null se não existir foto dessa etiqueta ou se os números/fibras não forem legíveis)",
   "care_label_code": "string | null (código principal lido no topo da etiqueta interior de cuidados/composição, ex.: '211-411xxx', '311-450xxx', '01-21-xxxx'; devolver null se não existir foto da etiqueta ou se os caracteres não forem claramente legíveis — nunca estimar nem completar dígitos)",
   "tape_reading_evidence": "Leitura literal do ponto 0 cm e do bordo físico do tecido na fita métrica (ou '' se sem fita)",
   "defect_check": "Observação objetiva das zonas visíveis (gola, punhos, costuras, malha escura, borboto, manchas) e zonas não visíveis",
@@ -731,6 +735,7 @@ _VINTED_EVIDENCE_FIRST_SCHEMA = """FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PO
   "pants_label_size": "string | null",
   "pants_waist_w_equiv": integer | null,
   "label_size_mismatch": boolean,
+  "has_collar_label": boolean,
   "has_readable_care_label": boolean,
   "has_full_front": boolean,
   "has_full_back": boolean,
