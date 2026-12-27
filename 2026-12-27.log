@@ -4353,3 +4353,25 @@
 19:35:59 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1064. The request's expected output tokens exceed the enforc…
 19:35:59 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 19:35:59 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Airlab Gelataria de Madeira, brinquedo de faz de conta, 1 unidade — Sem preços de mercado comparáveis, não é possível validar o desconto nem a relação qualidade/preço.
+
+===== RUN 2026-12-27 19:40:58 WET (#52161236633) =====
+19:40:58 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:40:58 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0F83YKFPW): bilbiamtengarsada/291695
+19:40:59 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291696 (ASIN=B0DPXVJGNW, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:41:04 | INFO | Pesquisa web [tinysearch] 'PreSonus Eris 3.5BT Gen 2 Colunas de estúdio Bluetooth de preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [377 hoje, 11475 mês]
+19:41:06 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (105.02 EUR vs mediana 141.3 EUR, -26%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+19:41:06 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:41:06 | INFO | [PortugalGeek] Sem novas publicações.
+19:41:06 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:41:06 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:41:07 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:41:07 | INFO | [Chollometro] Sem novas publicações.
+19:41:09 | INFO | Pesquisa reviews [tinysearch] 'PreSonus Eris 3.5BT Gen 2 | Par de review pros cons problemas' -> 9 resultado(s) [378 hoje, 11476 mês]
+19:41:09 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:41:09 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:41:09 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:41:09 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:41:09 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+19:41:09 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+19:41:09 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:41:11 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): PreSonus Eris 3.5BT Gen 2 | Par de colunas de estúdio Bluetooth — O preço promocional (105,02€) está abaixo da mediana de mercado (127,00€), representando um desconto real de ~17%. Não cumpre o limiar de 35% para 'imperdivel' automático, mas é uma boa oferta para quem procura esta gama específica.
