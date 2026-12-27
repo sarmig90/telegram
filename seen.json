@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184132",
     "descontosAinanas/184133",
     "descontosAinanas/184134",
     "descontosAinanas/184135",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291667",
     "bilbiamtengarsada/291668",
     "descontosAinanas/185071",
-    "chollometro/91183"
+    "chollometro/91183",
+    "descontosAinanas/185072"
   ],
   "alerted_items": {
     "asin:B0DCLGDLN2": {
@@ -2299,6 +2299,10 @@
     "asin:B0DN2RTJW4": {
       "ts": 1798379329,
       "price": 14.99
+    },
+    "asin:B008VPNVCU": {
+      "ts": 1798379505,
+      "price": 9.14
     }
   },
   "evaluated_items": {
@@ -3528,6 +3532,10 @@
     "asin:B0DN2RTJW4": {
       "ts": 1798379226,
       "price": 14.99
+    },
+    "asin:B008VPNVCU": {
+      "ts": 1798379455,
+      "price": 9.14
     }
   },
   "evaluated_fingerprints": [
@@ -9295,6 +9303,22 @@
       "ts": 1798379226.3428366,
       "channel": "Chollometro",
       "post_id": "chollometro/91183"
+    },
+    {
+      "tokens": [
+        "camisola",
+        "termica",
+        "abanderado",
+        "manga",
+        "comprida",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.14,
+      "ts": 1798379455.380996,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185072"
     }
   ],
   "pending_verify": {},
@@ -9345,7 +9369,8 @@
       1798372589.7690609,
       1798372843.5487862,
       1798376008.2349417,
-      1798379321.5070713
+      1798379321.5070713,
+      1798379502.5528867
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -9369,6 +9394,11 @@
   "exhausted_models": {
     "gemini-helium": {
       "ts": 1798379230,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-4-hydrogen": {
+      "ts": 1798379458,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -10833,6 +10863,23 @@
       "channel": "Chollometro",
       "post_id": "chollometro/91183",
       "produto": "Hasbro Avalon Hill Jogo de tabuleiro Cosmolancer (Reiner Knizia) - 1 unidade"
+    },
+    {
+      "tokens": [
+        "abanderado",
+        "camisola",
+        "termica",
+        "manga",
+        "comprida",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.14,
+      "ts": 1798379505.8838668,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185072",
+      "produto": "Abanderado Camisola térmica de manga comprida para homem, 1 unidade"
     }
   ],
   "tg_update_offset": 162590786,
@@ -10885,7 +10932,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 238
+      "2026-12-27": 240
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10955,34 +11002,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GYX7TSZY": [
-      {
-        "ts": 1797948975,
-        "p": 568.24,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0HKJWF4WD": [
-      {
-        "ts": 1797949011,
-        "p": 50.72,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0FXMS15WQ": [
-      {
-        "ts": 1797949585,
-        "p": 14.67,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0CV1CHKF4": [
-      {
-        "ts": 1797949871,
-        "p": 129.35,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FPVTSQ8P": [
       {
         "ts": 1797949888,
@@ -21862,6 +21881,13 @@
         "p": 14.99,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B008VPNVCU": [
+      {
+        "ts": 1798379455,
+        "p": 9.14,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -22201,7 +22227,8 @@
       1798379169.795564,
       1798379182.8607275,
       1798379212.6754615,
-      1798379226.3427942
+      1798379226.3427942,
+      1798379455.380956
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22359,9 +22386,9 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 89,
-        "evaluated": 61,
-        "published": 6,
+        "seen": 90,
+        "evaluated": 62,
+        "published": 7,
         "super_published": 4
       }
     },
@@ -22730,11 +22757,11 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 63,
-      "e2_audited": 63,
-      "e2_approved": 33,
+      "e1_candidates": 64,
+      "e2_audited": 64,
+      "e2_approved": 34,
       "e2_rejected": 30,
-      "e2_batches": 35,
+      "e2_batches": 36,
       "e2_batches_vision": 14,
       "rej_low_disc": 48,
       "rej_no_sources": 63,
@@ -22744,22 +22771,23 @@
       "amz_eu_checked": 16,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 15
+          "err": 16
         },
         "gemini-helium": {
+          "429": 1,
           "5xx": 21,
-          "to": 3,
-          "429": 1
+          "to": 3
         },
         "gemini-4-hydrogen": {
           "5xx": 19,
-          "to": 2
+          "to": 2,
+          "429": 1
         },
         "gemini-3.8-flash": {
-          "5xx": 21
+          "5xx": 22
         },
         "gemini-3.6-flash": {
-          "5xx": 12,
+          "5xx": 13,
           "to": 2
         },
         "groq:qwen/qwen3.8-27b": {
