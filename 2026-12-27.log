@@ -2104,3 +2104,43 @@
 10:54:31 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 10:54:33 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Livatro Humidificador de vapor quente 3 L — Não foram encontradas referências de retalhistas independentes para o mesmo humidificador; sem dados de preço habitual, o desconto não pode ser verificado.
 10:54:36 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (3/95 hoje)): Garnier Fructis Keratin Sleek Sérum 50ml (-41% / 3.34 EUR)
+
+===== RUN 2026-12-27 10:55:53 WET (#52097964825) =====
+10:55:53 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:55:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291636 (ASIN=B0GZZM4CXF, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:55:57 | INFO | Pesquisa web [tinysearch] 'Roborock Qrevo 2 Pro Robot aspirador com potência de sucção preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [151 hoje, 11249 mês]
+10:56:02 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (303.95 EUR vs mediana 595.14 EUR, -49%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:56:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291637 (ASIN=B0GXFQTY1T, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:56:09 | INFO | Pesquisa web [tinysearch] 'KIKO Milano Kissable Smoothing Lip Scrub Esfoliante labial suavizante 4 preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [152 hoje, 11250 mês]
+10:56:09 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+10:56:10 | INFO | Pesquisa web [exa] 'KIKO Milano Kissable Smoothing Lip Scrub Esfoliante labial suavizante 4 preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [40/45 hoje, 849 mês]
+10:56:19 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (4.01 EUR vs mediana 5.92 EUR, -32%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:56:20 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291638 (ASIN=B0HBBFMNLG, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:56:25 | INFO | Pesquisa web [tinysearch] 'HUAWEI FreeBuds Neo Auriculares sem fios com cancelamento ativo de preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [153 hoje, 11251 mês]
+10:56:35 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (79.02 EUR vs mediana 114.0 EUR, -31%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:56:35 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:56:35 | INFO | [PortugalGeek] Sem novas publicações.
+10:56:36 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:56:36 | INFO | [Descontos AINANAS] Sem novas publicações.
+10:56:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:56:36 | INFO | [Chollometro] Sem novas publicações.
+10:56:40 | INFO | Pesquisa reviews [tinysearch] 'Roborock Qrevo 2 Pro Robot aspirador com potência review pros cons problemas' -> 1 resultado(s) [154 hoje, 11252 mês]
+10:56:43 | INFO | Pesquisa reviews [tinysearch] 'KIKO Milano Kissable Smoothing Lip Scrub, 4 review pros cons problemas' -> 10 resultado(s) [155 hoje, 11253 mês]
+10:56:45 | INFO | Pesquisa reviews [tinysearch] 'HUAWEI FreeBuds Neo Auriculares sem fios review pros cons problemas' -> 10 resultado(s) [156 hoje, 11254 mês]
+10:56:45 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-helium (thinking=LOW)...
+10:57:30 | WARNING | Timeout/erro em gemini-helium (The read operation timed out) — failover imediato.
+10:57:30 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:58:15 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+10:58:15 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+10:58:18 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+10:58:18 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+10:58:20 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+10:58:20 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (3 imagem(ns))...
+10:58:20 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+10:58:20 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+10:58:20 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1554. The request's expected output tokens exceed the enforc…
+10:58:20 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+10:58:22 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Roborock Qrevo 2 Pro, 1 unidade — O preço promocional (303,95 €) é superior ao preço mais baixo encontrado (299 €), resultando numa poupança negativa. [Bloqueado Python: relação qualidade/preço baixa — Roborock é marca reconhecida, mas o preço promocional está acima do preço de mercado habitual.]
+10:58:22 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): KIKO Milano Kissable Smoothing Lip Scrub, 1 unidade — O preço promocional (4,01 €) fica abaixo do preço mais baixo encontrado (4,89 €), gerando poupança negativa de -0,88 €.
+10:58:25 | INFO | Amazon EU [B0HBBFMNLG]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 79.02 € [89/900 hoje, 5186 mês]
+10:58:28 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (4/95 hoje)): Huawei FreeBuds Neo, 1 unidade (-39% / 49.98 EUR)
