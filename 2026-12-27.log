@@ -4842,3 +4842,35 @@
 20:36:30 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
 20:36:30 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 20:36:31 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): KIKO Milano Unlimited Double Touch Batom líquido 1 unidade — Preço habitual ~12,00 €, poupança ≈2,96 € (≈25 %). Desconto abaixo do limiar de 35 % e não há histórico mínimo comprovado.
+
+===== RUN 2026-12-27 20:40:48 WET (#52168405019) =====
+20:40:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:40:49 | INFO | [Dezcontos.pt] Ignorado (cooldown alerta asin:B0CK1V24GW): bilbiamtengarsada/291748
+20:40:50 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0FRGKQ62N): bilbiamtengarsada/291749
+20:40:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291750 (ASIN=B0DL7W9825, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:40:52 | INFO | Pesquisa web [tinysearch] 'Mattel Wicked Glinda Boneca com bolha flutuante preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [444 hoje, 11542 mês]
+20:40:52 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+20:40:52 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+20:41:02 | INFO | Pesquisa web [ddgs] 'Mattel Wicked Glinda Boneca com bolha flutuante preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [95 hoje, 1757 mês]
+20:41:05 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.walmart.com/ip/Universal-Pictures-Wicked-For-Good-Deluxe-Glinda-Doll-with-Movie-Inspired-Outfit-3-Accessories/12807072579 -> https://www.walmart.com/blocked?url=L2lwL1VuaXZlcnNhbC1QaWN0dXJlcy1XaWNrZWQtRm9yLUdvb2QtRGVsdXhlLUdsaW5kYS1Eb2xsLXdpdGgtTW92aWUtSW5zcGlyZWQtT3V0Zml0LTMtQWNjZXNzb3JpZXMvMTI4MDcwNzI1Nzk=&uuid=d655169a-0235-11f2-9225-ffc82804e953&vid=&g=b
+20:41:07 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [306/900 hoje, 5403 mês]
+20:41:07 | INFO | Pesquisa web [ddgs] 'Mattel Wicked Glinda Boneca com preço' -> 4 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [96 hoje, 1758 mês]
+20:41:07 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+20:41:53 | WARNING | Timeout em gemini-3.1-flash-lite após 45.1s na Etapa 1 — failover imediato no pool.
+20:42:38 | WARNING | Timeout em gemma-4-31b-it após 45.1s na Etapa 1 — failover imediato no pool.
+20:43:10 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (10.0 EUR vs mediana 16.3 EUR, -39%, gemma-4-26b-a4b-it) -> fila 2.ª auditoria.
+20:43:11 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291751 (ASIN=B01BHPM2HK, modelo=gemma-4-26b-a4b-it)...
+20:43:17 | INFO | Pesquisa web [tinysearch] 'Solupharm Solução multifunções para lentes de contacto moles 2 x preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [445 hoje, 11543 mês]
+20:43:34 | WARNING | API Gemini indisponível (503 em 2.6s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+20:43:43 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.9s) na Etapa 1 — failover imediato no pool.
+20:43:43 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+20:43:46 | INFO | Pesquisa reviews [tinysearch] 'Mattel Wicked Glinda Boneca com bolha flutuante review pros cons problemas' -> 10 resultado(s) [446 hoje, 11544 mês]
+20:43:46 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:43:46 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:43:46 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:43:46 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:43:46 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+20:43:46 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+20:43:46 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+20:43:46 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+20:43:47 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Mattel Wicked Glinda Boneca com bolha flutuante, 1 unidade — Não foram identificados preços de retalhistas independentes; a média de 90 dias indicada (16,3 €) não tem suporte documental.
