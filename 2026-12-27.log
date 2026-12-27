@@ -5383,3 +5383,30 @@
 22:02:50 | WARNING | API Gemini indisponível (503 em 0.5s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 22:02:59 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.6s) na Etapa 1 — failover imediato no pool.
 22:02:59 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-27 22:05:44 WET (#52178499960) =====
+22:05:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:05:44 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:05:44 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:05:44 | INFO | [PortugalGeek] Sem novas publicações.
+22:05:44 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:05:45 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185171 (ASIN=B0FH2NZ2YJ, modelo=gemini-3.1-flash-lite)...
+22:05:45 | INFO | Pesquisa web [tinysearch] 'Máscara de pestanas Rimmel London Thrill Seeker Mega Lift Realça preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [513 hoje, 11611 mês]
+22:05:47 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Rimmel London Thrill Seeker Mega Lift Mascara 10ml — O preço promocional de 9,10€ é competitivo, mas não atinge o limiar de 35% de desconto necessário para ser considerado imperdível, situando-se apenas ligeiramente abaixo do preço praticado em perfumarias online.
+22:05:48 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DK22JMCY): descontosAinanas/185172
+22:05:48 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185173 (ASIN=B0FTMMBG6S, modelo=gemini-3.1-flash-lite)...
+22:05:52 | INFO | Pesquisa web [tinysearch] 'Sapatilhas Puma X-Ray 4 unissexo preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [514 hoje, 11612 mês]
+22:06:00 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (41.63 EUR vs mediana 54.0 EUR, -23%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:06:01 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B09GG7VD4N): descontosAinanas/185174
+22:06:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:06:01 | INFO | [Chollometro] Sem novas publicações.
+22:06:05 | INFO | Pesquisa reviews [tinysearch] 'Sapatilhas Puma X-Ray 4 Light Unissexo (1 par review pros cons problemas' -> 10 resultado(s) [515 hoje, 11613 mês]
+22:06:05 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:06:05 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:06:05 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:06:05 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:06:05 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+22:06:05 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+22:06:05 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+22:06:05 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+22:06:06 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Puma X‑Ray 4 Light Unissexo, 1 par — Preço habitual médio 54 € (48 € e 60 €). Promoção de 41,63 € representa 23 % de desconto, superior a 20 % com duas fontes independentes, tornando‑a imperdível. [Bloqueado Python (2.ª auditoria): mediana real 54.00 EUR -> -23%]
