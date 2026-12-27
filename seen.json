@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184234",
-    "bilbiamtengarsada/290870",
-    "descontosAinanas/184235",
-    "bilbiamtengarsada/290871",
     "bilbiamtengarsada/290872",
     "bilbiamtengarsada/290873",
     "bilbiamtengarsada/290874",
@@ -2005,7 +2001,11 @@
     "bilbiamtengarsada/291770",
     "descontosAinanas/185155",
     "descontosAinanas/185156",
-    "bilbiamtengarsada/291771"
+    "bilbiamtengarsada/291771",
+    "bilbiamtengarsada/291772",
+    "bilbiamtengarsada/291773",
+    "descontosAinanas/185157",
+    "descontosAinanas/185158"
   ],
   "alerted_items": {
     "asin:B0C5F63C2L": {
@@ -3764,6 +3764,10 @@
     "asin:B0GQPXFFQS": {
       "ts": 1798405862,
       "price": 28.41
+    },
+    "asin:B07SLHFBY4": {
+      "ts": 1798406157,
+      "price": 15.06
     }
   },
   "evaluated_fingerprints": [
@@ -10474,6 +10478,24 @@
       "ts": 1798405862.1631172,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291771"
+    },
+    {
+      "tokens": [
+        "bisousox",
+        "pack",
+        "12",
+        "pares",
+        "meias",
+        "coloridas",
+        "algodao",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 15.06,
+      "ts": 1798406157.2944243,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291773"
     }
   ],
   "pending_verify": {},
@@ -10522,7 +10544,8 @@
       1798405153.2722247,
       1798405437.374256,
       1798405575.6724126,
-      1798405865.4396012
+      1798405865.4396012,
+      1798406163.1026247
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -12201,7 +12224,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 486
+      "2026-12-27": 488
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12271,13 +12294,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FJFQ74G8": [
-      {
-        "ts": 1797969962,
-        "p": 29.27,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FH171XVD": [
       {
         "ts": 1797969979,
@@ -23147,24 +23163,18 @@
         "p": 28.41,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B07SLHFBY4": [
+      {
+        "ts": 1798406157,
+        "p": 15.06,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798404427,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291753",
-      "produto": "Samsung RB38C675DSA/EF, Frigorífico combinado 390L, Inox",
-      "promo": 539.76,
-      "market": 720.72,
-      "disc": 25,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o desconto face à média de 90 dias seja de 25%, a ausência de preços de retalhistas independentes na evidência impede a validação rigorosa do preço de m…",
-      "url": "https://www.amazon.es/dp/B0C7CYDN2N"
-    },
     {
       "ts": 1798404432,
       "channel": "Dezcontos.pt",
@@ -23346,6 +23356,19 @@
       "stage": "2.ª auditoria",
       "reason": "A única fonte independente indica 34,99 € para o mesmo pack de 12, resultando numa poupança de 6,58 € (≈19 %). Não há histórico de preço inferior nem desconto…",
       "url": "https://www.amazon.es/dp/B0GQPXFFQS"
+    },
+    {
+      "ts": 1798406164,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291773",
+      "produto": "BISOUSOX Pack de 12 pares de meias de algodão (temas artísticos)",
+      "promo": 15.06,
+      "market": 15.11,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O preço habitual de 26.42 € (média 90 d) versus 15.06 € dá 43 % de desconto, mas só há uma fonte externa válida, limitando a confiança.",
+      "url": "https://www.amazon.es/dp/B07SLHFBY4"
     }
   ],
   "stage1_usage": {
@@ -23635,7 +23658,8 @@
       1798405429.4946785,
       1798405543.778315,
       1798405569.5598855,
-      1798405862.163075
+      1798405862.163075,
+      1798406157.294382
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -23721,8 +23745,8 @@
         "super_published": 26
       },
       "2026-12-27": {
-        "seen": 193,
-        "evaluated": 165,
+        "seen": 195,
+        "evaluated": 166,
         "published": 48,
         "super_published": 25
       }
@@ -23794,7 +23818,7 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 173,
+        "seen": 175,
         "evaluated": 118,
         "published": 14,
         "super_published": 6
@@ -24166,23 +24190,23 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 129,
-      "e2_audited": 129,
+      "e1_candidates": 130,
+      "e2_audited": 130,
       "e2_approved": 64,
-      "e2_rejected": 64,
-      "e2_batches": 79,
+      "e2_rejected": 65,
+      "e2_batches": 80,
       "e2_batches_vision": 14,
       "rej_low_disc": 100,
-      "rej_no_sources": 124,
+      "rej_no_sources": 125,
       "rej_low_qual": 7,
-      "rej_dup": 78,
+      "rej_dup": 81,
       "rej_local": 22,
       "amz_eu_checked": 42,
       "amz_eu_cheaper": 1,
       "ss_private_sent": 1,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 56
+          "err": 57
         },
         "gemini-helium": {
           "429": 1,
