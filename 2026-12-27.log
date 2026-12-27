@@ -2539,3 +2539,28 @@
 11:57:58 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GXFCWVT6): descontosAinanas/185059
 11:57:58 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:57:58 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-27 11:58:16 WET (#52104831873) =====
+11:58:16 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:58:16 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291664 (ASIN=B0HFHLQG5V, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:58:23 | INFO | Pesquisa web [tinysearch] 'MAXGROOM Máquina de barbear elétrica de lâminas para homem com preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [215 hoje, 11313 mês]
+11:58:26 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (19.3 EUR vs mediana 27.44 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:58:27 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:58:27 | INFO | [PortugalGeek] Sem novas publicações.
+11:58:27 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:58:27 | INFO | [Descontos AINANAS] Sem novas publicações.
+11:58:28 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:58:28 | INFO | [Chollometro] Sem novas publicações.
+11:58:30 | INFO | Pesquisa reviews [tinysearch] 'MAXGROOM Máquina de barbear elétrica de lâminas com review pros cons problemas' -> 9 resultado(s) [216 hoje, 11314 mês]
+11:58:30 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+11:59:15 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+11:59:15 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+12:00:00 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+12:00:00 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:00:42 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+12:00:42 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:00:43 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:00:43 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+12:00:43 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+12:00:43 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+12:00:44 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): MAXGROOM Máquina de barbear elétrica de lâminas com 3 cabeças flutuantes — Rejeitado por falta de fontes independentes: a evidência contém apenas preços de outras marcas (Braun, Skull Shaver) ou produtos MAXGROOM diferentes (aparador 50€), impossibilitando a validação do desconto real.
