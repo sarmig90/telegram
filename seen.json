@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/91045",
     "descontosAinanas/184191",
     "descontosAinanas/184192",
     "descontosAinanas/184193",
@@ -2005,7 +2004,8 @@
     "chollometro/91194",
     "descontosAinanas/185137",
     "descontosAinanas/185138",
-    "descontosAinanas/185139"
+    "descontosAinanas/185139",
+    "chollometro/91195"
   ],
   "alerted_items": {
     "asin:B0CXY7HBYM": {
@@ -2293,14 +2293,6 @@
     "asin:B0BYDWFYHV": {
       "ts": 1798367779,
       "price": 3.82
-    },
-    "asin:B09VB6XWZZ": {
-      "ts": 1798311704,
-      "price": 6.67
-    },
-    "asin:B07SBS14T3": {
-      "ts": 1798311716,
-      "price": 4.18
     },
     "asin:B0G4FYJTSD": {
       "ts": 1798312263,
@@ -3526,51 +3518,13 @@
     "asin:B01AEI6OHU": {
       "ts": 1798397459,
       "price": 23.56
+    },
+    "asin:B0BKSS62J4": {
+      "ts": 1798398355,
+      "price": 27.66
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "t-shirt",
-        "unissexo",
-        "junk",
-        "food",
-        "clothing",
-        "nfl",
-        "new",
-        "york",
-        "jets",
-        "bold",
-        "logo"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 6.67,
-      "ts": 1798311704.3175302,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184947"
-    },
-    {
-      "tokens": [
-        "creme",
-        "enxaguamento",
-        "garnier",
-        "fructis",
-        "caracois",
-        "400ml",
-        "oleo",
-        "pistacio",
-        "pectina"
-      ],
-      "codes": [
-        "400ml"
-      ],
-      "strong_codes": [],
-      "price": 4.18,
-      "ts": 1798311716.987923,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184948"
-    },
     {
       "tokens": [
         "relogio",
@@ -9307,6 +9261,22 @@
       "ts": 1798397459.0421975,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185139"
+    },
+    {
+      "tokens": [
+        "altavoz",
+        "bluetooth",
+        "xiaomi",
+        "mi",
+        "portable",
+        "rojo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 27.66,
+      "ts": 1798398355.5847855,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91195"
     }
   ],
   "pending_verify": {},
@@ -10874,7 +10844,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 363
+      "2026-12-27": 364
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21823,24 +21793,18 @@
         "p": 23.56,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0BKSS62J4": [
+      {
+        "ts": 1798398355,
+        "p": 27.66,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798392686,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185114",
-      "produto": "Litherday Pijama de duas peças para mulher (1 unidade)",
-      "promo": 12.95,
-      "market": 15.22,
-      "disc": 15,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 12,95€ fica ligeiramente abaixo do único retalhista independente encontrado (15,22€), mas a ausência de múltiplas fontes externas e de h…",
-      "url": "https://www.amazon.es/dp/B0H6J4D9LJ"
-    },
     {
       "ts": 1798393276,
       "channel": "Descontos AINANAS",
@@ -22022,6 +21986,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 23,56€ fica ligeiramente abaixo da mediana de mercado (~27,50€), representando um desconto real de cerca de 14%. [Bloqueado Python: medi…",
       "url": "https://www.amazon.es/dp/B01AEI6OHU"
+    },
+    {
+      "ts": 1798398355,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91195",
+      "produto": "Xiaomi Mi Portable Bluetooth Speaker 16W Vermelho (1 unidade)",
+      "promo": 27.66,
+      "market": 37.38,
+      "disc": 26,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O altifalante Xiaomi Mi Portable 16W está disponível por 27.66€, face a um preço de mercado habitual de 37.99€ nas lojas verificadas, traduzindo-se num descont…",
+      "url": "https://www.amazon.es/dp/B0BKSS62J4"
     }
   ],
   "stage1_usage": {
@@ -22235,7 +22212,8 @@
       1798396301.9563787,
       1798396868.1491177,
       1798397160.2469358,
-      1798397459.0421615
+      1798397459.0421615,
+      1798398355.5847437
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22462,8 +22440,8 @@
         "super_published": 2
       },
       "2026-12-27": {
-        "seen": 25,
-        "evaluated": 6,
+        "seen": 26,
+        "evaluated": 7,
         "published": 2,
         "super_published": 1
       }
@@ -22771,7 +22749,7 @@
       "e2_rejected": 44,
       "e2_batches": 55,
       "e2_batches_vision": 14,
-      "rej_low_disc": 71,
+      "rej_low_disc": 72,
       "rej_no_sources": 99,
       "rej_low_qual": 2,
       "rej_dup": 55,
