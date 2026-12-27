@@ -1308,3 +1308,44 @@
 2026-12-27 22:22:10 [INFO]   [SKIP pós-detalhe] #11338159458 (Tommy Hilfiger chaqueta gris Talla ): palavra excluída (mujer)
 2026-12-27 22:22:11 [INFO] Resumo diário de quotas API enviado.
 2026-12-27 22:22:11 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 9 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
+2026-12-27 22:47:23 [INFO] ========== RUN 2026-12-27 22:47:23 (WET) ==========
+2026-12-27 22:47:23 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Auditorias IA: até 4/marca (fila global 18) | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-27 22:47:23 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-27 22:47:24 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 22:47:24 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-27 22:47:25 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 22:47:25 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-27 22:47:26 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 22:47:26 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-27 22:47:27 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 22:47:27 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-27 22:47:28 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 22:47:28 [INFO] Queda relevante de preço em #11337800995: 15.00 € -> 12.00 €
+2026-12-27 22:47:28 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-27 22:47:28 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 22:47:28 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-27 22:47:29 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 22:47:29 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-27 22:47:30 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 22:47:30 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-27 22:47:31 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 22:47:31 [INFO]   [Detalhe #11338451922] fotos: 2/2 selecionadas | descrição: 39 chars
+2026-12-27 22:47:31 [INFO]   [SKIP pré-IA] #11338451922 (Maglione Lacoste): cobertura fotográfica insuficiente (2 fotos)
+2026-12-27 22:47:32 [INFO]   [Detalhe #11338429454] fotos: 7/7 selecionadas | descrição: 56 chars
+2026-12-27 22:47:34 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-27 22:47:37 [INFO]   [IA gemini+visão · 7/7 fotos] [massimo_dutti_homem_L] #11338429454 'Colete reversível - Massimo Dutti' (17.00 € | -60%) -> approved=False score=3 [GATE: sem fotografia completa das costas da peça; Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=22.05 €); etiqueta de tamanho não visível nas fotos; tamanho na etiqueta incompatível com L masculino] | Peça rejeitada devido a incompatibilidade de tamanho (tamanho 42 em casaco Massimo Dutti corresponde a tamanho inferior ou de senhora/corte inadequado), falta de etiqueta de composição legível e ausência de foto completa das costas.
+2026-12-27 22:47:37 [INFO]   [Detalhe #11338365549] fotos: 4/4 selecionadas | descrição: 37 chars
+2026-12-27 22:47:43 [INFO]   [IA gemini+visão · 4/4 fotos] [ralph_lauren_homem_L] #11338365549 'Camisa Ralph Lauren' (14.00 € | -70%) -> approved=False score=1 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=18.90 €); camisa de manga curta; tamanho na etiqueta incompatível com L masculino] | A peça é uma camisa de manga curta, o que viola diretamente as regras da auditoria para partes de cima.
+2026-12-27 22:47:44 [INFO]   [Detalhe #11337800995] fotos: 8/8 selecionadas | descrição: 691 chars
+2026-12-27 22:47:50 [INFO]   [IA gemini+visão · 8/8 fotos] [gant_homem_L] #11337800995 'Jersey GANT Fine Lambswool azul cobalto ' (12.00 € | -69%) -> approved=False score=3 [P:52 C:69 cm] [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=16.80 €); defeito visível, desgaste ou desbotamento; tamanho na etiqueta incompatível com L ('2XL'); tamanho na etiqueta incompatível com L masculino; peito fora do intervalo (52 cm; alvo 53–58 cm)] | Peça rejeitada devido a encolhimento térmico confirmado pelo vendedor e visível nas proporções curtas, além de incompatibilidade com o tamanho alvo.
+2026-12-27 22:47:51 [INFO]   [Detalhe #11338513402] fotos: 6/6 selecionadas | descrição: 955 chars
+2026-12-27 22:47:55 [WARNING] Gemini (gemini-3.5-flash-lite) em 429 — retirado da rotação nesta execução.
+2026-12-27 22:47:57 [INFO]   [IA gemini+visão · 6/6 fotos] [tommy_hilfiger_homem_L] #11338513402 'Cardigan Tommy Hilfiger en Cotton' (14.00 € | -64%) -> approved=False score=1 [GATE: coleção antiga/vintage] | A peça é rejeitada por ser de coleção antiga (presença de URL 'www.tommy.com' na etiqueta de cuidados, marcador de coleção antiga da marca).
+2026-12-27 22:47:58 [INFO]   [Detalhe #11268975618] fotos: 4/4 selecionadas | descrição: 94 chars
+2026-12-27 22:48:03 [INFO]   [IA gemini+visão · 4/4 fotos] [sacoor_homem_L] #11268975618 'Camisa Sacoor Brothers' (15.00 € | -64%) -> approved=False score=1 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €); defeito visível, desgaste ou desbotamento; tamanho na etiqueta incompatível com L ('M'); tamanho na etiqueta incompatível com L masculino] | A peça apresenta manchas visíveis na zona da gola e o tamanho 'M' é incompatível com o perfil de utilizador (L).
+2026-12-27 22:48:03 [INFO]   [Detalhe #11338411103] fotos: 9/9 selecionadas | descrição: 230 chars
+2026-12-27 22:48:03 [INFO]   [SKIP pós-detalhe] #11338411103 (Polo Ralph Lauren sudadera fina gri): palavra excluída (camiseta)
+2026-12-27 22:48:04 [INFO]   [Detalhe #11219518394] fotos: 4/4 selecionadas | descrição: 13 chars
+2026-12-27 22:48:11 [INFO]   [IA gemini+visão · 4/4 fotos] [sacoor_homem_L] #11219518394 'Camisa Sacoor' (15.00 € | -64%) -> approved=False score=2 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €); defeito visível, desgaste ou desbotamento] | A peça foi rejeitada devido a sinais visíveis de desgaste/sujidade na gola e à ausência da etiqueta de composição obrigatória para peças deste valor.
+2026-12-27 22:48:11 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 6 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
+2026-12-27 22:48:11 [INFO] Comando /log recebido (chat=813979629, data=2026-12-26, erros=True).
