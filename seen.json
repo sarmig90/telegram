@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290855",
-    "chollometro/91050",
-    "bilbiamtengarsada/290856",
     "bilbiamtengarsada/290857",
     "bilbiamtengarsada/290858",
     "bilbiamtengarsada/290859",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/291744",
     "bilbiamtengarsada/291745",
     "bilbiamtengarsada/291746",
-    "bilbiamtengarsada/291747"
+    "bilbiamtengarsada/291747",
+    "bilbiamtengarsada/291748",
+    "bilbiamtengarsada/291749",
+    "bilbiamtengarsada/291750"
   ],
   "alerted_items": {
     "asin:B07W3MH86T": {
@@ -3676,6 +3676,10 @@
     "asin:B0D35ZDMYP": {
       "ts": 1798403786,
       "price": 9.04
+    },
+    "asin:B0DL7W9825": {
+      "ts": 1798404190,
+      "price": 10.0
     }
   },
   "evaluated_fingerprints": [
@@ -10049,6 +10053,22 @@
       "ts": 1798403786.5321732,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291746"
+    },
+    {
+      "tokens": [
+        "mattel",
+        "wicked",
+        "glinda",
+        "boneca",
+        "bolha",
+        "flutuante"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.0,
+      "ts": 1798404190.9097426,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291750"
     }
   ],
   "pending_verify": {},
@@ -10091,7 +10111,8 @@
       1798402899.1767757,
       1798403219.541589,
       1798403514.3797503,
-      1798403790.108077
+      1798403790.108077,
+      1798404226.7525969
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -11680,7 +11701,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 443
+      "2026-12-27": 446
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11718,7 +11739,7 @@
       "2026-12-24": 55,
       "2026-12-25": 72,
       "2026-12-26": 74,
-      "2026-12-27": 94
+      "2026-12-27": 96
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -11735,7 +11756,7 @@
       "2026-12-24": 260,
       "2026-12-25": 249,
       "2026-12-26": 268,
-      "2026-12-27": 304
+      "2026-12-27": 306
     },
     "vinted": {
       "2026-12-13": 6,
@@ -11750,13 +11771,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FD9RQ2JP": [
-      {
-        "ts": 1797967402,
-        "p": 13.2,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0GKP72LRC": [
       {
         "ts": 1797967421,
@@ -22631,24 +22645,18 @@
         "p": 9.04,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DL7W9825": [
+      {
+        "ts": 1798404190,
+        "p": 10.0,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798402414,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291726",
-      "produto": "Columbia Basin Trail III Full Zip (Casaco polar homem)",
-      "promo": 34.64,
-      "market": 44.37,
-      "disc": 22,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o preço seja inferior à média de 90 dias (30% de desconto), existem retalhistas no mercado (Idealo) com preços inferiores (desde 28,99€), pelo que não c…",
-      "url": "https://www.amazon.es/dp/B0CN3XWPML"
-    },
     {
       "ts": 1798402430,
       "channel": "Dezcontos.pt",
@@ -22830,6 +22838,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço habitual ~12,00 €, poupança ≈2,96 € (≈25 %). Desconto abaixo do limiar de 35 % e não há histórico mínimo comprovado.",
       "url": "https://www.amazon.es/dp/B0D35ZDMYP"
+    },
+    {
+      "ts": 1798404227,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291750",
+      "produto": "Mattel Wicked Glinda Boneca com bolha flutuante, 1 unidade",
+      "promo": 10.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Não foram identificados preços de retalhistas independentes; a média de 90 dias indicada (16,3 €) não tem suporte documental.",
+      "url": "https://www.amazon.es/dp/B0DL7W9825"
     }
   ],
   "stage1_usage": {
@@ -23100,11 +23121,13 @@
       1798403786.5321286
     ],
     "gemma-4-31b-it": [],
-    "gemma-4-26b-a4b-it": []
+    "gemma-4-26b-a4b-it": [
+      1798404190.9097004
+    ]
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798403752,
+      "ts": 1798404052,
       "reason": "erro 432"
     }
   },
@@ -23181,8 +23204,8 @@
         "super_published": 26
       },
       "2026-12-27": {
-        "seen": 170,
-        "evaluated": 146,
+        "seen": 173,
+        "evaluated": 147,
         "published": 44,
         "super_published": 22
       }
@@ -23626,21 +23649,21 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 116,
-      "e2_audited": 116,
+      "e1_candidates": 117,
+      "e2_audited": 117,
       "e2_approved": 59,
-      "e2_rejected": 57,
-      "e2_batches": 71,
+      "e2_rejected": 58,
+      "e2_batches": 72,
       "e2_batches_vision": 14,
       "rej_low_disc": 93,
-      "rej_no_sources": 115,
+      "rej_no_sources": 116,
       "rej_low_qual": 6,
-      "rej_dup": 71,
+      "rej_dup": 73,
       "rej_local": 22,
       "amz_eu_checked": 39,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 50
+          "err": 51
         },
         "gemini-helium": {
           "429": 1,
@@ -23666,6 +23689,15 @@
         },
         "gemini-3.5-flash-lite": {
           "429": 1
+        },
+        "gemini-3.1-flash-lite": {
+          "to": 1
+        },
+        "gemma-4-31b-it": {
+          "to": 1
+        },
+        "gemma-4-26b-a4b-it": {
+          "5xx": 1
         }
       }
     }
