@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290905",
     "bilbiamtengarsada/290906",
     "bilbiamtengarsada/290907",
     "bilbiamtengarsada/290908",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291801",
     "bilbiamtengarsada/291802",
     "bilbiamtengarsada/291803",
-    "descontosAinanas/185181"
+    "descontosAinanas/185181",
+    "bilbiamtengarsada/291804"
   ],
   "alerted_items": {
     "asin:B0DL72GC7D": {
@@ -2337,10 +2337,6 @@
     "asin:B0BYDWFYHV": {
       "ts": 1798367779,
       "price": 3.82
-    },
-    "asin:B0DBXZ7FZQ": {
-      "ts": 1798326090,
-      "price": 36.69
     },
     "asin:B082MWV5CL": {
       "ts": 1798326349,
@@ -3785,29 +3781,13 @@
     "asin:B0B1MZ2P44": {
       "ts": 1798412481,
       "price": 36.58
+    },
+    "asin:B0HJD1GB2Q": {
+      "ts": 1798412746,
+      "price": 7.21
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "robot",
-        "construcao",
-        "mojino",
-        "560",
-        "pecas",
-        "controlo",
-        "remoto",
-        "aplicacao"
-      ],
-      "codes": [
-        "560"
-      ],
-      "strong_codes": [],
-      "price": 36.69,
-      "ts": 1798326090.9158392,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/184982"
-    },
     {
       "tokens": [
         "bourjois",
@@ -10624,6 +10604,24 @@
       "ts": 1798412481.291501,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185181"
+    },
+    {
+      "tokens": [
+        "spinne",
+        "lucas",
+        "grinalda",
+        "luminosa",
+        "natal",
+        "30",
+        "leds",
+        "pilhas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.21,
+      "ts": 1798412746.871718,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291804"
     }
   ],
   "pending_verify": {},
@@ -10688,7 +10686,8 @@
       1798411946.0588138,
       1798411963.2718902,
       1798412166.2163818,
-      1798412484.6275592
+      1798412484.6275592,
+      1798412754.4519768
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -12412,7 +12411,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 552
+      "2026-12-27": 554
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12482,13 +12481,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/yuYC9K": [
-      {
-        "ts": 1797972738,
-        "p": 29.58,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/tmVwf2": [
       {
         "ts": 1797972759,
@@ -23378,24 +23370,18 @@
         "p": 36.58,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0HJD1GB2Q": [
+      {
+        "ts": 1798412746,
+        "p": 7.21,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798407356,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291787",
-      "produto": "Vários produtos (análise baseada na amostra de mercado)",
-      "promo": 0.0,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "A publicação não especifica um produto único para auditoria e a evidência de pesquisa fornecida não contém preços de retalhistas independentes para os itens li…",
-      "url": "https://www.dezcontos.pt/promocoes/top-vendas#resultados"
-    },
     {
       "ts": 1798409147,
       "channel": "Descontos AINANAS",
@@ -23577,6 +23563,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço habitual médio de 41,32 € baseado em dois retalhistas independentes; desconto real de 11 % (4,74 €) não justifica a classificação como imperdível. [Bloqu…",
       "url": "https://www.amazon.es/dp/B0B1MZ2P44"
+    },
+    {
+      "ts": 1798412755,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291804",
+      "produto": "SPINNE LUCAS Grinalda luminosa de Natal, 30 LEDs, 3 m, a pilhas",
+      "promo": 7.21,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Não foram encontradas fontes independentes de retalhistas que confirmem um preço habitual para o mesmo produto; a única referência é a própria oferta Amazon, q…",
+      "url": "https://www.amazon.es/dp/B0HJD1GB2Q"
     }
   ],
   "stage1_usage": {
@@ -23902,7 +23901,8 @@
       1798411935.1737363,
       1798412148.116174,
       1798412159.962209,
-      1798412481.2914581
+      1798412481.2914581,
+      1798412746.8716762
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -23988,8 +23988,8 @@
         "super_published": 26
       },
       "2026-12-27": {
-        "seen": 225,
-        "evaluated": 191,
+        "seen": 226,
+        "evaluated": 192,
         "published": 57,
         "super_published": 30
       }
@@ -24433,14 +24433,14 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 150,
-      "e2_audited": 150,
+      "e1_candidates": 151,
+      "e2_audited": 151,
       "e2_approved": 73,
-      "e2_rejected": 76,
-      "e2_batches": 93,
+      "e2_rejected": 77,
+      "e2_batches": 94,
       "e2_batches_vision": 14,
       "rej_low_disc": 114,
-      "rej_no_sources": 135,
+      "rej_no_sources": 136,
       "rej_low_qual": 8,
       "rej_dup": 98,
       "rej_local": 28,
@@ -24449,7 +24449,7 @@
       "ss_private_sent": 1,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 68
+          "err": 69
         },
         "gemini-helium": {
           "429": 1,
