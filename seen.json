@@ -6,11 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184129",
-    "descontosAinanas/184130",
-    "portugalgeek/306716",
-    "descontosAinanas/184131",
-    "chollometro/91038",
     "descontosAinanas/184132",
     "descontosAinanas/184133",
     "descontosAinanas/184134",
@@ -2005,7 +2000,12 @@
     "descontosAinanas/185069",
     "descontosAinanas/185070",
     "chollometro/91182",
-    "bilbiamtengarsada/291665"
+    "bilbiamtengarsada/291665",
+    "bilbiamtengarsada/291666",
+    "bilbiamtengarsada/291667",
+    "bilbiamtengarsada/291668",
+    "descontosAinanas/185071",
+    "chollometro/91183"
   ],
   "alerted_items": {
     "asin:B0DCLGDLN2": {
@@ -2295,6 +2295,10 @@
     "asin:B00279BIS0": {
       "ts": 1798372184,
       "price": 6.67
+    },
+    "asin:B0DN2RTJW4": {
+      "ts": 1798379329,
+      "price": 14.99
     }
   },
   "evaluated_items": {
@@ -3508,6 +3512,22 @@
     "asin:B00CGPMLDG": {
       "ts": 1798378859,
       "price": 6.61
+    },
+    "asin:B0CFVG3PWN": {
+      "ts": 1798379169,
+      "price": 9.24
+    },
+    "asin:B0FQCK3ZM8": {
+      "ts": 1798379182,
+      "price": 7.71
+    },
+    "asin:B0B9S5HZ26": {
+      "ts": 1798379212,
+      "price": 23.45
+    },
+    "asin:B0DN2RTJW4": {
+      "ts": 1798379226,
+      "price": 14.99
     }
   },
   "evaluated_fingerprints": [
@@ -9203,6 +9223,78 @@
       "ts": 1798378859.792921,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291665"
+    },
+    {
+      "tokens": [
+        "kiko",
+        "milano",
+        "velvet",
+        "passion",
+        "batom",
+        "mate",
+        "tom",
+        "persian",
+        "red",
+        "ml"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.24,
+      "ts": 1798379169.7956076,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291666"
+    },
+    {
+      "tokens": [
+        "juboos",
+        "relogio",
+        "analogico",
+        "quartzo",
+        "infantil",
+        "impermeavel",
+        "50",
+        "roxo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.71,
+      "ts": 1798379182.8607767,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291667"
+    },
+    {
+      "tokens": [
+        "pack",
+        "recipientes",
+        "hermeticos",
+        "vtopmart",
+        "alimentos",
+        "reutilizaveis",
+        "empilhaveis",
+        "bpa",
+        "mantem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 23.45,
+      "ts": 1798379212.6755,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185071"
+    },
+    {
+      "tokens": [
+        "juego",
+        "mesa",
+        "cosmolancer",
+        "reiner",
+        "knizia"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.99,
+      "ts": 1798379226.3428366,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91183"
     }
   ],
   "pending_verify": {},
@@ -9252,7 +9344,8 @@
       1798370089.5623875,
       1798372589.7690609,
       1798372843.5487862,
-      1798376008.2349417
+      1798376008.2349417,
+      1798379321.5070713
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -9273,7 +9366,13 @@
       1798353089.3315568
     ]
   },
-  "exhausted_models": {},
+  "exhausted_models": {
+    "gemini-helium": {
+      "ts": 1798379230,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    }
+  },
   "alerted_fingerprints": [
     {
       "tokens": [
@@ -10715,6 +10814,25 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291662",
       "produto": "L'Oréal Paris Age Perfect Colagénio Expert Creme de Noite, 50 ml"
+    },
+    {
+      "tokens": [
+        "hasbro",
+        "avalon",
+        "hill",
+        "jogo",
+        "tabuleiro",
+        "cosmolancer",
+        "reiner",
+        "knizia"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.99,
+      "ts": 1798379329.7665114,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91183",
+      "produto": "Hasbro Avalon Hill Jogo de tabuleiro Cosmolancer (Reiner Knizia) - 1 unidade"
     }
   ],
   "tg_update_offset": 162590786,
@@ -10767,7 +10885,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 230
+      "2026-12-27": 238
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10805,7 +10923,7 @@
       "2026-12-24": 55,
       "2026-12-25": 72,
       "2026-12-26": 74,
-      "2026-12-27": 41
+      "2026-12-27": 45
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -10822,7 +10940,7 @@
       "2026-12-24": 260,
       "2026-12-25": 249,
       "2026-12-26": 268,
-      "2026-12-27": 134
+      "2026-12-27": 136
     },
     "vinted": {
       "2026-12-13": 6,
@@ -10837,13 +10955,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FTZPYFSQ": [
-      {
-        "ts": 1797948474,
-        "p": 55.4,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0GYX7TSZY": [
       {
         "ts": 1797948975,
@@ -21723,50 +21834,39 @@
         "p": 6.61,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0CFVG3PWN": [
+      {
+        "ts": 1798379169,
+        "p": 9.24,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0FQCK3ZM8": [
+      {
+        "ts": 1798379182,
+        "p": 7.71,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0B9S5HZ26": [
+      {
+        "ts": 1798379212,
+        "p": 23.45,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0DN2RTJW4": [
+      {
+        "ts": 1798379226,
+        "p": 14.99,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798372259,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185055",
-      "produto": "Mepal Lancheira Take a Break Midi 900ml",
-      "promo": 8.28,
-      "market": 10.32,
-      "disc": 20,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 8,28€ representa um desconto real de cerca de 17% face ao valor praticado por outros retalhistas (9,99€), não atingindo o patamar de imp…",
-      "url": "https://www.amazon.es/dp/B0BTT7Y21G"
-    },
-    {
-      "ts": 1798372665,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291663",
-      "produto": "Finish Ultimate Plus Infinity Shine Pastilhas para Máquina de Lavar Loiça - Pack 73 unida…",
-      "promo": 13.72,
-      "market": 22.25,
-      "disc": 38,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o desconto aparente face à referência visual ser de 38%, não existem dados suficientes de preços em retalhistas independentes na evidência para valid…",
-      "url": "https://www.amazon.es/dp/B0BVR7BD59"
-    },
-    {
-      "ts": 1798372678,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185058",
-      "produto": "T-shirt Puma para homem, 1 unidade",
-      "promo": 14.56,
-      "market": 23.33,
-      "disc": 38,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto de 38% face ao preço anterior na Amazon, mas a evidência de pesquisa web não contém pelo menos dois retalhistas independentes pa…",
-      "url": "https://www.amazon.es/dp/B09169GVQW"
-    },
     {
       "ts": 1798372844,
       "channel": "Dezcontos.pt",
@@ -21922,6 +22022,45 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 6,61 € bate a média recente de mercado (8,13 €) e as alternativas encontradas (desde 7,83 €), representando um desconto real de 26% num…",
       "url": "https://www.amazon.es/dp/B00CGPMLDG"
+    },
+    {
+      "ts": 1798379169,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291666",
+      "produto": "KIKO Milano Velvet Passion Matte Lipstick, Tom 329 Persian Red, 3,5 ml",
+      "promo": 9.24,
+      "market": 10.99,
+      "disc": 16,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 9,24€ na Amazon é ligeiramente superior ao PVP oficial de 9,09€ praticado pela Kiko Cosmetics, não constituindo um desconto real face ao…",
+      "url": "https://www.amazon.es/dp/B0CFVG3PWN"
+    },
+    {
+      "ts": 1798379212,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185071",
+      "produto": "Vtopmart Pack de 8 recipientes herméticos de vidro para alimentos",
+      "promo": 23.45,
+      "market": 26.72,
+      "disc": 12,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O desconto apresentado é de apenas 12% face ao preço anterior e não existem pelo menos duas fontes externas independentes na evidência para validar o preço de…",
+      "url": "https://www.amazon.es/dp/B0B9S5HZ26"
+    },
+    {
+      "ts": 1798379323,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291667",
+      "produto": "Juboos Relógio Analógico de Quartzo Infantil Roxo (1 unidade)",
+      "promo": 7.71,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de evidência de preço de mercado independente para a marca/modelo específico (Juboos). A pesquisa retornou apenas marcas diferentes (Radian…",
+      "url": "https://www.amazon.es/dp/B0FQCK3ZM8"
     }
   ],
   "stage1_usage": {
@@ -22058,7 +22197,11 @@
       1798375858.7403831,
       1798376143.4170587,
       1798377961.1200285,
-      1798378859.792878
+      1798378859.792878,
+      1798379169.795564,
+      1798379182.8607275,
+      1798379212.6754615,
+      1798379226.3427942
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22066,7 +22209,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798377948,
+      "ts": 1798379159,
       "reason": "erro 432"
     }
   },
@@ -22143,8 +22286,8 @@
         "super_published": 26
       },
       "2026-12-27": {
-        "seen": 88,
-        "evaluated": 80,
+        "seen": 91,
+        "evaluated": 82,
         "published": 26,
         "super_published": 16
       }
@@ -22216,8 +22359,8 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 88,
-        "evaluated": 60,
+        "seen": 89,
+        "evaluated": 61,
         "published": 6,
         "super_published": 4
       }
@@ -22285,8 +22428,9 @@
         "super_published": 2
       },
       "2026-12-27": {
-        "seen": 13,
-        "evaluated": 2
+        "seen": 14,
+        "evaluated": 3,
+        "published": 1
       }
     },
     "portugalgeek": {
@@ -22586,35 +22730,36 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 61,
-      "e2_audited": 61,
-      "e2_approved": 32,
-      "e2_rejected": 29,
-      "e2_batches": 34,
+      "e1_candidates": 63,
+      "e2_audited": 63,
+      "e2_approved": 33,
+      "e2_rejected": 30,
+      "e2_batches": 35,
       "e2_batches_vision": 14,
-      "rej_low_disc": 47,
-      "rej_no_sources": 61,
+      "rej_low_disc": 48,
+      "rej_no_sources": 63,
       "rej_low_qual": 2,
-      "rej_dup": 34,
+      "rej_dup": 35,
       "rej_local": 13,
       "amz_eu_checked": 16,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 14
+          "err": 15
         },
         "gemini-helium": {
           "5xx": 21,
-          "to": 3
+          "to": 3,
+          "429": 1
         },
         "gemini-4-hydrogen": {
           "5xx": 19,
-          "to": 1
+          "to": 2
         },
         "gemini-3.8-flash": {
-          "5xx": 20
+          "5xx": 21
         },
         "gemini-3.6-flash": {
-          "5xx": 11,
+          "5xx": 12,
           "to": 2
         },
         "groq:qwen/qwen3.8-27b": {
