@@ -265,24 +265,77 @@ def tg_post(
     method: str,
     payload: dict[str, Any] | None = None,
     files: dict[str, Any] | None = None,
+    max_attempts: int = 4,
 ) -> Any:
     url = f"{TG_API}/{method}"
-    if files:
-        resp = requests.post(url, data=payload or {}, files=files, timeout=60)
-    else:
-        resp = requests.post(url, json=payload or {}, timeout=30)
+    req_timeout = 90 if (files and len(files) > 1) else (60 if files else 30)
+    last_exc: Exception | None = None
 
-    try:
-        data = resp.json()
-    except ValueError:
-        data = {"ok": False, "description": resp.text[:300]}
+    for attempt in range(1, max(1, max_attempts) + 1):
+        try:
+            if files:
+                resp = requests.post(url, data=payload or {}, files=files, timeout=req_timeout)
+            else:
+                resp = requests.post(url, json=payload or {}, timeout=req_timeout)
+        except (
+            requests.exceptions.ConnectionError,
+            requests.exceptions.Timeout,
+            requests.exceptions.ChunkedEncodingError,
+        ) as exc:
+            last_exc = exc
+            if attempt < max_attempts:
+                wait_s = min(10.0, 1.5 * (2 ** (attempt - 1)))
+                log.warning(
+                    "Telegram %s falhou por rede (tentativa %d/%d: %s); a tentar em %.1fs...",
+                    method,
+                    attempt,
+                    max_attempts,
+                    exc,
+                    wait_s,
+                )
+                time.sleep(wait_s)
+                continue
+            raise
 
-    if not resp.ok or not data.get("ok"):
-        desc = data.get("description") or resp.text[:300]
-        code = data.get("error_code") or resp.status_code
-        raise RuntimeError(f"Telegram {method} falhou (HTTP {code}): {desc}")
+        try:
+            data = resp.json()
+        except ValueError:
+            data = {"ok": False, "description": resp.text[:300]}
 
-    return data["result"]
+        if resp.status_code == 429 and attempt < max_attempts:
+            retry_after = int(((data.get("parameters") or {}).get("retry_after")) or 3)
+            wait_s = max(1.0, min(30.0, float(retry_after) + 0.5))
+            log.warning(
+                "Telegram %s em rate-limit HTTP 429 (tentativa %d/%d); a aguardar %.1fs...",
+                method,
+                attempt,
+                max_attempts,
+                wait_s,
+            )
+            time.sleep(wait_s)
+            continue
+
+        if resp.status_code in (500, 502, 503, 504) and attempt < max_attempts:
+            wait_s = min(10.0, 1.5 * (2 ** (attempt - 1)))
+            log.warning(
+                "Telegram %s devolveu HTTP %d (tentativa %d/%d); a tentar em %.1fs...",
+                method,
+                resp.status_code,
+                attempt,
+                max_attempts,
+                wait_s,
+            )
+            time.sleep(wait_s)
+            continue
+
+        if not resp.ok or not data.get("ok"):
+            desc = data.get("description") or resp.text[:300]
+            code = data.get("error_code") or resp.status_code
+            raise RuntimeError(f"Telegram {method} falhou (HTTP {code}): {desc}")
+
+        return data["result"]
+
+    raise RuntimeError(f"Telegram {method} falhou após {max_attempts} tentativas: {last_exc}")
 
 
 def verify_telegram_access() -> None:
@@ -477,28 +530,76 @@ def download_photo_from_telegram(file_id: str) -> bytes | None:
     try:
         info = tg_post("getFile", {"file_id": file_id})
         file_path = info["file_path"]
-        resp = requests.get(f"{TG_FILE_API}/{file_path}", timeout=30)
-        resp.raise_for_status()
-        return resp.content
+        last_exc: Exception | None = None
+        for attempt in range(1, 4):
+            try:
+                resp = requests.get(f"{TG_FILE_API}/{file_path}", timeout=30)
+                resp.raise_for_status()
+                return resp.content
+            except (
+                requests.exceptions.ConnectionError,
+                requests.exceptions.Timeout,
+                requests.exceptions.ChunkedEncodingError,
+            ) as exc:
+                last_exc = exc
+                if attempt < 3:
+                    time.sleep(1.5 * attempt)
+                    continue
+                raise
+        raise RuntimeError(f"Download falhou: {last_exc}")
     except Exception as exc:
         log.warning("Falha ao descarregar file_id %s: %s", file_id[:12], exc)
         return None
 
 
-def send_processed_album(images_bytes: list[bytes], chat_id: int = CHAT_ID) -> None:
+def send_processed_album(images_bytes: list[bytes], chat_id: int = CHAT_ID) -> bool:
     if DRY_RUN or not images_bytes:
-        return
+        return True
+    batch = images_bytes[:10]
+    if len(batch) == 1:
+        try:
+            tg_post(
+                "sendPhoto",
+                payload={"chat_id": str(chat_id)},
+                files={"photo": ("relist_01.jpg", batch[0], "image/jpeg")},
+            )
+            return True
+        except Exception as exc:
+            log.warning("sendPhoto falhou após retries: %s", exc)
+            return False
+
     media = []
     files: dict[str, Any] = {}
-    for idx, content in enumerate(images_bytes[:10], start=1):
+    for idx, content in enumerate(batch, start=1):
         key = f"photo_{idx}"
         media.append({"type": "photo", "media": f"attach://{key}"})
         files[key] = (f"relist_{idx:02d}.jpg", content, "image/jpeg")
-    tg_post(
-        "sendMediaGroup",
-        payload={"chat_id": str(chat_id), "media": json.dumps(media)},
-        files=files,
-    )
+    try:
+        tg_post(
+            "sendMediaGroup",
+            payload={"chat_id": str(chat_id), "media": json.dumps(media)},
+            files=files,
+        )
+        return True
+    except Exception as exc:
+        log.warning(
+            "sendMediaGroup (%d fotos) falhou após retries (%s); a enviar fotos individualmente...",
+            len(batch),
+            exc,
+        )
+        sent_ok = 0
+        for idx, content in enumerate(batch, start=1):
+            try:
+                tg_post(
+                    "sendPhoto",
+                    payload={"chat_id": str(chat_id)},
+                    files={"photo": (f"relist_{idx:02d}.jpg", content, "image/jpeg")},
+                    max_attempts=3,
+                )
+                sent_ok += 1
+            except Exception as single_exc:
+                log.warning("Fallback sendPhoto (%d/%d) falhou: %s", idx, len(batch), single_exc)
+        return sent_ok > 0
 
 
 # =============================================================================
@@ -540,7 +641,7 @@ def discover_gemini_models() -> list[str]:
         return _GEMINI_MODELS_CACHE
 
     url = "https://generativelanguage.googleapis.com/v1beta/models"
-    resp = requests.get(url, params={"key": GEMINI_API_KEY}, timeout=20)
+    resp = requests.get(url, headers={"x-goog-api-key": GEMINI_API_KEY}, timeout=20)
     resp.raise_for_status()
     models = resp.json().get("models", [])
     candidates: list[str] = []
@@ -606,7 +707,12 @@ def call_gemini(prompt: str, images_bytes: list[bytes] | None = None) -> str:
                     "responseMimeType": "application/json",
                 },
             }
-            resp = requests.post(url, params={"key": GEMINI_API_KEY}, json=payload, timeout=req_timeout)
+            resp = requests.post(
+                url,
+                headers={"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"},
+                json=payload,
+                timeout=req_timeout,
+            )
             if resp.status_code == 429:
                 _EXHAUSTED_GEMINI_MODELS.add(model)
                 if QUOTA:
@@ -2698,11 +2804,13 @@ def send_bundle_proposal(bundle: dict[str, Any], index: int = 1, total: int = 1)
                     photo_map[it["internal_id"]] = len(raw_covers)
         if raw_covers:
             processed = process_images_in_memory(raw_covers, swap_cover=False)
-            send_processed_album(processed)
-            photo_note = (
-                f"Álbum acima com {len(processed)} foto(s) tratada(s) — "
-                "mesma ordem da lista abaixo"
-            )
+            if send_processed_album(processed):
+                photo_note = (
+                    f"Álbum acima com {len(processed)} foto(s) tratada(s) — "
+                    "mesma ordem da lista abaixo"
+                )
+            else:
+                photo_note = "⚠️ Erro temporário de rede ao enviar o álbum (guarda as fotos dos links antes de apagar)"
         else:
             photo_note = "⚠️ Sem fotos em arquivo (guarda antes de apagar os anúncios individuais)"
 
@@ -2828,12 +2936,14 @@ def deliver_daily_plan(
             ]
             if raw_imgs:
                 processed = process_images_in_memory(raw_imgs, swap_cover=swap_cover)
-                send_processed_album(processed)
-                photo_note = (
-                    "Fotos tratadas acima (capa corrigida pela Visão IA: 2 → 1)"
-                    if swap_cover and len(processed) >= 2
-                    else "Fotos tratadas acima (ordem original preservada)"
-                )
+                if send_processed_album(processed):
+                    photo_note = (
+                        "Fotos tratadas acima (capa corrigida pela Visão IA: 2 → 1)"
+                        if swap_cover and len(processed) >= 2
+                        else "Fotos tratadas acima (ordem original preservada)"
+                    )
+                else:
+                    photo_note = "⚠️ Erro temporário de rede ao enviar o álbum (guarda manualmente no link antes de apagar)"
             else:
                 photo_note = "⚠️ Sem backup de fotos em arquivo (guarda manualmente antes de apagar)"
 
@@ -2999,13 +3109,21 @@ def main() -> None:
     benchmarks = benchmark_stagnant_items(state)
 
     plan = build_daily_plan(state)
-    deliver_daily_plan(state, plan, report, benchmarks)
 
-    update_pinned_negotiation_sheet(state)
-
+    # Checkpoint intermédio: preserva sincronização Apify, auditorias visuais e preços IA
+    # mesmo que ocorra uma falha de rede durante a entrega no Telegram
     if not DRY_RUN:
         save_state(state)
         QUOTA.save()
+
+    try:
+        deliver_daily_plan(state, plan, report, benchmarks)
+        update_pinned_negotiation_sheet(state)
+    finally:
+        if not DRY_RUN:
+            save_state(state)
+            QUOTA.save()
+
     log.info("Ciclo concluído com sucesso (dry_run=%s).", DRY_RUN)
 
 
