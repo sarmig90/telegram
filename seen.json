@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290826",
-    "descontosAinanas/184199",
     "descontosAinanas/184200",
     "bilbiamtengarsada/290827",
     "bilbiamtengarsada/290828",
@@ -2005,7 +2003,9 @@
     "chollometro/91196",
     "bilbiamtengarsada/291694",
     "bilbiamtengarsada/291695",
-    "bilbiamtengarsada/291696"
+    "bilbiamtengarsada/291696",
+    "bilbiamtengarsada/291697",
+    "bilbiamtengarsada/291698"
   ],
   "alerted_items": {
     "asin:B0CXY7HBYM": {
@@ -3554,6 +3554,14 @@
     "asin:B0DPXVJGNW": {
       "ts": 1798400466,
       "price": 105.02
+    },
+    "asin:B0GKGRD2RQ": {
+      "ts": 1798400763,
+      "price": 8.49
+    },
+    "asin:B0FDQQM4VL": {
+      "ts": 1798400779,
+      "price": 18.29
     }
   },
   "evaluated_fingerprints": [
@@ -9441,6 +9449,50 @@
       "ts": 1798400466.247388,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291696"
+    },
+    {
+      "tokens": [
+        "garnier",
+        "delial",
+        "sensitive",
+        "advanced",
+        "protetor",
+        "solar",
+        "agua",
+        "hidratante",
+        "spf50",
+        "corpo",
+        "150"
+      ],
+      "codes": [
+        "spf50",
+        "150"
+      ],
+      "strong_codes": [
+        "spf50"
+      ],
+      "price": 8.49,
+      "ts": 1798400763.734921,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291697"
+    },
+    {
+      "tokens": [
+        "bresdk",
+        "pijama",
+        "inverno",
+        "algodao",
+        "homem",
+        "camisola",
+        "manga",
+        "comprida"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 18.29,
+      "ts": 1798400779.606445,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291698"
     }
   ],
   "pending_verify": {},
@@ -9516,7 +9568,8 @@
       1798397163.4305189,
       1798399304.223233,
       1798399572.0798023,
-      1798400469.6935692
+      1798400469.6935692,
+      1798400783.7637656
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -11030,7 +11083,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 378
+      "2026-12-27": 381
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11068,7 +11121,7 @@
       "2026-12-24": 55,
       "2026-12-25": 72,
       "2026-12-26": 74,
-      "2026-12-27": 80
+      "2026-12-27": 81
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -11085,7 +11138,7 @@
       "2026-12-24": 260,
       "2026-12-25": 249,
       "2026-12-26": 268,
-      "2026-12-27": 241
+      "2026-12-27": 244
     },
     "vinted": {
       "2026-12-13": 6,
@@ -11100,13 +11153,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FKNCHSHC": [
-      {
-        "ts": 1797961260,
-        "p": 17.66,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "url:portugalgeek.com/lCqSMl": [
       {
         "ts": 1797961282,
@@ -21986,37 +22032,25 @@
         "p": 105.02,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GKGRD2RQ": [
+      {
+        "ts": 1798400763,
+        "p": 8.49,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0FDQQM4VL": [
+      {
+        "ts": 1798400779,
+        "p": 18.29,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798396025,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185133",
-      "produto": "B. toys Peluche Happyhues Cupcake Pup 30cm",
-      "promo": 6.65,
-      "market": 8.45,
-      "disc": 21,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 6,65€ representa uma descida face ao valor habitual de 8,45€, mas não existem retalhistas independentes suficientes na evidência para va…",
-      "url": "https://www.amazon.es/dp/B07VB54CJG"
-    },
-    {
-      "ts": 1798396029,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185132",
-      "produto": "Hasbro Transformers Cyberworld Armor Chop Shop 10cm (1 unidade)",
-      "promo": 5.74,
-      "market": 9.99,
-      "disc": 43,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 5,74€ representa um desconto real de ~42% face ao preço de mercado independente mais baixo (9,99€ em amazon.ie) e ~66% face ao preço em…",
-      "url": "https://www.amazon.es/dp/B0DNFN3RVB"
-    },
     {
       "ts": 1798396273,
       "channel": "Descontos AINANAS",
@@ -22185,6 +22219,32 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional (105,02€) está abaixo da mediana de mercado (127,00€), representando um desconto real de ~17%. Não cumpre o limiar de 35% para 'imperdivel'…",
       "url": "https://www.amazon.es/dp/B0DPXVJGNW"
+    },
+    {
+      "ts": 1798400779,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291698",
+      "produto": "Bresdk Pijama de inverno em algodão para homem com camisola de manga comprida e calças co…",
+      "promo": 18.29,
+      "market": 18.29,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 18,29 € compara com uma média de mercado de 31,50 €, traduzindo-se num desconto real de 42%. [Bloqueado Python: mediana real 18.29 EUR -…",
+      "url": "https://www.amazon.es/dp/B0FDQQM4VL"
+    },
+    {
+      "ts": 1798400785,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291697",
+      "produto": "Garnier Delial Sensitive Advanced Água Solar Hidratante SPF50 150 ml",
+      "promo": 8.49,
+      "market": 12.38,
+      "disc": 31,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real de 31% face à mediana de mercado (12,38 €) não atinge o limiar de 35% exigido para aprovação automática. Embora o preço seja competitivo, não é…",
+      "url": "https://www.amazon.es/dp/B0GKGRD2RQ"
     }
   ],
   "stage1_usage": {
@@ -22409,7 +22469,9 @@
       1798399552.6252444,
       1798399569.2514567,
       1798400153.5094695,
-      1798400466.2473497
+      1798400466.2473497,
+      1798400763.7348816,
+      1798400779.6064022
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22417,7 +22479,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798399544,
+      "ts": 1798400768,
       "reason": "erro 432"
     }
   },
@@ -22494,8 +22556,8 @@
         "super_published": 26
       },
       "2026-12-27": {
-        "seen": 119,
-        "evaluated": 106,
+        "seen": 121,
+        "evaluated": 108,
         "published": 35,
         "super_published": 20
       }
@@ -22939,13 +23001,13 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 97,
-      "e2_audited": 97,
+      "e1_candidates": 98,
+      "e2_audited": 98,
       "e2_approved": 50,
-      "e2_rejected": 47,
-      "e2_batches": 59,
+      "e2_rejected": 48,
+      "e2_batches": 60,
       "e2_batches_vision": 14,
-      "rej_low_disc": 75,
+      "rej_low_disc": 77,
       "rej_no_sources": 105,
       "rej_low_qual": 2,
       "rej_dup": 60,
@@ -22953,7 +23015,7 @@
       "amz_eu_checked": 30,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 38
+          "err": 39
         },
         "gemini-helium": {
           "429": 1,
