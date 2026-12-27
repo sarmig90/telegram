@@ -2433,3 +2433,29 @@
 11:35:38 | INFO | [Descontos AINANAS] Sem novas publicações.
 11:35:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:35:38 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-27 11:40:48 WET (#52103042882) =====
+11:40:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:40:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291660 (ASIN=B09SFL7GHX, modelo=gemini-3.5-flash-lite)...
+11:40:53 | INFO | Pesquisa web [tinysearch] 'Fly London Dabe461fly Botas de cano curto para mulher preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [199 hoje, 11297 mês]
+11:40:55 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Fly London Dabe461fly Botas de cano curto para mulher (Tamanho 39) — Apesar de o desconto aparente face ao valor de referência ser de 50%, a oferta carece de validação por preços de mercado em pelo menos dois retalhistas independentes na evidência.
+11:40:55 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291661 (ASIN=B0FPCQJKVC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:40:59 | INFO | Pesquisa web [tinysearch] 'HOMCOM Aquecedor elétrico de baixo consumo 1000/2000 W para divisões preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [200 hoje, 11298 mês]
+11:41:06 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (39.74 EUR vs mediana 64.49 EUR, -38%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:41:07 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:41:07 | INFO | [PortugalGeek] Sem novas publicações.
+11:41:07 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:41:08 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185051 (ASIN=B001AMKVRO, modelo=gemini-3.5-flash-lite)...
+11:41:11 | INFO | Pesquisa web [tinysearch] 'Puzzle Educa O Maravilhoso Mundo da Disney com 100 peças preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [201 hoje, 11299 mês]
+11:41:18 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Educa Puzzle O Maravilhoso Mundo da Disney 100 peças (Madeira) — O puzzle é vendido a 13,99 € na Centroxogo, pelo que o preço promocional de 7,11 € na Amazon.es representa um desconto real de cerca de 49%. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+11:41:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:41:19 | INFO | [Chollometro] Sem novas publicações.
+11:41:21 | INFO | Pesquisa reviews [tinysearch] 'HOMCOM Aquecedor Cerâmico de Parede 1000W/2000W com Controlo review pros cons problemas' -> 4 resultado(s) [202 hoje, 11300 mês]
+11:41:21 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+11:42:05 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+11:42:05 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:42:50 | WARNING | Timeout/erro em gemini-4-hydrogen (The read operation timed out) — failover imediato.
+11:42:50 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:43:34 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+11:43:34 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:43:56 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (6/16 hoje)): HOMCOM Aquecedor Cerâmico de Parede 1000W/2000W com Controlo Remoto (1 un.) (-38% / 24.0 EUR)
