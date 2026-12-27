@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184256",
-    "bilbiamtengarsada/290904",
     "bilbiamtengarsada/290905",
     "bilbiamtengarsada/290906",
     "bilbiamtengarsada/290907",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/291799",
     "bilbiamtengarsada/291800",
     "bilbiamtengarsada/291801",
-    "bilbiamtengarsada/291802"
+    "bilbiamtengarsada/291802",
+    "bilbiamtengarsada/291803",
+    "descontosAinanas/185181"
   ],
   "alerted_items": {
     "asin:B0DL72GC7D": {
@@ -3781,6 +3781,10 @@
     "asin:B0FWQT71KB": {
       "ts": 1798412159,
       "price": 7.71
+    },
+    "asin:B0B1MZ2P44": {
+      "ts": 1798412481,
+      "price": 36.58
     }
   },
   "evaluated_fingerprints": [
@@ -10606,6 +10610,20 @@
       "ts": 1798412159.9622486,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291801"
+    },
+    {
+      "tokens": [
+        "sapatilhas",
+        "reebok",
+        "glide",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 36.58,
+      "ts": 1798412481.291501,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185181"
     }
   ],
   "pending_verify": {},
@@ -10669,7 +10687,8 @@
       1798411660.683298,
       1798411946.0588138,
       1798411963.2718902,
-      1798412166.2163818
+      1798412166.2163818,
+      1798412484.6275592
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -12393,7 +12412,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 550
+      "2026-12-27": 552
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23352,24 +23371,18 @@
         "p": 7.71,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0B1MZ2P44": [
+      {
+        "ts": 1798412481,
+        "p": 36.58,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798407132,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291784",
-      "produto": "Moschino, Love Moschino JC4103PP1OKD0203, 1 unidade",
-      "promo": 58.25,
-      "market": 0.0,
-      "disc": 38,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Não foram encontradas fontes independentes de retalhistas em Portugal; o preço habitual indicado (93,6 €) não pode ser verificado, por isso a confiança é baixa…",
-      "url": "https://www.dezcontos.pt/oferta/mala-mao-love-moschino-b0f9xbqdpn"
-    },
     {
       "ts": 1798407356,
       "channel": "Dezcontos.pt",
@@ -23551,6 +23564,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço habitual verificado em 3 retalhistas (mediana 179,99 €); promoção de 142,30 € gera poupança de 37,69 € (21 %).",
       "url": "https://www.amazon.es/dp/B086J6KWTZ"
+    },
+    {
+      "ts": 1798412485,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185181",
+      "produto": "Reebok Glide, mulher, 1 unidade",
+      "promo": 36.58,
+      "market": 41.32,
+      "disc": 11,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Preço habitual médio de 41,32 € baseado em dois retalhistas independentes; desconto real de 11 % (4,74 €) não justifica a classificação como imperdível. [Bloqu…",
+      "url": "https://www.amazon.es/dp/B0B1MZ2P44"
     }
   ],
   "stage1_usage": {
@@ -23875,7 +23901,8 @@
       1798411918.6246603,
       1798411935.1737363,
       1798412148.116174,
-      1798412159.962209
+      1798412159.962209,
+      1798412481.2914581
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -23961,7 +23988,7 @@
         "super_published": 26
       },
       "2026-12-27": {
-        "seen": 224,
+        "seen": 225,
         "evaluated": 191,
         "published": 57,
         "super_published": 30
@@ -24034,8 +24061,8 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 197,
-        "evaluated": 124,
+        "seen": 198,
+        "evaluated": 125,
         "published": 14,
         "super_published": 6
       }
@@ -24406,23 +24433,23 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 149,
-      "e2_audited": 149,
+      "e1_candidates": 150,
+      "e2_audited": 150,
       "e2_approved": 73,
-      "e2_rejected": 75,
-      "e2_batches": 92,
+      "e2_rejected": 76,
+      "e2_batches": 93,
       "e2_batches_vision": 14,
       "rej_low_disc": 114,
-      "rej_no_sources": 134,
+      "rej_no_sources": 135,
       "rej_low_qual": 8,
       "rej_dup": 98,
-      "rej_local": 27,
+      "rej_local": 28,
       "amz_eu_checked": 47,
       "amz_eu_cheaper": 1,
       "ss_private_sent": 1,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 67
+          "err": 68
         },
         "gemini-helium": {
           "429": 1,
