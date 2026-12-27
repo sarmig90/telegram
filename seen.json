@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184200",
-    "bilbiamtengarsada/290827",
-    "bilbiamtengarsada/290828",
     "descontosAinanas/184201",
     "bilbiamtengarsada/290829",
     "bilbiamtengarsada/290830",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/291695",
     "bilbiamtengarsada/291696",
     "bilbiamtengarsada/291697",
-    "bilbiamtengarsada/291698"
+    "bilbiamtengarsada/291698",
+    "bilbiamtengarsada/291699",
+    "bilbiamtengarsada/291700",
+    "bilbiamtengarsada/291701"
   ],
   "alerted_items": {
     "asin:B0CXY7HBYM": {
@@ -2291,6 +2291,10 @@
     "asin:B0F5BFHZXF": {
       "ts": 1798399309,
       "price": 12.15
+    },
+    "asin:B0FW79MTSV": {
+      "ts": 1798401070,
+      "price": 31.5
     }
   },
   "evaluated_items": {
@@ -3562,6 +3566,10 @@
     "asin:B0FDQQM4VL": {
       "ts": 1798400779,
       "price": 18.29
+    },
+    "asin:B0FW79MTSV": {
+      "ts": 1798401057,
+      "price": 31.5
     }
   },
   "evaluated_fingerprints": [
@@ -9493,6 +9501,23 @@
       "ts": 1798400779.606445,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291698"
+    },
+    {
+      "tokens": [
+        "adidas",
+        "runfalcon",
+        "sapatilhas",
+        "corrida",
+        "homem",
+        "amortecimento",
+        "cloudfoam"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 31.5,
+      "ts": 1798401057.3154933,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291700"
     }
   ],
   "pending_verify": {},
@@ -9527,7 +9552,8 @@
       1798383370.0874417,
       1798385848.2247248,
       1798396871.4299834,
-      1798400159.034222
+      1798400159.034222,
+      1798401063.7303271
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -11031,6 +11057,22 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185148",
       "produto": "Boné de basebol adidas Running Essential Climacool unissexo (1 unidade)"
+    },
+    {
+      "tokens": [
+        "adidas",
+        "runfalcon",
+        "sapatilhas",
+        "corrida",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 31.5,
+      "ts": 1798401070.5240812,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291700",
+      "produto": "adidas Runfalcon 6 Sapatilhas de corrida para homem, 1 unidade"
     }
   ],
   "tg_update_offset": 162590787,
@@ -11083,7 +11125,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 381
+      "2026-12-27": 383
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11153,20 +11195,6 @@
     }
   },
   "channel_price_history": {
-    "url:portugalgeek.com/lCqSMl": [
-      {
-        "ts": 1797961282,
-        "p": 10.16,
-        "ch": "PortugalGeek"
-      }
-    ],
-    "url:portugalgeek.com/XXz8Kz": [
-      {
-        "ts": 1797961318,
-        "p": 7.12,
-        "ch": "PortugalGeek"
-      }
-    ],
     "url:portugalgeek.com/ciJFTo": [
       {
         "ts": 1797961337,
@@ -22046,6 +22074,13 @@
         "p": 18.29,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FW79MTSV": [
+      {
+        "ts": 1798401057,
+        "p": 31.5,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -22471,7 +22506,8 @@
       1798400153.5094695,
       1798400466.2473497,
       1798400763.7348816,
-      1798400779.6064022
+      1798400779.6064022,
+      1798401057.3154545
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22556,9 +22592,9 @@
         "super_published": 26
       },
       "2026-12-27": {
-        "seen": 121,
-        "evaluated": 108,
-        "published": 35,
+        "seen": 124,
+        "evaluated": 109,
+        "published": 36,
         "super_published": 20
       }
     },
@@ -23001,21 +23037,21 @@
       }
     },
     "2026-12-27": {
-      "e1_candidates": 98,
-      "e2_audited": 98,
-      "e2_approved": 50,
+      "e1_candidates": 99,
+      "e2_audited": 99,
+      "e2_approved": 51,
       "e2_rejected": 48,
-      "e2_batches": 60,
+      "e2_batches": 61,
       "e2_batches_vision": 14,
       "rej_low_disc": 77,
       "rej_no_sources": 105,
       "rej_low_qual": 2,
-      "rej_dup": 60,
+      "rej_dup": 62,
       "rej_local": 21,
       "amz_eu_checked": 30,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 39
+          "err": 40
         },
         "gemini-helium": {
           "429": 1,
@@ -23037,7 +23073,7 @@
           "to": 2
         },
         "groq:qwen/qwen3.8-27b": {
-          "429": 9
+          "429": 10
         }
       }
     }
