@@ -4918,3 +4918,85 @@
 20:52:26 | WARNING | API Gemini indisponível (503 em 0.8s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 20:52:34 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.5s) na Etapa 1 — failover imediato no pool.
 20:52:34 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-27 20:55:36 WET (#52170169512) =====
+20:55:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:55:37 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291756 (ASIN=B0FH4MZ5G9, modelo=gemini-3.1-flash-lite)...
+20:55:38 | INFO | Pesquisa web [tinysearch] 'Jack Jones Casaco para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [452 hoje, 11550 mês]
+20:55:40 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Jack & Jones Casaco de homem (modelo específico não identificado na evidência) — O preço de 30,49€ representa um desconto de 43% face à média dos preços de mercado encontrados para casacos da marca (53,80€).
+20:55:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291757 (ASIN=B0FWS61G75, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:55:46 | INFO | Pesquisa web [tinysearch] 'NYX Professional Makeup Wonder Snatch Pó fixador para o rosto preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [453 hoje, 11551 mês]
+20:55:54 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.32 EUR vs mediana 11.24 EUR, -44%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:55:55 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291758 (ASIN=B0711S31LJ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:56:00 | INFO | Pesquisa web [tinysearch] 'Stein Alfa 42955 Conjunto de 9 chaves Allen longas em preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [454 hoje, 11552 mês]
+20:56:07 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Stein Alfa 42955 | Conjunto de 9 chaves Allen longas em aço cromo-vanádio — O preço promocional de 13,43€ é superior à média de mercado para conjuntos equivalentes (aprox. 12,55€), invalidando a alegação de desconto face ao preço riscado de 42,38€. [Bloqueado Python: mediana real 12.55 EUR -> +7%]
+20:56:07 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291759 (ASIN=B07W6JHFGC, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:56:30 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+20:56:30 | INFO | Pesquisa web [tinysearch] 'Girmi ST91 Ferro de engomar a seco de 900 W preço Portugal Espanha' -> 3 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [455 hoje, 11553 mês]
+20:56:30 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+20:56:30 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+20:56:53 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+20:56:53 | INFO | Pesquisa web [ddgs] 'Girmi ST91 Ferro de engomar a seco de 900 W preço Portugal Espanha' -> 4 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [98 hoje, 1760 mês]
+20:56:57 | WARNING | Erro na pesquisa ddgs (Girmi ST91 Ferro de engomar preço): No results found.
+20:56:57 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+20:57:00 | INFO | Pesquisa histórico Amazon [tinysearch] 'B07W6JHFGC camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [456 hoje, 11554 mês]
+20:57:03 | WARNING | Erro na pesquisa ddgs (B07W6JHFGC camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+20:57:10 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (25.66 EUR vs mediana 34.99 EUR, -27%, gemini-3.1-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+20:57:12 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291760 (ASIN=B0HJPXYWRQ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:57:21 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [310/900 hoje, 5407 mês]
+20:57:21 | INFO | Pesquisa web [tinysearch] 'NARWAL Freo 2.0 Edge Set Robot aspirador e esfregona com preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 1/2 lojas indep. relevantes) [457 hoje, 11555 mês]
+20:57:24 | INFO | Pesquisa web [tinysearch] 'NARWAL Freo 2.0 Edge Set Robot aspirador e preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [458 hoje, 11556 mês]
+20:57:28 | WARNING | Erro na pesquisa ddgs (NARWAL Freo 2.0 Edge Set Robot aspirador e esfregona com preço Portugal Espanha): No results found.
+20:57:28 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+20:57:40 | INFO | Amazon EU [B0HJPXYWRQ]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 608.90 € [313/900 hoje, 5410 mês]
+20:57:40 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Narwal Freo 2.0 Edge Set (Robot aspirador e esfregona com base de autolimpeza) — O preço de 608,90€ é superior ao mínimo encontrado no site oficial da marca (549€), embora seja inferior ao praticado noutros canais como a Amazon.com.be. [Bloqueado Python: mediana real 549.00 EUR -> +11%]
+20:57:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291761 (ASIN=B0GXFT8RWP, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:57:44 | INFO | Pesquisa web [tinysearch] 'KIKO Milano Kissable Lip Paradise Máscara labial com efeito volumizador preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [459 hoje, 11557 mês]
+20:57:51 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): KIKO Milano Kissable Lip Paradise Máscara labial (6,5 ml) — O preço de 7,38€ representa um desconto real de cerca de 23% face à média dos retalhistas independentes (9,56€). [Bloqueado Python: mediana real 9.09 EUR -> -19%]
+20:57:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291762 (ASIN=B0C1KLRJDW, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:57:54 | INFO | Pesquisa web [tinysearch] 'Sigma 16 mm F1.4 DC DN Objetiva grande angular para preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [460 hoje, 11558 mês]
+20:58:00 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://alojaideal.com/producto/objetiva-sigma-16mm-f1-4-nikon -> https://alojaideal.com/producto/objetiva-sigma-16mm-f1-4-nikon
+20:58:00 | INFO | Pesquisa web [tinysearch] 'Sigma 16 mm F1.4 DC DN Objetiva grande preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [461 hoje, 11559 mês]
+20:58:12 | INFO | Amazon EU [B0C1KLRJDW]: 3/3 lidas (ok=2, captcha=0, indisp=0, nao_fba=1) -> melhor Amazon.it 329.52 € (~341.72 € PT) vs 401.79 € (-60.07 €) [316/900 hoje, 5413 mês]
+20:58:12 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Sigma 16mm F1.4 DC DN Contemporary para Nikon Z (1 unidade) — O preço de 401,79€ é competitivo, mas representa apenas um desconto de cerca de 5% face à média de mercado (421,47€), não atingindo o limiar de imperdível. [Bloqueado Python: mediana real 418.24 EUR -> -4%]
+20:58:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291763 (ASIN=B0G58L8CML, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:58:19 | INFO | Pesquisa web [tinysearch] 'Ribech Sapateira Extensível Sapateira metálica de 3 níveis ajustável de preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [462 hoje, 11560 mês]
+20:58:26 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (14.02 EUR vs mediana 17.5 EUR, -20%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:58:27 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291764 (ASIN=B0DYPC7VXB, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:58:32 | INFO | Pesquisa web [tinysearch] 'Maybelline New York Borrador Corretor verde de olheiras e imperfeições preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [463 hoje, 11561 mês]
+20:58:39 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.41 EUR vs mediana 7.34 EUR, -26%, gemini-3.1-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+20:58:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291765 (ASIN=B0GZND7HMJ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:58:48 | INFO | Pesquisa web [tinysearch] 'Xiaomi Mijia 4C Aspirador vertical sem fios com potência de preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [464 hoje, 11562 mês]
+20:59:00 | INFO | Amazon EU [B0GZND7HMJ]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 117.43 € [319/900 hoje, 5416 mês]
+20:59:00 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Xiaomi Mijia Vacuum Cleaner 4C (BHR09BXEU) — O preço da Amazon (117,43€) é competitivo face ao PVP de 159,99€ praticado em Portugal, embora exista um retalhista nacional (Globaldata) com um preço inferior (111,90€). [Bloqueado Python: teto média 90d 141.51 EUR (lojas 159.99 EUR) -> -17%]
+20:59:00 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:59:00 | INFO | [PortugalGeek] Sem novas publicações.
+20:59:01 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:59:01 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:59:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:59:01 | INFO | [Chollometro] Sem novas publicações.
+20:59:03 | INFO | Pesquisa reviews [tinysearch] 'NYX Professional Makeup Wonder Snatch Powder, tom Cinnamon review pros cons problemas' -> 10 resultado(s) [465 hoje, 11563 mês]
+20:59:06 | INFO | Reforço 2.ª auditoria [tinysearch] 'Girmi ST91 Ferro de engomar a seco 900W preço Portugal Espanha' -> 2 resultado(s) (2 com preço, 2 indep., 0 hist.) [466 hoje, 11564 mês]
+20:59:10 | INFO | Pesquisa reviews [tinysearch] 'Girmi ST91 Ferro de engomar a seco 900W review pros cons problemas' -> 9 resultado(s) [467 hoje, 11565 mês]
+20:59:12 | INFO | Pesquisa reviews [tinysearch] 'Ribech Sapateira Extensível metálica de 3 níveis (45-80 review pros cons problemas' -> 10 resultado(s) [468 hoje, 11566 mês]
+20:59:12 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:59:12 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:59:12 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:59:12 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:59:12 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (3 imagem(ns))...
+20:59:13 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+20:59:13 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+20:59:13 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+20:59:19 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (20/95 hoje)): NYX Professional Makeup Wonder Snatch Powder, tom Cinnamon Catch, 1 unidade (-44% / 4.92 EUR)
+20:59:19 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Girmi ST91 Ferro de engomar a seco 900W, 1 unidade — Preço habitual médio 34,68 €, promoção 25,66 € gera 26 % de desconto, abaixo do limiar de 35 % e sem histórico mínimo comprovado.
+20:59:24 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (20/95 hoje)): Ribech Sapateira Extensível metálica de 3 níveis (45‑80 cm), 1 unidade (-37% / 8.13 EUR)
+20:59:26 | INFO | Pesquisa reviews [tinysearch] 'Maybelline New York Instant Eraser Corretor Verde review pros cons problemas' -> 10 resultado(s) [469 hoje, 11567 mês]
+20:59:26 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:59:26 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:59:26 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:59:26 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:59:26 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+20:59:26 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+20:59:26 | WARNING | Groq com limite temporário 429 em openai/gpt-oss-120b — failover imediato. Detalhe API: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4745, Requested 4719. Please try again in 10.98s. Need more tokens? U…
+20:59:26 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+20:59:33 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Maybelline New York Instant Eraser Corretor Verde (1 unidade) — Preço promocional de 5,41 EUR está 22% abaixo do preço de mercado independente mais baixo (6,98 EUR na Primor), mas não atinge o limiar de 35% nem é comprovado como mínimo histórico com desconto >= 20%.
