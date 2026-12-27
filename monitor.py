@@ -1,4 +1,5 @@
 import base64
+import hashlib
 import html
 import json
 import logging
@@ -18,6 +19,12 @@ from ddgs import DDGS
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
+from ai_auditor_core import (
+    FP_REASON_LABELS,
+    FeedbackStore,
+    build_deal_category_rules,
+    detect_deal_category,
+)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -81,6 +88,8 @@ class DailyRunLogHandler(logging.Handler):
 
 SEEN_PATH = Path("seen.json")
 FILTERS_PATH = Path("filters.json")
+MONITOR_FEEDBACK_PATH = Path(os.environ.get("MONITOR_FEEDBACK_PATH", "monitor_feedback.json"))
+MONITOR_FEEDBACK_STORE: FeedbackStore | None = None
 MAX_SEEN_IDS = 2000
 MAX_FINGERPRINTS = 500
 MAX_CHANNEL_HISTORY_KEYS = 1500
@@ -2776,11 +2785,52 @@ def unwrap_affiliate_url(url: str) -> str:
     return cur
 
 
+def make_feedback_item_key(raw_id: str) -> str:
+    """Gera chave curta estável (<= 16 chars) para caber no limite de 64 bytes de callback_data do Telegram."""
+    clean = str(raw_id or "").strip()
+    if not clean:
+        clean = str(int(time.time()))
+    return hashlib.sha1(clean.encode("utf-8")).hexdigest()[:12]
+
+
+def build_monitor_feedback_rows(fb_key: str, detailed: bool = False) -> list[list[dict]]:
+    rows: list[list[dict]] = [
+        [
+            {"text": "✅ Boa", "callback_data": f"mdfb:good:ok:{fb_key}"},
+            {"text": "❌ Falso +", "callback_data": f"mdfb:fp:fp:{fb_key}"},
+        ]
+    ]
+    if detailed:
+        rows.append(
+            [
+                {"text": "💸 Preço/PVP", "callback_data": f"mdfb:fp:price:{fb_key}"},
+                {"text": "📦 Modelo", "callback_data": f"mdfb:fp:model:{fb_key}"},
+                {"text": "👎 Qualidade", "callback_data": f"mdfb:fp:qual:{fb_key}"},
+            ]
+        )
+    return rows
+
+
+def answer_callback_query_quiet(http: httpx.Client, callback_query_id: str, text: str) -> None:
+    if not callback_query_id:
+        return
+    api_base = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
+    try:
+        http.post(
+            f"{api_base}/answerCallbackQuery",
+            json={"callback_query_id": callback_query_id, "text": text[:180]},
+            timeout=10,
+        )
+    except Exception:
+        pass
+
+
 def build_tg_keyboard(
     deal_url: str = "",
     tg_url: str = "",
     run_url: str = "",
     is_error: bool = False,
+    extra_rows: list[list[dict]] | None = None,
 ) -> dict | None:
     rows: list[list[dict]] = []
     row1: list[dict] = []
@@ -2796,6 +2846,10 @@ def build_tg_keyboard(
         rows.append(row1)
     if _valid_http_url(run_url) and run_url != deal_url:
         rows.append([{"text": "Ver log", "url": run_url}])
+    if extra_rows:
+        for er in extra_rows:
+            if isinstance(er, list) and er:
+                rows.append(er)
     return {"inline_keyboard": rows} if rows else None
 
 
@@ -2809,10 +2863,13 @@ def send_telegram(
     is_error: bool = False,
     chat_id: str | int | None = None,
     reply_to_message_id: int | None = None,
+    extra_keyboard_rows: list[list[dict]] | None = None,
 ) -> None:
     api_base = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
     target_chat_id = str(chat_id) if chat_id is not None else TELEGRAM_CHAT_ID
-    reply_markup = build_tg_keyboard(deal_url, tg_url, run_url, is_error=is_error)
+    reply_markup = build_tg_keyboard(
+        deal_url, tg_url, run_url, is_error=is_error, extra_rows=extra_keyboard_rows
+    )
     reply_params = (
         {"message_id": int(reply_to_message_id), "allow_sending_without_reply": True}
         if reply_to_message_id
@@ -2922,7 +2979,7 @@ def fetch_telegram_updates(http: httpx.Client, offset: int) -> list[dict]:
     params: dict = {
         "timeout": 0,
         "limit": 20,
-        "allowed_updates": json.dumps(["message"]),
+        "allowed_updates": json.dumps(["message", "callback_query"]),
     }
     if offset > 0:
         params["offset"] = offset
@@ -7277,6 +7334,8 @@ def evaluate_deal_single(
                 f"Histórico de preço Amazon verificado na evidência: {'SIM' if has_amz_hist else 'NÃO'}"
             )
     signal_banner = ("\n".join(banner_parts) + "\n") if banner_parts else ""
+    deal_category = detect_deal_category(f"{post.get('text', '')} {final_url}")
+    category_rules_block = build_deal_category_rules(deal_category, stage=1)
 
     prompt = f"""Atua como analista de preços rigoroso e cético para o mercado português (Amazon.es e retalho em Portugal). A publicação pode estar em português ou espanhol; responde sempre em português de Portugal.
 
@@ -7310,25 +7369,27 @@ Protocolo obrigatório de auditoria:
      a) desconto real >= {min_disc}%;
      b) mínimo histórico genuíno E desconto real >= {hist_low_min_disc}%.
    - Coerência obrigatória: se existirem >= {min_sources} fontes externas válidas e o desconto calculado cumprir a via (a) ou (b) sem motivo de rejeição, define obrigatoriamente `"confianca": "alta"` e `"imperdivel": true`.
+4. {category_rules_block}
 
-Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
+Responde APENAS com JSON válido (sem markdown nem texto fora do JSON — preenche primeiro os FACTOS, preços e verificação de modelo/quantidade e só decide `confianca` e `imperdivel` no fim):
 {{
-  "imperdivel": <true ou false>,
-  "confianca": "alta | baixa",
-  "minimo_historico_real": <true ou false>,
   "produto": "Marca, modelo exato e quantidade total (ex.: 2x ou Pack 100 un.)",
+  "verificacao_modelo_quantidade": "Confirmação objetiva de que os retalhistas externos correspondem ao mesmo modelo/variante e à mesma quantidade total (ou discrepância encontrada).",
   "preco_promo_eur": 0.0,
-  "preco_mercado_habitual_eur": 0.0,
   "precos_mercado_encontrados": [
     {{"loja": "Nome da loja ou comparador", "preco_eur": 0.0}}
   ],
-  "poupanca_eur": 0.0,
-  "desconto_real_pct": 0,
   "media_90d_eur": 0.0,
   "notas_imagem": "",
   "condicoes": "Nenhuma",
   "fontes": "Lojas/comparadores verificados e respetivos preços (indicar se multiplicados para igualar quantidade)",
-  "justificacao": "1 a 2 frases diretas e objetivas com os números encontrados."
+  "preco_mercado_habitual_eur": 0.0,
+  "poupanca_eur": 0.0,
+  "desconto_real_pct": 0,
+  "justificacao": "1 a 2 frases diretas e objetivas com os números encontrados.",
+  "minimo_historico_real": <true ou false>,
+  "confianca": "alta | baixa",
+  "imperdivel": <true ou false>
 }}"""
 
     contents: list = [prompt]
@@ -7987,9 +8048,16 @@ def verify_deals_batch_single(
             item_payload["historico_amazon_na_evidencia"] = has_hist
         if isinstance(cand.get("amazon_eu_offer"), dict) and cand.get("amazon_eu_rescued"):
             item_payload["amazon_eu_resgatada"] = cand["amazon_eu_offer"]
+        cand_cat = detect_deal_category(f"{s1.get('produto') or ''} {cand['post']['text'][:400]}")
+        item_payload["categoria_detetada"] = cand_cat
         payload_items.append(item_payload)
 
-    prompt = f"""Atuas como auditor sénior e cético (2.ª verificação independente em lote). Avalia de raiz CADA oferta da lista abaixo, sem assumir que a identificação da Etapa 1 está correta: confirma tanto a solidez factual do desconto como a relação qualidade/preço real da marca e do produto ao preço promocional final. Responde sempre em português de Portugal.
+    batch_cats = list(dict.fromkeys(it.get("categoria_detetada", "general") for it in payload_items))
+    stage2_category_blocks = "\n".join(
+        f"- {build_deal_category_rules(cat_k, stage=2)}" for cat_k in batch_cats
+    )
+
+    prompt = f"""Atuas como auditor sénior e cético em modo Advogado do Diabo (2.ª verificação independente em lote). A tua missão é TENTAR REFUTAR a pré-aprovação da Etapa 1 em CADA oferta da lista abaixo, sem assumir que o modelo, quantidade, média 90d ou lojas externas da Etapa 1 estão corretos: confirma tanto a solidez factual do desconto como a relação qualidade/preço real da marca e do produto ao preço promocional final. Responde sempre em português de Portugal.
 
 Candidatos a auditar (JSON):
 {json.dumps(payload_items, ensure_ascii=False, indent=2)}
@@ -8011,29 +8079,32 @@ Regras obrigatórias para CADA candidato (critério estritamente percentual, sem
      a) desconto real >= {min_disc}%;
      b) mínimo histórico comprovado E desconto real >= {hist_low_min_disc}%.
    - Caso contrário, define `"imperdivel": false` (usa `"confianca": "baixa"` apenas quando faltarem fontes fiáveis ou houver dúvida no modelo/quantidade). Nunca aproves o desconto na `justificacao` deixando `"confianca": "baixa"` ou `"imperdivel": false`.
+6. Checklists modulares das categorias presentes neste lote:
+{stage2_category_blocks}
 
-Responde APENAS com JSON válido contendo TODOS os IDs enviados:
+Responde APENAS com JSON válido contendo TODOS os IDs enviados (preenche primeiro os FACTOS, preços externos, verificação de modelo/quantidade e qualidade/preço e só decide `confianca` e `imperdivel` no fim de cada avaliação):
 {{
   "avaliacoes": [
     {{
       "id": "ID exato do candidato",
-      "imperdivel": <true ou false>,
-      "confianca": "alta | baixa",
-      "minimo_historico_real": <true ou false>,
-      "valor_compra": "alto | medio | baixo | neutro",
-      "nota_qualidade": "1 frase curta e objetiva sobre qualidade/preço da marca e modelo.",
       "produto": "Marca, modelo exato e quantidade total",
+      "verificacao_modelo_quantidade": "Tentativa de refutação: confirma modelo/variante/bundle e quantidade exata face aos retalhistas (ou explica a falha encontrada).",
       "preco_promo_eur": 0.0,
-      "preco_mercado_habitual_eur": 0.0,
-      "media_90d_eur": 0.0,
       "precos_mercado_encontrados": [
         {{"loja": "Nome da loja ou comparador", "preco_eur": 0.0}}
       ],
-      "poupanca_eur": 0.0,
-      "desconto_real_pct": 0,
+      "media_90d_eur": 0.0,
       "condicoes": "Nenhuma",
       "fontes": "Lojas/comparadores verificados e respetivos preços na mesma base",
-      "justificacao": "1 a 2 frases diretas e objetivas com os números validados."
+      "preco_mercado_habitual_eur": 0.0,
+      "poupanca_eur": 0.0,
+      "desconto_real_pct": 0,
+      "nota_qualidade": "1 frase curta e objetiva sobre qualidade/preço da marca e modelo.",
+      "valor_compra": "alto | medio | baixo | neutro",
+      "justificacao": "1 a 2 frases diretas e objetivas com os números validados.",
+      "minimo_historico_real": <true ou false>,
+      "confianca": "alta | baixa",
+      "imperdivel": <true ou false>
     }}
   ]
 }}"""
@@ -8583,6 +8654,9 @@ def send_deal_alert(
         amazon_eu_alt=eu_alt,
         cfg=cfg,
     )
+    fb_key = make_feedback_item_key(f"{pid}:{verdict.get('produto', '')}")
+    channel_fb_enabled = bool((cfg or {}).get("feedback_buttons_in_channel", True))
+    fb_rows = build_monitor_feedback_rows(fb_key, detailed=False) if channel_fb_enabled else None
     send_telegram(
         http,
         html_text=html_msg,
@@ -8590,7 +8664,33 @@ def send_deal_alert(
         deal_url=final_url or post.get("url", ""),
         tg_url=post.get("tg_url", ""),
         run_url=run_url,
+        extra_keyboard_rows=fb_rows,
     )
+    if MONITOR_FEEDBACK_STORE is not None:
+        cat_snap = detect_deal_category(f"{verdict.get('produto', '')} {post.get('text', '')[:300]}")
+        MONITOR_FEEDBACK_STORE.register_alert(
+            fb_key,
+            {
+                "channel": ch_name,
+                "brand": ch_name,
+                "category": cat_snap,
+                "title": str(verdict.get("produto") or "Oferta")[:140],
+                "url": str(final_url or post.get("url", "")),
+                "door_price": to_float(verdict.get("preco_promo_eur"), 0.0),
+                "score": int(to_float(verdict.get("desconto_real_pct"), 0.0)),
+                "stage1_model": stage1_model,
+                "stage2_model": format_compact_audit_status(audit_status),
+                "stage2_status": "confirmed",
+                "evidence": {
+                    "post_id": pid,
+                    "promo_eur": to_float(verdict.get("preco_promo_eur"), 0.0),
+                    "market_eur": to_float(verdict.get("preco_mercado_habitual_eur"), 0.0),
+                    "discount_pct": int(to_float(verdict.get("desconto_real_pct"), 0.0)),
+                    "verificacao_modelo_quantidade": str(verdict.get("verificacao_modelo_quantidade") or "")[:200],
+                    "fontes": str(verdict.get("fontes") or "")[:200],
+                },
+            },
+        )
     log.info(
         "[%s] PUBLICADO NO TELEGRAM [%s] (%s | %s): %s (-%s%% / %s EUR)",
         ch_name,
@@ -8955,6 +9055,7 @@ def send_single_source_alert(
     sent_any = False
     for admin_id in admin_ids:
         try:
+            ss_fb_key = make_feedback_item_key(f"ss:{pid}:{verdict.get('produto', '')}")
             send_telegram(
                 http,
                 html_text=html_msg,
@@ -8963,7 +9064,31 @@ def send_single_source_alert(
                 tg_url=post.get("tg_url", ""),
                 run_url=run_url,
                 chat_id=admin_id,
+                extra_keyboard_rows=build_monitor_feedback_rows(ss_fb_key, detailed=True),
             )
+            if MONITOR_FEEDBACK_STORE is not None:
+                cat_ss = detect_deal_category(f"{verdict.get('produto', '')} {post.get('text', '')[:300]}")
+                MONITOR_FEEDBACK_STORE.register_alert(
+                    ss_fb_key,
+                    {
+                        "channel": cand["channel_name"],
+                        "brand": cand["channel_name"],
+                        "category": cat_ss,
+                        "title": str(verdict.get("produto") or "Oferta")[:140],
+                        "url": str(final_url or post.get("url", "")),
+                        "door_price": to_float(verdict.get("preco_promo_eur"), 0.0),
+                        "score": int(to_float(verdict.get("desconto_real_pct"), 0.0)),
+                        "stage1_model": stage1_model,
+                        "stage2_model": format_compact_audit_status(audit_status),
+                        "stage2_status": "single_source_private",
+                        "evidence": {
+                            "post_id": pid,
+                            "promo_eur": to_float(verdict.get("preco_promo_eur"), 0.0),
+                            "market_eur": to_float(verdict.get("preco_mercado_habitual_eur"), 0.0),
+                            "discount_pct": int(to_float(verdict.get("desconto_real_pct"), 0.0)),
+                        },
+                    },
+                )
             sent_any = True
         except Exception as exc:
             log.warning("Falha ao enviar alerta 1 fonte para %s: %s", admin_id, exc)
@@ -9448,6 +9573,13 @@ def format_status_telegram_html(
             f"<b>Fila 2.ª auditoria:</b> {len(state.get('pending_verify') or {})}",
             f"<b>Histórico canais (90d):</b> {len(state.get('channel_price_history') or {})} artigos",
             f"<b>Watchlist:</b> {len(state.get('watchlist') or [])} | <b>Ignorados:</b> {len(state.get('dynamic_excludes') or [])}",
+            *(
+                f"<b>Feedback IA (/feedback):</b> {fb_m['good']}/{fb_m['total']} ({fb_m['precision_pct']:.1f}% precisão)"
+                for fb_m in [
+                    (MONITOR_FEEDBACK_STORE.get_metrics() if MONITOR_FEEDBACK_STORE is not None else {"total": 0})
+                ]
+                if fb_m.get("total", 0) > 0
+            ),
         ]
     )
     return "\n".join(lines)
@@ -9746,6 +9878,7 @@ def handle_private_command(
             "• <code>/status</code> — consumos de pesquisa, modelos e fila\n"
             "• <code>/log [ontem|erros|YYYY-MM-DD]</code> — ficheiro de log diário desde as 00:00\n"
             "• <code>/resumo</code> — últimas 5 ofertas rejeitadas e motivos\n"
+            "• <code>/feedback</code> — precisão da auditoria IA por canal e modelo\n"
             "• <code>/watch termo [preço_máx]</code> — vigiar produto no privado\n"
             "• <code>/watchlist</code> | <code>/unwatch n|termo</code> — gerir watchlist\n"
             "• <code>/ignorar termo</code> | <code>/ignorados</code> | <code>/designorar n|termo</code> — gerir exclusões\n"
@@ -9762,6 +9895,9 @@ def handle_private_command(
         return True
     elif base_cmd == "/resumo":
         reply_txt = format_resumo_telegram_html(state)
+    elif base_cmd == "/feedback":
+        fb_store = MONITOR_FEEDBACK_STORE or FeedbackStore(MONITOR_FEEDBACK_PATH)
+        reply_txt = fb_store.build_telegram_summary_html("Precisão da Auditoria IA — Monitor Ofertas")
     elif base_cmd == "/ignorar":
         term = " ".join(args_text.split()).strip()
         dyn = state.setdefault("dynamic_excludes", [])
@@ -12114,6 +12250,42 @@ def process_manual_messages(
 
     for upd in updates:
         upd_id = int(upd.get("update_id", 0) or 0)
+        cq = upd.get("callback_query")
+        if isinstance(cq, dict):
+            cb_data = str(cq.get("data") or "").strip()
+            cb_id = str(cq.get("id") or "").strip()
+            cb_sender_id = str((cq.get("from") or {}).get("id", "")).strip()
+            if cb_data.startswith("mdfb:"):
+                if cb_sender_id not in allowed_ids:
+                    answer_callback_query_quiet(http, cb_id, "Apenas o administrador pode registar feedback.")
+                else:
+                    cb_parts = cb_data.split(":")
+                    if len(cb_parts) >= 4:
+                        _, verdict_tok, reason_tok, fb_key = cb_parts[0], cb_parts[1], cb_parts[2], cb_parts[3]
+                        fb_store = MONITOR_FEEDBACK_STORE or FeedbackStore(MONITOR_FEEDBACK_PATH)
+                        entry = fb_store.record_feedback(
+                            item_id=fb_key,
+                            verdict=verdict_tok,
+                            reason=reason_tok,
+                            user_id=int(cb_sender_id) if cb_sender_id.isdigit() else None,
+                        )
+                        if MONITOR_FEEDBACK_STORE is None:
+                            fb_store.save()
+                        lbl = FP_REASON_LABELS.get(entry["reason"], entry["reason"])
+                        icon = "✅" if entry["verdict"] == "good" else "❌"
+                        answer_callback_query_quiet(http, cb_id, f"{icon} Feedback registado: {lbl}")
+                        log.info(
+                            "[Feedback] %s (%s) -> verdict=%s reason=%s | modelo=%s",
+                            entry.get("title") or fb_key,
+                            entry.get("brand"),
+                            entry["verdict"],
+                            entry["reason"],
+                            entry.get("stage2_model") or entry.get("stage1_model"),
+                        )
+            if upd_id >= offset:
+                state["tg_update_offset"] = upd_id + 1
+            continue
+
         msg = upd.get("message")
         if not isinstance(msg, dict):
             if upd_id >= offset:
@@ -12676,6 +12848,8 @@ def _run_main(
     run_url: str,
     daily_log_handler: DailyRunLogHandler | None = None,
 ) -> None:
+    global MONITOR_FEEDBACK_STORE
+    MONITOR_FEEDBACK_STORE = FeedbackStore(MONITOR_FEEDBACK_PATH)
     with httpx.Client(follow_redirects=True, headers=HEADERS) as http:
         if TEST_NOTIFY:
             test_html = (
@@ -13406,6 +13580,14 @@ def _run_main(
             raise SystemExit(1) from exc
         finally:
             save_state(state)
+            if MONITOR_FEEDBACK_STORE is not None and (
+                MONITOR_FEEDBACK_STORE.data.get("pending_alerts")
+                or MONITOR_FEEDBACK_STORE.data.get("feedback")
+            ):
+                try:
+                    MONITOR_FEEDBACK_STORE.save()
+                except Exception as fb_save_exc:
+                    log.warning("Falha ao guardar monitor_feedback.json: %s", fb_save_exc)
 
 
 if __name__ == "__main__":
