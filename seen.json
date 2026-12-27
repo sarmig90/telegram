@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290800",
     "bilbiamtengarsada/290801",
     "bilbiamtengarsada/290803",
     "bilbiamtengarsada/290804",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185102",
     "descontosAinanas/185103",
     "descontosAinanas/185104",
-    "chollometro/91188"
+    "chollometro/91188",
+    "descontosAinanas/185105"
   ],
   "alerted_items": {
     "url:chollometro.com/ofertas/sudadera-deportiva-joma-faraon-2131638": {
@@ -3734,6 +3734,10 @@
     "asin:B0788BN22X": {
       "ts": 1798386128,
       "price": 18.08
+    },
+    "asin:B075L9TDYL": {
+      "ts": 1798386948,
+      "price": 64.96
     }
   },
   "evaluated_fingerprints": [
@@ -10304,6 +10308,28 @@
       "ts": 1798386128.2019467,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185104"
+    },
+    {
+      "tokens": [
+        "varinha",
+        "magica",
+        "moulinex",
+        "quickchef",
+        "1000w",
+        "10",
+        "velocidades",
+        "turbo",
+        "tecnologia",
+        "powelix"
+      ],
+      "codes": [
+        "1000w"
+      ],
+      "strong_codes": [],
+      "price": 64.96,
+      "ts": 1798386948.1212761,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185105"
     }
   ],
   "pending_verify": {},
@@ -12144,7 +12170,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 327
+      "2026-12-27": 328
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12199,7 +12225,7 @@
       "2026-12-24": 260,
       "2026-12-25": 249,
       "2026-12-26": 268,
-      "2026-12-27": 200
+      "2026-12-27": 203
     },
     "vinted": {
       "2026-12-13": 6,
@@ -23088,24 +23114,18 @@
         "p": 18.08,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B075L9TDYL": [
+      {
+        "ts": 1798386948,
+        "p": 64.96,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798384341,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185090",
-      "produto": "FAOKZE Caneca para cereais 2 em 1 (430ml + 300ml)",
-      "promo": 10.74,
-      "market": 16.25,
-      "disc": 34,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um preço promocional de 10,74€ face aos 16,25€ anteriores, mas a ausência de retalhistas independentes na evidência impede a confirmação fiá…",
-      "url": "https://www.amazon.es/dp/B0CFL5D6BH"
-    },
     {
       "ts": 1798384351,
       "channel": "Dezcontos.pt",
@@ -23287,6 +23307,19 @@
       "stage": "2.ª auditoria",
       "reason": "[Bloqueado Python (2.ª auditoria): mediana real 26.52 EUR -> -32%]",
       "url": "https://www.amazon.es/dp/B0788BN22X"
+    },
+    {
+      "ts": 1798386951,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185105",
+      "produto": "Moulinex Quickchef 1000W com 4 acessórios (DD655A10 / DD671810 / DD65H810)",
+      "promo": 64.96,
+      "market": 42.99,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 64,96€ é superior aos preços praticados por retalhistas nacionais como a Auchan e o KuantoKusta, não constituindo um verdadeiro desconto…",
+      "url": "https://www.amazon.es/dp/B075L9TDYL"
     }
   ],
   "stage1_usage": {
@@ -23476,7 +23509,8 @@
       1798386067.6986973,
       1798386097.549529,
       1798386109.1960652,
-      1798386128.2019033
+      1798386128.2019033,
+      1798386948.1212387
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23634,8 +23668,8 @@
         "super_published": 6
       },
       "2026-12-27": {
-        "seen": 122,
-        "evaluated": 85,
+        "seen": 123,
+        "evaluated": 86,
         "published": 9,
         "super_published": 4
       }
@@ -24012,12 +24046,12 @@
       "e2_rejected": 41,
       "e2_batches": 49,
       "e2_batches_vision": 14,
-      "rej_low_disc": 62,
+      "rej_low_disc": 63,
       "rej_no_sources": 87,
       "rej_low_qual": 2,
       "rej_dup": 44,
       "rej_local": 16,
-      "amz_eu_checked": 25,
+      "amz_eu_checked": 26,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
           "err": 28
