@@ -430,3 +430,57 @@
 2026-12-27 14:35:50 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
 2026-12-27 14:35:51 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
 2026-12-27 14:35:52 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 12 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
+2026-12-27 14:47:24 [INFO] ========== RUN 2026-12-27 14:47:24 (WET) ==========
+2026-12-27 14:47:24 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-27 14:47:24 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-27 14:47:25 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:47:25 [INFO]   [Detalhe #11331911689] fotos: 1/1 selecionadas | descrição: 8 chars
+2026-12-27 14:47:25 [INFO]   [SKIP pré-IA] #11331911689 (Sweat Lacoste color-block blanc, be): cobertura fotográfica insuficiente (1 fotos)
+2026-12-27 14:47:26 [INFO]   [Detalhe #11331886744] fotos: 2/2 selecionadas | descrição: 8 chars
+2026-12-27 14:47:26 [INFO]   [SKIP pré-IA] #11331886744 (Chemise Lacoste): cobertura fotográfica insuficiente (2 fotos)
+2026-12-27 14:47:26 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-27 14:47:27 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:47:27 [INFO]   [Detalhe #11331988872] fotos: 4/4 selecionadas | descrição: 113 chars
+2026-12-27 14:47:28 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-27 14:47:31 [INFO]   [IA gemini+visão · 4/4 fotos] #11331988872 'Camisa hombre Massimo Dutti' (12.00 € | -69%) -> approved=False score=4 [P:50 C:70 O:50 cm] [GATE: sem fotografia completa das costas da peça; padrão proibido/datado; peito fora do intervalo (50 cm; alvo 53–58 cm)] | Peça rejeitada devido a medidas de peito incompatíveis com o perfil (50 cm < 53 cm) e padrão quadriculado/janela miúdo classificado na lista de padrões proibidos. Material confirmado e fotos completas presentes, mas as restrições físicas e estéticas impedem a aprovação.
+2026-12-27 14:47:31 [INFO]   [Detalhe #11330610323] fotos: 5/5 selecionadas | descrição: 4 chars
+2026-12-27 14:47:39 [INFO]   [IA gemini+visão · 5/5 fotos] #11330610323 'Chemise Noir Massimo Dutti Taille L 40 T' (15.00 € | -64%) -> approved=False score=3 [GATE: sem fotografia completa das costas da peça; defeito visível, desgaste ou desbotamento] | Peça rejeitada de imediato devido a desgaste evidente e desbotamento severo no colarinho e costuras do algodão preto, além de faltar a fotografia obrigatória das costas.
+2026-12-27 14:47:39 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-27 14:47:40 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:47:40 [INFO]   [Detalhe #11121841355] fotos: 6/6 selecionadas | descrição: 119 chars
+2026-12-27 14:47:40 [INFO]   [SKIP pós-detalhe] #11121841355 (Casaca Mike Davis): pré-filtro ruído (\bvintage\b)
+2026-12-27 14:47:41 [INFO]   [Detalhe #11141531725] fotos: 3/3 selecionadas | descrição: 26 chars
+2026-12-27 14:47:46 [INFO]   [IA gemini+visão · 3/3 fotos] #11141531725 'Camisa mike Davis slim fit' (15.00 € | -64%) -> approved=False score=3 [GATE: sem fotografia completa das costas da peça; etiqueta interior de composição ausente ou ilegível; etiqueta de tamanho não visível nas fotos; defeito visível, desgaste ou desbotamento; tamanho na etiqueta incompatível com L masculino] | Peça rejeitada por falta de etiqueta de composição legível, ausência de foto das costas e falta de tamanho explícito na etiqueta (apresenta apenas Slim Fit sem numeração ou letra de tamanho visível). O preço de ~19.95 € está excessivamente alto para uma peça incompleta de dados e sem confirmação de material.
+2026-12-27 14:47:47 [INFO]   [Detalhe #11020840993] fotos: 4/4 selecionadas | descrição: 126 chars
+2026-12-27 14:47:53 [INFO]   [IA gemini+visão · 4/4 fotos] #11020840993 'Camisa de homem Mike Davis' (15.00 € | -64%) -> approved=False score=4 [GATE: padrão proibido/datado] | Camisa Mike Davis em 100% algodão confirmada por etiqueta interior com tamanho L visível e bom aspeto geral. Rejeitada de imediato por apresentar padrão proibido (micro-xadrez/gengibre/padrão texturado de escritório).
+2026-12-27 14:47:53 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-27 14:47:54 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:47:54 [INFO]   [Detalhe #11331854897] fotos: 10/10 selecionadas | descrição: 907 chars
+2026-12-27 14:47:54 [INFO]   [SKIP pós-detalhe] #11331854897 (Pull Chaps Ralph Lauren Marine Col ): pré-filtro ruído (\bvintage\b)
+2026-12-27 14:47:55 [INFO]   [Detalhe #11332008134] fotos: 10/12 selecionadas (5 primeiras + 5 últimas/etiquetas/fita métrica) | descrição: 83 chars
+2026-12-27 14:48:03 [INFO]   [IA gemini+visão · 10/12 fotos] #11332008134 'Felpa Ralph Lauren taglia L' (14.00 € | -70%) -> approved=False score=3 [P:56 cm] [GATE: sem fotografia completa das costas da peça; etiqueta interior de composição ausente ou ilegível; defeito visível, desgaste ou desbotamento; coleção antiga/vintage] | Peça rejeitada por falta de etiqueta de composição legível (apenas etiqueta de morada/cuidados visível), ausência de foto completa das costas e vestígios de desgaste/desbotamento nas zonas impressas e punhos. O preço à porta de 18,90 € não compensa a incerteza do material.
+2026-12-27 14:48:04 [INFO]   [Detalhe #11332004741] fotos: 5/5 selecionadas | descrição: 53 chars
+2026-12-27 14:48:10 [INFO]   [IA gemini+visão · 5/5 fotos] #11332004741 'Polo Ralph Lauren sport' (14.00 € | -70%) -> approved=False score=1 [GATE: defeito visível, desgaste ou desbotamento; polo (lista negra)] | Peça rejeitada por pertencer à lista negra absoluta (polos) e apresentar desgaste visível com borboto acumulado no colarinho e ombros, apesar de 100% algodão confirmado.
+2026-12-27 14:48:10 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-27 14:48:11 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:48:11 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-27 14:48:12 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:48:12 [INFO]   [Detalhe #11332032302] fotos: 6/6 selecionadas | descrição: 85 chars
+2026-12-27 14:48:19 [INFO]   [IA gemini+visão · 6/6 fotos] #11332032302 'Chemise Tommy Hilfiger | Taille L' (15.00 € | -62%) -> approved=False score=3 [GATE: sem fotografia completa das costas da peça; etiqueta interior de composição ausente ou ilegível; defeito visível, desgaste ou desbotamento; padrão proibido/datado] | Peça rejeitada por falta de fotografia das costas, ausência de etiqueta interior de composição legível e presença de padrão proibido (xadrez miúdo / micro-padrão geométrico).
+2026-12-27 14:48:20 [INFO]   [Detalhe #11332014503] fotos: 8/8 selecionadas | descrição: 360 chars
+2026-12-27 14:48:27 [INFO]   [IA gemini+visão · 8/8 fotos] #11332014503 'Pull Tommy Hilfiger ras-de-cou moucheté ' (15.00 € | -62%) -> approved=False score=4 [P:54 C:70 cm] [GATE: etiqueta interior de composição ausente ou ilegível] | Peça rejeitada por ausência de etiqueta interior de composição legível (mostra apenas código de barras comercial), violando a regra de honestidade visual.
+2026-12-27 14:48:27 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-27 14:48:28 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:48:28 [INFO]   [Detalhe #11332057068] fotos: 1/1 selecionadas | descrição: 146 chars
+2026-12-27 14:48:28 [INFO]   [SKIP pré-IA] #11332057068 (Lot tenue noire L : chemisette Uniq): cobertura fotográfica insuficiente (1 fotos)
+2026-12-27 14:48:29 [INFO]   [Detalhe #11331863714] fotos: 3/3 selecionadas | descrição: 31 chars
+2026-12-27 14:48:34 [INFO]   [IA gemini+visão · 3/3 fotos] #11331863714 'Doudoune sans manches Uniqlo' (13.00 € | -60%) -> approved=False score=3 [GATE: sem fotografia completa das costas da peça; etiqueta interior de composição ausente ou ilegível] | Rejeitado por ausência obrigatória da etiqueta interior de composição e falta de fotografias das costas, impedindo a verificação de defeitos e materiais.
+2026-12-27 14:48:35 [INFO]   [Detalhe #11332078475] fotos: 4/4 selecionadas | descrição: 100 chars
+2026-12-27 14:48:35 [INFO]   [SKIP pós-detalhe] #11332078475 (Pull cachemire Uniqlo): blacklist global (col v)
+2026-12-27 14:48:35 [INFO]   [Detalhe #11331204183] fotos: 4/4 selecionadas | descrição: 13 chars
+2026-12-27 14:48:42 [INFO]   [IA gemini+visão · 4/4 fotos] #11331204183 'pantalon velours uniqlo' (15.00 € | -56%) -> approved=False score=3 [GATE: defeito visível, desgaste ou desbotamento; tamanho na etiqueta incompatível com L masculino; equivalência de cintura de calças fora de W34–W36 (W33); cintura de calças fora de W34–W36 (W33)] | Rejeitado por tamanho desadequado (W33 na etiqueta interior, abaixo do intervalo W34-W36), presença de desbotamento visível nas pernas e falta de medidas físicas nas fotos.
+2026-12-27 14:48:42 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-27 14:48:43 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:48:43 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-27 14:48:44 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 14:48:44 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 10 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
