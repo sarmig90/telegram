@@ -5707,3 +5707,25 @@
 22:57:19 | INFO | [Descontos AINANAS] Sem novas publicações.
 22:57:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:57:19 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-27 23:01:15 WET (#52184984822) =====
+23:01:15 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:01:15 | INFO | [Dezcontos.pt] Ignorado (filtro local): bilbiamtengarsada/291803
+23:01:15 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:01:15 | INFO | [PortugalGeek] Sem novas publicações.
+23:01:15 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:01:16 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185181 (ASIN=B0B1MZ2P44, modelo=gemini-3.1-flash-lite)...
+23:01:19 | INFO | Pesquisa web [tinysearch] 'Sapatilhas Reebok Glide para mulher preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [551 hoje, 11649 mês]
+23:01:21 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (36.58 EUR vs mediana 65.0 EUR, -44%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:01:21 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:01:21 | INFO | [Chollometro] Sem novas publicações.
+23:01:24 | INFO | Pesquisa reviews [tinysearch] 'Sapatilhas Reebok Glide para mulher review pros cons problemas' -> 9 resultado(s) [552 hoje, 11650 mês]
+23:01:24 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+23:01:24 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:01:24 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:01:24 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:01:24 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+23:01:24 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+23:01:24 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+23:01:24 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+23:01:25 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Reebok Glide, mulher, 1 unidade — Preço habitual médio de 41,32 € baseado em dois retalhistas independentes; desconto real de 11 % (4,74 €) não justifica a classificação como imperdível. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
