@@ -4686,3 +4686,38 @@
 20:18:03 | WARNING | Quota diária (TPD) esgotada em Groq (qwen/qwen3.8-27b) — failover imediato. Detalhe API: Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197216, Requested 3124. Please try again in 2m26.88s. Need more tokens? U…
 20:18:03 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 20:18:04 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): L'Oréal Paris Men Expert Power Age Sérum facial antienvelhecimento, 30 ml — Com base nos preços de 11,89 € e 5,25 € a mediana é 8,57 €; o desconto real é cerca de 10 %, inferior ao limiar de 35 % exigido.
+
+===== RUN 2026-12-27 20:20:48 WET (#52166023637) =====
+20:20:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:20:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291732 (ASIN=B0D7HBHN59, modelo=gemini-3.1-flash-lite)...
+20:20:52 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger Essential Effortless 2.5 Cinto castanho para mulher preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [421 hoje, 11519 mês]
+20:20:55 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (22.16 EUR vs mediana 33.98 EUR, -35%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:20:55 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/291732): bilbiamtengarsada/291733
+20:20:55 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291734 (ASIN=B0C28P3QNS, modelo=gemini-3.1-flash-lite)...
+20:21:01 | INFO | Pesquisa web [tinysearch] 'Old Spice Captain Conjunto com 2 desodorizantes em stick de preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [422 hoje, 11520 mês]
+20:21:08 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Old Spice Captain, conjunto com 2 desodorizantes stick (50ml cada) e 2 géis de banho (400ml cada) — O preço de 9,65€ é competitivo face à média de mercado de 12,44€ para a mesma quantidade, representando uma poupança real de 22%. [Bloqueado Python: mediana real 12.44 EUR -> -22%]
+20:21:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291735 (ASIN=-, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:21:15 | INFO | Pesquisa web [tinysearch] 'BILLABONG Dimension Carteira de homem preta preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [423 hoje, 11521 mês]
+20:21:22 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.23 EUR vs mediana 29.95 EUR, -49%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:21:23 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/291644): bilbiamtengarsada/291736
+20:21:23 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291737 (ASIN=B091699BSF, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:21:25 | INFO | Pesquisa web [tinysearch] 'Puma Teamrise Jersey T-shirt desportiva para homem preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [424 hoje, 11522 mês]
+20:21:32 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Puma Teamrise Jersey (T-shirt desportiva para homem) — O preço de 8,68€ é competitivo face à média de mercado de 10,35€, mas o desconto real é de apenas 16%, não atingindo o limiar de 20% para ser considerado imperdível. [Bloqueado Python: mediana real 10.35 EUR -> -16%]
+20:21:33 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:21:33 | INFO | [PortugalGeek] Sem novas publicações.
+20:21:33 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:21:33 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:21:33 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:21:33 | INFO | [Chollometro] Sem novas publicações.
+20:21:36 | INFO | Pesquisa reviews [tinysearch] 'Cinto Tommy Hilfiger Essential Effortless 2.5 (Ref: AW0AW16836 review pros cons problemas' -> 10 resultado(s) [425 hoje, 11523 mês]
+20:21:38 | INFO | Pesquisa reviews [tinysearch] 'Carteira Billabong Dimension (Ref: EBYAA00121-BCC/BLK review pros cons problemas' -> 10 resultado(s) [426 hoje, 11524 mês]
+20:21:38 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:21:38 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:21:38 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:21:38 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:21:38 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (2 imagem(ns))...
+20:21:39 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+20:21:39 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+20:21:39 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+20:21:41 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Tommy Hilfiger Essential Effortless 2.5 Cinto castanho, 1 unidade — Preço habitual ~34 €, promo 22,16 € → poupança ~35 % mas qualidade duvidosa e críticas de material não‑couro. [Bloqueado Python: relação qualidade/preço baixa — Marca de moda; qualidade do cinto questionável – alguns utilizadores relatam material plástico em vez de couro.]
+20:21:46 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (14/95 hoje)): Billabong Dimension Carteira de homem, 1 unidade (-49% / 14.72 EUR)
