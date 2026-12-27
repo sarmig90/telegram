@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184127",
     "descontosAinanas/184128",
     "descontosAinanas/184129",
     "descontosAinanas/184130",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185068",
     "chollometro/91181",
     "descontosAinanas/185069",
-    "descontosAinanas/185070"
+    "descontosAinanas/185070",
+    "chollometro/91182"
   ],
   "alerted_items": {
     "asin:B0DCLGDLN2": {
@@ -3504,6 +3504,10 @@
     "asin:B0CHFP6T6D": {
       "ts": 1798376143,
       "price": 28.36
+    },
+    "url:chollometro.com/ofertas/juguete-excavadora-teledirigido-rotacion-de-680-11-canales-rc-recargable-sonido-y-luz-24-ghz-2132218": {
+      "ts": 1798377961,
+      "price": 22.99
     }
   },
   "evaluated_fingerprints": [
@@ -9177,6 +9181,20 @@
       "ts": 1798376143.4170961,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185070"
+    },
+    {
+      "tokens": [
+        "juguete",
+        "excavadora",
+        "teledirigida",
+        "recargable"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 22.99,
+      "ts": 1798377961.1200666,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91182"
     }
   ],
   "pending_verify": {},
@@ -10741,7 +10759,7 @@
       "2026-12-24": 523,
       "2026-12-25": 436,
       "2026-12-26": 508,
-      "2026-12-27": 227
+      "2026-12-27": 229
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10779,7 +10797,7 @@
       "2026-12-24": 55,
       "2026-12-25": 72,
       "2026-12-26": 74,
-      "2026-12-27": 40
+      "2026-12-27": 41
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -21690,24 +21708,18 @@
         "p": 28.36,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "url:chollometro.com/ofertas/juguete-excavadora-teledirigido-rotacion-de-680-11-canales-rc-recargable-sonido-y-luz-24-ghz-2132218": [
+      {
+        "ts": 1798377961,
+        "p": 22.99,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798371678,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185051",
-      "produto": "Educa Puzzle O Maravilhoso Mundo da Disney 100 peças (Madeira)",
-      "promo": 7.11,
-      "market": 13.99,
-      "disc": 49,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O puzzle é vendido a 13,99 € na Centroxogo, pelo que o preço promocional de 7,11 € na Amazon.es representa um desconto real de cerca de 49%. [Bloqueado Python:…",
-      "url": "https://www.amazon.es/dp/B001AMKVRO"
-    },
     {
       "ts": 1798372010,
       "channel": "Descontos AINANAS",
@@ -21889,6 +21901,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 28,36€ fica abaixo da média de mercado na Loja Oficial (34,99€), mas o desconto real face a esse valor é de apenas 19%, ficando aquém do…",
       "url": "https://www.amazon.es/dp/B0CHFP6T6D"
+    },
+    {
+      "ts": 1798377961,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91182",
+      "produto": "Yigong Excavadora RC Teledirigida 11 Canales Rotación 680° 1 Unidade",
+      "promo": 22.99,
+      "market": 43.5,
+      "disc": 47,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 22.99€ fica consideravelmente abaixo da média habitual de mercado situada em cerca de 43.50€, traduzindo-se num desconto real de 47% val…",
+      "url": "https://www.chollometro.com/ofertas/juguete-excavadora-teledirigido-rotacion-de-680-11-canales-rc-recargable-sonido-y-luz-24-ghz-2132218?utm_source=telegram&utm_medium=social&utm_content=chollometro"
     }
   ],
   "stage1_usage": {
@@ -22023,7 +22048,8 @@
       1798375575.9116871,
       1798375603.481024,
       1798375858.7403831,
-      1798376143.4170587
+      1798376143.4170587,
+      1798377961.1200285
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22031,7 +22057,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798375849,
+      "ts": 1798377948,
       "reason": "erro 432"
     }
   },
@@ -22250,8 +22276,8 @@
         "super_published": 2
       },
       "2026-12-27": {
-        "seen": 12,
-        "evaluated": 1
+        "seen": 13,
+        "evaluated": 2
       }
     },
     "portugalgeek": {
@@ -22558,7 +22584,7 @@
       "e2_batches": 34,
       "e2_batches_vision": 14,
       "rej_low_disc": 46,
-      "rej_no_sources": 60,
+      "rej_no_sources": 61,
       "rej_low_qual": 2,
       "rej_dup": 34,
       "rej_local": 13,
