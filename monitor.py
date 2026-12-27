@@ -218,7 +218,7 @@ INFO_NOTICE_LINE_RE = re.compile(
     re.IGNORECASE,
 )
 BOT_ALERT_PREFIX_RE = re.compile(
-    r"^\s*(?:🔥|✅|❌|⚠️?|🎯)?\s*(?:IMPERD[ÍI]VEL|COMPENSA|NÃO\s+COMPENSA|NAO\s+COMPENSA|SEM\s+EVID[ÊE]NCIA\s+SUFICIENTE|WATCHLIST(?:\s*\([^)]*\))?)\s*[—–\-:]\s*",
+    r"^\s*(?:🔥|✅|❌|⚠️?|🎯)?\s*(?:IMPERD[ÍI]VEL|COMPENSA|NÃO\s+COMPENSA|NAO\s+COMPENSA|SEM\s+EVID[ÊE]NCIA\s+SUFICIENTE|1\s+FONTE(?:\s*\([^)]*\))?|WATCHLIST(?:\s*\([^)]*\))?)\s*[—–\-:]\s*",
     re.IGNORECASE,
 )
 BOT_META_LINE_RE = re.compile(
@@ -1462,6 +1462,8 @@ DAILY_METRIC_KEYS = (
     "amz_eu_checked",
     "amz_eu_cheaper",
     "amz_eu_rescued",
+    "ss_private_sent",
+    "manual_published",
 )
 MODEL_ERROR_BUCKETS = ("429", "5xx", "404", "to", "json", "err")
 MODEL_ERROR_LABELS = {
@@ -6818,6 +6820,91 @@ def reconcile_audited_verdict(audited: dict, cand: dict, cfg: dict) -> bool:
     return True
 
 
+SINGLE_SOURCE_DISQUALIFY_RE = re.compile(
+    r"\b(?:"
+    r"marca\s+(?:gen[ée]rica|pr[óo]pria|desconhecida)|dropshipping|"
+    r"modelo\s+diferente|vers[ãa]o\s+(?:diferente|superior|inferior)|produto\s+diferente|"
+    r"pvpr\s+inflacionad|cup[ãa]o\s+falso|recondicionad|segunda\s+m[ãa]o|esgotad[oa]|"
+    r"rela[çc][ãa]o\s+qualidade/pre[çc]o\s+baixa"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def qualifies_single_source_private(
+    verdict: dict | None,
+    cfg: dict | None,
+    is_amazon_deal: bool = False,
+    evidence_has_amazon_history: bool = False,
+    strong_signal: bool = False,
+    stage1_verdict: dict | None = None,
+    s2_used_vision: bool = False,
+) -> bool:
+    """Verifica se uma oferta rejeitada apenas por ter 1 fonte externa cumpre os critérios para revisão privada."""
+    if not isinstance(verdict, dict) or not isinstance(cfg, dict):
+        return False
+    if not cfg.get("single_source_private_enabled", False):
+        return False
+    if strong_signal:
+        return False
+    if normalize_quality_rating(verdict.get("valor_compra")) == "baixo":
+        return False
+
+    just_text = str(verdict.get("justificacao") or "").strip()
+    if just_text and SINGLE_SOURCE_DISQUALIFY_RE.search(just_text):
+        return False
+
+    promo = to_float(verdict.get("preco_promo_eur"), 0.0)
+    max_price = to_float(cfg.get("max_price_eur", 1500), 1500.0)
+    if promo <= 0 or promo > max_price:
+        return False
+
+    by_store = _extract_verified_external_market_prices(
+        verdict,
+        is_amazon_deal=is_amazon_deal,
+        evidence_has_amazon_history=evidence_has_amazon_history,
+    )
+    if len(by_store) != 1:
+        return False
+
+    store_market = round(next(iter(by_store.values())), 2)
+    s2_has_m90_key = "media_90d_eur" in verdict and verdict.get("media_90d_eur") is not None
+    v_m90 = _extract_valid_media_90d(verdict.get("media_90d_eur"), promo)
+    s1_m90 = _extract_valid_media_90d((stage1_verdict or {}).get("media_90d_eur"), promo)
+    if v_m90 > 0:
+        media_90d = v_m90
+    elif s2_used_vision and s2_has_m90_key:
+        media_90d = 0.0
+    else:
+        media_90d = s1_m90
+
+    effective_market = store_market
+    if cfg.get("media_90d_cap_enabled", True) and media_90d > 0 and media_90d < store_market:
+        effective_market = media_90d
+        verdict["media_90d_eur"] = media_90d
+        verdict["media_90d_cap_applied"] = True
+    else:
+        verdict.pop("media_90d_cap_applied", None)
+
+    if effective_market <= promo:
+        return False
+
+    savings = round(effective_market - promo, 2)
+    real_disc_pct = round((savings / effective_market) * 100)
+    min_ss_disc = to_float(cfg.get("single_source_private_min_discount_pct", 45), 45.0)
+    if real_disc_pct < min_ss_disc:
+        return False
+
+    verdict["preco_mercado_habitual_eur"] = effective_market
+    verdict["poupanca_eur"] = savings
+    verdict["desconto_real_pct"] = real_disc_pct
+    verdict["mediana_fontes"] = [f"{k}: {v:.2f} EUR" for k, v in by_store.items()]
+    if not str(verdict.get("fontes") or "").strip():
+        verdict["fontes"] = "; ".join(verdict["mediana_fontes"])
+    verdict["single_source_private"] = True
+    return True
+
+
 def apply_median_gate(
     verdict: dict,
     cfg: dict,
@@ -6826,11 +6913,22 @@ def apply_median_gate(
     is_amazon_deal: bool = False,
     evidence_has_amazon_history: bool = False,
     watchlist_match: dict | None = None,
+    allow_single_source_private: bool = False,
 ) -> bool:
     wl_target_max = to_float((watchlist_match or {}).get("max_price"), 0.0)
     if str(verdict.get("confianca", "")).lower() != "alta":
         if watchlist_match and wl_target_max > 0 and should_notify_watchlist(verdict, watchlist_match, cfg):
             verdict["watchlist_only"] = True
+            return True
+        if allow_single_source_private and qualifies_single_source_private(
+            verdict,
+            cfg,
+            is_amazon_deal=is_amazon_deal,
+            evidence_has_amazon_history=evidence_has_amazon_history,
+            strong_signal=strong_signal,
+        ):
+            verdict["imperdivel"] = False
+            verdict["confianca"] = "baixa"
             return True
         return False
 
@@ -6877,6 +6975,16 @@ def apply_median_gate(
         if watchlist_match and wl_target_max > 0 and should_notify_watchlist(verdict, watchlist_match, cfg):
             verdict["imperdivel"] = False
             verdict["watchlist_only"] = True
+            return True
+        if allow_single_source_private and qualifies_single_source_private(
+            verdict,
+            cfg,
+            is_amazon_deal=is_amazon_deal,
+            evidence_has_amazon_history=evidence_has_amazon_history,
+            strong_signal=strong_signal,
+        ):
+            verdict["imperdivel"] = False
+            verdict["confianca"] = "baixa"
             return True
         verdict["imperdivel"] = False
         verdict["confianca"] = "baixa"
@@ -7440,6 +7548,8 @@ def get_verifier_pools(cfg: dict) -> tuple[list[str], list[str], list[str]]:
 
 def is_priority_candidate(cand: dict, cfg: dict) -> bool:
     s1 = cand.get("stage1_verdict", {})
+    if s1.get("single_source_private"):
+        return False
     min_prio_disc = to_float(cfg.get("hydrogen_min_discount_pct", 45), 45.0)
     disc = to_float(s1.get("desconto_real_pct"), 0.0)
     sources_count = len(s1.get("mediana_fontes") or [])
@@ -8279,10 +8389,15 @@ def format_deal_telegram_html(
     channel_history_summary: str = "",
     amazon_eu_alt: dict | None = None,
     cfg: dict | None = None,
+    force_super: bool | None = None,
 ) -> str:
     esc = html.escape
     max_units = 1015 if has_photo else 3900
-    super_deal = is_super_deal(verdict, cfg=cfg, search_meta=search_meta)
+    super_deal = (
+        bool(force_super)
+        if force_super is not None
+        else is_super_deal(verdict, cfg=cfg, search_meta=search_meta)
+    )
     badge_plain = "🔥 IMPERDÍVEL" if super_deal else "✅ COMPENSA"
     badge_html = "🔥 <b>IMPERDÍVEL</b>" if super_deal else "✅ <b>COMPENSA</b>"
 
@@ -8676,6 +8791,465 @@ def send_watchlist_alert(
     )
 
 
+def format_single_source_telegram_html(
+    ch_name: str,
+    verdict: dict,
+    has_photo: bool,
+    stage1_model: str = "",
+    audit_status: str = "",
+    search_meta: dict | None = None,
+    tg_url: str = "",
+    channel_history_summary: str = "",
+) -> str:
+    esc = html.escape
+    max_units = 1015 if has_photo else 3900
+    produto = truncate_smart_utf16(
+        str(verdict.get("produto") or "Oferta").strip(),
+        140 if has_photo else 240,
+    )
+    promo = to_float(verdict.get("preco_promo_eur"), 0.0)
+    mkt = to_float(verdict.get("preco_mercado_habitual_eur"), 0.0)
+    cond = truncate_smart_utf16(
+        str(verdict.get("condicoes") or "Nenhuma").strip(),
+        100 if has_photo else 220,
+    )
+    fontes = truncate_smart_utf16(
+        str(verdict.get("fontes") or "").strip(),
+        200 if has_photo else 300,
+    )
+    qualidade = truncate_smart_utf16(
+        format_quality_value_text(verdict),
+        160 if has_photo else 220,
+    )
+    raw_just = re.sub(r"\s*\[Bloqueado Python[^\]]*\]", "", str(verdict.get("justificacao") or ""), flags=re.IGNORECASE).strip()
+    just = truncate_smart_utf16(raw_just, 380 if has_photo else 550)
+
+    if promo > 0 and mkt > promo:
+        poup = round(mkt - promo, 2)
+        disc = round((poup / mkt) * 100)
+        price_plain = f"Promo: {promo:.2f} € | Habitual: {mkt:.2f} € (-{disc}% / poupas {poup:.2f} €)"
+        price_html = (
+            f"<b>Promo:</b> {promo:.2f} € | <b>Habitual:</b> {mkt:.2f} € "
+            f"(<b>-{disc}%</b> / poupas {poup:.2f} €)"
+        )
+    elif promo > 0:
+        price_plain = f"Promo: {promo:.2f} € | Habitual: indisponível"
+        price_html = f"<b>Promo:</b> {promo:.2f} € | <b>Habitual:</b> indisponível"
+    else:
+        price_plain = "Preço: consultar oferta"
+        price_html = "<b>Preço:</b> consultar oferta"
+
+    sources_used = format_search_sources_label(search_meta, compact=has_photo)
+    store_links = get_store_links(search_meta, max_links=3, verdict=verdict)
+    ch_hist = truncate_smart_utf16(str(channel_history_summary or "").strip(), 100 if has_photo else 180)
+    s1_label = (stage1_model or "-").strip()
+    if has_photo:
+        audit_label = truncate_utf16(format_compact_audit_status(audit_status), 70)
+        footer_core = f"Pesquisa: {sources_used} | E1: {s1_label} | Aud: {audit_label}"
+    else:
+        audit_label = truncate_utf16((audit_status or "-").strip(), 110)
+        footer_core = f"Pesquisa: {sources_used} | Etapa 1: {s1_label} | Auditoria: {audit_label}"
+    hint_plain = "Responde /publicar para enviar para o canal."
+    hint_html = "<i>Responde</i> <code>/publicar</code> <i>para enviar para o canal.</i>"
+
+    norm_tg_url = normalize_http_url(tg_url)
+    show_tg_link_line = (not has_photo) and _valid_http_url(norm_tg_url)
+    tg_link_text = norm_tg_url.removeprefix("https://").removeprefix("http://") if show_tg_link_line else ""
+
+    def _build_plain(p: str, c: str, f: str, links: list[dict], h: str, q: str, j: str) -> str:
+        pl = [
+            f"⚠️ 1 FONTE (revisão privada) — {p}",
+            price_plain,
+            f"Origem: {ch_name} | Confiança: baixa (1 fonte) | Condições: {c}",
+        ]
+        if f:
+            pl.append(f"Referências: {f}")
+        if links:
+            pl.append(f"Lojas pesquisadas: {' · '.join(item['label'] for item in links)}")
+        if h:
+            pl.append(f"Histórico canais: {h}")
+        if q:
+            pl.append(f"Qualidade/preço: {q}")
+        if j:
+            pl.extend(["", j])
+        if show_tg_link_line:
+            pl.extend(["", f"Publicação original: {tg_link_text}"])
+        pl.extend(["", footer_core, hint_plain])
+        return "\n".join(pl)
+
+    def _overflow() -> int:
+        return utf16_len(_build_plain(produto, cond, fontes, store_links, ch_hist, qualidade, just)) - max_units
+
+    if _overflow() > 0 and just:
+        just = truncate_smart_utf16(just, max(100, utf16_len(just) - _overflow()))
+    if _overflow() > 0 and qualidade:
+        qualidade = truncate_smart_utf16(qualidade, max(50, utf16_len(qualidade) - _overflow()))
+    if _overflow() > 0 and fontes:
+        fontes = truncate_smart_utf16(fontes, max(50, utf16_len(fontes) - _overflow()))
+    if _overflow() > 0 and ch_hist:
+        ch_hist = ""
+    while store_links and _overflow() > 0:
+        store_links.pop()
+    if _overflow() > 0 and just:
+        just = truncate_smart_utf16(just, max(0, utf16_len(just) - _overflow()))
+
+    lines = [
+        f"⚠️ <b>1 FONTE (revisão privada)</b> — <b>{esc(produto)}</b>",
+        price_html,
+        f"<b>Origem:</b> {esc(ch_name)} | <b>Confiança:</b> baixa (1 fonte) | <b>Condições:</b> {esc(cond)}",
+    ]
+    if fontes:
+        lines.append(f"<b>Referências:</b> {esc(fontes)}")
+    if store_links:
+        links_html = " · ".join(
+            f'<a href="{esc(item["url"], quote=True)}">{esc(item["label"])}</a>'
+            for item in store_links
+        )
+        lines.append(f"<b>Lojas pesquisadas:</b> {links_html}")
+    if ch_hist:
+        lines.append(f"<b>Histórico canais:</b> {esc(ch_hist)}")
+    if qualidade:
+        lines.append(f"<b>Qualidade/preço:</b> {esc(qualidade)}")
+    if just:
+        lines.extend(["", esc(just)])
+    if show_tg_link_line:
+        lines.extend(
+            ["", f'<b>Publicação original:</b> <a href="{esc(norm_tg_url, quote=True)}">{esc(tg_link_text)}</a>']
+        )
+    lines.extend(["", f"<i>{esc(footer_core)}</i>", hint_html])
+    return "\n".join(lines)
+
+
+def send_single_source_alert(
+    http: httpx.Client,
+    cand: dict,
+    verdict: dict,
+    audit_status: str,
+    stage1_model: str,
+    run_url: str,
+    image_cache: dict[str, bytes],
+    cfg: dict,
+) -> bool:
+    admin_ids = sorted(get_allowed_admin_ids(cfg))
+    if not admin_ids:
+        return False
+    post = cand["post"]
+    pid = post["id"]
+    final_url = cand.get("final_url") or post.get("url", "")
+    image_bytes = image_cache.get(pid)
+    if image_bytes is None and post.get("image_url"):
+        image_bytes = fetch_image_bytes(http, post.get("image_url"))
+
+    s_meta = cand.get("search_meta") or {}
+    verify_store_links_before_send(http, s_meta, verdict=verdict, max_links=3)
+    html_msg = format_single_source_telegram_html(
+        ch_name=cand["channel_name"],
+        verdict=verdict,
+        has_photo=bool(image_bytes),
+        stage1_model=stage1_model,
+        audit_status=audit_status,
+        search_meta=s_meta,
+        tg_url=post.get("tg_url", ""),
+        channel_history_summary=str(cand.get("channel_history_summary") or ""),
+    )
+    sent_any = False
+    for admin_id in admin_ids:
+        try:
+            send_telegram(
+                http,
+                html_text=html_msg,
+                image_bytes=image_bytes,
+                deal_url=final_url,
+                tg_url=post.get("tg_url", ""),
+                run_url=run_url,
+                chat_id=admin_id,
+            )
+            sent_any = True
+        except Exception as exc:
+            log.warning("Falha ao enviar alerta 1 fonte para %s: %s", admin_id, exc)
+    if sent_any:
+        log.info(
+            "[%s] ALERTA 1 FONTE enviado no privado (%s | %s): %s (-%s%% / %s EUR)",
+            cand["channel_name"],
+            stage1_model,
+            audit_status,
+            verdict.get("produto", "Oferta"),
+            verdict.get("desconto_real_pct", "?"),
+            verdict.get("poupanca_eur", "?"),
+        )
+    return sent_any
+
+
+def _extract_reply_button_urls(reply_msg: dict) -> tuple[str, str]:
+    """Extrai (deal_url, tg_url) dos botões inline ou do texto de uma mensagem respondida."""
+    deal_url = ""
+    tg_url = ""
+    rm = reply_msg.get("reply_markup")
+    if isinstance(rm, dict):
+        kb = rm.get("inline_keyboard")
+        if isinstance(kb, list):
+            for row in kb:
+                if not isinstance(row, list):
+                    continue
+                for btn in row:
+                    if not isinstance(btn, dict) or not btn.get("url"):
+                        continue
+                    b_txt = normalize_text(str(btn.get("text") or ""))
+                    b_url = normalize_http_url(str(btn["url"]))
+                    if not _valid_http_url(b_url) or _is_github_actions_log_url(b_url):
+                        continue
+                    if "ver post" in b_txt and not tg_url:
+                        tg_url = b_url
+                    elif any(tok in b_txt for tok in ("abrir oferta", "ver oferta", "comprar", "oferta")) and not deal_url:
+                        deal_url = b_url
+    if not deal_url:
+        urls = extract_urls_from_tg_message(reply_msg)
+        deal_url = pick_manual_deal_url(urls)
+    if not tg_url:
+        full_txt = f"{reply_msg.get('text', '')}\n{reply_msg.get('caption', '')}"
+        m_tg = re.search(r"https?://t\.me/[A-Za-z0-9_]+/\d+", full_txt, re.IGNORECASE)
+        if m_tg:
+            tg_url = normalize_http_url(m_tg.group(0))
+        else:
+            m_tg_bare = re.search(r"Publica[çc][ãa]o\s+original\s*:\s*(t\.me/[A-Za-z0-9_]+/\d+)", full_txt, re.IGNORECASE)
+            if m_tg_bare:
+                tg_url = f"https://{m_tg_bare.group(1)}"
+    return deal_url, tg_url
+
+
+def parse_bot_card_for_publish(reply_msg: dict) -> dict | None:
+    """Extrai os campos de qualquer cartão do bot (⚠️ 1 FONTE, ⚠️ SEM EVIDÊNCIA SUFICIENTE, etc.) para publicar no canal."""
+    if not isinstance(reply_msg, dict):
+        return None
+    raw_text = (reply_msg.get("text") or reply_msg.get("caption") or "").strip()
+    if not raw_text:
+        return None
+    non_empty = [ln.strip() for ln in raw_text.splitlines() if ln.strip()]
+    if not non_empty:
+        return None
+
+    first = non_empty[0]
+    if not BOT_ALERT_PREFIX_RE.match(first):
+        return None
+    produto = BOT_ALERT_PREFIX_RE.sub("", first).strip()
+    if not produto:
+        return None
+
+    ch_name = "Curadoria manual"
+    promo_eur = 0.0
+    market_eur = 0.0
+    min_hist = False
+    condicoes = "Nenhuma"
+    fontes = ""
+    valor_compra = ""
+    nota_qualidade = ""
+    ch_hist = ""
+    stage1_model = ""
+    just_parts: list[str] = []
+
+    stop_body = False
+    for ln in non_empty[1:]:
+        if re.match(r"^(?:Artigo\s+identificado|Mesmo\s+artigo\s+mais\s+barato|Na\s+Vinted|Alternativa\(s\)\s+recomendada\(s\)|Responde\s+/publicar)", ln, re.IGNORECASE):
+            stop_body = True
+            continue
+        if re.match(r"^Promo\s*:", ln, re.IGNORECASE):
+            m_p = re.search(r"Promo\s*:\s*([\d.,]+)\s*€", ln, re.IGNORECASE)
+            m_m = re.search(r"Habitual\s*:\s*([\d.,]+)\s*€", ln, re.IGNORECASE)
+            if m_p:
+                promo_eur = round(to_float(m_p.group(1), 0.0), 2)
+            if m_m:
+                market_eur = round(to_float(m_m.group(1), 0.0), 2)
+            if "mínimo histórico" in ln.lower() or "minimo historico" in ln.lower():
+                min_hist = True
+        elif re.match(r"^Origem\s*:", ln, re.IGNORECASE):
+            m_o = re.search(r"^Origem\s*:\s*([^|]+)", ln, re.IGNORECASE)
+            if m_o:
+                raw_orig = m_o.group(1).strip()
+                m_enc = re.match(r"^Encaminhado\s*\((.+)\)$", raw_orig, re.IGNORECASE)
+                if m_enc:
+                    inner = m_enc.group(1).strip()
+                    ch_name = "Curadoria manual" if inner.lower() == "manual" else inner
+                elif raw_orig:
+                    ch_name = raw_orig
+            m_c = re.search(r"Condi[çc][õo]es\s*:\s*(.+)$", ln, re.IGNORECASE)
+            if m_c:
+                condicoes = m_c.group(1).strip()
+        elif re.match(r"^Refer[êe]ncias\s*:", ln, re.IGNORECASE):
+            fontes = re.sub(r"^Refer[êe]ncias\s*:\s*", "", ln, flags=re.IGNORECASE).strip()
+        elif re.match(r"^Hist[óo]rico\s+canais\s*:", ln, re.IGNORECASE):
+            ch_hist = re.sub(r"^Hist[óo]rico\s+canais\s*:\s*", "", ln, flags=re.IGNORECASE).strip()
+        elif re.match(r"^Qualidade/pre[çc]o\s*:", ln, re.IGNORECASE):
+            q_val = re.sub(r"^Qualidade/pre[çc]o\s*:\s*", "", ln, flags=re.IGNORECASE).strip()
+            if "—" in q_val:
+                lvl, nota = q_val.split("—", 1)
+                valor_compra = normalize_quality_rating(lvl.strip())
+                nota_qualidade = nota.strip()
+            else:
+                valor_compra = normalize_quality_rating(q_val)
+                if not valor_compra:
+                    nota_qualidade = q_val
+        elif re.match(r"^(?:Lojas\s+pesquisadas|Mais\s+barato\s+na\s+Amazon\s+EU|Publica[çc][ãa]o\s+original)\s*:", ln, re.IGNORECASE):
+            continue
+        elif re.match(r"^Pesquisa\s*:", ln, re.IGNORECASE):
+            m_s1 = re.search(r"(?:Etapa\s*1|E1)\s*:\s*([^|]+)", ln, re.IGNORECASE)
+            if m_s1:
+                stage1_model = m_s1.group(1).strip()
+            stop_body = True
+        elif not stop_body:
+            cleaned_ln = re.sub(r"\s*\[Bloqueado Python[^\]]*\]", "", ln, flags=re.IGNORECASE).strip()
+            if cleaned_ln:
+                just_parts.append(cleaned_ln)
+
+    deal_url, tg_url = _extract_reply_button_urls(reply_msg)
+    photos = reply_msg.get("photo")
+    photo_file_id = ""
+    if isinstance(photos, list) and photos:
+        photo_file_id = str(photos[-1].get("file_id", "")).strip()
+
+    verdict = {
+        "imperdivel": True,
+        "confianca": "manual",
+        "minimo_historico_real": min_hist,
+        "produto": produto,
+        "preco_promo_eur": promo_eur,
+        "preco_mercado_habitual_eur": market_eur,
+        "poupanca_eur": round(market_eur - promo_eur, 2) if (promo_eur > 0 and market_eur > promo_eur) else 0.0,
+        "desconto_real_pct": round(((market_eur - promo_eur) / market_eur) * 100) if (promo_eur > 0 and market_eur > promo_eur) else 0,
+        "condicoes": condicoes,
+        "fontes": fontes,
+        "valor_compra": valor_compra,
+        "nota_qualidade": nota_qualidade,
+        "justificacao": " ".join(just_parts).strip(),
+    }
+    return {
+        "channel_name": ch_name,
+        "verdict": verdict,
+        "store_links": _extract_store_links_from_bot_msg(reply_msg),
+        "channel_history_summary": ch_hist,
+        "stage1_model": stage1_model or "-",
+        "deal_url": deal_url,
+        "tg_url": tg_url,
+        "photo_file_id": photo_file_id,
+    }
+
+
+def _handle_publicar_command(
+    args_text: str,
+    msg: dict | None,
+    chat_id: int | str,
+    msg_id: int | None,
+    http: httpx.Client,
+    state: dict,
+    cfg: dict,
+    run_url: str = "",
+) -> None:
+    esc = html.escape
+    reply_msg = (msg or {}).get("reply_to_message") if isinstance(msg, dict) else None
+    if not isinstance(reply_msg, dict):
+        send_telegram(
+            http,
+            html_text=(
+                "ℹ️ <b>Uso:</b> responde <code>/publicar</code> (ou <code>/publicar imperdivel</code> / "
+                "<code>/publicar compensa</code>) a qualquer cartão do bot "
+                "(ex.: <code>⚠️ 1 FONTE</code> ou <code>⚠️ SEM EVIDÊNCIA SUFICIENTE</code>) para o enviar para o canal."
+            ),
+            chat_id=chat_id,
+            reply_to_message_id=msg_id,
+        )
+        return
+
+    parsed = parse_bot_card_for_publish(reply_msg)
+    if parsed is None:
+        send_telegram(
+            http,
+            html_text="⚠️ Não consegui ler um cartão de oferta válido na mensagem respondida.",
+            chat_id=chat_id,
+            reply_to_message_id=msg_id,
+        )
+        return
+
+    verdict = parsed["verdict"]
+    arg_norm = normalize_text(args_text or "").strip()
+    promo = to_float(verdict.get("preco_promo_eur"), 0.0)
+    mkt = to_float(verdict.get("preco_mercado_habitual_eur"), 0.0)
+    disc = round(((mkt - promo) / mkt) * 100) if (promo > 0 and mkt > promo) else 0
+    super_min = to_float(cfg.get("super_deal_min_discount_pct", 50), 50.0)
+    super_hist_min = to_float(cfg.get("super_deal_hist_low_min_discount_pct", 35), 35.0)
+
+    if arg_norm in ("imperdivel", "fire", "top", "super"):
+        force_super = True
+    elif arg_norm in ("compensa", "normal", "ok"):
+        force_super = False
+    else:
+        force_super = bool(
+            (disc >= super_min) or (verdict.get("minimo_historico_real") and disc >= super_hist_min)
+        )
+
+    image_bytes = (
+        fetch_telegram_file_bytes(http, parsed["photo_file_id"])
+        if parsed.get("photo_file_id")
+        else None
+    )
+    search_meta = {"sources": ["manual"], "source_usage": {}, "store_links": parsed.get("store_links") or []}
+    html_channel = format_deal_telegram_html(
+        ch_name=parsed["channel_name"],
+        verdict=verdict,
+        has_photo=bool(image_bytes),
+        stage1_model=parsed["stage1_model"],
+        audit_status="Validado manualmente",
+        search_meta=search_meta,
+        tg_url=parsed.get("tg_url", ""),
+        channel_history_summary=parsed.get("channel_history_summary", ""),
+        cfg=cfg,
+        force_super=force_super,
+    )
+    try:
+        send_telegram(
+            http,
+            html_text=html_channel,
+            image_bytes=image_bytes,
+            deal_url=parsed.get("deal_url", ""),
+            tg_url=parsed.get("tg_url", ""),
+            run_url=run_url,
+            chat_id=TELEGRAM_CHAT_ID,
+        )
+    except Exception as exc:
+        log.warning("[Manual] Falha ao publicar manualmente no canal: %s", exc)
+        send_telegram(
+            http,
+            html_text=f"⚠️ <b>Falha ao publicar no canal:</b> <code>{esc(str(exc)[:200])}</code>",
+            chat_id=chat_id,
+            reply_to_message_id=msg_id,
+        )
+        return
+
+    deal_url = parsed.get("deal_url", "")
+    final_u, asin = (resolve_final_url(http, deal_url) if deal_url else ("", None))
+    cd_key = make_cooldown_key(final_u or deal_url, asin)
+    record_alerted(
+        {
+            "cooldown_key": cd_key,
+            "channel_name": parsed["channel_name"],
+            "post": {"id": f"manual_pub/{msg_id or int(time.time())}"},
+        },
+        verdict,
+        state,
+    )
+    increment_daily_metric(state, "manual_published", cfg=cfg)
+    tier_badge = "🔥 IMPERDÍVEL" if force_super else "✅ COMPENSA"
+    log.info(
+        "[Manual] PUBLICADO NO CANAL via /publicar [%s]: %s",
+        tier_badge,
+        verdict.get("produto", "Oferta"),
+    )
+    send_telegram(
+        http,
+        html_text=f"📣 <b>Publicado no canal</b> ({tier_badge}): {esc(verdict.get('produto', 'Oferta'))}",
+        chat_id=chat_id,
+        reply_to_message_id=msg_id,
+    )
+
+
 def format_status_telegram_html(
     state: dict,
     cfg: dict,
@@ -8832,6 +9406,8 @@ def format_status_telegram_html(
     amz_chk = int(dm_row.get("amz_eu_checked", 0) or 0)
     amz_chp = int(dm_row.get("amz_eu_cheaper", 0) or 0)
     amz_res = int(dm_row.get("amz_eu_rescued", 0) or 0)
+    ss_priv = int(dm_row.get("ss_private_sent", 0) or 0)
+    man_pub = int(dm_row.get("manual_published", 0) or 0)
 
     e2_block_txt = f" (E2 travou {round((e2_rej / e2_aud) * 100)}%)" if e2_aud > 0 else ""
     vis_txt = (
@@ -8860,6 +9436,14 @@ def format_status_telegram_html(
             f"• Auditoria c/ imagem: {vis_txt}",
             f"• Rejeições: {rej_txt}",
             f"• Amazon EU: {amz_txt}",
+            *(
+                [
+                    f"• Revisão privada (1 fonte): {ss_priv} env."
+                    + (f" · {man_pub} pub. /publicar" if man_pub > 0 else "")
+                ]
+                if (ss_priv > 0 or man_pub > 0)
+                else []
+            ),
             "",
             f"<b>Fila 2.ª auditoria:</b> {len(state.get('pending_verify') or {})}",
             f"<b>Histórico canais (90d):</b> {len(state.get('channel_price_history') or {})} artigos",
@@ -9148,6 +9732,8 @@ def handle_private_command(
     http: httpx.Client,
     state: dict,
     cfg: dict,
+    msg: dict | None = None,
+    run_url: str = "",
 ) -> bool:
     esc = html.escape
     base_cmd = cmd.split("@", 1)[0].lower()
@@ -9162,13 +9748,17 @@ def handle_private_command(
             "• <code>/resumo</code> — últimas 5 ofertas rejeitadas e motivos\n"
             "• <code>/watch termo [preço_máx]</code> — vigiar produto no privado\n"
             "• <code>/watchlist</code> | <code>/unwatch n|termo</code> — gerir watchlist\n"
-            "• <code>/ignorar termo</code> | <code>/ignorados</code> | <code>/designorar n|termo</code> — gerir exclusões\n\n"
+            "• <code>/ignorar termo</code> | <code>/ignorados</code> | <code>/designorar n|termo</code> — gerir exclusões\n"
+            "• <code>/publicar [imperdivel|compensa]</code> — (em resposta a um cartão) enviar para o canal\n\n"
             "Ou encaminha qualquer oferta para receber o veredito de preços."
         )
     elif base_cmd == "/status":
         reply_txt = format_status_telegram_html(state, cfg)
     elif base_cmd in ("/log", "/logs"):
         _handle_log_command(args_text, chat_id, msg_id, http, cfg)
+        return True
+    elif base_cmd in ("/publicar", "/publish"):
+        _handle_publicar_command(args_text, msg, chat_id, msg_id, http, state, cfg, run_url=run_url)
         return True
     elif base_cmd == "/resumo":
         reply_txt = format_resumo_telegram_html(state)
@@ -9353,6 +9943,7 @@ def process_verify_group(
                 pending_verify.pop(pid, None)
                 increment_daily_metric(state, "e2_audited", cfg=cfg)
                 audited = results_by_id[pid]
+                s2_used_vis_flag = bool(audited.get("_stage2_used_vision", False))
                 qual_ok = passes_quality_gate(audited, cfg)
                 median_ok = apply_stage2_median_gate(audited, cand, cfg)
                 if qual_ok and median_ok:
@@ -9370,6 +9961,27 @@ def process_verify_group(
                     and qual_ok
                     and should_notify_watchlist(audited, wl_match, cfg)
                     and (wl_has_max or (median_ok and amz_ok))
+                )
+
+                cand_is_amz = bool(cand.get("is_amazon_deal")) or is_amazon_deal_context(
+                    str(cand.get("final_url", "")),
+                    cand.get("asin"),
+                    str((cand.get("post") or {}).get("text", "")),
+                )
+                cand_has_hist = bool((cand.get("search_meta") or {}).get("has_amazon_history"))
+                ss_ok = (
+                    (not channel_ok)
+                    and (not wl_ok)
+                    and qual_ok
+                    and qualifies_single_source_private(
+                        audited,
+                        cfg,
+                        is_amazon_deal=cand_is_amz,
+                        evidence_has_amazon_history=cand_has_hist,
+                        strong_signal=bool(cand.get("strong_signal")),
+                        stage1_verdict=cand.get("stage1_verdict"),
+                        s2_used_vision=s2_used_vis_flag,
+                    )
                 )
 
                 if channel_ok or wl_ok:
@@ -9419,6 +10031,22 @@ def process_verify_group(
                             http, cand, audited, wl_match, audit_status, used_stage1, run_url, cfg
                         )
                     record_alerted(cand, audited, state)
+                elif ss_ok:
+                    dup_reason = find_alerted_duplicate(cand, audited, state, cfg)
+                    if dup_reason:
+                        increment_daily_metric(state, "rej_dup", cfg=cfg)
+                        log.info(
+                            "[%s] Alerta 1 fonte ignorado (duplicado de %s): %s",
+                            ch_name,
+                            dup_reason,
+                            audited.get("produto", pid),
+                        )
+                        continue
+                    if send_single_source_alert(
+                        http, cand, audited, audit_status, used_stage1, run_url, image_cache, cfg
+                    ):
+                        increment_daily_metric(state, "ss_private_sent", cfg=cfg)
+                        record_alerted(cand, audited, state)
                 else:
                     increment_daily_metric(state, "e2_rejected", cfg=cfg)
                     increment_daily_metric(state, classify_rejection_reason(audited), cfg=cfg)
@@ -11509,7 +12137,7 @@ def process_manual_messages(
             parts = raw_text.split(maxsplit=1)
             cmd = parts[0]
             args_text = parts[1] if len(parts) > 1 else ""
-            if handle_private_command(cmd, args_text, sender_id, chat_id, msg_id, http, state, cfg):
+            if handle_private_command(cmd, args_text, sender_id, chat_id, msg_id, http, state, cfg, msg=msg, run_url=run_url):
                 state["tg_update_offset"] = upd_id + 1
                 continue
 
@@ -12591,6 +13219,7 @@ def _run_main(
                                 is_amazon_deal=is_amz_deal,
                                 evidence_has_amazon_history=bool(search_meta.get("has_amazon_history")),
                                 watchlist_match=wl_match,
+                                allow_single_source_private=bool(cfg.get("single_source_private_enabled", False)),
                             )
                             eu_rescued = False
                             eu_offer_res: dict | None = None
@@ -12653,8 +13282,9 @@ def _run_main(
                                     rec_tag = " [recuperado de contradição]" if verdict.get("recovered_from_contradiction") else ""
                                     eu_tag = f" [resgatado {eu_offer_res['store']}]" if (eu_rescued and eu_offer_res) else ""
                                     wl_tag = " [watchlist]" if wl_match else ""
+                                    ss_tag = " [1 fonte -> privado/reforço]" if verdict.get("single_source_private") else ""
                                     log.info(
-                                        "[%s] Candidato aprovado no crivo Python (%s EUR vs mediana %s EUR, -%s%%, %s)%s%s%s -> fila 2.ª auditoria.",
+                                        "[%s] Candidato aprovado no crivo Python (%s EUR vs mediana %s EUR, -%s%%, %s)%s%s%s%s -> fila 2.ª auditoria.",
                                         ch_name,
                                         verdict.get("preco_promo_eur"),
                                         verdict.get("preco_mercado_habitual_eur"),
@@ -12663,6 +13293,7 @@ def _run_main(
                                         rec_tag,
                                         eu_tag,
                                         wl_tag,
+                                        ss_tag,
                                     )
                                 else:
                                     dup_reason = find_alerted_duplicate(cand, verdict, state, cfg)
@@ -12675,7 +13306,12 @@ def _run_main(
                                             verdict.get("produto", post["id"]),
                                         )
                                     else:
-                                        if not verdict.get("watchlist_only"):
+                                        if verdict.get("single_source_private"):
+                                            if send_single_source_alert(
+                                                http, cand, verdict, f"Etapa 1 ({used_model})", used_model, run_url, image_cache, cfg
+                                            ):
+                                                increment_daily_metric(state, "ss_private_sent", cfg=cfg)
+                                        elif not verdict.get("watchlist_only"):
                                             if not cand.get("amazon_eu_checked") and not cand.get("amazon_eu_rescued") and asin:
                                                 eu_alt = check_amazon_eu_cheaper(
                                                     http=http,
