@@ -988,3 +988,54 @@
 2026-12-27 19:20:06 [INFO]   [Detalhe #11335924806] fotos: 6/6 selecionadas | descrição: 626 chars
 2026-12-27 19:20:13 [INFO]   [IA gemini+visão · 6/6 fotos] [tommy_hilfiger_homem_L] #11335924806 'Pull Tommy Hilfiger col camionneur demi-' (15.00 € | -62%) -> approved=False score=4 [GATE: defeito visível, desgaste ou desbotamento; coleção antiga/vintage] | Peça rejeitada por pertencer a uma coleção antiga identificada através da etiqueta interior com URL e por apresentar sinais de borboto e desgaste na malha.
 2026-12-27 19:20:13 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 14 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
+2026-12-27 19:47:35 [INFO] ========== RUN 2026-12-27 19:47:35 (WET) ==========
+2026-12-27 19:47:35 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Auditorias IA: até 4/marca (fila global 18) | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-27 19:47:35 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-27 19:47:36 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 19:47:36 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-27 19:47:37 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 19:47:37 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-27 19:47:38 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 19:47:38 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-27 19:47:39 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 19:47:39 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-27 19:47:39 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 19:47:39 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-27 19:47:40 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 19:47:40 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-27 19:47:41 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 19:47:41 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-27 19:47:42 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 19:47:42 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-27 19:47:43 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-27 19:47:44 [INFO]   [Detalhe #11336198340] fotos: 3/3 selecionadas | descrição: 619 chars
+2026-12-27 19:47:44 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-27 19:47:50 [INFO]   [IA gemini+visão · 3/3 fotos] [lacoste_homem_L] #11336198340 'Maglione girocollo Lacoste arancione a r' (15.00 € | -67%) -> approved=False score=5 [GATE: numeração Lacoste na etiqueta fora de T5 (T6)] | Peça rejeitada por tamanho Lacoste T6 (superior ao T5 exigido) e falta de etiqueta de composição legível e medidas.
+2026-12-27 19:47:51 [INFO]   [Detalhe #11336200525] fotos: 3/3 selecionadas | descrição: 133 chars
+2026-12-27 19:47:56 [INFO]   [IA gemini+visão · 3/3 fotos] [massimo_dutti_homem_L] #11336200525 'Camisa cuadros marca Massimo Dutti.  Tal' (12.00 € | -69%) -> approved=False score=4 [P:57.5 cm] [GATE: etiqueta de tamanho não visível nas fotos; padrão proibido/datado] | Peça rejeitada devido à presença de padrão xadrez miúdo proibido (vichy/gingham) e falta de fotografia das costas e da etiqueta de composição legível.
+2026-12-27 19:47:57 [INFO]   [Detalhe #11336225137] fotos: 5/5 selecionadas | descrição: 79 chars
+2026-12-27 19:48:02 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-27 19:48:04 [INFO]   [IA gemini+visão · 5/5 fotos] [ralph_lauren_homem_L] #11336225137 'Polo Ralph Lauren' (12.00 € | -73%) -> approved=False score=1 [GATE: polo (lista negra)] | Rejeitado. A peça é um polo, categoria estritamente proibida pelas regras de auditoria.
+2026-12-27 19:48:04 [INFO]   [Detalhe #11336084844] fotos: 4/4 selecionadas | descrição: 157 chars
+2026-12-27 19:48:10 [INFO]   [IA gemini+visão · 4/4 fotos] [tommy_hilfiger_homem_L] #11336084844 'Jersey Tommy Hilfiger de hombre' (12.00 € | -68%) -> approved=False score=5 [GATE: coleção antiga/vintage] | Jersey Tommy Hilfiger rejeitado devido à presença de marcadores de coleção antiga (etiqueta com URL www.tommy.com) sem comprovação de ano recente.
+2026-12-27 19:48:11 [INFO]   [Detalhe #11321116722] fotos: 4/4 selecionadas | descrição: 550 chars
+2026-12-27 19:48:16 [INFO]   [IA gemini+visão · 4/4 fotos] [lion_of_porches_homem_L] #11321116722 'Camisa Branca Lion of Porches – Homem | ' (14.00 € | -66%) -> approved=False score=6 | A camisa apresenta bom aspeto geral e etiqueta de marca visível, mas carece de etiqueta de composição legível e de medidas físicas essenciais.
+2026-12-27 19:48:17 [INFO]   [Detalhe #11336087697] fotos: 4/4 selecionadas | descrição: 61 chars
+2026-12-27 19:48:24 [INFO]   [IA gemini+visão · 4/4 fotos] [lacoste_homem_L] #11336087697 'Jersey negro (Lacoste)' (16.00 € | -65%) -> approved=False score=4 [GATE: sem fotografia completa das costas da peça; etiqueta interior de composição ausente ou ilegível; etiqueta de tamanho não visível nas fotos; defeito visível, desgaste ou desbotamento] | Anúncio rejeitado devido à ausência de fotografia das costas, falta de etiqueta de composição legível e sinais de desbotamento na malha.
+2026-12-27 19:48:24 [INFO]   [Detalhe #11336158219] fotos: 10/15 selecionadas (5 primeiras + 5 últimas/etiquetas/fita métrica) | descrição: 4 chars
+2026-12-27 19:48:32 [INFO]   [IA gemini+visão · 10/15 fotos] [ralph_lauren_homem_L] #11336158219 'Sous pull Ralph Lauren homme bleu taille' (12.99 € | -71%) -> approved=False score=4 [C:72 cm] [GATE: defeito visível, desgaste ou desbotamento] | Peça rejeitada devido a desgaste visível e desbotamento acinzentado nas costuras, além de faltar a leitura clara da composição na etiqueta de cuidados.
+2026-12-27 19:48:32 [INFO]   [Detalhe #11336173184] fotos: 10/12 selecionadas (5 primeiras + 5 últimas/etiquetas/fita métrica) | descrição: 4 chars
+2026-12-27 19:48:40 [INFO]   [IA gemini+visão · 10/12 fotos] [tommy_hilfiger_homem_L] #11336173184 'Pull Tommy Hilfiger Marinière Blanc Bleu' (13.00 € | -66%) -> approved=False score=5 [GATE: etiqueta de tamanho não visível nas fotos] | Peça rejeitada por falta de etiqueta de composição legível e ausência de medidas verificáveis.
+2026-12-27 19:48:40 [INFO]   [Detalhe #11321052760] fotos: 5/5 selecionadas | descrição: 506 chars
+2026-12-27 19:48:50 [INFO]   [IA gemini+visão · 5/5 fotos] [lion_of_porches_homem_L] #11321052760 'Camisa Lion of Porches Azul com Micro Pa' (18.00 € | -58%) -> approved=False score=5 [GATE: etiqueta interior de composição ausente ou ilegível] | Camisa Lion of Porches em bom estado aparente, mas rejeitada por ausência de etiqueta de composição legível e medidas físicas.
+2026-12-27 19:48:50 [INFO]   [Detalhe #11336176858] fotos: 6/6 selecionadas | descrição: 460 chars
+2026-12-27 19:49:00 [INFO]   [IA gemini+visão · 6/6 fotos] [lacoste_homem_L] #11336176858 'Sweat zippé à capuche Lacoste noir – ban' (18.00 € | -62%) -> approved=False score=5 [GATE: defeito visível, desgaste ou desbotamento] | A peça apresenta sinais visíveis de desbotamento nas costuras e falta total de medidas físicas nas fotografias.
+2026-12-27 19:49:00 [INFO]   [Detalhe #11336314474] fotos: 6/6 selecionadas | descrição: 85 chars
+2026-12-27 19:49:06 [INFO]   [IA gemini+visão · 6/6 fotos] [ralph_lauren_homem_L] #11336314474 'Polo  ralph lauren' (13.00 € | -71%) -> approved=False score=2 [GATE: defeito visível, desgaste ou desbotamento; polo (lista negra)] | Peça rejeitada devido a defeito visível/mencionado na descrição (vestígios sob as axilas), por se tratar de um polo (lista negra absoluta) e por faltar a fotografia completa das costas.
+2026-12-27 19:49:07 [INFO]   [Detalhe #11336334239] fotos: 3/3 selecionadas | descrição: 13 chars
+2026-12-27 19:49:13 [INFO]   [IA gemini+visão · 3/3 fotos] [tommy_hilfiger_homem_L] #11336334239 'Maglione Tommy Hilfiger' (14.90 € | -62%) -> approved=False score=3 [GATE: defeito visível, desgaste ou desbotamento; coleção antiga/vintage] | Peça rejeitada devido a defeitos visíveis de desbotamento na malha escura, falta de fotografia das costas e indícios de coleção antiga.
+2026-12-27 19:49:14 [INFO]   [Detalhe #11336073633] fotos: 5/5 selecionadas | descrição: 10 chars
+2026-12-27 19:49:19 [INFO]   [IA gemini+visão · 5/5 fotos] [ralph_lauren_homem_L] #11336073633 'Polo Ralph Lauren' (13.00 € | -71%) -> approved=False score=3 [GATE: coleção antiga/vintage; padrão proibido/datado] | Peça rejeitada por pertencer a uma coleção antiga ('Polo by') e apresentar um padrão de riscas descontinuado.
+2026-12-27 19:49:20 [INFO]   [Detalhe #11336333552] fotos: 4/4 selecionadas | descrição: 107 chars
+2026-12-27 19:49:26 [INFO]   [IA gemini+visão · 4/4 fotos] [tommy_hilfiger_homem_L] #11336333552 'Pull Tommy Hilfiger, taille L' (15.00 € | -62%) -> approved=False score=4 [GATE: coleção antiga/vintage; tamanho na etiqueta incompatível com L masculino] | Peça rejeitada por incompatibilidade de tamanho na etiqueta (XL face ao L anunciado) e ausência de etiqueta de composição legível.
+2026-12-27 19:49:26 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 14 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
