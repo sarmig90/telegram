@@ -3079,3 +3079,32 @@
 14:31:22 | INFO | [Descontos AINANAS] Sem novas publicações.
 14:31:22 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:31:22 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-27 14:35:36 WET (#52123700287) =====
+14:35:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:35:37 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291672 (ASIN=B00X9WY1II, modelo=gemini-3.5-flash-lite)...
+14:35:43 | INFO | Pesquisa web [tinysearch] 'L'Oréal Paris Revitalift Filler Creme hidratante de rosto com ácido preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [255 hoje, 11353 mês]
+14:35:46 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.8 EUR vs mediana 22.26 EUR, -56%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:35:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291673 (ASIN=B0DKFGDSY9, modelo=gemini-3.5-flash-lite)...
+14:35:48 | INFO | Pesquisa web [tinysearch] 'VAI VOOOOAR INIU Carregador USB-C de 30 W Carregador rápido preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [256 hoje, 11354 mês]
+14:35:48 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+14:35:48 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:35:52 | WARNING | Erro na pesquisa ddgs (VAI VOOOOAR INIU Carregador USB-C de 30 W Carregador rápido preço Portugal Espanha): No results found.
+14:36:01 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): INIU Carregador USB-C de 30W com cabo de 60W — O carregador INIU de 30W está disponível por 4,92€ na Amazon.es, apresentando um desconto de 60% face ao preço de mercado de 12,19€.
+14:36:02 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:36:02 | INFO | [PortugalGeek] Sem novas publicações.
+14:36:02 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:36:02 | INFO | [Descontos AINANAS] Sem novas publicações.
+14:36:03 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:36:03 | INFO | [Chollometro] Sem novas publicações.
+14:36:05 | INFO | Pesquisa reviews [tinysearch] 'L'Oréal Paris Revitalift Filler Creme de Rosto com review pros cons problemas' -> 9 resultado(s) [257 hoje, 11355 mês]
+14:36:05 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:36:05 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:36:05 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+14:36:05 | WARNING | Quota diária (RPD) esgotada em gemini-3.8-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+14:36:05 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+14:36:05 | WARNING | Quota diária (RPD) esgotada em gemini-3.6-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+14:36:05 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+14:36:06 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+14:36:06 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+14:36:10 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (20/95 hoje)): L'Oréal Paris Revitalift Filler Creme de Rosto com Ácido Hialurónico, 50 ml (-46% / 8.39 EUR)
