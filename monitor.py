@@ -94,6 +94,7 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 NVIDIA_API_KEY = os.environ.get("NVIDIA_API_KEY", "").strip()
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "").strip()
+SAMBANOVA_API_KEY = os.environ.get("SAMBANOVA_API_KEY", "").strip()
 TINYSEARCH_API_KEY = os.environ.get("TINYSEARCH_API_KEY", "").strip()
 TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "").strip()
 EXA_API_KEY = os.environ.get("EXA_API_KEY", "").strip()
@@ -2044,6 +2045,15 @@ EXTERNAL_LLM_PROVIDERS: dict[str, dict] = {
         "cap_cfg_key": "openrouter_daily_cap",
         "shared_cap": True,
     },
+    "sambanova": {
+        "label": "SambaNova",
+        "endpoint": "https://api.sambanova.ai/v1/chat/completions",
+        "env_name": "SAMBANOVA_API_KEY",
+        "timeout": 45,
+        "default_cap": 20,
+        "cap_cfg_key": "sambanova_daily_cap",
+        "shared_cap": False,
+    },
 }
 
 
@@ -2074,6 +2084,8 @@ def get_external_llm_api_key(provider: str | None) -> str:
         return NVIDIA_API_KEY
     if provider == "openrouter":
         return OPENROUTER_API_KEY
+    if provider == "sambanova":
+        return SAMBANOVA_API_KEY
     return ""
 
 
@@ -2096,9 +2108,13 @@ def is_openrouter_model(model_name: str) -> bool:
     return get_external_llm_provider(model_name) == "openrouter"
 
 
+def is_sambanova_model(model_name: str) -> bool:
+    return get_external_llm_provider(model_name) == "sambanova"
+
+
 EXTERNAL_VISION_MODEL_RE = re.compile(
     r"(?:[-_/]vl(?:[-_/\d]|$)|vision|pixtral|llava|internvl|gpt-4o|"
-    r"llama-4-(?:scout|maverick)|qwen[\d.]*-vl|nemotron[^/]*-vl)",
+    r"llama-4-(?:scout|maverick)|qwen[\d.]*-vl|nemotron[^/]*-vl|gemma-4-)",
     re.IGNORECASE,
 )
 MEDIA_90D_TEXT_RE = re.compile(
@@ -2116,8 +2132,7 @@ def is_external_vision_model(model_name: str, cfg: dict | None = None) -> bool:
     raw_list = (cfg or {}).get("external_vision_models")
     if isinstance(raw_list, list):
         norm_target = str(model_name or "").strip().lower()
-        if any(str(x).strip().lower() == norm_target for x in raw_list):
-            return True
+        return any(str(x).strip().lower() == norm_target for x in raw_list)
     raw_model = strip_external_llm_prefix(model_name)
     return bool(EXTERNAL_VISION_MODEL_RE.search(raw_model))
 
@@ -6803,252 +6818,6 @@ def reconcile_audited_verdict(audited: dict, cand: dict, cfg: dict) -> bool:
     return True
 
 
-_STORE_QUALIFIER_PAREN_RE = re.compile(r"\s*\([^)]*\)")
-_JUST_PCT_RE = re.compile(r"(?<!\d)(\d{1,2})\s*%")
-_JUST_MEDIA_PRICE_RE = re.compile(
-    r"\bm[ée]dia(?:\s+(?:de\s+mercado|hist[óo]rica|habitual|dos?\s+90\s*d(?:ias)?|90\s*d(?:ias)?))?\s*(?:de\s*|[:=]\s*)?(\d[\d.,]*)\s*(?:€|eur\b)",
-    re.IGNORECASE,
-)
-_JUST_MEDIAN_PRICE_RE = re.compile(
-    r"\b(?:mediana(?:\s+(?:de\s+mercado|externa|das?\s+lojas?))?|pre[çc]o\s+habitual(?:\s+de\s+mercado)?)\s*(?:de\s*|[:=]\s*)?(\d[\d.,]*)\s*(?:€|eur\b)",
-    re.IGNORECASE,
-)
-_JUST_SAVINGS_PRICE_RE = re.compile(
-    r"\b(?:poupan[çc]a|poupas|poupe|ahorro)\s*(?:de\s*|[:=]\s*)?(\d[\d.,]*)\s*(?:€|eur\b)",
-    re.IGNORECASE,
-)
-_POST_PVP_PRICE_RE = re.compile(
-    r"(?:~~\s*(\d[\d.,]*)\s*(?:€|eur\b)?\s*~~)|"
-    r"(?:\b(?:antes|pvpr|pvp|pre[çc]o\s+anterior|precio\s+anterior)\s*[:\-]?\s*(\d[\d.,]*)\s*(?:€|eur\b))",
-    re.IGNORECASE,
-)
-
-
-def _clean_market_store_display(raw_store: str) -> str:
-    cleaned = _STORE_QUALIFIER_PAREN_RE.sub("", str(raw_store or "")).strip(" -–—:;,")
-    cleaned = re.sub(r"\s+", " ", cleaned).strip()
-    return truncate_utf16(cleaned or str(raw_store or "").strip(), 40)
-
-
-def _extract_valid_market_entries(
-    raw_prices,
-    is_amazon_deal: bool = False,
-    evidence_has_amazon_history: bool = False,
-) -> tuple[dict[str, float], dict[str, tuple[str, float]], bool, bool]:
-    """Filtra e deduplica `precos_mercado_encontrados` por loja (evita duplicar '(mín)'/'(máx)')."""
-    by_store: dict[str, float] = {}
-    display_by_store: dict[str, tuple[str, float]] = {}
-    rejected_plain_amazon = False
-    rejected_unverified_history = False
-
-    if not isinstance(raw_prices, list):
-        return by_store, display_by_store, rejected_plain_amazon, rejected_unverified_history
-
-    for item in raw_prices:
-        if not isinstance(item, dict):
-            continue
-        raw_store = str(item.get("loja", "")).strip()
-        full_norm = normalize_store_name(raw_store)
-        base_display = _clean_market_store_display(raw_store)
-        store_key = normalize_store_name(base_display) or full_norm
-        price = to_float(item.get("preco_eur"), -1.0)
-        if is_invalid_market_store_name(full_norm) or is_invalid_market_store_name(store_key):
-            continue
-        is_hist_store = is_amazon_history_store_name(full_norm) or is_amazon_history_store_name(store_key)
-        is_plain_amz = is_plain_amazon_store_name(full_norm) or (is_plain_amazon_store_name(store_key) and not is_hist_store)
-        if is_amazon_deal:
-            if is_plain_amz and not is_hist_store:
-                rejected_plain_amazon = True
-                continue
-            if is_hist_store and not evidence_has_amazon_history:
-                rejected_unverified_history = True
-                continue
-        if 0 < price < 50000:
-            price_r = round(price, 2)
-            prev_p = by_store.get(store_key)
-            if prev_p is None or price_r < prev_p:
-                by_store[store_key] = price_r
-                display_by_store[store_key] = (base_display or store_key, price_r)
-
-    return by_store, display_by_store, rejected_plain_amazon, rejected_unverified_history
-
-
-def _format_validated_fontes(
-    display_by_store: dict[str, tuple[str, float]],
-    media_90d: float = 0.0,
-    capped_by_90d: bool = False,
-) -> str:
-    if not display_by_store:
-        return ""
-    ordered = sorted(display_by_store.values(), key=lambda kv: (kv[1], kv[0].lower()))
-    parts = [f"{name} ({price:.2f} €)" for name, price in ordered]
-    base = ", ".join(parts)
-    if capped_by_90d and media_90d > 0:
-        base = f"{base} (teto média 90d: {media_90d:.2f} €)"
-    return base
-
-
-def _sanitize_media_90d_against_stores(
-    media_90d: float,
-    by_store: dict[str, float],
-    post_text: str = "",
-) -> float:
-    """Descarta `media_90d_eur` impossível (ex.: PVPR riscado acima de todas as lojas ou sem menção de média 90d)."""
-    if media_90d <= 0:
-        return 0.0
-    if by_store and media_90d > max(by_store.values()) + 0.01:
-        return 0.0
-    if post_text and not MEDIA_90D_TEXT_RE.search(normalize_text(post_text)):
-        for m in _POST_PVP_PRICE_RE.finditer(post_text):
-            raw_v = m.group(1) or m.group(2)
-            pvp_v = round(to_float(raw_v, 0.0), 2)
-            if pvp_v > 0 and abs(media_90d - pvp_v) <= 0.05:
-                return 0.0
-    return round(media_90d, 2)
-
-
-def _justificacao_has_numeric_inconsistency(
-    just: str,
-    promo: float,
-    effective_market: float,
-    median_market: float,
-    by_store: dict[str, float],
-    media_90d: float = 0.0,
-    capped_by_90d: bool = False,
-) -> str | None:
-    if not just or promo <= 0 or effective_market <= promo or not by_store:
-        return None
-    poup = round(effective_market - promo, 2)
-    disc = round((poup / effective_market) * 100)
-    max_store = max(by_store.values())
-    mean_store = round(sum(by_store.values()) / len(by_store), 2)
-
-    # 1. Percentagem de desconto em conflito com o cabeçalho (ignora IVA 23% e composição tipo 100%)
-    for m in _JUST_PCT_RE.finditer(just):
-        pct_val = int(m.group(1))
-        ctx_before = normalize_text(just[max(0, m.start() - 25) : m.start()])
-        ctx_after = normalize_text(just[m.end() : min(len(just), m.end() + 25)])
-        if "iva" in ctx_before or "iva" in ctx_after:
-            continue
-        if any(w in ctx_after for w in ("algodao", "la ", "poliester", "seda", "linho", "natural", "recicl", "original", "plastico")):
-            continue
-        if abs(pct_val - disc) >= 2:
-            return f"desconto no texto ({pct_val}%) difere do cabeçalho ({disc}%)"
-
-    # 2. Menção a "média" impossível (> máximo das lojas, típico PVPR riscado) ou incoerente
-    for m in _JUST_MEDIA_PRICE_RE.finditer(just):
-        val = round(to_float(m.group(1), 0.0), 2)
-        if val <= 0:
-            continue
-        if val > max_store + 0.01:
-            return f"média citada ({val:.2f} €) acima do máximo das lojas ({max_store:.2f} €)"
-        allowed_targets = [mean_store, effective_market, median_market]
-        if capped_by_90d and media_90d > 0:
-            allowed_targets.append(media_90d)
-        if all(abs(val - tgt) > max(1.0, tgt * 0.05) for tgt in allowed_targets):
-            return f"média citada ({val:.2f} €) inconsistente com referências validadas"
-
-    # 3. Menção a "mediana" ou "preço habitual" diferente do valor efetivo / mediana das lojas
-    for m in _JUST_MEDIAN_PRICE_RE.finditer(just):
-        val = round(to_float(m.group(1), 0.0), 2)
-        if val <= 0:
-            continue
-        if abs(val - effective_market) > 0.50 and abs(val - median_market) > 0.50:
-            return f"mediana/habitual citado ({val:.2f} €) difere do valor validado ({effective_market:.2f} €)"
-
-    # 4. Menção a poupança diferente do cabeçalho
-    for m in _JUST_SAVINGS_PRICE_RE.finditer(just):
-        val = round(to_float(m.group(1), 0.0), 2)
-        if val > 0 and abs(val - poup) > 0.50:
-            return f"poupança citada ({val:.2f} €) difere do cabeçalho ({poup:.2f} €)"
-
-    return None
-
-
-def _build_consistent_justificacao(
-    promo: float,
-    effective_market: float,
-    median_market: float,
-    display_by_store: dict[str, tuple[str, float]],
-    media_90d: float = 0.0,
-    capped_by_90d: bool = False,
-    minimo_historico: bool = False,
-) -> str:
-    poup = round(effective_market - promo, 2)
-    disc = round((poup / effective_market) * 100)
-    prices = [p for _n, p in display_by_store.values()]
-    n_stores = len(prices)
-    hist_suffix = " — mínimo histórico confirmado." if minimo_historico else "."
-
-    if capped_by_90d and media_90d > 0:
-        return (
-            f"A {promo:.2f} € face ao teto da média 90 dias de {media_90d:.2f} € "
-            f"(mediana em {n_stores} {'referência' if n_stores == 1 else 'referências'}: {median_market:.2f} €), "
-            f"garantindo {disc}% de desconto real (poupança de {poup:.2f} €){hist_suffix}"
-        )
-    if n_stores >= 2:
-        min_p, max_p = min(prices), max(prices)
-        range_part = f" ({min_p:.2f} € – {max_p:.2f} €)" if abs(max_p - min_p) > 0.01 else ""
-        return (
-            f"A {promo:.2f} € face à mediana de mercado de {effective_market:.2f} € "
-            f"em {n_stores} referências validadas{range_part}, "
-            f"garantindo {disc}% de desconto real (poupança de {poup:.2f} €){hist_suffix}"
-        )
-    only_name = next(iter(display_by_store.values()))[0] if display_by_store else "mercado"
-    return (
-        f"A {promo:.2f} € face à referência validada de {effective_market:.2f} € ({only_name}), "
-        f"garantindo {disc}% de desconto real (poupança de {poup:.2f} €){hist_suffix}"
-    )
-
-
-def reconcile_verdict_justificacao(
-    verdict: dict,
-    by_store: dict[str, float],
-    display_by_store: dict[str, tuple[str, float]],
-    effective_market: float,
-    median_market: float,
-    media_90d: float = 0.0,
-    capped_by_90d: bool = False,
-) -> bool:
-    """Garante que `justificacao` nunca contradiz o cabeçalho nem rotula PVPR riscado como 'média'."""
-    if not isinstance(verdict, dict) or verdict.get("amazon_eu_rescued"):
-        return False
-    promo = to_float(verdict.get("preco_promo_eur"), 0.0)
-    if promo <= 0 or effective_market <= promo or not by_store:
-        return False
-    just = str(verdict.get("justificacao") or "").strip()
-    if "[bloqueado python" in just.lower():
-        return False
-    mismatch_reason = _justificacao_has_numeric_inconsistency(
-        just=just,
-        promo=promo,
-        effective_market=effective_market,
-        median_market=median_market,
-        by_store=by_store,
-        media_90d=media_90d,
-        capped_by_90d=capped_by_90d,
-    )
-    if mismatch_reason:
-        new_just = _build_consistent_justificacao(
-            promo=promo,
-            effective_market=effective_market,
-            median_market=median_market,
-            display_by_store=display_by_store,
-            media_90d=media_90d,
-            capped_by_90d=capped_by_90d,
-            minimo_historico=bool(verdict.get("minimo_historico_real")),
-        )
-        log.info(
-            "Justificação reconciliada em Python (%s): %s",
-            mismatch_reason,
-            truncate_utf16(str(verdict.get("produto") or "?"), 60),
-        )
-        verdict["justificacao"] = new_just
-        verdict["justificacao_reconciled"] = True
-        return True
-    return False
-
-
 def apply_median_gate(
     verdict: dict,
     cfg: dict,
@@ -7082,11 +6851,27 @@ def apply_median_gate(
         else int(cfg.get("min_market_sources", 2))
     )
     raw_prices = verdict.get("precos_mercado_encontrados")
-    by_store, display_by_store, rejected_plain_amazon, rejected_unverified_history = _extract_valid_market_entries(
-        raw_prices,
-        is_amazon_deal=is_amazon_deal,
-        evidence_has_amazon_history=evidence_has_amazon_history,
-    )
+    by_store: dict[str, float] = {}
+    rejected_plain_amazon = False
+    rejected_unverified_history = False
+
+    if isinstance(raw_prices, list):
+        for item in raw_prices:
+            if not isinstance(item, dict):
+                continue
+            store = normalize_store_name(str(item.get("loja", "")))
+            price = to_float(item.get("preco_eur"), -1.0)
+            if is_invalid_market_store_name(store):
+                continue
+            if is_amazon_deal:
+                if is_plain_amazon_store_name(store):
+                    rejected_plain_amazon = True
+                    continue
+                if is_amazon_history_store_name(store) and not evidence_has_amazon_history:
+                    rejected_unverified_history = True
+                    continue
+            if 0 < price < 50000:
+                by_store[store] = min(by_store.get(store, price), price)
 
     if len(by_store) < min_sources:
         if watchlist_match and wl_target_max > 0 and should_notify_watchlist(verdict, watchlist_match, cfg):
@@ -7110,16 +6895,13 @@ def apply_median_gate(
     median_market = round(statistics.median(by_store.values()), 2)
     promo = to_float(verdict.get("preco_promo_eur"))
     max_price = to_float(cfg.get("max_price_eur", 1500))
-    media_90d = _sanitize_media_90d_against_stores(
-        _extract_valid_media_90d(verdict.get("media_90d_eur"), promo),
-        by_store,
-    )
-    verdict["media_90d_eur"] = media_90d
+    media_90d = _extract_valid_media_90d(verdict.get("media_90d_eur"), promo)
     effective_market = median_market
     capped_by_90d = False
     if cfg.get("media_90d_cap_enabled", True) and media_90d > 0 and media_90d < median_market:
         effective_market = media_90d
         capped_by_90d = True
+        verdict["media_90d_eur"] = media_90d
         verdict["media_90d_cap_applied"] = True
         verdict["mediana_lojas_eur"] = median_market
     else:
@@ -7127,7 +6909,6 @@ def apply_median_gate(
 
     verdict["preco_mercado_habitual_eur"] = effective_market
     verdict["mediana_fontes"] = [f"{k}: {v:.2f} EUR" for k, v in by_store.items()]
-    verdict["fontes"] = _format_validated_fontes(display_by_store, media_90d=media_90d, capped_by_90d=capped_by_90d)
     if promo > 0 and effective_market > promo:
         verdict["poupanca_eur"] = round(effective_market - promo, 2)
         verdict["desconto_real_pct"] = round(((effective_market - promo) / effective_market) * 100)
@@ -7175,15 +6956,6 @@ def apply_median_gate(
             verdict["justificacao"] = f"{just} {_median_block_reason()}".strip()
         return False
 
-    reconcile_verdict_justificacao(
-        verdict=verdict,
-        by_store=by_store,
-        display_by_store=display_by_store,
-        effective_market=effective_market,
-        median_market=median_market,
-        media_90d=media_90d,
-        capped_by_90d=capped_by_90d,
-    )
     return True
 
 
@@ -7210,11 +6982,27 @@ def apply_stage2_median_gate(
     )
 
     raw_prices = audited.get("precos_mercado_encontrados")
-    by_store, display_by_store, rejected_plain_amazon, rejected_unverified_history = _extract_valid_market_entries(
-        raw_prices,
-        is_amazon_deal=is_amz_deal,
-        evidence_has_amazon_history=has_amz_hist,
-    )
+    by_store: dict[str, float] = {}
+    rejected_plain_amazon = False
+    rejected_unverified_history = False
+
+    if isinstance(raw_prices, list):
+        for item in raw_prices:
+            if not isinstance(item, dict):
+                continue
+            store = normalize_store_name(str(item.get("loja", "")))
+            price = to_float(item.get("preco_eur"), -1.0)
+            if is_invalid_market_store_name(store):
+                continue
+            if is_amz_deal:
+                if is_plain_amazon_store_name(store):
+                    rejected_plain_amazon = True
+                    continue
+                if is_amazon_history_store_name(store) and not has_amz_hist:
+                    rejected_unverified_history = True
+                    continue
+            if 0 < price < 50000:
+                by_store[store] = min(by_store.get(store, price), price)
 
     if len(by_store) < min_sources:
         was_positive = to_bool(audited.get("imperdivel")) or (
@@ -7253,15 +7041,12 @@ def apply_stage2_median_gate(
     else:
         media_90d = s1_m90
 
-    post_text_s2 = str((cand.get("post") or {}).get("text") or "")
-    media_90d = _sanitize_media_90d_against_stores(media_90d, by_store, post_text=post_text_s2)
-    audited["media_90d_eur"] = media_90d
-
     effective_market = median_market
     capped_by_90d = False
     if cfg.get("media_90d_cap_enabled", True) and media_90d > 0 and media_90d < median_market:
         effective_market = media_90d
         capped_by_90d = True
+        audited["media_90d_eur"] = media_90d
         audited["media_90d_cap_applied"] = True
         audited["mediana_lojas_eur"] = median_market
     else:
@@ -7269,7 +7054,10 @@ def apply_stage2_median_gate(
 
     audited["preco_mercado_habitual_eur"] = effective_market
     audited["mediana_fontes"] = [f"{k}: {v:.2f} EUR" for k, v in by_store.items()]
-    audited["fontes"] = _format_validated_fontes(display_by_store, media_90d=media_90d, capped_by_90d=capped_by_90d)
+    if not str(audited.get("fontes") or "").strip():
+        audited["fontes"] = "; ".join(audited["mediana_fontes"])
+    if capped_by_90d and "90d" not in normalize_text(str(audited.get("fontes") or "")) and "90 dias" not in normalize_text(str(audited.get("fontes") or "")):
+        audited["fontes"] = f"{str(audited.get('fontes') or '').strip()} (teto média 90d: {media_90d:.2f} €)".strip()
 
     if promo > 0 and effective_market > promo:
         audited["poupanca_eur"] = round(effective_market - promo, 2)
@@ -7293,19 +7081,6 @@ def apply_stage2_median_gate(
         if "[bloqueado python" not in just.lower():
             audited["justificacao"] = f"{just} {reason}".strip()
         return False
-
-    if promo > 0 and effective_market > promo and (
-        to_bool(audited.get("imperdivel")) or str(audited.get("confianca", "")).strip().lower() == "alta"
-    ):
-        reconcile_verdict_justificacao(
-            verdict=audited,
-            by_store=by_store,
-            display_by_store=display_by_store,
-            effective_market=effective_market,
-            median_market=median_market,
-            media_90d=media_90d,
-            capped_by_90d=capped_by_90d,
-        )
 
     return True
 
@@ -7445,7 +7220,7 @@ Responde APENAS com JSON válido (sem markdown nem texto fora do JSON):
   "notas_imagem": "",
   "condicoes": "Nenhuma",
   "fontes": "Lojas/comparadores verificados e respetivos preços (indicar se multiplicados para igualar quantidade)",
-  "justificacao": "1 a 2 frases diretas e objetivas coerentes com a mediana das lojas validadas (NUNCA chames média ao PVPR riscado nem cites intervalos duplicados da mesma loja)."
+  "justificacao": "1 a 2 frases diretas e objetivas com os números encontrados."
 }}"""
 
     contents: list = [prompt]
@@ -7815,7 +7590,7 @@ def _call_openai_compat_verifier_text(
     payload = dict(base_payload)
     payload["response_format"] = {"type": "json_object"}
     raw_low = raw_model.lower()
-    if prov == "groq" and "gpt-oss" in raw_low and thinking_level.lower() in ("low", "medium", "high"):
+    if prov in ("groq", "sambanova") and "gpt-oss" in raw_low and thinking_level.lower() in ("low", "medium", "high"):
         payload["reasoning_effort"] = thinking_level.lower()
     elif prov == "openrouter" and thinking_level.lower() in ("low", "medium", "high"):
         payload["reasoning"] = {"effort": thinking_level.lower()}
@@ -8085,15 +7860,7 @@ def verify_deals_batch_single(
                 "condicoes": s1.get("condicoes"),
                 **(
                     {"media_90d_eur": _extract_valid_media_90d(s1.get("media_90d_eur"), to_float(s1.get("preco_promo_eur"), 0.0))}
-                    if (
-                        _extract_valid_media_90d(s1.get("media_90d_eur"), to_float(s1.get("preco_promo_eur"), 0.0)) > 0
-                        and (
-                            bool(s1.get("media_90d_cap_applied"))
-                            or to_float(s1.get("preco_mercado_habitual_eur"), 0.0) <= 0
-                            or _extract_valid_media_90d(s1.get("media_90d_eur"), to_float(s1.get("preco_promo_eur"), 0.0))
-                            <= to_float(s1.get("preco_mercado_habitual_eur"), 0.0)
-                        )
-                    )
+                    if _extract_valid_media_90d(s1.get("media_90d_eur"), to_float(s1.get("preco_promo_eur"), 0.0)) > 0
                     else {}
                 ),
                 **(
@@ -8119,7 +7886,7 @@ Candidatos a auditar (JSON):
 
 Regras obrigatórias para CADA candidato (critério estritamente percentual, sem mínimo em euros):
 1. Preço promocional real e imagem: confirma `preco_promo_eur` em `texto_post`, nas imagens anexadas (quando existirem) e em `etapa_1.notas_imagem` para a quantidade TOTAL exigida (incluindo cupões, compra múltipla ou Subscreva e Poupe / Compra recurrente). Se as imagens anexadas ou `etapa_1.media_90d_eur` mostrarem uma "Média 90 dias" inferior às lojas externas, regista esse valor normalizado em `media_90d_eur` (ou `0.0` se não houver gráfico/média ou se a imagem anexada desmentir a Etapa 1 — nunca uses PVPR riscado) e usa-o como teto máximo do preço habitual real. EXCEÇÃO AMAZON EU: se existir `amazon_eu_resgatada` no JSON do candidato, valida `preco_promo_eur` contra `est_total_eur` dessa oferta verificada noutra loja Amazon europeia (já com acerto IVA 23% e portes) em vez do preço de `texto_post`, mantendo essa condição explícita em `condicoes`. Nos restantes casos, assume envio gratuito em Amazon Prime e retalhistas PT; SÓ soma portes se o texto indicar explicitamente um custo de envio.
-2. Extração independente de `precos_mercado_encontrados` (obrigatório — o Python vai recalcular a mediana a partir desta lista): preenche `precos_mercado_encontrados` APENAS com preços reais efetivamente presentes em `evidencia_pesquisa` de RETALHISTAS ou COMPARADORES INDEPENDENTES para o MESMO produto/modelo/variante (REJEITA imediatamente referências de PVPR, blogs/agregadores de promoções como Portugal Geek, Dezcontos, Chollometro, Ainanas, Boacena, Cupões Tá Fixe ou sites de cupões, ou sites de reviews como DECO Proteste). Normaliza obrigatoriamente cada `preco_eur` para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se a oferta é para 2 unidades e a loja vende 1 unidade a 18 EUR, regista 36.0 EUR e indica "2x 18 EUR" em `fontes`; rejeita se a evidência for de versão superior, variante diferente ou outra marca). Nunca incluas o preço promocional da oferta nesta lista nem dupliques a mesma loja/comparador com variantes (ex.: '(mín)'/'(máx)' — regista apenas 1 entrada por loja com o preço mais baixo válido).
+2. Extração independente de `precos_mercado_encontrados` (obrigatório — o Python vai recalcular a mediana a partir desta lista): preenche `precos_mercado_encontrados` APENAS com preços reais efetivamente presentes em `evidencia_pesquisa` de RETALHISTAS ou COMPARADORES INDEPENDENTES para o MESMO produto/modelo/variante (REJEITA imediatamente referências de PVPR, blogs/agregadores de promoções como Portugal Geek, Dezcontos, Chollometro, Ainanas, Boacena, Cupões Tá Fixe ou sites de cupões, ou sites de reviews como DECO Proteste). Normaliza obrigatoriamente cada `preco_eur` para a MESMA quantidade/volume total de `preco_promo_eur` (ex.: se a oferta é para 2 unidades e a loja vende 1 unidade a 18 EUR, regista 36.0 EUR e indica "2x 18 EUR" em `fontes`; rejeita se a evidência for de versão superior, variante diferente ou outra marca). Nunca incluas o preço promocional da oferta nesta lista.
 3. REGRA AMAZON E MARCAS: se `oferta_amazon` for true, é PROIBIDO incluir o preço atual/base da própria Amazon (ex.: "Amazon.es") em `precos_mercado_encontrados` ou aprovar usando apenas a Amazon como referência. Contudo, se existirem >= {min_mkt_sources} retalhistas independentes válidos na `evidencia_pesquisa` para o mesmo produto/modelo, o histórico de preço Amazon é DISPENSÁVEL — NÃO reduzas `confianca` para `"baixa"` pela ausência de CamelCamelCamel/Keepa. SÓ exijas histórico de preço verificado na evidência (`historico_amazon_na_evidencia: true`) quando não existirem retalhistas independentes suficientes; se faltarem ambos, rejeita com `confianca: "baixa"`. Se `sinal_forte` for false, rejeita marcas próprias da Amazon ou marcas genéricas/dropshipping sem >= {min_mkt_sources} fontes independentes fiáveis; se `sinal_forte` for true, exige máximo ceticismo contra PVPR inflacionado, cupões falsos ou preços normais de mercado. Nota: `historico_canais_90d` serve apenas como contexto de recorrência promocional nos canais (NUNCA o uses como preço habitual de mercado nem em substituição de retalhistas independentes ou histórico Amazon).
 4. Relação qualidade/preço (objetiva, sem preferências pessoais — não rejeites por ser nicho ou produto infantil): avalia a marca e o modelo ao `preco_promo_eur` final com base em `evidencia_reviews` e conhecimento técnico verificado, segundo 4 critérios:
    a) Reputação real da marca na categoria (marca técnica/especialista vs. marca de moda a licenciar relógios/eletrónica ou marca genérica fraca).
@@ -8156,7 +7923,7 @@ Responde APENAS com JSON válido contendo TODOS os IDs enviados:
       "desconto_real_pct": 0,
       "condicoes": "Nenhuma",
       "fontes": "Lojas/comparadores verificados e respetivos preços na mesma base",
-      "justificacao": "1 a 2 frases diretas e objetivas usando apenas a mediana e desconto real das lojas validadas (NUNCA chames média ao PVPR riscado do post/banner)."
+      "justificacao": "1 a 2 frases diretas e objetivas com os números validados."
     }}
   ]
 }}"""
@@ -8372,11 +8139,11 @@ def verify_deals_with_pool(
         if is_external_llm_model(model_name) and not has_external_llm_key(model_name):
             continue
 
-        norm_verifier = model_name.strip().lower()
+        norm_verifier = strip_external_llm_prefix(model_name).strip().lower()
         eligible_batch = [
             c
             for c in batch
-            if str((c or {}).get("stage1_model") or "").strip().lower() != norm_verifier
+            if strip_external_llm_prefix(str((c or {}).get("stage1_model") or "")).strip().lower() != norm_verifier
         ]
         if not eligible_batch:
             log.info(
@@ -9799,7 +9566,10 @@ def _call_fast_json_llm(
             list(priority_v) + list(standard_v) + list(fallback_verifiers) + list(fb_cfg)
         )
     )
-    ext_candidates = [m for m in ordered_pool if is_external_llm_model(m)]
+    ext_candidates = sorted(
+        (m for m in ordered_pool if is_external_llm_model(m)),
+        key=lambda m: 1 if is_external_vision_model(m, cfg) else 0,
+    )
 
     def _try_external() -> tuple[dict | None, str]:
         for model_name in ext_candidates:
