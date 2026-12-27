@@ -2285,3 +2285,37 @@
 11:16:03 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0CDXCSWMB): descontosAinanas/185043
 11:16:03 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:16:03 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-27 11:19:04 WET (#52100568352) =====
+11:19:04 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:19:05 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Descontos AINANAS / descontosAinanas/185019): bilbiamtengarsada/291649
+11:19:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291650 (ASIN=B0GRWMTRVC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:19:11 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [106/900 hoje, 5203 mês]
+11:19:11 | INFO | Pesquisa web [tinysearch] 'Rapid ALU740 PRO Agrafador e pregador 2 em 1 para preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [178 hoje, 11276 mês]
+11:19:15 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [107/900 hoje, 5204 mês]
+11:19:15 | INFO | Pesquisa web [tinysearch] 'Rapid ALU740 PRO Agrafador e pregador 2 em preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [179 hoje, 11277 mês]
+11:19:15 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+11:19:15 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+11:19:26 | INFO | Pesquisa web [ddgs] 'Rapid ALU740 PRO Agrafador e pregador 2 em 1 para preço Portugal Espanha' -> 4 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [20 hoje, 1682 mês]
+11:19:35 | INFO | Pesquisa web [ddgs] 'Rapid ALU740 PRO Agrafador e pregador 2 em preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [21 hoje, 1683 mês]
+11:19:37 | INFO | Pesquisa web [ddgs] 'Rapid ALU740 PRO Agrafador e preço' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [22 hoje, 1684 mês]
+11:19:37 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+11:19:40 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (18.36 EUR vs mediana 32.55 EUR, -44%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:19:40 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:19:40 | INFO | [PortugalGeek] Sem novas publicações.
+11:19:41 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:19:42 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185044 (ASIN=B0CPQX61BJ, modelo=gemini-3.5-flash-lite)...
+11:19:45 | INFO | Pesquisa web [tinysearch] 'Pack de 2 cápsulas surpresa Mini Brands Netflix da ZURU preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [180 hoje, 11278 mês]
+11:19:52 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Zuru Mini Brands Netflix Capsule Pack de 2 cápsulas — A oferta apresenta um desconto de 27% face ao preço anterior de 18,70€, mas não existem preços de retalhistas independentes suficientes na evidência para confirmar o valor de mercado.
+11:19:53 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B07PZSJDBK): descontosAinanas/185045
+11:19:54 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:19:54 | INFO | [Chollometro] Sem novas publicações.
+11:19:58 | INFO | Pesquisa reviews [tinysearch] 'Rapid ALU740 PRO Agrafador e pregador 2 em review pros cons problemas' -> 10 resultado(s) [181 hoje, 11279 mês]
+11:19:58 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+11:20:42 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+11:20:42 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:21:27 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+11:21:27 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:21:35 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:21:35 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:21:49 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Rapid ALU740 PRO Agrafador e pregador 2 em 1 — Apesar de a imagem indicar uma média de 90 dias de 32,55€ (44% de desconto potencial), a evidência de pesquisa não inclui retalhistas independentes com o modelo exato Rapid ALU740 PRO, impossibilitando a confirmação da oferta com elevada confiança.
