@@ -88,7 +88,11 @@ EXTRA_ALERT_MIN_SCORE = int(os.getenv("EXTRA_ALERT_MIN_SCORE") or "8")
 MAX_AI_AUDITS_PER_WATCH = int(os.getenv("MAX_AI_AUDITS_PER_WATCH") or "4")
 MAX_AI_AUDITS_PER_RUN = int(os.getenv("MAX_AI_AUDITS_PER_RUN") or "18")
 MAX_ALERTS_PER_RUN = int(os.getenv("MAX_ALERTS_PER_RUN") or "2")
-MAX_AUDIT_PHOTOS = max(1, min(10, int(os.getenv("MAX_AUDIT_PHOTOS") or "8")))
+MAX_AUDIT_PHOTOS = max(1, min(12, int(os.getenv("MAX_AUDIT_PHOTOS") or "10")))
+MAX_DOOR_PRICE_POLO = float(os.getenv("MAX_DOOR_PRICE_POLO") or "20.0")
+MAX_DOOR_PRICE_UNIQLO_BASIC = float(os.getenv("MAX_DOOR_PRICE_UNIQLO_BASIC") or "20.0")
+MAX_DOOR_PRICE_GENERAL = float(os.getenv("MAX_DOOR_PRICE_GENERAL") or "24.0")
+MAX_DOOR_PRICE_WOOL_NO_MEAS = float(os.getenv("MAX_DOOR_PRICE_WOOL_NO_MEAS") or "17.0")
 MAX_ALERT_PHOTOS = max(1, min(10, int(os.getenv("MAX_ALERT_PHOTOS") or "10")))
 AUDIT_IMAGE_MAX_DIM = int(os.getenv("AUDIT_IMAGE_MAX_DIM") or "768")
 AUDIT_IMAGE_QUALITY = int(os.getenv("AUDIT_IMAGE_QUALITY") or "80")
@@ -190,115 +194,148 @@ PERFIL DO COMPRADOR
   - Partes de cima: L masculino.
   - Camisas por tamanho de colarinho (EU): ESTRITAMENTE 41 ou 42 (<= 40 é S/M; >= 43 é XL/XXL — NUNCA consideres 43 aceitável).
   - Lacoste numérica: ESTRITAMENTE T5 / FR 5 (<= 4 é S/M; >= 6 é XL/XXL).
-  - Calças: W34–W36 / L32–L34.
-- Medidas de referência (peça plana):
-  - Partes de cima (malhas, camisas, sweatshirts): axila a axila ideal 53–56 cm (mínimo absoluto 53 cm; máximo absoluto 58 cm em cortes relaxados); comprimento total >= 69 cm (mínimo absoluto 67 cm); ombros >= 44 cm (mínimo absoluto 42 cm).
-  - Casacos exteriores / blusões acolchoados: axila a axila exterior aceitável entre 56 e 63 cm; comprimento nas costas >= 68 cm.
-  - Calças: comprimento lateral >= 104 cm.
+  - Calças: W34–W36 / L32–L34 (ver tabela obrigatória abaixo).
+- TABELA OBRIGATÓRIA DE TAMANHOS DE CALÇAS (PROIBIDO ALUCINAR EQUIVALÊNCIAS):
+  - PT/ES/FR (EU 2 dígitos — ex.: Sacoor Brothers, Massimo Dutti, marcas ibéricas/francesas):
+    - 42 (ou <= 42) = W32 -> REJEITAR (pequeno demais; NUNCA afirmes que 42 equivale a W34).
+    - 44 = W34 e 46 = W36 -> ACEITAR.
+    - >= 48 -> REJEITAR (grande demais em PT/ES/FR).
+  - Polegadas: aceitar APENAS W34, W35, W36; rejeitar <= W33 e >= W37.
+  - Italiana: IT 48 (ou <= IT 48) = W32 -> REJEITAR; IT 50 = W34 e IT 52 = W36 -> ACEITAR; >= IT 54 -> REJEITAR.
+- Medidas de referência (peça plana — limites físicos rígidos):
+  - Partes de cima (`top` — malhas, camisas, sweatshirts, polos): peito axila a axila 53–58 cm (ideal 53–56 cm; rejeitar < 53 ou > 58); comprimento total 69–80 cm (rejeitar < 69 ou > 80); ombros >= 42 cm (ideal >= 44 cm).
+  - Casacos exteriores (`outerwear` — blusões, bombers, acolchoados, blazers): peito exterior 56–63 cm (rejeitar < 56 ou > 63); comprimento nas costas >= 68 cm (rejeitar < 68).
+  - Calças (`pants`): comprimento lateral (`outseam_cm`) >= 104 cm (rejeitar < 104); cintura plana (`waist_flat_cm`) compatível com W34–W36 (~43–47 cm).
 
 REGRA DE HONESTIDADE VISUAL (ANTI-ALUCINAÇÃO)
 - NUNCA adivinhes nem assumas texto de etiquetas desfocadas, cortadas ou ausentes.
-- Só podes confirmar composição ("100% algodão", "100% lã", "penugem/penas", etc.) e marcar care_tag_readable = true se leres diretamente a composição/percentagens de fibras com nitidez numa FOTOGRAFIA DA ETIQUETA INTERIOR DE COMPOSIÇÃO.
-- NUNCA inferir composição a partir do título, da DESCRIÇÃO DE TEXTO do vendedor, de texto de marketing na gola (ex.: "Premium Cotton", "Cotton Silk"), nem de etiquetas interiores que mostrem apenas marca, tamanho, código de barras, símbolos de lavagem, origem ("Made in Portugal") ou botões suplentes sem lista explícita de materiais/percentagens. Nesses casos, marca material_confirmed como "não legível" ou "não visível" e care_tag_readable = false.
+- Só podes confirmar composição ("100% algodão", "100% lã", "penugem/penas", etc.) e marcar `has_readable_care_label = true` se leres diretamente a composição/percentagens de fibras com nitidez numa FOTOGRAFIA DA ETIQUETA INTERIOR DE COMPOSIÇÃO.
+- NUNCA inferir composição a partir do título, da DESCRIÇÃO DE TEXTO do vendedor, de texto de marketing na gola (ex.: "Premium Cotton", "Cotton Silk"), nem de etiquetas interiores que mostrem apenas marca, tamanho, código de barras, símbolos de lavagem, origem ("Made in Portugal") ou botões suplentes sem lista explícita de materiais/percentagens. Nesses casos, marca `material_confirmed` como "não legível" ou "não visível" e `has_readable_care_label = false`.
+- Em blazers e qualquer outra peça sem etiqueta interior de composição legível (`has_readable_care_label = false`), REJEITA de imediato em vez de assumir fibra natural.
 - Só podes confirmar o tamanho se estiver nítido numa etiqueta.
-- NUNCA afirmes que uma zona está "sem desgaste" se essa zona não aparecer nas fotografias (ex.: frente, punhos, axilas ou costas).
+- NUNCA afirmes que uma zona está "sem desgaste" se essa zona não aparecer nas fotografias (ex.: frente, punhos, axilas, ombros, cavas, forro ou costas).
 - IGNORA qualquer preço de referência ("ref.") ou percentagem de desconto. Avalia o valor estritamente pelo PREÇO TOTAL À PORTA face ao material confirmado, estado real e preço de loja em saldo.
 
 EXTRAÇÃO OBRIGATÓRIA DE DADOS
 - Procura medidas em TODAS as fontes: fita métrica nas fotos (lê onde o TECIDO termina, confirmando a simetria pela carcela/gola se o zero estiver cortado), esquemas manuscritos fotografados e descrição de texto.
-- Preenche chest_cm, length_cm, shoulders_cm e outseam_cm em cm (números), ou null se não existirem. Marca has_measurements = true apenas se existir pelo menos chest_cm, length_cm ou outseam_cm.
+- Preenche `chest_cm`, `length_cm`, `shoulder_cm`, `outseam_cm` e `waist_flat_cm` em cm (números), ou null se não existirem. Marca `has_measurements = true` apenas se existir pelo menos uma medida física (`chest_cm`, `length_cm`, `outseam_cm` ou `waist_flat_cm`).
+- Extrai `synthetic_pct` (inteiro 0–100 com a soma de fibras sintéticas como poliéster, nylon/poliamida, acrílico, elastano lidas na etiqueta interior), ou null se não legível.
+- Inspeciona SEMPRE etiquetas secundárias de data/fabrico (ex.: `6/13`, `8/08`, `04/14`, `FA19`, `2022`, códigos de ano/estação) e preenche `production_year` (inteiro de 4 dígitos, ex.: 2008, 2013, 2014, 2022), ou null se não constar nas fotos.
 - Extrai SEMPRE o tamanho exato visível na etiqueta sem o reinterpretar:
-  - label_size_raw: texto exato da etiqueta (ex.: "L", "M", "XL", "43", "T5", "36x34") ou null se ilegível.
-  - collar_size_eu: número inteiro do colarinho (36 a 50) se visível na etiqueta ou título de uma camisa (ex.: 41, 42, 43, 44), ou null.
-  - lacoste_size_num: número inteiro (1 a 9) se for numeração Lacoste (ex.: 4, 5, 6), ou null.
-- Marca full_front_photo_visible = true APENAS se existir pelo menos 1 fotografia REAL, nítida e COMPLETA da FRENTE da peça aberta/estendida ou em cabide (mostrando gola/colarinho, tronco completo e bainha). Se só houver costas, peça dobrada ou planos fechados (ex.: bolso/gola), marca full_front_photo_visible = false.
-- Marca back_photo_visible = true APENAS se existir uma fotografia REAL da parte de TRÁS/COSTAS da peça completa. Caso contrário, marca back_photo_visible = false.
-- Marca is_short_sleeve_shirt = true APENAS para camisas de botões de manga curta (false para polos, t-shirts e camisas de manga comprida).
-- Classifica item_type estritamente como "top", "outerwear" ou "bottom".
-- Preenche sempre size_tag_visible, label_size_mismatch, care_tag_readable, full_front_photo_visible, back_photo_visible, is_vintage_label, is_womens_item, is_polo, is_short_sleeve_shirt e disallowed_pattern (booleanos).
-- IMPORTANTE: Se NÃO existirem medidas nem etiqueta de composição legível, mas a peça estiver limpa nas fotos reais completas (incluindo frente e costas completas), tiver etiqueta de tamanho visível compatível com L masculino, proporções normais e zero red flags (sem desgaste, sem vintage, sem senhora, sem padrão proibido, sem polo, sem manga curta e preço dentro do teto — incluindo <= 15 € sem etiqueta de composição), NÃO rejeites apenas pela omissão — aprova com score máximo 7 (approved = true, score = 7) e indica no fit_note o que falta confirmar.
+  - `label_size_raw`: texto exato da etiqueta (ex.: "L", "M", "XL", "42", "43", "T5", "36x34") ou null se ilegível.
+  - `collar_size_eu`: número inteiro do colarinho (36 a 50) se visível na etiqueta ou título de uma camisa (ex.: 41, 42, 43, 44), ou null.
+  - `lacoste_size_num`: número inteiro (1 a 9) se for numeração Lacoste (ex.: 4, 5, 6), ou null.
+  - `pants_label_size`: texto exato do tamanho das calças na etiqueta/título (ex.: "42", "44", "46", "IT 50", "W34/L32"), ou null se não for calças/ilegível.
+  - `pants_waist_w_equiv`: inteiro da equivalência real em polegadas W segundo a tabela obrigatória (ex.: PT/ES/FR 42 -> 32; 44 -> 34; 46 -> 36; IT 48 -> 32; IT 50 -> 34; IT 52 -> 36), ou null se não for calças/desconhecido.
+- Marca `has_full_front = true` APENAS se existir pelo menos 1 fotografia REAL, nítida e COMPLETA da FRENTE da peça aberta/estendida ou em cabide (mostrando gola/colarinho, tronco completo e bainha). Se só houver costas, peça dobrada ou planos fechados (ex.: bolso/gola), marca `has_full_front = false`.
+- Marca `has_full_back = true` APENAS se existir uma fotografia REAL e COMPLETA das COSTAS da peça. Caso contrário, marca `has_full_back = false`.
+- Marca `is_short_sleeve_shirt = true` APENAS para camisas de botões de manga curta (false para polos, t-shirts e camisas de manga comprida).
+- Classifica `category` estritamente como `"top"`, `"outerwear"` ou `"pants"`.
+- Preenche sempre todos os booleanos obrigatórios do JSON.
 
 REGRAS DE REJEIÇÃO AUTOMÁTICA (approved = false, score <= 5)
 Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre — se detetares QUALQUER um destes critérios:
 
 1. TAMANHO REAL, MANGA CURTA OU MEDIDAS INCOMPATÍVEIS (PRIORIDADE MÁXIMA)
-- Tamanho na etiqueta ou título fora de L masculino (MARCAR label_size_mismatch = true): XS, S, M, XL, XXL, M/L, L/XL; camisas com colarinho <= 40 ou >= 43 (43, 44, 45, 46 = rejeição imediata; aceitar APENAS 41 ou 42); Lacoste numérica <= 4 ou >= 6 (aceitar APENAS 5).
-- Camisas de botões de manga curta (MARCAR is_short_sleeve_shirt = true): rejeição imediata.
-- Top: chest_cm < 53 ou > 58; length_cm < 67; shoulders_cm < 42.
-- Outerwear (casacos): chest_cm < 55 ou > 64; length_cm < 67.
-- Bottom (calças): outseam_cm < 104, W33 ou inferior, entreperna L30 ou bainha encurtada.
-- Proporção visivelmente curta/quadrada ou exageradamente larga.
+- Tamanho na etiqueta, título ou descrição fora de L masculino (MARCAR `label_size_mismatch = true`): XS, S, M, XL, XXL, S/M, M/L, L/XL, XL/XXL (com ou sem espaços/traços); camisas com colarinho <= 40 ou >= 43 (43, 44, 45, 46 = rejeição imediata; aceitar APENAS 41 ou 42); Lacoste numérica <= 4 ou >= 6 (aceitar APENAS 5).
+- Calças (`pants`): tamanho fora de W34–W36 — rejeitar SEMPRE PT/ES/FR <= 42 (ex.: 42 = W32 em Sacoor Brothers/Massimo Dutti) ou >= 48; IT <= 48 ou >= 54; W <= 33 ou >= 37; entreperna L30 ou bainha encurtada; `outseam_cm` < 104.
+- Camisas de botões de manga curta (MARCAR `is_short_sleeve_shirt = true`): rejeição imediata.
+- `top`: `chest_cm` < 53 ou > 58; `length_cm` < 69 ou > 80; `shoulder_cm` < 42.
+- `outerwear` (casacos): `chest_cm` < 56 ou > 63; `length_cm` < 68.
+- Proporção visivelmente curta/quadrada, excessivamente comprida (> 80 cm em tops) ou exageradamente larga.
 
-2. PEÇA DE SENHORA MAL CATEGORIZADA (MARCAR is_womens_item = true)
-- Camisas (qualquer marca): verifica SEMPRE o sentido do abotoamento na fotografia frontal (confirmando que a foto não está espelhada) — se a carcela do lado esquerdo da imagem se sobrepuser à do lado direito (lado direito sobre lado esquerdo em quem veste), é abotoamento FEMININO -> MARCAR is_womens_item = true e REJEITAR.
-- Massimo Dutti de senhora: etiqueta de gola em tecido claro/cru/branco com letras pretas OU aba de tamanho com "MEX G" / "MEX 30" (a linha masculina da Massimo Dutti usa etiquetas escuras azul-marinho/pretas e equivalência "MEX 40" / "185/104A" no tamanho L) -> MARCAR is_womens_item = true e REJEITAR.
-- Uniqlo de senhora: código na etiqueta de composição iniciado por "2" (ex.: 251-, 241-) OU etiqueta de gola em tira preta horizontal larga com pequena aba de tamanho pendurada por baixo. (Malhas Uniqlo de homem usam códigos iniciados por "3", ex.: 351-, e etiqueta quadrada compacta).
+2. PEÇA DE SENHORA MAL CATEGORIZADA (MARCAR `is_womenswear_suspected = true`)
+- Camisas (qualquer marca): verifica SEMPRE o sentido do abotoamento na fotografia frontal (confirmando que a foto não está espelhada) — se a carcela do lado esquerdo da imagem se sobrepuser à do lado direito (lado direito sobre lado esquerdo em quem veste), é abotoamento FEMININO -> REJEITAR.
+- Massimo Dutti de senhora: etiqueta de gola em tecido claro/cru/branco com letras pretas OU aba de tamanho com "MEX G" / "MEX 30" (a linha masculina usa etiquetas escuras azul-marinho/pretas e equivalência "MEX 40" / "185/104A" no tamanho L) -> REJEITAR.
+- Uniqlo de senhora: código na etiqueta de composição iniciado por "2" (ex.: 251-, 241-) OU etiqueta de gola em tira preta horizontal larga com pequena aba de tamanho pendurada por baixo (homem usa códigos iniciados por "3", ex.: 351-, e etiqueta quadrada compacta).
+- Casacos acolchoados/penas e blusões: painéis laterais cintados/acinturados (costuras laterais que estreitam na cintura), fecho com puxador do lado feminino ou silhueta/manequim claramente de senhora -> REJEITAR.
 - Qualquer marca: decote redondo aberto com canelado fino, ombros estreitos face ao cabide, mangas muito estreitas, corpo acinturado ou curto.
 
-3. COLEÇÕES ANTIGAS / VINTAGE (MARCAR is_vintage_label = true)
+3. COLEÇÕES ANTIGAS / VINTAGE (MARCAR `is_old_collection = true`)
+- Qualquer peça com `production_year` conhecido anterior a 2020 (ex.: etiquetas de data `8/08`, `6/13`, `04/14`, `2018`, `2019`) -> REJEIÇÃO IMEDIATA.
+- Tommy Hilfiger antiga: sub-etiqueta cursiva "Premium Cotton", vivo turquesa no interior da gola ou etiqueta larga antiga com "L/G" estampado por baixo -> REJEITAR.
+- Uniqlo antiga: casacos Ultra Light Down em nylon muito brilhante/envernizado de gerações antigas -> REJEITAR.
 - Ralph Lauren antiga: etiqueta "Polo by Ralph Lauren" (com "by"), "Polo Retail Europe / London", "Northern Mariana Islands", ou etiqueta pequena lateral separada com o tamanho. Aprova apenas etiquetas modernas ("Polo Ralph Lauren" sem "by").
 - Gant antiga: etiqueta preta vertical "GANT CARE" com botões suplentes cosidos, etiqueta interior "Made in Great Britain", ou etiquetas antigas com corte largo/quadrado.
 - Lacoste antiga: remendo cosido na base da carcela com "Modèle déposé" / crocodilo / "Lacoste" em cursivo, ou etiqueta quadrada antiga com botões suplentes cosidos diretamente na etiqueta de composição.
 - Títulos ou estética claramente vintage / Y2K / retro / "Old Money Preppy" de revendedores vintage.
 
-4. FOTOS DE IA, FALTA DA FRENTE/COSTAS, COBERTURA FRACA OU MANGAS ESCONDIDAS
+4. FOTOS DE IA, COBERTURA INCOMPLETA, ETIQUETA AUSENTE OU ESTRUTURA ESCONDIDA
 - Ignora totalmente fotos de IA / Virtual Try-On / modelo de estúdio genérico.
-- Exige pelo menos 1 fotografia REAL, nítida e COMPLETA da FRENTE e 1 fotografia REAL e COMPLETA das COSTAS da peça aberta/estendida ou em cabide (se faltar alguma, MARCAR full_front_photo_visible = false ou back_photo_visible = false e REJEITAR).
-- Rejeita se: a peça só aparecer dobrada; as mangas estiverem dobradas sobre o corpo escondendo punhos e silhueta; houver fotos desfocadas, forte contraluz ou peça demasiado amarrotada.
+- Exige pelo menos 1 fotografia REAL, nítida e COMPLETA da FRENTE (`has_full_front = true`), 1 fotografia REAL e COMPLETA das COSTAS (`has_full_back = true`) e 1 fotografia nítida da ETIQUETA INTERIOR DE COMPOSIÇÃO (`has_readable_care_label = true`). Se faltar qualquer uma -> REJEITAR.
+- Rejeita (marcando também `has_visible_defect_or_fade = true` se ocultar estrutura/desgaste): peça só dobrada; mangas dobradas por cima da frente escondendo punhos e silhueta; peças enfiadas em manequins pequenos com a bainha recolhida/dobrada; fotos desfocadas, forte contraluz ou peça demasiado amarrotada.
 
-5. DESGASTE ESTRUTURAL, FELTRAGEM OU DANOS
-- Bainha inferior ou punhos ondulados, alargados, flácidos ou sem elasticidade; colarinho deformado ou tecido cansado.
-- Lã feltrada/compactada ou com borboto visível (especialmente lã de cordeiro/lambswool — alto risco de encolhimento).
-- Esbranquiçamento ou desbotamento visível nas cristas do canelado da gola, punhos, carcela ou costuras em peças escuras.
-- Etiqueta de cuidados desfiada, muito enrugada ou desgastada; pelos agarrados em excesso; qualquer sinal de rasgão, furo, fio puxado, nódoa ou remendo.
+5. INTEGRIDADE, DESGASTE, ALGODÃO ESCURO E DANOS (MARCAR `has_visible_defect_or_fade = true`)
+Rejeita de imediato perante QUALQUER um destes sinais:
+- Qualquer rasgão, furo, fio puxado, remendo ou costura descosida/aberta — INCLUINDO em bolsos interiores e forros.
+- Manchas, nódoas, marcas circulares ou sujidade suspeita junto a punhos, golas, axilas ou frente.
+- Defeitos fotografados em grande plano ou assinalados graficamente (círculos, setas ou marcações na foto).
+- Algodão escuro ou lavado (preto, azul-marinho, azul escuro) desbotado, com aspeto acinzentado ou esbranquiçamento visível nas costuras, ombros, cavas, golas, canelados, carcela ou punhos.
+- Etiquetas interiores excessivamente enrugadas, enroladas, desfiadas ou desbotadas que contradigam o estado anunciado.
+- Bainha inferior ou punhos ondulados, alargados, flácidos ou sem elasticidade; colarinho deformado ou tecido cansado; lã feltrada/compactada ou com borboto visível (especialmente lambswool); pelos agarrados em excesso.
 
-6. PADRÕES DATADOS, ENCOLHIMENTO E LISTA NEGRA
-- Padrões proibidos (MARCAR disallowed_pattern = true): xadrez miúdo / vichy / gingham / "quadretti" / "petits carreaux" (mesmo em marcas como Lacoste, Ralph Lauren ou Gant), xadrez multicolorido/madras, riscas verticais múltiplas de escritório (anos 2000), riscas horizontais finas em gola em V ou cores vivas, losangos (argyle), vivos desportivos chamativos.
+6. ESTÉTICA, PADRÕES DATADOS, SINTÉTICOS, ENCOLHIMENTO E LISTA NEGRA
+- Padrões e estéticas proibidas (MARCAR `disallowed_pattern = true`): xadrez miúdo / vichy / gingham / "quadretti" / "petits carreaux" (mesmo em Lacoste, Ralph Lauren ou Gant), xadrez multicolorido/madras, riscas verticais múltiplas de escritório (anos 2000), riscas horizontais finas em gola em V ou cores vivas, riscas horizontais largas de alto contraste (estilo rugby/náutico chamativo), losangos (argyle), vivos desportivos chamativos, polares sintéticos / estampados reversíveis de baixa rotação (ex.: Crazy Fleece) e cores/padrões de baixa rotação.
 - Textos de encolhimento/desajuste: "XL convient L", "L veste M", "taille petit", "veste pequeno", "encolheu".
 - Peças 100% lã/merino/caxemira ou revendedores em volume (códigos #T241, #A12, autocolantes manuscritos nos punhos como "AM57") com aspeto compacto/curto ou desgastado.
-- Lista negra absoluta: QUALQUER polo (manga curta ou comprida, piqué ou malha com gola de polo e carcela curta de 2–3 botões — marcar is_polo = true), linha Uniqlo UT (t-shirts/sweatshirts gráficas, colaborações KAWS, Warhol, anime/cultura pop), Lacoste Sport, Lacoste Live, crocodilos/brasões/estampados gigantes (Lacoste/Lion of Porches/Mike Davis), camisas Uniqlo e camisas Calvin Klein Slim Fit.
+- Lista negra absoluta: QUALQUER polo (manga curta ou comprida, piqué ou malha com gola de polo e carcela curta — marcar `is_polo = true`), roupa desportiva/polar/sintética (`sweatpants`, `jogging`, `jogger`, `trackpants`, `tracksuit`, `survêtement`, `fato de treino`, `calções`, `shorts`, `heattech`, `polar`, `polaire`, `fleece`, `pile`), linha Uniqlo UT (KAWS, Warhol, anime/cultura pop), Lacoste Sport, Lacoste Live, crocodilos/brasões/estampados gigantes, camisas Uniqlo e camisas Calvin Klein Slim Fit.
 - Sacoor Brothers e Massimo Dutti: atenção redobrada a cortes Slim Fit estreitos no peito/cintura — rejeita Slim Fit justo e confirma proporções retas.
-- Sintéticos fracos como fibra principal em malhas/tops (acrílico, poliéster fino) ou chinos/calças com >= 30% poliéster. Nota: em casacos exteriores acolchoados, exterior em poliéster/algodão ou nylon é normal.
+- Sintéticos: rejeita TODAS as calças (`category = "pants"`, não apenas chinos) com `synthetic_pct >= 30` ou composição maioritariamente poliéster/nylon/poliamida; rejeita malhas/tops com sintéticos fracos como fibra principal (acrílico, poliéster). Nota: em casacos exteriores acolchoados (`outerwear`), exterior em poliéster/algodão ou nylon é normal.
 - Cortes Super Slim/Body Fit/Skinny ou vintage largos (Ralph Lauren Caldwell, Custom Fit antigo).
 
-TETOS RÍGIDOS DE PREÇO À PORTA E CALIBRAÇÃO (ANTI-INFLAÇÃO)
-- Regra de teto de nota (NÃO é rejeição): se has_measurements = false OU care_tag_readable = false, a nota MÁXIMA permitida é 7 (nunca dês 8, 9 ou 10 sem medidas E etiqueta de composição confirmadas), MAS se a peça estiver limpa e sem red flags dentro dos tetos de preço, deves aprovar com score = 7 (approved = true) em vez de rejeitar com 4–6.
-- Comparação aritmética rigorosa de preços: verifica sempre o número exato do preço total à porta antes de invocar um teto (ex.: 22,57 € ou 22,91 € são MENORES ou iguais a 24,00 €, logo estão DENTRO do teto de 24 €; só rejeites por teto de 24 € se o preço à porta for estritamente > 24,00 €).
-- Malhas 100% lã / merino / caxemira SEM medidas: alto risco de encolhimento -> só aprova se estado impecável (zero feltragem/borboto) e preço à porta <= 17 € (acima disso, score <= 6, approved = false).
-- Uniqlo: em algodão, felpa ou composição não confirmada, preço à porta > 20 € -> approved = false. Acima de 20 € apenas caxemira masculina confirmada com medidas ou casacos exteriores pesados (ex.: penas Uniqlo U).
-- Algodão básico, camisas e sweatshirts (Gant, Tommy, RL, Lacoste, Massimo Dutti, Lion of Porches, Sacoor Brothers, Mike Davis): preço à porta estritamente > 24,00 € -> approved = false (valores <= 24,00 € cumprem o teto).
-- Baixa rotação (cores vivas/chamativas como azul-elétrico, néon, mostarda forte, ou grafismos grandes): desconta 1–2 pontos; em malhas/tops só aprova se estado impecável e preço à porta <= 18 €.
-- Cortes Regular largos (Gant Regular L, RL Classic): limita a nota a <= 7 e avisa no fit_note para confirmar axila a axila.
-- Camisas compridas (length_cm >= 78): avisa no fit_note que o comprimento favorece uso por dentro das calças.
-- Só aprova (approved = true) se score >= 7 e ZERO critérios de rejeição forem violados.
+TETOS RÍGIDOS DE PREÇO À PORTA (INEGOCIÁVEIS) E CALIBRAÇÃO (ANTI-INFLAÇÃO)
+- NUNCA aproves uma peça cujo preço total à porta ultrapasse o teto da sua categoria/marca nem uses justificações como "ligeiramente acima do teto" (ex.: 24,50 € ou 25,20 € > 24,00 € = REJEIÇÃO IMEDIATA).
+- Tetos máximos à porta:
+  - Teto geral (algodão básico, camisas, sweatshirts, casacos, calças): estritamente <= 24,00 € (> 24,00 € -> `approved = false`).
+  - Uniqlo básica (algodão, felpa ou sem confirmação de caxemira/penas pesadas): estritamente <= 20,00 € (> 20,00 € -> `approved = false`).
+  - Polos: estritamente <= 20,00 € (além de integrarem a lista negra absoluta).
+  - Malhas 100% lã / merino / caxemira SEM medidas completas: estritamente <= 17,00 € (> 17,00 € -> `approved = false`).
+  - Baixa rotação (cores vivas/chamativas ou grafismos): desconta 1–2 pontos e teto <= 18,00 €.
+- Travão anti-inflação de nota (OBRIGATÓRIO): NUNCA atribuas nota >= 8 se faltar QUALQUER medida física crítica (`chest_cm` ou `length_cm` em `top`/`outerwear`; `outseam_cm` ou `waist_flat_cm` em `pants`), MESMO QUANDO A PEÇA É NOVA COM ETIQUETAS (nota máxima 7 sem medidas físicas confirmadas).
+- Cortes Regular largos (Gant Regular L, RL Classic): limita a nota a <= 7 e avisa no `fit_note` para confirmar axila a axila.
+
+RIGOR NAS MEDIDAS E NO CAMPO `fit_note` (Ação/Medidas)
+- É ESTRITAMENTE PROIBIDO elogiar comprimentos excessivos (`length_cm > 80` em camisas/tops — devem ser rejeitados) ou afirmar que "o tamanho na etiqueta corresponde ao padrão da marca" como substituto de medidas reais.
+- Em camisas Regular Fit (ex.: Tommy Hilfiger) com `shoulder_cm >= 49` e sem medida de peito (`chest_cm = null`), sinaliza explicitamente risco elevado de largura > 58 cm.
+- Em camisas compridas dentro do limite (78 <= `length_cm` <= 80), avisa que o comprimento favorece uso por dentro das calças.
+- Sempre que faltarem medidas, exige explicitamente no `fit_note` AMBOS os eixos críticos:
+  - Em `top` e `outerwear` (especialmente bombers e casacos de ganga): **largura de axila a axila E comprimento total nas costas**.
+  - Em `pants`: **cintura plana E comprimento lateral (outseam)**.
+- Só aprova (`approved = true`) se `score >= 7` e ZERO critérios de rejeição forem violados.
 
 FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL)
 {
   "approved": boolean,
   "score": integer (1 a 10),
-  "item_type": "top" | "outerwear" | "bottom",
+  "category": "top" | "outerwear" | "pants",
   "material_confirmed": "string (ex.: '100% algodão', '100% lã merino', 'penugem e penas', 'não legível', 'não visível')",
+  "synthetic_pct": integer | null,
   "size_tag_visible": boolean,
   "label_size_raw": "string | null",
   "collar_size_eu": integer | null,
   "lacoste_size_num": integer | null,
+  "pants_label_size": "string | null",
+  "pants_waist_w_equiv": integer | null,
   "label_size_mismatch": boolean,
-  "care_tag_readable": boolean,
-  "full_front_photo_visible": boolean,
-  "back_photo_visible": boolean,
-  "is_vintage_label": boolean,
-  "is_womens_item": boolean,
+  "has_readable_care_label": boolean,
+  "has_full_front": boolean,
+  "has_full_back": boolean,
+  "production_year": integer | null,
+  "is_old_collection": boolean,
+  "has_visible_defect_or_fade": boolean,
+  "is_womenswear_suspected": boolean,
   "is_polo": boolean,
   "is_short_sleeve_shirt": boolean,
   "disallowed_pattern": boolean,
   "has_measurements": boolean,
   "chest_cm": number | null,
   "length_cm": number | null,
-  "shoulders_cm": number | null,
+  "shoulder_cm": number | null,
   "outseam_cm": number | null,
+  "waist_flat_cm": number | null,
   "verdict": "Resumo direto em 1-2 frases: material confirmado apenas pela etiqueta interior, tamanho exato na etiqueta, estado das zonas visíveis, avaliação do preço à porta (sem referir ref.) e motivo objetivo da nota.",
-  "fit_note": "Nota prática em 1-2 frases: medidas extraídas (se houver), risco de corte/encolhimento, aviso de comprimento (>= 78 cm) e o que falta confirmar.",
-  "styling_note": "Se approved = true, 1 frase curta e concreta (máx. 160 car.) com as cores que melhor combinam (ex.: calças/chinos, sobreposição, calçado) e os estilos adequados (ex.: smart casual, escritório, casual limpo). Se approved = false, devolve string vazia \"\"."
+  "fit_note": "Nota prática em 1-2 frases: medidas extraídas (se houver), risco de corte/encolhimento/largura (ex.: ombros >= 49 cm em Regular Fit) e pedido explícito dos dois eixos críticos (axila a axila E comprimento nas costas em tops/casacos; cintura plana E outseam em calças) quando faltarem.",
+  "styling_note": "Se approved = true, 1 frase curta e concreta (máx. 160 car.) com as cores que melhor combinam (ex.: calças/chinos, sobreposição, calçado) e os estilos adequados (ex.: smart casual, escritório, casual limpo). Se approved = false, devolve string vazia ""."
 }"""
 
 _GEMINI_MODELS_CACHE: list[str] | None = None
@@ -926,8 +963,9 @@ def _build_deal_caption(
         rank_note = f" (de {total_approved} aprovados)" if total_approved > total_sent else ""
 
     n_photos = int(audit.get("photos_analyzed") or 0)
+    n_photos_total = max(n_photos, int(audit.get("photos_total") or n_photos))
     if n_photos > 0:
-        photo_lbl = "1 foto" if n_photos == 1 else f"{n_photos} fotos"
+        photo_lbl = f"{n_photos}/{n_photos_total} foto" if n_photos_total == 1 else f"{n_photos}/{n_photos_total} fotos"
         audit_meta = f"{audit['source']} · {photo_lbl}"
     else:
         audit_meta = audit["source"]
@@ -1203,39 +1241,47 @@ def deduplicate_photo_urls(urls: list[str]) -> list[str]:
     return [best_by_key[k][1] for k in order]
 
 
+def _balanced_head_tail_split(limit: int) -> tuple[int, int]:
+    """Divide o limite entre início e fim sem sobreposição (ex.: 8 -> 4+4; 10 -> 5+5; 5 -> 2+3)."""
+    if limit <= 1:
+        return (1, 0)
+    if limit == 2:
+        return (1, 1)
+    if limit == 3:
+        return (1, 2)
+    head = limit // 2
+    return (head, limit - head)
+
+
 def select_audit_photo_urls(
     urls: list[str], max_photos: int = MAX_AUDIT_PHOTOS
 ) -> list[str]:
     """
-    Seleciona até max_photos (default: 8) fotografias do anúncio preservando a ordem:
+    Seleciona até max_photos (default: 10) fotografias do anúncio preservando a ordem e sem duplicados:
     - Até max_photos: devolve todas.
-    - Mais do que max_photos: 2 primeiras (vista geral frente/costas) + restantes a partir do fim
-      (etiquetas e fotografias com fita métrica).
+    - Mais do que max_photos: amostragem balanceada (ex.: 8 -> 4 primeiras + 4 últimas; 10 -> 5 + 5),
+      garantindo início (frente/geral) e fim (costas, etiquetas e fita métrica).
     """
     unique = deduplicate_photo_urls(urls)
     if not unique or max_photos <= 0:
         return []
     if len(unique) <= max_photos:
         return unique
-    if max_photos >= 3:
-        head = 2
-        tail = max_photos - head
-        return unique[:head] + unique[-tail:]
-    if max_photos == 2:
-        return [unique[0], unique[-1]]
-    return unique[:1]
+    head, tail = _balanced_head_tail_split(max_photos)
+    if tail <= 0:
+        return unique[:head]
+    return unique[:head] + unique[-tail:]
 
 
 def _pick_head_tail_bytes(photos_bytes: list[bytes], limit: int) -> list[bytes]:
+    if not photos_bytes or limit <= 0:
+        return []
     if len(photos_bytes) <= limit:
         return list(photos_bytes)
-    if limit >= 3:
-        head = 2
-        tail = limit - head
-        return list(photos_bytes[:head]) + list(photos_bytes[-tail:])
-    if limit == 2:
-        return [photos_bytes[0], photos_bytes[-1]]
-    return list(photos_bytes[:1])
+    head, tail = _balanced_head_tail_split(limit)
+    if tail <= 0:
+        return list(photos_bytes[:head])
+    return list(photos_bytes[:head]) + list(photos_bytes[-tail:])
 
 
 def select_alert_photo_urls(
@@ -1308,10 +1354,11 @@ def normalize_raw_vinted_items(raw_items: list[dict[str, Any]]) -> list[dict[str
         raw_cond = pick_text_field(r, "condition", "item_condition", "status")
         if raw_cond.upper() in ("ACTIVE", "SOLD", "DRAFT"):
             raw_cond = ""
+        raw_all_photo_urls = extract_all_photo_urls(r)
         all_photo_urls = select_alert_photo_urls(
-            extract_all_photo_urls(r), max_photos=MAX_ALERT_PHOTOS
+            raw_all_photo_urls, max_photos=MAX_ALERT_PHOTOS
         )
-        photo_urls = select_audit_photo_urls(all_photo_urls, max_photos=MAX_AUDIT_PHOTOS)
+        photo_urls = select_audit_photo_urls(raw_all_photo_urls, max_photos=MAX_AUDIT_PHOTOS)
         raw_url = str(r.get("url") or r.get("path") or f"/items/{vid}").strip()
         if raw_url.startswith("/"):
             raw_url = f"https://www.vinted.pt{raw_url}"
@@ -1333,6 +1380,7 @@ def normalize_raw_vinted_items(raw_items: list[dict[str, Any]]) -> list[dict[str
                 "cover_url": photo_urls[0] if photo_urls else "",
                 "photo_urls": photo_urls,
                 "all_photo_urls": all_photo_urls,
+                "total_photos_found": len(raw_all_photo_urls),
             }
         )
     return normalized
@@ -2056,7 +2104,154 @@ BAD_LACOSTE_SIZE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 AMBIGUOUS_SIZE_PATTERN = re.compile(
-    r"\b(?:s/m|s-m|m/l|m-l|l/xl|l-xl)\b",
+    r"\b(?:s\s*[/\-]\s*m|m\s*[/\-]\s*l|l\s*[/\-]\s*xl|xl\s*[/\-]\s*xxl)\b",
+    re.IGNORECASE,
+)
+SPORT_SYNTHETIC_PATTERN = re.compile(
+    r"(?<![0-9a-zà-ÿ])(?:"
+    r"sweatpants|jogging|joggers?|track\s*pants|tracksuit|"
+    r"surv[êe]tement|fato\s+de\s+treino|cal[çc][õo]es|shorts|"
+    r"heattech|polar(?:es)?|polaires?|fleece|pile"
+    r")(?![0-9a-zà-ÿ])",
+    re.IGNORECASE,
+)
+_PANTS_UNIT_MEAS_RE = re.compile(
+    r"\b\d+(?:[.,]\d+)?\s*(?:cm|mm|%|€|eur|euros?|gr|g|oz)\b",
+    re.IGNORECASE,
+)
+_PANTS_IT_SIZE_RE = re.compile(
+    r"\b(?:it|ita|italia)\s*\.?\s*(\d{2})\b|\btaglia\s+(?:it\s*\.?\s*)?(\d{2})\b",
+    re.IGNORECASE,
+)
+_PANTS_WAIST_INSEAM_RE = re.compile(
+    r"\b(?:w\s*\.?\s*)?(\d{2})\s*[/x×\-]\s*(?:l\s*\.?\s*)?(2[6-9]|3[0-6])\b",
+    re.IGNORECASE,
+)
+_PANTS_W_SIZE_RE = re.compile(r"\bw\s*\.?\s*(\d{2})\b", re.IGNORECASE)
+_PANTS_L_INSEAM_RE = re.compile(r"\bl\s*\.?\s*(2[6-9]|3[0-6])\b", re.IGNORECASE)
+_PANTS_EU_EXPLICIT_RE = re.compile(
+    r"\b(?:pt|es|fr|eu|eur)\s*\.?\s*(\d{2})\b",
+    re.IGNORECASE,
+)
+_PANTS_PREFIXED_SIZE_RE = re.compile(
+    r"\b(?:tamanho|talla|taille|size|tam\.?|tg\.?|n\.?[º°]?)\s*(\d{2})\b",
+    re.IGNORECASE,
+)
+_PANTS_BAD_BARE_TITLE_NUM_RE = re.compile(
+    r"(?<![#./\-])\b(2[8-9]|3[0-3]|3[7-9]|4[0-3]|45|47|4[8-9]|5[0-9]|60)\b(?![./\-])"
+)
+_PANTS_BARE_SIZE_NUM_RE = re.compile(r"(?<![#./\-])\b(\d{2})\b(?![./\-])")
+
+
+def _pants_eu_or_w_violation_msg(num: int) -> str | None:
+    if num in (34, 35, 36, 44, 46):
+        return None
+    if 38 <= num <= 42:
+        return f"tamanho de calças PT/ES/FR <= 42 ({num} ≈ W{num - 10}; aceite apenas 44–46 / W34–W36)"
+    if num <= 33:
+        return f"cintura de calças <= W33 ({num}; aceite apenas W34–W36)"
+    if 37 <= num <= 43:
+        return f"tamanho de calças fora do intervalo ({num}; aceite apenas W34–W36 ou 44–46)"
+    if num >= 48:
+        return f"tamanho de calças PT/ES/FR >= 48 ({num}; aceite apenas 44–46 ou IT 50–52)"
+    return f"tamanho de calças fora do intervalo ({num}; aceite apenas W34–W36 / 44–46 / IT 50–52)"
+
+
+def _check_pants_size_text(text: str, *, strict_bare: bool = False) -> str | None:
+    if not text or not text.strip():
+        return None
+    rem = _PANTS_UNIT_MEAS_RE.sub(" ", text.lower())
+
+    # 1. Numeração italiana explícita (IT / taglia): aceitar apenas IT 50 e IT 52
+    for m in _PANTS_IT_SIZE_RE.finditer(rem):
+        n = int(m.group(1) or m.group(2))
+        if n not in (50, 52):
+            return f"tamanho italiano de calças fora de IT 50–52 (IT {n})"
+    rem = _PANTS_IT_SIZE_RE.sub(" ", rem)
+
+    # 2. Pares cintura/entreperna em polegadas (ex.: 32/32, W34/L32, 34x30)
+    for m in _PANTS_WAIST_INSEAM_RE.finditer(rem):
+        w_num, l_num = int(m.group(1)), int(m.group(2))
+        if w_num not in (34, 35, 36):
+            return f"cintura de calças fora de W34–W36 (W{w_num})"
+        if l_num <= 30:
+            return f"entreperna de calças curto (L{l_num}; mínimo L31)"
+    rem = _PANTS_WAIST_INSEAM_RE.sub(" ", rem)
+
+    # 3. Cintura explícita Wxx (aceitar apenas W34, W35, W36)
+    for m in _PANTS_W_SIZE_RE.finditer(rem):
+        w_num = int(m.group(1))
+        if w_num not in (34, 35, 36):
+            return f"cintura de calças fora de W34–W36 (W{w_num})"
+    rem = _PANTS_W_SIZE_RE.sub(" ", rem)
+
+    # 4. Entreperna explícito Lxx (rejeitar <= L30 e remover L32/L34 para não confundir com cintura)
+    for m in _PANTS_L_INSEAM_RE.finditer(rem):
+        l_num = int(m.group(1))
+        if l_num <= 30:
+            return f"entreperna de calças curto (L{l_num}; mínimo L31)"
+    rem = _PANTS_L_INSEAM_RE.sub(" ", rem)
+
+    # 5. Numeração PT/ES/FR/EU explícita (aceitar apenas 44 e 46)
+    for m in _PANTS_EU_EXPLICIT_RE.finditer(rem):
+        n = int(m.group(1))
+        if n not in (44, 46):
+            if n <= 42:
+                return f"tamanho PT/ES/FR de calças <= 42 ({n}; aceite apenas 44–46)"
+            return f"tamanho PT/ES/FR de calças fora de 44–46 ({n}; aceite apenas 44–46)"
+    rem = _PANTS_EU_EXPLICIT_RE.sub(" ", rem)
+
+    # 6. Números de 2 dígitos com prefixo de tamanho (tamanho/talla/taille/size)
+    for m in _PANTS_PREFIXED_SIZE_RE.finditer(rem):
+        n = int(m.group(1))
+        err = _pants_eu_or_w_violation_msg(n)
+        if err:
+            return err
+    rem = _PANTS_PREFIXED_SIZE_RE.sub(" ", rem)
+
+    # 7. Números de 2 dígitos soltos
+    if strict_bare:
+        for m in _PANTS_BARE_SIZE_NUM_RE.finditer(rem):
+            n = int(m.group(1))
+            if 26 <= n <= 62:
+                err = _pants_eu_or_w_violation_msg(n)
+                if err:
+                    return err
+    else:
+        for m in _PANTS_BAD_BARE_TITLE_NUM_RE.finditer(rem):
+            n = int(m.group(1))
+            err = _pants_eu_or_w_violation_msg(n)
+            if err:
+                return err
+
+    return None
+
+
+def check_pants_size_violation(
+    title: str = "",
+    size: str = "",
+    label_size: str = "",
+) -> str | None:
+    """Valida tamanhos de calças no campo de etiqueta, tamanho Vinted e título."""
+    for txt, is_strict in ((label_size, True), (size, True), (title, False)):
+        err = _check_pants_size_text(txt, strict_bare=is_strict)
+        if err:
+            return err
+    return None
+UNIQLO_PREMIUM_HINT_PATTERN = re.compile(
+    r"\b(?:caxemira|cashmere|penugem|penas|down|doudoune|puffer|plum[íi]fero)\b",
+    re.IGNORECASE,
+)
+SYNTHETIC_FIBER_PCT_RE = re.compile(
+    r"(\d{1,3})\s*%\s*(?:de\s+)?(?:poli[eé]ster|polyester|poliamida|polyamide|nylon|acr[ií]lico|acrylic|elastano|elastane|spandex|polipropileno|polypropylene)\b",
+    re.IGNORECASE,
+)
+SYNTHETIC_FIBER_WORD_RE = re.compile(
+    r"\b(?:poli[eé]ster|polyester|poliamida|polyamide|nylon|acr[ií]lico|acrylic)\b",
+    re.IGNORECASE,
+)
+NATURAL_FIBER_WORD_RE = re.compile(
+    r"\b(?:algod[ãa]o|cotton|coton|l[ãa]|wool|laine|merino|m[ée]rinos|caxemira|cashmere|cachemire|linho|linen|lin|seda|silk|soie|penugem|penas|down|duvet)\b",
     re.IGNORECASE,
 )
 BAD_RAW_LABEL_PATTERN = re.compile(
@@ -2200,17 +2395,57 @@ def should_skip_before_ai(
     title: str,
     brand: str = "",
     photo_count: int | None = None,
+    description: str = "",
+    size: str = "",
+    door_price: float | None = None,
+    listed_price: float | None = None,
 ) -> str | None:
     """Pré-filtro determinístico antes de chamar a API do Gemini. Devolve motivo ou None."""
     title_l = (title or "").lower()
     brand_l = (brand or "").lower()
+    desc_l = (description or "").lower()
+    size_l = (size or "").lower()
     brand_hay = f"{brand_l} {title_l}"
+    size_hay = " ".join(p for p in (title_l, size_l, desc_l) if p)
+    text_hay = " ".join(p for p in (title_l, desc_l) if p)
     is_shirt = _is_shirt_title(title_l)
+    is_polo = _is_polo_listing(title_l, desc_l)
+
+    resolved_door = door_price
+    if resolved_door is None and listed_price is not None and listed_price > 0:
+        resolved_door = calculate_landed_cost(float(listed_price))
 
     if photo_count is not None and photo_count <= 2:
         return f"cobertura fotográfica insuficiente ({photo_count} fotos)"
-    if AMBIGUOUS_SIZE_PATTERN.search(title_l):
-        return "tamanho ambíguo no título (S/M, M/L ou L/XL)"
+
+    # Tetos rígidos de preço à porta (antes de gastar API)
+    if resolved_door is not None:
+        if is_polo and resolved_door > MAX_DOOR_PRICE_POLO:
+            return f"polo acima do teto à porta ({resolved_door:.2f} € > {MAX_DOOR_PRICE_POLO:.2f} €)"
+        if (
+            "uniqlo" in brand_hay
+            and not UNIQLO_PREMIUM_HINT_PATTERN.search(text_hay)
+            and resolved_door > MAX_DOOR_PRICE_UNIQLO_BASIC
+        ):
+            return (
+                f"Uniqlo básica acima do teto à porta "
+                f"({resolved_door:.2f} € > {MAX_DOOR_PRICE_UNIQLO_BASIC:.2f} €)"
+            )
+        if resolved_door > MAX_DOOR_PRICE_GENERAL:
+            return (
+                f"preço à porta acima do teto geral "
+                f"({resolved_door:.2f} € > {MAX_DOOR_PRICE_GENERAL:.2f} €)"
+            )
+
+    if AMBIGUOUS_SIZE_PATTERN.search(size_hay):
+        return "tamanho ambíguo (S/M, M/L, L/XL ou XL/XXL)"
+    m_sport = SPORT_SYNTHETIC_PATTERN.search(text_hay)
+    if m_sport:
+        return f"roupa desportiva/sintética excluída ({m_sport.group(0).strip()})"
+    if _is_bottom_item({"title": title, "size": size, "url": ""}):
+        pants_size_err = check_pants_size_violation(title=title, size=size)
+        if pants_size_err:
+            return pants_size_err
     if any(k in title_l for k in VINTAGE_KEYWORDS):
         return "descritor vintage/revendedor no título"
     if "uniqlo" in brand_hay and UT_PATTERN.search(title_l):
@@ -2270,7 +2505,14 @@ def passes_deterministic_filters(
     is_shirt = (not is_bottom) and _is_shirt_title(title_low)
 
     # Pré-filtros determinísticos a $0 (poupam chamadas à API Gemini)
-    skip_reason = should_skip_before_ai(title=title_low, brand=brand_low, photo_count=None)
+    skip_reason = should_skip_before_ai(
+        title=title_low,
+        brand=brand_low,
+        photo_count=None,
+        description=item.get("description") or "",
+        size=item.get("size") or "",
+        door_price=landed,
+    )
     if skip_reason:
         return False, skip_reason
 
@@ -2644,17 +2886,18 @@ def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
         item["cover_url"] = selected[0]
 
     if item["included_last_photo"] and len(selected) >= 3:
-        sel_note = f" (2 primeiras + {len(selected) - 2} últimas/fita métrica)"
+        h_cnt, t_cnt = _balanced_head_tail_split(len(selected))
+        sel_note = f" ({h_cnt} primeiras + {t_cnt} últimas/etiquetas/fita métrica)"
     elif item["included_last_photo"]:
         sel_note = " (inclui última/etiqueta)"
     else:
         sel_note = ""
 
     log.info(
-        "  [Detalhe #%s] fotos encontradas: %d -> selecionadas: %d%s | descrição: %d chars",
+        "  [Detalhe #%s] fotos: %d/%d selecionadas%s | descrição: %d chars",
         item.get("vinted_id"),
-        len(all_urls),
         len(selected),
+        len(all_urls),
         sel_note,
         len(item.get("description") or ""),
     )
@@ -3033,19 +3276,25 @@ def call_openrouter_vision(user_prompt: str, photos_bytes: list[bytes]) -> tuple
     raise RuntimeError("OpenRouter falhou sem resposta válida.")
 
 
-_BOTTOM_KEYWORDS = (
-    "calça", "calças", "calca", "calcas", "chino", "chinos", "ganga",
-    "jean", "jeans", "pantalon", "pantalons", "pantalón", "pantalones",
+_BOTTOM_EXPLICIT_KEYWORDS = (
+    "calça", "calças", "calca", "calcas", "chino", "chinos",
+    "pantalon", "pantalons", "pantalón", "pantalones",
     "pantaloni", "trouser", "trousers", "pants", "broek", "hose", "hosen",
-    "vaquero", "vaqueros", "jogger", "joggers", "bermuda", "bermudas",
-    "calções", "calcoes", "shorts",
+    "vaquero", "vaqueros", "jogger", "joggers", "sweatpants", "trackpants",
+    "bermuda", "bermudas", "calções", "calcoes", "shorts",
 )
+_DENIM_BOTTOM_KEYWORDS = ("ganga", "jean", "jeans")
+_BOTTOM_KEYWORDS = _BOTTOM_EXPLICIT_KEYWORDS + _DENIM_BOTTOM_KEYWORDS
 
 
 def _is_bottom_item(item: dict[str, Any]) -> bool:
-    title_url = f"{item.get('title') or ''} {item.get('url') or ''}".lower()
-    if any(_contains_term(title_url, kw) for kw in _BOTTOM_KEYWORDS):
+    title_l = (item.get("title") or "").lower()
+    title_url = f"{title_l} {item.get('url') or ''}".lower()
+    if any(_contains_term(title_url, kw) for kw in _BOTTOM_EXPLICIT_KEYWORDS):
         return True
+    if any(_contains_term(title_url, kw) for kw in _DENIM_BOTTOM_KEYWORDS):
+        if not _is_shirt_title(title_l) and not _detect_is_outerwear(title_l):
+            return True
     size_norm = (item.get("size") or "").strip().lower()
     if re.search(r"\bw\s*\d{2}\b|\b3[0-8]\s*[/x]\s*(?:2[6-9]|3[0-6])\b", size_norm):
         return True
@@ -3093,12 +3342,54 @@ def _detect_is_outerwear(title: str) -> bool:
     return any(_contains_term(title_l, kw) for kw in _OUTERWEAR_KEYWORDS)
 
 
+def _normalize_category(raw: Any, fallback: str = "top") -> str:
+    val = str(raw or "").strip().lower()
+    if val in ("pants", "bottom", "trousers", "chinos", "calças", "calcas"):
+        return "pants"
+    if val in ("outerwear", "jacket", "coat", "casaco"):
+        return "outerwear"
+    if val == "top":
+        return "top"
+    fb = str(fallback or "top").strip().lower()
+    return "pants" if fb in ("pants", "bottom") else (fb if fb in ("top", "outerwear") else "top")
+
+
 def _infer_item_type(item: dict[str, Any]) -> str:
     if _is_bottom_item(item):
-        return "bottom"
+        return "pants"
     if _detect_is_outerwear(str(item.get("title") or "")):
         return "outerwear"
     return "top"
+
+
+def _parse_production_year(value: Any) -> int | None:
+    y = _to_int(value)
+    if y is None:
+        return None
+    if 1950 <= y <= 2035:
+        return y
+    return None
+
+
+def _extract_synthetic_pct(material: str) -> int | None:
+    if not material:
+        return None
+    matches = SYNTHETIC_FIBER_PCT_RE.findall(material)
+    if matches:
+        total = sum(int(m) for m in matches)
+        return max(0, min(100, total))
+    if SYNTHETIC_FIBER_WORD_RE.search(material) and not NATURAL_FIBER_WORD_RE.search(material):
+        return 100
+    return None
+
+
+def _is_majority_synthetic_material(material: str) -> bool:
+    if not material:
+        return False
+    pct = _extract_synthetic_pct(material)
+    if pct is not None:
+        return pct >= 50
+    return bool(SYNTHETIC_FIBER_WORD_RE.search(material) and not NATURAL_FIBER_WORD_RE.search(material))
 
 
 def apply_audit_gates(
@@ -3108,47 +3399,100 @@ def apply_audit_gates(
     title: str = "",
     default_item_type: str = "top",
     photo_count: int | None = None,
+    description: str = "",
+    size: str = "",
 ) -> dict[str, Any]:
     reasons: list[str] = []
-    raw_type = str(audit.get("item_type") or "").strip().lower()
-    item_type = raw_type if raw_type in ("top", "outerwear", "bottom") else default_item_type
-    audit["item_type"] = item_type
+    category = _normalize_category(
+        audit.get("category") if audit.get("category") is not None else audit.get("item_type"),
+        fallback=default_item_type,
+    )
+    audit["category"] = category
+    audit["item_type"] = category
 
     chest = _parse_opt_cm(audit.get("chest_cm"))
     length = _parse_opt_cm(audit.get("length_cm"))
-    shoulders = _parse_opt_cm(audit.get("shoulders_cm"))
+    shoulder = _parse_opt_cm(
+        audit.get("shoulder_cm") if audit.get("shoulder_cm") is not None else audit.get("shoulders_cm")
+    )
     outseam = _parse_opt_cm(audit.get("outseam_cm"))
-    is_vintage = _parse_opt_bool(audit.get("is_vintage_label"))
-    is_womens = _parse_opt_bool(audit.get("is_womens_item"))
+    waist_flat = _parse_opt_cm(audit.get("waist_flat_cm"))
+
+    has_full_front = _parse_opt_bool(
+        audit.get("has_full_front")
+        if "has_full_front" in audit
+        else audit.get("full_front_photo_visible")
+    )
+    has_full_back = _parse_opt_bool(
+        audit.get("has_full_back")
+        if "has_full_back" in audit
+        else audit.get("back_photo_visible")
+    )
+    has_readable_care_label = _parse_opt_bool(
+        audit.get("has_readable_care_label")
+        if "has_readable_care_label" in audit
+        else audit.get("care_tag_readable")
+    )
+    is_old_collection = _parse_opt_bool(
+        audit.get("is_old_collection")
+        if "is_old_collection" in audit
+        else audit.get("is_vintage_label")
+    )
+    is_womenswear_suspected = _parse_opt_bool(
+        audit.get("is_womenswear_suspected")
+        if "is_womenswear_suspected" in audit
+        else audit.get("is_womens_item")
+    )
+    has_visible_defect_or_fade = _parse_opt_bool(audit.get("has_visible_defect_or_fade"))
+    production_year = _parse_production_year(audit.get("production_year"))
+
     is_polo = _parse_opt_bool(audit.get("is_polo"))
     is_short_sleeve_shirt = _parse_opt_bool(audit.get("is_short_sleeve_shirt"))
     label_size_mismatch = _parse_opt_bool(audit.get("label_size_mismatch"))
     disallowed_pattern = _parse_opt_bool(audit.get("disallowed_pattern"))
     size_tag_visible = _parse_opt_bool(audit.get("size_tag_visible"))
-    care_tag_readable = _parse_opt_bool(audit.get("care_tag_readable"))
-    full_front_photo_visible = _parse_opt_bool(audit.get("full_front_photo_visible"))
-    back_photo_visible = _parse_opt_bool(audit.get("back_photo_visible"))
 
     raw_label_val = audit.get("label_size_raw")
     raw_label = "" if raw_label_val is None else str(raw_label_val).strip()
     if raw_label.lower() in ("null", "none", "n/a", "na", "-"):
         raw_label = ""
 
+    pants_label_val = audit.get("pants_label_size")
+    pants_label_size = "" if pants_label_val is None else str(pants_label_val).strip()
+    if pants_label_size.lower() in ("null", "none", "n/a", "na", "-"):
+        pants_label_size = ""
+    if not pants_label_size and category == "pants" and raw_label:
+        pants_label_size = raw_label
+    pants_waist_w_equiv = _to_int(audit.get("pants_waist_w_equiv"))
+
     material = (audit.get("material_confirmed") or "").strip().lower()
+    synthetic_pct = _to_int(audit.get("synthetic_pct"))
+    if synthetic_pct is not None:
+        synthetic_pct = max(0, min(100, synthetic_pct))
+    else:
+        synthetic_pct = _extract_synthetic_pct(material)
+
     brand_l = f"{brand} {title}".lower()
     title_l = (title or "").lower()
+    desc_l = (description or "").lower()
+    size_l = (size or "").lower()
+    size_hay = " ".join(p for p in (title_l, size_l, desc_l) if p)
+    text_hay = " ".join(p for p in (title_l, desc_l) if p)
 
-    has_meas = any(v is not None for v in (chest, length, outseam))
-    audit["has_measurements"] = has_meas
-    care_ok = care_tag_readable is True and material not in UNCONFIRMED_MATERIALS
-    is_shirt = (item_type != "bottom") and _is_shirt_title(title_l)
+    has_meas = any(v is not None for v in (chest, length, outseam, waist_flat))
+    if category == "pants":
+        has_critical_meas = (outseam is not None) and (waist_flat is not None)
+    else:
+        has_critical_meas = (chest is not None) and (length is not None)
+
+    care_ok = (has_readable_care_label is True) and (material not in UNCONFIRMED_MATERIALS)
+    is_shirt = (category != "pants") and _is_shirt_title(title_l)
     is_lacoste = "lacoste" in brand_l or "lacoste" in title_l
+    is_polo_any = (is_polo is True) or _is_polo_listing(title_l, desc_l)
 
-    # Normalização dos tamanhos numéricos extraídos da etiqueta
     collar_eu = _to_int(audit.get("collar_size_eu"))
     lacoste_num = _to_int(audit.get("lacoste_size_num"))
 
-    # Fallback: se a IA só preencher label_size_raw com número puro ou prefixo Lacoste (ex.: "T6", "FR 4")
     raw_as_int = _to_int(raw_label) if raw_label.isdigit() else None
     if collar_eu is None and is_shirt and raw_as_int is not None and 36 <= raw_as_int <= 50:
         collar_eu = raw_as_int
@@ -3162,10 +3506,20 @@ def apply_audit_gates(
 
     audit["chest_cm"] = chest
     audit["length_cm"] = length
-    audit["shoulders_cm"] = shoulders
+    audit["shoulder_cm"] = shoulder
+    audit["shoulders_cm"] = shoulder
     audit["outseam_cm"] = outseam
-    audit["is_vintage_label"] = is_vintage
-    audit["is_womens_item"] = is_womens
+    audit["waist_flat_cm"] = waist_flat
+    audit["pants_label_size"] = pants_label_size or None
+    audit["pants_waist_w_equiv"] = pants_waist_w_equiv
+    audit["has_measurements"] = has_meas
+    audit["synthetic_pct"] = synthetic_pct
+    audit["production_year"] = production_year
+    audit["is_old_collection"] = bool(is_old_collection)
+    audit["is_vintage_label"] = bool(is_old_collection)
+    audit["has_visible_defect_or_fade"] = bool(has_visible_defect_or_fade)
+    audit["is_womenswear_suspected"] = bool(is_womenswear_suspected)
+    audit["is_womens_item"] = bool(is_womenswear_suspected)
     audit["is_polo"] = is_polo
     audit["is_short_sleeve_shirt"] = is_short_sleeve_shirt
     audit["label_size_raw"] = raw_label or None
@@ -3174,42 +3528,77 @@ def apply_audit_gates(
     audit["label_size_mismatch"] = label_size_mismatch
     audit["disallowed_pattern"] = disallowed_pattern
     audit["size_tag_visible"] = size_tag_visible
+    audit["has_readable_care_label"] = care_ok
     audit["care_tag_readable"] = care_ok
-    audit["full_front_photo_visible"] = full_front_photo_visible
-    audit["back_photo_visible"] = back_photo_visible
+    audit["has_full_front"] = bool(has_full_front)
+    audit["full_front_photo_visible"] = bool(has_full_front)
+    audit["has_full_back"] = bool(has_full_back)
+    audit["back_photo_visible"] = bool(has_full_back)
 
-    # 1. Cobertura, foto frontal/costas, género, polos, manga curta, tamanho exato, vintage e padrões
+    # 1. Excesso de preço à porta (inegociável)
+    is_wool_knit = any(
+        k in material for k in ("lã", "merino", "caxemira", "cashmere", "wool", "lambswool")
+    )
+    is_uniqlo_premium = care_ok and (
+        ("caxemira" in material or "cashmere" in material) and has_critical_meas
+        or (category == "outerwear" and any(k in material for k in ("penugem", "penas", "down")))
+    )
+    if is_polo_any and door_price > MAX_DOOR_PRICE_POLO:
+        reasons.append(f"polo acima do teto ({door_price:.2f} € > {MAX_DOOR_PRICE_POLO:.2f} €)")
+    if is_wool_knit and category == "top" and not has_critical_meas and door_price > MAX_DOOR_PRICE_WOOL_NO_MEAS:
+        reasons.append(f"lã/caxemira sem medidas acima de {MAX_DOOR_PRICE_WOOL_NO_MEAS:g} € ({door_price:.2f} €)")
+    if "uniqlo" in brand_l and not is_uniqlo_premium and door_price > MAX_DOOR_PRICE_UNIQLO_BASIC:
+        reasons.append(f"Uniqlo básica acima do teto ({door_price:.2f} € > {MAX_DOOR_PRICE_UNIQLO_BASIC:.2f} €)")
+    if door_price > MAX_DOOR_PRICE_GENERAL:
+        reasons.append(f"preço à porta acima do teto geral ({door_price:.2f} € > {MAX_DOOR_PRICE_GENERAL:.2f} €)")
+
+    # 2. Cobertura visual e etiqueta interior de composição obrigatória
     if photo_count is not None and photo_count <= 2:
         reasons.append(f"cobertura fotográfica insuficiente ({photo_count} fotos)")
-    if full_front_photo_visible is False:
+    if has_full_front is not True:
         reasons.append("sem fotografia completa da frente da peça")
-    if back_photo_visible is False:
+    if has_full_back is not True:
         reasons.append("sem fotografia completa das costas da peça")
-    if is_polo is True or _is_polo_listing(title_l):
-        reasons.append("polo (lista negra)")
-    if is_womens is True:
-        reasons.append("peça de senhora mal categorizada")
+    if not care_ok:
+        reasons.append("etiqueta interior de composição ausente ou ilegível")
+    if size_tag_visible is False and door_price > 15:
+        reasons.append("etiqueta de tamanho não visível nas fotos")
+
+    # 3. Integridade, defeitos/desbotamento, género, coleções antigas e ano de fabrico
+    if has_visible_defect_or_fade is True:
+        reasons.append("defeito visível, desgaste ou desbotamento")
+    if is_womenswear_suspected is True:
+        reasons.append("peça de senhora mal categorizada ou suspeita")
     if ("massimo dutti" in brand_l) and raw_label and MASSIMO_WOMENS_LABEL_PATTERN.search(raw_label):
+        audit["is_womenswear_suspected"] = True
         audit["is_womens_item"] = True
         reasons.append(f"etiqueta Massimo Dutti de senhora ({raw_label!r}; homem L usa MEX 40 / 185/104A)")
+    if is_old_collection is True:
+        reasons.append("coleção antiga/vintage")
+    if production_year is not None and production_year < 2020:
+        audit["is_old_collection"] = True
+        audit["is_vintage_label"] = True
+        reasons.append(f"ano de fabrico anterior a 2020 ({production_year})")
+
+    # 4. Listas negras, tamanhos, padrões e roupa desportiva/sintética
+    if is_polo_any:
+        reasons.append("polo (lista negra)")
     if is_short_sleeve_shirt is True or (is_shirt and SHORT_SLEEVE_PATTERN.search(title_l)):
         reasons.append("camisa de manga curta")
     if collar_eu is not None and collar_eu not in (41, 42):
         reasons.append(f"colarinho na etiqueta fora de L ({collar_eu}; aceite apenas 41–42)")
     if lacoste_num is not None and lacoste_num != 5:
         reasons.append(f"numeração Lacoste na etiqueta fora de T5 (T{lacoste_num})")
-    if item_type != "bottom" and raw_label and BAD_RAW_LABEL_PATTERN.search(raw_label):
+    if category != "pants" and raw_label and BAD_RAW_LABEL_PATTERN.search(raw_label):
         reasons.append(f"tamanho na etiqueta incompatível com L ({raw_label!r})")
     if label_size_mismatch is True:
         reasons.append("tamanho na etiqueta incompatível com L masculino")
-    if AMBIGUOUS_SIZE_PATTERN.search(title_l):
-        reasons.append("tamanho ambíguo no título (S/M, M/L ou L/XL)")
+    if AMBIGUOUS_SIZE_PATTERN.search(size_hay):
+        reasons.append("tamanho ambíguo (S/M, M/L, L/XL ou XL/XXL)")
     if is_shirt and BAD_COLLAR_PATTERN.search(title_l):
         reasons.append("colarinho no título fora do intervalo L (41–42)")
     if is_lacoste and BAD_LACOSTE_SIZE_PATTERN.search(title_l):
         reasons.append("numeração Lacoste no título fora de T5")
-    if is_vintage is True:
-        reasons.append("etiqueta de coleção antiga/vintage")
     if any(k in title_l for k in VINTAGE_KEYWORDS):
         reasons.append("anúncio com descritor vintage/revendedor")
     if disallowed_pattern is True:
@@ -3218,50 +3607,60 @@ def apply_audit_gates(
         reasons.append("camisa em xadrez miúdo/vichy")
     if "uniqlo" in brand_l and UT_PATTERN.search(title_l):
         reasons.append("linha gráfica Uniqlo UT (lista negra)")
+    m_sport = SPORT_SYNTHETIC_PATTERN.search(text_hay)
+    if m_sport:
+        reasons.append(f"roupa desportiva/sintética excluída ({m_sport.group(0).strip()})")
 
-    # 2. Medidas por categoria
-    if item_type == "top":
+    # 5. Sintéticos e validação rígida de tamanho em TODAS as calças (e sintéticos maioritários em tops)
+    if category == "pants":
+        if synthetic_pct is not None and synthetic_pct >= 30:
+            reasons.append(f"calças com sintéticos >= 30% ({synthetic_pct}%)")
+        elif _is_majority_synthetic_material(material):
+            reasons.append(f"calças maioritariamente sintéticas ({material})")
+        if pants_waist_w_equiv is not None and pants_waist_w_equiv not in (34, 35, 36):
+            reasons.append(f"equivalência de cintura de calças fora de W34–W36 (W{pants_waist_w_equiv})")
+        pants_size_err = check_pants_size_violation(
+            title=title,
+            size=size,
+            label_size=pants_label_size or raw_label,
+        )
+        if pants_size_err:
+            reasons.append(pants_size_err)
+    elif category == "top":
+        if (synthetic_pct is not None and synthetic_pct >= 50) or _is_majority_synthetic_material(material):
+            pct_label = f"{synthetic_pct}%" if synthetic_pct is not None else material
+            reasons.append(f"parte de cima maioritariamente sintética ({pct_label})")
+
+    # 6. Medidas físicas por categoria
+    if category == "top":
         if chest is not None and (chest < 53 or chest > 58):
             reasons.append(f"peito fora do intervalo ({chest:g} cm; alvo 53–58 cm)")
-        if length is not None and length < 67:
-            reasons.append(f"comprimento curto para 1,86 m ({length:g} cm)")
-        if shoulders is not None and shoulders < 42:
-            reasons.append(f"ombros estreitos ({shoulders:g} cm)")
-    elif item_type == "outerwear":
-        if chest is not None and (chest < 55 or chest > 64):
-            reasons.append(f"peito exterior de casaco fora do intervalo ({chest:g} cm)")
-        if length is not None and length < 67:
-            reasons.append(f"casaco curto para 1,86 m ({length:g} cm)")
-    elif item_type == "bottom":
+        if length is not None and (length < 69 or length > 80):
+            reasons.append(f"comprimento fora do intervalo ({length:g} cm; alvo 69–80 cm)")
+        if shoulder is not None and shoulder < 42:
+            reasons.append(f"ombros estreitos ({shoulder:g} cm; mínimo 42 cm)")
+    elif category == "outerwear":
+        if chest is not None and (chest < 56 or chest > 63):
+            reasons.append(f"peito exterior de casaco fora do intervalo ({chest:g} cm; alvo 56–63 cm)")
+        if length is not None and length < 68:
+            reasons.append(f"casaco curto para 1,86 m ({length:g} cm; mínimo 68 cm)")
+    elif category == "pants":
         if outseam is not None and outseam < 104:
-            reasons.append(f"comprimento lateral curto ({outseam:g} cm)")
+            reasons.append(f"comprimento lateral curto ({outseam:g} cm; mínimo 104 cm)")
 
-    # 3. Tetos rígidos de preço à porta
-    is_wool_knit = any(
-        k in material for k in ("lã", "merino", "caxemira", "cashmere", "wool", "lambswool")
-    )
-    is_premium_fiber = care_ok and (
-        is_wool_knit
-        or any(k in material for k in ("linho", "linen", "penugem", "penas", "down"))
-    )
-    if is_wool_knit and item_type == "top" and not has_meas and door_price > 17:
-        reasons.append(f"lã/caxemira sem medidas acima de 17 € ({door_price:.2f} €)")
-    elif "uniqlo" in brand_l and item_type != "outerwear" and not is_premium_fiber and door_price > 20:
-        reasons.append(f"Uniqlo acima do teto ({door_price:.2f} € > 20 €)")
-    elif item_type == "top" and not is_premium_fiber and door_price > 24:
-        reasons.append(f"algodão/básico acima do teto ({door_price:.2f} € > 24 €)")
-
-    # 4. Etiquetas obrigatórias conforme faixa de preço
-    if size_tag_visible is False and door_price > 15:
-        reasons.append("etiqueta de tamanho não visível nas fotos")
-    if not care_ok and door_price > 15:
-        reasons.append(f"etiqueta de composição ausente/ilegível acima de 15 € ({door_price:.2f} €)")
-
-    # 5. Aplicação dos resultados e travão anti-inflação de nota
+    # 7. Aplicação dos resultados e travão anti-inflação de nota
     score = int(audit.get("score") or 5)
     cap_missing: list[str] = []
-    if not has_meas:
-        cap_missing.append("sem medidas")
+    if category == "pants":
+        if outseam is None:
+            cap_missing.append("sem outseam")
+        if waist_flat is None:
+            cap_missing.append("sem cintura plana")
+    else:
+        if chest is None:
+            cap_missing.append("sem peito")
+        if length is None:
+            cap_missing.append("sem comprimento")
     if not care_ok:
         cap_missing.append("etiqueta composição ilegível/ausente")
 
@@ -3296,14 +3695,15 @@ def build_item_audit_prompt(watch: dict[str, Any], item: dict[str, Any], num_pho
     desc_text = (item.get("description") or "").strip() or "(sem descrição disponível no anúncio)"
     total_found = int(item.get("total_photos_found") or num_photos)
     if total_found > num_photos and num_photos >= 3:
+        h_cnt, t_cnt = _balanced_head_tail_split(num_photos)
         photos_detail = (
-            f"{num_photos} de {total_found} no anúncio "
-            f"(2 primeiras + {num_photos - 2} últimas, incluindo etiquetas/fita métrica)"
+            f"{num_photos}/{total_found} no anúncio "
+            f"({h_cnt} primeiras + {t_cnt} últimas, incluindo costas, etiquetas e fita métrica)"
         )
     elif total_found > num_photos:
-        photos_detail = f"{num_photos} de {total_found} no anúncio"
+        photos_detail = f"{num_photos}/{total_found} no anúncio"
     else:
-        photos_detail = f"{num_photos} (todas as fotos do anúncio)" if num_photos > 1 else "1"
+        photos_detail = f"{num_photos}/{total_found} (todas as fotos do anúncio)" if num_photos > 1 else "1/1"
 
     return (
         "Audita este anúncio da Vinted seguindo rigorosamente todas as regras do sistema.\n\n"
@@ -3327,6 +3727,9 @@ def _format_audit(
     title: str = "",
     default_item_type: str = "top",
     photo_count: int | None = None,
+    photos_total: int | None = None,
+    description: str = "",
+    size: str = "",
 ) -> dict[str, Any]:
     try:
         score = max(1, min(10, int(parsed.get("score") or 1)))
@@ -3345,11 +3748,43 @@ def _format_audit(
     verdict = str(parsed.get("verdict") or "").strip()[:320]
     fit_note = str(parsed.get("fit_note") or "").strip()[:240]
     styling_note = str(parsed.get("styling_note") or "").strip()[:200]
+    raw_cat = parsed.get("category") if parsed.get("category") is not None else parsed.get("item_type")
+    shoulder_val = _parse_opt_cm(
+        parsed.get("shoulder_cm") if parsed.get("shoulder_cm") is not None else parsed.get("shoulders_cm")
+    )
+    has_front_val = _parse_opt_bool(
+        parsed.get("has_full_front")
+        if "has_full_front" in parsed
+        else parsed.get("full_front_photo_visible")
+    )
+    has_back_val = _parse_opt_bool(
+        parsed.get("has_full_back")
+        if "has_full_back" in parsed
+        else parsed.get("back_photo_visible")
+    )
+    has_care_val = _parse_opt_bool(
+        parsed.get("has_readable_care_label")
+        if "has_readable_care_label" in parsed
+        else parsed.get("care_tag_readable")
+    )
+    is_old_val = _parse_opt_bool(
+        parsed.get("is_old_collection")
+        if "is_old_collection" in parsed
+        else parsed.get("is_vintage_label")
+    )
+    is_womens_val = _parse_opt_bool(
+        parsed.get("is_womenswear_suspected")
+        if "is_womenswear_suspected" in parsed
+        else parsed.get("is_womens_item")
+    )
+
     audit = {
         "approved": approved,
         "score": score,
-        "item_type": str(parsed.get("item_type") or "").strip().lower(),
+        "category": str(raw_cat or "").strip().lower(),
+        "item_type": str(raw_cat or "").strip().lower(),
         "material_confirmed": material_confirmed,
+        "synthetic_pct": _to_int(parsed.get("synthetic_pct")),
         "size_tag_visible": _parse_opt_bool(parsed.get("size_tag_visible")),
         "label_size_raw": (
             str(parsed.get("label_size_raw")).strip()[:40]
@@ -3358,26 +3793,42 @@ def _format_audit(
         ),
         "collar_size_eu": _to_int(parsed.get("collar_size_eu")),
         "lacoste_size_num": _to_int(parsed.get("lacoste_size_num")),
+        "pants_label_size": (
+            str(parsed.get("pants_label_size")).strip()[:40]
+            if parsed.get("pants_label_size") is not None
+            else None
+        ),
+        "pants_waist_w_equiv": _to_int(parsed.get("pants_waist_w_equiv")),
         "label_size_mismatch": _parse_opt_bool(parsed.get("label_size_mismatch")),
-        "care_tag_readable": _parse_opt_bool(parsed.get("care_tag_readable")),
-        "full_front_photo_visible": _parse_opt_bool(parsed.get("full_front_photo_visible")),
-        "back_photo_visible": _parse_opt_bool(parsed.get("back_photo_visible")),
-        "is_vintage_label": _parse_opt_bool(parsed.get("is_vintage_label")),
-        "is_womens_item": _parse_opt_bool(parsed.get("is_womens_item")),
+        "has_readable_care_label": has_care_val,
+        "care_tag_readable": has_care_val,
+        "has_full_front": has_front_val,
+        "full_front_photo_visible": has_front_val,
+        "has_full_back": has_back_val,
+        "back_photo_visible": has_back_val,
+        "production_year": _parse_production_year(parsed.get("production_year")),
+        "is_old_collection": is_old_val,
+        "is_vintage_label": is_old_val,
+        "has_visible_defect_or_fade": _parse_opt_bool(parsed.get("has_visible_defect_or_fade")),
+        "is_womenswear_suspected": is_womens_val,
+        "is_womens_item": is_womens_val,
         "is_polo": _parse_opt_bool(parsed.get("is_polo")),
         "is_short_sleeve_shirt": _parse_opt_bool(parsed.get("is_short_sleeve_shirt")),
         "disallowed_pattern": _parse_opt_bool(parsed.get("disallowed_pattern")),
         "has_measurements": _parse_opt_bool(parsed.get("has_measurements")),
         "chest_cm": _parse_opt_cm(parsed.get("chest_cm")),
         "length_cm": _parse_opt_cm(parsed.get("length_cm")),
-        "shoulders_cm": _parse_opt_cm(parsed.get("shoulders_cm")),
+        "shoulder_cm": shoulder_val,
+        "shoulders_cm": shoulder_val,
         "outseam_cm": _parse_opt_cm(parsed.get("outseam_cm")),
+        "waist_flat_cm": _parse_opt_cm(parsed.get("waist_flat_cm")),
         "verdict": verdict,
         "fit_note": fit_note,
         "styling_note": styling_note,
         "source": source,
         "used_vision": used_vision,
         "photos_analyzed": photos_analyzed,
+        "photos_total": photos_total if photos_total is not None else photos_analyzed,
     }
     return apply_audit_gates(
         audit,
@@ -3386,7 +3837,66 @@ def _format_audit(
         title=title,
         default_item_type=default_item_type,
         photo_count=(photo_count if photo_count is not None else photos_analyzed),
+        description=description,
+        size=size,
     )
+
+
+def _empty_rejected_audit(
+    default_item_type: str,
+    score: int,
+    verdict: str,
+    fit_note: str,
+    source: str,
+) -> dict[str, Any]:
+    cat = _normalize_category(default_item_type)
+    return {
+        "approved": False,
+        "score": score,
+        "category": cat,
+        "item_type": cat,
+        "material_confirmed": "não visível",
+        "synthetic_pct": None,
+        "size_tag_visible": False,
+        "label_size_raw": None,
+        "collar_size_eu": None,
+        "lacoste_size_num": None,
+        "pants_label_size": None,
+        "pants_waist_w_equiv": None,
+        "label_size_mismatch": False,
+        "has_readable_care_label": False,
+        "care_tag_readable": False,
+        "has_full_front": False,
+        "full_front_photo_visible": False,
+        "has_full_back": False,
+        "back_photo_visible": False,
+        "production_year": None,
+        "is_old_collection": False,
+        "is_vintage_label": False,
+        "has_visible_defect_or_fade": False,
+        "is_womenswear_suspected": False,
+        "is_womens_item": False,
+        "is_polo": False,
+        "is_short_sleeve_shirt": False,
+        "disallowed_pattern": False,
+        "has_measurements": False,
+        "chest_cm": None,
+        "length_cm": None,
+        "shoulder_cm": None,
+        "shoulders_cm": None,
+        "outseam_cm": None,
+        "waist_flat_cm": None,
+        "verdict": verdict,
+        "fit_note": fit_note,
+        "styling_note": "",
+        "source": source,
+        "used_vision": False,
+        "photos_analyzed": 0,
+        "photos_total": 0,
+        "audit_gate_triggered": False,
+        "audit_gate_reasons": [],
+        "score_cap_reasons": [],
+    }
 
 
 def audit_deal_with_ai(
@@ -3394,44 +3904,21 @@ def audit_deal_with_ai(
 ) -> dict[str, Any]:
     default_item_type = _infer_item_type(item)
     if not photos_bytes:
-        return {
-            "approved": False,
-            "score": 4,
-            "item_type": default_item_type,
-            "material_confirmed": "não visível",
-            "size_tag_visible": False,
-            "label_size_raw": None,
-            "collar_size_eu": None,
-            "lacoste_size_num": None,
-            "label_size_mismatch": False,
-            "care_tag_readable": False,
-            "full_front_photo_visible": False,
-            "back_photo_visible": False,
-            "is_vintage_label": False,
-            "is_womens_item": False,
-            "is_polo": False,
-            "is_short_sleeve_shirt": False,
-            "disallowed_pattern": False,
-            "has_measurements": False,
-            "chest_cm": None,
-            "length_cm": None,
-            "shoulders_cm": None,
-            "outseam_cm": None,
-            "verdict": "Evidência insuficiente: não foi possível descarregar a fotografia do anúncio para auditoria visual.",
-            "fit_note": "Rejeitado automaticamente — foto obrigatória para validar estado e corte.",
-            "styling_note": "",
-            "source": "regras",
-            "used_vision": False,
-            "photos_analyzed": 0,
-            "audit_gate_triggered": False,
-            "audit_gate_reasons": [],
-            "score_cap_reasons": [],
-        }
+        return _empty_rejected_audit(
+            default_item_type=default_item_type,
+            score=4,
+            verdict="Evidência insuficiente: não foi possível descarregar a fotografia do anúncio para auditoria visual.",
+            fit_note="Rejeitado automaticamente — foto obrigatória para validar estado e corte.",
+            source="regras",
+        )
 
     user_prompt = build_item_audit_prompt(watch, item, len(photos_bytes))
     door_price = calculate_landed_cost(float(item.get("price") or 0.0))
     brand = str(item.get("brand") or watch.get("name") or "")
     title = str(item.get("title") or "")
+    description = str(item.get("description") or "")
+    size = str(item.get("size") or "")
+    photos_total = int(item.get("total_photos_found") or len(photos_bytes))
 
     if GEMINI_API_KEY:
         try:
@@ -3448,6 +3935,9 @@ def audit_deal_with_ai(
                     title=title,
                     default_item_type=default_item_type,
                     photo_count=len(photos_bytes),
+                    photos_total=photos_total,
+                    description=description,
+                    size=size,
                 )
         except Exception as exc:
             log.warning("IA 'gemini' falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
@@ -3467,6 +3957,9 @@ def audit_deal_with_ai(
                     title=title,
                     default_item_type=default_item_type,
                     photo_count=len(photos_bytes),
+                    photos_total=photos_total,
+                    description=description,
+                    size=size,
                 )
         except Exception as exc:
             log.warning("IA 'groq' (visão) falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
@@ -3486,43 +3979,20 @@ def audit_deal_with_ai(
                     title=title,
                     default_item_type=default_item_type,
                     photo_count=len(photos_bytes),
+                    photos_total=photos_total,
+                    description=description,
+                    size=size,
                 )
         except Exception as exc:
             log.warning("IA 'openrouter' (visão) falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
 
-    return {
-        "approved": False,
-        "score": 5,
-        "item_type": default_item_type,
-        "material_confirmed": "não visível",
-        "size_tag_visible": False,
-        "label_size_raw": None,
-        "collar_size_eu": None,
-        "lacoste_size_num": None,
-        "label_size_mismatch": False,
-        "care_tag_readable": False,
-        "full_front_photo_visible": False,
-        "back_photo_visible": False,
-        "is_vintage_label": False,
-        "is_womens_item": False,
-        "is_polo": False,
-        "is_short_sleeve_shirt": False,
-        "disallowed_pattern": False,
-        "has_measurements": False,
-        "chest_cm": None,
-        "length_cm": None,
-        "shoulders_cm": None,
-        "outseam_cm": None,
-        "verdict": "Sem auditoria visual disponível (todos os modelos de visão falharam nesta tentativa).",
-        "fit_note": "Rejeitado por evidência insuficiente — não aprovar sem validação visual da foto.",
-        "styling_note": "",
-        "source": "fallback",
-        "used_vision": False,
-        "photos_analyzed": 0,
-        "audit_gate_triggered": False,
-        "audit_gate_reasons": [],
-        "score_cap_reasons": [],
-    }
+    return _empty_rejected_audit(
+        default_item_type=default_item_type,
+        score=5,
+        verdict="Sem auditoria visual disponível (todos os modelos de visão falharam nesta tentativa).",
+        fit_note="Rejeitado por evidência insuficiente — não aprovar sem validação visual da foto.",
+        source="fallback",
+    )
 
 
 # =============================================================================
@@ -3754,11 +4224,17 @@ def main() -> None:
                 continue
 
             item_brand_for_skip = str(item.get("brand") or watch.get("name") or "")
+            item_desc_for_skip = str(item.get("description") or "")
+            item_size_for_skip = str(item.get("size") or "")
+            item_door_price = calculate_landed_cost(price)
             found_photos_count = int(item.get("total_photos_found") or len(item.get("photo_urls") or []))
             skip_pre_ai = should_skip_before_ai(
                 title=item.get("title") or "",
                 brand=item_brand_for_skip,
                 photo_count=found_photos_count,
+                description=item_desc_for_skip,
+                size=item_size_for_skip,
+                door_price=item_door_price,
             )
             if skip_pre_ai:
                 log.info(
@@ -3775,6 +4251,9 @@ def main() -> None:
                 title=item.get("title") or "",
                 brand=item_brand_for_skip,
                 photo_count=len(photos_bytes),
+                description=item_desc_for_skip,
+                size=item_size_for_skip,
+                door_price=item_door_price,
             )
             if skip_after_dl:
                 log.info(
@@ -3794,16 +4273,20 @@ def main() -> None:
 
             disc = calculate_discount_pct(price, ref)
             n_fotos = int(audit.get("photos_analyzed") or 0)
-            foto_str = f" · {n_fotos} foto" if n_fotos == 1 else f" · {n_fotos} fotos"
+            n_fotos_total = int(audit.get("photos_total") or found_photos_count or n_fotos)
+            foto_str = f" · {n_fotos}/{n_fotos_total} foto" if n_fotos_total == 1 else f" · {n_fotos}/{n_fotos_total} fotos"
             meas_bits = []
             if audit.get("chest_cm") is not None:
                 meas_bits.append(f"P:{audit['chest_cm']:g}")
             if audit.get("length_cm") is not None:
                 meas_bits.append(f"C:{audit['length_cm']:g}")
-            if audit.get("shoulders_cm") is not None:
-                meas_bits.append(f"O:{audit['shoulders_cm']:g}")
+            shoulder_log = audit.get("shoulder_cm") if audit.get("shoulder_cm") is not None else audit.get("shoulders_cm")
+            if shoulder_log is not None:
+                meas_bits.append(f"O:{shoulder_log:g}")
             if audit.get("outseam_cm") is not None:
                 meas_bits.append(f"Ext:{audit['outseam_cm']:g}")
+            if audit.get("waist_flat_cm") is not None:
+                meas_bits.append(f"Cint:{audit['waist_flat_cm']:g}")
             meas_str = f" [{' '.join(meas_bits)} cm]" if meas_bits else ""
             gate_reasons = audit.get("audit_gate_reasons") or []
             cap_reasons = audit.get("score_cap_reasons") or []
