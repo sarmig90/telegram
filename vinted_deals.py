@@ -1140,6 +1140,8 @@ def _build_deal_caption(
     s2_model = str(audit.get("stage2_model") or "")
     if s2_status == "confirmed" and s2_model:
         src_lbl = f"✓ {s2_model}"
+    elif s2_status == "confirmed_lite" and s2_model:
+        src_lbl = f"~ {s2_model}"
     else:
         src_lbl = str(audit.get("source") or "ia")
     if n_photos > 0:

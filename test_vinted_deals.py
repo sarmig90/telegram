@@ -2186,5 +2186,77 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
             self.assertFalse(out["approved"])
             m_groq.assert_not_called()
 
+    def test_stage2_lite_and_self_validation_cap_score_at_7_but_preserve_rejection(self):
+        import json
+        from unittest import mock
+
+        watch = {"id": "gant", "name": "Gant — Geral (Homem · L)", "market_ref_price": 55.0}
+        item = {
+            "vinted_id": "99202",
+            "title": "Sweatshirt Gant algodão L",
+            "brand": "Gant",
+            "size": "L",
+            "condition": "Muito bom",
+            "price": 14.0,
+            "description": "",
+            "url": "https://www.vinted.pt/items/99202",
+            "photo_urls": ["https://images1.vinted.net/t/a.jpg"] * 5,
+            "total_photos_found": 5,
+        }
+        photos = [b"fake_jpg"] * 5
+        s1_ok_json = json.dumps(_valid_audit(approved=True, score=9, chest_cm=55.0, length_cm=72.0))
+
+        # 1. Fase 1 em 3.5-flash-lite + Fase 2 em 3.1-flash-lite (modelo lite) -> aprova com teto 7 e badge `~`
+        s2_lite_ok = vd._format_audit(
+            _valid_audit(approved=True, score=9, chest_cm=55.0, length_cm=72.0),
+            source="gemini-3.1-flash-lite",
+            used_vision=True,
+            photos_analyzed=5,
+            door_price=18.90,
+            brand="Gant",
+            title=item["title"],
+            photo_count=5,
+        )
+        s2_lite_ok["stage2_model"] = "gemini-3.1-flash-lite"
+
+        pipe_lite = vd.TwoStageAuditPipeline(max_stage2_per_run=4, stage2_enabled=True, min_stage1_score=7)
+        with mock.patch.object(vd, "call_gemini", return_value=(s1_ok_json, True, 5)),              mock.patch.object(vd, "_LAST_AI_MODEL_USED", "gemini-3.5-flash-lite"),              mock.patch.object(vd, "run_stage2_verification", return_value=dict(s2_lite_ok)):
+            out_lite = vd.audit_deal_with_ai(watch, item, photos, pipeline=pipe_lite)
+        self.assertTrue(out_lite["approved"])
+        self.assertEqual(out_lite["score"], 7)
+        self.assertEqual(out_lite["stage2_status"], "confirmed_lite")
+        self.assertIn("2.ª verificação em modelo lite", out_lite["score_cap_reasons"])
+        cap_lite = vd._build_deal_caption(watch, item, out_lite, rank=1, total_sent=1, total_approved=1)
+        self.assertIn("~ gemini-3.1-flash-lite", cap_lite)
+        self.assertNotIn("✓ gemini-3.1-flash-lite", cap_lite)
+
+        # 2. Auto-validação (mesmo modelo na Fase 1 e Fase 2) -> aprova com teto 7 e motivo de auto-validação
+        pipe_self = vd.TwoStageAuditPipeline(max_stage2_per_run=4, stage2_enabled=True, min_stage1_score=7)
+        with mock.patch.object(vd, "call_gemini", return_value=(s1_ok_json, True, 5)),              mock.patch.object(vd, "_LAST_AI_MODEL_USED", "gemini-3.1-flash-lite"),              mock.patch.object(vd, "run_stage2_verification", return_value=dict(s2_lite_ok)):
+            out_self = vd.audit_deal_with_ai(watch, item, photos, pipeline=pipe_self)
+        self.assertTrue(out_self["approved"])
+        self.assertEqual(out_self["score"], 7)
+        self.assertEqual(out_self["stage2_status"], "confirmed_lite")
+        self.assertIn("auto-validação na Fase 2", out_self["score_cap_reasons"])
+
+        # 3. Se o modelo lite na Fase 2 (1280px adversarial) REFUTAR, a rejeição mantém-se efetiva
+        s2_lite_rej = vd._format_audit(
+            _valid_audit(approved=False, score=4, has_visible_defect_or_fade=True),
+            source="gemini-3.1-flash-lite",
+            used_vision=True,
+            photos_analyzed=5,
+            door_price=18.90,
+            brand="Gant",
+            title=item["title"],
+            photo_count=5,
+        )
+        s2_lite_rej["stage2_model"] = "gemini-3.1-flash-lite"
+        pipe_rej = vd.TwoStageAuditPipeline(max_stage2_per_run=4, stage2_enabled=True, min_stage1_score=7)
+        with mock.patch.object(vd, "call_gemini", return_value=(s1_ok_json, True, 5)),              mock.patch.object(vd, "_LAST_AI_MODEL_USED", "gemini-3.1-flash-lite"),              mock.patch.object(vd, "run_stage2_verification", return_value=s2_lite_rej):
+            out_rej = vd.audit_deal_with_ai(watch, item, photos, pipeline=pipe_rej)
+        self.assertFalse(out_rej["approved"])
+        self.assertLessEqual(out_rej["score"], 5)
+        self.assertEqual(out_rej["stage2_status"], "rejected")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

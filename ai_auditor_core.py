@@ -650,8 +650,31 @@ class TwoStageAuditPipeline:
             s2["stage2_status"] = "rejected"
             return s2
 
+        weak_reason = self._weak_stage2_reason(s1_model, s2_model)
+        if weak_reason:
+            s2["stage2_status"] = "confirmed_lite"
+            if int(s2.get("score") or 0) > cap_when_stage2_unavailable:
+                s2["score"] = cap_when_stage2_unavailable
+                caps = list(s2.get("score_cap_reasons") or [])
+                if weak_reason not in caps:
+                    caps.append(weak_reason)
+                s2["score_cap_reasons"] = caps
+            return s2
+
         s2["stage2_status"] = "confirmed"
         return s2
+
+    @staticmethod
+    def _weak_stage2_reason(s1_model: str, s2_model: str) -> str | None:
+        """Deteta confirmações de Fase 2 sem modelo sénior independente (auto-validação ou flash-lite)."""
+        p1, m1 = parse_model_spec(s1_model)
+        p2, m2 = parse_model_spec(s2_model)
+        m1_low, m2_low = m1.lower(), m2.lower()
+        if m1_low and m2_low and p1 == p2 and m1_low == m2_low:
+            return "auto-validação na Fase 2"
+        if "flash-lite" in m2_low:
+            return "2.ª verificação em modelo lite"
+        return None
 
 
 # =============================================================================
