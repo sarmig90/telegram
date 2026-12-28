@@ -15,7 +15,7 @@
   "min_history_observations": 3,
   "min_drop_vs_hist_min_pct": 15,
   "min_drop_vs_hist_median_pct": 25,
-  "bazar_min_price_eur": 25,
+  "bazar_min_price_eur": 25.0,
   "max_alerts_per_flyer": 8,
   "alert_destination": "private",
   "send_ingestion_digest": true,
@@ -57,18 +57,18 @@
       "enabled": true,
       "max_flyers_per_run": 1,
       "index_urls": [
-        "https://www.auchan.pt/pt/folhetos",
-        "https://www.auchan.pt/pt/promocoes/folhetos"
+        "https://www.auchan.pt/pt/folhetos/"
       ],
       "search_queries": [
         "Auchan Portugal folheto semanal pdf",
-        "folhetos auchan.pt"
+        "auchan.pt/pt/folhetos"
       ],
       "priority_keywords": [
         "semanal",
         "hiper",
         "super",
-        "promocoes"
+        "fim-de-ano",
+        "folheto-"
       ]
     },
     "pingo_doce": {
@@ -97,60 +97,56 @@
       "enabled": true,
       "max_flyers_per_run": 1,
       "index_urls": [
-        "https://www.aldi.pt/folhetos.html",
-        "https://www.aldi.pt/ofertas.html",
+        "https://www.aldi.pt/folheto/esta-semana.html",
         "https://www.aldi.pt/"
       ],
       "search_queries": [
         "Aldi Portugal folheto semanal pdf",
-        "aldi.pt folhetos"
+        "folhetos.aldi.pt"
       ],
       "priority_keywords": [
         "semanal",
-        "ofertas",
-        "especial"
+        "esta-semana",
+        "promotion",
+        "ofertas"
       ]
     },
     "bolama": {
       "name": "Bolama",
       "resolver": "generic",
       "enabled": true,
+      "rolling_pdf": true,
+      "min_flyer_pages": 2,
       "max_flyers_per_run": 1,
       "index_urls": [
-        "https://bolama.pt/folhetos/",
-        "https://bolama.pt/",
-        "https://www.supermercadosbolama.pt/"
+        "https://www.bolama.pt/"
       ],
       "search_queries": [
-        "Supermercados Bolama folheto pdf",
-        "bolama.pt folheto promocoes"
+        "Supermercados Bolama folheto pdf"
       ],
       "priority_keywords": [
         "folheto",
         "semanal",
-        "campanha",
-        "promocoes"
+        "campanha"
       ]
     },
     "super_primavera": {
       "name": "Super Primavera",
       "resolver": "generic",
       "enabled": true,
+      "rolling_pdf": true,
+      "min_flyer_pages": 1,
       "max_flyers_per_run": 1,
       "index_urls": [
-        "https://superprimavera.pt/folhetos/",
-        "https://superprimavera.pt/",
-        "https://www.supermercadoprimavera.pt/"
+        "https://superprimavera.pt/"
       ],
       "search_queries": [
-        "Super Primavera folheto pdf Guimaraes",
-        "Supermercado Primavera folheto promocoes"
+        "Super Primavera folheto pdf"
       ],
       "priority_keywords": [
         "folheto",
         "semanal",
-        "campanha",
-        "promocoes"
+        "campanha"
       ]
     }
   }
