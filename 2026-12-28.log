@@ -5136,3 +5136,34 @@
 17:50:46 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0CK29S533): descontosAinanas/185307
 17:50:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 17:50:47 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-28 17:55:36 WET (#52352414241) =====
+17:55:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:55:37 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292067 (ASIN=B0FTZDXVX7, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+17:55:41 | INFO | Pesquisa web [tinysearch] 'PUMA Pounce Lite 2 Sapatilhas de corrida para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [583 hoje, 12235 mês]
+17:55:43 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Puma Pounce Lite 2, 1 par — O preço de 28,46€ representa um desconto real de cerca de 29% face ao preço de mercado mais comum (aprox. 39,99€), não atingindo o limiar de 35% para ser considerado imperdível. [Bloqueado Python: mediana real 39.99 EUR -> -29%]
+17:55:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292068 (ASIN=B0H94S87PF, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+17:55:48 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://centroxogo.pt/brinquedos/novidades-em-brinquedos-e-jogos/comboio-eletrico-de-natal-com-musica-02181554.html -> https://centroxogo.pt/brinquedos/novidades-em-brinquedos-e-jogos/comboio-eletrico-de-natal-com-musica-02181554.html
+17:55:50 | INFO | Pesquisa web [tinysearch] 'CHEELBORSI Comboio elétrico de Natal com fumo luzes e sons preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [584 hoje, 12236 mês]
+17:55:57 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (25.4 EUR vs mediana 33.49 EUR, -24%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+17:55:58 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:55:58 | INFO | [PortugalGeek] Sem novas publicações.
+17:55:58 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:55:58 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185308 (ASIN=B09ZVLSQRP, modelo=gemini-3.1-flash-lite)...
+17:56:03 | INFO | Pesquisa web [tinysearch] 'Botins Camper Runner para homem preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [585 hoje, 12237 mês]
+17:56:11 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (81.02 EUR vs mediana 132.58 EUR, -39%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+17:56:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:56:11 | INFO | [Chollometro] Sem novas publicações.
+17:56:14 | INFO | Pesquisa reviews [tinysearch] 'CHEELBORSI Comboio elétrico de Natal com fumo, luzes review pros cons problemas' -> 9 resultado(s) [586 hoje, 12238 mês]
+17:56:16 | INFO | Pesquisa reviews [tinysearch] 'Botins Camper Runner para homem review pros cons problemas' -> 10 resultado(s) [587 hoje, 12239 mês]
+17:56:16 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:56:16 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:56:16 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+17:56:16 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:56:16 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (2 imagem(ns))...
+17:56:16 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+17:56:16 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+17:56:16 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+17:56:16 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+17:56:25 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): CHEELBORSI Comboio elétrico de Natal com fumo, luzes e sons (1 unidade) — Preço promocional de 25,40 EUR apenas 6% abaixo do preço de retalhista independente (26,99 EUR). Sem histórico de preço Amazon nem reviews conclusivas da marca CHEELBORSI; não cumpre critério de desconto >= 35% nem mínimo histórico comprovado com desconto >= 20%.
+17:56:27 | INFO | [Descontos AINANAS] ALERTA 1 FONTE enviado no privado (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (57/200 hoje)): Botins Camper Runner para homem (1 par) (-46% / 68.98 EUR)
