@@ -2528,3 +2528,33 @@
 11:10:09 | INFO | Amazon EU [B0GTRZBHPJ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 127.01 € [129/900 hoje, 5591 mês]
 11:10:16 | WARNING | Erro em sendPhoto ([Errno 104] Connection reset by peer) — a recuar para sendMessage.
 11:10:17 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (4/200 hoje)): Michael Kors Laila Mala de ombro pequena para mulher (1 unidade) (-20% / 31.21 EUR)
+
+===== RUN 2026-12-28 11:10:44 WET (#52282570005) =====
+11:10:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:10:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291901 (ASIN=B0GN3GMWCC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:10:48 | INFO | Pesquisa web [tinysearch] 'L'OR Espresso Sontuoso Café em cápsulas 50 preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [237 hoje, 11889 mês]
+11:10:54 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (12.17 EUR vs mediana 16.64 EUR, -27%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:10:55 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291902 (ASIN=B0G2PN91C6, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:11:04 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [131/900 hoje, 5593 mês]
+11:11:04 | INFO | Pesquisa web [tinysearch] 'Transformers Studio Series Matriz da Liderança Artigo de coleção interativo preço Portugal Espanha' -> 3 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [238 hoje, 11890 mês]
+11:11:04 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+11:11:04 | INFO | Pesquisa web [exa] 'Transformers Studio Series Matriz da Liderança Artigo de coleção interativo preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [34/45 hoje, 888 mês]
+11:11:13 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (86.4 EUR vs mediana 124.95 EUR, -31%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:11:14 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:11:14 | INFO | [PortugalGeek] Sem novas publicações.
+11:11:14 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:11:14 | INFO | [Descontos AINANAS] Sem novas publicações.
+11:11:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:11:14 | INFO | [Chollometro] Sem novas publicações.
+11:11:17 | INFO | Pesquisa reviews [tinysearch] 'L'OR Espresso Sontuoso, Café em cápsulas review pros cons problemas' -> 9 resultado(s) [239 hoje, 11891 mês]
+11:11:20 | INFO | Pesquisa reviews [tinysearch] 'Hasbro Transformers Studio Series Matriz da Liderança (The review pros cons problemas' -> 10 resultado(s) [240 hoje, 11892 mês]
+11:11:20 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+11:11:20 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:11:20 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:11:20 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+11:11:20 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (2 imagem(ns))...
+11:11:20 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+11:11:20 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+11:11:20 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+11:11:23 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): L'OR Espresso Sontuoso, 50 cápsulas — A média de preços de retalhistas independentes é 16,99 €, logo o desconto real é de 28 % (12,17 € vs 16,99 €), sem histórico de preço mínimo comprovado.
+11:11:23 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Hasbro Transformers Studio Series Matriz da Liderança, 1 unidade — A mediana dos preços de retalhistas independentes é 124,99 €, resultando num desconto real de 31 % (86,40 € vs 124,99 €) sem comprovação de preço histórico mínimo.
