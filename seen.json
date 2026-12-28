@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/91058",
     "bilbiamtengarsada/290933",
     "bilbiamtengarsada/290934",
     "descontosAinanas/184263",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291836",
     "bilbiamtengarsada/291837",
     "bilbiamtengarsada/291838",
-    "descontosAinanas/185183"
+    "descontosAinanas/185183",
+    "descontosAinanas/185184"
   ],
   "alerted_items": {
     "asin:B0BG3B6NQJ": {
@@ -3821,6 +3821,10 @@
     "asin:B00E4NNCZO": {
       "ts": 1798437946,
       "price": 94.44
+    },
+    "asin:B07TP6JF4Q": {
+      "ts": 1798439465,
+      "price": 16.16
     }
   },
   "evaluated_fingerprints": [
@@ -10678,6 +10682,22 @@
       "ts": 1798437946.6930468,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185183"
+    },
+    {
+      "tokens": [
+        "vai",
+        "voar",
+        "hoodie",
+        "jack",
+        "jones",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.16,
+      "ts": 1798439465.4984474,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185184"
     }
   ],
   "pending_verify": {},
@@ -10708,7 +10728,8 @@
       1798420258.0470185,
       1798421489.9348385,
       1798422071.2161736,
-      1798437949.4483685
+      1798437949.4483685,
+      1798439468.7280624
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -12494,7 +12515,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 60
+      "2026-12-28": 62
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23474,24 +23495,18 @@
         "p": 94.44,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B07TP6JF4Q": [
+      {
+        "ts": 1798439465,
+        "p": 16.16,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798417617,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291812",
-      "produto": "Moulinex Easy Fry Max 5 L (EZ245B20)",
-      "promo": 60.98,
-      "market": 83.84,
-      "disc": 27,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Desconto real de 32% face à mediana de mercado (83.85€). Embora não atinja os 35% exigidos para 'imperdivel' automático via desconto, o preço de 60.98€ está ab…",
-      "url": "https://www.amazon.es/dp/B0FDKTQ17D"
-    },
     {
       "ts": 1798417893,
       "channel": "Dezcontos.pt",
@@ -23673,6 +23688,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço médio de mercado (mediana) é 120,28 €, logo o desconto real é de 22 % (94,44 €). Falta histórico de preço comprovado e o desconto não atinge 35 %, por…",
       "url": "https://www.amazon.es/dp/B00E4NNCZO"
+    },
+    {
+      "ts": 1798439470,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185184",
+      "produto": "Jack & Jones, Hoodie modelo com logótipo, 1 unidade",
+      "promo": 16.16,
+      "market": 22.74,
+      "disc": 29,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "Preço habitual encontrado em retalhistas independentes é 22,74 €, promo 16,16 € → poupança 14,33 € (47%). Desconto real 28,9% vs habitual, abaixo do limiar 35%.",
+      "url": "https://www.amazon.es/dp/B07TP6JF4Q"
     }
   ],
   "stage1_usage": {
@@ -24029,7 +24057,8 @@
       1798421483.9933517,
       1798422049.7319012,
       1798422060.4796627,
-      1798437946.6930034
+      1798437946.6930034,
+      1798439465.4984078
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -24200,8 +24229,8 @@
         "super_published": 6
       },
       "2026-12-28": {
-        "seen": 2,
-        "evaluated": 2,
+        "seen": 3,
+        "evaluated": 3,
         "published": 1
       }
     },
@@ -24631,19 +24660,19 @@
       }
     },
     "2026-12-28": {
-      "e1_candidates": 23,
-      "e2_audited": 23,
+      "e1_candidates": 24,
+      "e2_audited": 24,
       "e2_approved": 12,
-      "e2_rejected": 11,
-      "e2_batches": 15,
-      "rej_low_disc": 13,
+      "e2_rejected": 12,
+      "e2_batches": 16,
+      "rej_low_disc": 14,
       "rej_no_sources": 5,
       "rej_dup": 5,
       "rej_local": 1,
       "amz_eu_checked": 10,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 15
+          "err": 16
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 3
