@@ -3236,3 +3236,39 @@
 13:01:21 | INFO | [Descontos AINANAS] Sem novas publicações.
 13:01:21 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 13:01:21 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-28 13:05:35 WET (#52301010875) =====
+13:05:35 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:05:36 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291953 (ASIN=B0G8J64978, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:05:40 | INFO | Pesquisa web [tinysearch] 'Bitzee KPop Demon Hunters Figura interactiva com 13 personagens luzes preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [334 hoje, 11986 mês]
+13:05:43 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (23.99 EUR vs mediana 39.99 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:05:44 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291954 (ASIN=B0DHZQS335, modelo=gemini-3.5-flash-lite)...
+13:05:50 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [206/900 hoje, 5668 mês]
+13:05:50 | INFO | Pesquisa web [tinysearch] 'Philips Sonicare S2 Sensitive HX6056/87 Pack de 6 cabeças de preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [335 hoje, 11987 mês]
+13:05:58 | WARNING | API Gemini indisponível (503 em 2.6s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+13:06:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (22.86 EUR vs mediana 39.81 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:06:09 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:06:09 | INFO | [PortugalGeek] Sem novas publicações.
+13:06:09 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:06:10 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185272 (ASIN=B0CJ9FL94H, modelo=gemini-3.5-flash-lite)...
+13:06:13 | INFO | Pesquisa web [tinysearch] 'TENS ALERGIAS EXPERIMENTA preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 0/2 lojas indep. relevantes) [336 hoje, 11988 mês]
+13:06:13 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+13:06:13 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+13:06:16 | WARNING | Erro na pesquisa ddgs (TENS ALERGIAS EXPERIMENTA preço Portugal Espanha): No results found.
+13:06:28 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Jigoo Aspirador de ácaros J300 — A evidência web fornecida não contém preços de retalhistas independentes para este modelo específico, impedindo uma validação rigorosa de mercado.
+13:06:28 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:06:28 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91222
+13:06:30 | INFO | Pesquisa reviews [tinysearch] 'Spin Master Bitzee K-Pop Demon Hunters review pros cons problemas' -> 10 resultado(s) [337 hoje, 11989 mês]
+13:06:31 | INFO | Pesquisa reviews [tinysearch] 'Philips Sonicare S2 Sensitive HX6056/87 review pros cons problemas' -> 8 resultado(s) [338 hoje, 11990 mês]
+13:06:31 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:06:31 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:06:31 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:06:31 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:06:31 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (2 imagem(ns))...
+13:06:31 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+13:06:31 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+13:06:31 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+13:06:32 | WARNING | Quota diária (TPD) esgotada em Groq (openai/gpt-oss-120b) — failover imediato. Detalhe API: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196016, Requested 4145. Please try again in 1m9.552s. Need more tokens…
+13:06:32 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+13:06:45 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (6/200 hoje)): Spin Master Bitzee K-Pop Demon Hunters, 1 unidade (-40% / 16.0 EUR)
+13:06:45 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Philips Sonicare S2 Sensitive HX6056/87 Pack de 6 cabeças — Preço de 22,86 EUR está 44% abaixo da mediana de mercado de 40,65 EUR e igual ao mínimo histórico de 40,65 EUR (desconto 44%). [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
