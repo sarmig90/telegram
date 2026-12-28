@@ -5315,3 +5315,18 @@
 18:31:11 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
 18:31:11 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 18:31:19 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (60/200 hoje)): Sharpie Marcadores acrílicos ponta redonda, pack 6 unidades (Azul) (-39% / 3.75 EUR)
+
+===== RUN 2026-12-28 18:35:47 WET (#52359473437) =====
+18:35:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:35:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292076 (ASIN=B002STCCMU, modelo=gemini-3.1-flash-lite)...
+18:35:58 | INFO | TinyFetch: 1/2 URL(s) lidos -> 0 preço(s) extraído(s) [378/900 hoje, 5840 mês]
+18:35:58 | INFO | Pesquisa web [tinysearch] 'STANLEY FATMAX 1-95-622 Carrinho metálico para ferramentas com rodas e preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [601 hoje, 12253 mês]
+18:35:58 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:35:58 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:36:02 | WARNING | Erro na pesquisa ddgs (STANLEY FATMAX 1-95-622 Carrinho metálico para ferramentas com rodas e preço Portugal Espanha): No results found.
+18:36:47 | WARNING | Timeout em gemini-3.1-flash-lite após 45.1s na Etapa 1 — failover imediato no pool.
+18:36:49 | WARNING | API Gemini indisponível (503 em 1.5s) em gemma-4-31b-it. Nova tentativa em 8s...
+18:36:57 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 0.6s) na Etapa 1 — failover imediato no pool.
+18:36:58 | WARNING | API Gemini indisponível (503 em 0.5s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+18:37:07 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.7s) na Etapa 1 — failover imediato no pool.
+18:37:07 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
