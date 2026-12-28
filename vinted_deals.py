@@ -1565,6 +1565,7 @@ def normalize_raw_vinted_items(raw_items: list[dict[str, Any]]) -> list[dict[str
         raw_url = str(r.get("url") or r.get("path") or f"/items/{vid}").strip()
         if raw_url.startswith("/"):
             raw_url = f"https://www.vinted.pt{raw_url}"
+        meas_label, meas_w, meas_l = extract_measurements_from_raw_item(r)
         normalized.append(
             {
                 "vinted_id": vid,
@@ -1573,6 +1574,9 @@ def normalize_raw_vinted_items(raw_items: list[dict[str, Any]]) -> list[dict[str
                 "brand": pick_text_field(r, "brand_title", "brand", "brandName", "brand_name"),
                 "size": pick_text_field(r, "size_title", "size", "sizeName", "size_name"),
                 "condition": raw_cond,
+                "measurements": meas_label,
+                "measurement_width_cm": meas_w,
+                "measurement_length_cm": meas_l,
                 "price": parse_price(
                     r.get("price") or r.get("price_numeric") or r.get("total_item_price")
                 ),
@@ -2709,6 +2713,284 @@ def _is_polo_listing(title: str, description: str = "") -> bool:
     return False
 
 
+_MEAS_NUM_UNIT_RE = r"(\d+(?:[.,]\d+)?)\s*(cm|in(?:ch(?:es)?)?|\x22)?"
+_MEAS_WIDTH_WORD_RE = re.compile(
+    r"(?<![0-9a-zà-ÿ])(?:largura|width|ancho|anchura|largeur|larghezza|breite|breedte|peito|chest|axila(?:\s*a\s*axila)?)\s*[:=]?\s*"
+    + _MEAS_NUM_UNIT_RE,
+    re.IGNORECASE,
+)
+_MEAS_LENGTH_WORD_RE = re.compile(
+    r"(?<![0-9a-zà-ÿ])(?:comprimento|length|largo|longitud|longueur|lunghezza|l[äa]nge|laenge|lengte)\s*[:=]?\s*"
+    + _MEAS_NUM_UNIT_RE,
+    re.IGNORECASE,
+)
+_MEAS_PAIR_PT_LC_RE = re.compile(
+    r"(?<![0-9a-zà-ÿ])l\s*[:=]?\s*" + _MEAS_NUM_UNIT_RE
+    + r"\s*[/|·•,;\-]\s*c\s*[:=]?\s*" + _MEAS_NUM_UNIT_RE,
+    re.IGNORECASE,
+)
+_MEAS_PAIR_PT_CL_RE = re.compile(
+    r"(?<![0-9a-zà-ÿ])c\s*[:=]?\s*" + _MEAS_NUM_UNIT_RE
+    + r"\s*[/|·•,;\-]\s*l\s*[:=]?\s*" + _MEAS_NUM_UNIT_RE,
+    re.IGNORECASE,
+)
+_MEAS_PAIR_WAB_L_RE = re.compile(
+    r"(?<![0-9a-zà-ÿ])[wab]\s*[:=]?\s*" + _MEAS_NUM_UNIT_RE
+    + r"\s*[/|·•,;\-]\s*l\s*[:=]?\s*" + _MEAS_NUM_UNIT_RE,
+    re.IGNORECASE,
+)
+_MEAS_PAIR_L_WAB_RE = re.compile(
+    r"(?<![0-9a-zà-ÿ])l\s*[:=]?\s*" + _MEAS_NUM_UNIT_RE
+    + r"\s*[/|·•,;\-]\s*[wab]\s*[:=]?\s*" + _MEAS_NUM_UNIT_RE,
+    re.IGNORECASE,
+)
+_MEAS_PAIR_FR_lL_RE = re.compile(
+    r"(?<![0-9A-Za-zÀ-ÿ])l\s*[:=]?\s*" + _MEAS_NUM_UNIT_RE
+    + r"\s*[/|·•,;\-]\s*L\s*[:=]?\s*" + _MEAS_NUM_UNIT_RE,
+)
+_MEAS_PAIR_FR_Ll_RE = re.compile(
+    r"(?<![0-9A-Za-zÀ-ÿ])L\s*[:=]?\s*" + _MEAS_NUM_UNIT_RE
+    + r"\s*[/|·•,;\-]\s*l\s*[:=]?\s*" + _MEAS_NUM_UNIT_RE,
+)
+_MEAS_SINGLE_WAB_RE = re.compile(
+    r"(?<![0-9a-zà-ÿ])[wab]\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*(cm|in(?:ch(?:es)?)?|\x22)",
+    re.IGNORECASE,
+)
+_MEAS_SINGLE_C_RE = re.compile(
+    r"(?<![0-9a-zà-ÿ])c\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*(cm|in(?:ch(?:es)?)?|\x22)",
+    re.IGNORECASE,
+)
+
+
+def _meas_num_to_cm(num_str: str | None, unit_str: str | None = None) -> float | None:
+    if not num_str:
+        return None
+    try:
+        val = float(str(num_str).strip().replace(",", "."))
+    except (ValueError, TypeError):
+        return None
+    if val <= 0:
+        return None
+    unit_l = (unit_str or "").strip().lower()
+    if unit_l in ("in", "inch", "inches", '"'):
+        val = val * 2.54
+    val = round(val, 1)
+    if val < 15.0 or val > 180.0:
+        return None
+    return val
+
+
+def parse_vinted_measurements_text(raw_text: str) -> tuple[float | None, float | None]:
+    """
+    Interpreta o campo nativo 'Medidas' da Vinted em múltiplos idiomas:
+    - PT: 'L 50 cm / C 70 cm' (Largura / Comprimento)
+    - EN: 'W 50 cm / L 70 cm'
+    - ES: 'A 50 cm / L 70 cm'
+    - DE/NL: 'B 50 cm / L 70 cm'
+    - FR: 'l 50 cm / L 70 cm' ou palavras completas ('Largeur ... / Longueur ...')
+    Devolve (width_cm, length_cm). Um 'L 50 cm' isolado sem contexto mantém-se (None, None)
+    para evitar ambiguidade entre Largura (PT) e Length (EN/ES).
+    """
+    clean = html.unescape(str(raw_text or "")).strip()
+    if not clean:
+        return None, None
+
+    width_cm: float | None = None
+    length_cm: float | None = None
+
+    # 1. Palavras explícitas (qualquer idioma)
+    m_ww = _MEAS_WIDTH_WORD_RE.search(clean)
+    if m_ww:
+        width_cm = _meas_num_to_cm(m_ww.group(1), m_ww.group(2))
+    m_lw = _MEAS_LENGTH_WORD_RE.search(clean)
+    if m_lw:
+        length_cm = _meas_num_to_cm(m_lw.group(1), m_lw.group(2))
+    if width_cm is not None or length_cm is not None:
+        return width_cm, length_cm
+
+    # 2. Pares abreviados não ambíguos
+    for pat, w_first in (
+        (_MEAS_PAIR_PT_LC_RE, True),
+        (_MEAS_PAIR_PT_CL_RE, False),
+        (_MEAS_PAIR_WAB_L_RE, True),
+        (_MEAS_PAIR_L_WAB_RE, False),
+        (_MEAS_PAIR_FR_lL_RE, True),
+        (_MEAS_PAIR_FR_Ll_RE, False),
+    ):
+        m = pat.search(clean)
+        if m:
+            first_cm = _meas_num_to_cm(m.group(1), m.group(2))
+            second_cm = _meas_num_to_cm(m.group(3), m.group(4))
+            return (first_cm, second_cm) if w_first else (second_cm, first_cm)
+
+    # 3. Eixo único não ambíguo (W/A/B = largura; C = comprimento)
+    m_sw = _MEAS_SINGLE_WAB_RE.search(clean)
+    if m_sw:
+        width_cm = _meas_num_to_cm(m_sw.group(1), m_sw.group(2))
+    m_sc = _MEAS_SINGLE_C_RE.search(clean)
+    if m_sc:
+        length_cm = _meas_num_to_cm(m_sc.group(1), m_sc.group(2))
+    return width_cm, length_cm
+
+
+def format_vinted_measurements_label(
+    raw_text: str = "",
+    width_cm: float | None = None,
+    length_cm: float | None = None,
+) -> str:
+    clean = re.sub(r"\s+", " ", html.unescape(str(raw_text or ""))).strip()
+    if clean:
+        return clean[:80]
+    parts: list[str] = []
+    if width_cm is not None:
+        parts.append(f"L {width_cm:g} cm")
+    if length_cm is not None:
+        parts.append(f"C {length_cm:g} cm")
+    return " / ".join(parts)
+
+
+def extract_measurements_from_raw_item(raw: dict[str, Any]) -> tuple[str, float | None, float | None]:
+    """Extrai o campo nativo de medidas da Vinted de um dicionário JSON/API/Apify."""
+    if not isinstance(raw, dict):
+        return "", None, None
+
+    width_cm: float | None = None
+    length_cm: float | None = None
+    raw_label = ""
+
+    for wk in ("measurement_width", "measurementWidth", "measurement_width_cm"):
+        if raw.get(wk) is not None:
+            cand = _meas_num_to_cm(str(raw.get(wk)))
+            if cand is not None:
+                width_cm = cand
+                break
+    for lk in ("measurement_length", "measurementLength", "measurement_length_cm"):
+        if raw.get(lk) is not None:
+            cand = _meas_num_to_cm(str(raw.get(lk)))
+            if cand is not None:
+                length_cm = cand
+                break
+
+    meas_val = raw.get("measurements")
+    if isinstance(meas_val, str) and meas_val.strip():
+        raw_label = meas_val.strip()
+        pw, pl = parse_vinted_measurements_text(raw_label)
+        if width_cm is None:
+            width_cm = pw
+        if length_cm is None:
+            length_cm = pl
+    elif isinstance(meas_val, dict):
+        for wk in ("width", "measurement_width", "measurementWidth", "chest", "largura"):
+            if width_cm is None and meas_val.get(wk) is not None:
+                width_cm = _meas_num_to_cm(str(meas_val.get(wk)))
+        for lk in ("length", "measurement_length", "measurementLength", "comprimento"):
+            if length_cm is None and meas_val.get(lk) is not None:
+                length_cm = _meas_num_to_cm(str(meas_val.get(lk)))
+        for tk in ("value", "formatted", "text", "label"):
+            if isinstance(meas_val.get(tk), str) and meas_val.get(tk).strip():
+                raw_label = raw_label or meas_val[tk].strip()
+                pw, pl = parse_vinted_measurements_text(meas_val[tk])
+                if width_cm is None:
+                    width_cm = pw
+                if length_cm is None:
+                    length_cm = pl
+    elif isinstance(meas_val, list):
+        for entry in meas_val:
+            if not isinstance(entry, dict):
+                continue
+            code_l = str(entry.get("code") or entry.get("key") or entry.get("title") or "").lower()
+            val_s = str(entry.get("value") or entry.get("text") or "").strip()
+            if not val_s:
+                continue
+            if any(k in code_l for k in ("width", "largura", "ancho", "largeur", "breite")):
+                if width_cm is None:
+                    width_cm = _meas_num_to_cm(re.sub(r"[^0-9.,]", "", val_s))
+            elif any(k in code_l for k in ("length", "comprimento", "largo", "longueur", "länge", "lengte")):
+                if length_cm is None:
+                    length_cm = _meas_num_to_cm(re.sub(r"[^0-9.,]", "", val_s))
+            else:
+                pw, pl = parse_vinted_measurements_text(val_s)
+                if pw is not None or pl is not None:
+                    raw_label = raw_label or val_s
+                    if width_cm is None:
+                        width_cm = pw
+                    if length_cm is None:
+                        length_cm = pl
+
+    for list_key in ("item_attributes", "attributes", "details"):
+        attrs = raw.get(list_key)
+        if not isinstance(attrs, list):
+            continue
+        for entry in attrs:
+            if not isinstance(entry, dict):
+                continue
+            code_l = str(entry.get("code") or entry.get("key") or "").lower()
+            title_l = str(entry.get("title") or entry.get("label") or "").lower()
+            val_raw = entry.get("value")
+            val_s = str(val_raw or "").strip() if not isinstance(val_raw, (dict, list)) else ""
+            if code_l == "measurements" or title_l in (
+                "medidas", "measurements", "mesures", "misure", "afmetingen", "maße", "masse",
+            ):
+                if val_s:
+                    raw_label = raw_label or val_s
+                    pw, pl = parse_vinted_measurements_text(val_s)
+                    if width_cm is None:
+                        width_cm = pw
+                    if length_cm is None:
+                        length_cm = pl
+            elif code_l in ("measurement_width", "width") and val_s and width_cm is None:
+                width_cm = _meas_num_to_cm(re.sub(r"[^0-9.,]", "", val_s))
+            elif code_l in ("measurement_length", "length") and val_s and length_cm is None:
+                length_cm = _meas_num_to_cm(re.sub(r"[^0-9.,]", "", val_s))
+
+    label = format_vinted_measurements_label(raw_label, width_cm, length_cm)
+    return label, width_cm, length_cm
+
+
+def check_native_measurements_violation(
+    title: str = "",
+    size: str = "",
+    measurements: str = "",
+    width_cm: float | None = None,
+    length_cm: float | None = None,
+) -> str | None:
+    """
+    Valida a 0 € o campo nativo 'Medidas' da Vinted contra os limites rígidos por categoria:
+    - top: largura 53–58 cm, comprimento 69–80 cm
+    - outerwear: largura 56–63 cm, comprimento >= 68 cm
+    - pants: apenas bloqueia valores claramente impossíveis (cintura plana < 38 cm ou comprimento < 72 cm),
+      evitando falsos bloqueios entre entrepernas (~81 cm) e outseam (>= 104 cm).
+    """
+    w = width_cm
+    l = length_cm
+    if (w is None or l is None) and measurements:
+        pw, pl = parse_vinted_measurements_text(measurements)
+        if w is None:
+            w = pw
+        if l is None:
+            l = pl
+    if w is None and l is None:
+        return None
+
+    cat = _infer_item_type({"title": title, "size": size, "url": ""})
+    if cat == "top":
+        if w is not None and 25.0 <= w <= 85.0 and (w < 53.0 or w > 58.0):
+            return f"medida nativa de largura/peito fora do intervalo ({w:g} cm; alvo 53–58 cm)"
+        if l is not None and 45.0 <= l <= 110.0 and (l < 69.0 or l > 80.0):
+            return f"medida nativa de comprimento fora do intervalo ({l:g} cm; alvo 69–80 cm)"
+    elif cat == "outerwear":
+        if w is not None and 25.0 <= w <= 85.0 and (w < 56.0 or w > 63.0):
+            return f"medida nativa de peito de casaco fora do intervalo ({w:g} cm; alvo 56–63 cm)"
+        if l is not None and 45.0 <= l <= 110.0 and l < 68.0:
+            return f"medida nativa de casaco curto ({l:g} cm; mínimo 68 cm)"
+    elif cat == "pants":
+        if w is not None and 25.0 <= w < 38.0:
+            return f"medida nativa de cintura plana demasiado estreita ({w:g} cm)"
+        if l is not None and 45.0 <= l < 72.0:
+            return f"medida nativa de calças demasiado curta ({l:g} cm)"
+    return None
+
+
 def should_skip_before_ai(
     title: str,
     brand: str = "",
@@ -2717,6 +2999,9 @@ def should_skip_before_ai(
     size: str = "",
     door_price: float | None = None,
     listed_price: float | None = None,
+    measurements: str = "",
+    measurement_width_cm: float | None = None,
+    measurement_length_cm: float | None = None,
 ) -> str | None:
     """Pré-filtro determinístico antes de chamar a API do Gemini. Devolve motivo ou None."""
     title_l = (title or "").lower()
@@ -2794,6 +3079,15 @@ def should_skip_before_ai(
         return "camisa em xadrez miúdo/vichy"
     if ("lacoste" in brand_l or "lacoste" in title_l) and BAD_LACOSTE_SIZE_PATTERN.search(title_l):
         return "numeração Lacoste fora de T5"
+    meas_err = check_native_measurements_violation(
+        title=title,
+        size=size,
+        measurements=measurements,
+        width_cm=measurement_width_cm,
+        length_cm=measurement_length_cm,
+    )
+    if meas_err:
+        return meas_err
     return None
 
 
@@ -2848,6 +3142,9 @@ def passes_deterministic_filters(
         description=item.get("description") or "",
         size=item.get("size") or "",
         door_price=landed,
+        measurements=item.get("measurements") or "",
+        measurement_width_cm=item.get("measurement_width_cm"),
+        measurement_length_cm=item.get("measurement_length_cm"),
     )
     if skip_reason:
         return False, skip_reason
@@ -2977,6 +3274,9 @@ def parse_vinted_item_html(html_text: str, vinted_id: str = "") -> dict[str, Any
         "brand": "",
         "size": "",
         "condition": "",
+        "measurements": "",
+        "measurement_width_cm": None,
+        "measurement_length_cm": None,
     }
     if not html_text or len(html_text) < 400:
         return result
@@ -2999,6 +3299,13 @@ def parse_vinted_item_html(html_text: str, vinted_id: str = "") -> dict[str, Any
             cond = pick_text_field(obj, "condition", "item_condition", "status")
             if cond.upper() not in ("ACTIVE", "SOLD", "DRAFT"):
                 result["condition"] = cond
+        m_lbl, m_w, m_l = extract_measurements_from_raw_item(obj)
+        if m_w is not None and result["measurement_width_cm"] is None:
+            result["measurement_width_cm"] = m_w
+        if m_l is not None and result["measurement_length_cm"] is None:
+            result["measurement_length_cm"] = m_l
+        if m_lbl and not result["measurements"]:
+            result["measurements"] = m_lbl
 
     # 1. __NEXT_DATA__
     m_next = re.search(
@@ -3016,7 +3323,11 @@ def parse_vinted_item_html(html_text: str, vinted_id: str = "") -> dict[str, Any
             pass
 
     # 2. Next.js RSC flight chunks (self.__next_f.push)
-    if "__next_f.push" in html_text and (len(result["photo_urls"]) < 2 or not result["description"]):
+    if "__next_f.push" in html_text and (
+        len(result["photo_urls"]) < 2
+        or not result["description"]
+        or not result["measurements"]
+    ):
         for m_push in re.finditer(
             r'self\.__next_f\.push\(\[\s*\d+\s*,\s*("(?:\\.|[^"\\])*")\s*\]\)',
             html_text,
@@ -3069,6 +3380,59 @@ def parse_vinted_item_html(html_text: str, vinted_id: str = "") -> dict[str, Any
                     if cand_cd and cand_cd.lower() in CONDITION_RANK:
                         result["condition"] = cand_cd
                         break
+            if result["measurement_width_cm"] is None:
+                m_mw = re.search(
+                    r'"(?:measurement_width|measurementWidth)"\s*:\s*(?:"([^"]{1,24})"|(\d+(?:[.,]\d+)?))',
+                    chunk,
+                )
+                if m_mw:
+                    result["measurement_width_cm"] = _meas_num_to_cm(m_mw.group(1) or m_mw.group(2))
+            if result["measurement_length_cm"] is None:
+                m_ml = re.search(
+                    r'"(?:measurement_length|measurementLength)"\s*:\s*(?:"([^"]{1,24})"|(\d+(?:[.,]\d+)?))',
+                    chunk,
+                )
+                if m_ml:
+                    result["measurement_length_cm"] = _meas_num_to_cm(m_ml.group(1) or m_ml.group(2))
+            if not result["measurements"]:
+                for m_pat in (
+                    r'"measurements"\s*:\s*("(?:\\.|[^"\\])*")',
+                    r'"code"\s*:\s*"measurements"[^}]{0,260}?"value"\s*:\s*("(?:\\.|[^"\\])*")',
+                    r'"value"\s*:\s*("(?:\\.|[^"\\])*")[^}]{0,260}?"code"\s*:\s*"measurements"',
+                    r'"(?:title|label)"\s*:\s*"(?:Medidas|Measurements|Mesures|Misure|Afmetingen|Ma(?:ß|ss)e)"[^}]{0,260}?"value"\s*:\s*("(?:\\.|[^"\\])*")',
+                ):
+                    m_ms = re.search(m_pat, chunk, re.IGNORECASE)
+                    if m_ms:
+                        try:
+                            cand_ms = json.loads(m_ms.group(1)).strip()
+                        except Exception:
+                            cand_ms = ""
+                        if cand_ms:
+                            pw, pl = parse_vinted_measurements_text(cand_ms)
+                            if pw is not None or pl is not None:
+                                result["measurements"] = cand_ms[:80]
+                                if result["measurement_width_cm"] is None:
+                                    result["measurement_width_cm"] = pw
+                                if result["measurement_length_cm"] is None:
+                                    result["measurement_length_cm"] = pl
+                                break
+                if not result["measurements"] and '"measurements"' in chunk:
+                    m_md = re.search(r'"measurements"\s*:\s*\{', chunk)
+                    if m_md:
+                        obj_s = _extract_balanced_json_at(chunk, m_md.end() - 1, "{", "}")
+                        if obj_s:
+                            try:
+                                m_obj = json.loads(obj_s)
+                                if isinstance(m_obj, dict):
+                                    lbl, pw, pl = extract_measurements_from_raw_item({"measurements": m_obj})
+                                    if pw is not None and result["measurement_width_cm"] is None:
+                                        result["measurement_width_cm"] = pw
+                                    if pl is not None and result["measurement_length_cm"] is None:
+                                        result["measurement_length_cm"] = pl
+                                    if lbl:
+                                        result["measurements"] = lbl
+                            except Exception:
+                                pass
 
     # 3. JSON-LD (application/ld+json)
     if len(result["photo_urls"]) < 2 or not result["description"]:
@@ -3130,6 +3494,31 @@ def parse_vinted_item_html(html_text: str, vinted_id: str = "") -> dict[str, Any
                 if cand:
                     result["description"] = cand
                     break
+
+    # 5. Fallback DOM para o campo nativo 'Medidas' (data-testid ou bloco label -> valor)
+    if not result["measurements"] and result["measurement_width_cm"] is None and result["measurement_length_cm"] is None:
+        for dom_pat in (
+            r'data-testid=["\x27](?:item-attributes-measurements|details-list--measurements(?:-value)?)["\x27][^>]*>([\s\S]{1,500}?)</div>',
+            r'>(?:Medidas|Measurements|Mesures|Misure|Afmetingen|Ma(?:ß|ss)e)</[^>]+>\s*(?:<[^>]+>\s*){0,8}([^<]{3,60})',
+        ):
+            m_dom = re.search(dom_pat, html_text, re.IGNORECASE)
+            if not m_dom:
+                continue
+            raw_txt = re.sub(r"<[^>]+>", " ", m_dom.group(1))
+            raw_txt = re.sub(r"\s+", " ", html.unescape(raw_txt)).strip()
+            pw, pl = parse_vinted_measurements_text(raw_txt)
+            if pw is not None or pl is not None:
+                result["measurement_width_cm"] = pw
+                result["measurement_length_cm"] = pl
+                result["measurements"] = format_vinted_measurements_label(raw_txt, pw, pl)
+                break
+
+    if not result["measurements"] and (
+        result["measurement_width_cm"] is not None or result["measurement_length_cm"] is not None
+    ):
+        result["measurements"] = format_vinted_measurements_label(
+            "", result["measurement_width_cm"], result["measurement_length_cm"]
+        )
 
     return result
 
@@ -3212,6 +3601,12 @@ def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
         cand_cond = (details.get("condition") or "").strip()
         if cand_cond and cand_cond.lower() in CONDITION_RANK:
             item["condition"] = cand_cond
+        if details.get("measurement_width_cm") is not None and item.get("measurement_width_cm") is None:
+            item["measurement_width_cm"] = details["measurement_width_cm"]
+        if details.get("measurement_length_cm") is not None and item.get("measurement_length_cm") is None:
+            item["measurement_length_cm"] = details["measurement_length_cm"]
+        if details.get("measurements") and not item.get("measurements"):
+            item["measurements"] = details["measurements"]
 
     selected = select_audit_photo_urls(all_urls, max_photos=MAX_AUDIT_PHOTOS)
     item["photo_urls"] = selected
@@ -3229,13 +3624,15 @@ def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
     else:
         sel_note = ""
 
+    meas_log_bit = f" | medidas: {item['measurements']}" if item.get("measurements") else ""
     log.info(
-        "  [Detalhe #%s] fotos: %d/%d selecionadas%s | descrição: %d chars",
+        "  [Detalhe #%s] fotos: %d/%d selecionadas%s | descrição: %d chars%s",
         item.get("vinted_id"),
         len(selected),
         len(all_urls),
         sel_note,
         len(item.get("description") or ""),
+        meas_log_bit,
     )
     return item
 
@@ -3798,6 +4195,8 @@ def apply_audit_gates(
     description: str = "",
     size: str = "",
     strict_care_label_under_15: bool | None = None,
+    native_width_cm: float | None = None,
+    native_length_cm: float | None = None,
 ) -> dict[str, Any]:
     reasons: list[str] = []
     category = _normalize_category(
@@ -3809,6 +4208,11 @@ def apply_audit_gates(
 
     chest = _parse_opt_cm(audit.get("chest_cm"))
     length = _parse_opt_cm(audit.get("length_cm"))
+    if category in ("top", "outerwear"):
+        if chest is None and native_width_cm is not None and 25.0 <= native_width_cm <= 85.0:
+            chest = round(float(native_width_cm), 1)
+        if length is None and native_length_cm is not None and 45.0 <= native_length_cm <= 110.0:
+            length = round(float(native_length_cm), 1)
     shoulder = _parse_opt_cm(
         audit.get("shoulder_cm") if audit.get("shoulder_cm") is not None else audit.get("shoulders_cm")
     )
@@ -4257,11 +4661,18 @@ def build_item_audit_prompt(watch: dict[str, Any], item: dict[str, Any], num_pho
     else:
         photos_detail = f"{num_photos}/{total_found} (todas as fotos do anúncio)" if num_photos > 1 else "1/1"
 
+    native_meas = format_vinted_measurements_label(
+        str(item.get("measurements") or ""),
+        item.get("measurement_width_cm"),
+        item.get("measurement_length_cm"),
+    )
+    meas_line = f"- Medidas nativas Vinted: {native_meas}\n" if native_meas else ""
     return (
         "Audita este anúncio da Vinted seguindo rigorosamente todas as regras do sistema.\n\n"
         f"- Título: {item['title']}\n"
         f"- Marca: {item.get('brand') or '(não indicada)'}\n"
         f"- Tamanho anunciado: {item.get('size') or '(não indicado)'}\n"
+        f"{meas_line}"
         f"- Preço total estimado à porta (c/ proteção + portes): ~{landed:.2f} €\n"
         f"- Fotos enviadas: {photos_detail}\n"
         f"- Descrição:\n{desc_text}\n\n"
@@ -4282,6 +4693,8 @@ def _format_audit(
     photos_total: int | None = None,
     description: str = "",
     size: str = "",
+    native_width_cm: float | None = None,
+    native_length_cm: float | None = None,
 ) -> dict[str, Any]:
     try:
         score = max(1, min(10, int(parsed.get("score") or 1)))
@@ -4421,6 +4834,8 @@ def _format_audit(
         photo_count=(photo_count if photo_count is not None else photos_analyzed),
         description=description,
         size=size,
+        native_width_cm=native_width_cm,
+        native_length_cm=native_length_cm,
     )
 
 
@@ -4617,6 +5032,8 @@ def run_stage2_verification(
         photos_total=photos_total,
         description=description,
         size=size,
+        native_width_cm=item.get("measurement_width_cm"),
+        native_length_cm=item.get("measurement_length_cm"),
     )
     res["stage2_model"] = model_label
     return res
@@ -4671,6 +5088,8 @@ def audit_deal_with_ai(
                         photos_total=photos_total,
                         description=description,
                         size=size,
+                        native_width_cm=item.get("measurement_width_cm"),
+                        native_length_cm=item.get("measurement_length_cm"),
                     )
                     out["stage1_model"] = _LAST_AI_MODEL_USED or "gemini"
                     return out
@@ -4695,6 +5114,8 @@ def audit_deal_with_ai(
                         photos_total=photos_total,
                         description=description,
                         size=size,
+                        native_width_cm=item.get("measurement_width_cm"),
+                        native_length_cm=item.get("measurement_length_cm"),
                     )
                     out["stage1_model"] = _LAST_AI_MODEL_USED or "groq"
                     return out
@@ -4719,6 +5140,8 @@ def audit_deal_with_ai(
                         photos_total=photos_total,
                         description=description,
                         size=size,
+                        native_width_cm=item.get("measurement_width_cm"),
+                        native_length_cm=item.get("measurement_length_cm"),
                     )
                     out["stage1_model"] = _LAST_AI_MODEL_USED or "openrouter"
                     return out
@@ -5052,6 +5475,9 @@ def main() -> None:
             description=item_desc_for_skip,
             size=item_size_for_skip,
             door_price=item_door_price,
+            measurements=item.get("measurements") or "",
+            measurement_width_cm=item.get("measurement_width_cm"),
+            measurement_length_cm=item.get("measurement_length_cm"),
         )
         if skip_pre_ai:
             log.info(
@@ -5076,6 +5502,9 @@ def main() -> None:
             description=item_desc_for_skip,
             size=item_size_for_skip,
             door_price=item_door_price,
+            measurements=item.get("measurements") or "",
+            measurement_width_cm=item.get("measurement_width_cm"),
+            measurement_length_cm=item.get("measurement_length_cm"),
         )
         if skip_after_dl:
             log.info(

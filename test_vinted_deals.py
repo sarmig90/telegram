@@ -1860,5 +1860,128 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
             self.assertLess(p_txt.index('"has_qr_code"'), p_txt.rindex('"score"'))
             self.assertIn("pernas dobradas", p_txt)
 
+    def test_vinted_native_measurements_extraction_pre_ai_filter_prompt_and_gates(self):
+        import json
+
+        # 1. Parsing multilingue do campo nativo 'Medidas' da Vinted
+        self.assertEqual(vd.parse_vinted_measurements_text("L 50 cm / C 70 cm"), (50.0, 70.0))
+        self.assertEqual(vd.parse_vinted_measurements_text("L 55,5 cm / C 72 cm"), (55.5, 72.0))
+        self.assertEqual(vd.parse_vinted_measurements_text("W 56 cm / L 73 cm"), (56.0, 73.0))
+        self.assertEqual(vd.parse_vinted_measurements_text("A 54 cm / L 71 cm"), (54.0, 71.0))
+        self.assertEqual(vd.parse_vinted_measurements_text("B 57 cm / L 74 cm"), (57.0, 74.0))
+        self.assertEqual(vd.parse_vinted_measurements_text("l 55 cm / L 72 cm"), (55.0, 72.0))
+        self.assertEqual(vd.parse_vinted_measurements_text("Largura 50 cm / Comprimento 70 cm"), (50.0, 70.0))
+        # 'L 50 cm' isolado sem segundo eixo é ambíguo entre PT e EN/ES -> não adivinha
+        self.assertEqual(vd.parse_vinted_measurements_text("L 50 cm"), (None, None))
+
+        # 2. Extração a partir de __NEXT_DATA__, Next.js RSC (__next_f.push) e DOM HTML
+        padding = " " * 500
+        html_next = (
+            f'<html><body>{padding}<script id="__NEXT_DATA__" type="application/json">'
+            + json.dumps({
+                "props": {
+                    "item": {
+                        "id": "11337163827",
+                        "title": "Sweat Vermelha Mike Davis",
+                        "description": "Cor: Vermelha",
+                        "measurement_width": 50,
+                        "measurement_length": 70,
+                        "photos": [{"url": "https://images1.vinted.net/t/a.jpg"}],
+                    }
+                }
+            })
+            + "</script></body></html>"
+        )
+        d_next = vd.parse_vinted_item_html(html_next, vinted_id="11337163827")
+        self.assertEqual(d_next["measurement_width_cm"], 50.0)
+        self.assertEqual(d_next["measurement_length_cm"], 70.0)
+        self.assertEqual(d_next["measurements"], "L 50 cm / C 70 cm")
+
+        rsc_payload = json.dumps(
+            '{"item_attributes":[{"code":"measurements","title":"Medidas","value":"L 50 cm / C 70 cm"}]}'
+        )
+        html_rsc = f"<html><body>{padding}<script>self.__next_f.push([1, {rsc_payload}])</script></body></html>"
+        d_rsc = vd.parse_vinted_item_html(html_rsc, vinted_id="11337163827")
+        self.assertEqual(d_rsc["measurement_width_cm"], 50.0)
+        self.assertEqual(d_rsc["measurement_length_cm"], 70.0)
+        self.assertEqual(d_rsc["measurements"], "L 50 cm / C 70 cm")
+
+        html_dom = (
+            f'<html><body>{padding}'
+            '<div data-testid="item-attributes-measurements"><span>L 55 cm / C 72 cm</span></div>'
+            "</body></html>"
+        )
+        d_dom = vd.parse_vinted_item_html(html_dom, vinted_id="11337163827")
+        self.assertEqual(d_dom["measurement_width_cm"], 55.0)
+        self.assertEqual(d_dom["measurement_length_cm"], 72.0)
+
+        # 3. Caso real Mike Davis (L 50 cm / C 70 cm) -> bloqueado a 0 € ANTES da IA
+        watch_md = {
+            "id": "mike_davis",
+            "name": "Mike Davis — Geral (Homem · L)",
+            "max_landed_price": 24.0,
+            "market_ref_price": 55.0,
+            "allowed_sizes": ["L"],
+            "min_condition": "Muito bom",
+        }
+        item_md_narrow = {
+            "vinted_id": "11337163827",
+            "title": "Sweat Vermelha Mike Davis",
+            "description": "Cor: Vermelha. Tamanho: L",
+            "brand": "Mike Davis",
+            "size": "L",
+            "condition": "Muito bom",
+            "price": 12.0,
+            "measurements": "L 50 cm / C 70 cm",
+            "measurement_width_cm": 50.0,
+            "measurement_length_cm": 70.0,
+            "url": "https://www.vinted.pt/items/11337163827",
+        }
+        ok_narrow, reason_narrow = vd.passes_deterministic_filters(watch_md, item_md_narrow)
+        self.assertFalse(ok_narrow)
+        self.assertIn("50 cm", reason_narrow)
+        self.assertIn("53–58 cm", reason_narrow)
+
+        # 4. Medidas nativas válidas (L 55 cm / C 72 cm) passam, entram no prompt da IA e levantam o teto de 7/10
+        item_md_ok = dict(
+            item_md_narrow,
+            measurements="L 55 cm / C 72 cm",
+            measurement_width_cm=55.0,
+            measurement_length_cm=72.0,
+        )
+        ok_valid, reason_valid = vd.passes_deterministic_filters(watch_md, item_md_ok)
+        self.assertTrue(ok_valid, reason_valid)
+
+        prompt_txt = vd.build_item_audit_prompt(watch_md, item_md_ok, num_photos=6)
+        self.assertIn("- Medidas nativas Vinted: L 55 cm / C 72 cm", prompt_txt)
+
+        res_gates = vd.apply_audit_gates(
+            _valid_audit(category="top", score=8, chest_cm=None, length_cm=None, has_measurements=False),
+            door_price=16.80,
+            brand="Mike Davis",
+            title="Sweat Vermelha Mike Davis",
+            photo_count=6,
+            native_width_cm=55.0,
+            native_length_cm=72.0,
+        )
+        self.assertTrue(res_gates["approved"])
+        self.assertEqual(res_gates["score"], 8)
+        self.assertEqual(res_gates["chest_cm"], 55.0)
+        self.assertEqual(res_gates["length_cm"], 72.0)
+
+        # 5. Calças com entreperna L32 (81.5 cm) no campo nativo NÃO sofrem falso bloqueio pré-IA
+        self.assertIsNone(
+            vd.should_skip_before_ai(
+                title="Jean Uniqlo Slim Straight W35 L32",
+                brand="Uniqlo",
+                size="W35",
+                photo_count=5,
+                door_price=16.80,
+                measurements="L 44 cm / C 81.5 cm",
+                measurement_width_cm=44.0,
+                measurement_length_cm=81.5,
+            )
+        )
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
