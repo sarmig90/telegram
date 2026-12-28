@@ -127,3 +127,36 @@
 00:26:52 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Tommy Jeans TJW Essential Crop Shirt DW0DW22766 (1 unidade) — Rejeitado por falta de fontes independentes válidas para o modelo específico. As evidências de pesquisa referem-se a variantes diferentes (Chambray vs Essential) ou a preços de referência não confirmados para este SKU exato.
 00:26:57 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (3/95 hoje)): Mattel Wicked: For Good Elphaba (Boneca cantora, modelo JFM09) (-67% / 20.83 EUR)
 00:26:57 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Moulinex Easy Fry Max 5 L (EZ245B20) — Desconto real de 32% face à mediana de mercado (83.85€). Embora não atinja os 35% exigidos para 'imperdivel' automático via desconto, o preço de 60.98€ está abaixo do mínimo histórico de 90 dias (94.71€) e abaixo do preço mais baixo encontrado em retalhistas (77.70€), representando uma boa oportunidade de compra. [Bloqueado Python (2.ª auditoria): mediana real 83.84 EUR -> -27%]
+
+===== RUN 2026-12-28 00:31:02 WET (#52195407590) =====
+00:31:02 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:31:03 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/291753): bilbiamtengarsada/291813
+00:31:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291814 (ASIN=B0CGFCSKJ4, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:31:07 | INFO | Pesquisa web [tinysearch] 'Melissa Doug Sticker WOW Estampador de autocolantes em forma de preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [16 hoje, 11668 mês]
+00:31:10 | INFO | Pesquisa web [tinysearch] 'Melissa Doug Sticker WOW Estampador de autocolantes em preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [17 hoje, 11669 mês]
+00:31:10 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:31:11 | INFO | Pesquisa web [exa] 'Melissa Doug Sticker WOW Estampador de autocolantes em forma de preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [2/45 hoje, 856 mês]
+00:31:13 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.1 EUR vs mediana 10.08 EUR, -30%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:31:14 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291815 (ASIN=B0HHHXZFVJ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:31:22 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [13/900 hoje, 5475 mês]
+00:31:22 | INFO | Pesquisa web [tinysearch] 'Roborock F25 Steam Aspirador vertical e esfregona a vapor a preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [18 hoje, 11670 mês]
+00:31:23 | INFO | Pesquisa web [exa] 'Roborock F25 Steam Aspirador vertical e esfregona a vapor a preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [3/45 hoje, 857 mês]
+00:31:33 | INFO | Amazon EU [B0HHHXZFVJ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 354.77 € [16/900 hoje, 5478 mês]
+00:31:33 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Roborock F25 Steam Aspirador vertical e esfregona a vapor — Embora o preço de mercado atual seja de 349€, o desconto face à média de 90 dias (561,88€) é superior a 35%, tornando a oferta atrativa face ao histórico recente. [Bloqueado Python: mediana real 349.00 EUR -> +2%]
+00:31:34 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:31:34 | INFO | [PortugalGeek] Sem novas publicações.
+00:31:34 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:31:34 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:31:34 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:31:34 | INFO | [Chollometro] Sem novas publicações.
+00:31:36 | INFO | Pesquisa reviews [tinysearch] 'Melissa & Doug Sticker WOW! Estampador de autocolantes review pros cons problemas' -> 10 resultado(s) [19 hoje, 11671 mês]
+00:31:36 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:31:36 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:31:36 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:31:36 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:31:36 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+00:31:36 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+00:31:36 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+00:31:36 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1630. The request's expected output tokens exceed the enforc…
+00:31:36 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+00:31:38 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Melissa & Doug Sticker WOW! Estampador de autocolantes (Dinossauro), 24 páginas e 300 autocolantes — A média dos preços independentes é ~10,03 EUR; o preço promocional de 7,10 EUR representa poupança de 2,93 EUR (≈29%). O desconto não atinge 35% nem tem histórico mínimo comprovado, por isso não é considerado imperdível.
