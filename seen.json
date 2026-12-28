@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291174",
     "bilbiamtengarsada/291175",
     "descontosAinanas/184470",
     "descontosAinanas/184471",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185349",
     "descontosAinanas/185350",
     "descontosAinanas/185351",
-    "descontosAinanas/185352"
+    "descontosAinanas/185352",
+    "chollometro/91241"
   ],
   "alerted_items": {
     "asin:B0F6X4MK28": {
@@ -4447,6 +4447,9 @@
     "asin:B00915S3DQ": {
       "ts": 1798493506,
       "price": 5.73
+    },
+    "url:chollometro.com/ofertas/recopilacion-moda-mujer-amazon-2134426": {
+      "ts": 1798494364
     }
   },
   "evaluated_fingerprints": [
@@ -12764,6 +12767,24 @@
       "ts": 1798493506.3595831,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185351"
+    },
+    {
+      "tokens": [
+        "recopilacion",
+        "moda",
+        "mujer",
+        "dexter74"
+      ],
+      "codes": [
+        "dexter74"
+      ],
+      "strong_codes": [
+        "dexter74"
+      ],
+      "price": null,
+      "ts": 1798494364.9829707,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91241"
     }
   ],
   "pending_verify": {},
@@ -16324,7 +16345,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 724
+      "2026-12-28": 726
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16364,7 +16385,7 @@
       "2026-12-25": 72,
       "2026-12-26": 74,
       "2026-12-27": 117,
-      "2026-12-28": 72
+      "2026-12-28": 74
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -27418,19 +27439,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1798488104,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292113",
-      "produto": "Philips Sonicare 5300 HX7101/01 (1 unidade)",
-      "promo": 60.98,
-      "market": 73.53,
-      "disc": 17,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço de 60,98€ representa um desconto de cerca de 17% face à média dos retalhistas independentes, não atingindo o limiar de 35% necessário para ser consider…",
-      "url": "https://www.amazon.es/dp/B0DCGK4MT7"
-    },
-    {
       "ts": 1798488355,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292115",
@@ -27611,6 +27619,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto de 35% face aos 8,80€ anunciados não se confirma contra retalhistas independentes (naturitas.pt indica 6,95€/200ml, ou seja 13,90€/400ml), mas o pre…",
       "url": "https://www.amazon.es/dp/B00915S3DQ"
+    },
+    {
+      "ts": 1798494364,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91241",
+      "produto": "Recopilação de moda feminina (diversos artigos)",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "Trata-se de uma compilação genérica de moda feminina sem identificação de produto, marca ou preço unitário, não permitindo qualquer análise de valor ou compara…",
+      "url": "https://www.chollometro.com/ofertas/recopilacion-moda-mujer-amazon-2134426?utm_source=telegram&utm_medium=social&utm_content=chollometro"
     }
   ],
   "stage1_usage": {
@@ -27985,14 +28006,15 @@
       1798493179.017074,
       1798493481.3920484,
       1798493491.772235,
-      1798493506.3595169
+      1798493506.3595169,
+      1798494364.9828963
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798490142,
+      "ts": 1798494352,
       "reason": "erro 432"
     }
   },
@@ -28229,8 +28251,8 @@
         "super_published": 1
       },
       "2026-12-28": {
-        "seen": 37,
-        "evaluated": 8,
+        "seen": 38,
+        "evaluated": 9,
         "published": 3,
         "super_published": 3
       }
@@ -28604,7 +28626,7 @@
       "e2_batches": 155,
       "e2_batches_vision": 15,
       "rej_low_disc": 132,
-      "rej_no_sources": 105,
+      "rej_no_sources": 106,
       "rej_low_qual": 3,
       "rej_dup": 120,
       "rej_local": 27,
