@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291113",
-    "descontosAinanas/184428",
-    "descontosAinanas/184429",
-    "bilbiamtengarsada/291114",
     "bilbiamtengarsada/291115",
     "descontosAinanas/184430",
     "bilbiamtengarsada/291116",
@@ -2005,7 +2001,11 @@
     "bilbiamtengarsada/292069",
     "bilbiamtengarsada/292070",
     "bilbiamtengarsada/292071",
-    "chollometro/91234"
+    "chollometro/91234",
+    "descontosAinanas/185309",
+    "descontosAinanas/185310",
+    "descontosAinanas/185311",
+    "descontosAinanas/185312"
   ],
   "alerted_items": {
     "asin:B0F6X4MK28": {
@@ -2673,10 +2673,6 @@
     "asin:B0F6X4MK28": {
       "ts": 1798445147,
       "price": 26.74
-    },
-    "asin:B0D45MQ396": {
-      "ts": 1798394771,
-      "price": 71.15
     },
     "asin:B0F43LSML7": {
       "ts": 1798395349,
@@ -4528,31 +4524,17 @@
     },
     "asin:B0FJM1C3GJ": {
       "ts": 1798481163
+    },
+    "asin:B0FSST2R9K": {
+      "ts": 1798481467,
+      "price": 21.29
+    },
+    "asin:B0FQGS5P7C": {
+      "ts": 1798481479,
+      "price": 19.3
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "micro-ondas",
-        "lg",
-        "grill",
-        "capacidade",
-        "20l",
-        "potencia",
-        "700w",
-        "comandos",
-        "tateis"
-      ],
-      "codes": [
-        "20l",
-        "700w"
-      ],
-      "strong_codes": [],
-      "price": 71.15,
-      "ts": 1798394771.458252,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185122"
-    },
     {
       "tokens": [
         "camisa",
@@ -13393,6 +13375,30 @@
       "ts": 1798481188.4037504,
       "channel": "Chollometro",
       "post_id": "chollometro/91234"
+    },
+    {
+      "tokens": [
+        "caixa",
+        "baralho",
+        "ultimate",
+        "guard",
+        "sidewinder",
+        "100",
+        "harry",
+        "potter",
+        "luna",
+        "lovegood",
+        "fecho",
+        "magnetico"
+      ],
+      "codes": [
+        "100"
+      ],
+      "strong_codes": [],
+      "price": 19.3,
+      "ts": 1798481479.3957384,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185310"
     }
   ],
   "pending_verify": {},
@@ -16845,7 +16851,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 591
+      "2026-12-28": 592
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16919,13 +16925,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GCDMXR4P": [
-      {
-        "ts": 1798062960,
-        "p": 15.51,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0BG7N7BXB": [
       {
         "ts": 1798062975,
@@ -27722,18 +27721,6 @@
         "ch": "Dezcontos.pt"
       }
     ],
-    "asin:B0FY5NK8X3": [
-      {
-        "ts": 1798478196,
-        "p": 20.32,
-        "ch": "Descontos AINANAS"
-      },
-      {
-        "ts": 1798481188,
-        "p": 16.99,
-        "ch": "Chollometro"
-      }
-    ],
     "url:amazon.es/amazonprime": [
       {
         "ts": 1797866051,
@@ -27935,24 +27922,30 @@
         "p": 11.59,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FY5NK8X3": [
+      {
+        "ts": 1798478196,
+        "p": 20.32,
+        "ch": "Descontos AINANAS"
+      },
+      {
+        "ts": 1798481188,
+        "p": 16.99,
+        "ch": "Chollometro"
+      }
+    ],
+    "asin:B0FQGS5P7C": [
+      {
+        "ts": 1798481479,
+        "p": 19.3,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798478511,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292050",
-      "produto": "Flor Amaciador Concentrado Azul, Pack de 10 unidades (660 doses total)",
-      "promo": 24.88,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Não existem retalhistas independentes válidos para calcular desconto real nem confirmar mínimo histórico; a marca Flor não tem reviews conclusivas na evidência…",
-      "url": "https://www.amazon.es/dp/B0HKVVFWB6"
-    },
     {
       "ts": 1798479151,
       "channel": "Dezcontos.pt",
@@ -28134,6 +28127,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço promocional de 16,99€ representa um desconto real de cerca de 23% face à média de mercado, não atingindo o limiar de 35% necessário para ser considerad…",
       "url": "https://www.amazon.es/dp/B0FY5NK8X3"
+    },
+    {
+      "ts": 1798481479,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185310",
+      "produto": "Ultimate Guard Sidewinder 100+ Xenoskin Harry Potter - Luna Lovegood",
+      "promo": 19.3,
+      "market": 20.67,
+      "disc": 7,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O desconto real face à média dos retalhistas independentes (aprox. 22€) é de cerca de 12%, muito longe dos 27% anunciados. O preço é competitivo, mas não const…",
+      "url": "https://www.amazon.es/dp/B0FQGS5P7C"
     }
   ],
   "stage1_usage": {
@@ -28436,7 +28442,8 @@
       1798480571.5050006,
       1798480883.7768142,
       1798481163.4819558,
-      1798481188.4037077
+      1798481188.4037077,
+      1798481479.3956947
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -28605,8 +28612,8 @@
         "super_published": 6
       },
       "2026-12-28": {
-        "seen": 127,
-        "evaluated": 64,
+        "seen": 131,
+        "evaluated": 65,
         "published": 21,
         "super_published": 12
       }
@@ -29054,10 +29061,10 @@
       "e2_rejected": 71,
       "e2_batches": 129,
       "e2_batches_vision": 15,
-      "rej_low_disc": 105,
+      "rej_low_disc": 106,
       "rej_no_sources": 85,
       "rej_low_qual": 3,
-      "rej_dup": 88,
+      "rej_dup": 91,
       "rej_local": 24,
       "amz_eu_checked": 63,
       "ss_private_sent": 4,
