@@ -714,6 +714,99 @@
         }
       },
       "scrapers": {}
+    },
+    "2026-12-28": {
+      "summary_sent": false,
+      "summary_sent_at": null,
+      "apify_usd_start": 2.218371582009606,
+      "apify_cu_start": 0.0,
+      "scripts": {
+        "vinted_deals": {
+          "runs": 1,
+          "direct_ok": 9,
+          "direct_fail": 0,
+          "direct_items": 432,
+          "proxy_ok": 0,
+          "proxy_fail": 0,
+          "proxy_items": 0,
+          "apify_calls": 0,
+          "apify_items": 0,
+          "ai_calls": 23,
+          "ai_429": 0
+        }
+      },
+      "providers": {
+        "gemini": {
+          "calls": 21,
+          "ok": 17,
+          "err_429": 0,
+          "err_other": 4,
+          "tokens": 169833,
+          "models": {
+            "gemini-3.5-flash-lite": {
+              "calls": 16,
+              "ok": 16,
+              "err_429": 0,
+              "tokens": 154087
+            },
+            "gemini-helium": {
+              "calls": 1,
+              "ok": 0,
+              "err_429": 0,
+              "tokens": 0
+            },
+            "gemini-3.8-flash": {
+              "calls": 2,
+              "ok": 0,
+              "err_429": 0,
+              "tokens": 0
+            },
+            "gemini-3.6-flash": {
+              "calls": 1,
+              "ok": 1,
+              "err_429": 0,
+              "tokens": 15746
+            },
+            "gemma-4-31b-it": {
+              "calls": 1,
+              "ok": 0,
+              "err_429": 0,
+              "tokens": 0
+            }
+          }
+        },
+        "nvidia": {
+          "calls": 1,
+          "ok": 0,
+          "err_429": 0,
+          "err_other": 1,
+          "tokens": 0,
+          "models": {
+            "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+              "calls": 1,
+              "ok": 0,
+              "err_429": 0,
+              "tokens": 0
+            }
+          }
+        },
+        "openrouter": {
+          "calls": 1,
+          "ok": 0,
+          "err_429": 0,
+          "err_other": 1,
+          "tokens": 0,
+          "models": {
+            "openrouter/free": {
+              "calls": 1,
+              "ok": 0,
+              "err_429": 0,
+              "tokens": 0
+            }
+          }
+        }
+      },
+      "scrapers": {}
     }
   }
 }
