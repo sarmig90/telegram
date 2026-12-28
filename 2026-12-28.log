@@ -4313,3 +4313,47 @@
 15:26:44 | WARNING | API Gemini indisponível (503 em 0.5s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 15:26:52 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.5s) na Etapa 1 — failover imediato no pool.
 15:26:52 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-28 15:31:04 WET (#52326556441) =====
+15:31:04 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:31:04 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292029 (ASIN=B08Y5H9HZ5, modelo=gemini-3.5-flash-lite)...
+15:31:07 | INFO | Pesquisa web [tinysearch] 'Joma Academy IV Fato de treino desportivo para homem preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [478 hoje, 12130 mês]
+15:31:10 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (23.37 EUR vs mediana 38.57 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:31:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292030 (ASIN=B0F9LD6GT4, modelo=gemini-3.5-flash-lite)...
+15:31:15 | INFO | Pesquisa web [tinysearch] 'KRUPS Dolce Gusto Piccolo XS Máquina de café de cápsulas preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [479 hoje, 12131 mês]
+15:31:23 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (43.6 EUR vs mediana 71.14 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:31:24 | INFO | [Dezcontos.pt] Ignorado (já avaliado url:dezcontos.pt/promocoes/top-vendas): bilbiamtengarsada/292031
+15:31:26 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:31:27 | INFO | [PortugalGeek] A avaliar portugalgeek/306737 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+15:31:28 | INFO | Pesquisa web [tinysearch] 'BEPER P207ILO600 Vela LED com efeito de chama de cera preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [480 hoje, 12132 mês]
+15:31:28 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+15:31:28 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+15:31:31 | INFO | Pesquisa web [ddgs] 'BEPER P207ILO600 Vela LED com efeito de chama de cera preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [36 hoje, 1815 mês]
+15:31:38 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [315/900 hoje, 5777 mês]
+15:31:38 | INFO | Pesquisa web [ddgs] 'BEPER P207ILO600 Vela LED com preço' -> 5 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [37 hoje, 1816 mês]
+15:31:38 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+15:31:46 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | baixa): BEPER P207ILO600 Vela LED efeito chama TRIA Ø 15 cm — Apesar de o desconto anunciado ser de 31%, faltam fontes de retalhistas independentes ou histórico verificado na evidência para confirmar o preço de mercado com confiança.
+15:31:46 | INFO | [PortugalGeek] A avaliar portugalgeek/306738 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+15:31:49 | INFO | Pesquisa web [tinysearch] 'VERBATIM Bateria de botão de lítio premium CR2016 pack de preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [481 hoje, 12133 mês]
+15:31:58 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | baixa): Verbatim Bateria de botão de lítio premium CR2016, Pack de 4 pilhas — Apesar do desconto anunciado face ao PVP, a falta de pelo menos duas fontes independentes concorrentes na evidência impede uma validação rigorosa de preço de mercado.
+15:31:58 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+15:31:59 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185294 (ASIN=B0GS2PBLTV, modelo=gemini-3.5-flash-lite)...
+15:32:21 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [318/900 hoje, 5780 mês]
+15:32:21 | INFO | Pesquisa web [tinysearch] 'Bateria externa Cellularline Roller de 10.000mAh com saída até 45W preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [482 hoje, 12134 mês]
+15:32:36 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Cellularline Bateria externa Roller 10.000mAh (PBROLL10000K) — O preço promocional de 38,62€ é inferior ao valor praticado no site oficial da marca (54,95€) e ao registado no KuantoKusta (43,38€), traduzindo-se num desconto real de cerca de 30%. [Bloqueado Python: mediana real 49.17 EUR -> -21%]
+15:32:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:32:36 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91228
+15:32:38 | INFO | Pesquisa reviews [tinysearch] 'Joma Academy IV - Fato de treino desportivo review pros cons problemas' -> 10 resultado(s) [483 hoje, 12135 mês]
+15:32:39 | INFO | Pesquisa reviews [tinysearch] 'Krups Dolce Gusto Piccolo XS Máquina de café review pros cons problemas' -> 10 resultado(s) [484 hoje, 12136 mês]
+15:32:39 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+15:32:39 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+15:32:39 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+15:32:39 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:32:39 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (2 imagem(ns))...
+15:32:40 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+15:32:40 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+15:32:40 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+15:32:40 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+15:32:50 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Joma Academy IV - Fato de treino desportivo para homem (1 unidade) — Preço de 23,37 EUR está 39% abaixo da média de 38,57 EUR e dos preços externos (37,35-39,99 EUR), mas confiança é baixa por falta de histórico de preço Amazon verificado e reviews conclusivas do modelo.
+15:32:56 | INFO | Amazon EU [B0F9LD6GT4]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 43.60 € [321/900 hoje, 5783 mês]
+15:32:58 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (36/200 hoje)): Krups Dolce Gusto Piccolo XS Máquina de café de cápsulas (1 unidade) (-39% / 27.54 EUR)
