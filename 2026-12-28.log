@@ -6811,3 +6811,37 @@
 23:41:05 | INFO | [Descontos AINANAS] Sem novas publicações.
 23:41:05 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 23:41:05 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-28 23:45:46 WET (#52410992419) =====
+23:45:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:45:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292143 (ASIN=B08CMSSTNM, modelo=gemini-3.1-flash-lite)...
+23:45:49 | INFO | Pesquisa web [tinysearch] 'Canon RF 85mm F2 Macro IS STM Objetiva para retrato preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [763 hoje, 12415 mês]
+23:45:53 | INFO | Amazon EU [B08CMSSTNM]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 539.77 € [482/900 hoje, 5944 mês]
+23:45:53 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Objetiva Canon RF 85mm F2 Macro IS STM (1 unidade) — O preço de 539,77€ representa um desconto real de 20% face ao preço de mercado praticado em retalhistas nacionais e espanhóis (679€). Não atinge o critério de imperdível por não superar os 35% de desconto nem configurar um mínimo histórico absoluto face à média de mercado.
+23:45:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292144 (ASIN=B0GTLJXK6J, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:46:02 | INFO | Pesquisa web [tinysearch] 'Fenrad Jogo educativo de dados com 42 varetas coloridas para preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [764 hoje, 12416 mês]
+23:46:13 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [483/900 hoje, 5945 mês]
+23:46:13 | INFO | Pesquisa web [tinysearch] 'Fenrad Jogo educativo de dados com 42 varetas preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [765 hoje, 12417 mês]
+23:46:14 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+23:46:14 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+23:46:25 | INFO | Pesquisa web [ddgs] 'Fenrad Jogo educativo de dados com 42 varetas coloridas para preço Portugal Espanha' -> 5 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [83 hoje, 1862 mês]
+23:46:28 | WARNING | Erro na pesquisa ddgs (Fenrad Jogo educativo de dados com 42 varetas preço Portugal Espanha): No results found.
+23:46:28 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+23:46:35 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (19.25 EUR vs mediana 31.5 EUR, -39%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:46:36 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:46:36 | INFO | [PortugalGeek] Sem novas publicações.
+23:46:36 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:46:36 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:46:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:46:36 | INFO | [Chollometro] Sem novas publicações.
+23:46:38 | INFO | Pesquisa reviews [tinysearch] 'Fenrad Jogo educativo de madeira com 42 varetas review pros cons problemas' -> 10 resultado(s) [766 hoje, 12418 mês]
+23:46:38 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:46:38 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:46:38 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+23:46:38 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:46:38 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+23:46:38 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+23:46:38 | INFO | A executar pedido via SambaNova com gpt-oss-120b...
+23:46:38 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gpt-oss-120b — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+23:46:38 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+23:46:43 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Fenrad Jogo educativo de madeira com 42 varetas e dados — Não é possível validar o desconto nem o preço habitual: nenhum retalhista independente na evidência vende o mesmo produto Fenrad. A média de 31,50€ da Etapa 1 não é confirmada por fontes externas. Sem fontes de mercado válidas, o candidato é rejeitado por falta de comprovação.
