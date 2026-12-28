@@ -246,6 +246,69 @@ def is_valid_flyer_pdf_url(url: str) -> bool:
     return True
 
 
+def canonical_flyer_url(url: str) -> str:
+    """Normaliza URL de folheto/PDF removendo query strings voláteis (tokens/expires) e barra final."""
+    s = str(url or "").strip()
+    if not s.startswith(("http://", "https://")):
+        return ""
+    parsed = urlparse(s)
+    host = parsed.netloc.lower().removeprefix("www.")
+    path = parsed.path.rstrip("/").lower()
+    if not host:
+        return ""
+    return f"{host}{path}"
+
+
+def build_processed_flyer_index(history: dict, chain_key: str) -> tuple[set[str], set[str], set[str]]:
+    """Devolve (known_ids, known_page_urls, known_pdf_urls) para a cadeia indicada."""
+    known_ids: set[str] = set()
+    known_pages: set[str] = set()
+    known_pdfs: set[str] = set()
+    flyers_map = history.get("processed_flyers")
+    if not isinstance(flyers_map, dict):
+        return known_ids, known_pages, known_pdfs
+
+    for fid, info in flyers_map.items():
+        if not isinstance(info, dict):
+            continue
+        if str(info.get("chain") or "").strip().lower() != chain_key:
+            continue
+        known_ids.add(str(fid))
+        for p_u in [info.get("page_url")] + list(info.get("alias_page_urls") or []):
+            cp = canonical_flyer_url(str(p_u or ""))
+            if cp:
+                known_pages.add(cp)
+        for pdf_u in [info.get("pdf_url")] + list(info.get("alias_pdf_urls") or []):
+            cpdf = canonical_flyer_url(str(pdf_u or ""))
+            if cpdf:
+                known_pdfs.add(cpdf)
+    return known_ids, known_pages, known_pdfs
+
+
+def _is_generic_continente_title(title: str) -> bool:
+    norm = normalize_text(title)
+    if not norm:
+        return True
+    return bool(re.match(r"^folhetos?(?:\s+20\d{2})?(?:\s*[|\-–]\s*continente)?$", norm))
+
+
+def _format_continente_slug_title(url: str) -> str:
+    slug = unquote(urlparse(url.split("?", 1)[0].rstrip("/")).path.strip("/").split("/")[-1])
+    if not slug:
+        return "Folheto Continente"
+    low = slug.lower()
+    m_sem = re.search(r"semanal[-_](\d{1,2})", low)
+    if m_sem:
+        wk = m_sem.group(1)
+        if "cbd" in low or "bom-dia" in low or "bomdia" in low:
+            return f"Folheto Semanal {wk} (Continente Bom Dia)"
+        if "modelo" in low:
+            return f"Folheto Semanal {wk} (Continente Modelo)"
+        return f"Folheto Semanal {wk} (Continente)"
+    clean = re.sub(r"[-_][a-z0-9]{4}$", "", slug, flags=re.IGNORECASE).replace("-", " ").replace("_", " ").strip()
+    return f"Folheto Continente — {clean.title()}" if clean else "Folheto Continente"
+
+
 def normalize_unit_measurement(qty_value: float, qty_unit: str) -> tuple[float, str]:
     """Normaliza quantidade e unidade para base determinística: kg, L, dose ou un."""
     val = to_float(qty_value, 0.0)
@@ -528,8 +591,15 @@ def _resolve_lidl_slug_to_flyer(http: httpx.Client, slug: str, page_url: str) ->
     return None
 
 
-def discover_lidl_flyers(http: httpx.Client, chain_cfg: dict) -> list[dict]:
+def discover_lidl_flyers(
+    http: httpx.Client,
+    chain_cfg: dict,
+    known_pages: set[str] | None = None,
+    known_pdfs: set[str] | None = None,
+) -> tuple[list[dict], int]:
     max_flyers = max(1, int(chain_cfg.get("max_flyers_per_run", 2) or 2))
+    k_pages = known_pages or set()
+    k_pdfs = known_pdfs or set()
     index_urls = list(
         chain_cfg.get("index_urls")
         or [
@@ -593,19 +663,38 @@ def discover_lidl_flyers(http: httpx.Client, chain_cfg: dict) -> list[dict]:
 
     flyers: list[dict] = []
     seen_pdfs: set[str] = set()
-    for slug, page_u in seen_slugs[: max_flyers * 2]:
+    skipped_known = 0
+
+    for slug, page_u in seen_slugs:
+        if len(flyers) >= max_flyers:
+            break
+        c_page = canonical_flyer_url(page_u)
+        if c_page and c_page in k_pages:
+            skipped_known += 1
+            log.info("[Lidl] Folheto já processado (page_url) — a saltar sem download: %s", slug)
+            continue
         resolved = _resolve_lidl_slug_to_flyer(http, slug, page_u)
-        if resolved and resolved["pdf_url"] not in seen_pdfs:
-            seen_pdfs.add(resolved["pdf_url"])
+        if not resolved:
+            continue
+        c_pdf = canonical_flyer_url(resolved["pdf_url"])
+        if c_pdf and c_pdf in k_pdfs:
+            skipped_known += 1
+            log.info("[Lidl] Folheto já processado (pdf_url) — a saltar sem download: %s", slug)
+            continue
+        if c_pdf not in seen_pdfs:
+            seen_pdfs.add(c_pdf)
             flyers.append(resolved)
-            if len(flyers) >= max_flyers:
-                break
 
     for pdf_u in direct_pdfs:
         if len(flyers) >= max_flyers:
             break
-        if pdf_u not in seen_pdfs:
-            seen_pdfs.add(pdf_u)
+        c_pdf = canonical_flyer_url(pdf_u)
+        if c_pdf and c_pdf in k_pdfs:
+            skipped_known += 1
+            log.info("[Lidl] Folheto já processado (pdf_url) — a saltar sem download: %s", pdf_u)
+            continue
+        if c_pdf not in seen_pdfs:
+            seen_pdfs.add(c_pdf)
             flyers.append(
                 {
                     "chain": "lidl",
@@ -617,14 +706,14 @@ def discover_lidl_flyers(http: httpx.Client, chain_cfg: dict) -> list[dict]:
                 }
             )
 
-    if not flyers:
+    if not flyers and skipped_known == 0:
         log.warning(
             "[Lidl] Diagnóstico descoberta: slugs=%s | nav_pages=%s | direct_pdfs=%s",
             [s for s, _ in seen_slugs[:5]],
             extra_nav_pages[:5],
             direct_pdfs[:5],
         )
-    return flyers
+    return flyers, skipped_known
 
 
 def _extract_pages_from_viewer_json(obj, base_url: str) -> tuple[str, list[str], str]:
@@ -750,8 +839,7 @@ def _resolve_continente_flyer_source(
     """Resolve uma página de folheto do Continente para um PDF ou lista de imagens de página."""
     raw_html, final_u = fetch_direct_html(http, page_url)
     base_u = final_u.split("?", 1)[0].rstrip("/")
-    slug_title = unquote(urlparse(base_u).path.strip("/").split("/")[-1]).replace("-", " ").strip()
-    title = f"Folheto Continente — {slug_title}" if slug_title else "Folheto Continente"
+    title = _format_continente_slug_title(base_u)
 
     def _inspect_text(content: str, ref_url: str) -> tuple[str, list[str], str, list[str]]:
         if not content:
@@ -810,7 +898,7 @@ def _resolve_continente_flyer_source(
         return "", [], found_title, child_viewers
 
     pdf_u, img_urls, found_t, children = _inspect_text(raw_html, final_u)
-    if found_t:
+    if found_t and not _is_generic_continente_title(found_t):
         title = found_t
     if pdf_u:
         return {
@@ -992,8 +1080,15 @@ def _extract_continente_candidates(content: str, base_url: str) -> tuple[list[st
     return pdfs, sub_pages
 
 
-def discover_continente_flyers(http: httpx.Client, chain_cfg: dict) -> list[dict]:
+def discover_continente_flyers(
+    http: httpx.Client,
+    chain_cfg: dict,
+    known_pages: set[str] | None = None,
+    known_pdfs: set[str] | None = None,
+) -> tuple[list[dict], int]:
     max_flyers = max(1, int(chain_cfg.get("max_flyers_per_run", 2) or 2))
+    k_pages = known_pages or set()
+    k_pdfs = known_pdfs or set()
     index_urls = list(
         chain_cfg.get("index_urls")
         or [
@@ -1048,16 +1143,22 @@ def discover_continente_flyers(http: httpx.Client, chain_cfg: dict) -> list[dict
     sub_pages.sort(key=_continente_subpage_priority)
     flyers: list[dict] = []
     seen_sources: set[str] = set()
+    skipped_known = 0
 
     for pdf_u, page_u in direct_pdfs:
         if len(flyers) >= max_flyers:
             break
-        if pdf_u not in seen_sources:
-            seen_sources.add(pdf_u)
+        c_pdf = canonical_flyer_url(pdf_u)
+        if c_pdf and c_pdf in k_pdfs:
+            skipped_known += 1
+            log.info("[Continente] Folheto já processado (pdf_url) — a saltar sem download: %s", pdf_u)
+            continue
+        if c_pdf not in seen_sources:
+            seen_sources.add(c_pdf)
             flyers.append(
                 {
                     "chain": "continente",
-                    "title": "Folheto Continente",
+                    "title": _format_continente_slug_title(page_u),
                     "page_url": page_u,
                     "pdf_url": pdf_u,
                     "valid_from": "",
@@ -1065,16 +1166,29 @@ def discover_continente_flyers(http: httpx.Client, chain_cfg: dict) -> list[dict
                 }
             )
 
+    # Cap total candidate subpages considered to top (max_flyers + 2) priority items so older thematic flyers aren't pulled endlessly
     consecutive_failures = 0
-    for idx_sub, sub_u in enumerate(sub_pages[: max_flyers * 2]):
+    probed_new = 0
+    for sub_u in sub_pages[: max_flyers + 2]:
         if len(flyers) >= max_flyers:
             break
         if sub_u in visited:
             continue
         visited.add(sub_u)
-        resolved = _resolve_continente_flyer_source(http, sub_u, depth=0, log_diag=(idx_sub == 0))
+        c_page = canonical_flyer_url(sub_u)
+        if c_page and c_page in k_pages:
+            skipped_known += 1
+            log.info("[Continente] Folheto já processado (page_url) — a saltar sem download: %s", sub_u)
+            continue
+        probed_new += 1
+        resolved = _resolve_continente_flyer_source(http, sub_u, depth=0, log_diag=(probed_new == 1))
         if resolved:
-            src_key = resolved.get("pdf_url") or "|".join(resolved.get("page_image_urls") or [])
+            c_pdf = canonical_flyer_url(str(resolved.get("pdf_url") or ""))
+            if c_pdf and c_pdf in k_pdfs:
+                skipped_known += 1
+                log.info("[Continente] Folheto já processado (pdf_url) — a saltar sem download: %s", sub_u)
+                continue
+            src_key = c_pdf or "|".join(resolved.get("page_image_urls") or [])
             if src_key and src_key not in seen_sources:
                 seen_sources.add(src_key)
                 flyers.append(resolved)
@@ -1085,13 +1199,13 @@ def discover_continente_flyers(http: httpx.Client, chain_cfg: dict) -> list[dict
                 log.warning("[Continente] 2 páginas consecutivas sem fonte extraível — a parar tentativas.")
                 break
 
-    if not flyers:
+    if not flyers and skipped_known == 0:
         log.warning(
             "[Continente] Diagnóstico descoberta: direct_pdfs=%s | sub_pages=%s",
             [p for p, _ in direct_pdfs[:5]],
             sub_pages[:6],
         )
-    return flyers
+    return flyers, skipped_known
 
 
 def download_pdf_bytes(http: httpx.Client, pdf_url: str) -> bytes | None:
@@ -1577,6 +1691,9 @@ def run_supermarkets() -> None:
             chain_cfg = chains_cfg.get(chain_key) or {}
             chain_label = str(chain_cfg.get("name") or chain_key.title()).strip()
 
+            known_ids, known_pages, known_pdfs = build_processed_flyer_index(history, chain_key)
+            skipped_known = 0
+
             if MANUAL_PDF_URL:
                 if MANUAL_PDF_URL.lower().endswith(".pdf"):
                     flyers = [
@@ -1597,26 +1714,37 @@ def run_supermarkets() -> None:
                     resolved = _resolve_continente_flyer_source(http, MANUAL_PDF_URL, depth=0, log_diag=True)
                     flyers = [resolved] if resolved else []
             elif chain_key == "lidl":
-                flyers = discover_lidl_flyers(http, chain_cfg)
+                flyers, skipped_known = discover_lidl_flyers(
+                    http, chain_cfg, known_pages=known_pages, known_pdfs=known_pdfs
+                )
             elif chain_key == "continente":
-                flyers = discover_continente_flyers(http, chain_cfg)
+                flyers, skipped_known = discover_continente_flyers(
+                    http, chain_cfg, known_pages=known_pages, known_pdfs=known_pdfs
+                )
             else:
                 log.warning("Cadeia não suportada: %s", chain_key)
                 continue
 
             if not flyers:
-                log.warning("[%s] Nenhum folheto PDF encontrado nesta execução.", chain_label)
-                if cfg.get("notify_discovery_failures", True) and admin_ids:
-                    for aid in admin_ids:
-                        send_telegram(
-                            http,
-                            html_text=(
-                                f"⚠️ <b>Supermercados ({html.escape(chain_label)}):</b> "
-                                "não foi possível descobrir o folheto automaticamente hoje.\n"
-                                "Podes testar manualmente com <code>pdf_url</code> no workflow <code>Supermercados</code>."
-                            ),
-                            chat_id=aid,
-                        )
+                if skipped_known > 0:
+                    log.info(
+                        "[%s] Sem folhetos novos hoje (%d já processado(s) anteriormente) — 0 chamadas Gemini.",
+                        chain_label,
+                        skipped_known,
+                    )
+                else:
+                    log.warning("[%s] Nenhum folheto PDF encontrado nesta execução.", chain_label)
+                    if cfg.get("notify_discovery_failures", True) and admin_ids:
+                        for aid in admin_ids:
+                            send_telegram(
+                                http,
+                                html_text=(
+                                    f"⚠️ <b>Supermercados ({html.escape(chain_label)}):</b> "
+                                    "não foi possível descobrir o folheto automaticamente hoje.\n"
+                                    "Podes testar manualmente com <code>pdf_url</code> no workflow <code>Supermercados</code>."
+                                ),
+                                chat_id=aid,
+                            )
                 continue
 
             for flyer in flyers:
@@ -1637,7 +1765,22 @@ def run_supermarkets() -> None:
                         continue
                     flyer_id = f"{chain_key}:{hashlib.sha256(pdf_bytes).hexdigest()[:16]}"
                     if flyer_id in history.get("processed_flyers", {}) and not MANUAL_PDF_URL:
-                        log.info("[%s] Folheto já processado anteriormente (%s) — a saltar.", chain_label, flyer_id)
+                        log.info("[%s] Folheto já processado anteriormente por SHA-256 (%s) — a saltar.", chain_label, flyer_id)
+                        if not DRY_RUN:
+                            prev_entry = history["processed_flyers"][flyer_id]
+                            if isinstance(prev_entry, dict):
+                                cur_page = str(flyer.get("page_url") or "").strip()
+                                cur_pdf = pdf_url.split("?", 1)[0]
+                                if cur_page and cur_page != prev_entry.get("page_url"):
+                                    aliases_p = prev_entry.setdefault("alias_page_urls", [])
+                                    if cur_page not in aliases_p:
+                                        aliases_p.append(cur_page)
+                                        changed = True
+                                if cur_pdf and cur_pdf != prev_entry.get("pdf_url"):
+                                    aliases_pdf = prev_entry.setdefault("alias_pdf_urls", [])
+                                    if cur_pdf not in aliases_pdf:
+                                        aliases_pdf.append(cur_pdf)
+                                        changed = True
                         continue
                     total_pages, pdf_chunks = split_pdf_into_chunks(pdf_bytes, pages_per_chunk=chunk_pages)
                     if not MANUAL_PDF_URL and total_pages < min_flyer_pages:
@@ -1750,11 +1893,12 @@ def run_supermarkets() -> None:
                         record_item_observation(history, it)
 
                 if not DRY_RUN:
+                    clean_pdf_u = pdf_url.split("?", 1)[0] if pdf_url else ""
                     history.setdefault("processed_flyers", {})[flyer_id] = {
                         "chain": chain_key,
                         "title": flyer.get("title") or "",
                         "page_url": flyer.get("page_url") or "",
-                        "pdf_url": pdf_url,
+                        "pdf_url": clean_pdf_u,
                         "valid_from": flyer.get("valid_from") or "",
                         "valid_to": flyer.get("valid_to") or "",
                         "processed_at": obs_ts,
