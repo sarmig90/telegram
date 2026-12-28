@@ -1413,3 +1413,59 @@
 2026-12-28 18:49:11 [INFO]   [Detalhe #11348414000] fotos: 5/5 selecionadas | descrição: 84 chars
 2026-12-28 18:49:20 [INFO]   [IA gemini+visão · 5/5 fotos] [tommy_hilfiger_homem_L] #11348414000 'Camisola malha azul e vermelho homem Tom' (15.00 € | -62%) -> approved=False score=5 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €)] | Camisola em bom estado aparente, com etiqueta de marca visível. A ausência de etiqueta de composição impede a confirmação do material, mas o preço está dentro do limite para aprovação condicional.
 2026-12-28 18:49:20 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 9 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
+2026-12-28 19:17:28 [INFO] ========== RUN 2026-12-28 19:17:28 (WET) ==========
+2026-12-28 19:17:28 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Auditorias IA: até 4/marca (fila global 18) | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-28 19:17:28 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-28 19:17:29 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 19:17:29 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-28 19:17:30 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 19:17:30 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-28 19:17:30 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 19:17:30 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-28 19:17:31 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 19:17:31 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-28 19:17:32 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 19:17:32 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-28 19:17:33 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 19:17:33 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-28 19:17:34 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 19:17:34 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-28 19:17:36 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 19:17:36 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-28 19:17:37 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 19:17:37 [INFO]   [Detalhe #11348710777] fotos: 6/6 selecionadas | descrição: 46 chars
+2026-12-28 19:17:38 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-28 19:17:40 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-28 19:17:42 [INFO]   [IA gemini+visão · 6/6 fotos] [ralph_lauren_homem_L] #11348710777 'Pantalones Ralph Lauren' (17.00 € | -64%) -> approved=False score=1 [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=22.05 €); etiqueta de tamanho não visível nas fotos] | Peça rejeitada por ser um artigo de desporto/fato de treino (joggers) e por falta de etiqueta de composição obrigatória para calças.
+2026-12-28 19:17:43 [INFO]   [Detalhe #11348814602] fotos: 7/7 selecionadas | descrição: 441 chars
+2026-12-28 19:17:48 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-28 19:17:48 [WARNING] Gemini (gemini-3.5-flash-lite) despromovido para o fim da fila nesta execução (2 falhas HTTP 503).
+2026-12-28 19:17:50 [INFO]   [IA gemini+visão · 7/7 fotos] [tommy_hilfiger_homem_L] #11348814602 'Pull Tommy Hilfiger homme taille L col r' (12.00 € | -68%) -> approved=False score=4 [GATE: defeito visível, desgaste ou desbotamento; coleção antiga/vintage] | Peça rejeitada devido à presença de uma mancha visível nas costas, o que constitui um defeito.
+2026-12-28 19:17:51 [INFO]   [Detalhe #11348985114] fotos: 5/5 selecionadas | descrição: 157 chars
+2026-12-28 19:17:58 [WARNING] Modelo verificador gemini-3.8-flash falhou: HTTP 429
+2026-12-28 19:18:05 [INFO]   [IA gemini-4-hydrogen+visão · 5/5 fotos] [uniqlo_homem_L] #11348985114 'Jean Uniqlo - Slim Straight - Taille 44 ' (12.00 € | -63%) -> approved=True score=7 [Ext:105 Cint:45 cm] | Calças de ganga Uniqlo de homem (W35L32, coleção de 2023) em bom estado, com composição confirmada (98% algodão, 2% elastano) e preço dentro do teto.
+2026-12-28 19:18:05 [INFO]   [Detalhe #11321116722] fotos: 4/4 selecionadas | descrição: 550 chars
+2026-12-28 19:18:22 [WARNING] Gemini (gemini-3.1-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-28 19:18:24 [INFO]   [IA gemini+visão · 4/4 fotos] [lion_of_porches_homem_L] #11321116722 'Camisa Branca Lion of Porches – Homem | ' (14.00 € | -66%) -> approved=False score=5 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=18.90 €)] | Camisa em bom estado visual, cumprindo os requisitos de integridade. A falta de etiqueta de composição interior impede uma nota superior.
+2026-12-28 19:18:24 [INFO]   [Detalhe #11348722659] fotos: 10/10 selecionadas | descrição: 78 chars
+2026-12-28 19:19:03 [WARNING] Gemini (gemini-3.1-flash-lite) falhou por rede/timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=35)
+2026-12-28 19:19:03 [WARNING] Gemini (gemini-3.1-flash-lite) despromovido para o fim da fila nesta execução (2 falhas rede/timeout).
+2026-12-28 19:19:08 [INFO]   [IA gemini+visão · 10/10 fotos] [tommy_hilfiger_homem_L] #11348722659 'Pull rayé Tommy Hilfiger taille L en trè' (12.00 € | -68%) -> approved=False score=3 [P:52 C:68 cm] [GATE: defeito visível, desgaste ou desbotamento; coleção antiga/vintage; peito fora do intervalo (52 cm; alvo 53–58 cm); comprimento fora do intervalo (68 cm; alvo 69–80 cm)] | Peça rejeitada devido a sinais claros de desgaste e desbotamento nos punhos e bainha, além de ser uma coleção antiga (etiqueta Hilfiger Denim sem QR code).
+2026-12-28 19:19:08 [INFO]   [Detalhe #11348760340] fotos: 3/3 selecionadas | descrição: 599 chars
+2026-12-28 19:19:14 [INFO]   [IA gemini+visão · 3/3 fotos] [uniqlo_homem_L] #11348760340 'Sudadera negra Uniqlo cuello alto con me' (12.00 € | -63%) -> approved=False score=2 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=16.80 €)] | Peça de vestuário (fleece/sweat) Uniqlo em bom estado visual. A peça está na lista negra de produtos sintéticos (fleece/polaire) da Uniqlo, o que impede a sua aprovação.
+2026-12-28 19:19:14 [INFO]   [Detalhe #11321052760] fotos: 5/5 selecionadas | descrição: 506 chars
+2026-12-28 19:19:20 [INFO]   [IA gemini+visão · 5/5 fotos] [lion_of_porches_homem_L] #11321052760 'Camisa Lion of Porches Azul com Micro Pa' (18.00 € | -58%) -> approved=False score=5 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=23.10 €)] | Camisa Lion of Porches em bom estado aparente. Como o preço excede os 15,00 € e não existe foto da etiqueta de composição, a aprovação está condicionada à verificação da mesma pelo vendedor.
+2026-12-28 19:19:20 [INFO]   [Detalhe #11348706581] fotos: 10/10 selecionadas | descrição: 771 chars
+2026-12-28 19:19:20 [INFO]   [SKIP pós-detalhe] #11348706581 (Sweat Tommy Hilfiger gris anthracit): pré-filtro ruído (\bvintage\b)
+2026-12-28 19:19:21 [INFO]   [Detalhe #11348952717] fotos: 6/6 selecionadas | descrição: 258 chars
+2026-12-28 19:19:59 [WARNING] Gemini (gemini-3.1-flash-lite-preview) falhou por rede/timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=35)
+2026-12-28 19:19:59 [WARNING] Gemini (gemini-3.8-flash) em 429 — retirado da rotação nesta execução.
+2026-12-28 19:19:59 [WARNING] Gemini (gemini-3.7-flash) em 429 — retirado da rotação nesta execução.
+2026-12-28 19:20:00 [WARNING] Gemini (gemini-3.6-flash) em 429 — retirado da rotação nesta execução.
+2026-12-28 19:20:03 [INFO]   [IA gemini+visão · 6/6 fotos] [tommy_hilfiger_homem_L] #11348952717 'Tommy Hilfiger Maglione Girocollo Blu in' (13.00 € | -66%) -> approved=False score=3 [GATE: lã/caxemira sem medidas acima de 17 € (17.85 €); Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; coleção antiga/vintage; tamanho na etiqueta incompatível com L ('M'); tamanho na etiqueta incompatível com L masculino] | Peça rejeitada devido a incompatibilidade direta de tamanho (etiqueta indica M, perfil exige L) e presença de marcadores de coleção antiga da marca (triângulo interior com sub-etiqueta Cotton Cashmere).
+2026-12-28 19:20:03 [INFO]   [Detalhe #11337918079] fotos: 7/7 selecionadas | descrição: 955 chars
+2026-12-28 19:20:07 [WARNING] Gemini (gemini-3.5-flash-lite) em 429 — retirado da rotação nesta execução.
+2026-12-28 19:20:42 [WARNING] Gemini (gemini-3.1-flash-lite-preview) falhou por rede/timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=35)
+2026-12-28 19:20:42 [WARNING] Gemini (gemini-3.1-flash-lite-preview) despromovido para o fim da fila nesta execução (2 falhas rede/timeout).
+2026-12-28 19:20:46 [INFO]   [IA gemini+visão · 7/7 fotos] [tommy_hilfiger_homem_L] #11337918079 'Pull Tommy Hilfiger' (13.00 € | -66%) -> approved=False score=5 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=17.85 €)] | Peça em bom estado, mas falta a etiqueta de composição interior obrigatória para confirmar o material e a ausência de sintéticos.
+2026-12-28 19:21:01 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 9 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
