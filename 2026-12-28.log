@@ -1843,3 +1843,24 @@
 08:52:38 | WARNING | Groq com limite temporário 429 em openai/gpt-oss-120b — failover imediato. Detalhe API: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3027, Requested 5449. Please try again in 3.57s. Need more tokens? Up…
 08:52:38 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 08:52:45 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Hummel Hmlgo T-shirt de algodão de manga curta para homem, tamanho S — Preço de 10,74 EUR está 37% abaixo da mediana de mercado de 16,96 EUR e abaixo da média 90 dias de 20,28 EUR. Hummel é marca técnica credível sem defeitos crónicos documentados, tornando a oferta válida ao preço promocional. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
+
+===== RUN 2026-12-28 08:55:36 WET (#52260956571) =====
+08:55:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:55:37 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291880 (ASIN=B0F9XWWXNW, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:55:40 | INFO | Pesquisa web [tinysearch] 'Soundcore AeroFit 2 Auriculares de ouvido aberto com assistente de preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [156 hoje, 11808 mês]
+08:55:45 | INFO | Amazon EU [B0F9XWWXNW]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 86.90 € [83/900 hoje, 5545 mês]
+08:55:45 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Soundcore AeroFit 2 Auriculares Open-Ear Brancos (1 unidade) — O preço promocional de 86,90 € é superior aos valores praticados por outros retalhistas no mercado, não constituindo qualquer desconto real ou mínimo histórico. [Bloqueado Python: mediana real 73.91 EUR -> +18%]
+08:55:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291881 (ASIN=B0GDWTCXVX, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:55:49 | INFO | Pesquisa web [tinysearch] 'Armor All Podium Series Ambientador pendente para automóvel com fragrância preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [157 hoje, 11809 mês]
+08:55:57 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (2.0 EUR vs mediana 6.98 EUR, -71%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:55:57 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:55:57 | INFO | [PortugalGeek] Sem novas publicações.
+08:55:57 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:55:57 | INFO | [Descontos AINANAS] Sem novas publicações.
+08:55:58 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:55:58 | INFO | [Chollometro] Sem novas publicações.
+08:55:59 | INFO | Pesquisa reviews [tinysearch] 'Armor All Podium Series Ambientador pendente Lights Out review pros cons problemas' -> 9 resultado(s) [158 hoje, 11810 mês]
+08:55:59 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:56:13 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+08:56:13 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:56:54 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (1/16 hoje)): Armor All Podium Series Oracle Red Bull Racing Ambientador Pendente Lights Out (Pack de 2) (-71% / 4.98 EUR)
