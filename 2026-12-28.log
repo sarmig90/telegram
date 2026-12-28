@@ -2318,3 +2318,38 @@
 10:46:06 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
 10:46:06 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 10:46:49 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): MY.SIZE PRO Preservativos Elite, Pack de 10 unidades — O preço com Subscreva e Poupe de 10,09€ representa um desconto real de 30% face à mediana de mercado de 14,46€. Apesar da excelente qualidade da marca, fica abaixo do patamar de 35% exigido sem histórico comprovado de mínimo.
+
+===== RUN 2026-12-28 10:50:46 WET (#52279418999) =====
+10:50:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:50:46 | INFO | [Dezcontos.pt] Sem novas publicações.
+10:50:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:50:46 | INFO | [PortugalGeek] Sem novas publicações.
+10:50:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:50:47 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185240 (ASIN=B0BM4BBFHJ, modelo=gemini-3.5-flash-lite)...
+10:50:49 | INFO | Pesquisa web [tinysearch] 'Balança digital Beurer BF 500 com Bluetooth análise de gordura preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [197 hoje, 11849 mês]
+10:50:52 | WARNING | API Gemini indisponível (503 em 2.2s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+10:51:02 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (25.4 EUR vs mediana 44.99 EUR, -44%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:51:02 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185241 (ASIN=B08GLTYGSX, modelo=gemini-3.5-flash-lite)...
+10:51:07 | INFO | Pesquisa web [tinysearch] 'Grinalda de luzes Svater G40 para exterior com 30 metros preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [198 hoje, 11850 mês]
+10:51:26 | INFO | Amazon EU [B08GLTYGSX]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 43.56 € [97/900 hoje, 5559 mês]
+10:51:26 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Svater Grinalda de luzes G40 exterior 30m 50 LEDs IP45 — O preço promocional de 43,56€ fica abaixo da média de mercado encontrada (cerca de 55,30€), representando um desconto real de 27%, o qual não atinge o limiar de 35% necessário para ser considerado imperdível.
+10:51:26 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185242 (ASIN=B0DP2XPKT2, modelo=gemini-3.5-flash-lite)...
+10:51:29 | INFO | Pesquisa web [tinysearch] 'Afiador de facas ZWILLING TWINSHARP com afiação em duas etapas preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [199 hoje, 11851 mês]
+10:51:37 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (12.19 EUR vs mediana 23.07 EUR, -47%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:51:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:51:38 | INFO | [Chollometro] Sem novas publicações.
+10:51:40 | INFO | Pesquisa reviews [tinysearch] 'Balança de Diagnóstico Beurer BF 500 Super Black review pros cons problemas' -> 10 resultado(s) [200 hoje, 11852 mês]
+10:51:46 | INFO | Pesquisa reviews [tinysearch] 'ZWILLING TWINSHARP Amolador de facas review pros cons problemas' -> 1 resultado(s) [201 hoje, 11853 mês]
+10:51:46 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+10:51:46 | WARNING | Quota diária (RPD) esgotada em gemini-3.8-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+10:51:46 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+10:51:46 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+10:52:31 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+10:52:31 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+10:52:32 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+10:52:32 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (2 imagem(ns))...
+10:52:32 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+10:52:32 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+10:52:32 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+10:52:36 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (24/95 hoje)): Beurer BF 500 Super Black Edition, 1 unidade (-44% / 19.59 EUR)
+10:52:38 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (24/95 hoje)): Zwilling TwinSharp Amolador de facas, 1 unidade (-47% / 10.88 EUR)
