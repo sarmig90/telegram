@@ -1945,3 +1945,32 @@
 09:20:45 | INFO | [Descontos AINANAS] Sem novas publicações.
 09:20:45 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 09:20:45 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-28 09:25:51 WET (#52265749956) =====
+09:25:51 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:25:51 | INFO | [Dezcontos.pt] Sem novas publicações.
+09:25:51 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:25:51 | INFO | [PortugalGeek] Sem novas publicações.
+09:25:51 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:25:52 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DWXK17NN): descontosAinanas/185209
+09:25:52 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185210 (ASIN=B06XNTV9X7, modelo=gemini-3.5-flash-lite)...
+09:25:57 | INFO | Pesquisa web [tinysearch] 'Polo Joma Bali II para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 1/2 lojas indep. relevantes) [163 hoje, 11815 mês]
+09:25:57 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:25:57 | INFO | Pesquisa web [exa] 'Polo Joma Bali II para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [21/45 hoje, 875 mês]
+09:26:02 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (14.21 EUR vs mediana 24.99 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:26:03 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:26:03 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91211
+09:26:04 | INFO | Pesquisa reviews [tinysearch] 'Polo Joma Bali II para homem (Ref. 100748 review pros cons problemas' -> 10 resultado(s) [164 hoje, 11816 mês]
+09:26:04 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:26:49 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+09:26:49 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:27:34 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+09:27:34 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:28:15 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:28:15 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+09:28:16 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:28:16 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+09:28:16 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+09:28:16 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+09:28:16 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+09:28:25 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (19/95 hoje)): Joma Bali II polo masculino, 1 unidade (-30% / 5.99 EUR)
