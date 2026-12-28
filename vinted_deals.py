@@ -252,7 +252,11 @@ EXTRAÇÃO OBRIGATÓRIA DE DADOS
   - Sinal de encolhimento em malhas: em camisolas de malha natural (algodão/caxemira, lã, merino), cruza a leitura da fita com a silhueta geral; tronco visualmente curto/quadrado face ao comprimento das mangas é indicador de encolhimento vertical e deve ser penalizado/rejeitado se `length_cm < 69`.
 - Preenche `chest_cm`, `length_cm`, `shoulder_cm`, `outseam_cm`, `waist_flat_cm` e `thigh_flat_cm` (largura plana da coxa logo abaixo do gancho em calças, especialmente corte Slim) em cm (números), ou null se não existirem. Marca `has_measurements = true` apenas se existir pelo menos uma medida física (`chest_cm`, `length_cm`, `outseam_cm`, `waist_flat_cm` ou `thigh_flat_cm`).
 - Extrai `synthetic_pct` (inteiro 0–100 com a soma de fibras sintéticas como poliéster, nylon/poliamida, acrílico, elastano lidas na etiqueta interior), ou null se não legível.
-- Inspeciona SEMPRE etiquetas secundárias de data/fabrico (ex.: `6/13`, `8/08`, `04/14`, `FA19`, `2022`, códigos de ano/estação) e preenche `production_year` (inteiro de 4 dígitos, ex.: 2008, 2013, 2014, 2022), ou null se não constar nas fotos.
+- Inspeciona SEMPRE etiquetas secundárias de data/fabrico e QR code:
+  - `production_year` (`int | null`): ano de produção a 4 dígitos extraído de datas explícitas na etiqueta interior (ex.: `0623` -> `2023`, `8/08` -> `2008`, `6/13` -> `2013`, `04/14` -> `2014`, código Uniqlo `(54-01)` -> `2025`, `(33-17)` -> `2023`). Devolver `null` se não houver data legível.
+  - `has_qr_code` (`bool`): `true` apenas se existir um código QR visível numa etiqueta interior (ex.: etiqueta secundária Tommy Hilfiger / Polo Ralph Lauren).
+  - `has_tommy_legacy_url` (`bool`): `true` se a etiqueta de cuidados mostrar `www.tommy.com`.
+  - `is_uniqlo_letter_waist_pants` (`bool`): `true` se se tratar de calças Uniqlo cuja etiqueta de tamanho indique letra com intervalo de cintura (ex.: `L · Waist 33-36 inch / 84-92 cm`), típico das linhas curtas *Smart Ankle* / *Easy*.
 - Extrai `care_label_code` (`string | null`): lê o código principal no topo da etiqueta interior de cuidados/composição (ex.: `"211-411xxx"`, `"311-450xxx"`, `"01-21-xxxx"`). Devolve `null` se não existir foto da etiqueta ou se os caracteres não forem claramente legíveis — NUNCA estimar nem completar dígitos.
 - Extrai SEMPRE o tamanho exato visível na etiqueta sem o reinterpretar:
   - `label_size_raw`: texto exato da etiqueta (ex.: "L", "M", "XL", "42", "43", "T5", "36x34") ou null se ilegível.
@@ -260,8 +264,9 @@ EXTRAÇÃO OBRIGATÓRIA DE DADOS
   - `lacoste_size_num`: número inteiro (1 a 9) se for numeração Lacoste (ex.: 4, 5, 6), ou null.
   - `pants_label_size`: texto exato do tamanho das calças na etiqueta/título (ex.: "42", "44", "46", "IT 50", "W34/L32"), ou null se não for calças/ilegível.
   - `pants_waist_w_equiv`: inteiro da equivalência real em polegadas W segundo a tabela obrigatória (ex.: PT/ES/FR 42 -> 32; 44 -> 34; 46 -> 36; IT 48 -> 32; IT 50 -> 34; IT 52 -> 36), ou null se não for calças/desconhecido.
-- Marca `has_full_front = true` APENAS se existir pelo menos 1 fotografia REAL, nítida e COMPLETA da FRENTE da peça aberta/estendida ou em cabide (mostrando gola/colarinho, tronco completo e bainha). Se só houver costas, peça dobrada ou planos fechados (ex.: bolso/gola), marca `has_full_front = false`.
-- Marca `has_full_back = true` APENAS se existir uma fotografia REAL e COMPLETA das COSTAS da peça. Caso contrário, marca `has_full_back = false`.
+- DEFINIÇÃO RIGOROSA DE `has_full_front` E `has_full_back`:
+  - Só marcar `true` quando a peça aparece na íntegra, esticada em plano ou pendurada em cabide com boa visibilidade (frente e costas completas).
+  - Marcar OBRIGATORIAMENTE `false` se: faltar foto das costas ou da frente; calças tiverem as pernas dobradas sobre si próprias (ocultando joelhos/entrepernas/corte); a peça estiver amarrotada, enrodilhada ou torcida sobre cama/lençol; ou se mangas/punhos/bainha estiverem cortados fora da fotografia.
 - Marca `is_short_sleeve_shirt = true` APENAS para camisas de botões de manga curta (false para polos, t-shirts e camisas de manga comprida).
 - Classifica `category` estritamente como `"top"`, `"outerwear"` ou `"pants"`.
 - Preenche sempre todos os booleanos obrigatórios do JSON.
@@ -272,6 +277,7 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 1. TAMANHO REAL, MANGA CURTA OU MEDIDAS INCOMPATÍVEIS (PRIORIDADE MÁXIMA)
 - Tamanho na etiqueta, título ou descrição fora de L masculino (MARCAR `label_size_mismatch = true`): XS, S, M, XL, XXL, S/M, M/L, L/XL, XL/XXL (com ou sem espaços/traços); camisas com colarinho <= 40 ou >= 43 (43, 44, 45, 46 = rejeição imediata; aceitar APENAS 41 ou 42); Lacoste numérica <= 4 ou >= 6 (aceitar APENAS 5).
 - Calças (`pants`): tamanho fora de W34–W36 — rejeitar SEMPRE PT/ES/FR <= 42 (ex.: 42 = W32 em Sacoor Brothers/Massimo Dutti) ou >= 48; IT <= 48 ou >= 54; W <= 33 ou >= 37; entreperna L30 ou bainha encurtada; `outseam_cm` < 104; `thigh_flat_cm` < 31 (coxa demasiado estreita para perfil W34–W36 / 86 kg).
+- Calças Uniqlo por letra (`L · Waist 33-36 inch / 84-92 cm`): NÃO converter silenciosamente esta etiqueta para W34. Preencher `is_uniqlo_letter_waist_pants = true` porque estas linhas correspondem quase sempre a *Smart Ankle* / *Easy Pants* (~73,5 cm de entrepernas / ~100 cm de outseam), curtas para 1,86 m — só aprovar se `outseam_cm >= 104` estiver confirmado.
 - Camisas de botões de manga curta (MARCAR `is_short_sleeve_shirt = true`): rejeição imediata.
 - `top`: `chest_cm` < 53 ou > 58; `length_cm` < 69 ou > 80; `shoulder_cm` < 42.
 - `outerwear` (casacos): `chest_cm` < 56 ou > 63; `length_cm` < 68.
@@ -289,20 +295,21 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 
 3. COLEÇÕES ANTIGAS / VINTAGE (MARCAR `is_old_collection = true`)
 - Qualquer peça com `production_year` conhecido anterior a 2020 (ex.: etiquetas de data `8/08`, `6/13`, `04/14`, `2018`, `2019`) -> REJEIÇÃO IMEDIATA.
-- Tommy Hilfiger antiga: marcar `is_old_collection = true` quando aparecer o triângulo interior às riscas diagonais com sub-etiqueta de tecido separada por baixo (ex.: "Cotton Cashmere", "Pima Cotton", "Premium Cotton"), vivo turquesa no interior da gola, etiqueta larga antiga com "L/G" estampado ou etiqueta interior de cuidados com o URL `www.tommy.com`, sempre que não exista etiqueta secundária de data a confirmar fabrico >= 2020 -> REJEITAR.
+- Tommy Hilfiger / Tommy Jeans (idade real vs. `www.tommy.com`):
+  - O URL `www.tommy.com` sozinho NÃO indica coleção antiga (aparece em peças de 2023+ como `0623` e em peças com código QR). Preencher `has_tommy_legacy_url = true` quando surgir `www.tommy.com`, extrair sempre `production_year` quando houver código MMYY ou M/YY (ex.: `0623` = `2023`, `8/08` = `2008`, `6/13` = `2013`) e preencher `has_qr_code = true` se existir QR code numa etiqueta interior.
+  - Continuar a marcar `is_old_collection = true` (-> REJEITAR) perante datas `< 2020`, triângulo interior às riscas diagonais com sub-etiqueta de tecido separada por baixo (ex.: "Cotton Cashmere", "Pima Cotton", "Premium Cotton"), vivo turquesa no interior da gola, etiqueta larga antiga com "L/G" estampado, ou `www.tommy.com` SEM QR code e SEM data >= 2020.
 - Casacos Ultra Light Down — brilho metálico e coleções antigas (`is_old_collection`):
   - Marcar `is_old_collection = true` e REJEITAR nos casacos Ultra Light Down (Uniqlo ou equivalentes) com nylon fortemente brilhante ou efeito espelhado, sobretudo em tons metálicos (bronze, castanho-dourado, cinza-prateado brilhante), típicos de gerações anteriores à transição para acabamentos mate/semi-mate e com menor versatilidade numa rotação sóbria.
   - Penalizar também a estética quando o acabamento brilhante/metálico comprometer a integração com roupa casual neutra, mesmo que o enchimento (ex.: 90% penugem / 10% penas) e o estado de conservação sejam bons.
-- Ralph Lauren antiga: etiqueta "Polo by Ralph Lauren" (com "by"), "Polo Retail Europe / London", "Northern Mariana Islands", ou etiqueta pequena lateral separada com o tamanho. Aprova apenas etiquetas modernas ("Polo Ralph Lauren" sem "by").
+- Ralph Lauren antiga (pré-2020): marcar `is_old_collection = true` (-> REJEITAR) em etiqueta "Polo by Ralph Lauren" (com "by"), etiqueta antiga azul-marinho "Ralph Lauren" em letras brancas com o pónei ao centro (sem a palavra "Polo") acompanhada de etiqueta interior branca curta sem código QR nem data, etiquetas antigas de linha descontinuada sem QR code, "Polo Retail Europe / London", "Northern Mariana Islands", ou etiqueta pequena lateral separada com o tamanho. Aprova apenas etiquetas modernas ("Polo Ralph Lauren" sem "by").
 - Gant antiga: etiqueta preta vertical "GANT CARE" com botões suplentes cosidos, etiqueta interior "Made in Great Britain", ou etiquetas antigas com corte largo/quadrado.
 - Lacoste antiga: remendo cosido na base da carcela com "Modèle déposé" / crocodilo / "Lacoste" em cursivo, ou etiqueta quadrada antiga com botões suplentes cosidos diretamente na etiqueta de composição.
 - Títulos ou estética claramente vintage / Y2K / retro / "Old Money Preppy" de revendedores vintage.
 
 4. FOTOS DE IA, COBERTURA INCOMPLETA, ETIQUETA AUSENTE OU ESTRUTURA ESCONDIDA
 - Ignora totalmente fotos de IA / Virtual Try-On / modelo de estúdio genérico.
-- Exige SEMPRE pelo menos 1 fotografia REAL, nítida e COMPLETA da FRENTE (`has_full_front = true`) — se faltar -> REJEITAR.
-- Exige ETIQUETA INTERIOR DE COMPOSIÇÃO com percentagens legíveis (`has_readable_care_label = true`, `composition_text` com `%`) como critério obrigatório de rejeição em **blazers**, **calças (`pants`)** e qualquer peça com **preço à porta > 15,00 €** (nunca aprovar > 15,00 € remetendo a composição para pedido posterior). Em tops/casacos não-blazer limpos **<= 15,00 € à porta**, a falta de etiqueta de composição limita a nota a **7/10** (`score <= 7`) com pedido explícito no `fit_note`.
-- Exige fotografia completa das COSTAS (`has_full_back = true`) como critério obrigatório de rejeição em **blazers**, **calças (`pants`)** e peças com **preço à porta > 20,00 €** (em tops/casacos não-blazer limpos <= 20,00 € com composição confirmada, limita a nota a `score <= 7` com pedido da foto das costas no `fit_note`).
+- Exige SEMPRE fotografia REAL, nítida e COMPLETA da FRENTE (`has_full_front = true`) E das COSTAS (`has_full_back = true`) em TODAS as peças, preços e modelos — se faltar frente, costas, ou se a peça estiver dobrada/amarrotada/enrodilhada/cortada -> REJEITAR.
+- Exige ETIQUETA INTERIOR DE COMPOSIÇÃO com percentagens legíveis (`has_readable_care_label = true`, `composition_text` com `%`) como critério obrigatório de rejeição em **blazers**, **calças (`pants`)** e qualquer peça com **preço à porta > 15,00 €** (nunca aprovar > 15,00 € remetendo a composição para pedido posterior). Em tops/casacos não-blazer limpos **<= 15,00 € à porta**, a falta de etiqueta de composição limita a nota a **7/10** (`score <= 7`) com pedido explícito de foto da etiqueta interior de composição/código no `fit_note`.
 - Rejeita (marcando também `has_visible_defect_or_fade = true` se ocultar estrutura/desgaste): peça só dobrada; mangas dobradas por cima da frente escondendo punhos e silhueta; peças enfiadas em manequins pequenos com a bainha recolhida/dobrada; fotos desfocadas, forte contraluz ou peça demasiado amarrotada.
 
 5. INTEGRIDADE, DESGASTE, ALGODÃO ESCURO E DANOS (MARCAR `has_visible_defect_or_fade = true`)
@@ -366,6 +373,9 @@ FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL — PREENCHE F
   "has_readable_care_label": boolean,
   "has_full_front": boolean,
   "has_full_back": boolean,
+  "has_qr_code": boolean,
+  "has_tommy_legacy_url": boolean,
+  "is_uniqlo_letter_waist_pants": boolean,
   "production_year": integer | null,
   "is_old_collection": boolean,
   "has_visible_defect_or_fade": boolean,
@@ -2402,6 +2412,7 @@ def _check_pants_size_text(text: str, *, strict_bare: bool = False) -> str | Non
     if not text or not text.strip():
         return None
     rem = _PANTS_UNIT_MEAS_RE.sub(" ", text.lower())
+    rem = re.sub(r"\bwaist\s*33\s*[-–]\s*36(?:\s*(?:inch|in|\x22|''))?", " ", rem)
 
     # 1. Numeração italiana explícita (IT / taglia): aceitar apenas IT 50 e IT 52
     for m in _PANTS_IT_SIZE_RE.finditer(rem):
@@ -2526,6 +2537,30 @@ MISSING_CARE_LABEL_RE = re.compile(
     re.IGNORECASE,
 )
 COMPOSITION_PCT_RE = re.compile(r"\d{1,3}\s*%")
+MISSING_BACK_RE = re.compile(
+    r"(?:"
+    r"falta(?:m)?(?:\s+apenas)?\s+(?:a\s+)?(?:foto(?:grafia)?\s+(?:completa\s+)?)?d(?:as|o)\s+(?:costas|traseira|verso)"
+    r"|sem\s+(?:a\s+)?(?:foto(?:grafia)?\s+(?:completa\s+)?)?d(?:as|o)\s+(?:costas|traseira|verso)"
+    r"|aus[êe]ncia\s+d[ae]\s+(?:foto(?:grafia)?\s+)?d(?:as|o)\s+(?:costas|traseira|verso)"
+    r"|(?:foto(?:grafia)?\s+)?d(?:as|o)\s+(?:costas|traseira|verso)\s+(?:ausente|em\s+falta|n[ãa]o\s+vis[íi]vel|incompleta)"
+    r"|(?:pede|pedir|solicita|solicitar)(?:\s+ao\s+vendedor)?\s+(?:a\s+)?foto(?:grafia)?\s+d(?:as|o)\s+(?:costas|traseira|verso)"
+    r")",
+    re.IGNORECASE,
+)
+MISSING_FRONT_OR_BAD_LAYOUT_RE = re.compile(
+    r"(?:"
+    r"falta(?:m)?(?:\s+apenas)?\s+(?:a\s+)?(?:foto(?:grafia)?\s+(?:completa\s+)?)?d[ae]\s+frente"
+    r"|sem\s+(?:a\s+)?(?:foto(?:grafia)?\s+(?:completa\s+)?)?d[ae]\s+frente"
+    r"|(?:cal[çc]as|pernas|mangas)\s+dobrad[ao]s"
+    r"|pe[çc]a\s+(?:muito\s+)?(?:amarrotada|enrolada|torcida|enrodilhada)"
+    r"|(?:mangas|punhos|bainha)\s+(?:cortad[ao]s|fora\s+d[eo]\s+enquadramento)"
+    r")",
+    re.IGNORECASE,
+)
+UNIQLO_LETTER_WAIST_PATTERN = re.compile(
+    r"(?:waist\s*33\s*[-–]\s*36|84\s*[-–]\s*92\s*cm)",
+    re.IGNORECASE,
+)
 SLIM_FIT_PATTERN = re.compile(
     r"\bslim(?:\s*[-\s]?fit)?\b",
     re.IGNORECASE,
@@ -3712,6 +3747,18 @@ def _infer_item_type(item: dict[str, Any]) -> str:
 
 
 def _parse_production_year(value: Any) -> int | None:
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, str):
+        s = value.strip()
+        m_slash = re.fullmatch(r"(?:0?[1-9]|1[0-2])\s*/\s*(\d{2})", s)
+        if m_slash:
+            yy = int(m_slash.group(1))
+            return (1900 + yy) if yy >= 50 else (2000 + yy)
+        m_mmyy = re.fullmatch(r"(0[1-9]|1[0-2])(\d{2})", s)
+        if m_mmyy:
+            yy = int(m_mmyy.group(2))
+            return (1900 + yy) if yy >= 50 else (2000 + yy)
     y = _to_int(value)
     if y is None:
         return None
@@ -3797,6 +3844,9 @@ def apply_audit_gates(
     )
     has_visible_defect_or_fade = _parse_opt_bool(audit.get("has_visible_defect_or_fade"))
     production_year = _parse_production_year(audit.get("production_year"))
+    has_qr_code = bool(_parse_opt_bool(audit.get("has_qr_code")))
+    has_tommy_legacy_url = bool(_parse_opt_bool(audit.get("has_tommy_legacy_url")))
+    is_uniqlo_letter_waist_pants = bool(_parse_opt_bool(audit.get("is_uniqlo_letter_waist_pants")))
 
     is_polo = _parse_opt_bool(audit.get("is_polo"))
     is_short_sleeve_shirt = _parse_opt_bool(audit.get("is_short_sleeve_shirt"))
@@ -3871,6 +3921,23 @@ def apply_audit_gates(
     )
     if care_text_hay and MISSING_CARE_LABEL_RE.search(care_text_hay):
         has_readable_care_label = False
+    if care_text_hay and MISSING_BACK_RE.search(care_text_hay):
+        has_full_back = False
+    if care_text_hay and MISSING_FRONT_OR_BAD_LAYOUT_RE.search(care_text_hay):
+        has_full_front = False
+
+    # Deteta URL legado Tommy ou calças Uniqlo com intervalo de cintura também a partir do texto/etiquetas
+    age_markers_l = str(audit.get("age_markers_found") or "").lower()
+    care_lit_l = str(audit.get("care_label_literal") or "").lower()
+    if "www.tommy.com" in text_hay or "www.tommy.com" in age_markers_l or "www.tommy.com" in care_lit_l:
+        has_tommy_legacy_url = True
+    if (not is_uniqlo_letter_waist_pants) and ("uniqlo" in brand_l) and (category == "pants"):
+        uniqlo_waist_hay = " ".join(
+            p for p in (text_hay, size_l, raw_label.lower(), pants_label_size.lower(), care_lit_l, care_text_hay.lower())
+            if p
+        )
+        if UNIQLO_LETTER_WAIST_PATTERN.search(uniqlo_waist_hay):
+            is_uniqlo_letter_waist_pants = True
     if not material and has_valid_composition_pct and composition_text:
         material = composition_text.lower()
     care_ok = (
@@ -3907,6 +3974,9 @@ def apply_audit_gates(
     audit["pants_waist_w_equiv"] = pants_waist_w_equiv
     audit["has_measurements"] = has_meas
     audit["synthetic_pct"] = synthetic_pct
+    audit["has_qr_code"] = has_qr_code
+    audit["has_tommy_legacy_url"] = has_tommy_legacy_url
+    audit["is_uniqlo_letter_waist_pants"] = is_uniqlo_letter_waist_pants
     audit["production_year"] = production_year
     audit["is_old_collection"] = bool(is_old_collection)
     audit["is_vintage_label"] = bool(is_old_collection)
@@ -3949,26 +4019,19 @@ def apply_audit_gates(
         reasons.append(f"preço à porta acima do teto geral ({door_price:.2f} € > {MAX_DOOR_PRICE_GENERAL:.2f} €)")
 
     # 2. Cobertura visual e etiqueta interior de composição
+    # Cobertura visual: frente E costas completas (sem peça dobrada/amarrotada/cortada) são bloqueio rígido em qualquer preço/modelo.
     # Etiqueta interior de composição: gate rígido acima de 15,00 € à porta (e sempre em blazers/calças ou modo estrito);
     # <= 15,00 € em tops/casacos não-blazer limpos (modo não estrito): limita score <= 7 + exige pedido da foto em Ação/Medidas.
-    # Foto completa das costas: obrigatória em blazers, calças e peças > MAX_DOOR_PRICE_NO_CARE_OR_BACK (20,00 €).
     strict_care_u15 = (
         STRICT_CARE_LABEL_UNDER_15
         if strict_care_label_under_15 is None
         else bool(strict_care_label_under_15)
     )
     is_blazer = bool(BLAZER_PATTERN.search(text_hay))
-    require_strict_back = (
-        is_blazer
-        or (category == "pants")
-        or (door_price > MAX_DOOR_PRICE_NO_CARE_OR_BACK)
-    )
     if photo_count is not None and photo_count <= 2:
         reasons.append(f"cobertura fotográfica insuficiente ({photo_count} fotos)")
-    if has_full_front is not True:
-        reasons.append("sem fotografia completa da frente da peça")
-    if has_full_back is not True and require_strict_back:
-        reasons.append("sem fotografia completa das costas da peça")
+    if (has_full_front is not True) or (has_full_back is not True):
+        reasons.append("Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada")
     if not care_ok:
         if door_price > MAX_DOOR_PRICE_NO_CARE_LABEL:
             reasons.append(
@@ -3998,13 +4061,16 @@ def apply_audit_gates(
         )
         reasons.append(uniqlo_code_reason)
         log.info("  [GATE Uniqlo] %s", uniqlo_code_reason)
-    if (
-        "www.tommy.com" in text_hay
-        and (production_year is None or production_year < 2020)
-    ):
-        is_old_collection = True
-        audit["is_old_collection"] = True
-        audit["is_vintage_label"] = True
+    if production_year is not None:
+        if production_year < 2020:
+            is_old_collection = True
+            audit["is_old_collection"] = True
+            audit["is_vintage_label"] = True
+    elif has_tommy_legacy_url:
+        if not has_qr_code:
+            is_old_collection = True
+            audit["is_old_collection"] = True
+            audit["is_vintage_label"] = True
     if is_old_collection is True:
         reasons.append("coleção antiga/vintage")
     if production_year is not None and production_year < 2020:
@@ -4077,6 +4143,11 @@ def apply_audit_gates(
         if length is not None and length < 68:
             reasons.append(f"casaco curto para 1,86 m ({length:g} cm; mínimo 68 cm)")
     elif category == "pants":
+        if is_uniqlo_letter_waist_pants and (outseam is None or outseam < 104):
+            reasons.append(
+                "Calças Uniqlo etiquetadas por letra com intervalo de cintura "
+                "(risco elevado de modelo Ankle/curto ~100 cm) sem outseam >= 104 cm comprovado"
+            )
         if outseam is not None and outseam < 104:
             reasons.append(f"comprimento lateral curto ({outseam:g} cm; mínimo 104 cm)")
         if thigh_flat is not None and thigh_flat < MIN_PANTS_THIGH_FLAT_CM:
@@ -4130,29 +4201,31 @@ def apply_audit_gates(
         existing_fit = str(audit.get("fit_note") or "").strip()
         existing_fit_l = existing_fit.lower()
 
-        if category == "pants" and thigh_flat is None:
+        if category == "pants" and (waist_flat is None or thigh_flat is None or outseam is None):
+            pants_missing_parts: list[str] = []
+            if "cintura" not in existing_fit_l and "waist" not in existing_fit_l:
+                pants_missing_parts.append("cintura plana (~44–45 cm em repouso)")
             if "coxa" not in existing_fit_l and "thigh" not in existing_fit_l:
-                fit_notes_to_add.append(
-                    "Confirmar largura plana da coxa logo abaixo do gancho (mínimo 31 cm)."
-                )
+                pants_missing_parts.append("largura plana da coxa logo abaixo do gancho (>= 31 cm)")
+            if "outseam" not in existing_fit_l and "comprimento lateral" not in existing_fit_l:
+                pants_missing_parts.append("outseam (>= 104 cm)")
+            if pants_missing_parts:
+                if len(pants_missing_parts) == 1:
+                    req_txt = pants_missing_parts[0]
+                elif len(pants_missing_parts) == 2:
+                    req_txt = f"{pants_missing_parts[0]} e {pants_missing_parts[1]}"
+                else:
+                    req_txt = f"{pants_missing_parts[0]}, {pants_missing_parts[1]} e {pants_missing_parts[2]}"
+                fit_notes_to_add.append(f"Confirmar {req_txt}.")
 
-        missing_care_warn = (not care_ok) and (
-            "etiqueta" not in existing_fit_l and "composição" not in existing_fit_l and "composicao" not in existing_fit_l
+        missing_care_warn = (not care_ok) and not (
+            "etiqueta" in existing_fit_l
+            and ("composição" in existing_fit_l or "composicao" in existing_fit_l)
+            and ("código" in existing_fit_l or "codigo" in existing_fit_l)
         )
-        missing_back_warn = (has_full_back is not True) and (
-            "costas" not in existing_fit_l and "traseira" not in existing_fit_l
-        )
-        if missing_care_warn and missing_back_warn:
+        if missing_care_warn:
             fit_notes_to_add.append(
-                "Pedir foto da etiqueta de composição e das costas ao vendedor antes de comprar."
-            )
-        elif missing_care_warn:
-            fit_notes_to_add.append(
-                "Pedir foto da etiqueta de composição ao vendedor antes de comprar."
-            )
-        elif missing_back_warn:
-            fit_notes_to_add.append(
-                "Pedir foto completa das costas ao vendedor antes de comprar."
+                "Pedir fotografia da etiqueta interior de composição/código ao vendedor antes de comprar."
             )
 
         if fit_notes_to_add:
@@ -4162,6 +4235,8 @@ def apply_audit_gates(
                 audit["fit_note"] = f"{existing_fit[:max_prefix].rstrip()} {extra_warn}".strip()
             else:
                 audit["fit_note"] = extra_warn[:300]
+            if "action_measures" in audit:
+                audit["action_measures"] = audit["fit_note"]
 
     return audit
 
@@ -4222,8 +4297,10 @@ def _format_audit(
         approved = False
 
     material_confirmed = str(parsed.get("material_confirmed") or "").strip()[:80]
-    verdict = str(parsed.get("verdict") or "").strip()[:320]
-    fit_note = str(parsed.get("fit_note") or "").strip()[:240]
+    summary_val = str(parsed.get("summary") or "").strip()[:320]
+    action_measures_val = str(parsed.get("action_measures") or "").strip()[:240]
+    verdict = str(parsed.get("verdict") or summary_val).strip()[:320]
+    fit_note = str(parsed.get("fit_note") or action_measures_val).strip()[:240]
     styling_note = str(parsed.get("styling_note") or "").strip()[:200]
     raw_cat = parsed.get("category") if parsed.get("category") is not None else parsed.get("item_type")
     shoulder_val = _parse_opt_cm(
@@ -4303,6 +4380,9 @@ def _format_audit(
         "full_front_photo_visible": has_front_val,
         "has_full_back": has_back_val,
         "back_photo_visible": has_back_val,
+        "has_qr_code": _parse_opt_bool(parsed.get("has_qr_code")),
+        "has_tommy_legacy_url": _parse_opt_bool(parsed.get("has_tommy_legacy_url")),
+        "is_uniqlo_letter_waist_pants": _parse_opt_bool(parsed.get("is_uniqlo_letter_waist_pants")),
         "production_year": _parse_production_year(parsed.get("production_year")),
         "is_old_collection": is_old_val,
         "is_vintage_label": is_old_val,
@@ -4328,6 +4408,10 @@ def _format_audit(
         "photos_analyzed": photos_analyzed,
         "photos_total": photos_total if photos_total is not None else photos_analyzed,
     }
+    if "summary" in parsed:
+        audit["summary"] = summary_val
+    if "action_measures" in parsed:
+        audit["action_measures"] = action_measures_val
     return apply_audit_gates(
         audit,
         door_price=door_price,
@@ -4375,6 +4459,9 @@ def _empty_rejected_audit(
         "full_front_photo_visible": False,
         "has_full_back": False,
         "back_photo_visible": False,
+        "has_qr_code": False,
+        "has_tommy_legacy_url": False,
+        "is_uniqlo_letter_waist_pants": False,
         "production_year": None,
         "is_old_collection": False,
         "is_vintage_label": False,
@@ -4463,6 +4550,9 @@ def build_stage2_adversarial_prompt(
         "outseam_cm": stage1_audit.get("outseam_cm"),
         "waist_flat_cm": stage1_audit.get("waist_flat_cm"),
         "thigh_flat_cm": stage1_audit.get("thigh_flat_cm"),
+        "has_qr_code": stage1_audit.get("has_qr_code"),
+        "has_tommy_legacy_url": stage1_audit.get("has_tommy_legacy_url"),
+        "is_uniqlo_letter_waist_pants": stage1_audit.get("is_uniqlo_letter_waist_pants"),
         "production_year": stage1_audit.get("production_year"),
         "age_markers_found": stage1_audit.get("age_markers_found"),
         "verdict": stage1_audit.get("verdict"),
@@ -5115,6 +5205,9 @@ def main() -> None:
                         "care_label_code": au_w.get("care_label_code"),
                         "tape_reading_evidence": au_w.get("tape_reading_evidence") or "",
                         "age_markers_found": au_w.get("age_markers_found") or "",
+                        "has_qr_code": au_w.get("has_qr_code"),
+                        "has_tommy_legacy_url": au_w.get("has_tommy_legacy_url"),
+                        "is_uniqlo_letter_waist_pants": au_w.get("is_uniqlo_letter_waist_pants"),
                         "chest_cm": au_w.get("chest_cm"),
                         "length_cm": au_w.get("length_cm"),
                         "waist_flat_cm": au_w.get("waist_flat_cm"),

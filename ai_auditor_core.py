@@ -623,7 +623,7 @@ REGRA DE HONESTIDADE VISUAL (ANTI-ALUCINAÇÃO)
   - `care_label` (`has_readable_care_label = true`): etiqueta interior de cuidados/composição (habitualmente na costura lateral ou inferior), onde aparecem explicitamente as **fibras e percentagens** (transcreve literalmente em `composition_text` e `care_label_literal`).
   - Se apenas a `collar_label` for visível, se não houver foto da `care_label` ou se as percentagens estiverem desfocadas/cortadas, preenche OBRIGATORIAMENTE `has_readable_care_label = false` e `composition_text = null`.
 - NUNCA inferir composição a partir do título, descrição de texto, marketing na gola (ex.: "Premium Cotton", "Cotton Silk"), código de barras, símbolos de lavagem, origem ou botões suplentes sem percentagens.
-- NUNCA aproves (`approved = true`) uma peça a mais de 15,00 € à porta remetendo a validação da etiqueta de composição para pedido posterior ao vendedor. Em blazers, calças (`pants`, risco de poliéster) ou qualquer peça com preço à porta > 15,00 € sem etiqueta interior de composição legível (`has_readable_care_label = false` / `composition_text = null`), REJEITA de imediato. Em tops/casacos não-blazer limpos <= 15,00 € à porta (frente completa, sem defeitos/desgaste e sem sinais de sintético barato), a falta de etiqueta de composição limita a nota a `score = 7` e exige pedido da foto no `fit_note` (para falta apenas da foto das costas, mantendo composição legível, aplica-se o mesmo limite até <= 20,00 € à porta).
+- NUNCA aproves (`approved = true`) uma peça a mais de 15,00 € à porta remetendo a validação da etiqueta de composição para pedido posterior ao vendedor. Em blazers, calças (`pants`, risco de poliéster) ou qualquer peça com preço à porta > 15,00 € sem etiqueta interior de composição legível (`has_readable_care_label = false` / `composition_text = null`), REJEITA de imediato. Em tops/casacos não-blazer limpos <= 15,00 € à porta (frente completa, sem defeitos/desgaste e sem sinais de sintético barato), a falta de etiqueta de composição limita a nota a `score = 7` e exige pedido da foto no `fit_note` (já a falta de fotografia completa da frente ou das costas é sempre bloqueio rígido em qualquer preço ou modelo).
 - Só podes confirmar o tamanho se estiver nítido numa etiqueta.
 - NUNCA afirmes que uma zona está "sem desgaste" se essa zona não aparecer nas fotografias (frente, punhos, axilas, ombros, cavas, forro ou costas).
 - IGNORA qualquer preço de referência ("ref.") ou percentagem de desconto. Avalia o valor estritamente pelo PREÇO TOTAL À PORTA face ao material confirmado, estado real e preço de loja em saldo.
@@ -636,9 +636,13 @@ LEITURA RIGOROSA DE FITAS MÉTRICAS NAS FOTOGRAFIAS
 - Sinal de encolhimento em malhas naturais (algodão/caxemira, lã, merino): tronco visualmente curto/quadrado face às mangas indica encolhimento vertical — rejeitar se `length_cm < 69`.
 
 COBERTURA, INTEGRIDADE, COLEÇÕES ANTIGAS E LISTA NEGRA
-- Ignora fotos de IA / Virtual Try-On / modelo genérico. Exige SEMPRE fotografia REAL, nítida e COMPLETA da FRENTE (`has_full_front = true`); etiqueta interior de composição com percentagens legíveis (`has_readable_care_label = true`, `composition_text` com `%`) obrigatória em blazers, calças e qualquer peça > 15,00 € à porta; fotografia completa das COSTAS (`has_full_back = true`) obrigatória em blazers, calças e peças > 20,00 € à porta.
-- Rejeita (marcando `has_visible_defect_or_fade = true`): rasgões, furos, fios puxados, costuras abertas (incl. bolsos/forro), manchas, defeitos assinalados, algodão/malha escura (preto/azul-marinho) com aspeto acinzentado/lavado, esbranquiçamento nas costuras/ombros/cavas/golas/punhos ou borboto/felpa excessiva nos planos aproximados, bainhas/punhos ondulados, peça só dobrada ou com mangas a tapar a frente.
-- Inspeciona SEMPRE etiquetas secundárias de data/fabrico (ex.: `6/13`, `8/08`, `04/14`, `FA19`, `2022`) e preenche `production_year` (4 dígitos) e `age_markers_found`. Qualquer `production_year < 2020` -> `is_old_collection = true` e REJEIÇÃO IMEDIATA.
+- Ignora fotos de IA / Virtual Try-On / modelo genérico.
+- DEFINIÇÃO RIGOROSA DE `has_full_front` E `has_full_back` (OBRIGATÓRIOS EM QUALQUER PREÇO OU MODELO):
+  - Só marcar `true` quando a peça aparece na íntegra, esticada em plano ou pendurada em cabide com boa visibilidade.
+  - Marcar OBRIGATORIAMENTE `false` se: faltar foto das costas ou da frente; calças tiverem as pernas dobradas sobre si próprias (ocultando joelhos/entrepernas/corte); a peça estiver amarrotada, enrodilhada ou torcida sobre cama/lençol; ou se mangas/punhos/bainha estiverem cortados fora da fotografia.
+- Etiqueta interior de composição com percentagens legíveis (`has_readable_care_label = true`, `composition_text` com `%`) obrigatória em blazers, calças e qualquer peça > 15,00 € à porta.
+- Rejeita (marcando `has_visible_defect_or_fade = true`): rasgões, furos, fios puxados, costuras abertas (incl. bolsos/forro), manchas, defeitos assinalados, algodão/malha escura (preto/azul-marinho) com aspeto acinzentado/lavado, esbranquiçamento nas costuras/ombros/cavas/golas/punhos ou borboto/felpa excessiva nos planos aproximados, bainhas/punhos ondulados.
+- Inspeciona SEMPRE etiquetas secundárias de data/fabrico e QR code: extrai `production_year` (4 dígitos: ex.: `0623` -> `2023`, `8/08` -> `2008`, `6/13` -> `2013`, código Uniqlo `(54-01)` -> `2025`, `(33-17)` -> `2023`; ou `null` se ilegível), `has_qr_code` (`true` apenas se existir QR code visível numa etiqueta interior), `has_tommy_legacy_url` (`true` se mostrar `www.tommy.com`) e `age_markers_found`. Qualquer `production_year < 2020` -> `is_old_collection = true` e REJEIÇÃO IMEDIATA.
 - Padrões proibidos (`disallowed_pattern = true`): xadrez miúdo/vichy/gingham/quadretti/petits carreaux, xadrez madras, riscas múltiplas de escritório anos 2000, riscas finas em gola V, riscas rugby chamativas, argyle, Crazy Fleece, vintage/Y2K/Old Money.
 - Lista negra absoluta: QUALQUER polo (`is_polo = true`), roupa desportiva/polar/sintética (`sweatpants`, `jogging`, `jogger`, `trackpants`, `tracksuit`, `survêtement`, `fato de treino`, `calções`, `shorts`, `heattech`, `polar`, `polaire`, `fleece`, `pile`), camisas de manga curta (`is_short_sleeve_shirt = true`), textos de encolhimento ("XL convient L", "taille petit", "encolheu"), cortes Super Slim/Body Fit/Skinny.
 
@@ -671,15 +675,17 @@ _VINTED_CATEGORY_BLOCKS: dict[str, str] = {
 - Extrair `pants_label_size` e `pants_waist_w_equiv` segundo esta tabela.
 - Sintéticos e cobertura: rejeitar TODAS as calças com `synthetic_pct >= 30`, composição maioritariamente sintética, sem etiqueta de composição legível ou sem costas completas.
 - Medidas rígidas (`pants`): `outseam_cm` >= 104 cm (rejeitar < 104); `waist_flat_cm` ~43–47 cm; `thigh_flat_cm` (largura plana da coxa logo abaixo do gancho) >= 31 cm (rejeitar < 31).
-- Em corte Slim sem `thigh_flat_cm`, limitar nota a <= 7 e exigir no `fit_note` a **largura plana da coxa logo abaixo do gancho (mínimo 31 cm)** além de cintura plana e `outseam` se faltarem.""",
+- Calças Uniqlo por letra (`L · Waist 33-36 inch / 84-92 cm`): NÃO converter silenciosamente para W34; preencher `is_uniqlo_letter_waist_pants = true` (estas linhas correspondem quase sempre a *Smart Ankle* / *Easy Pants* ~73,5 cm entrepernas / ~100 cm outseam, curtas para 1,86 m) e rejeitar salvo `outseam_cm >= 104` confirmado.
+- Em calças sem medidas completas, exigir SEMPRE no `fit_note` os três valores obrigatórios: **cintura plana (~44–45 cm em repouso)**, **largura plana da coxa (>= 31 cm)** e **outseam (>= 104 cm)** (e limitar nota a <= 7).""",
 }
 
 _VINTED_BRAND_BLOCKS: dict[str, str] = {
-    "tommy hilfiger": """MARCADORES ESPECÍFICOS DA MARCA: TOMMY HILFIGER
-- Coleção antiga (`is_old_collection = true` -> REJEITAR se não houver etiqueta de data >= 2020): triângulo interior às riscas diagonais com sub-etiqueta de tecido separada por baixo ("Cotton Cashmere", "Pima Cotton", "Premium Cotton"), vivo turquesa no interior da gola, etiqueta larga antiga com "L/G" estampado, ou etiqueta interior de cuidados com URL `www.tommy.com`.
+    "tommy hilfiger": """MARCADORES ESPECÍFICOS DA MARCA: TOMMY HILFIGER / TOMMY JEANS
+- Idade real vs. `www.tommy.com`: o URL `www.tommy.com` sozinho NÃO indica coleção antiga (aparece em peças de 2023+ como `0623` e em peças com código QR). Preencher `has_tommy_legacy_url = true` quando aparecer `www.tommy.com`, extrair sempre `production_year` quando houver código MMYY ou M/YY (ex.: `0623` = `2023`, `8/08` = `2008`, `6/13` = `2013`) e preencher `has_qr_code = true` se existir QR code numa etiqueta interior.
+- Continuar a marcar `is_old_collection = true` (-> REJEITAR) perante datas `< 2020`, triângulo interior às riscas diagonais com sub-etiqueta separada ("Cotton Cashmere", "Pima Cotton", "Premium Cotton"), vivo turquesa no interior da gola, etiqueta larga antiga com "L/G" estampado, ou `www.tommy.com` SEM QR code e SEM data >= 2020.
 - Atenção a camisas Regular Fit com ombros >= 49 cm (risco de largura > 58 cm).""",
     "ralph lauren": """MARCADORES ESPECÍFICOS DA MARCA: RALPH LAUREN
-- Coleção antiga (`is_old_collection = true` -> REJEITAR): etiqueta "Polo by Ralph Lauren" (com "by"), "Polo Retail Europe / London", "Northern Mariana Islands", etiqueta pequena lateral separada com tamanho, ou cortes vintage largos (Caldwell, Custom Fit antigo). Aprovar apenas etiquetas modernas ("Polo Ralph Lauren" sem "by").
+- Coleção antiga (`is_old_collection = true` -> REJEITAR): etiqueta "Polo by Ralph Lauren" (com "by"), etiqueta antiga azul-marinho "Ralph Lauren" em letras brancas com o pónei ao centro (sem a palavra "Polo") acompanhada de etiqueta interior branca curta sem código QR nem data, etiquetas antigas de linha descontinuada sem QR code, "Polo Retail Europe / London", "Northern Mariana Islands", etiqueta pequena lateral separada com tamanho, ou cortes vintage largos (Caldwell, Custom Fit antigo). Preencher `has_qr_code = true` se houver QR code interior. Aprovar apenas etiquetas modernas ("Polo Ralph Lauren" sem "by").
 - RL Classic Fit: limitar nota a <= 7 e avisar no `fit_note` para confirmar axila a axila.""",
     "lacoste": """MARCADORES ESPECÍFICOS DA MARCA: LACOSTE
 - Numeração Lacoste: ESTRITAMENTE T5 / FR 5 (`lacoste_size_num = 5`; <= 4 ou >= 6 -> REJEITAR).
@@ -703,6 +709,8 @@ _VINTED_BRAND_BLOCKS: dict[str, str] = {
 - Casacos Ultra Light Down — brilho metálico e coleções antigas (`is_old_collection = true`):
   - Marcar `is_old_collection = true` nos casacos Ultra Light Down com nylon fortemente brilhante ou efeito espelhado, sobretudo em tons metálicos (bronze, castanho-dourado, cinza-prateado brilhante), típicos de gerações anteriores à transição para acabamentos mate/semi-mate e com menor versatilidade numa rotação sóbria.
   - Penalizar também a estética quando o acabamento brilhante/metálico comprometer a integração com roupa casual neutra, mesmo que o enchimento (ex.: 90% penugem / 10% penas) e o estado de conservação sejam bons.
+- Calças Uniqlo por letra (`L · Waist 33-36 inch / 84-92 cm`): NÃO converter silenciosamente para W34; preencher `is_uniqlo_letter_waist_pants = true` (quase sempre *Smart Ankle* / *Easy Pants* ~73,5 cm entrepernas / ~100 cm outseam, curtas para 1,86 m) — só aprovar com `outseam_cm >= 104` confirmado.
+- Data em códigos Uniqlo: extrair `production_year` quando visível (ex.: `(54-01)` -> `2025`, `(33-17)` -> `2023`).
 - Lista negra: camisas Uniqlo, linha Uniqlo UT (KAWS, Warhol, anime/cultura pop), Heattech, Fleece/Polaire. Teto Uniqlo básica: <= 20,00 € à porta.""",
     "calvin klein": """MARCADORES ESPECÍFICOS DA MARCA: CALVIN KLEIN
 - Lista negra: camisas Calvin Klein Slim Fit e peças com logótipos gigantes.""",
@@ -714,7 +722,7 @@ _VINTED_STAGE2_ADVERSARIAL_BLOCK = """MODO FASE 2 — JUIZ SÉNIOR ("ADVOGADO DO
   1. Fita métrica: o tecido termina mesmo no valor reportado pela Fase 1 ou o número lido estava no fundo/em diagonal/cortado? Se o bordo real for < 69 cm (comprimento) ou < 53 cm (peito) ou < 31 cm (coxa), REJEITA.
   2. Etiqueta de composição, código e data: o texto e `care_label_code` lidos na Fase 1 estão realmente escritos com nitidez na foto ou foram inferidos? Existe `www.tommy.com`, `Polo by`, `6/13`, `8/08`, `MEX G`, ou códigos Uniqlo de senhora (`2xx-` / `0x-2x-`, ex.: `211-`, `251-`, `01-21-`)? Em Ultra Light Down, confirma também corte acinturado/gomos estreitos e acabamento em nylon fortemente brilhante/metálico (espelhado/bronze/dourado).
   3. Tecido escuro e zonas críticas: nos planos aproximados, há borboto, aspeto lavado/acinzentado, manchas, furos ou punhos/bainha cedidos?
-- IMPORTANTE: REFUTA de imediato qualquer peça > 15,00 € à porta se só houver etiqueta da gola (`collar_label`) sem foto nítida das percentagens na etiqueta interior de cuidados (`care_label` / `composition_text` com `%`). NÃO refutes uma peça limpa apenas por ausência de medidas físicas (ou falta de etiqueta de composição em tops/casacos não-blazer <= 15,00 € à porta, ou falta de costas <= 20,00 €) — nesses casos confirma `approved = true` com `score = 7` e pedido das medidas/fotos no `fit_note`.
+- IMPORTANTE: REFUTA de imediato qualquer peça sem fotografia completa da frente ou das costas (`has_full_front = false` ou `has_full_back = false`, incluindo pernas/mangas dobradas, peça amarrotada/enrodilhada ou partes cortadas), bem como qualquer peça > 15,00 € à porta sem foto nítida das percentagens na etiqueta interior de cuidados (`care_label` / `composition_text` com `%`). NÃO refutes uma peça Tommy recente apenas por `www.tommy.com` se tiver data >= 2020 (`0623`) ou QR code (`has_qr_code = true`). NÃO refutes uma peça limpa apenas por ausência de medidas físicas (ou falta de etiqueta de composição em tops/casacos não-blazer <= 15,00 € à porta) — nesses casos confirma `approved = true` com `score = 7` e pedido das medidas/fotos no `fit_note`.
 - Só confirma `approved = true` se a peça resistir a TODAS as verificações reais acima. Caso contrário, rejeita (`approved = false`, `score <= 5`) explicando exatamente o que a Fase 1 deixou escapar."""
 
 _VINTED_EVIDENCE_FIRST_SCHEMA = """FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PORTUGUÊS DE PORTUGAL — PREENCHE OS FACTOS E EVIDÊNCIAS ANTES DE DECIDIR `score` E `approved`)
@@ -739,6 +747,9 @@ _VINTED_EVIDENCE_FIRST_SCHEMA = """FORMATO DE SAÍDA (APENAS JSON ESTRITO, EM PO
   "has_readable_care_label": boolean,
   "has_full_front": boolean,
   "has_full_back": boolean,
+  "has_qr_code": boolean,
+  "has_tommy_legacy_url": boolean,
+  "is_uniqlo_letter_waist_pants": boolean,
   "production_year": integer | null,
   "is_old_collection": boolean,
   "has_visible_defect_or_fade": boolean,

@@ -67,6 +67,9 @@ def _valid_audit(**overrides):
         "has_readable_care_label": True,
         "has_full_front": True,
         "has_full_back": True,
+        "has_qr_code": False,
+        "has_tommy_legacy_url": False,
+        "is_uniqlo_letter_waist_pants": False,
         "production_year": 2023,
         "is_old_collection": False,
         "has_visible_defect_or_fade": False,
@@ -653,9 +656,9 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
         self.assertTrue(res_no_care["approved"])
         self.assertEqual(res_no_care["score"], 7)
         self.assertIn("etiqueta composição ilegível/ausente", res_no_care["score_cap_reasons"])
-        self.assertIn("etiqueta de composição", res_no_care["fit_note"].lower())
+        self.assertIn("etiqueta interior de composição/código", res_no_care["fit_note"].lower())
 
-        # 2. Top limpo <= 20 € à porta sem foto completa das costas -> aprovado com score=7 + aviso
+        # 2. Top limpo <= 20 € à porta sem foto completa das costas -> bloqueio rígido (rejeitado)
         res_no_back = vd.apply_audit_gates(
             _valid_audit(
                 category="top",
@@ -670,10 +673,9 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
             title="Camisola Gant algodão L",
             photo_count=5,
         )
-        self.assertTrue(res_no_back["approved"])
-        self.assertEqual(res_no_back["score"], 7)
-        self.assertIn("sem foto completa das costas", res_no_back["score_cap_reasons"])
-        self.assertIn("costas", res_no_back["fit_note"].lower())
+        self.assertFalse(res_no_back["approved"])
+        self.assertLessEqual(res_no_back["score"], 5)
+        self.assertTrue(any("costas" in r.lower() for r in res_no_back["audit_gate_reasons"]))
 
         # 3. Top > 20 € à porta sem etiqueta de composição -> REJEITADO
         res_over_20 = vd.apply_audit_gates(
@@ -1397,7 +1399,7 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
         self.assertTrue(res_soft["approved"])
         self.assertLessEqual(res_soft["score"], 7)
         self.assertEqual(res_soft["score"], 7)
-        self.assertIn("etiqueta de composição", res_soft["fit_note"].lower())
+        self.assertIn("etiqueta interior de composição/código", res_soft["fit_note"].lower())
 
         res_strict = vd.apply_audit_gates(
             _valid_audit(
@@ -1546,6 +1548,317 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
         pool = client.build_verifier_pool(require_vision=True)
         self.assertLess(pool.index("gemini-3.8-flash"), pool.index("gemini-helium"))
         self.assertLess(pool.index("gemini-4-hydrogen"), pool.index("gemini-helium"))
+
+    def test_missing_back_anti_contradiction_forces_false_and_rejects_including_openrouter(self):
+        # 1. Falta de foto das costas (anti-contradição) em Ralph Lauren / Tommy Jeans e fallback openrouter/free
+        for brand, title, overrides in (
+            (
+                "Ralph Lauren",
+                "Camisa Polo Ralph Lauren azul L",
+                {
+                    "verdict": "Camisa em bom estado, mas falta a fotografia completa das costas.",
+                    "fit_note": "Pedir medidas ao vendedor.",
+                },
+            ),
+            (
+                "Tommy Jeans",
+                "Camisola Tommy Jeans cinzenta L",
+                {
+                    "summary": "Camisola limpa, tamanho L.",
+                    "action_measures": "Falta apenas foto das costas; confirmar medidas.",
+                },
+            ),
+        ):
+            res = vd._format_audit(
+                _valid_audit(
+                    category="top",
+                    score=8,
+                    has_full_front=True,
+                    has_full_back=True,
+                    **overrides,
+                ),
+                source="openrouter:openrouter/free",
+                used_vision=True,
+                photos_analyzed=5,
+                door_price=19.95,
+                brand=brand,
+                title=title,
+                photo_count=5,
+            )
+            self.assertFalse(res["has_full_back"], overrides)
+            self.assertFalse(res["approved"], overrides)
+            self.assertTrue(
+                any(
+                    "Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada" in r
+                    for r in res["audit_gate_reasons"]
+                ),
+                overrides,
+            )
+
+    def test_folded_or_wrinkled_garment_forces_has_full_front_false_and_rejects(self):
+        # 2. Chinos Uniqlo pretos com "pernas dobradas" ou sweatshirt Lacoste "peça amarrotada"
+        res_folded = vd.apply_audit_gates(
+            _valid_audit(
+                category="pants",
+                score=8,
+                pants_label_size="44",
+                pants_waist_w_equiv=34,
+                chest_cm=None,
+                length_cm=None,
+                shoulder_cm=None,
+                waist_flat_cm=44.5,
+                outseam_cm=106.0,
+                thigh_flat_cm=32.0,
+                has_full_front=True,
+                has_full_back=True,
+                verdict="Chinos Uniqlo pretos fotografados com pernas dobradas sobre si próprias.",
+            ),
+            door_price=18.90,
+            brand="Uniqlo",
+            title="Chinos Uniqlo pretos 44",
+            size="44",
+            photo_count=6,
+        )
+        self.assertFalse(res_folded["has_full_front"])
+        self.assertFalse(res_folded["approved"])
+
+        res_wrinkled = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=8,
+                has_full_front=True,
+                has_full_back=True,
+                summary="Sweatshirt Lacoste T5, mas peça muito amarrotada sobre a cama.",
+            ),
+            door_price=19.95,
+            brand="Lacoste",
+            title="Sweatshirt Lacoste T5 azul",
+            photo_count=6,
+        )
+        self.assertFalse(res_wrinkled["has_full_front"])
+        self.assertFalse(res_wrinkled["approved"])
+        # Verifica também enquadramento cortado (mangas/punhos/bainha fora do enquadramento)
+        res_cropped = vd._format_audit(
+            _valid_audit(
+                category="top",
+                score=8,
+                has_full_front=True,
+                has_full_back=True,
+                summary="Camisola limpa, mas mangas cortadas fora do enquadramento.",
+            ),
+            source="openrouter:openrouter/free",
+            used_vision=True,
+            photos_analyzed=5,
+            door_price=19.95,
+            brand="Gant",
+            title="Camisola Gant azul L",
+            photo_count=5,
+        )
+        self.assertFalse(res_cropped["has_full_front"])
+        self.assertFalse(res_cropped["approved"])
+
+    def test_tommy_recent_legacy_url_with_year_2023_not_rejected_for_age(self):
+        # 3. Tommy Jeans recente com www.tommy.com + production_year=2023 (0623) e has_qr_code=False
+        self.assertEqual(vd._parse_production_year("0623"), 2023)
+        self.assertEqual(vd._parse_production_year("8/08"), 2008)
+        res = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=8,
+                has_tommy_legacy_url=True,
+                production_year=2023,
+                has_qr_code=False,
+                is_old_collection=False,
+            ),
+            door_price=19.95,
+            brand="Tommy Jeans",
+            title="Sweatshirt Tommy Jeans L",
+            description="Etiqueta interior com www.tommy.com e código 0623",
+            photo_count=6,
+        )
+        self.assertFalse(res["is_old_collection"])
+        self.assertTrue(res["has_tommy_legacy_url"])
+        self.assertTrue(res["approved"])
+
+    def test_tommy_recent_legacy_url_with_qr_code_and_no_year_not_rejected_for_age(self):
+        # 4. Pulôver Tommy Hilfiger bordô com www.tommy.com + production_year=None + has_qr_code=True
+        res = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=8,
+                has_tommy_legacy_url=True,
+                production_year=None,
+                has_qr_code=True,
+                is_old_collection=False,
+            ),
+            door_price=19.95,
+            brand="Tommy Hilfiger",
+            title="Pullover Tommy Hilfiger bordô L",
+            description="Etiqueta interior com www.tommy.com e QR code",
+            photo_count=6,
+        )
+        self.assertFalse(res["is_old_collection"])
+        self.assertTrue(res["has_qr_code"])
+        self.assertTrue(res["approved"])
+
+    def test_tommy_old_legacy_url_without_qr_or_with_year_2008_rejected(self):
+        # 5. Tommy antiga: sem data e sem QR, e caso separado com production_year=2008
+        res_no_qr = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=8,
+                has_tommy_legacy_url=True,
+                production_year=None,
+                has_qr_code=False,
+                is_old_collection=False,
+            ),
+            door_price=19.95,
+            brand="Tommy Hilfiger",
+            title="Pull Tommy Hilfiger L",
+            photo_count=6,
+        )
+        self.assertTrue(res_no_qr["is_old_collection"])
+        self.assertFalse(res_no_qr["approved"])
+
+        res_2008 = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=8,
+                has_tommy_legacy_url=True,
+                production_year=2008,
+                has_qr_code=True,
+                is_old_collection=False,
+            ),
+            door_price=19.95,
+            brand="Tommy Hilfiger",
+            title="Pull Tommy Hilfiger L",
+            photo_count=6,
+        )
+        self.assertTrue(res_2008["is_old_collection"])
+        self.assertFalse(res_2008["approved"])
+        self.assertTrue(any("2008" in r for r in res_2008["audit_gate_reasons"]))
+
+    def test_ralph_lauren_old_navy_label_without_polo_or_qr_rejected(self):
+        # 6. Camisa Ralph Lauren antiga com is_old_collection=True e has_qr_code=False
+        res = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=8,
+                production_year=None,
+                has_qr_code=False,
+                is_old_collection=True,
+            ),
+            door_price=19.95,
+            brand="Ralph Lauren",
+            title="Camisa Ralph Lauren azul L",
+            photo_count=6,
+        )
+        self.assertTrue(res["is_old_collection"])
+        self.assertFalse(res["approved"])
+        self.assertTrue(any("coleção antiga" in r.lower() for r in res["audit_gate_reasons"]))
+
+    def test_uniqlo_letter_waist_pants_without_outseam_rejected_and_with_valid_outseam_approved(self):
+        # 7. Chinos Uniqlo letra + intervalo de cintura sem outseam -> rejeitado
+        res_no_out = vd.apply_audit_gates(
+            _valid_audit(
+                category="pants",
+                score=8,
+                label_size_raw="L · Waist 33-36 inch / 84-92 cm",
+                pants_label_size="L · Waist 33-36 inch / 84-92 cm",
+                pants_waist_w_equiv=None,
+                is_uniqlo_letter_waist_pants=True,
+                chest_cm=None,
+                length_cm=None,
+                shoulder_cm=None,
+                waist_flat_cm=44.0,
+                outseam_cm=None,
+                thigh_flat_cm=32.0,
+            ),
+            door_price=18.90,
+            brand="Uniqlo",
+            title="Chinos Uniqlo L",
+            size="L",
+            photo_count=6,
+        )
+        self.assertTrue(res_no_out["is_uniqlo_letter_waist_pants"])
+        self.assertFalse(res_no_out["approved"])
+        self.assertTrue(
+            any(
+                "Calças Uniqlo etiquetadas por letra com intervalo de cintura" in r
+                for r in res_no_out["audit_gate_reasons"]
+            )
+        )
+
+        # Deteção automática pelo texto Waist 33-36 / 84-92 cm mesmo com flag inicialmente False
+        res_auto = vd.apply_audit_gates(
+            _valid_audit(
+                category="pants",
+                score=8,
+                label_size_raw="L · Waist 33-36 inch / 84-92 cm",
+                pants_label_size="L · Waist 33-36 inch / 84-92 cm",
+                pants_waist_w_equiv=None,
+                is_uniqlo_letter_waist_pants=False,
+                chest_cm=None,
+                length_cm=None,
+                shoulder_cm=None,
+                outseam_cm=100.0,
+            ),
+            door_price=18.90,
+            brand="Uniqlo",
+            title="Chinos Uniqlo L",
+            size="L",
+            photo_count=6,
+        )
+        self.assertTrue(res_auto["is_uniqlo_letter_waist_pants"])
+        self.assertFalse(res_auto["approved"])
+
+        # 8. Chinos Uniqlo letra + intervalo de cintura com outseam=105.0 -> não rejeitado por este gate
+        #    e garante os 3 pedidos obrigatórios em fit_note/action_measures quando faltam cintura/coxa
+        res_ok = vd.apply_audit_gates(
+            _valid_audit(
+                category="pants",
+                score=8,
+                label_size_raw="L · Waist 33-36 inch / 84-92 cm",
+                pants_label_size="L · Waist 33-36 inch / 84-92 cm",
+                pants_waist_w_equiv=None,
+                is_uniqlo_letter_waist_pants=True,
+                chest_cm=None,
+                length_cm=None,
+                shoulder_cm=None,
+                waist_flat_cm=None,
+                outseam_cm=105.0,
+                thigh_flat_cm=None,
+                fit_note="Pedir medidas em falta.",
+                action_measures="Pedir medidas em falta.",
+            ),
+            door_price=18.90,
+            brand="Uniqlo",
+            title="Chinos Uniqlo L",
+            size="L",
+            photo_count=6,
+        )
+        self.assertTrue(res_ok["approved"])
+        self.assertEqual(res_ok["score"], 7)
+        self.assertFalse(res_ok["audit_gate_triggered"])
+        fn_l = res_ok["fit_note"].lower()
+        self.assertIn("cintura plana", fn_l)
+        self.assertIn("coxa", fn_l)
+        self.assertIn("31 cm", fn_l)
+        self.assertIn("outseam", fn_l)
+        self.assertEqual(res_ok["action_measures"], res_ok["fit_note"])
+
+        # Verifica novos campos e cláusulas nos prompts (monolítico + modular Fase 1/2)
+        for p_txt in (
+            vd.AUDITOR_SYSTEM_PROMPT,
+            vd.build_vinted_system_prompt(brand="Tommy Hilfiger", category="top", stage=1),
+            vd.build_vinted_system_prompt(brand="Ralph Lauren", category="top", stage=1),
+            vd.build_vinted_system_prompt(brand="Uniqlo", category="pants", stage=2),
+        ):
+            self.assertIn('"has_qr_code"', p_txt)
+            self.assertIn('"has_tommy_legacy_url"', p_txt)
+            self.assertIn('"is_uniqlo_letter_waist_pants"', p_txt)
+            self.assertLess(p_txt.index('"has_qr_code"'), p_txt.rindex('"score"'))
+            self.assertIn("pernas dobradas", p_txt)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
