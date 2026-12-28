@@ -6871,3 +6871,49 @@
 23:53:03 | WARNING | API Gemini indisponível (503 em 0.6s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 23:53:12 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.6s) na Etapa 1 — failover imediato no pool.
 23:53:12 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-28 23:55:39 WET (#52412412497) =====
+23:55:39 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:55:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292146 (ASIN=B0FG749GDF, modelo=gemini-3.1-flash-lite)...
+23:55:45 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [485/900 hoje, 5947 mês]
+23:55:45 | INFO | Pesquisa web [tinysearch] 'EasySMX Elite D10 Comando sem fios com base de carregamento preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [768 hoje, 12420 mês]
+23:55:45 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+23:55:45 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+23:55:47 | INFO | Pesquisa web [ddgs] 'EasySMX Elite D10 Comando sem fios com base de carregamento preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [86 hoje, 1865 mês]
+23:55:52 | INFO | Pesquisa web [ddgs] 'EasySMX Elite D10 Comando sem preço' -> 3 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [87 hoje, 1866 mês]
+23:56:10 | INFO | Amazon EU [B0FG749GDF]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 44.42 € [488/900 hoje, 5950 mês]
+23:56:10 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): EasySMX Elite D10 Comando sem fios com base de carregamento — O preço de 44,42€ representa um desconto real de cerca de 26% face à média dos retalhistas independentes (59,83€), tornando-se uma oferta atrativa para este modelo. [Bloqueado Python: mediana real 60.92 EUR -> -27%]
+23:56:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292147 (ASIN=B0FJXWB78M, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:56:15 | INFO | Pesquisa web [tinysearch] 'Electronic Arts Battlefield 6 Standard Edition Jogo para PlayStation 5 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [769 hoje, 12421 mês]
+23:56:22 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.24 EUR vs mediana 32.71 EUR, -53%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:56:22 | INFO | [Dezcontos.pt] Ignorado (marca exclusiva Amazon sem sinal forte): bilbiamtengarsada/292148
+23:56:22 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292149 (ASIN=B0097A5BA8, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:56:26 | INFO | Pesquisa web [tinysearch] 'HUGO BOSS HUGO Man Eau de toilette aromática e frutada preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [770 hoje, 12422 mês]
+23:56:33 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (36.51 EUR vs mediana 45.95 EUR, -21%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:56:33 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292150 (ASIN=B01ENTN6R2, modelo=gemini-3.1-flash-lite)...
+23:56:52 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [490/900 hoje, 5952 mês]
+23:56:52 | INFO | Pesquisa web [tinysearch] 'Tatay Bolsa Térmica Lancheira semirrígida de 3 L com isolamento preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [771 hoje, 12423 mês]
+23:56:56 | INFO | Pesquisa web [tinysearch] 'Tatay Bolsa Térmica Lancheira semirrígida de L com preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 3/2 lojas indep. relevantes) [772 hoje, 12424 mês]
+23:57:03 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (16.73 EUR vs mediana 25.17 EUR, -34%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:57:04 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:57:04 | INFO | [PortugalGeek] Sem novas publicações.
+23:57:04 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:57:04 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:57:04 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:57:04 | INFO | [Chollometro] Sem novas publicações.
+23:57:05 | INFO | Pesquisa reviews [tinysearch] 'Electronic Arts Battlefield 6 Standard Edition para PlayStation review pros cons problemas' -> 10 resultado(s) [773 hoje, 12425 mês]
+23:57:07 | INFO | Pesquisa reviews [tinysearch] 'HUGO BOSS HUGO Man Eau de Toilette review pros cons problemas' -> 10 resultado(s) [774 hoje, 12426 mês]
+23:57:08 | INFO | Pesquisa reviews [tinysearch] 'Tatay Bolsa Térmica Urban Food Casual review pros cons problemas' -> 9 resultado(s) [775 hoje, 12427 mês]
+23:57:08 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:57:08 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:57:08 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+23:57:08 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:57:08 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+23:57:08 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+23:57:08 | INFO | A executar pedido via SambaNova com gpt-oss-120b...
+23:57:08 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gpt-oss-120b — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+23:57:08 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+23:57:34 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (8/200 hoje)): Electronic Arts Battlefield 6 Standard Edition para PlayStation 5 (-61% / 23.67 EUR)
+23:57:34 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): HUGO BOSS Hugo Man Eau de Toilette, 200 ml — Preço de 36,51€ (via Subscreva e Poupe) representa 21% de desconto face ao único retalhista independente válido para 200ml (45,95€). O PVPR de 47,08€ da imagem não é confirmado externamente. Desconto real moderado mas legítimo; exige subscrição recorrente como condição. [Bloqueado Python (2.ª auditoria): mediana real 45.95 EUR -> -21%]
+23:57:34 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Tatay Bolsa Térmica Urban Food Casual 3L com 4 recipientes — O desconto real face à mediana de 24,99€ é de 33%, abaixo do limiar de 35%. JimmyLeaks vende a 16,27€, praticamente igual ao preço promocional de 16,73€, o que sugere que não é uma oferta excepcional. Sinal_forte é false e o desconto não atinge o mínimo exigido.
+23:57:34 | INFO | Resumo diário /status enviado no privado (2026-12-28).
