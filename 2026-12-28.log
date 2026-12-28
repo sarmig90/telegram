@@ -6207,3 +6207,34 @@
 21:16:06 | INFO | [Descontos AINANAS] Sem novas publicações.
 21:16:06 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:16:06 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-28 21:20:48 WET (#52388007984) =====
+21:20:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:20:48 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:20:48 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:20:48 | INFO | [PortugalGeek] Sem novas publicações.
+21:20:49 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:20:49 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185342 (ASIN=B0BPYZNWGT, modelo=gemini-3.1-flash-lite)...
+21:20:54 | INFO | Pesquisa web [tinysearch] 'Ventilador de teto Cecotec EnergySilence Aero 4260 Sky de 42 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [709 hoje, 12361 mês]
+21:20:59 | INFO | Amazon EU [B0BPYZNWGT]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 66.06 € [444/900 hoje, 5906 mês]
+21:20:59 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Ventilador de teto Cecotec EnergySilence Aero 4260 Sky — O desconto real face ao preço praticado no mercado nacional é de apenas 9%, não atingindo o limiar de 35% necessário para ser considerado uma oportunidade imperdível. [Bloqueado Python: mediana real 72.90 EUR -> -9%]
+21:21:00 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185343 (ASIN=B0FTZLG2JD, modelo=gemini-3.1-flash-lite)...
+21:21:05 | INFO | Pesquisa web [tinysearch] 'Ténis Puma Flexfocus Lite Modern unissexo preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [710 hoje, 12362 mês]
+21:21:12 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (25.21 EUR vs mediana 33.0 EUR, -24%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:21:12 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185344 (ASIN=B08MPWRC5G, modelo=gemini-3.1-flash-lite)...
+21:21:15 | INFO | Pesquisa web [tinysearch] 'Calças de Lee Brooklyn para homem preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [711 hoje, 12363 mês]
+21:21:24 | INFO | Amazon EU [B08MPWRC5G]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 65.01 € [447/900 hoje, 5909 mês]
+21:21:24 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Calças de ganga Lee Brooklyn Straight — O preço de 65,01€ situa-se dentro da média de mercado (aprox. 77€), mas é superior a ofertas encontradas noutros retalhistas, não atingindo o limiar de desconto necessário para ser considerado imperdível. [Bloqueado Python: mediana real 77.38 EUR -> -16%]
+21:21:25 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:21:25 | INFO | [Chollometro] Sem novas publicações.
+21:21:26 | INFO | Pesquisa reviews [tinysearch] 'Puma Flexfocus Lite Modern, 1 par review pros cons problemas' -> 10 resultado(s) [712 hoje, 12364 mês]
+21:21:26 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:21:26 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:21:26 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:21:26 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:21:26 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+21:21:26 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+21:21:26 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+21:21:26 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+21:21:26 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+21:21:32 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Puma Flexfocus Lite Modern, 1 par — Preço promocional de 25,21 EUR está abaixo do preço habitual de mercado (mediana 30,56 EUR), com desconto real de 17% face à mediana e 26% face ao preço Sprinter dos últimos 30 dias. Marca técnica com boas reviews de conforto e durabilidade, sem defeitos crónicos documentados. [Bloqueado Python (2.ª auditoria): mediana real 30.56 EUR -> -18%]
