@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184270",
     "descontosAinanas/184271",
     "bilbiamtengarsada/290937",
     "bilbiamtengarsada/290938",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185191",
     "descontosAinanas/185192",
     "descontosAinanas/185193",
-    "chollometro/91205"
+    "chollometro/91205",
+    "descontosAinanas/185194"
   ],
   "alerted_items": {
     "asin:B0HDLM434Q": {
@@ -2351,6 +2351,10 @@
     "asin:B0BGVQ3FL2": {
       "ts": 1798440958,
       "price": 29.67
+    },
+    "asin:B0915YKSQ4": {
+      "ts": 1798443068,
+      "price": 16.52
     }
   },
   "evaluated_items": {
@@ -3829,6 +3833,10 @@
     "asin:B0DQY124KR": {
       "ts": 1798441854,
       "price": 10.17
+    },
+    "asin:B0915YKSQ4": {
+      "ts": 1798443062,
+      "price": 16.52
     }
   },
   "evaluated_fingerprints": [
@@ -10712,6 +10720,22 @@
       "ts": 1798441854.9529853,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185191"
+    },
+    {
+      "tokens": [
+        "calcas",
+        "treino",
+        "puma",
+        "teamliga",
+        "pro",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.52,
+      "ts": 1798443062.2833328,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185194"
     }
   ],
   "pending_verify": {},
@@ -10745,7 +10769,8 @@
       1798437949.4483685,
       1798439468.7280624,
       1798440956.1048048,
-      1798441340.2659879
+      1798441340.2659879,
+      1798443065.384982
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -12483,6 +12508,20 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185188",
       "produto": "Helly Hansen Varde 2.0 Fleece, 1 unidade"
+    },
+    {
+      "tokens": [
+        "puma",
+        "teamliga",
+        "pro"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.52,
+      "ts": 1798443068.780568,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185194",
+      "produto": "PUMA Teamliga Pro, 1 unidade"
     }
   ],
   "tg_update_offset": 162590788,
@@ -12528,7 +12567,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 71
+      "2026-12-28": 73
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23503,6 +23542,13 @@
         "p": 10.17,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0915YKSQ4": [
+      {
+        "ts": 1798443062,
+        "p": 16.52,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -24064,7 +24110,8 @@
       1798440952.7715526,
       1798441302.0044286,
       1798441337.0781317,
-      1798441854.9529216
+      1798441854.9529216,
+      1798443062.2832952
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -24235,10 +24282,10 @@
         "super_published": 6
       },
       "2026-12-28": {
-        "seen": 12,
-        "evaluated": 8,
-        "published": 2,
-        "super_published": 1
+        "seen": 13,
+        "evaluated": 9,
+        "published": 3,
+        "super_published": 2
       }
     },
     "chollometro": {
@@ -24670,11 +24717,11 @@
       }
     },
     "2026-12-28": {
-      "e1_candidates": 26,
-      "e2_audited": 26,
-      "e2_approved": 13,
+      "e1_candidates": 27,
+      "e2_audited": 27,
+      "e2_approved": 14,
       "e2_rejected": 13,
-      "e2_batches": 18,
+      "e2_batches": 19,
       "rej_low_disc": 15,
       "rej_no_sources": 8,
       "rej_dup": 9,
@@ -24682,7 +24729,7 @@
       "amz_eu_checked": 10,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 18
+          "err": 19
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 3
