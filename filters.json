@@ -6,11 +6,13 @@
     "gemma-4-26b-a4b-it"
   ],
   "priority_verifiers": [
+    "gemini-3.8-flash",
+    "gemini-4-hydrogen",
     "gemini-helium"
   ],
   "verifier_models": [
-    "gemini-4-hydrogen",
     "gemini-3.8-flash",
+    "gemini-4-hydrogen",
     "gemini-3.6-flash",
     "sambanova:gemma-4-31B-it",
     "groq:qwen/qwen3.8-27b",
@@ -32,7 +34,7 @@
   ],
   "nvidia_timeout_seconds": 45,
   "sambanova_timeout_seconds": 45,
-  "openrouter_timeout_seconds": 95,
+  "openrouter_timeout_seconds": 45,
   "gemini_timeout_seconds": 45,
   "verifier_daily_cap": 16,
   "nvidia_daily_cap": 200,
