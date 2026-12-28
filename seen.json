@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291187",
     "bilbiamtengarsada/291188",
     "descontosAinanas/184485",
     "bilbiamtengarsada/291189",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/292138",
     "bilbiamtengarsada/292139",
     "bilbiamtengarsada/292140",
-    "bilbiamtengarsada/292141"
+    "bilbiamtengarsada/292141",
+    "bilbiamtengarsada/292142"
   ],
   "alerted_items": {
     "asin:B0F6X4MK28": {
@@ -4435,6 +4435,10 @@
     "asin:B0G7L9S31P": {
       "ts": 1798500947,
       "price": 9.14
+    },
+    "asin:B0HF4JW86X": {
+      "ts": 1798501261,
+      "price": 147.34
     }
   },
   "evaluated_fingerprints": [
@@ -12734,6 +12738,23 @@
       "ts": 1798500947.5193949,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292141"
+    },
+    {
+      "tokens": [
+        "oral-b",
+        "io",
+        "pack",
+        "escovas",
+        "dentes",
+        "eletricas",
+        "acessorios"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 147.34,
+      "ts": 1798501261.8093874,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292142"
     }
   ],
   "pending_verify": {},
@@ -16278,7 +16299,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 761
+      "2026-12-28": 762
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16336,7 +16357,7 @@
       "2026-12-25": 249,
       "2026-12-26": 268,
       "2026-12-27": 365,
-      "2026-12-28": 476
+      "2026-12-28": 479
     },
     "vinted": {
       "2026-12-13": 6,
@@ -16352,13 +16373,6 @@
     }
   },
   "channel_price_history": {
-    "url:sh.ort.pt/bgd?p=2058435-CZ": [
-      {
-        "ts": 1798104128,
-        "p": 127.48,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0FQ68967J": [
       {
         "ts": 1798104223,
@@ -27373,24 +27387,18 @@
         "p": 9.14,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0HF4JW86X": [
+      {
+        "ts": 1798501261,
+        "p": 147.34,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798495872,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185357",
-      "produto": "Verbatim Store 'n' Go V3 256GB (USB 3.2 Gen 1), 1 unidade",
-      "promo": 35.58,
-      "market": 52.82,
-      "disc": 33,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço promocional de 35,58 EUR fica 30% abaixo da mediana independente de 52,82 EUR (SHI 51,00 EUR e Kuantokusta 54,64 EUR), poupando 15,42 EUR face ao preço d…",
-      "url": "https://www.amazon.es/dp/B00NQ4LS5I"
-    },
     {
       "ts": 1798496461,
       "channel": "Descontos AINANAS",
@@ -27572,6 +27580,19 @@
       "stage": "2.ª auditoria",
       "reason": "Com apenas 1 retalhista independente válido (Tradeinn 32,99 €) para o modelo exato, não cumpre o mínimo de 2 fontes obrigatório para aprovação. O preço de 14,9…",
       "url": "https://www.amazon.es/dp/B0FGF8MHTZ"
+    },
+    {
+      "ts": 1798501264,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292142",
+      "produto": "Oral-B iO 5, Pack de 2 escovas de dentes elétricas",
+      "promo": 147.34,
+      "market": 179.99,
+      "disc": 18,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço de 147,34€ para o pack duplo é competitivo face à média de mercado encontrada (aprox. 180€). Embora o desconto percentual seja inferior a 20% face ao r…",
+      "url": "https://www.amazon.es/dp/B0HF4JW86X"
     }
   ],
   "stage1_usage": {
@@ -27966,7 +27987,8 @@
       1798500435.455733,
       1798500444.1149359,
       1798500669.5648189,
-      1798500947.5193584
+      1798500947.5193584,
+      1798501261.8093467
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -28056,8 +28078,8 @@
         "super_published": 30
       },
       "2026-12-28": {
-        "seen": 337,
-        "evaluated": 304,
+        "seen": 338,
+        "evaluated": 305,
         "published": 128,
         "super_published": 67
       }
@@ -28584,12 +28606,12 @@
       "e2_rejected": 101,
       "e2_batches": 165,
       "e2_batches_vision": 15,
-      "rej_low_disc": 135,
+      "rej_low_disc": 136,
       "rej_no_sources": 118,
       "rej_low_qual": 3,
       "rej_dup": 128,
       "rej_local": 29,
-      "amz_eu_checked": 77,
+      "amz_eu_checked": 78,
       "ss_private_sent": 6,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
