@@ -4834,3 +4834,23 @@
 17:06:21 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
 17:06:21 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 17:06:31 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (49/200 hoje)): L'Oréal Paris Revitalift Laser X3 Sérum facial antienvelhecimento, 30 ml (-44% / 10.8 EUR)
+
+===== RUN 2026-12-28 17:10:50 WET (#52344498635) =====
+17:10:50 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:10:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292046 (ASIN=B0DBHJL6CT, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+17:10:53 | INFO | Pesquisa web [tinysearch] 'Einhell Accessories Conjunto de 3 cinzéis SDS Plus de 250 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [536 hoje, 12188 mês]
+17:11:00 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Einhell Conjunto de 3 cinzéis SDS Plus de 250 mm — O desconto real face ao mercado é de apenas 6%, não atingindo os critérios de imperdibilidade. Trata-se de uma poupança marginal e não de uma oportunidade excecional. [Bloqueado Python: mediana real 9.69 EUR -> -6%]
+17:11:00 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:11:00 | INFO | [PortugalGeek] Sem novas publicações.
+17:11:01 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:11:01 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185299 (ASIN=B0DSK859P5, modelo=gemini-3.1-flash-lite)...
+17:11:05 | INFO | Pesquisa web [tinysearch] 'Grinalda solar exterior Fohil com 100 LEDs em forma de preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [537 hoje, 12189 mês]
+17:11:13 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Grinalda solar Fohil 100 LEDs (12m) — O preço promocional de 10,16€ está alinhado com a média de mercado (10,41€), não representando um desconto real significativo face a alternativas disponíveis. [Bloqueado Python: mediana real 10.41 EUR -> -2%]
+17:11:13 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185300 (ASIN=B0FY5NK8X3, modelo=gemini-3.1-flash-lite)...
+17:11:16 | INFO | Pesquisa web [tinysearch] 'Jogo de chaves de parafusos de roquete WORKPRO 42 em preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [538 hoje, 12190 mês]
+17:12:07 | WARNING | Timeout em gemini-3.1-flash-lite após 45.1s na Etapa 1 — failover imediato no pool.
+17:12:09 | WARNING | API Gemini indisponível (503 em 2.3s) em gemma-4-31b-it. Nova tentativa em 8s...
+17:12:18 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 0.7s) na Etapa 1 — failover imediato no pool.
+17:12:18 | WARNING | API Gemini indisponível (503 em 0.8s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+17:12:27 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.7s) na Etapa 1 — failover imediato no pool.
+17:12:27 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
