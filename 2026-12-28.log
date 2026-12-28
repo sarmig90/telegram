@@ -5609,3 +5609,36 @@
 19:13:00 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 19:13:11 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Ravensburger Jogo de viagem Cat & Co (Ref: 20964), 1 unidade — O desconto real face ao mínimo histórico encontrado (10,29 EUR) é de 34%, abaixo do limiar de 35% exigido. Não há histórico de preço Amazon verificado nem fontes independentes suficientes para aprovar com confiança alta.
 19:13:11 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Garnier Delial Sensitive Advanced Spray Infantil FPS 50+ 150ml, 1 unidade — O desconto real face ao preço independente encontrado (10,95 EUR) é de 38%, mas existe apenas 1 retalhista independente válido e não há histórico de preço Amazon verificado, o que impede confiança alta.
+
+===== RUN 2026-12-28 19:15:44 WET (#52366524146) =====
+19:15:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:15:44 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292094 (ASIN=B0F845TN52, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:15:48 | INFO | Pesquisa web [tinysearch] 'PUMA Ferrari BB 2026 Boné de basebol para homem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [648 hoje, 12300 mês]
+19:15:50 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.33 EUR vs mediana 30.49 EUR, -33%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:15:51 | INFO | [Dezcontos.pt] Ignorado (cooldown alerta asin:B0FWQT71KB): bilbiamtengarsada/292095
+19:15:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292096 (ASIN=B0G968H4JW, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:15:53 | INFO | Pesquisa web [tinysearch] 'Geox J Washiba Boy H Sapatilhas casuais para criança preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [649 hoje, 12301 mês]
+19:16:15 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Geox J Washiba Boy H, 1 par — O preço de 25,36 € é muito competitivo face à média de mercado, apresentando um desconto real de 48% em relação ao retalhista Zalando e alinhado com o valor mais baixo encontrado no mercado nacional. [Bloqueado Python: teto média 90d 30.43 EUR (lojas 36.95 EUR) -> -17%]
+19:16:15 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:16:15 | INFO | [PortugalGeek] Sem novas publicações.
+19:16:16 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:16:16 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185329 (ASIN=B0DCC1ZS2Z, modelo=gemini-3.1-flash-lite)...
+19:16:24 | INFO | Pesquisa web [tinysearch] 'Peluche Desdentado DreamWorks Como Treinares o Teu Dragão com asas preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [650 hoje, 12302 mês]
+19:16:32 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (8.13 EUR vs mediana 13.29 EUR, -39%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:16:33 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DHZQS335): descontosAinanas/185330
+19:16:33 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GRJWF98R): descontosAinanas/185331
+19:16:33 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:16:33 | INFO | [Chollometro] Sem novas publicações.
+19:16:35 | INFO | Pesquisa reviews [tinysearch] 'Puma Ferrari BB 2026 Boné de basebol review pros cons problemas' -> 9 resultado(s) [651 hoje, 12303 mês]
+19:16:36 | INFO | Pesquisa reviews [tinysearch] 'Peluche DreamWorks 'Hug & Glide' Desdentado (Toothless review pros cons problemas' -> 10 resultado(s) [652 hoje, 12304 mês]
+19:16:36 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:16:36 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:16:36 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:16:36 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:16:36 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (2 imagem(ns))...
+19:16:36 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+19:16:36 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+19:16:36 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+19:16:36 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+19:16:45 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Puma Ferrari BB 2026 Boné de basebol (1 unidade) — Preço promocional de 20,33 EUR não confirmado em fontes independentes; desconto real de 27% face a 27,99 EUR não atinge os 35% exigidos nem há mínimo histórico comprovado.
+19:16:47 | INFO | [Descontos AINANAS] ALERTA 1 FONTE enviado no privado (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (67/200 hoje)): Peluche DreamWorks 'Hug & Glide' Desdentado (Toothless) (1 unidade) (-46% / 6.86 EUR)
