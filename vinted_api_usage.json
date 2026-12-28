@@ -722,32 +722,32 @@
       "apify_cu_start": 0.0,
       "scripts": {
         "vinted_deals": {
-          "runs": 10,
-          "direct_ok": 90,
+          "runs": 11,
+          "direct_ok": 99,
           "direct_fail": 0,
-          "direct_items": 4320,
+          "direct_items": 4752,
           "proxy_ok": 0,
           "proxy_fail": 0,
           "proxy_items": 0,
           "apify_calls": 0,
           "apify_items": 0,
-          "ai_calls": 161,
-          "ai_429": 7
+          "ai_calls": 180,
+          "ai_429": 9
         }
       },
       "providers": {
         "gemini": {
-          "calls": 151,
-          "ok": 108,
-          "err_429": 7,
-          "err_other": 36,
-          "tokens": 1098923,
+          "calls": 168,
+          "ok": 120,
+          "err_429": 9,
+          "err_other": 39,
+          "tokens": 1213862,
           "models": {
             "gemini-3.5-flash-lite": {
-              "calls": 98,
-              "ok": 83,
+              "calls": 110,
+              "ok": 94,
               "err_429": 0,
-              "tokens": 831933
+              "tokens": 936894
             },
             "gemini-helium": {
               "calls": 4,
@@ -756,33 +756,33 @@
               "tokens": 0
             },
             "gemini-3.8-flash": {
-              "calls": 9,
+              "calls": 10,
               "ok": 0,
               "err_429": 1,
               "tokens": 0
             },
             "gemini-3.6-flash": {
-              "calls": 6,
+              "calls": 7,
               "ok": 3,
-              "err_429": 2,
+              "err_429": 3,
               "tokens": 40959
             },
             "gemma-4-31b-it": {
-              "calls": 5,
+              "calls": 6,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
             },
             "gemini-3.1-flash-lite": {
-              "calls": 22,
-              "ok": 19,
+              "calls": 23,
+              "ok": 20,
               "err_429": 0,
-              "tokens": 195722
+              "tokens": 205700
             },
             "gemini-4-hydrogen": {
-              "calls": 3,
+              "calls": 4,
               "ok": 1,
-              "err_429": 1,
+              "err_429": 2,
               "tokens": 15083
             },
             "gemini-3.1-flash-lite-preview": {
@@ -800,14 +800,14 @@
           }
         },
         "nvidia": {
-          "calls": 5,
+          "calls": 6,
           "ok": 0,
           "err_429": 0,
-          "err_other": 5,
+          "err_other": 6,
           "tokens": 0,
           "models": {
             "nvidia/nemotron-3.5-super-vl-120b-a12b": {
-              "calls": 5,
+              "calls": 6,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
@@ -815,14 +815,14 @@
           }
         },
         "openrouter": {
-          "calls": 5,
+          "calls": 6,
           "ok": 1,
           "err_429": 0,
-          "err_other": 4,
+          "err_other": 5,
           "tokens": 8816,
           "models": {
             "openrouter/free": {
-              "calls": 5,
+              "calls": 6,
               "ok": 1,
               "err_429": 0,
               "tokens": 8816
