@@ -3100,3 +3100,38 @@
 12:32:08 | WARNING | Groq com limite temporário 429 em openai/gpt-oss-120b — failover imediato. Detalhe API: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5911, Requested 4959. Please try again in 21.525s. Need more tokens?…
 12:32:08 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 12:32:26 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (5/200 hoje)): Calvin Klein Calças de ganga Essential Black Skinny Fit para homem (1 unidade) (-67% / 54.98 EUR)
+
+===== RUN 2026-12-28 12:35:40 WET (#52296149748) =====
+12:35:40 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:35:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291943 (ASIN=B0H29MY7M1, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:35:58 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [196/900 hoje, 5658 mês]
+12:35:58 | INFO | Pesquisa web [tinysearch] 'na página checkout preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [320 hoje, 11972 mês]
+12:35:58 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+12:35:58 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+12:36:02 | INFO | Pesquisa web [ddgs] 'na página checkout preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [10 hoje, 1789 mês]
+12:36:03 | INFO | Pesquisa Google Shopping [serpapi] 'na página checkout' -> 6 loja(s) (6 independentes, 2/8 hoje, 138 mês)
+12:36:11 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (28.99 EUR vs mediana 54.99 EUR, -47%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:36:11 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291944 (ASIN=B09G8J5WNZ, modelo=gemini-3.5-flash-lite)...
+12:36:13 | INFO | Pesquisa web [tinysearch] 'Canon RF 100-400mm F5.6-8 IS USM Teleobjetiva leve com estabilização preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [321 hoje, 11973 mês]
+12:36:23 | INFO | Amazon EU [B09G8J5WNZ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 591.62 € [199/900 hoje, 5661 mês]
+12:36:23 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Canon RF 100-400mm F5.6-8 IS USM Teleobjetiva (1 unidade) — O preço promocional de 591,62 € fica ligeiramente abaixo dos concorrentes de mercado (Fnac a 619,99 €), mas o desconto real é de apenas 5%, não justificando o estatuto de imperdível. [Bloqueado Python: mediana real 629.50 EUR -> -6%]
+12:36:24 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:36:24 | INFO | [PortugalGeek] Sem novas publicações.
+12:36:24 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:36:25 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185269 (ASIN=B095HZGKPS, modelo=gemini-3.5-flash-lite)...
+12:36:30 | INFO | Pesquisa web [tinysearch] 'Botas Helly Hansen Pinehurst para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [322 hoje, 11974 mês]
+12:36:41 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (48.66 EUR vs mediana 60.53 EUR, -20%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:36:41 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:36:41 | INFO | [Chollometro] Sem novas publicações.
+12:36:43 | INFO | Pesquisa reviews [tinysearch] 'Haokoo Secador de cabelo profissional iónico de 150 review pros cons problemas' -> 10 resultado(s) [323 hoje, 11975 mês]
+12:36:44 | INFO | Pesquisa reviews [tinysearch] 'Botas Helly Hansen Pinehurst para homem (1 par review pros cons problemas' -> 9 resultado(s) [324 hoje, 11976 mês]
+12:36:44 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+12:36:44 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:36:44 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:36:44 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+12:36:44 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (2 imagem(ns))...
+12:36:44 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+12:36:44 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+12:36:44 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+12:36:46 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Haokoo Secador de cabelo profissional iónico de 150 000 rpm com difusor, preto mate, 1 unidade — Não foram encontradas fontes independentes de preço para o mesmo modelo; sem comprovação de desconto real.
+12:36:46 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Helly Hansen Pinehurst Boots, 1 par — Preço habitual médio de €121,90; desconto real de 60 % (≈€73,24). Oferta muito abaixo do mercado e da média histórica, tornando‑a imperdível. [Bloqueado Python (2.ª auditoria): teto média 90d 60.53 EUR (lojas 106.90 EUR) -> -20%]
