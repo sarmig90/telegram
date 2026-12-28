@@ -5879,3 +5879,30 @@
 19:55:40 | INFO | [Descontos AINANAS] Sem novas publicações.
 19:55:41 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 19:55:41 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-28 20:01:25 WET (#52374367690) =====
+20:01:25 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:01:26 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292113 (ASIN=B0DCGK4MT7, modelo=gemini-3.1-flash-lite)...
+20:01:33 | INFO | Pesquisa web [tinysearch] 'Philips Sonicare 5300 HX7101/01 Escova de dentes elétrica sónica com preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [681 hoje, 12333 mês]
+20:01:44 | INFO | Amazon EU [B0DCGK4MT7]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 60.98 € [420/900 hoje, 5882 mês]
+20:01:44 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Philips Sonicare 5300 HX7101/01 (1 unidade) — O preço de 60,98€ representa um desconto de cerca de 17% face à média dos retalhistas independentes, não atingindo o limiar de 35% necessário para ser considerado imperdível. [Bloqueado Python: mediana real 73.53 EUR -> -17%]
+20:01:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292114 (ASIN=B0G3QRDLFG, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:01:49 | INFO | Pesquisa web [tinysearch] 'Oral-B Pro CrossAction Pack de 8 cabeças de substituição pretas preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [682 hoje, 12334 mês]
+20:01:57 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (23.33 EUR vs mediana 43.99 EUR, -47%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:01:57 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:01:57 | INFO | [PortugalGeek] Sem novas publicações.
+20:01:58 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:01:58 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:01:58 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:01:58 | INFO | [Chollometro] Sem novas publicações.
+20:02:04 | INFO | Pesquisa reviews [tinysearch] 'Oral-B Pro CrossAction review pros cons problemas' -> 10 resultado(s) [683 hoje, 12335 mês]
+20:02:04 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:02:04 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:02:04 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:02:04 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:02:04 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+20:02:04 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+20:02:04 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+20:02:04 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+20:02:04 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+20:02:10 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (75/200 hoje)): Oral-B Pro CrossAction, Pack de 8 cabeças de substituição pretas (-47% / 20.66 EUR)
