@@ -5837,3 +5837,35 @@
 19:46:15 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 19:46:32 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (73/200 hoje)): Spin Master Dora the Explorer Pack de Aventura Aquática (2 figuras articuladas + boia) (-70% / 9.03 EUR)
 19:46:33 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (73/200 hoje)): Simba Glibbi Varinha Mágica de Banho com 3 bombas de banho (-33% / 2.51 EUR)
+
+===== RUN 2026-12-28 19:50:47 WET (#52372576308) =====
+19:50:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:50:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292111 (ASIN=B0GWVCC9H8, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:50:51 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger TH Jacquard ESS Mala de ombro para mulher preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [678 hoje, 12330 mês]
+19:50:51 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:50:51 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:50:57 | INFO | Pesquisa web [ddgs] 'Tommy Hilfiger TH Jacquard ESS Mala de ombro para mulher preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [68 hoje, 1847 mês]
+19:50:59 | WARNING | API Gemini indisponível (503 em 1.1s) em gemini-3.1-flash-lite. Nova tentativa em 8s...
+19:51:28 | INFO | Amazon EU [B0GWVCC9H8]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 75.94 € [415/900 hoje, 5877 mês]
+19:51:28 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Tommy Hilfiger TH Jacquard ESS, Mala de ombro para mulher, 1 unidade — O preço de 75,94€ representa um desconto real de 36% face ao preço de mercado de 119,00€, cumprindo o critério de imperdível. [Bloqueado Python: teto média 90d 89.32 EUR (lojas 119.00 EUR) -> -15%]
+19:51:29 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292112 (ASIN=B0DJ2QGK8W, modelo=gemini-3.1-flash-lite)...
+19:51:40 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [417/900 hoje, 5879 mês]
+19:51:40 | INFO | Pesquisa web [tinysearch] 'XTI Sapatilhas casuais para mulher preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [679 hoje, 12331 mês]
+19:51:48 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (19.26 EUR vs mediana 46.42 EUR, -59%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:51:48 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:51:48 | INFO | [PortugalGeek] Sem novas publicações.
+19:51:49 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:51:49 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:51:49 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:51:49 | INFO | [Chollometro] Sem novas publicações.
+19:51:50 | INFO | Pesquisa reviews [tinysearch] 'XTI Sapatilhas casuais para mulher (modelo review pros cons problemas' -> 3 resultado(s) [680 hoje, 12332 mês]
+19:51:50 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:51:50 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:51:50 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:51:50 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:51:50 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+19:51:51 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+19:51:51 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+19:51:51 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+19:51:51 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+19:51:58 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): XTI Sapatilhas casuais para mulher (modelo B0DJ2QGK8W), 1 unidade — O preço de 19,26 EUR é inferior ao preço independente encontrado de 37,81 EUR (desconto real ~49%), mas a Etapa 1 não identifica o modelo exato XTI e não há histórico de preço Amazon nem reviews conclusivas para este modelo, pelo que a confiança é baixa e não se classifica como imperdível.
