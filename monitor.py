@@ -2818,6 +2818,31 @@ def build_tg_keyboard(
     return {"inline_keyboard": rows} if rows else None
 
 
+def _is_valid_image_bytes(data: bytes | None) -> bool:
+    if not isinstance(data, (bytes, bytearray)):
+        return False
+    if len(data) < 100 or len(data) > 10 * 1024 * 1024:
+        return False
+    return (
+        data.startswith(b"\xff\xd8\xff")
+        or data.startswith(b"\x89PNG\r\n\x1a\n")
+        or (data.startswith(b"RIFF") and data[8:12] == b"WEBP")
+        or data.startswith(b"GIF8")
+    )
+
+
+def _image_upload_meta(img_bytes: bytes) -> tuple[str, str]:
+    mime = _detect_image_mime(img_bytes)
+    ext_map = {
+        "image/png": "png",
+        "image/webp": "webp",
+        "image/gif": "gif",
+        "image/jpeg": "jpg",
+    }
+    ext = ext_map.get(mime, "jpg")
+    return f"oferta.{ext}", mime
+
+
 def send_telegram(
     http: httpx.Client,
     html_text: str,
@@ -2828,6 +2853,7 @@ def send_telegram(
     is_error: bool = False,
     chat_id: str | int | None = None,
     reply_to_message_id: int | None = None,
+    image_url: str = "",
 ) -> None:
     api_base = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
     target_chat_id = str(chat_id) if chat_id is not None else TELEGRAM_CHAT_ID
@@ -2837,8 +2863,10 @@ def send_telegram(
         if reply_to_message_id
         else None
     )
+    tg_headers = {"Connection": "close"}
+    clean_img_url = normalize_http_url(image_url) if _valid_http_url(image_url) else ""
 
-    if image_bytes:
+    if image_bytes and _is_valid_image_bytes(image_bytes):
         data: dict = {
             "chat_id": target_chat_id,
             "caption": html_text,
@@ -2848,22 +2876,99 @@ def send_telegram(
             data["reply_markup"] = json.dumps(reply_markup, ensure_ascii=False)
         if reply_params:
             data["reply_parameters"] = json.dumps(reply_params, ensure_ascii=False)
+
+        fname, mime = _image_upload_meta(image_bytes)
+        photo_rejected_4xx = False
+        for attempt in range(3):
+            try:
+                resp = http.post(
+                    f"{api_base}/sendPhoto",
+                    data=data,
+                    files={"photo": (fname, image_bytes, mime)},
+                    headers=tg_headers,
+                    timeout=25,
+                )
+                if resp.status_code == 200:
+                    return
+                if resp.status_code == 429 or resp.status_code >= 500:
+                    log.warning(
+                        "sendPhoto devolveu %d na tentativa %d/3 (%s).",
+                        resp.status_code,
+                        attempt + 1,
+                        resp.text[:160],
+                    )
+                    if attempt < 2:
+                        time.sleep(1.5 * (attempt + 1))
+                        continue
+                else:
+                    photo_rejected_4xx = True
+                    log.warning(
+                        "sendPhoto devolveu %d (%s)%s.",
+                        resp.status_code,
+                        resp.text[:200],
+                        " — a tentar por URL direto" if clean_img_url else " — a recuar para sendMessage",
+                    )
+                    break
+            except Exception as exc:
+                log.warning(
+                    "Erro em sendPhoto na tentativa %d/3 (%s)%s",
+                    attempt + 1,
+                    exc,
+                    " — a repetir..." if attempt < 2 else " — a recuar para sendMessage.",
+                )
+                if attempt < 2:
+                    time.sleep(1.0 * (attempt + 1))
+                    continue
+
+        if clean_img_url and (photo_rejected_4xx or True):
+            url_payload: dict = {
+                "chat_id": target_chat_id,
+                "photo": clean_img_url,
+                "caption": html_text,
+                "parse_mode": "HTML",
+            }
+            if reply_markup:
+                url_payload["reply_markup"] = reply_markup
+            if reply_params:
+                url_payload["reply_parameters"] = reply_params
+            try:
+                resp_u = http.post(
+                    f"{api_base}/sendPhoto",
+                    json=url_payload,
+                    headers=tg_headers,
+                    timeout=20,
+                )
+                if resp_u.status_code == 200:
+                    return
+                log.warning(
+                    "sendPhoto por URL devolveu %d (%s) — a recuar para sendMessage.",
+                    resp_u.status_code,
+                    resp_u.text[:160],
+                )
+            except Exception as exc:
+                log.warning("Erro em sendPhoto por URL (%s) — a recuar para sendMessage.", exc)
+    elif clean_img_url:
+        url_payload_only: dict = {
+            "chat_id": target_chat_id,
+            "photo": clean_img_url,
+            "caption": html_text,
+            "parse_mode": "HTML",
+        }
+        if reply_markup:
+            url_payload_only["reply_markup"] = reply_markup
+        if reply_params:
+            url_payload_only["reply_parameters"] = reply_params
         try:
-            resp = http.post(
+            resp_u2 = http.post(
                 f"{api_base}/sendPhoto",
-                data=data,
-                files={"photo": ("oferta.jpg", image_bytes, "image/jpeg")},
+                json=url_payload_only,
+                headers=tg_headers,
                 timeout=20,
             )
-            if resp.status_code == 200:
+            if resp_u2.status_code == 200:
                 return
-            log.warning(
-                "sendPhoto devolveu %d (%s) — a recuar para sendMessage.",
-                resp.status_code,
-                resp.text[:200],
-            )
-        except Exception as exc:
-            log.warning("Erro em sendPhoto (%s) — a recuar para sendMessage.", exc)
+        except Exception:
+            pass
 
     payload: dict = {
         "chat_id": target_chat_id,
@@ -2876,9 +2981,29 @@ def send_telegram(
     if reply_params:
         payload["reply_parameters"] = reply_params
 
-    resp = http.post(f"{api_base}/sendMessage", json=payload, timeout=20)
-    if resp.status_code != 200:
-        raise RuntimeError(f"Telegram API erro {resp.status_code}: {resp.text[:300]}")
+    last_exc: Exception | None = None
+    for attempt in range(2):
+        try:
+            resp = http.post(
+                f"{api_base}/sendMessage",
+                json=payload,
+                headers=tg_headers,
+                timeout=20,
+            )
+            if resp.status_code == 200:
+                return
+            if (resp.status_code == 429 or resp.status_code >= 500) and attempt == 0:
+                time.sleep(1.5)
+                continue
+            raise RuntimeError(f"Telegram API erro {resp.status_code}: {resp.text[:300]}")
+        except RuntimeError:
+            raise
+        except Exception as exc:
+            last_exc = exc
+            if attempt == 0:
+                time.sleep(1.0)
+                continue
+    raise RuntimeError(f"Telegram API sendMessage falhou: {last_exc}")
 
 
 def send_telegram_document(
@@ -2945,24 +3070,34 @@ def fetch_telegram_updates(http: httpx.Client, offset: int) -> list[dict]:
     }
     if offset > 0:
         params["offset"] = offset
-    try:
-        resp = http.get(f"{api_base}/getUpdates", params=params, timeout=15)
-        if resp.status_code == 409:
-            log.warning(
-                "Telegram getUpdates devolveu 409 Conflict (existe um webhook ativo neste bot — remove-o com deleteWebhook)."
+    for attempt in range(2):
+        try:
+            resp = http.get(
+                f"{api_base}/getUpdates",
+                params=params,
+                headers={"Connection": "close"},
+                timeout=15,
             )
+            if resp.status_code == 409:
+                log.warning(
+                    "Telegram getUpdates devolveu 409 Conflict (existe um webhook ativo neste bot — remove-o com deleteWebhook)."
+                )
+                return []
+            if resp.status_code != 200:
+                log.warning("Telegram getUpdates erro %d: %s", resp.status_code, resp.text[:200])
+                return []
+            data = resp.json()
+            if not data.get("ok"):
+                return []
+            result = data.get("result")
+            return result if isinstance(result, list) else []
+        except Exception as exc:
+            if attempt == 0:
+                time.sleep(1.0)
+                continue
+            log.warning("Falha ao ler getUpdates do Telegram: %s", exc)
             return []
-        if resp.status_code != 200:
-            log.warning("Telegram getUpdates erro %d: %s", resp.status_code, resp.text[:200])
-            return []
-        data = resp.json()
-        if not data.get("ok"):
-            return []
-        result = data.get("result")
-        return result if isinstance(result, list) else []
-    except Exception as exc:
-        log.warning("Falha ao ler getUpdates do Telegram: %s", exc)
-        return []
+    return []
 
 
 def fetch_telegram_file_bytes(http: httpx.Client, file_id: str) -> bytes | None:
@@ -3383,11 +3518,23 @@ def fetch_posts(http: httpx.Client, channel_cfg: dict) -> list[dict]:
         )
 
         image_url = None
-        photo_el = msg.select_one("a.tgme_widget_message_photo_wrap")
-        if photo_el and "style" in photo_el.attrs:
-            match = re.search(r"url\(['\"]?([^'\")]+)['\"]?\)", photo_el["style"])
-            if match:
-                image_url = match.group(1)
+        for sel in (
+            "a.tgme_widget_message_photo_wrap",
+            "i.tgme_widget_message_link_preview_photo",
+            "i.link_preview_image",
+            "i.link_preview_right_image",
+            "i.tgme_widget_message_video_thumb",
+        ):
+            photo_el = msg.select_one(sel)
+            if photo_el and "style" in photo_el.attrs:
+                match = re.search(r"url\(['\"]?([^'\")]+)['\"]?\)", photo_el["style"])
+                if match:
+                    cand_img = html.unescape(match.group(1).strip())
+                    if cand_img.startswith("//"):
+                        cand_img = "https:" + cand_img
+                    if _valid_http_url(cand_img):
+                        image_url = cand_img
+                        break
         if not image_url:
             image_url = next((u for u in links if is_image_url(u)), None)
 
@@ -3615,12 +3762,28 @@ def make_cooldown_key(final_url: str, asin: str | None) -> str | None:
 def fetch_image_bytes(http: httpx.Client, image_url: str | None) -> bytes | None:
     if not image_url:
         return None
-    try:
-        img_resp = http.get(image_url, timeout=10)
-        if img_resp.status_code == 200:
-            return img_resp.content
-    except Exception as exc:
-        log.warning("Falha ao descarregar imagem: %s", exc)
+    clean_u = html.unescape(str(image_url).strip())
+    if clean_u.startswith("//"):
+        clean_u = "https:" + clean_u
+    if not _valid_http_url(clean_u):
+        return None
+    for attempt in range(2):
+        try:
+            img_resp = http.get(clean_u, timeout=12)
+            if img_resp.status_code == 200:
+                if _is_valid_image_bytes(img_resp.content):
+                    return img_resp.content
+                log.warning("Imagem ignorada (conteúdo inválido/não-imagem): %s", clean_u[:120])
+                return None
+            if img_resp.status_code >= 500 and attempt == 0:
+                time.sleep(0.8)
+                continue
+            return None
+        except Exception as exc:
+            if attempt == 0:
+                time.sleep(0.8)
+                continue
+            log.warning("Falha ao descarregar imagem (%s): %s", clean_u[:120], exc)
     return None
 
 
@@ -8644,6 +8807,7 @@ def send_deal_alert(
         deal_url=final_url or post.get("url", ""),
         tg_url=post.get("tg_url", ""),
         run_url=run_url,
+        image_url=post.get("image_url") or "",
     )
     log.info(
         "[%s] PUBLICADO NO TELEGRAM [%s] (%s | %s): %s (-%s%% / %s EUR)",
@@ -9019,6 +9183,7 @@ def send_single_source_alert(
                 tg_url=post.get("tg_url", ""),
                 run_url=run_url,
                 chat_id=admin_id,
+                image_url=post.get("image_url") or "",
             )
             sent_any = True
         except Exception as exc:
@@ -12801,7 +12966,11 @@ def _run_main(
     run_url: str,
     daily_log_handler: DailyRunLogHandler | None = None,
 ) -> None:
-    with httpx.Client(follow_redirects=True, headers=HEADERS) as http:
+    with httpx.Client(
+        follow_redirects=True,
+        headers=HEADERS,
+        limits=httpx.Limits(keepalive_expiry=15.0),
+    ) as http:
         if TEST_NOTIFY:
             test_html = (
                 "✅ <b>Teste Monitor Ofertas</b>\n"
