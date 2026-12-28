@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290933",
-    "bilbiamtengarsada/290934",
     "descontosAinanas/184263",
     "descontosAinanas/184264",
     "bilbiamtengarsada/290935",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/291837",
     "bilbiamtengarsada/291838",
     "descontosAinanas/185183",
-    "descontosAinanas/185184"
+    "descontosAinanas/185184",
+    "descontosAinanas/185185",
+    "descontosAinanas/185186"
   ],
   "alerted_items": {
     "asin:B0HDLM434Q": {
@@ -3813,6 +3813,10 @@
     "asin:B07TP6JF4Q": {
       "ts": 1798439465,
       "price": 16.16
+    },
+    "asin:B000WNAEJ2": {
+      "ts": 1798440367,
+      "price": 18.04
     }
   },
   "evaluated_fingerprints": [
@@ -10648,6 +10652,24 @@
       "ts": 1798439465.4984474,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185184"
+    },
+    {
+      "tokens": [
+        "maquete",
+        "tanque",
+        "tamiya",
+        "escala",
+        "35",
+        "figuras",
+        "posturas",
+        "naturais"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 18.04,
+      "ts": 1798440367.760657,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185185"
     }
   ],
   "pending_verify": {},
@@ -12444,7 +12466,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 62
+      "2026-12-28": 63
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23424,24 +23446,18 @@
         "p": 16.16,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B000WNAEJ2": [
+      {
+        "ts": 1798440367,
+        "p": 18.04,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798417893,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291815",
-      "produto": "Roborock F25 Steam Aspirador vertical e esfregona a vapor",
-      "promo": 354.77,
-      "market": 349.0,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o preço de mercado atual seja de 349€, o desconto face à média de 90 dias (561,88€) é superior a 35%, tornando a oferta atrativa face ao histórico recen…",
-      "url": "https://www.amazon.es/dp/B0HHHXZFVJ"
-    },
     {
       "ts": 1798417898,
       "channel": "Dezcontos.pt",
@@ -23623,6 +23639,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço habitual encontrado em retalhistas independentes é 22,74 €, promo 16,16 € → poupança 14,33 € (47%). Desconto real 28,9% vs habitual, abaixo do limiar 35%.",
       "url": "https://www.amazon.es/dp/B07TP6JF4Q"
+    },
+    {
+      "ts": 1798440367,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185185",
+      "produto": "Maquete Tamiya 1:35 (modelo Panther Ausf.G, ref. 35170)",
+      "promo": 18.04,
+      "market": 23.5,
+      "disc": 23,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O desconto real é de cerca de 23% face ao preço de mercado verificado. Não cumpre os critérios de imperdível por falta de fontes independentes adicionais e des…",
+      "url": "https://www.amazon.es/dp/B000WNAEJ2"
     }
   ],
   "stage1_usage": {
@@ -23980,7 +24009,8 @@
       1798422049.7319012,
       1798422060.4796627,
       1798437946.6930034,
-      1798439465.4984078
+      1798439465.4984078,
+      1798440367.760619
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -24151,8 +24181,8 @@
         "super_published": 6
       },
       "2026-12-28": {
-        "seen": 3,
-        "evaluated": 3,
+        "seen": 5,
+        "evaluated": 4,
         "published": 1
       }
     },
@@ -24588,8 +24618,8 @@
       "e2_rejected": 12,
       "e2_batches": 16,
       "rej_low_disc": 14,
-      "rej_no_sources": 5,
-      "rej_dup": 5,
+      "rej_no_sources": 6,
+      "rej_dup": 6,
       "rej_local": 1,
       "amz_eu_checked": 10,
       "model_errors": {
