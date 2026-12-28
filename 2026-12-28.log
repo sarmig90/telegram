@@ -4999,3 +4999,27 @@
 17:32:39 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 17:32:56 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (53/200 hoje)): Hot Wheels Monster Trucks Tiger Shark Climber (camião telecomandado, 1 unidade) (-40% / 23.59 EUR)
 17:32:56 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Mattel Games UNO Liar's (embalagem em lata, 1 unidade) — Preço de 9,81 EUR fica 24% abaixo da mediana independente de 12,99 EUR. Marca Mattel com boa reputação na categoria e sem indícios de modelo obsoleto ou defeitos crónicos. [Bloqueado Python (2.ª auditoria): mediana real 12.99 EUR -> -24%]
+
+===== RUN 2026-12-28 17:35:39 WET (#52348937916) =====
+17:35:39 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:35:41 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292056 (ASIN=B0FQV8WQ9L, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+17:35:59 | INFO | TinyFetch: 2/3 URL(s) lidos -> 1 preço(s) extraído(s) [357/900 hoje, 5819 mês]
+17:35:59 | INFO | Pesquisa web [tinysearch] 'Plyee Audio MZ-658 Par de colunas Bluetooth para exterior de preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [565 hoje, 12217 mês]
+17:36:10 | INFO | Amazon EU [B0FQV8WQ9L]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 155.95 € [360/900 hoje, 5822 mês]
+17:36:10 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Plyee Audio MZ-658, Par de colunas Bluetooth para exterior — O desconto real face ao mercado é de aproximadamente 12%, não atingindo o limiar de 20% necessário para ser considerado uma oportunidade imperdível. [Bloqueado Python: mediana real 177.89 EUR -> -12%]
+17:36:11 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292057 (ASIN=B0F9WHS9QV, modelo=gemini-3.1-flash-lite)...
+17:36:14 | INFO | Pesquisa web [tinysearch] 'BOSGAME E2 Air Mini PC com AMD Ryzen 5 8 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [566 hoje, 12218 mês]
+17:36:44 | WARNING | Erro temporário na comparação Amazon EU [B0F9WHS9QV] (The read operation timed out).
+17:36:44 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): BOSGAME E2 Air Mini PC (Ryzen 5 3501U, 8GB RAM, 256GB SSD) — O preço promocional de 223,63€ situa-se dentro da média de mercado (aprox. 246€), não atingindo o limiar de 35% de desconto necessário para ser considerado imperdível. [Bloqueado Python: mediana real 244.00 EUR -> -8%]
+17:36:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292058 (ASIN=B0GPNYYXNT, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+17:36:50 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://continente.pt/produto/disney---conjunto-de-brinquedos-de-banho-stitch-angel-8718380.html -> https://www.continente.pt/
+17:36:50 | INFO | Pesquisa web [tinysearch] 'Clementoni Disney Baby Stitch e Angel Brinquedo de banho com preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [567 hoje, 12219 mês]
+17:36:57 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Clementoni Disney Baby Stitch e Angel, conjunto de banho flutuante — O desconto de 24% face ao preço de mercado de 19,99€ é interessante, mas não atinge o limiar de 35% necessário para ser classificado como imperdível.
+17:36:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292059 (ASIN=B0FCK8QLYW, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+17:36:58 | INFO | Pesquisa web [tinysearch] 'Michael Kors Sm Camera Xbody Mala compacta a tiracolo estilo preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [568 hoje, 12220 mês]
+17:37:49 | WARNING | Modelo gemini-3.1-flash-lite indisponível (504 após 45.0s) na Etapa 1 — failover imediato no pool.
+17:37:50 | WARNING | API Gemini indisponível (503 em 1.5s) em gemma-4-31b-it. Nova tentativa em 8s...
+17:38:34 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 35.6s) na Etapa 1 — failover imediato no pool.
+17:38:34 | WARNING | API Gemini indisponível (503 em 0.9s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+17:38:43 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.8s) na Etapa 1 — failover imediato no pool.
+17:38:43 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
