@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184262",
     "chollometro/91058",
     "bilbiamtengarsada/290933",
     "bilbiamtengarsada/290934",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291835",
     "bilbiamtengarsada/291836",
     "bilbiamtengarsada/291837",
-    "bilbiamtengarsada/291838"
+    "bilbiamtengarsada/291838",
+    "descontosAinanas/185183"
   ],
   "alerted_items": {
     "asin:B0BG3B6NQJ": {
@@ -3817,6 +3817,10 @@
     "asin:B0CBQ1D8JK": {
       "ts": 1798422060,
       "price": 179.92
+    },
+    "asin:B00E4NNCZO": {
+      "ts": 1798437946,
+      "price": 94.44
     }
   },
   "evaluated_fingerprints": [
@@ -10654,6 +10658,26 @@
       "ts": 1798422060.4796977,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291837"
+    },
+    {
+      "tokens": [
+        "fossil",
+        "grant",
+        "relogio",
+        "masculino",
+        "cronografo",
+        "quartzo",
+        "caixa",
+        "44mm"
+      ],
+      "codes": [
+        "44mm"
+      ],
+      "strong_codes": [],
+      "price": 94.44,
+      "ts": 1798437946.6930468,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185183"
     }
   ],
   "pending_verify": {},
@@ -10683,7 +10707,8 @@
       1798417896.8932571,
       1798420258.0470185,
       1798421489.9348385,
-      1798422071.2161736
+      1798422071.2161736,
+      1798437949.4483685
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -12469,7 +12494,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 58
+      "2026-12-28": 60
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23449,24 +23474,18 @@
         "p": 179.92,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B00E4NNCZO": [
+      {
+        "ts": 1798437946,
+        "p": 94.44,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798417612,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291810",
-      "produto": "Tommy Jeans TJW Essential Crop Shirt DW0DW22766 (1 unidade)",
-      "promo": 25.52,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de fontes independentes válidas para o modelo específico. As evidências de pesquisa referem-se a variantes diferentes (Chambray vs Essentia…",
-      "url": "https://www.amazon.es/dp/B0FDF7947Q"
-    },
     {
       "ts": 1798417617,
       "channel": "Dezcontos.pt",
@@ -23648,6 +23667,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço habitual médio verificado é 179,21 €, ligeiramente inferior ao preço promocional de 179,92 €, não existindo poupança real.",
       "url": "https://www.amazon.es/dp/B0CBQ1D8JK"
+    },
+    {
+      "ts": 1798437951,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185183",
+      "produto": "Fossil Grant cronógrafo quartz 44mm 1 unidade",
+      "promo": 94.44,
+      "market": 120.28,
+      "disc": 21,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O preço médio de mercado (mediana) é 120,28 €, logo o desconto real é de 22 % (94,44 €). Falta histórico de preço comprovado e o desconto não atinge 35 %, por…",
+      "url": "https://www.amazon.es/dp/B00E4NNCZO"
     }
   ],
   "stage1_usage": {
@@ -24003,7 +24035,8 @@
       1798421473.6598313,
       1798421483.9933517,
       1798422049.7319012,
-      1798422060.4796627
+      1798422060.4796627,
+      1798437946.6930034
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -24174,8 +24207,8 @@
         "super_published": 6
       },
       "2026-12-28": {
-        "seen": 1,
-        "evaluated": 1,
+        "seen": 2,
+        "evaluated": 2,
         "published": 1
       }
     },
@@ -24605,19 +24638,19 @@
       }
     },
     "2026-12-28": {
-      "e1_candidates": 22,
-      "e2_audited": 22,
+      "e1_candidates": 23,
+      "e2_audited": 23,
       "e2_approved": 12,
-      "e2_rejected": 10,
-      "e2_batches": 14,
+      "e2_rejected": 11,
+      "e2_batches": 15,
       "rej_low_disc": 13,
-      "rej_no_sources": 4,
+      "rej_no_sources": 5,
       "rej_dup": 5,
       "rej_local": 1,
       "amz_eu_checked": 10,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 14
+          "err": 15
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 3
