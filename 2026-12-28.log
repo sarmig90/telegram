@@ -5767,3 +5767,29 @@
 19:33:43 | WARNING | API Gemini indisponível (503 em 0.8s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 19:33:52 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.8s) na Etapa 1 — failover imediato no pool.
 19:33:52 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-28 19:35:49 WET (#52369987829) =====
+19:35:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:35:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292106 (ASIN=B0G2XBKSR4, modelo=gemini-3.1-flash-lite)...
+19:35:51 | INFO | Pesquisa web [tinysearch] 'ASICS Gel-Dedicate 9 Sapatilhas de ténis para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [670 hoje, 12322 mês]
+19:36:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (49.8 EUR vs mediana 74.99 EUR, -34%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:36:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292107 (ASIN=B0D1CKPS3S, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:36:13 | INFO | Pesquisa web [tinysearch] 'adidas Crazychaos 2000 Sapatilhas casuais para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [671 hoje, 12323 mês]
+19:36:22 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Adidas Crazychaos 2000, 1 par — O preço de 36,53€ é significativamente inferior aos valores praticados no mercado nacional (média de 44€), representando um desconto real de cerca de 30% face ao preço de venda atual mais baixo encontrado. [Bloqueado Python: mediana real 43.98 EUR -> -17%]
+19:36:23 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:36:23 | INFO | [PortugalGeek] Sem novas publicações.
+19:36:23 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:36:23 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:36:23 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:36:23 | INFO | [Chollometro] Sem novas publicações.
+19:36:25 | INFO | Pesquisa reviews [tinysearch] 'ASICS Gel-Dedicate 9 (1 par review pros cons problemas' -> 10 resultado(s) [672 hoje, 12324 mês]
+19:36:25 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:36:25 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:36:25 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:36:25 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:36:25 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+19:36:25 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+19:36:25 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+19:36:25 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+19:36:25 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+19:36:29 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): ASICS Gel-Dedicate 9 (1 par) — Preço de 49,80 EUR representa desconto real de 34% face à mediana de 74,97 EUR em retalhistas independentes, abaixo do teto de 1500 EUR e com marca técnica reconhecida. [Bloqueado Python (2.ª auditoria): mediana real 74.97 EUR -> -34%]
