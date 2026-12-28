@@ -4098,3 +4098,59 @@
 14:58:04 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
 14:58:04 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 14:58:13 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Dyson Kit de limpeza para móveis 972204-01 (1 unidade) — Preço de 40,66 EUR está abaixo do preço habitual de 80,00 EUR (desconto ~49%) e próximo do preço oficial da Dyson (40,00 EUR). Marca técnica especialista sem defeitos crónicos documentados para este acessório. [Bloqueado Python (2.ª auditoria): mediana real 44.98 EUR -> -10%]
+
+===== RUN 2026-12-28 15:01:33 WET (#52321089118) =====
+15:01:33 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:01:33 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292017 (ASIN=B0GR9RM27S, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+15:01:48 | INFO | TinyFetch: 1/2 URL(s) lidos -> 1 preço(s) extraído(s) [288/900 hoje, 5750 mês]
+15:01:48 | INFO | Pesquisa web [tinysearch] 'Ultenic Aspirador vertical sem fios com função de lavagem para preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [450 hoje, 12102 mês]
+15:01:55 | INFO | TinyFetch: 1/2 URL(s) lidos -> 1 preço(s) extraído(s) [289/900 hoje, 5751 mês]
+15:01:55 | INFO | Pesquisa web [tinysearch] 'Ultenic Aspirador vertical sem fios com função de preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [451 hoje, 12103 mês]
+15:01:55 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+15:01:55 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+15:02:09 | WARNING | Erro na pesquisa ddgs (Ultenic Aspirador vertical sem fios com função de lavagem para preço Portugal Espanha): error sending request for url (https://html.duckduckgo.com/html/) > operation timed out
+15:02:09 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+15:02:25 | INFO | Amazon EU [B0GR9RM27S]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 162.63 € [292/900 hoje, 5754 mês]
+15:02:25 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Ultenic Aspirador vertical sem fios com função de lavagem B0GR9RM27S, 1 unidade — O aspirador apresenta um preço promocional de 162,63€ face à média recente de 274,45€ visível na imagem e valores de mercado para a gama, configurando um excelente desconto face à concorrência. [Bloqueado Python: mediana real 171.74 EUR -> -5%]
+15:02:25 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292018 (ASIN=B0FH7N83WX, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+15:02:27 | INFO | Pesquisa web [tinysearch] 'Star Wars The Black Series Rook Kast Figura de ação preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [452 hoje, 12104 mês]
+15:02:34 | WARNING | API Gemini indisponível (503 em 1.4s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+15:02:45 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (18.6 EUR vs mediana 27.49 EUR, -32%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:02:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292019 (ASIN=B0DCFGBX72, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+15:02:48 | INFO | Pesquisa web [tinysearch] 'Energy Sistem Soundbliss Coluna Bluetooth portátil preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [453 hoje, 12105 mês]
+15:03:04 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (36.19 EUR vs mediana 50.28 EUR, -28%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:03:04 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:03:04 | INFO | [PortugalGeek] Sem novas publicações.
+15:03:05 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+15:03:05 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185285 (ASIN=B0C7DYHGHV, modelo=gemini-3.5-flash-lite)...
+15:03:07 | INFO | Pesquisa web [tinysearch] 'Pack de 2 borlas de maquilhagem Real Techniques Miracle 2 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [454 hoje, 12106 mês]
+15:03:18 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (6.05 EUR vs mediana 12.71 EUR, -52%, gemini-3.5-flash-lite) [1 fonte -> privado/reforço] -> fila 2.ª auditoria.
+15:03:18 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185286 (ASIN=B0CZJZKFCS, modelo=gemini-3.5-flash-lite)...
+15:03:20 | INFO | Pesquisa web [tinysearch] 'Pack de 3 pares de meias adidas Performance Climacool Cushioned preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [455 hoje, 12107 mês]
+15:03:28 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (12.81 EUR vs mediana 16.18 EUR, -21%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:03:29 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:03:29 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91227
+15:03:30 | INFO | Pesquisa reviews [tinysearch] 'Hasbro Star Wars The Black Series Rook Kast review pros cons problemas' -> 10 resultado(s) [456 hoje, 12108 mês]
+15:03:31 | INFO | Pesquisa reviews [tinysearch] 'Energy Sistem Soundbliss Coluna Bluetooth portátil review pros cons problemas' -> 10 resultado(s) [457 hoje, 12109 mês]
+15:03:32 | INFO | Pesquisa reviews [tinysearch] 'Pack de 3 pares de meias Adidas Performance review pros cons problemas' -> 10 resultado(s) [458 hoje, 12110 mês]
+15:03:32 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+15:03:32 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+15:03:32 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+15:03:32 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:03:32 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (3 imagem(ns))...
+15:03:33 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+15:03:33 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+15:03:33 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+15:03:33 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+15:03:51 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://hasbropulse.com/eu/es/product/star-wars-the-black-series-rook-kast/G25835X01 -> https://hasbropulse.com/eu/es/product/star-wars-the-black-series-rook-kast/G25835X01
+15:03:56 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (30/200 hoje)): Hasbro Star Wars The Black Series Rook Kast Figura de ação 15 cm (1 unidade) (-32% / 8.89 EUR)
+15:03:58 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (30/200 hoje)): Energy Sistem Soundbliss Coluna Bluetooth portátil (1 unidade) (-28% / 14.09 EUR)
+15:04:03 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (30/200 hoje)): Pack de 3 pares de meias Adidas Performance Climacool Cushioned Crew unissexo (3 pares) (-22% / 3.64 EUR)
+15:04:04 | INFO | Pesquisa reviews [tinysearch] 'Real Techniques review pros cons problemas' -> 10 resultado(s) [459 hoje, 12111 mês]
+15:04:04 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+15:04:04 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+15:04:04 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:04:04 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+15:04:04 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+15:04:04 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+15:04:12 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (31/200 hoje)): Real Techniques Pack de 2 Borlas de Maquilhagem Miracle 2 em 1 (-52% / 6.66 EUR)
