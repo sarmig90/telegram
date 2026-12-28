@@ -5023,3 +5023,35 @@
 17:38:34 | WARNING | API Gemini indisponível (503 em 0.9s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 17:38:43 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.8s) na Etapa 1 — failover imediato no pool.
 17:38:43 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-28 17:40:45 WET (#52349823876) =====
+17:40:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:40:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292059 (ASIN=B0FCK8QLYW, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+17:40:46 | INFO | Pesquisa web [tinysearch] 'Michael Kors Sm Camera Xbody Mala compacta a tiracolo estilo preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [569 hoje, 12221 mês]
+17:40:50 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (98.55 EUR vs mediana 142.26 EUR, -31%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+17:40:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292060 (ASIN=B0F8NY642L, modelo=gemini-3.1-flash-lite)...
+17:40:51 | INFO | Pesquisa web [tinysearch] 'Gofunly Câmara Fotográfica Infantil Instantânea Com papel fotográfico e cartão preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [570 hoje, 12222 mês]
+17:40:51 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+17:40:51 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+17:40:54 | INFO | Pesquisa web [ddgs] 'Gofunly Câmara Fotográfica Infantil Instantânea Com papel fotográfico e cartão preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [47 hoje, 1826 mês]
+17:40:57 | INFO | Pesquisa web [ddgs] 'Gofunly Câmara Fotográfica Infantil Instantânea preço' -> 3 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [48 hoje, 1827 mês]
+17:41:00 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0F8NY642L camelcamelcamel keepa savemoney historico precio amazon.es' -> 5 resultados (0 histórico, 0 retalhistas) [571 hoje, 12223 mês]
+17:41:04 | WARNING | Erro na pesquisa ddgs (B0F8NY642L camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+17:41:54 | WARNING | Timeout em gemini-3.1-flash-lite após 45.1s na Etapa 1 — failover imediato no pool.
+17:41:56 | WARNING | API Gemini indisponível (503 em 1.5s) em gemma-4-31b-it. Nova tentativa em 8s...
+17:42:04 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 0.5s) na Etapa 1 — failover imediato no pool.
+17:42:05 | WARNING | API Gemini indisponível (503 em 0.7s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+17:42:14 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.6s) na Etapa 1 — failover imediato no pool.
+17:42:14 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+17:42:15 | INFO | Pesquisa reviews [tinysearch] 'Michael Kors Sm Camera Xbody review pros cons problemas' -> 10 resultado(s) [572 hoje, 12224 mês]
+17:42:15 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:42:15 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:42:15 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+17:42:15 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:42:15 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+17:42:16 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+17:42:16 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+17:42:16 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+17:42:16 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+17:42:51 | INFO | Amazon EU [B0FCK8QLYW]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 98.55 € [363/900 hoje, 5825 mês]
+17:42:56 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (54/200 hoje)): Michael Kors Sm Camera Xbody, 1 unidade (-31% / 43.71 EUR)
