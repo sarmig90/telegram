@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291034",
-    "bilbiamtengarsada/291035",
     "bilbiamtengarsada/291036",
     "bilbiamtengarsada/291037",
     "bilbiamtengarsada/291038",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/291947",
     "descontosAinanas/185270",
     "chollometro/91221",
-    "bilbiamtengarsada/291948"
+    "bilbiamtengarsada/291948",
+    "bilbiamtengarsada/291949",
+    "descontosAinanas/185271"
   ],
   "alerted_items": {
     "asin:B0F6X4MK28": {
@@ -2479,16 +2479,16 @@
     "asin:B0CCYPX9YL": {
       "ts": 1798461958,
       "price": 35.14
+    },
+    "asin:B0CK29S533": {
+      "ts": 1798462569,
+      "price": 38.39
     }
   },
   "evaluated_items": {
     "asin:B0F6X4MK28": {
       "ts": 1798445147,
       "price": 26.74
-    },
-    "asin:B093VKCSKC": {
-      "ts": 1798375858,
-      "price": 5.33
     },
     "asin:B0CHFP6T6D": {
       "ts": 1798376143,
@@ -4008,30 +4008,13 @@
     "asin:B0FX5217CY": {
       "ts": 1798462250,
       "price": 101.65
+    },
+    "asin:B0CK29S533": {
+      "ts": 1798462559,
+      "price": 38.39
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "necessaire",
-        "kiko",
-        "milano",
-        "mini",
-        "pochette",
-        "transparente",
-        "compacto",
-        "design",
-        "multifuncional",
-        "te",
-        "permite"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 5.33,
-      "ts": 1798375858.7404242,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185069"
-    },
     {
       "tokens": [
         "bicicleta",
@@ -11209,6 +11192,30 @@
       "ts": 1798462250.941119,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291948"
+    },
+    {
+      "tokens": [
+        "playmobil",
+        "asterix",
+        "71542",
+        "conjunto",
+        "acampamento",
+        "romano",
+        "pocao",
+        "magica",
+        "criancas",
+        "partir"
+      ],
+      "codes": [
+        "71542"
+      ],
+      "strong_codes": [
+        "71542"
+      ],
+      "price": 38.39,
+      "ts": 1798462559.283248,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291949"
     }
   ],
   "pending_verify": {},
@@ -11282,7 +11289,8 @@
       1798461118.948687,
       1798461404.575026,
       1798461668.607102,
-      1798461956.5182016
+      1798461956.5182016,
+      1798462565.5201519
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -13599,6 +13607,27 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291947",
       "produto": "Alpina Ram Q-Lite Óculos de ciclismo unissexo pretos mate, 1 unidade"
+    },
+    {
+      "tokens": [
+        "playmobil",
+        "asterix",
+        "71542",
+        "conjunto",
+        "acampamento",
+        "romano"
+      ],
+      "codes": [
+        "71542"
+      ],
+      "strong_codes": [
+        "71542"
+      ],
+      "price": 38.39,
+      "ts": 1798462569.009468,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291949",
+      "produto": "PLAYMOBIL Asterix 71542 Conjunto do Acampamento Romano, 1 unidade"
     }
   ],
   "tg_update_offset": 162590790,
@@ -13647,7 +13676,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 330
+      "2026-12-28": 332
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13687,7 +13716,7 @@
       "2026-12-25": 72,
       "2026-12-26": 74,
       "2026-12-27": 117,
-      "2026-12-28": 10
+      "2026-12-28": 11
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -13721,13 +13750,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0CH3N7Z4B": [
-      {
-        "ts": 1798031481,
-        "p": 112.57,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0H2HK5NHL": [
       {
         "ts": 1798031792,
@@ -24647,6 +24669,13 @@
         "p": 101.65,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0CK29S533": [
+      {
+        "ts": 1798462559,
+        "p": 38.39,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -24992,7 +25021,8 @@
       1798461650.2138362,
       1798461661.5444975,
       1798461951.4013507,
-      1798462250.9410808
+      1798462250.9410808,
+      1798462559.2832134
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25000,7 +25030,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798461358,
+      "ts": 1798462552,
       "reason": "erro 432"
     }
   },
@@ -25083,10 +25113,10 @@
         "super_published": 30
       },
       "2026-12-28": {
-        "seen": 144,
-        "evaluated": 134,
-        "published": 59,
-        "super_published": 32
+        "seen": 145,
+        "evaluated": 135,
+        "published": 60,
+        "super_published": 33
       }
     },
     "descontosainanas": {
@@ -25162,7 +25192,7 @@
         "super_published": 6
       },
       "2026-12-28": {
-        "seen": 89,
+        "seen": 90,
         "evaluated": 41,
         "published": 14,
         "super_published": 10
@@ -25600,22 +25630,22 @@
       }
     },
     "2026-12-28": {
-      "e1_candidates": 123,
-      "e2_audited": 123,
-      "e2_approved": 74,
+      "e1_candidates": 124,
+      "e2_audited": 124,
+      "e2_approved": 75,
       "e2_rejected": 47,
-      "e2_batches": 75,
+      "e2_batches": 76,
       "e2_batches_vision": 15,
       "rej_low_disc": 55,
       "rej_no_sources": 45,
       "rej_low_qual": 2,
-      "rej_dup": 58,
+      "rej_dup": 59,
       "rej_local": 15,
       "amz_eu_checked": 37,
       "ss_private_sent": 2,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 52
+          "err": 53
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 3
