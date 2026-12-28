@@ -1437,3 +1437,29 @@
 08:11:17 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
 08:11:17 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 08:11:45 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (2/16 hoje)): Levi's, Cinto casual preto New Duncan (1 unidade) (-41% / 12.56 EUR)
+
+===== RUN 2026-12-28 08:12:03 WET (#52254115522) =====
+08:12:03 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:12:04 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291840 (ASIN=B0DV5BZ8SV, modelo=gemini-3.5-flash-lite)...
+08:12:09 | INFO | Pesquisa web [tinysearch] 'Herbal Essences Rosas Condicionador sem enxaguamento 10 em 1 com preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [80 hoje, 11732 mês]
+08:12:11 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (1.92 EUR vs mediana 4.99 EUR, -62%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:12:11 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:12:11 | INFO | [PortugalGeek] Sem novas publicações.
+08:12:12 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:12:12 | INFO | [Descontos AINANAS] Sem novas publicações.
+08:12:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:12:12 | INFO | [Chollometro] Sem novas publicações.
+08:12:14 | INFO | Pesquisa reviews [tinysearch] 'Herbal Essences Rosas Condicionador sem enxaguamento 10 em review pros cons problemas' -> 3 resultado(s) [81 hoje, 11733 mês]
+08:12:14 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:12:58 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+08:12:58 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:13:27 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+08:13:27 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+08:13:32 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:13:32 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+08:13:37 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:13:37 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+08:13:37 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+08:13:37 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+08:13:37 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+08:13:43 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (11/95 hoje)): Herbal Essences Rosas Condicionador sem enxaguamento 10 em 1, 145 ml (-56% / 2.43 EUR)
