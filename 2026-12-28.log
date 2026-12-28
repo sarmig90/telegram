@@ -5753,3 +5753,17 @@
 19:32:06 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
 19:32:06 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 19:32:11 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Nerf Skeet Shot Disc Launcher (Tiro ao Prato), 1 unidade — Preço de 25,39 EUR validado contra 40,00 EUR na ToysRUs, desconto real de 37% acima do limiar de 35%. Marca Nerf com qualidade reconhecida na categoria, sem defeitos crónicos documentados nas reviews. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
+
+===== RUN 2026-12-28 19:32:33 WET (#52369164668) =====
+19:32:33 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:32:34 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292105 (ASIN=B09KN8MH8P, modelo=gemini-3.1-flash-lite)...
+19:32:37 | INFO | Pesquisa web [tinysearch] 'Instituto Español Aire de Sevilla Peonía Conjunto de perfumaria para preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [668 hoje, 12320 mês]
+19:32:39 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Instituto Español Aire de Sevilla Peonía, conjunto 3 peças (EdT 150ml + BL 150ml + SG 150ml) — O preço promocional de 14,24€ representa uma poupança modesta de cerca de 11% face à média dos retalhistas independentes (15,99€), não atingindo o limiar de 35% para ser considerado imperdível. [Bloqueado Python: mediana real 15.99 EUR -> -11%]
+19:32:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292106 (ASIN=B0G2XBKSR4, modelo=gemini-3.1-flash-lite)...
+19:32:42 | INFO | Pesquisa web [tinysearch] 'ASICS Gel-Dedicate 9 Sapatilhas de ténis para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [669 hoje, 12321 mês]
+19:33:32 | WARNING | Modelo gemini-3.1-flash-lite indisponível (504 após 45.0s) na Etapa 1 — failover imediato no pool.
+19:33:34 | WARNING | API Gemini indisponível (503 em 1.5s) em gemma-4-31b-it. Nova tentativa em 8s...
+19:33:42 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 0.6s) na Etapa 1 — failover imediato no pool.
+19:33:43 | WARNING | API Gemini indisponível (503 em 0.8s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+19:33:52 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.8s) na Etapa 1 — failover imediato no pool.
+19:33:52 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
