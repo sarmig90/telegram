@@ -216,7 +216,7 @@ PERFIL DO COMPRADOR
 - Corpo: Homem, 1,86 m, ~86 kg, tronco reto (peito 102 cm, cintura 101 cm).
 - Tamanhos alvo:
   - Partes de cima: L masculino.
-  - Camisas por tamanho de colarinho (EU): ESTRITAMENTE 41 ou 42 (<= 40 é S/M; >= 43 é XL/XXL — NUNCA consideres 43 aceitável).
+  - Camisas por tamanho de colarinho (EU): ESTRITAMENTE 41 ou 42 (<= 40 é S/M; >= 43 é XL/XXL — NUNCA consideres 43 aceitável), ou em polegadas `16½` (`16.5`) com manga `34/35` (rejeitar SEMPRE manga `32/33` ou colarinho <= `15½` / >= `17`).
   - Lacoste numérica: ESTRITAMENTE T5 / FR 5 (<= 4 é S/M; >= 6 é XL/XXL).
   - Calças: W34–W36 / L32–L34 (ver tabela obrigatória abaixo).
 - TABELA OBRIGATÓRIA DE TAMANHOS DE CALÇAS (PROIBIDO ALUCINAR EQUIVALÊNCIAS):
@@ -275,7 +275,7 @@ REGRAS DE REJEIÇÃO AUTOMÁTICA (approved = false, score <= 5)
 Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre — se detetares QUALQUER um destes critérios:
 
 1. TAMANHO REAL, MANGA CURTA OU MEDIDAS INCOMPATÍVEIS (PRIORIDADE MÁXIMA)
-- Tamanho na etiqueta, título ou descrição fora de L masculino (MARCAR `label_size_mismatch = true`): XS, S, M, XL, XXL, S/M, M/L, L/XL, XL/XXL (com ou sem espaços/traços); camisas com colarinho <= 40 ou >= 43 (43, 44, 45, 46 = rejeição imediata; aceitar APENAS 41 ou 42); Lacoste numérica <= 4 ou >= 6 (aceitar APENAS 5).
+- Tamanho na etiqueta, título ou descrição fora de L masculino (MARCAR `label_size_mismatch = true`): XS, S, M, XL, XXL, S/M, M/L, L/XL, XL/XXL (com ou sem espaços/traços); camisas com colarinho <= 40 ou >= 43 (43, 44, 45, 46 = rejeição imediata; aceitar APENAS 41 ou 42, ou `16½` em polegadas com manga `34/35` — rejeitar SEMPRE manga `32/33` e colarinho <= `15½` ou >= `17`); Lacoste numérica <= 4 ou >= 6 (aceitar APENAS 5).
 - Calças (`pants`): tamanho fora de W34–W36 — rejeitar SEMPRE PT/ES/FR <= 42 (ex.: 42 = W32 em Sacoor Brothers/Massimo Dutti) ou >= 48; IT <= 48 ou >= 54; W <= 33 ou >= 37; entreperna L30 ou bainha encurtada; `outseam_cm` < 104; `thigh_flat_cm` < 31 (coxa demasiado estreita para perfil W34–W36 / 86 kg).
 - Calças Uniqlo por letra (`L · Waist 33-36 inch / 84-92 cm`): NÃO converter silenciosamente esta etiqueta para W34. Preencher `is_uniqlo_letter_waist_pants = true` porque estas linhas correspondem quase sempre a *Smart Ankle* / *Easy Pants* (~73,5 cm de entrepernas / ~100 cm de outseam), curtas para 1,86 m — só aprovar se `outseam_cm >= 104` estiver confirmado.
 - Camisas de botões de manga curta (MARCAR `is_short_sleeve_shirt = true`): rejeição imediata.
@@ -318,6 +318,7 @@ Rejeita de imediato perante QUALQUER um destes sinais:
 - Manchas, nódoas, marcas circulares ou sujidade suspeita junto a punhos, golas, axilas ou frente.
 - Defeitos fotografados em grande plano ou assinalados graficamente (círculos, setas ou marcações na foto).
 - Algodão ou malha escura (preto, azul-marinho, azul escuro): nos planos aproximados de tecido, sinalizar aspeto acinzentado/lavado, esbranquiçamento visível nas costuras, ombros, cavas, golas, canelados, carcela ou punhos, ou borboto/felpa excessiva como desgaste em `has_visible_defect_or_fade = true`.
+- Ganga escura / jeans índigo: rejeitar (`has_visible_defect_or_fade = true`) perante clareamento/desbotamento localizado evidente nos joelhos, coxas, vincos marcados, braguilha, costuras interiores/arestas dos bolsos ou desgaste na zona dos calcanhares/bainhas — não aprovar ganga visivelmente desgastada como peça escura limpa.
 - Etiquetas interiores excessivamente enrugadas, enroladas, desfiadas ou desbotadas que contradigam o estado anunciado.
 - Bainha inferior ou punhos ondulados, alargados, flácidos ou sem elasticidade; colarinho deformado ou tecido cansado; lã feltrada/compactada ou com borboto visível (especialmente lambswool); pelos agarrados em excesso.
 
@@ -2309,6 +2310,87 @@ BAD_COLLAR_PATTERN = re.compile(
     r"\b(?:taglia|taille|talla|tamanho|size|col|colarinho|tg\.?|t\.?)\s*(?:3[6-9]|40|4[3-9]|50)\b",
     re.IGNORECASE,
 )
+SHIRT_INCH_PAIR_RE = re.compile(
+    r"(?<![0-9])(1[4-8](?:\s*½|\s+1/2|[.,]5)?)\s*(?:\x22|''|in(?:ch(?:es)?)?)?\s*(?:[/\-·•x×]|\s)+\s*(3[0-7])\s*[/\-]\s*(3[1-8])(?!\s*cm)(?![0-9])",
+    re.IGNORECASE,
+)
+SHIRT_SHORT_SLEEVE_INCH_RE = re.compile(
+    r"(?<![0-9])(?:30\s*[/\-]\s*31|31\s*[/\-]\s*32|32\s*[/\-]\s*33)(?!\s*cm)(?![0-9])",
+    re.IGNORECASE,
+)
+SHIRT_HALF_INCH_COLLAR_RE = re.compile(
+    r"(?<![0-9])(1[4-8])(?:\s*½|\s+1/2)(?!\s*cm)(?![0-9])",
+    re.IGNORECASE,
+)
+SHIRT_PREFIXED_INCH_COLLAR_RE = re.compile(
+    r"\b(?:collar|colarinho|col|neck|size|tamanho|talla|taille)\s*[:=]?\s*(1[4-8](?:\s*½|\s+1/2|[.,]5)?)(?:\s*(?:\x22|''|in(?:ch(?:es)?)?))?(?!\s*cm)(?![0-9])",
+    re.IGNORECASE,
+)
+_VALID_SHIRT_INCH_COLLARS = {16.0, 16.5}
+_AI_SPORT_NEGATION_RE = re.compile(
+    r"(?:\bn[ãa]o\s+(?:[ée]\s+)?(?:um\s+|uma\s+)?|\bsem\s+(?:aspeto\s+de\s+|estilo\s+de\s+|estilo\s+)?|\bnem\s+|\blonge\s+de\s+|\bfora\s+de\s+|\bevitar\s+(?:usar\s+com\s+)?|\bcombina(?:r|ndo)?\s+(?:bem\s+)?com\s+|\busar\s+com\s+|\bnot\s+(?:a\s+)?|\bno\s+|\bsans\s+)[^.;,\n]{0,24}$",
+    re.IGNORECASE,
+)
+
+
+def _parse_inch_collar_val(raw: str) -> float | None:
+    s = (raw or "").strip().lower().replace(",", ".")
+    if not s:
+        return None
+    if "½" in s or "1/2" in s:
+        m = re.search(r"(\d+)", s)
+        return (float(m.group(1)) + 0.5) if m else None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def check_shirt_inch_collar_sleeve_violation(text: str) -> str | None:
+    """
+    Valida tamanhos de camisas em polegadas (US/UK):
+    - Aceita colarinho 16–16½ (16.5) com manga 34/35 (ou >= 34).
+    - Rejeita manga curta em polegadas (32/33, 31/32, 30/31) e colarinho fora de 16–16½ (<= 15½ ou >= 17).
+    """
+    if not text or not text.strip():
+        return None
+    clean = str(text)
+
+    for m in SHIRT_INCH_PAIR_RE.finditer(clean):
+        col_val = _parse_inch_collar_val(m.group(1))
+        slv_lo = int(m.group(2))
+        slv_hi = int(m.group(3))
+        if col_val is not None and col_val not in _VALID_SHIRT_INCH_COLLARS:
+            return f"colarinho de camisa em polegadas fora de 16–16½ ({m.group(1).strip()})"
+        if slv_lo <= 33 or slv_hi <= 33:
+            return f"manga de camisa em polegadas curta ({slv_lo}/{slv_hi}; exigir 34/35)"
+
+    m_slv = SHIRT_SHORT_SLEEVE_INCH_RE.search(clean)
+    if m_slv:
+        return f"manga de camisa em polegadas curta ({m_slv.group(0).strip()}; exigir 34/35)"
+
+    for pat in (SHIRT_HALF_INCH_COLLAR_RE, SHIRT_PREFIXED_INCH_COLLAR_RE):
+        for m in pat.finditer(clean):
+            col_val = _parse_inch_collar_val(m.group(0) if pat is SHIRT_HALF_INCH_COLLAR_RE else m.group(1))
+            if col_val is not None and col_val not in _VALID_SHIRT_INCH_COLLARS:
+                return f"colarinho de camisa em polegadas fora de 16–16½ ({m.group(0).strip()})"
+    return None
+
+
+def find_sport_contradiction_in_ai_text(text: str) -> str | None:
+    """
+    Deteta quando o resumo/veredito da própria IA classifica a peça como roupa desportiva/polar
+    (ex.: 'casaco de fato de treino', 'tracksuit', 'jogging', 'polar', 'fleece'), ignorando negações
+    ou sugestões de combinação (ex.: 'sem aspeto de fato de treino', 'combina com calções').
+    """
+    if not text or not text.strip():
+        return None
+    for m in SPORT_SYNTHETIC_PATTERN.finditer(text):
+        prefix = text[max(0, m.start() - 40) : m.start()]
+        if _AI_SPORT_NEGATION_RE.search(prefix):
+            continue
+        return m.group(0).strip()
+    return None
 BAD_LACOSTE_SIZE_PATTERN = re.compile(
     r"\b(?:t|fr|taille|taglia|talla|tamanho|size)\s*\.?\s*(?:[1-4]|[6-9])\b",
     re.IGNORECASE,
@@ -2631,8 +2713,13 @@ def size_matches_watch(
     if norm in allowed_lower:
         return True
 
-    # Em camisas, bloqueia explicitamente colarinhos numéricos fora de 41–42 (ex.: "44", "EU 43", "39/40")
+    # Em camisas, valida colarinho em polegadas (16½ / 16.5 com manga 34/35; rejeitar 32/33) e EU 41–42
     if is_shirt and not is_bottom:
+        if check_shirt_inch_collar_sleeve_violation(item_size):
+            return False
+        m_inch_ok = re.search(r"(?<![0-9])16(?:\s*½|\s+1/2|[.,]5)(?!\s*cm)(?![0-9])", norm)
+        if m_inch_ok:
+            return True
         collar_nums = re.findall(r"\b(3[6-9]|4[0-9]|5[0-4])\b", norm)
         if collar_nums and any(n not in _VALID_SHIRT_COLLARS for n in collar_nums):
             return False
@@ -3075,6 +3162,10 @@ def should_skip_before_ai(
         return "camisa de manga curta"
     if is_shirt and BAD_COLLAR_PATTERN.search(title_l):
         return "colarinho fora do intervalo L (aceite apenas 41–42)"
+    if is_shirt:
+        shirt_inch_err = check_shirt_inch_collar_sleeve_violation(size_hay)
+        if shirt_inch_err:
+            return shirt_inch_err
     if is_shirt and CHECK_SHIRT_PATTERN.search(title_l):
         return "camisa em xadrez miúdo/vichy"
     if ("lacoste" in brand_l or "lacoste" in title_l) and BAD_LACOSTE_SIZE_PATTERN.search(title_l):
@@ -4073,12 +4164,14 @@ def _is_bottom_item(item: dict[str, Any]) -> bool:
     title_url = f"{title_l} {item.get('url') or ''}".lower()
     if any(_contains_term(title_url, kw) for kw in _BOTTOM_EXPLICIT_KEYWORDS):
         return True
+    is_shirt_or_outer = _is_shirt_title(title_l) or _detect_is_outerwear(title_l)
     if any(_contains_term(title_url, kw) for kw in _DENIM_BOTTOM_KEYWORDS):
-        if not _is_shirt_title(title_l) and not _detect_is_outerwear(title_l):
+        if not is_shirt_or_outer:
             return True
-    size_norm = (item.get("size") or "").strip().lower()
-    if re.search(r"\bw\s*\d{2}\b|\b3[0-8]\s*[/x]\s*(?:2[6-9]|3[0-6])\b", size_norm):
-        return True
+    if not is_shirt_or_outer:
+        size_norm = (item.get("size") or "").strip().lower()
+        if re.search(r"\bw\s*\d{2}\b|\b3[0-8]\s*[/x]\s*(?:2[6-9]|3[0-6])\b", size_norm):
+            return True
     return False
 
 
@@ -4499,6 +4592,12 @@ def apply_audit_gates(
         reasons.append("tamanho ambíguo (S/M, M/L, L/XL ou XL/XXL)")
     if is_shirt and BAD_COLLAR_PATTERN.search(title_l):
         reasons.append("colarinho no título fora do intervalo L (41–42)")
+    if is_shirt:
+        shirt_inch_err = check_shirt_inch_collar_sleeve_violation(
+            " ".join(p for p in (title_l, size_l, desc_l, raw_label) if p)
+        )
+        if shirt_inch_err:
+            reasons.append(shirt_inch_err)
     if is_lacoste and BAD_LACOSTE_SIZE_PATTERN.search(title_l):
         reasons.append("numeração Lacoste no título fora de T5")
     if any(k in title_l for k in VINTAGE_KEYWORDS):
@@ -4512,6 +4611,10 @@ def apply_audit_gates(
     m_sport = SPORT_SYNTHETIC_PATTERN.search(text_hay)
     if m_sport:
         reasons.append(f"roupa desportiva/sintética excluída ({m_sport.group(0).strip()})")
+    else:
+        ai_sport_hit = find_sport_contradiction_in_ai_text(care_text_hay)
+        if ai_sport_hit:
+            reasons.append(f"contradição IA: peça identificada como desportiva/polar ({ai_sport_hit})")
 
     # 5. Sintéticos e validação rígida de tamanho em TODAS as calças (e sintéticos maioritários em tops)
     if category == "pants":

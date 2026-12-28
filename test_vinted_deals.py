@@ -1983,5 +1983,120 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
             )
         )
 
+    def test_shirt_inch_collar_16_5_sleeve_34_35_vs_32_33_and_bad_collars(self):
+        watch_rl = {
+            "id": "rl",
+            "name": "Ralph Lauren — Geral (Homem · L)",
+            "max_landed_price": 24.0,
+            "market_ref_price": 55.0,
+            "allowed_sizes": ["L"],
+            "min_condition": "Muito bom",
+        }
+        # 1. Camisa 16½ com manga 34/35 -> aceite no pré-filtro e em size_matches_watch
+        ok_34_35, reason_ok = vd.passes_deterministic_filters(
+            watch_rl,
+            {
+                "vinted_id": "8801",
+                "title": "Camisa Oxford Ralph Lauren 16½ 34/35 azul",
+                "description": "Tamanho 16.5 - 34/35, algodão.",
+                "brand": "Ralph Lauren",
+                "size": "16½ 34/35",
+                "condition": "Muito bom",
+                "price": 15.0,
+                "url": "https://www.vinted.pt/items/8801",
+            },
+        )
+        self.assertTrue(ok_34_35, reason_ok)
+
+        # 2. Camisa 16½ com manga 32/33 ou colarinho fora de 16–16½ -> bloqueada a 0 €
+        for bad_title, bad_size, bad_desc in (
+            ("Camisa Oxford Ralph Lauren 16½ 32/33 azul", "L", ""),
+            ("Camisa Gant azul", "16.5 32/33", ""),
+            ("Camisa Ralph Lauren L", "L", "Etiqueta 16 1/2 - 32/33"),
+            ("Camisa Ralph Lauren 15½ 34/35", "L", ""),
+            ("Camisa Ralph Lauren 17½ 34/35", "L", ""),
+        ):
+            skip = vd.should_skip_before_ai(
+                title=bad_title,
+                brand="Ralph Lauren",
+                size=bad_size,
+                description=bad_desc,
+                photo_count=6,
+                door_price=19.95,
+            )
+            self.assertIsNotNone(skip, f"Devia rejeitar {(bad_title, bad_size, bad_desc)}")
+
+        # 3. Etiqueta 16½ 32/33 detetada apenas pela IA em label_size_raw -> rejeitada em apply_audit_gates
+        res_gate_32_33 = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=8,
+                label_size_raw="16½ 32/33",
+            ),
+            door_price=19.95,
+            brand="Ralph Lauren",
+            title="Camisa Ralph Lauren azul L",
+            photo_count=6,
+        )
+        self.assertFalse(res_gate_32_33["approved"])
+        self.assertTrue(any("32/33" in r for r in res_gate_32_33["audit_gate_reasons"]))
+
+    def test_ai_sport_anti_contradiction_in_verdict_and_dark_denim_fade_prompt_clauses(self):
+        # 1. Caso real Lacoste: título genérico "Haut Lacoste", mas a IA escreve "casaco de fato de treino" no verdict
+        res_tracksuit = vd._format_audit(
+            _valid_audit(
+                category="top",
+                score=7,
+                verdict="Sobretudo/casaco de fato de treino Lacoste em algodão 100% confirmado na etiqueta interior, tamanho FR5/US L.",
+                fit_note="Pedir medidas axila a axila e comprimento nas costas.",
+            ),
+            source="gemini-4-hydrogen",
+            used_vision=True,
+            photos_analyzed=5,
+            door_price=22.05,
+            brand="Lacoste",
+            title="Haut Lacoste",
+            photo_count=5,
+        )
+        self.assertFalse(res_tracksuit["approved"])
+        self.assertLessEqual(res_tracksuit["score"], 5)
+        self.assertTrue(any("desportiva/polar" in r for r in res_tracksuit["audit_gate_reasons"]))
+
+        # 2. Negação ou styling_note não podem provocar falsos bloqueios
+        res_clean_neg = vd._format_audit(
+            _valid_audit(
+                category="top",
+                score=8,
+                verdict="Sweatshirt Lacoste em 100% algodão, corte limpo sem aspeto de fato de treino.",
+                fit_note="Medidas confirmadas (56x73 cm).",
+                styling_note="Combina com chinos bege ou calções de algodão no verão.",
+            ),
+            source="gemini-4-hydrogen",
+            used_vision=True,
+            photos_analyzed=5,
+            door_price=19.95,
+            brand="Lacoste",
+            title="Sweatshirt Lacoste T5",
+            photo_count=5,
+        )
+        self.assertTrue(res_clean_neg["approved"])
+        self.assertEqual(res_clean_neg["score"], 8)
+
+        # 3. Verifica cláusulas de ganga escura e camisa 16½ nos prompts (monolítico + modular Fase 1/2)
+        for p_txt in (
+            vd.AUDITOR_SYSTEM_PROMPT,
+            vd.build_vinted_system_prompt(brand="Ralph Lauren", category="top", stage=1),
+            vd.build_vinted_system_prompt(brand="Uniqlo", category="pants", stage=2),
+        ):
+            self.assertIn("ganga escura", p_txt.lower())
+            self.assertIn("joelhos", p_txt.lower())
+        for p_top in (
+            vd.AUDITOR_SYSTEM_PROMPT,
+            vd.build_vinted_system_prompt(brand="Ralph Lauren", category="top", stage=1),
+        ):
+            self.assertIn("16½", p_top)
+            self.assertIn("34/35", p_top)
+            self.assertIn("32/33", p_top)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
