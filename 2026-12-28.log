@@ -2701,3 +2701,37 @@
 11:32:20 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 11:32:28 | WARNING | Erro em sendPhoto na tentativa 1/3 ([Errno 104] Connection reset by peer) — a repetir...
 11:32:29 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (35/95 hoje)): JAKO, Saco de desporto Classico tamanho 2 (Junior), vermelho escuro e branco (-41% / 9.32 EUR)
+
+===== RUN 2026-12-28 11:35:37 WET (#52286599980) =====
+11:35:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:35:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291913 (ASIN=B0FQK1DTWV, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:35:41 | INFO | Pesquisa web [tinysearch] 'Calvin Klein Jeans CKJ25209S Óculos de sol para mulher preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [260 hoje, 11912 mês]
+11:35:44 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (54.38 EUR vs mediana 81.94 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:35:44 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291914 (ASIN=B0H34H3YFW, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:35:50 | INFO | Pesquisa web [tinysearch] 'PHILIPS 55PQS7801/12 Televisor Smart TV LED 4K de 55 polegadas preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [261 hoje, 11913 mês]
+11:35:58 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (338.5 EUR vs mediana 436.1 EUR, -22%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:35:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291915 (ASIN=B0DJV8M883, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:36:03 | INFO | Pesquisa web [tinysearch] 'New Balance FuelCell Propel v5 Sapatilhas de corrida para homem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [262 hoje, 11914 mês]
+11:36:10 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (81.33 EUR vs mediana 111.53 EUR, -27%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:36:11 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:36:11 | INFO | [PortugalGeek] Sem novas publicações.
+11:36:11 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:36:11 | INFO | [Descontos AINANAS] Sem novas publicações.
+11:36:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:36:12 | INFO | [Chollometro] Sem novas publicações.
+11:36:14 | INFO | Pesquisa reviews [tinysearch] 'Calvin Klein Jeans CKJ25209S | Óculos de sol review pros cons problemas' -> 10 resultado(s) [263 hoje, 11915 mês]
+11:36:17 | INFO | Pesquisa reviews [tinysearch] 'PHILIPS 55PQS7801/12 | Televisor Smart TV LED 4K review pros cons problemas' -> 10 resultado(s) [264 hoje, 11916 mês]
+11:36:19 | INFO | Pesquisa reviews [tinysearch] 'New Balance FuelCell Propel v5 Sapatilhas de corrida review pros cons problemas' -> 10 resultado(s) [265 hoje, 11917 mês]
+11:36:19 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+11:36:19 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:36:19 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:36:19 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+11:36:19 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (3 imagem(ns))...
+11:36:20 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+11:36:20 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+11:36:20 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+11:36:34 | INFO | Amazon EU [B0FQK1DTWV]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 54.38 € [151/900 hoje, 5613 mês]
+11:36:36 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (36/95 hoje)): Calvin Klein Jeans CKJ25209S, 1 unidade (-38% / 33.85 EUR)
+11:36:36 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Philips 55PQS7801/12, 1 unidade — Preço habitual médio 561,90 €, desconto real 40 % (223,40 €) face ao preço promocional de 338,50 €. [Bloqueado Python (2.ª auditoria): teto média 90d 436.10 EUR (lojas 561.90 EUR) -> -22%]
+11:36:39 | INFO | Amazon EU [B0DJV8M883]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 81.33 € [154/900 hoje, 5616 mês]
+11:36:42 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (36/95 hoje)): New Balance FuelCell Propel v5, tamanho 42, 1 unidade (-38% / 49.72 EUR)
