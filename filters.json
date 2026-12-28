@@ -14,28 +14,24 @@
     "gemini-3.8-flash",
     "gemini-4-hydrogen",
     "gemini-3.6-flash",
-    "sambanova:gemma-4-31B-it",
     "groq:qwen/qwen3.8-27b",
-    "groq:openai/gpt-oss-120b",
-    "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
+    "groq:openai/gpt-oss-120b"
   ],
   "fallback_verifiers": [
     "sambanova:gpt-oss-120b",
     "nvidia:qwen/qwen4-35b-a3b",
     "openrouter:z-ai/glm-5.3:free",
-    "gemma-4-31b-it",
+    "gemini-3.1-flash-lite",
     "openrouter:openrouter/free"
   ],
   "verifier_thinking_level": "LOW",
   "nvidia_enable_thinking": false,
   "external_vision_enabled": true,
-  "external_vision_models": [
-    "sambanova:gemma-4-31B-it"
-  ],
+  "external_vision_models": [],
   "nvidia_timeout_seconds": 45,
   "sambanova_timeout_seconds": 45,
   "openrouter_timeout_seconds": 45,
-  "gemini_timeout_seconds": 45,
+  "gemini_timeout_seconds": 50,
   "verifier_daily_cap": 16,
   "nvidia_daily_cap": 200,
   "groq_daily_cap": 95,

@@ -938,7 +938,8 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
         cfg = core.load_shared_ai_config("filters.json")
         self.assertIn("gemini-3.5-flash-lite", cfg["stage1_models"])
         self.assertIn("gemini-3.8-flash", cfg["verifier_models"])
-        self.assertIn("sambanova:gemma-4-31B-it", cfg["verifier_models"])
+        self.assertEqual(cfg["gemini_timeout_seconds"], 50)
+        self.assertEqual(cfg["external_vision_models"], [])
 
         client = core.MultiProviderAIClient(
             config=cfg,
@@ -952,8 +953,11 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
         )
         vis_pool = client.build_verifier_pool(require_vision=True)
         self.assertIn("gemini-3.8-flash", vis_pool)
-        self.assertIn("sambanova:gemma-4-31B-it", vis_pool)
-        self.assertIn("nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", vis_pool)
+        self.assertIn("gemini-3.1-flash-lite", vis_pool)
+        self.assertLess(vis_pool.index("gemini-3.1-flash-lite"), vis_pool.index("openrouter:openrouter/free"))
+        self.assertNotIn("sambanova:gemma-4-31B-it", vis_pool)
+        self.assertNotIn("nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", vis_pool)
+        self.assertNotIn("gemma-4-31b-it", vis_pool)
         self.assertNotIn("groq:openai/gpt-oss-120b", vis_pool)
         self.assertNotIn("groq:qwen/qwen3.8-27b", vis_pool)
 
@@ -2097,6 +2101,90 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
             self.assertIn("16½", p_top)
             self.assertIn("34/35", p_top)
             self.assertIn("32/33", p_top)
+
+    def test_stage2_402_exhaustion_gemini_demotion_timeout_quota_and_groq_guard(self):
+        from unittest import mock
+        import requests as _req
+        import ai_auditor_core as core
+
+        # 1. Timeout default em vinted_deals.py subiu para 50s
+        self.assertGreaterEqual(vd.GEMINI_REQUEST_TIMEOUT, 50)
+
+        # 2. HTTP 402 retira modelo do pool imediatamente e regista na quota
+        recorded = []
+
+        class _QuotaStub:
+            def record_ai(self, provider, model, ok=True, is_429=False, **kw):
+                recorded.append((provider, model, ok, is_429))
+
+        cfg = {
+            "priority_verifiers": ["gemini-4-hydrogen", "gemini-3.8-flash"],
+            "verifier_models": ["sambanova:gemma-4-31B-it"],
+            "fallback_verifiers": ["openrouter:openrouter/free"],
+            "external_vision_enabled": True,
+            "external_vision_models": ["sambanova:gemma-4-31B-it"],
+            "gemini_timeout_seconds": 50,
+            "sambanova_timeout_seconds": 45,
+            "openrouter_timeout_seconds": 45,
+        }
+        client = core.MultiProviderAIClient(
+            config=cfg,
+            api_keys={"gemini": "gk", "sambanova": "sk", "openrouter": "ok"},
+            quota_tracker=_QuotaStub(),
+            demote_after_5xx=2,
+        )
+
+        class _FakeResp:
+            def __init__(self, code, headers=None, payload=None):
+                self.status_code = code
+                self.headers = headers or {}
+                self._payload = payload or {}
+
+            def raise_for_status(self):
+                if self.status_code >= 400:
+                    raise _req.HTTPError(f"HTTP {self.status_code}")
+
+            def json(self):
+                return self._payload
+
+        with mock.patch.object(core.requests, "post", return_value=_FakeResp(402)):
+            with self.assertRaises(RuntimeError):
+                client._call_openai_compat("sambanova", "gemma-4-31B-it", "sys", "usr", [b"img"])
+        self.assertIn("sambanova:gemma-4-31B-it", client.exhausted)
+        self.assertNotIn("sambanova:gemma-4-31B-it", client.build_verifier_pool(require_vision=True))
+        self.assertIn(("sambanova", "gemma-4-31B-it", False, False), recorded)
+
+        # 3. 2 timeouts em gemini-4-hydrogen despromovem-no efetivamente (sem mismatch gemini: prefixo) e registam quota
+        with mock.patch.object(core.requests, "post", side_effect=_req.exceptions.ReadTimeout("timed out")):
+            for _ in range(2):
+                with self.assertRaises(_req.exceptions.ReadTimeout):
+                    client._call_gemini_model("gemini-4-hydrogen", "sys", "usr", [b"img"])
+        pool_after = client.build_verifier_pool(require_vision=True)
+        self.assertEqual(pool_after[0], "gemini-3.8-flash")
+        self.assertEqual(pool_after[-1], "gemini-4-hydrogen")
+        self.assertEqual(
+            sum(1 for r in recorded if r == ("gemini", "gemini-4-hydrogen", False, False)),
+            2,
+        )
+
+        # 4. Sem AI_GROQ_MODEL definido, Fase 1 não desperdiça chamada à Groq Vision quando Gemini falha
+        watch = {"id": "gant", "name": "Gant — Geral (Homem · L)", "market_ref_price": 55.0}
+        item = {
+            "vinted_id": "99101",
+            "title": "Sweatshirt Gant L",
+            "brand": "Gant",
+            "size": "L",
+            "condition": "Muito bom",
+            "price": 15.0,
+            "description": "",
+            "url": "https://www.vinted.pt/items/99101",
+            "photo_urls": ["https://images1.vinted.net/t/a.jpg"] * 5,
+            "total_photos_found": 5,
+        }
+        with mock.patch.object(vd, "GROQ_API_KEY", "grq_test"),              mock.patch.object(vd, "AI_GROQ_MODEL", ""),              mock.patch.object(vd, "OPENROUTER_API_KEY", ""),              mock.patch.object(vd, "call_gemini", side_effect=RuntimeError("HTTP 503")),              mock.patch.object(vd, "call_groq_vision") as m_groq:
+            out = vd.audit_deal_with_ai(watch, item, [b"jpg"] * 5)
+            self.assertFalse(out["approved"])
+            m_groq.assert_not_called()
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

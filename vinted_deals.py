@@ -124,7 +124,7 @@ ENRICH_ITEM_DETAILS = (os.getenv("ENRICH_ITEM_DETAILS") or "true").lower() == "t
 ENRICH_ITEM_VIA_PROXY = (os.getenv("ENRICH_ITEM_VIA_PROXY") or "false").lower() == "true"
 AI_PACE_SECONDS = float(os.getenv("AI_PACE_SECONDS") or "2.5")
 GEMINI_DEMOTE_AFTER_5XX = max(1, int(os.getenv("GEMINI_DEMOTE_AFTER_5XX") or "2"))
-GEMINI_REQUEST_TIMEOUT = max(10, int(os.getenv("GEMINI_REQUEST_TIMEOUT") or "35"))
+GEMINI_REQUEST_TIMEOUT = max(10, int(os.getenv("GEMINI_REQUEST_TIMEOUT") or "50"))
 GEMINI_POOL_SIZE = max(1, int(os.getenv("GEMINI_POOL_SIZE") or "6"))
 GEMINI_BLOCKED_MODELS = frozenset({"gemini-2.5-flash-lite"})
 RE_ALERT_PRICE_DROP_RATIO = 0.15
@@ -404,6 +404,7 @@ _GEMINI_TRANSIENT_FAILS: dict[str, int] = {}
 _DEGRADED_GEMINI_MODELS: set[str] = set()
 _GROQ_MODELS_CACHE: list[str] | None = None
 _GROQ_VISION_WARNED = False
+_GROQ_VISION_UNAVAILABLE = False
 
 _SENSITIVE_QUERY_RE = re.compile(
     r"([?&](?:key|apikey|api_key|x-api-key|token|access_token)=)[^&\s\x27\x22\)\]]+",
@@ -4005,10 +4006,12 @@ def call_groq_vision(user_prompt: str, photos_bytes: list[bytes], system_prompt:
     if not photos_bytes:
         raise RuntimeError("Sem fotografia para auditoria visual na Groq.")
 
-    global _GROQ_VISION_WARNED
+    global _GROQ_VISION_WARNED, _GROQ_VISION_UNAVAILABLE
     if AI_GROQ_MODEL:
         model = AI_GROQ_MODEL
     else:
+        if _GROQ_VISION_UNAVAILABLE:
+            raise RuntimeError("Sem modelo de visão ativo na Groq.")
         ids = get_groq_models()
         v_models = [
             i for i in ids
@@ -4022,6 +4025,7 @@ def call_groq_vision(user_prompt: str, photos_bytes: list[bytes], system_prompt:
             )
         ]
         if not v_models:
+            _GROQ_VISION_UNAVAILABLE = True
             if not _GROQ_VISION_WARNED:
                 _GROQ_VISION_WARNED = True
                 log.warning(
@@ -5199,7 +5203,7 @@ def audit_deal_with_ai(
             except Exception as exc:
                 log.warning("IA 'gemini' falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
 
-        if GROQ_API_KEY:
+        if GROQ_API_KEY and AI_GROQ_MODEL and not _GROQ_VISION_UNAVAILABLE:
             try:
                 raw, used_vis, n_sent = call_groq_vision(user_prompt, photos_bytes, system_prompt=stage1_sys_prompt)
                 parsed = extract_json_payload(raw)

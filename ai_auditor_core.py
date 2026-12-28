@@ -109,10 +109,12 @@ def load_shared_ai_config(filters_path: str | Path = "filters.json") -> dict[str
         except Exception as exc:
             log.warning("Falha ao ler %s (%s); a usar defaults.", p, exc)
 
-    def _str_list(key: str, default: list[str]) -> list[str]:
+    def _str_list(key: str, default: list[str], allow_empty: bool = False) -> list[str]:
         val = raw.get(key)
-        if isinstance(val, list) and val:
-            return [str(x).strip() for x in val if str(x).strip()]
+        if isinstance(val, list):
+            cleaned = [str(x).strip() for x in val if str(x).strip()]
+            if cleaned or allow_empty:
+                return cleaned
         return list(default)
 
     return {
@@ -121,7 +123,7 @@ def load_shared_ai_config(filters_path: str | Path = "filters.json") -> dict[str
         "verifier_models": _str_list("verifier_models", DEFAULT_VERIFIER_MODELS),
         "fallback_verifiers": _str_list("fallback_verifiers", DEFAULT_FALLBACK_VERIFIERS),
         "external_vision_enabled": bool(raw.get("external_vision_enabled", True)),
-        "external_vision_models": _str_list("external_vision_models", DEFAULT_EXTERNAL_VISION_MODELS),
+        "external_vision_models": _str_list("external_vision_models", DEFAULT_EXTERNAL_VISION_MODELS, allow_empty=True),
         "verifier_thinking_level": str(raw.get("verifier_thinking_level") or "LOW").strip().upper(),
         "nvidia_enable_thinking": bool(raw.get("nvidia_enable_thinking", False)),
         "gemini_timeout_seconds": int(raw.get("gemini_timeout_seconds") or 45),
@@ -279,6 +281,32 @@ class MultiProviderAIClient:
     def has_key(self, provider: str) -> bool:
         return bool(self.api_keys.get(provider))
 
+    @staticmethod
+    def _spec_aliases(spec: str) -> tuple[str, ...]:
+        s = (spec or "").strip()
+        if not s:
+            return ()
+        prov, model = parse_model_spec(s)
+        full = f"{prov}:{model}"
+        if prov == "gemini":
+            return (model, full) if model != full else (full,)
+        return (full,)
+
+    def _is_exhausted(self, spec: str) -> bool:
+        return any(a in self.exhausted for a in self._spec_aliases(spec))
+
+    def _is_degraded(self, spec: str) -> bool:
+        return any(a in self.degraded for a in self._spec_aliases(spec))
+
+    def _mark_exhausted(self, spec: str) -> None:
+        for a in self._spec_aliases(spec):
+            self.exhausted.add(a)
+
+    def _clear_transient(self, spec: str) -> None:
+        for a in self._spec_aliases(spec):
+            self.transient_fails.pop(a, None)
+            self.degraded.discard(a)
+
     def build_verifier_pool(self, require_vision: bool = True) -> list[str]:
         """Constrói a fila ordenada de verificadores (priority -> verifier -> fallback), filtrada por chave e visão."""
         ordered: list[str] = []
@@ -292,7 +320,7 @@ class MultiProviderAIClient:
         seen: set[str] = set()
         for spec in raw_pool:
             s = spec.strip()
-            if not s or s in seen or s in self.exhausted:
+            if not s or s in seen or self._is_exhausted(s):
                 continue
             prov, model = parse_model_spec(s)
             if not self.has_key(prov):
@@ -307,16 +335,21 @@ class MultiProviderAIClient:
             seen.add(s)
             ordered.append(s)
 
-        healthy = [m for m in ordered if m not in self.degraded]
-        degraded = [m for m in ordered if m in self.degraded]
+        healthy = [m for m in ordered if not self._is_degraded(m)]
+        degraded = [m for m in ordered if self._is_degraded(m)]
         return healthy + degraded
 
     def _record_transient(self, spec: str, reason: str) -> None:
-        cnt = self.transient_fails.get(spec, 0) + 1
-        self.transient_fails[spec] = cnt
-        if cnt >= self.demote_after_5xx and spec not in self.degraded:
-            self.degraded.add(spec)
-            log.warning("Modelo %s despromovido nesta execução (%d falhas %s).", spec, cnt, reason)
+        aliases = self._spec_aliases(spec)
+        if not aliases:
+            return
+        canon = aliases[-1]
+        cnt = self.transient_fails.get(canon, 0) + 1
+        self.transient_fails[canon] = cnt
+        if cnt >= self.demote_after_5xx and not self._is_degraded(spec):
+            for a in aliases:
+                self.degraded.add(a)
+            log.warning("Modelo %s despromovido nesta execução (%d falhas %s).", canon, cnt, reason)
 
     def _call_gemini_model(
         self,
@@ -369,20 +402,25 @@ class MultiProviderAIClient:
             else:
                 payload["systemInstruction"] = {"parts": [{"text": system_prompt}]}
 
-            resp = requests.post(
-                url,
-                headers={
-                    "x-goog-api-key": self.api_keys["gemini"],
-                    "Content-Type": "application/json",
-                },
-                json=payload,
-                timeout=timeout,
-            )
+            try:
+                resp = requests.post(
+                    url,
+                    headers={
+                        "x-goog-api-key": self.api_keys["gemini"],
+                        "Content-Type": "application/json",
+                    },
+                    json=payload,
+                    timeout=timeout,
+                )
+            except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
+                if self.quota:
+                    self.quota.record_ai("gemini", model, ok=False, is_429=False)
+                self._record_transient(f"gemini:{model}", "rede/timeout")
+                raise
             if resp.status_code == 400 and "thinkingConfig" in attempt_cfg:
                 continue
-            if resp.status_code in (429, 404):
-                self.exhausted.add(model)
-                self.exhausted.add(f"gemini:{model}")
+            if resp.status_code in (401, 402, 403, 404, 429):
+                self._mark_exhausted(f"gemini:{model}")
                 if self.quota:
                     self.quota.record_ai("gemini", model, ok=False, is_429=(resp.status_code == 429))
                 raise RuntimeError(f"HTTP {resp.status_code}")
@@ -396,6 +434,7 @@ class MultiProviderAIClient:
             tokens = int((body.get("usageMetadata") or {}).get("totalTokenCount") or 0)
             if self.quota:
                 self.quota.record_ai("gemini", model, ok=True, tokens=tokens)
+            self._clear_transient(f"gemini:{model}")
             text = "".join(p.get("text", "") for p in body["candidates"][0]["content"]["parts"])
             return text, len(selected)
 
@@ -443,25 +482,31 @@ class MultiProviderAIClient:
         if provider == "nvidia" and not self.config.get("nvidia_enable_thinking", False):
             req_body["chat_template_kwargs"] = {"enable_thinking": False}
 
-        resp = requests.post(
-            url,
-            headers={
-                "Authorization": f"Bearer {self.api_keys[provider]}",
-                "Content-Type": "application/json",
-            },
-            json=req_body,
-            timeout=timeout,
-        )
+        try:
+            resp = requests.post(
+                url,
+                headers={
+                    "Authorization": f"Bearer {self.api_keys[provider]}",
+                    "Content-Type": "application/json",
+                },
+                json=req_body,
+                timeout=timeout,
+            )
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
+            if self.quota:
+                self.quota.record_ai(provider, model, ok=False, is_429=False)
+            self._record_transient(f"{provider}:{model}", "rede/timeout")
+            raise
         rpd_rem = _parse_int_header(resp.headers, "x-ratelimit-remaining-requests")
         rpd_lim = _parse_int_header(resp.headers, "x-ratelimit-limit-requests")
 
         if resp.status_code == 429:
-            self.exhausted.add(f"{provider}:{model}")
+            self._mark_exhausted(f"{provider}:{model}")
             if self.quota:
                 self.quota.record_ai(provider, model, ok=False, is_429=True, rpd_remaining=rpd_rem, rpd_limit=rpd_lim)
             raise RuntimeError("HTTP 429")
-        if resp.status_code in (401, 403, 404):
-            self.exhausted.add(f"{provider}:{model}")
+        if resp.status_code in (401, 402, 403, 404):
+            self._mark_exhausted(f"{provider}:{model}")
             if self.quota:
                 self.quota.record_ai(provider, model, ok=False, is_429=False, rpd_remaining=rpd_rem, rpd_limit=rpd_lim)
             raise RuntimeError(f"HTTP {resp.status_code}")
@@ -475,6 +520,7 @@ class MultiProviderAIClient:
         tokens = int((data.get("usage") or {}).get("total_tokens") or 0)
         if self.quota:
             self.quota.record_ai(provider, model, ok=True, tokens=tokens, rpd_remaining=rpd_rem, rpd_limit=rpd_lim)
+        self._clear_transient(f"{provider}:{model}")
         return str(data["choices"][0]["message"]["content"]), len(selected)
 
     def invoke_json_pool(
@@ -492,7 +538,7 @@ class MultiProviderAIClient:
         imgs = photos_bytes or []
         last_exc: Exception | None = None
         for spec in model_specs:
-            if spec in self.exhausted:
+            if self._is_exhausted(spec):
                 continue
             prov, model = parse_model_spec(spec)
             if not self.has_key(prov):
