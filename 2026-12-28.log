@@ -5510,3 +5510,52 @@
 19:02:39 | WARNING | API Gemini indisponível (503 em 0.8s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 19:02:47 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.6s) na Etapa 1 — failover imediato no pool.
 19:02:47 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-28 19:05:41 WET (#52364722834) =====
+19:05:41 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:05:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292087 (ASIN=B0HJBTZ3BF, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:05:43 | INFO | Pesquisa web [tinysearch] 'BOUFEIDA Conjunto de 6 porta-velas de vidro verdes 6 7 preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [630 hoje, 12282 mês]
+19:05:44 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.07 EUR vs mediana 12.0 EUR, -58%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:05:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292088 (ASIN=B00HH7HQE2, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:05:53 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [393/900 hoje, 5855 mês]
+19:05:53 | INFO | Pesquisa web [tinysearch] 'Burg-Wächter 460 Yacht Cadeado de chave em aço inoxidável 20 preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [631 hoje, 12283 mês]
+19:05:53 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:05:53 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:05:57 | INFO | Pesquisa web [ddgs] 'Burg-Wächter 460 Yacht Cadeado de chave em aço inoxidável 20 preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [59 hoje, 1838 mês]
+19:05:59 | INFO | Pesquisa web [ddgs] 'Burg-Wächter 460 Yacht Cadeado de preço' -> 5 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [60 hoje, 1839 mês]
+19:05:59 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+19:06:06 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Burg-Wächter 460 Yacht, cadeado de 20 mm — O preço de 7,48€ não constitui um mínimo histórico nem atinge a percentagem de desconto necessária para ser considerado imperdível, estando alinhado com o valor de mercado habitual. [Bloqueado Python: mediana real 7.45 EUR -> -0%]
+19:06:07 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292089 (ASIN=B0BQ7L4625, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:06:18 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [394/900 hoje, 5856 mês]
+19:06:18 | INFO | Pesquisa web [tinysearch] 'Nerthus Conjunto de suporte para presunto com faca chaira e preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [632 hoje, 12284 mês]
+19:06:25 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [395/900 hoje, 5857 mês]
+19:06:25 | INFO | Pesquisa web [ddgs] 'Nerthus Conjunto de suporte para presunto com faca chaira e preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [61 hoje, 1840 mês]
+19:06:32 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (65.77 EUR vs mediana 106.23 EUR, -38%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:06:32 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292090 (ASIN=B0D8B1DQPC, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:06:46 | INFO | Pesquisa web [tinysearch] 'COOLIFE Mochila de cabine com compartimento para portátil 40 x preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [633 hoje, 12285 mês]
+19:06:53 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (16.54 EUR vs mediana 25.4 EUR, -35%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:06:55 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292091 (ASIN=B0FV4R9WDQ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:06:58 | INFO | Pesquisa web [tinysearch] 'PUMA Buzz Mochila casual de 28 L preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [634 hoje, 12286 mês]
+19:07:48 | WARNING | Modelo gemini-3.1-flash-lite indisponível (504 após 45.0s) na Etapa 1 — failover imediato no pool.
+19:07:50 | WARNING | API Gemini indisponível (503 em 1.5s) em gemma-4-31b-it. Nova tentativa em 8s...
+19:07:58 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 0.7s) na Etapa 1 — failover imediato no pool.
+19:07:59 | WARNING | API Gemini indisponível (503 em 0.8s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+19:08:08 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.8s) na Etapa 1 — failover imediato no pool.
+19:08:08 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+19:08:10 | INFO | Pesquisa reviews [tinysearch] 'BOUFEIDA Conjunto de 6 porta-velas de vidro verdes, review pros cons problemas' -> 10 resultado(s) [635 hoje, 12287 mês]
+19:08:14 | INFO | Pesquisa reviews [tinysearch] 'Nerthus Conjunto de suporte para presunto com faca review pros cons problemas' -> 10 resultado(s) [636 hoje, 12288 mês]
+19:08:15 | INFO | Pesquisa reviews [tinysearch] 'COOLIFE Mochila de cabine review pros cons problemas' -> 9 resultado(s) [637 hoje, 12289 mês]
+19:08:15 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:08:15 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:08:15 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:08:15 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:08:15 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (3 imagem(ns))...
+19:08:16 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+19:08:16 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+19:08:16 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+19:08:16 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+19:08:37 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (2 lojas indep., -58%): BOUFEIDA Conjunto de 6 porta-velas de vidro verdes, 6,7 x 5,5 cm
+19:08:38 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (65/200 hoje)): BOUFEIDA Conjunto de 6 porta-velas de vidro verdes, 6,7 x 5,5 cm (-58% / 6.93 EUR)
+19:08:45 | INFO | Amazon EU [B0BQ7L4625]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 65.77 € [398/900 hoje, 5860 mês]
+19:08:46 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (65/200 hoje)): Nerthus Conjunto de suporte para presunto com faca, chaira e capa cor de vinho (-38% / 40.46 EUR)
+19:08:47 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (65/200 hoje)): COOLIFE Mochila de cabine com compartimento para portátil, 40 x 30 x 20 cm (-35% / 8.86 EUR)
