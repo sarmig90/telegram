@@ -5965,3 +5965,40 @@
 20:21:01 | INFO | [Descontos AINANAS] Sem novas publicações.
 20:21:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 20:21:01 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-28 20:25:37 WET (#52378666806) =====
+20:25:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:25:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292119 (ASIN=B0GF3G5CNY, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:25:41 | INFO | Pesquisa web [tinysearch] 'também noutros tamanhos preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 0/2 lojas indep. relevantes) [686 hoje, 12338 mês]
+20:25:42 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+20:25:42 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+20:25:51 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [424/900 hoje, 5886 mês]
+20:25:51 | INFO | Pesquisa web [ddgs] 'também noutros tamanhos preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [70 hoje, 1849 mês]
+20:25:51 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+20:25:54 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Tommy Hilfiger UM0UM03886, Pack de 3 boxers ajustados — Embora não existam retalhistas independentes na evidência para comparação direta, o preço de 18,70€ representa um desconto de 41% face à média de 90 dias, configurando um valor atrativo para a marca.
+20:25:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292120 (ASIN=B0FBGZHQZ2, modelo=gemini-3.1-flash-lite)...
+20:25:57 | INFO | Pesquisa web [tinysearch] 'Jack Jones Jjindiana Pack de 3 t-shirts de gola redonda preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [687 hoje, 12339 mês]
+20:26:09 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (13.07 EUR vs mediana 19.17 EUR, -32%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:26:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292121 (ASIN=B0FDD5KV9H, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:26:11 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger Varsity Crest Intlck Mdrn Sweatshirt com fecho de preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [688 hoje, 12340 mês]
+20:26:19 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (48.54 EUR vs mediana 76.22 EUR, -36%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:26:20 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:26:20 | INFO | [PortugalGeek] Sem novas publicações.
+20:26:20 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:26:20 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:26:21 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:26:21 | INFO | [Chollometro] Sem novas publicações.
+20:26:22 | INFO | Pesquisa reviews [tinysearch] 'Jack & Jones Jjindiana review pros cons problemas' -> 10 resultado(s) [689 hoje, 12341 mês]
+20:26:24 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger Varsity Crest Intlck Mdrn Sweatshirt (Mulher review pros cons problemas' -> 10 resultado(s) [690 hoje, 12342 mês]
+20:26:24 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:26:24 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:26:24 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:26:24 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:26:24 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (2 imagem(ns))...
+20:26:24 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+20:26:24 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+20:26:24 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+20:26:24 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+20:26:38 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Jack & Jones Jjindiana, Pack de 3 t-shirts de gola redonda para homem — Preço promocional de 13,07 EUR representa desconto de 32% sobre a média de 90 dias (19,17 EUR), abaixo do limiar de 35% exigido. Não existem >= 2 retalhistas independentes válidos na evidência para o mesmo pack, pelo que a confiança é baixa e não se classifica como imperdível.
+20:26:57 | INFO | Amazon EU [B0FDD5KV9H]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 48.54 € [427/900 hoje, 5889 mês]
+20:26:59 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (76/200 hoje)): Tommy Hilfiger Varsity Crest Intlck Mdrn Sweatshirt com fecho de correr para mulher (-36% / 27.68 EUR)
