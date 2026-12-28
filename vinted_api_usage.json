@@ -722,41 +722,41 @@
       "apify_cu_start": 0.0,
       "scripts": {
         "vinted_deals": {
-          "runs": 2,
-          "direct_ok": 18,
+          "runs": 3,
+          "direct_ok": 27,
           "direct_fail": 0,
-          "direct_items": 864,
+          "direct_items": 1296,
           "proxy_ok": 0,
           "proxy_fail": 0,
           "proxy_items": 0,
           "apify_calls": 0,
           "apify_items": 0,
-          "ai_calls": 28,
+          "ai_calls": 42,
           "ai_429": 0
         }
       },
       "providers": {
         "gemini": {
-          "calls": 26,
-          "ok": 22,
+          "calls": 38,
+          "ok": 29,
           "err_429": 0,
-          "err_other": 4,
-          "tokens": 229532,
+          "err_other": 9,
+          "tokens": 305172,
           "models": {
             "gemini-3.5-flash-lite": {
-              "calls": 21,
-              "ok": 21,
+              "calls": 26,
+              "ok": 24,
               "err_429": 0,
-              "tokens": 213786
+              "tokens": 248401
             },
             "gemini-helium": {
-              "calls": 1,
+              "calls": 2,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
             },
             "gemini-3.8-flash": {
-              "calls": 2,
+              "calls": 3,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
@@ -768,22 +768,28 @@
               "tokens": 15746
             },
             "gemma-4-31b-it": {
-              "calls": 1,
+              "calls": 2,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
+            },
+            "gemini-3.1-flash-lite": {
+              "calls": 4,
+              "ok": 4,
+              "err_429": 0,
+              "tokens": 41025
             }
           }
         },
         "nvidia": {
-          "calls": 1,
+          "calls": 2,
           "ok": 0,
           "err_429": 0,
-          "err_other": 1,
+          "err_other": 2,
           "tokens": 0,
           "models": {
             "nvidia/nemotron-3.5-super-vl-120b-a12b": {
-              "calls": 1,
+              "calls": 2,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
@@ -791,14 +797,14 @@
           }
         },
         "openrouter": {
-          "calls": 1,
+          "calls": 2,
           "ok": 0,
           "err_429": 0,
-          "err_other": 1,
+          "err_other": 2,
           "tokens": 0,
           "models": {
             "openrouter/free": {
-              "calls": 1,
+              "calls": 2,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
