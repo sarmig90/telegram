@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184267",
     "bilbiamtengarsada/290936",
     "descontosAinanas/184268",
     "descontosAinanas/184269",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185188",
     "descontosAinanas/185189",
     "descontosAinanas/185190",
-    "chollometro/91204"
+    "chollometro/91204",
+    "descontosAinanas/185191"
   ],
   "alerted_items": {
     "asin:B0HDLM434Q": {
@@ -3833,6 +3833,10 @@
     "asin:B0FWJDRQMZ": {
       "ts": 1798441337,
       "price": 15.63
+    },
+    "asin:B0DQY124KR": {
+      "ts": 1798441854,
+      "price": 10.17
     }
   },
   "evaluated_fingerprints": [
@@ -10747,6 +10751,24 @@
       "ts": 1798441337.0781753,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185190"
+    },
+    {
+      "tokens": [
+        "cortador",
+        "batatas",
+        "ibergrif",
+        "laminas",
+        "recipiente",
+        "700ml"
+      ],
+      "codes": [
+        "700ml"
+      ],
+      "strong_codes": [],
+      "price": 10.17,
+      "ts": 1798441854.9529853,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185191"
     }
   ],
   "pending_verify": {},
@@ -12563,7 +12585,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 70
+      "2026-12-28": 71
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23538,24 +23560,18 @@
         "p": 15.63,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DQY124KR": [
+      {
+        "ts": 1798441854,
+        "p": 10.17,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798418201,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291817",
-      "produto": "Exquisite Gaming Cable Guys Fall Guys (Suporte para comando/telemóvel)",
-      "promo": 14.18,
-      "market": 6.99,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o preço na Amazon seja inferior à média de mercado (21,39€), existem retalhistas em Portugal a vender o mesmo produto por valores significativamente mai…",
-      "url": "https://www.amazon.es/dp/B0C4G26NKF"
-    },
     {
       "ts": 1798418781,
       "channel": "Dezcontos.pt",
@@ -23737,6 +23753,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço habitual médio 9.18 €, promo 6.15 €, poupança 3.03 € (≈33 %).",
       "url": "https://www.amazon.es/dp/B09BVHY9VM"
+    },
+    {
+      "ts": 1798441854,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185191",
+      "produto": "Cortador de batatas Ibergrif 3 em 1 com recipiente de 700ml",
+      "promo": 10.17,
+      "market": 15.24,
+      "disc": 33,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "A marca Ibergrif é de posicionamento económico e não possui presença em retalhistas independentes para validação de preço de mercado, tornando a comparação imp…",
+      "url": "https://www.amazon.es/dp/B0DQY124KR"
     }
   ],
   "stage1_usage": {
@@ -24098,7 +24127,8 @@
       1798440367.760619,
       1798440952.7715526,
       1798441302.0044286,
-      1798441337.0781317
+      1798441337.0781317,
+      1798441854.9529216
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -24269,8 +24299,8 @@
         "super_published": 6
       },
       "2026-12-28": {
-        "seen": 9,
-        "evaluated": 7,
+        "seen": 10,
+        "evaluated": 8,
         "published": 2,
         "super_published": 1
       }
@@ -24710,7 +24740,7 @@
       "e2_rejected": 13,
       "e2_batches": 18,
       "rej_low_disc": 15,
-      "rej_no_sources": 7,
+      "rej_no_sources": 8,
       "rej_dup": 7,
       "rej_local": 2,
       "amz_eu_checked": 10,
