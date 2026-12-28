@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290988",
-    "bilbiamtengarsada/290989",
     "descontosAinanas/184317",
     "descontosAinanas/184318",
     "descontosAinanas/184319",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185233",
     "descontosAinanas/185234",
     "descontosAinanas/185235",
-    "descontosAinanas/185236"
+    "descontosAinanas/185236",
+    "descontosAinanas/185237",
+    "descontosAinanas/185238"
   ],
   "alerted_items": {
     "asin:B0F6X4MK28": {
@@ -2426,10 +2426,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0BYDWFYHV": {
-      "ts": 1798367779,
-      "price": 3.82
-    },
     "asin:B0F6X4MK28": {
       "ts": 1798445147,
       "price": 26.74
@@ -3876,6 +3872,10 @@
     "asin:B0CP3Y5JJW": {
       "ts": 1798453552,
       "price": 19.3
+    },
+    "asin:B085F2X49W": {
+      "ts": 1798454457,
+      "price": 29.1
     }
   },
   "evaluated_fingerprints": [
@@ -10569,6 +10569,24 @@
       "ts": 1798453552.1928067,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185231"
+    },
+    {
+      "tokens": [
+        "caixote",
+        "lixo",
+        "wenko",
+        "auron",
+        "tampa",
+        "oscilante",
+        "pratica",
+        "capacidade"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 29.1,
+      "ts": 1798454457.1003783,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185238"
     }
   ],
   "pending_verify": {},
@@ -12694,7 +12712,7 @@
       "2026-12-25": 45,
       "2026-12-26": 45,
       "2026-12-27": 45,
-      "2026-12-28": 26
+      "2026-12-28": 27
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -12715,7 +12733,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 193
+      "2026-12-28": 194
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23706,24 +23724,18 @@
         "p": 19.3,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B085F2X49W": [
+      {
+        "ts": 1798454457,
+        "p": 29.1,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798447950,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291877",
-      "produto": "LOW&EE Banda ajustável para epicondilite com almofada de compressão, 1 unidade",
-      "promo": 9.1,
-      "market": 15.24,
-      "disc": 40,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Sem fontes independentes de preço para o mesmo produto; apenas a média de 90 dias da própria Amazon (15,24 €) foi usada.",
-      "url": "https://www.amazon.es/dp/B0DT29Q6B9"
-    },
     {
       "ts": 1798447965,
       "channel": "Dezcontos.pt",
@@ -23905,6 +23917,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um preço promocional de 19,30€, mas não existem retalhistas independentes suficientes na evidência para confirmar o preço de mercado de form…",
       "url": "https://www.amazon.es/dp/B0CP3Y5JJW"
+    },
+    {
+      "ts": 1798454457,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185238",
+      "produto": "Caixote do lixo Wenko Auron com tampa oscilante 5,5 litros",
+      "promo": 29.1,
+      "market": 37.35,
+      "disc": 22,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 29,10€ fica abaixo dos valores praticados por retalhistas independentes para o mesmo modelo, representando um desconto real de cerca de…",
+      "url": "https://www.amazon.es/dp/B085F2X49W"
     }
   ],
   "stage1_usage": {
@@ -23971,7 +23996,8 @@
       1798452963.427946,
       1798453257.3522117,
       1798453342.0252345,
-      1798453552.1927626
+      1798453552.1927626,
+      1798454457.1003327
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23979,7 +24005,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798453339,
+      "ts": 1798454453,
       "reason": "erro 432"
     }
   },
@@ -24141,8 +24167,8 @@
         "super_published": 6
       },
       "2026-12-28": {
-        "seen": 55,
-        "evaluated": 24,
+        "seen": 57,
+        "evaluated": 25,
         "published": 8,
         "super_published": 4
       }
@@ -24583,10 +24609,10 @@
       "e2_rejected": 29,
       "e2_batches": 49,
       "e2_batches_vision": 13,
-      "rej_low_disc": 22,
+      "rej_low_disc": 23,
       "rej_no_sources": 28,
       "rej_low_qual": 2,
-      "rej_dup": 40,
+      "rej_dup": 41,
       "rej_local": 10,
       "amz_eu_checked": 16,
       "ss_private_sent": 1,
