@@ -2022,3 +2022,20 @@
 09:35:06 | WARNING | Groq com limite temporário 429 em openai/gpt-oss-120b — failover imediato. Detalhe API: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4506, Requested 3588. Please try again in 705ms. Need more tokens? Up…
 09:35:06 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 09:35:16 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): M&M's Drageias de Chocolate Minis 176g (Pack de 3 unidades) — Preço promocional de 7,84€ para 3 unidades (2,61€/un) representa desconto real de 43% face à média de 90 dias de 13,83€ e fica abaixo do preço unitário médio em retalhistas portugueses (cerca de 4,75€/un). Marca Mars com qualidade consistente e sem defeitos crónicos documentados. [Bloqueado Python (2.ª auditoria): mediana real 4.79 EUR -> +64%]
+
+===== RUN 2026-12-28 09:35:37 WET (#52267398388) =====
+09:35:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:35:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291886 (ASIN=B0CVS1QDFK, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:35:41 | INFO | Pesquisa web [tinysearch] 'Tommy Jeans Ryan Slim Calças de elásticas de corte slim preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [172 hoje, 11824 mês]
+09:35:44 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (29.78 EUR vs mediana 78.95 EUR, -62%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:35:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:35:45 | INFO | [PortugalGeek] Sem novas publicações.
+09:35:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:35:45 | INFO | [Descontos AINANAS] Sem novas publicações.
+09:35:45 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:35:45 | INFO | [Chollometro] Sem novas publicações.
+09:35:49 | INFO | Pesquisa reviews [tinysearch] 'Tommy Jeans Ryan Slim | Calças de ganga review pros cons problemas' -> 9 resultado(s) [173 hoje, 11825 mês]
+09:35:49 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:35:52 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+09:35:52 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:35:58 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (2/16 hoje)): Tommy Jeans Ryan Slim Calças de ganga elásticas para homem (Tamanho 30/32) (-60% / 45.21 EUR)
