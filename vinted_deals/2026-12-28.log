@@ -74,3 +74,37 @@
 2026-12-28 08:23:34 [INFO]   [DESCARTADO #2] #11340878153 'Bob Lacoste bleu marine - taille L' (18.00 € | IA 7/10 | -62%) — fora dos critérios de envio (teto 2; extras >= 8/10).
 2026-12-28 08:23:34 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 16 auditados por IA | 2 aprovados | 1 enviado(s) (dry_run=False).
 2026-12-28 08:23:34 [INFO] Comando /log recebido (chat=813979629, data=2026-12-28, erros=True).
+2026-12-28 08:47:42 [INFO] ========== RUN 2026-12-28 08:47:42 (WET) ==========
+2026-12-28 08:47:42 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Auditorias IA: até 4/marca (fila global 18) | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-28 08:47:42 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-28 08:47:43 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 08:47:43 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-28 08:47:44 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 08:47:44 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-28 08:47:45 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 08:47:45 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-28 08:47:46 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 08:47:46 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-28 08:47:47 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 08:47:47 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-28 08:47:47 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 08:47:47 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-28 08:47:48 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 08:47:48 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-28 08:47:49 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 08:47:49 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-28 08:47:50 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 08:47:51 [INFO]   [Detalhe #11341113523] fotos: 8/8 selecionadas | descrição: 1010 chars
+2026-12-28 08:47:53 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-28 08:47:55 [INFO]   [IA gemini+visão · 8/8 fotos] [ralph_lauren_homem_L] #11341113523 'Lauren Ralph Lauren Light Blue Fitted St' (13.00 € | -71%) -> approved=False score=5 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=17.85 €)] | Camisa azul claro Lauren Ralph Lauren em tamanho colarinho 41 (L), mas sem fotografia das costas e sem etiqueta de composição interior legível.
+2026-12-28 08:47:55 [INFO]   [Detalhe #11341076537] fotos: 3/3 selecionadas | descrição: 650 chars
+2026-12-28 08:48:01 [INFO]   [IA gemini+visão · 3/3 fotos] [tommy_hilfiger_homem_L] #11341076537 'Camisa Tommy Hilfiger hombre talla L a c' (12.00 € | -68%) -> approved=False score=4 [GATE: padrão proibido/datado] | Camisa Tommy Hilfiger em algodão e com etiqueta legível, mas apresenta padrão quadriculado pequeno proibido.
+2026-12-28 08:48:02 [INFO]   [Detalhe #11269296034] fotos: 5/5 selecionadas | descrição: 143 chars
+2026-12-28 08:48:02 [INFO]   [SKIP pós-detalhe] #11269296034 (Camisola de gola Alta Lion of Porch): tamanho ambíguo (S/M, M/L, L/XL ou XL/XXL)
+2026-12-28 08:48:02 [INFO]   [Detalhe #11252539889] fotos: 5/5 selecionadas | descrição: 589 chars
+2026-12-28 08:48:08 [INFO]   [IA gemini+visão · 5/5 fotos] [lion_of_porches_homem_L] #11252539889 'Camisa Lion of Porches micro-xadrez verd' (18.00 € | -58%) -> approved=False score=3 [GATE: padrão proibido/datado] | Camisa Lion of Porches em 100% algodão com tamanho L visível, mas rejeitada devido ao padrão de micro-xadrez (vichy/quadretti) proibido pelas regras.
+2026-12-28 08:48:08 [INFO]   [Detalhe #11341063913] fotos: 10/10 selecionadas | descrição: 303 chars
+2026-12-28 08:48:16 [INFO]   [IA gemini+visão · 10/10 fotos] [tommy_hilfiger_homem_L] #11341063913 'Pull col châle jacquard Tommy Hilfiger b' (14.00 € | -64%) -> approved=False score=3 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=18.90 €); defeito visível, desgaste ou desbotamento] | Peça rejeitada devido à presença de defeito visível de borboto excessivo generalizado na malha e falta de etiqueta de composição legível.
+2026-12-28 08:48:16 [INFO]   [Detalhe #11090708119] fotos: 10/10 selecionadas | descrição: 802 chars
+2026-12-28 08:48:24 [INFO]   [IA gemini+visão · 10/10 fotos] [tommy_hilfiger_homem_L] #11090708119 'Pull ras de cou Tommy Hilfiger coton poc' (18.00 € | -56%) -> approved=False score=5 [P:51.5 C:64 cm] [GATE: peito fora do intervalo (51.5 cm; alvo 53–58 cm); comprimento fora do intervalo (64 cm; alvo 69–80 cm)] | Pull Tommy Hilfiger em 100% algodão com medidas ligeiramente abaixo do intervalo ideal para o peito e comprimento.
+2026-12-28 08:48:24 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 5 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
