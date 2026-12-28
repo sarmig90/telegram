@@ -5665,3 +5665,34 @@
 19:20:57 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
 19:20:57 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 19:21:04 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (68/200 hoje)): Joma Polo desportivo Hobby (unidade, criança) (-54% / 9.14 EUR)
+
+===== RUN 2026-12-28 19:25:43 WET (#52368243896) =====
+19:25:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:25:44 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292098 (ASIN=B00STBW4R4, modelo=gemini-3.1-flash-lite)...
+19:25:48 | INFO | Pesquisa web [tinysearch] 'L'Oréal Paris Men Expert Hydra Energetic Creme hidratante anti-fadiga com preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [655 hoje, 12307 mês]
+19:25:50 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (4.82 EUR vs mediana 9.66 EUR, -50%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:25:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292099 (ASIN=B0735D7X7C, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:26:00 | INFO | Pesquisa web [tinysearch] 'ITA-SAN Molde de plástico para preparar 5 peças de nigiri preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [656 hoje, 12308 mês]
+19:26:07 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): ITA-SAN Molde de plástico para 5 peças de nigiri — O preço promocional de 3,87€ está alinhado com o mercado (média de 4,22€), não representando um desconto significativo ou um mínimo histórico relevante face aos retalhistas especializados. [Bloqueado Python: mediana real 4.22 EUR -> -8%]
+19:26:08 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/292073): bilbiamtengarsada/292100
+19:26:08 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:26:08 | INFO | [PortugalGeek] Sem novas publicações.
+19:26:09 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:26:09 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185332 (ASIN=B00008XVEU, modelo=gemini-3.1-flash-lite)...
+19:26:13 | INFO | Pesquisa web [tinysearch] 'Colher para gelado WMF Profi Plus de 21 5cm com preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [657 hoje, 12309 mês]
+19:27:04 | WARNING | Modelo gemini-3.1-flash-lite indisponível (504 após 45.0s) na Etapa 1 — failover imediato no pool.
+19:27:34 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 30.0s) na Etapa 1 — failover imediato no pool.
+19:27:34 | WARNING | API Gemini indisponível (503 em 0.4s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+19:28:26 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.4s) na Etapa 1 — failover imediato no pool.
+19:28:26 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+19:28:28 | INFO | Pesquisa reviews [tinysearch] 'L'Oréal Paris Men Expert Hydra Energetic Creme hidratante review pros cons problemas' -> 10 resultado(s) [658 hoje, 12310 mês]
+19:28:28 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:28:28 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:28:28 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:28:28 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:28:28 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+19:28:28 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+19:28:28 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+19:28:28 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+19:28:28 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+19:28:36 | INFO | [Dezcontos.pt] ALERTA 1 FONTE enviado no privado (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (69/200 hoje)): L'Oréal Paris Men Expert Hydra Energetic Creme hidratante anti-fadiga 50 ml (-46% / 4.12 EUR)
