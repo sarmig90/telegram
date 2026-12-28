@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/91057",
-    "bilbiamtengarsada/290928",
-    "bilbiamtengarsada/290929",
     "bilbiamtengarsada/290930",
     "bilbiamtengarsada/290931",
     "bilbiamtengarsada/290932",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/291828",
     "bilbiamtengarsada/291829",
     "bilbiamtengarsada/291830",
-    "bilbiamtengarsada/291831"
+    "bilbiamtengarsada/291831",
+    "bilbiamtengarsada/291832",
+    "bilbiamtengarsada/291833",
+    "descontosAinanas/185182"
   ],
   "alerted_items": {
     "asin:B0BG3B6NQJ": {
@@ -2335,6 +2335,10 @@
     "asin:B0FTFTDTGR": {
       "ts": 1798420274,
       "price": 69.84
+    },
+    "asin:B0BT7QNF1T": {
+      "ts": 1798421149,
+      "price": 7.11
     }
   },
   "evaluated_items": {
@@ -3778,6 +3782,17 @@
     },
     "asin:B0DWXK17NN": {
       "ts": 1798420573
+    },
+    "asin:B07ZK1LVY8": {
+      "ts": 1798421078
+    },
+    "asin:B0FGJVBVB4": {
+      "ts": 1798421099,
+      "price": 23.05
+    },
+    "asin:B0BT7QNF1T": {
+      "ts": 1798421136,
+      "price": 7.11
     }
   },
   "evaluated_fingerprints": [
@@ -10527,6 +10542,37 @@
       "ts": 1798420573.3599052,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291830"
+    },
+    {
+      "tokens": [
+        "lois",
+        "mochila",
+        "viagem",
+        "cabine",
+        "aviao",
+        "cor",
+        "petroleo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 23.05,
+      "ts": 1798421099.380049,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291833"
+    },
+    {
+      "tokens": [
+        "t-shirt",
+        "joma",
+        "championship",
+        "vii"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.11,
+      "ts": 1798421136.1459177,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185182"
     }
   ],
   "pending_verify": {},
@@ -10566,7 +10612,8 @@
       1798419345.124976,
       1798419712.9110022,
       1798419950.299047,
-      1798420576.9986277
+      1798420576.9986277,
+      1798421141.8624506
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -12215,6 +12262,21 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291829",
       "produto": "LEGO 43018 Maqueta de decoração de parede Lionel Messi (1427 peças)"
+    },
+    {
+      "tokens": [
+        "t-shirt",
+        "joma",
+        "championship",
+        "vii"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.11,
+      "ts": 1798421149.2881627,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185182",
+      "produto": "T-Shirt Joma Championship VII (1 unidade)"
     }
   ],
   "tg_update_offset": 162590788,
@@ -12260,7 +12322,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 42
+      "2026-12-28": 46
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12316,7 +12378,7 @@
       "2026-12-25": 249,
       "2026-12-26": 268,
       "2026-12-27": 365,
-      "2026-12-28": 44
+      "2026-12-28": 46
     },
     "vinted": {
       "2026-12-13": 6,
@@ -23235,24 +23297,25 @@
         "p": 42.74,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FGJVBVB4": [
+      {
+        "ts": 1798421099,
+        "p": 23.05,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0BT7QNF1T": [
+      {
+        "ts": 1798421136,
+        "p": 7.11,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798417326,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291809",
-      "produto": "Canon EOS R100 + objetiva RF-S 18-45 mm + bolsa + cartão SD 64 GB",
-      "promo": 483.87,
-      "market": 589.0,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço de 483,87 € é significativamente inferior ao praticado por retalhistas especializados (589 € apenas para o kit base), representando um excelente ponto…",
-      "url": "https://www.amazon.es/dp/B0CVYLY7TG"
-    },
     {
       "ts": 1798417340,
       "channel": "Dezcontos.pt",
@@ -23434,6 +23497,19 @@
       "stage": "2.ª auditoria",
       "reason": "A evidência de pesquisa contém apenas produtos diferentes (9363, Police Car genérico, Action Heroes) ou preços de segunda mão (Etsy), não permitindo validar o…",
       "url": "https://www.amazon.es/dp/B0G6732WBP"
+    },
+    {
+      "ts": 1798421143,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291833",
+      "produto": "Lois, Mochila de viagem para cabine, 1 unidade",
+      "promo": 23.05,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes válidas para o mesmo modelo (Lois). As evidências de pesquisa referem marcas concorrentes (American Tourister, Sams…",
+      "url": "https://www.amazon.es/dp/B0FGJVBVB4"
     }
   ],
   "stage1_usage": {
@@ -23783,7 +23859,9 @@
       1798419705.1565833,
       1798419946.5391686,
       1798420254.0121243,
-      1798420573.3598652
+      1798420573.3598652,
+      1798421099.380018,
+      1798421136.1458824
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -23875,8 +23953,8 @@
         "super_published": 30
       },
       "2026-12-28": {
-        "seen": 27,
-        "evaluated": 23,
+        "seen": 29,
+        "evaluated": 24,
         "published": 8,
         "super_published": 3
       }
@@ -23952,6 +24030,11 @@
         "evaluated": 125,
         "published": 14,
         "super_published": 6
+      },
+      "2026-12-28": {
+        "seen": 1,
+        "evaluated": 1,
+        "published": 1
       }
     },
     "chollometro": {
@@ -24380,18 +24463,18 @@
       }
     },
     "2026-12-28": {
-      "e1_candidates": 16,
-      "e2_audited": 16,
-      "e2_approved": 8,
-      "e2_rejected": 8,
-      "e2_batches": 11,
+      "e1_candidates": 18,
+      "e2_audited": 18,
+      "e2_approved": 9,
+      "e2_rejected": 9,
+      "e2_batches": 12,
       "rej_low_disc": 12,
-      "rej_no_sources": 3,
-      "rej_dup": 4,
+      "rej_no_sources": 4,
+      "rej_dup": 5,
       "amz_eu_checked": 9,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 11
+          "err": 12
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 2
