@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290920",
     "bilbiamtengarsada/290921",
     "bilbiamtengarsada/290922",
     "bilbiamtengarsada/290923",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/291820",
     "bilbiamtengarsada/291821",
     "bilbiamtengarsada/291822",
-    "bilbiamtengarsada/291823"
+    "bilbiamtengarsada/291823",
+    "bilbiamtengarsada/291824"
   ],
   "alerted_items": {
     "asin:B0BG3B6NQJ": {
@@ -3735,6 +3735,10 @@
     "asin:B0GX9K21Z3": {
       "ts": 1798419090,
       "price": 502.68
+    },
+    "asin:B09J8DZC68": {
+      "ts": 1798419342,
+      "price": 10.16
     }
   },
   "evaluated_fingerprints": [
@@ -10345,6 +10349,23 @@
       "ts": 1798419090.4756029,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291823"
+    },
+    {
+      "tokens": [
+        "monster",
+        "jam",
+        "pack",
+        "trucks",
+        "camioes",
+        "escala",
+        "64"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.16,
+      "ts": 1798419342.2001376,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291824"
     }
   ],
   "pending_verify": {},
@@ -10379,7 +10400,8 @@
       1798417332.1432948,
       1798417609.2972353,
       1798418778.9893095,
-      1798419103.9902875
+      1798419103.9902875,
+      1798419345.124976
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -12007,7 +12029,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 30
+      "2026-12-28": 32
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12078,27 +12100,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FKT15NZ1": [
-      {
-        "ts": 1797977472,
-        "p": 131.12,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0F2FPSR1H": [
-      {
-        "ts": 1797977540,
-        "p": 18.98,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0FX5LN2KJ": [
-      {
-        "ts": 1797977751,
-        "p": 16.01,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0FV35GJ27": [
       {
         "ts": 1797977763,
@@ -22993,24 +22994,18 @@
         "p": 502.68,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B09J8DZC68": [
+      {
+        "ts": 1798419342,
+        "p": 10.16,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798411892,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291795",
-      "produto": "Dunlop ATP Tour, pack de 4 bolas de ténis",
-      "promo": 8.45,
-      "market": 9.78,
-      "disc": 14,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço de 8,45€ apresenta um desconto real de 38% face à média de mercado encontrada, cumprindo o critério de imperdível por superar os 35% de poupança. [Bloq…",
-      "url": "https://www.amazon.es/dp/B0DSC5P2K1"
-    },
     {
       "ts": 1798411948,
       "channel": "Dezcontos.pt",
@@ -23192,6 +23187,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço de 502,68€ é significativamente inferior à média de mercado (aprox. 585€), representando um desconto real de 14% face ao valor mais baixo encontrado no…",
       "url": "https://www.amazon.es/dp/B0GX9K21Z3"
+    },
+    {
+      "ts": 1798419346,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291824",
+      "produto": "Monster Jam Pack de 2 Monster Trucks, escala 1:64",
+      "promo": 10.16,
+      "market": 14.69,
+      "disc": 31,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 10,16€ é inferior ao preço mais baixo encontrado em retalhistas independentes (12,99€ no Continente), representando uma poupança real de…",
+      "url": "https://www.amazon.es/dp/B09J8DZC68"
     }
   ],
   "stage1_usage": {
@@ -23534,7 +23542,8 @@
       1798418772.3683417,
       1798419054.240867,
       1798419067.3949008,
-      1798419090.475569
+      1798419090.475569,
+      1798419342.2001004
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -23626,8 +23635,8 @@
         "super_published": 30
       },
       "2026-12-28": {
-        "seen": 19,
-        "evaluated": 16,
+        "seen": 20,
+        "evaluated": 17,
         "published": 5,
         "super_published": 2
       }
@@ -24131,18 +24140,18 @@
       }
     },
     "2026-12-28": {
-      "e1_candidates": 11,
-      "e2_audited": 11,
+      "e1_candidates": 12,
+      "e2_audited": 12,
       "e2_approved": 5,
-      "e2_rejected": 6,
-      "e2_batches": 6,
-      "rej_low_disc": 9,
+      "e2_rejected": 7,
+      "e2_batches": 7,
+      "rej_low_disc": 10,
       "rej_no_sources": 2,
       "rej_dup": 3,
       "amz_eu_checked": 4,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 6
+          "err": 7
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 1
