@@ -271,3 +271,36 @@
 00:55:45 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
 00:55:45 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 00:55:46 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Monster Jam Pack de 2 Monster Trucks, escala 1:64 — O preço promocional de 10,16€ é inferior ao preço mais baixo encontrado em retalhistas independentes (12,99€ no Continente), representando uma poupança real de 27% face à mediana de mercado (13,99€). A oferta é válida e a marca Spin Master garante qualidade adequada ao preço. [Bloqueado Python (2.ª auditoria): mediana real 14.69 EUR -> -31%]
+
+===== RUN 2026-12-28 01:01:09 WET (#52199077380) =====
+01:01:09 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+01:01:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291825 (ASIN=B09XWSBKW3, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+01:01:17 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger Essential PU Backpack Mochila casual em PU para preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [33 hoje, 11685 mês]
+01:01:19 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (61.0 EUR vs mediana 129.9 EUR, -53%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+01:01:19 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291826 (ASIN=B0H415FTZT, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+01:01:21 | INFO | Pesquisa web [tinysearch] 'ZDK Projetor Portátil Full HD 1080p com Android 14 aplicações preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [34 hoje, 11686 mês]
+01:01:21 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+01:01:21 | INFO | Pesquisa web [exa] 'ZDK Projetor Portátil Full HD 1080p com Android 14 aplicações preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [7/45 hoje, 861 mês]
+01:01:31 | INFO | Amazon EU [B0H415FTZT]: 3/3 lidas (ok=0, captcha=0, indisp=3, nao_fba=0) -> nenhuma mais barata que 104.49 € [31/900 hoje, 5493 mês]
+01:01:31 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): ZDK Projetor Portátil Android 14 (1 unidade) — O preço de 104,49€ representa um desconto real de 44% face à média de mercado de 186,55€, posicionando-se abaixo de alternativas equivalentes no mercado ibérico. [Bloqueado Python: mediana real 119.99 EUR -> -13%]
+01:01:32 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291827 (ASIN=B0CHK4LBGG, modelo=gemini-3.1-flash-lite)...
+01:01:38 | INFO | TinyFetch: 1/3 URL(s) lidos -> 1 preço(s) extraído(s) [32/900 hoje, 5494 mês]
+01:01:38 | INFO | Pesquisa web [tinysearch] 'Rowenta Steam Pro Centro de engomar silencioso com pressão de preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [35 hoje, 11687 mês]
+01:01:49 | INFO | Amazon EU [B0CHK4LBGG]: 3/3 lidas (ok=1, captcha=0, indisp=1, nao_fba=1) -> nenhuma mais barata que 243.96 € [35/900 hoje, 5497 mês]
+01:01:49 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Rowenta Silence Steam Pro (modelo DG9248F0 ou equivalente 8 bar) — O preço promocional é praticamente idêntico ao praticado por outros retalhistas independentes, não representando um desconto real significativo face ao mercado. [Bloqueado Python: mediana real 244.99 EUR -> -0%]
+01:01:50 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+01:01:50 | INFO | [PortugalGeek] Sem novas publicações.
+01:01:50 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+01:01:50 | INFO | [Descontos AINANAS] Sem novas publicações.
+01:01:50 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+01:01:50 | INFO | [Chollometro] Sem novas publicações.
+01:01:52 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger Essential PU Backpack (AM0AM09503 review pros cons problemas' -> 10 resultado(s) [36 hoje, 11688 mês]
+01:01:52 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+01:01:52 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+01:01:52 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+01:01:52 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+01:01:52 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+01:01:52 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+01:01:52 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+01:01:59 | INFO | Amazon EU [B09XWSBKW3]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 61.00 € [38/900 hoje, 5500 mês]
+01:02:00 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (7/95 hoje)): Tommy Hilfiger Essential PU Backpack (AM0AM09503) (-53% / 68.9 EUR)
