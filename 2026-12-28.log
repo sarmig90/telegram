@@ -2558,3 +2558,37 @@
 11:11:20 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 11:11:23 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): L'OR Espresso Sontuoso, 50 cápsulas — A média de preços de retalhistas independentes é 16,99 €, logo o desconto real é de 28 % (12,17 € vs 16,99 €), sem histórico de preço mínimo comprovado.
 11:11:23 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Hasbro Transformers Studio Series Matriz da Liderança, 1 unidade — A mediana dos preços de retalhistas independentes é 124,99 €, resultando num desconto real de 31 % (86,40 € vs 124,99 €) sem comprovação de preço histórico mínimo.
+
+===== RUN 2026-12-28 11:15:35 WET (#52283379938) =====
+11:15:35 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:15:35 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291903 (ASIN=B0GNN8N4FY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:15:38 | INFO | Pesquisa web [tinysearch] 'Springfield Print Long Dress Vestido comprido estampado com folhos para preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [241 hoje, 11893 mês]
+11:15:54 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [133/900 hoje, 5595 mês]
+11:15:54 | INFO | Pesquisa web [tinysearch] 'Springfield Print Long Dress Vestido comprido estampado com preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [242 hoje, 11894 mês]
+11:15:54 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+11:15:54 | INFO | Pesquisa web [exa] 'Springfield Print Long Dress Vestido comprido estampado com folhos para preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [35/45 hoje, 889 mês]
+11:15:57 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (16.3 EUR vs mediana 39.95 EUR, -59%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:15:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291904 (ASIN=B07HPJLZB2, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:16:01 | INFO | Pesquisa web [tinysearch] 'Bosch TSM6A011W Moinho de café elétrico 180 W branco preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [243 hoje, 11895 mês]
+11:16:09 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.14 EUR vs mediana 20.33 EUR, -26%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+11:16:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291905 (ASIN=B0DTKS314S, modelo=gemini-3.5-flash-lite)...
+11:16:12 | INFO | Pesquisa web [tinysearch] 'BOSS Anett New Hobo Mala de ombro estilo hobo para preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [244 hoje, 11896 mês]
+11:16:19 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): BOSS Anett New Hobo | Mala de ombro estilo hobo para mulher, bege-claro — Apenas existe um retalhista independente válido na evidência para o modelo exato, não cumprindo o requisito de mínimo 2 fontes independentes comparáveis para validação alta.
+11:16:20 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:16:20 | INFO | [PortugalGeek] Sem novas publicações.
+11:16:20 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:16:20 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B07DCC2MK3): descontosAinanas/185248
+11:16:21 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:16:21 | INFO | [Chollometro] Sem novas publicações.
+11:16:23 | INFO | Pesquisa reviews [tinysearch] 'Springfield Print Long Dress - Vestido comprido estampado review pros cons problemas' -> 10 resultado(s) [245 hoje, 11897 mês]
+11:16:26 | INFO | Pesquisa reviews [tinysearch] 'Bosch TSM6A011W Moinho de café elétrico 180 W review pros cons problemas' -> 9 resultado(s) [246 hoje, 11898 mês]
+11:16:26 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+11:16:26 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:16:26 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:16:26 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+11:16:26 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (2 imagem(ns))...
+11:16:27 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+11:16:27 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+11:16:27 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+11:16:29 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Springfield Print Long Dress, 1 unidade — Não foram encontradas fontes independentes com preço real do mesmo vestido; sem histórico de preço mínimo, não se pode validar o desconto.
+11:16:29 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Bosch TSM6A011W Moinho de café elétrico 180 W, 1 unidade — Preço habitual encontrado em loja independente (22,35 €) versus 15,14 € promocional gera poupança de 7,21 € (32 %). Desconto <35 % e sem histórico de preço mínimo, logo não é imperdível.
