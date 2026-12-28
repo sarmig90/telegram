@@ -4949,3 +4949,53 @@
 17:27:16 | WARNING | API Gemini indisponível (503 em 0.5s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 17:27:25 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.7s) na Etapa 1 — failover imediato no pool.
 17:27:25 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-28 17:31:04 WET (#52348116164) =====
+17:31:04 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:31:05 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292051 (ASIN=B0F4W9G8KX, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+17:31:09 | INFO | Pesquisa web [tinysearch] 'Furby DJ Furby Peluche interativo com música luzes e 5 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [555 hoje, 12207 mês]
+17:31:12 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (36.59 EUR vs mediana 60.54 EUR, -40%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+17:31:12 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292052 (ASIN=B0DX2GVG9X, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+17:31:17 | INFO | Pesquisa web [tinysearch] 'Bicentury Ashwagandha 625 mg Suplemento alimentar com extrato KSM-66 e preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [556 hoje, 12208 mês]
+17:31:25 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (10.39 EUR vs mediana 19.4 EUR, -46%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+17:31:25 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292053 (ASIN=B0GHSG3PRJ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+17:31:31 | INFO | Pesquisa web [tinysearch] 'Chicco Sapatilhas casuais para menina com fecho lateral preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [557 hoje, 12209 mês]
+17:31:39 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.32 EUR vs mediana 36.99 EUR, -45%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+17:31:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292054 (ASIN=B0DMWF97XF, modelo=gemini-3.1-flash-lite)...
+17:31:46 | INFO | Pesquisa web [tinysearch] 'Hot Wheels Monster Trucks Tiger Shark Climber Camião telecomandado preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [558 hoje, 12210 mês]
+17:31:54 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (35.4 EUR vs mediana 58.99 EUR, -40%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+17:31:55 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/291901): bilbiamtengarsada/292055
+17:31:55 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:31:55 | INFO | [PortugalGeek] Sem novas publicações.
+17:31:56 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:31:56 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185303 (ASIN=B0F979GZ8B, modelo=gemini-3.1-flash-lite)...
+17:31:58 | INFO | Pesquisa web [tinysearch] 'Jogo de cartas Mattel Games UNO Liars em lata para preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [559 hoje, 12211 mês]
+17:32:07 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (9.81 EUR vs mediana 12.99 EUR, -24%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+17:32:07 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:32:07 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91233
+17:32:09 | INFO | Pesquisa reviews [tinysearch] 'Hasbro Furby DJ Furby (Peluche interativo review pros cons problemas' -> 10 resultado(s) [560 hoje, 12212 mês]
+17:32:11 | INFO | Pesquisa reviews [tinysearch] 'Bicentury Ashwagandha 625 mg review pros cons problemas' -> 9 resultado(s) [561 hoje, 12213 mês]
+17:32:15 | INFO | Pesquisa reviews [tinysearch] 'Chicco Sapatilhas casuais para menina (modelo CAOS ou review pros cons problemas' -> 10 resultado(s) [562 hoje, 12214 mês]
+17:32:15 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:32:15 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:32:15 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+17:32:15 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:32:15 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (3 imagem(ns))...
+17:32:16 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+17:32:16 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+17:32:16 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+17:32:16 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+17:32:31 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (52/200 hoje)): Hasbro Furby DJ Furby Peluche interativo, 1 unidade (-40% / 23.95 EUR)
+17:32:31 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Bicentury Ashwagandha 625 mg, 180 cápsulas — Não existem preços de retalhistas independentes para calcular desconto real; a única referência é um PVP não verificado, pelo que a confiança é baixa e não se pode classificar como imperdível.
+17:32:36 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (52/200 hoje)): Chicco Sapatilhas casuais para menina (modelo CAOS ou equivalente), 1 par (-45% / 16.67 EUR)
+17:32:38 | INFO | Pesquisa reviews [tinysearch] 'Hot Wheels Monster Trucks Tiger Shark Climber (Camião review pros cons problemas' -> 9 resultado(s) [563 hoje, 12215 mês]
+17:32:39 | INFO | Pesquisa reviews [tinysearch] 'Mattel Games UNO Liar's (versão em lata review pros cons problemas' -> 10 resultado(s) [564 hoje, 12216 mês]
+17:32:39 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:32:39 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:32:39 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+17:32:39 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:32:39 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+17:32:39 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+17:32:39 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+17:32:56 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (53/200 hoje)): Hot Wheels Monster Trucks Tiger Shark Climber (camião telecomandado, 1 unidade) (-40% / 23.59 EUR)
+17:32:56 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Mattel Games UNO Liar's (embalagem em lata, 1 unidade) — Preço de 9,81 EUR fica 24% abaixo da mediana independente de 12,99 EUR. Marca Mattel com boa reputação na categoria e sem indícios de modelo obsoleto ou defeitos crónicos. [Bloqueado Python (2.ª auditoria): mediana real 12.99 EUR -> -24%]
