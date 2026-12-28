@@ -3,11 +3,13 @@
   "gemini_models": [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
-    "gemini-3.6-flash"
+    "gemini-3.6-flash",
+    "gemini-3.8-flash"
   ],
   "chunk_pages": 8,
   "min_flyer_pages": 4,
   "chunk_delay_seconds": 5,
+  "max_runtime_minutes": 19,
   "warmup_days": 28,
   "history_window_days": 90,
   "min_history_observations": 3,
@@ -21,6 +23,7 @@
   "chains": {
     "lidl": {
       "name": "Lidl",
+      "resolver": "lidl",
       "enabled": true,
       "max_flyers_per_run": 2,
       "index_urls": [
@@ -30,10 +33,124 @@
     },
     "continente": {
       "name": "Continente",
+      "resolver": "generic",
       "enabled": true,
       "max_flyers_per_run": 2,
       "index_urls": [
         "https://www.continente.pt/folhetos/"
+      ],
+      "search_queries": [
+        "folhetos.continente.pt semanal",
+        "Continente folheto semanal pdf Portugal"
+      ],
+      "priority_keywords": [
+        "semanal",
+        "frescos",
+        "modelo",
+        "bom-dia",
+        "cbd"
+      ]
+    },
+    "auchan": {
+      "name": "Auchan",
+      "resolver": "generic",
+      "enabled": true,
+      "max_flyers_per_run": 1,
+      "index_urls": [
+        "https://www.auchan.pt/pt/folhetos",
+        "https://www.auchan.pt/pt/promocoes/folhetos"
+      ],
+      "search_queries": [
+        "Auchan Portugal folheto semanal pdf",
+        "folhetos auchan.pt"
+      ],
+      "priority_keywords": [
+        "semanal",
+        "hiper",
+        "super",
+        "promocoes"
+      ]
+    },
+    "pingo_doce": {
+      "name": "Pingo Doce",
+      "resolver": "generic",
+      "enabled": true,
+      "max_flyers_per_run": 1,
+      "index_urls": [
+        "https://www.pingodoce.pt/folhetos/",
+        "https://www.pingodoce.pt/promocoes/"
+      ],
+      "search_queries": [
+        "Pingo Doce folheto semanal pdf Portugal",
+        "pingodoce.pt folhetos"
+      ],
+      "priority_keywords": [
+        "semanal",
+        "hiper",
+        "super",
+        "fim-de-semana"
+      ]
+    },
+    "aldi": {
+      "name": "Aldi",
+      "resolver": "generic",
+      "enabled": true,
+      "max_flyers_per_run": 1,
+      "index_urls": [
+        "https://www.aldi.pt/folhetos.html",
+        "https://www.aldi.pt/ofertas.html",
+        "https://www.aldi.pt/"
+      ],
+      "search_queries": [
+        "Aldi Portugal folheto semanal pdf",
+        "aldi.pt folhetos"
+      ],
+      "priority_keywords": [
+        "semanal",
+        "ofertas",
+        "especial"
+      ]
+    },
+    "bolama": {
+      "name": "Bolama",
+      "resolver": "generic",
+      "enabled": true,
+      "max_flyers_per_run": 1,
+      "index_urls": [
+        "https://bolama.pt/folhetos/",
+        "https://bolama.pt/",
+        "https://www.supermercadosbolama.pt/"
+      ],
+      "search_queries": [
+        "Supermercados Bolama folheto pdf",
+        "bolama.pt folheto promocoes"
+      ],
+      "priority_keywords": [
+        "folheto",
+        "semanal",
+        "campanha",
+        "promocoes"
+      ]
+    },
+    "super_primavera": {
+      "name": "Super Primavera",
+      "resolver": "generic",
+      "enabled": true,
+      "max_flyers_per_run": 1,
+      "index_urls": [
+        "https://superprimavera.pt/folhetos/",
+        "https://superprimavera.pt/",
+        "https://www.supermercadoprimavera.pt/"
+      ],
+      "search_queries": [
+        "Super Primavera folheto pdf Guimaraes",
+        "Supermercado Primavera folheto promocoes"
+      ],
+      "priority_keywords": [
+        "folheto",
+        "semanal",
+        "campanha",
+        "promocoes"
       ]
     }
   }
