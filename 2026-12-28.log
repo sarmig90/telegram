@@ -420,3 +420,32 @@
 01:26:13 | INFO | [Descontos AINANAS] Sem novas publicações.
 01:26:13 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 01:26:13 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-28 01:31:05 WET (#52202738417) =====
+01:31:05 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+01:31:05 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291834 (ASIN=B0952Y2RLS, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+01:31:10 | INFO | Pesquisa web [tinysearch] 'ZWILLING Twinny Faca de cozinha infantil de 10 cm com preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [47 hoje, 11699 mês]
+01:31:13 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.99 EUR vs mediana 25.76 EUR, -53%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+01:31:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291835 (ASIN=B0D79H5RK1, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+01:31:16 | INFO | Pesquisa web [tinysearch] 'Termix Pack de alisador de cabelo profissional até 230 C preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [48 hoje, 11700 mês]
+01:31:23 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (61.19 EUR vs mediana 110.81 EUR, -45%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+01:31:24 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+01:31:24 | INFO | [PortugalGeek] Sem novas publicações.
+01:31:24 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+01:31:24 | INFO | [Descontos AINANAS] Sem novas publicações.
+01:31:25 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+01:31:25 | INFO | [Chollometro] Sem novas publicações.
+01:31:27 | INFO | Pesquisa reviews [tinysearch] 'Zwilling Twinny Faca de cozinha infantil 10 cm review pros cons problemas' -> 10 resultado(s) [49 hoje, 11701 mês]
+01:31:29 | INFO | Pesquisa reviews [tinysearch] 'Termix Pack Alisador Black 230º e escova desembaraçadora review pros cons problemas' -> 10 resultado(s) [50 hoje, 11702 mês]
+01:31:29 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+01:31:29 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+01:31:29 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+01:31:29 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+01:31:29 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (2 imagem(ns))...
+01:31:29 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+01:31:29 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+01:31:29 | WARNING | Quota diária (TPD) esgotada em Groq (qwen/qwen3.8-27b) — failover imediato. Detalhe API: Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196540, Requested 3975. Please try again in 3m42.48s. Need more tokens? U…
+01:31:29 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+01:31:38 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (3/95 hoje)): Zwilling Twinny Faca de cozinha infantil 10 cm, 1 unidade (-44% / 9.58 EUR)
+01:31:42 | INFO | Amazon EU [B0D79H5RK1]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 61.19 € [49/900 hoje, 5511 mês]
+01:31:44 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (3/95 hoje)): Termix Pack Alisador Black 230º + escova desembaraçadora, 1 unidade (-45% / 49.62 EUR)
