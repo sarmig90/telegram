@@ -2049,3 +2049,20 @@
 09:40:52 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0H75D98VT): descontosAinanas/185211
 09:40:53 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 09:40:53 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-28 09:45:46 WET (#52269045269) =====
+09:45:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:45:46 | INFO | [Dezcontos.pt] Sem novas publicações.
+09:45:47 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:45:47 | INFO | [PortugalGeek] Sem novas publicações.
+09:45:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:45:47 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185212 (ASIN=B0GFBB6299, modelo=gemini-3.5-flash-lite)...
+09:45:49 | INFO | Pesquisa web [tinysearch] 'Botins Tommy Hilfiger para mulher preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [174 hoje, 11826 mês]
+09:45:52 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (41.52 EUR vs mediana 162.54 EUR, -74%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:45:52 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:45:52 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91212
+09:45:54 | INFO | Pesquisa reviews [tinysearch] 'Botins Tommy Hilfiger para mulher (Ref. review pros cons problemas' -> 10 resultado(s) [175 hoje, 11827 mês]
+09:45:54 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:46:39 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+09:46:39 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:46:46 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Botins Tommy Hilfiger para mulher (Ref. B0GFBB6299) — Oferta Amazon a 41,52 EUR sem histórico de preço verificado e sem retalhistas independentes para o mesmo modelo exato na evidência (os resultados encontrados referem-se a modelos e cores diferentes).
