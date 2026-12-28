@@ -1453,5 +1453,99 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
             self.assertLess(p_txt.index('"composition_text"'), p_txt.rindex('"score"'))
             self.assertLess(p_txt.index('"has_collar_label"'), p_txt.rindex('"score"'))
 
+    def test_pre_ai_multilang_vneck_underwear_socks_swim_hats_lots_kids_subbrands(self):
+        # 1. Todos os padrões de ruído observados no log real de 27/12 devem ser barrados a 0 €
+        blocked_cases = [
+            ("Jersey punto cuello en V GANT negro– Talla L", "Gant", ""),
+            ("Blauwe trui katoen met v hals maat L Tommy", "Tommy Hilfiger", ""),
+            ('Maglioncino Con Collo A “ V “ Rosso Zod', "Lacoste", ""),
+            ("Maglione Lacoste scollo a V", "Lacoste", ""),
+            ("Boxer Polo Ralph Lauren", "Ralph Lauren", ""),
+            ("Slip Lacoste neuf taille M", "Lacoste", ""),
+            ("Chaussettes courtes lacoste noir neuve", "Lacoste", ""),
+            ("Lacoste bañador original hombre", "Lacoste", ""),
+            ("Maillot short de bain tommy Hilfiger bleu", "Tommy Hilfiger", ""),
+            ("Bob Tommy Hilfiger", "Tommy Hilfiger", ""),
+            ("Lot 2 chemises Massimo Dutti taille L", "Massimo Dutti", ""),
+            ("Lot de 2 pulls Tommy Hilfiger L", "Tommy Hilfiger", ""),
+            ("Conjunto 4 camisas L Mike Davis, Sacoor", "Mike Davis", ""),
+            ("Lote tres camisas de Massimo Dutti. Talla L", "Massimo Dutti", ""),
+            ("Lote de camisas de Massimo Dutti. Talla L", "Massimo Dutti", ""),
+            ("pollo lacoste vert taille enfant", "Lacoste", ""),
+            ("Felpa GANT Sportswear con cappuccio giallo", "Gant", ""),
+            ("Sudadera gant use Sport azul marino logo", "Gant", ""),
+        ]
+        for title, brand, desc in blocked_cases:
+            skip = vd.should_skip_before_ai(
+                title=title,
+                brand=brand,
+                description=desc,
+                photo_count=6,
+                door_price=16.80,
+            )
+            is_polo = vd._is_polo_listing(title, desc)
+            self.assertTrue(
+                bool(skip) or is_polo,
+                f"Devia bloquear antes da IA: {title!r} (skip={skip!r}, is_polo={is_polo})",
+            )
+
+        # 2. Peças legítimas não podem sofrer falsos bloqueios (ex.: "a lot of" na descrição)
+        for ok_title, ok_brand, ok_desc in (
+            ("Sweatshirt Gant azul-marinho L", "Gant", "In great condition with a lot of life left."),
+            ("Pull Tommy Hilfiger coton cachemire L", "Tommy Hilfiger", "100% algodão/caxemira, tamanho L"),
+            ("Camisa Sacoor Brothers azul L", "Sacoor Brothers", "Regular fit, usado uma vez"),
+        ):
+            self.assertIsNone(
+                vd.should_skip_before_ai(
+                    title=ok_title,
+                    brand=ok_brand,
+                    description=ok_desc,
+                    photo_count=6,
+                    door_price=19.95,
+                ),
+                f"Falso bloqueio em {ok_title!r}",
+            )
+
+    def test_daily_file_logger_captures_ai_auditor_core_warnings_and_filters_json_verifier_order(self):
+        import logging
+        import tempfile
+        from pathlib import Path
+        import ai_auditor_core as core
+
+        # 1. FileHandler diário deve capturar avisos emitidos pelo logger ai_auditor_core (Fase 2)
+        with tempfile.TemporaryDirectory() as tmpd:
+            old_dir = vd.VINTED_LOGS_DIR
+            vd.VINTED_LOGS_DIR = tmpd
+            handler = None
+            try:
+                handler = vd.setup_daily_file_logger()
+                self.assertIsNotNone(handler)
+                logging.getLogger("ai_auditor_core").warning(
+                    "Modelo verificador gemini-helium falhou: HTTP 429"
+                )
+                handler.flush()
+                log_path = vd.get_daily_log_path(vd.local_now().date(), logs_dir=Path(tmpd))
+                content = log_path.read_text(encoding="utf-8")
+                self.assertIn("gemini-helium falhou: HTTP 429", content)
+                errs_only = vd.filter_error_log_lines(content)
+                self.assertIn("gemini-helium falhou: HTTP 429", errs_only)
+            finally:
+                if handler is not None:
+                    vd.log.removeHandler(handler)
+                    logging.getLogger("ai_auditor_core").removeHandler(handler)
+                    handler.close()
+                vd.VINTED_LOGS_DIR = old_dir
+
+        # 2. Ordem de verificadores em filters.json promove gemini-3.8-flash e gemini-4-hydrogen à frente de gemini-helium
+        cfg = core.load_shared_ai_config("filters.json")
+        self.assertEqual(cfg["openrouter_timeout_seconds"], 45)
+        client = core.MultiProviderAIClient(
+            config=cfg,
+            api_keys={"gemini": "gem_k", "sambanova": "smb_k", "nvidia": "nv_k", "openrouter": "or_k"},
+        )
+        pool = client.build_verifier_pool(require_vision=True)
+        self.assertLess(pool.index("gemini-3.8-flash"), pool.index("gemini-helium"))
+        self.assertLess(pool.index("gemini-4-hydrogen"), pool.index("gemini-helium"))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

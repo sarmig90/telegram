@@ -185,7 +185,8 @@ GLOBAL_BLACKLIST_WORDS = (
     "para peças", "caixa vazia", "réplica", "replica", "imitação", "imitacao",
     "falso", "fake", "estragado", "rasgado", "queimado", "manchado", "descosido",
     "super slim", "body fit", "extra slim", "muscle fit", "skinny fit",
-    "decote em v", "gola em v", "gola v", "v-neck", "v neck", "col v", "col en v", "cuello pico",
+    "decote em v", "gola em v", "gola v", "v-neck", "v neck", "col v", "col en v",
+    "cuello pico", "cuello en v", "cuello v", "scollo a v", "collo a v", "v hals", "v-hals",
     "loungewear", "pijama", "pyjama", "sleepwear", "homewear",
     "100% acrílico", "100% acrilico", "100% acrylic", "100% acrylique",
     "calvin klein slim",
@@ -719,6 +720,10 @@ def setup_daily_file_logger() -> logging.FileHandler | None:
     )
     handler.addFilter(_SECRET_LOG_FILTER)
     log.addHandler(handler)
+    core_log = logging.getLogger("ai_auditor_core")
+    core_log.setLevel(logging.INFO)
+    core_log.addFilter(_SECRET_LOG_FILTER)
+    core_log.addHandler(handler)
     log.info("========== RUN %s (%s) ==========", now.strftime("%Y-%m-%d %H:%M:%S"), now.tzname() or "LOCAL")
     return handler
 
@@ -2306,6 +2311,51 @@ SPORT_SYNTHETIC_PATTERN = re.compile(
     r")(?![0-9a-zà-ÿ])",
     re.IGNORECASE,
 )
+VNECK_MULTI_LANG_PATTERN = re.compile(
+    r"(?<![0-9a-zà-ÿ])(?:"
+    r"(?:scollo|collo|cuello)\s+(?:a|en)\s*[\"'“”«»]?\s*v\s*[\"'“”«»]?"
+    r"|v[\s-]+hals"
+    r")(?![0-9a-zà-ÿ])",
+    re.IGNORECASE,
+)
+UNDERWEAR_SOCKS_SWIM_PATTERN = re.compile(
+    r"(?<![0-9a-zà-ÿ])(?:"
+    r"boxers?|slips?(?!\s*[\-\s]?on)|cuecas?|cale[çc]ons?|underwear|sous[\s-]?v[êe]tements?"
+    r"|chaussettes?|meias?|socks?|calcetines?|calzini"
+    r"|ba[ñn]ador(?:es)?|maillot(?:\s+de\s+bain)?|short\s+de\s+bain|cal[çc][õo]es?\s+de\s+banho|swim\s*(?:shorts?|wear|trunks?)"
+    r")(?![0-9a-zà-ÿ])",
+    re.IGNORECASE,
+)
+HEADWEAR_TITLE_PATTERN = re.compile(
+    r"(?<![0-9a-zà-ÿ])(?:bob|casquette|gorra|bon[ée]|chap[ée]u|beanie|bonnet)(?![0-9a-zà-ÿ])",
+    re.IGNORECASE,
+)
+MULTI_ITEM_LOT_TITLE_PATTERN = re.compile(
+    r"(?<![0-9a-zà-ÿ])(?:"
+    r"lot(?:\s+de)?\s+(?:\d+|tenue|chemises?|pulls?|sweats?|camisas?|cal[çc]as|t[\s-]?shirts?)"
+    r"|lote(?:\s+de)?\s+(?:\d+|dos|tres|tr[êe]s|dois|quatro|camisas?|pulls?|sweats?|cal[çc]as|t[\s-]?shirts?)"
+    r"|conjunto\s+(?:de\s+)?\d+"
+    r")(?![0-9a-zà-ÿ])",
+    re.IGNORECASE,
+)
+KIDS_GARMENT_PATTERN = re.compile(
+    r"(?<![0-9a-zà-ÿ])(?:"
+    r"enfant|kids?|ni[ñn]os?|crian[çc]as?|junior|gar[çc]on|bambin[oi]"
+    r"|(?:12\s*[/\-]\s*14|14\s*[/\-]\s*16|16\s*[/\-]\s*18)\s*(?:ans|anos|a[ñn]os|y|yrs|years)"
+    r")(?![0-9a-zà-ÿ])",
+    re.IGNORECASE,
+)
+EXCLUDED_SUBBRAND_PATTERN = re.compile(
+    r"(?<![0-9a-zà-ÿ])(?:"
+    r"lacoste\s+(?:sport|live)"
+    r"|hilfiger\s+denim"
+    r"|denim\s*&\s*supply"
+    r"|dutti\s+sport"
+    r"|izod"
+    r"|gant\s+(?:us[ae]\s+)?sport(?:swear)?"
+    r")(?![0-9a-zà-ÿ])",
+    re.IGNORECASE,
+)
 _PANTS_UNIT_MEAS_RE = re.compile(
     r"\b\d+(?:[.,]\d+)?\s*(?:cm|mm|%|€|eur|euros?|gr|g|oz)\b",
     re.IGNORECASE,
@@ -2607,7 +2657,7 @@ def _is_polo_listing(title: str, description: str = "") -> bool:
     if any(p in title_clean for p in _EXPLICIT_POLO_PHRASES):
         return True
 
-    if re.search(r"(?<![0-9a-zà-ÿ])polos?(?![0-9a-zà-ÿ])", title_clean):
+    if re.search(r"(?<![0-9a-zà-ÿ])poll?os?(?![0-9a-zà-ÿ])", title_clean):
         return True
 
     has_non_polo_type = any(_contains_term(title_clean, w) for w in NON_POLO_WORDS) or (
@@ -2672,6 +2722,24 @@ def should_skip_before_ai(
 
     if AMBIGUOUS_SIZE_PATTERN.search(size_hay):
         return "tamanho ambíguo (S/M, M/L, L/XL ou XL/XXL)"
+    m_vneck = VNECK_MULTI_LANG_PATTERN.search(text_hay)
+    if m_vneck:
+        return f"gola em V excluída ({m_vneck.group(0).strip()})"
+    m_non_garment = UNDERWEAR_SOCKS_SWIM_PATTERN.search(title_l)
+    if m_non_garment:
+        return f"roupa interior/meias/banho excluída ({m_non_garment.group(0).strip()})"
+    m_hat = HEADWEAR_TITLE_PATTERN.search(title_l)
+    if m_hat:
+        return f"acessório/chapéu excluído ({m_hat.group(0).strip()})"
+    m_lot = MULTI_ITEM_LOT_TITLE_PATTERN.search(title_l)
+    if m_lot:
+        return f"lote de várias peças excluído ({m_lot.group(0).strip()})"
+    m_kids = KIDS_GARMENT_PATTERN.search(title_l) or KIDS_GARMENT_PATTERN.search(size_l)
+    if m_kids:
+        return f"vestuário infantil/júnior excluído ({m_kids.group(0).strip()})"
+    m_sub = EXCLUDED_SUBBRAND_PATTERN.search(text_hay)
+    if m_sub:
+        return f"sub-linha excluída ({m_sub.group(0).strip()})"
     m_sport = SPORT_SYNTHETIC_PATTERN.search(text_hay)
     if m_sport:
         return f"roupa desportiva/sintética excluída ({m_sport.group(0).strip()})"
@@ -5112,6 +5180,7 @@ def main() -> None:
     if file_log_handler is not None:
         file_log_handler.flush()
         log.removeHandler(file_log_handler)
+        logging.getLogger("ai_auditor_core").removeHandler(file_log_handler)
         file_log_handler.close()
 
 
