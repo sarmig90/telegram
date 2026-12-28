@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290939",
     "bilbiamtengarsada/290940",
     "bilbiamtengarsada/290941",
     "bilbiamtengarsada/290942",
@@ -2005,7 +2004,8 @@
     "chollometro/91206",
     "descontosAinanas/185196",
     "descontosAinanas/185197",
-    "chollometro/91207"
+    "chollometro/91207",
+    "bilbiamtengarsada/291839"
   ],
   "alerted_items": {
     "asin:B0HDLM434Q": {
@@ -2359,6 +2359,10 @@
     "asin:B0HN2KMWWW": {
       "ts": 1798443671,
       "price": 146.78
+    },
+    "asin:B06XFYRV1K": {
+      "ts": 1798445505,
+      "price": 17.79
     }
   },
   "evaluated_items": {
@@ -3845,6 +3849,10 @@
     "asin:B0HN2KMWWW": {
       "ts": 1798443653,
       "price": 146.78
+    },
+    "asin:B06XFYRV1K": {
+      "ts": 1798445341,
+      "price": 17.79
     }
   },
   "evaluated_fingerprints": [
@@ -10780,12 +10788,30 @@
       "ts": 1798445147.9676387,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185196"
+    },
+    {
+      "tokens": [
+        "levi's",
+        "new",
+        "duncan",
+        "cinto",
+        "casual",
+        "preto",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 17.79,
+      "ts": 1798445341.6034567,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291839"
     }
   ],
   "pending_verify": {},
   "verifier_usage": {
     "gemini-3.6-flash": [
-      1798445242.5410318
+      1798445242.5410318,
+      1798445477.5401983
     ],
     "gemini-4-hydrogen": [],
     "gemini-3.5-flash-lite": [],
@@ -12561,6 +12587,23 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185196",
       "produto": "Boss Polo para Homem (Tamanho M), 1 unidade"
+    },
+    {
+      "tokens": [
+        "levi's",
+        "cinto",
+        "casual",
+        "preto",
+        "new",
+        "duncan"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 17.79,
+      "ts": 1798445505.5690932,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/291839",
+      "produto": "Levi's, Cinto casual preto New Duncan (1 unidade)"
     }
   ],
   "tg_update_offset": 162590788,
@@ -12606,7 +12649,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 77
+      "2026-12-28": 79
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23586,6 +23629,13 @@
         "p": 146.78,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B06XFYRV1K": [
+      {
+        "ts": 1798445341,
+        "p": 17.79,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -23789,7 +23839,8 @@
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
-      1798445147.967596
+      1798445147.967596,
+      1798445341.60341
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23880,9 +23931,9 @@
         "super_published": 30
       },
       "2026-12-28": {
-        "seen": 34,
-        "evaluated": 28,
-        "published": 11,
+        "seen": 35,
+        "evaluated": 29,
+        "published": 12,
         "super_published": 5
       }
     },
@@ -24394,11 +24445,12 @@
       }
     },
     "2026-12-28": {
-      "e1_candidates": 29,
-      "e2_audited": 29,
-      "e2_approved": 16,
+      "e1_candidates": 30,
+      "e2_audited": 30,
+      "e2_approved": 17,
       "e2_rejected": 13,
-      "e2_batches": 21,
+      "e2_batches": 22,
+      "e2_batches_vision": 2,
       "rej_low_disc": 15,
       "rej_no_sources": 8,
       "rej_dup": 10,
@@ -24421,16 +24473,15 @@
           "5xx": 1
         },
         "gemini-helium": {
-          "5xx": 1
+          "5xx": 2
         },
         "gemini-4-hydrogen": {
-          "5xx": 1
+          "5xx": 2
         },
         "gemini-3.8-flash": {
-          "5xx": 1
+          "5xx": 2
         }
-      },
-      "e2_batches_vision": 1
+      }
     }
   }
 }
