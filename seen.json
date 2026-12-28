@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/91090",
     "bilbiamtengarsada/291177",
     "bilbiamtengarsada/291178",
     "bilbiamtengarsada/291179",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185364",
     "descontosAinanas/185365",
     "chollometro/91243",
-    "descontosAinanas/185366"
+    "descontosAinanas/185366",
+    "bilbiamtengarsada/292131"
   ],
   "alerted_items": {
     "asin:B0F6X4MK28": {
@@ -4379,6 +4379,10 @@
     "asin:B0G2M3YCGP": {
       "ts": 1798498549,
       "price": 6.41
+    },
+    "asin:B00IA01MHW": {
+      "ts": 1798499452,
+      "price": 52.13
     }
   },
   "evaluated_fingerprints": [
@@ -12456,6 +12460,28 @@
       "ts": 1798498549.2499259,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185366"
+    },
+    {
+      "tokens": [
+        "l'or",
+        "espresso",
+        "ristretto",
+        "intensidade",
+        "11",
+        "200",
+        "capsulas",
+        "cafe",
+        "compativeis",
+        "nespresso"
+      ],
+      "codes": [
+        "200"
+      ],
+      "strong_codes": [],
+      "price": 52.13,
+      "ts": 1798499452.679674,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292131"
     }
   ],
   "pending_verify": {},
@@ -12641,7 +12667,9 @@
     "nvidia:z-ai/glm-5.3-flash": [],
     "openrouter:z-ai/glm-5.3:free": [],
     "nvidia:moonshotai/kimi-k3.1-pro": [],
-    "nvidia:qwen/qwen4-35b-a3b": [],
+    "nvidia:qwen/qwen4-35b-a3b": [
+      1798499454.9088445
+    ],
     "nvidia:thinkingmachines/inkling-2-small": [],
     "openrouter:openrouter/free": [],
     "gemini-helium": [
@@ -12650,7 +12678,8 @@
       1798447077.5751953,
       1798453265.3276443
     ],
-    "sambanova:gemma-4-31B-it": []
+    "sambanova:gemma-4-31B-it": [],
+    "sambanova:gpt-oss-120b": []
   },
   "exhausted_models": {
     "groq:qwen/qwen3.8-27b": {
@@ -15927,7 +15956,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 739
+      "2026-12-28": 741
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27015,24 +27044,18 @@
         "p": 6.41,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B00IA01MHW": [
+      {
+        "ts": 1798499452,
+        "p": 52.13,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798492859,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185342",
-      "produto": "Ventilador de teto Cecotec EnergySilence Aero 4260 Sky",
-      "promo": 66.06,
-      "market": 72.9,
-      "disc": 9,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O desconto real face ao preço praticado no mercado nacional é de apenas 9%, não atingindo o limiar de 35% necessário para ser considerado uma oportunidade impe…",
-      "url": "https://www.amazon.es/dp/B0BPYZNWGT"
-    },
     {
       "ts": 1798492884,
       "channel": "Descontos AINANAS",
@@ -27214,6 +27237,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O produto anunciado é uma marca genérica sem presença comercial reconhecida, sendo significativamente mais caro do que alternativas de marcas de cosmética low-…",
       "url": "https://www.amazon.es/dp/B0G2M3YCGP"
+    },
+    {
+      "ts": 1798499481,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292131",
+      "produto": "L'OR Espresso Ristretto Intensidade 11, Pack 200 cápsulas compatíveis Nespresso",
+      "promo": 52.13,
+      "market": 73.8,
+      "disc": 29,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Preço promocional 52,13€ vs. mediana de retalhistas independentes 79,05€ (≈34% desconto), abaixo do limiar de 35%. Sem histórico Amazon nem registos anteriores…",
+      "url": "https://www.amazon.es/dp/B00IA01MHW"
     }
   ],
   "stage1_usage": {
@@ -27597,7 +27633,8 @@
       1798496785.5726717,
       1798496796.6961193,
       1798496830.591809,
-      1798498549.2498817
+      1798498549.2498817,
+      1798499452.6796389
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -27687,8 +27724,8 @@
         "super_published": 30
       },
       "2026-12-28": {
-        "seen": 326,
-        "evaluated": 294,
+        "seen": 327,
+        "evaluated": 295,
         "published": 125,
         "super_published": 66
       }
@@ -28209,14 +28246,14 @@
       }
     },
     "2026-12-28": {
-      "e1_candidates": 260,
-      "e2_audited": 260,
+      "e1_candidates": 261,
+      "e2_audited": 261,
       "e2_approved": 159,
-      "e2_rejected": 95,
-      "e2_batches": 159,
+      "e2_rejected": 96,
+      "e2_batches": 160,
       "e2_batches_vision": 15,
       "rej_low_disc": 134,
-      "rej_no_sources": 111,
+      "rej_no_sources": 112,
       "rej_low_qual": 3,
       "rej_dup": 127,
       "rej_local": 29,
@@ -28261,6 +28298,9 @@
         "gemini-3.5-flash-lite": {
           "429": 1,
           "5xx": 2
+        },
+        "sambanova:gpt-oss-120b": {
+          "err": 1
         }
       }
     }
