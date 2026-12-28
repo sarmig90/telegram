@@ -4560,3 +4560,35 @@
 16:36:13 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): JACK & JONES Camisola de manga comprida para homem, preto, 1 unidade — O desconto anunciado é de 44% face ao preço base, mas a oferta não possui histórico verificado nem retalhistas independentes suficientes na evidência para garantir confiança alta.
 16:36:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 16:36:14 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-28 16:40:51 WET (#52339143968) =====
+16:40:51 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:40:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292032 (ASIN=B0GSH2GZ98, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:40:57 | INFO | Pesquisa web [tinysearch] 'Relaxdays Mesa de Campismo Dobrável com aspeto de madeira 120 preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [495 hoje, 12147 mês]
+16:40:58 | WARNING | API Gemini indisponível (503 em 1.3s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+16:41:10 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (36.58 EUR vs mediana 51.99 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:41:11 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:41:11 | INFO | [PortugalGeek] A avaliar portugalgeek/306742 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+16:41:15 | INFO | Pesquisa web [tinysearch] 'CG MOBILE Guess Auriculares sem fios Bluetooth aproveite a moda preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [496 hoje, 12148 mês]
+16:41:16 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+16:41:16 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+16:41:20 | INFO | TinyFetch: 2/3 URL(s) lidos -> 2 preço(s) extraído(s) [325/900 hoje, 5787 mês]
+16:41:20 | INFO | Pesquisa web [ddgs] 'CG MOBILE Guess Auriculares sem fios Bluetooth aproveite a moda preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [39 hoje, 1818 mês]
+16:41:26 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [328/900 hoje, 5790 mês]
+16:41:26 | INFO | Pesquisa web [ddgs] 'CG MOBILE Guess Auriculares sem preço' -> 5 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [40 hoje, 1819 mês]
+16:41:35 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): CG Mobile Guess Auriculares sem fios Bluetooth — O preço promocional de 24,12€ apresenta um desconto de 22% face à média de mercado de 30,99€, ficando acima do preço mais baixo encontrado de 17,99€. [Bloqueado Python: mediana real 24.49 EUR -> -2%]
+16:41:36 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+16:41:36 | INFO | [Descontos AINANAS] Sem novas publicações.
+16:41:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:41:36 | INFO | [Chollometro] Sem novas publicações.
+16:41:37 | INFO | Pesquisa reviews [tinysearch] 'Relaxdays Mesa de Campismo Dobrável com aspeto de review pros cons problemas' -> 10 resultado(s) [497 hoje, 12149 mês]
+16:41:37 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:41:37 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+16:41:37 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+16:41:37 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:41:37 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+16:41:38 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+16:41:38 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+16:41:38 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+16:41:38 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+16:41:45 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (41/200 hoje)): Relaxdays Mesa de Campismo Dobrável com aspeto de madeira 120 x 60 cm (1 unidade) (-30% / 15.41 EUR)
