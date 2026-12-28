@@ -1733,3 +1733,57 @@
 2026-12-28 21:21:12 [WARNING] Modelo verificador gemma-4-31b-it falhou: HTTP 503
 2026-12-28 21:21:53 [INFO]   [IA openrouter:openrouter/free+visão · 5/5 fotos] [lacoste_homem_L] #11350675192 'Haut Lacoste' (17.00 € | -63%) -> approved=True score=7 | Sobretudo/casaco de fato de treino Lacoste em algodão 100% confirmado na etiqueta interior, tamanho FR5/US L válido, frente e costas completas e sem defeitos ou desgaste visíveis; não é polo, não é peça antiga nem padrão proibido. Preço à porta (~22,05 €) dentro do teto geral de 24 €.
 2026-12-28 21:21:54 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 12 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
+2026-12-28 21:47:42 [INFO] ========== RUN 2026-12-28 21:47:42 (WET) ==========
+2026-12-28 21:47:42 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Auditorias IA: até 4/marca (fila global 18) | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-28 21:47:42 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-28 21:47:42 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 21:47:42 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-28 21:47:43 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 21:47:43 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-28 21:47:44 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 21:47:44 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-28 21:47:45 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 21:47:45 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-28 21:47:46 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 21:47:46 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-28 21:47:47 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 21:47:47 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-28 21:47:48 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 21:47:48 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-28 21:47:49 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 21:47:49 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-28 21:47:50 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-28 21:47:50 [INFO]   [Detalhe #11351080347] fotos: 3/3 selecionadas | descrição: 25 chars
+2026-12-28 21:47:51 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-28 21:47:53 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-28 21:48:07 [INFO]   [IA gemini+visão · 3/3 fotos] [lacoste_homem_L] #11351080347 'Costume Lacoste' (14.00 € | -68%) -> approved=False score=1 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=18.90 €)] | Peça rejeitada por ser um calção de banho (shorts), categoria proibida pela lista negra de roupa desportiva/sintética.
+2026-12-28 21:48:08 [INFO]   [Detalhe #11350804170] fotos: 4/4 selecionadas | descrição: 104 chars
+2026-12-28 21:48:11 [WARNING] Gemini (gemini-3.5-flash-lite) em 429 — retirado da rotação nesta execução.
+2026-12-28 21:48:13 [INFO]   [IA gemini+visão · 4/4 fotos] [massimo_dutti_homem_L] #11350804170 'Camisas Massimo Dutti hombre' (14.00 € | -66%) -> approved=False score=2 [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=18.90 €); defeito visível, desgaste ou desbotamento] | Anúncio rejeitado devido à ausência de fotos das costas e sinais de desgaste/sujidade visíveis na gola da camisa Massimo Dutti.
+2026-12-28 21:48:14 [INFO]   [Detalhe #11350967814] fotos: 5/5 selecionadas | descrição: 46 chars
+2026-12-28 21:48:19 [INFO]   [IA gemini+visão · 5/5 fotos] [ralph_lauren_homem_L] #11350967814 'Ralph Lauren zwembroek' (15.00 € | -68%) -> approved=False score=5 [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; calças com sintéticos >= 30% (90%)] | Calções de banho Ralph Lauren em bom estado. A peça é sintética, o que é adequado para a categoria.
+2026-12-28 21:48:19 [INFO]   [Detalhe #11350946828] fotos: 4/4 selecionadas | descrição: 50 chars
+2026-12-28 21:48:28 [INFO]   [IA gemini+visão · 4/4 fotos] [gant_homem_L] #11350946828 'Sudadera Gant' (12.00 € | -69%) -> approved=False score=3 [P:53 C:67 cm] [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=16.80 €); etiqueta de tamanho não visível nas fotos; defeito visível, desgaste ou desbotamento; comprimento fora do intervalo (67 cm; alvo 69–80 cm)] | Peça rejeitada devido a sinais claros de desbotamento/desgaste e falta de etiqueta de composição obrigatória para o preço, além de apresentar um comprimento (67 cm) abaixo do limite de segurança para evitar encolhimento.
+2026-12-28 21:48:29 [INFO]   [Detalhe #11350926641] fotos: 10/13 selecionadas (5 primeiras + 5 últimas/etiquetas/fita métrica) | descrição: 780 chars | medidas: L 44 cm / C 67 cm
+2026-12-28 21:48:29 [INFO]   [SKIP pós-detalhe] #11350926641 (Pull Tommy Hilfiger homme L bleu ch): medida nativa de largura/peito fora do intervalo (44 cm; alvo 53–58 cm)
+2026-12-28 21:48:30 [INFO]   [Detalhe #11350936191] fotos: 5/5 selecionadas | descrição: 242 chars
+2026-12-28 21:48:36 [INFO]   [IA gemini+visão · 5/5 fotos] [tommy_hilfiger_homem_L] #11350936191 'Maglione Tommy Hilfiger Uomo a righe blu' (18.00 € | -56%) -> approved=False score=2 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=23.10 €); defeito visível, desgaste ou desbotamento; tamanho na etiqueta incompatível com L ('XL'); tamanho na etiqueta incompatível com L masculino] | Peça rejeitada por incompatibilidade de tamanho (XL vs L pretendido) e presença de desgaste/borboto visível na malha.
+2026-12-28 21:48:36 [INFO]   [Detalhe #11338572423] fotos: 3/3 selecionadas | descrição: 255 chars
+2026-12-28 21:48:36 [INFO]   [SKIP pós-detalhe] #11338572423 (Camisola malha Lion of Porches home): blacklist global (decote em v)
+2026-12-28 21:48:37 [INFO]   [Detalhe #11295538844] fotos: 6/6 selecionadas | descrição: 39 chars
+2026-12-28 21:48:46 [INFO]   [IA gemini+visão · 6/6 fotos] [lion_of_porches_homem_L] #11295538844 'Camisa Lion Of Porches' (15.00 € | -64%) -> approved=False score=1 [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €); etiqueta de tamanho não visível nas fotos; defeito visível, desgaste ou desbotamento] | A peça foi rejeitada devido à presença de furos visíveis no tecido (frente e manga) e à ausência de fotografia das costas.
+2026-12-28 21:48:47 [INFO]   [Detalhe #11338905577] fotos: 5/5 selecionadas | descrição: 48 chars
+2026-12-28 21:48:52 [INFO]   [IA gemini+visão · 5/5 fotos] [sacoor_homem_L] #11338905577 'Malha Sacoor' (12.00 € | -69%) -> approved=False score=5 [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=16.80 €)] | A malha Sacoor parece estar em bom estado, mas a ausência de etiqueta de composição e de medidas físicas impede uma avaliação superior.
+2026-12-28 21:48:53 [INFO]   [Detalhe #11351048021] fotos: 4/4 selecionadas | descrição: 49 chars
+2026-12-28 21:48:58 [INFO]   [IA gemini+visão · 4/4 fotos] [lacoste_homem_L] #11351048021 'Short Lacoste' (15.00 € | -67%) -> approved=False score=2 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €); defeito visível, desgaste ou desbotamento; numeração Lacoste na etiqueta fora de T5 (T4); tamanho na etiqueta incompatível com L masculino] | Peça rejeitada por tamanho inadequado (FR 4 equivale a M, sendo o alvo L) e por apresentar sinais de desgaste/lavagem no tecido.
+2026-12-28 21:48:59 [INFO]   [Detalhe #11350763596] fotos: 8/8 selecionadas | descrição: 215 chars | medidas: L 41 cm / C 64 cm
+2026-12-28 21:48:59 [INFO]   [SKIP pós-detalhe] #11350763596 (Massimo Dutti Navy Blue Button-Up C): medida nativa de largura/peito fora do intervalo (41 cm; alvo 53–58 cm)
+2026-12-28 21:48:59 [INFO]   [Detalhe #11350943161] fotos: 5/5 selecionadas | descrição: 31 chars
+2026-12-28 21:48:59 [INFO]   [SKIP pós-detalhe] #11350943161 (Calças Fato treino homem - Ralph La): roupa desportiva/sintética excluída (fato de treino)
+2026-12-28 21:49:00 [INFO]   [Detalhe #11350987040] fotos: 6/6 selecionadas | descrição: 94 chars
+2026-12-28 21:49:05 [INFO]   [IA gemini+visão · 6/6 fotos] [ralph_lauren_homem_L] #11350987040 'Camicia Ralph Lauren' (17.00 € | -64%) -> approved=False score=4 [GATE: tamanho na etiqueta incompatível com L ('M'); tamanho na etiqueta incompatível com L masculino; padrão proibido/datado] | A peça é rejeitada por apresentar um padrão proibido (xadrez vichy/gingham) e por não corresponder ao tamanho L exigido (etiqueta indica M).
+2026-12-28 21:49:06 [INFO]   [Detalhe #11280674706] fotos: 5/5 selecionadas | descrição: 406 chars
+2026-12-28 21:49:12 [INFO]   [IA gemini+visão · 5/5 fotos] [lion_of_porches_homem_L] #11280674706 'Camisa Lion of Porches às riscas verdes ' (17.00 € | -60%) -> approved=False score=5 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=22.05 €)] | Camisa Lion of Porches em bom estado aparente. A peça cumpre os requisitos básicos, mas falta a etiqueta de composição interior obrigatória para confirmar o material.
+2026-12-28 21:49:13 [INFO]   [Detalhe #11295552877] fotos: 3/3 selecionadas | descrição: 33 chars
+2026-12-28 21:49:13 [INFO]   [SKIP pós-detalhe] #11295552877 (Camisa Sacoor): palavra excluída (slim fit)
+2026-12-28 21:49:13 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 10 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
