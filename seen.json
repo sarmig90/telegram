@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184313",
     "bilbiamtengarsada/290986",
     "bilbiamtengarsada/290987",
     "descontosAinanas/184314",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185228",
     "descontosAinanas/185229",
     "descontosAinanas/185230",
-    "chollometro/91214"
+    "chollometro/91214",
+    "descontosAinanas/185231"
   ],
   "alerted_items": {
     "asin:B0F6X4MK28": {
@@ -3876,6 +3876,10 @@
     "url:chollometro.com/ofertas/kit-hogar-karcher-hidrolimpiadora-k-2-premium-fj-home-110-bar-caudal-360-lh-rendimiento-20-m2h-filtro-agua-42-kg-2133356": {
       "ts": 1798453342,
       "price": 95.46
+    },
+    "asin:B0CP3Y5JJW": {
+      "ts": 1798453552,
+      "price": 19.3
     }
   },
   "evaluated_fingerprints": [
@@ -10572,6 +10576,26 @@
       "ts": 1798453342.0252779,
       "channel": "Chollometro",
       "post_id": "chollometro/91214"
+    },
+    {
+      "tokens": [
+        "blocos",
+        "construcao",
+        "magneticos",
+        "theefun",
+        "52",
+        "pecas",
+        "criares",
+        "figuras",
+        "2d",
+        "estruturas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 19.3,
+      "ts": 1798453552.1928067,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185231"
     }
   ],
   "pending_verify": {},
@@ -12718,7 +12742,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 192
+      "2026-12-28": 193
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12790,13 +12814,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GR9RM27S": [
-      {
-        "ts": 1798020095,
-        "p": 162.63,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0GJ4T4S7K": [
       {
         "ts": 1798020368,
@@ -23716,24 +23733,18 @@
         "p": 95.46,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0CP3Y5JJW": [
+      {
+        "ts": 1798453552,
+        "p": 19.3,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798447883,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291878",
-      "produto": "Pyle, Subwoofer tubular para automóvel PLTB8 de 8 polegadas (1 unidade)",
-      "promo": 42.07,
-      "market": 59.99,
-      "disc": 30,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 42,07 € fica significativamente abaixo do valor habitual praticado no mercado (59,99 €), representando um desconto real de cerca de 30%…",
-      "url": "https://www.amazon.es/dp/B000230LJK"
-    },
     {
       "ts": 1798447950,
       "channel": "Dezcontos.pt",
@@ -23915,6 +23926,19 @@
       "stage": "2.ª auditoria",
       "reason": "Os preços de 149,95 € em dois retalhistas independentes indicam um preço habitual de 149,95 €. O desconto de 29 % resulta numa poupança de 54,49 €, mas não ati…",
       "url": "https://www.chollometro.com/ofertas/kit-hogar-karcher-hidrolimpiadora-k-2-premium-fj-home-110-bar-caudal-360-lh-rendimiento-20-m2h-filtro-agua-42-kg-2133356?utm_source=telegram&utm_medium=social&utm_content=chollometro"
+    },
+    {
+      "ts": 1798453552,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185231",
+      "produto": "Theefun Blocos de construção magnéticos com 52 peças",
+      "promo": 19.3,
+      "market": 26.42,
+      "disc": 27,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um preço promocional de 19,30€, mas não existem retalhistas independentes suficientes na evidência para confirmar o preço de mercado de form…",
+      "url": "https://www.amazon.es/dp/B0CP3Y5JJW"
     }
   ],
   "stage1_usage": {
@@ -23980,7 +24004,8 @@
       1798452951.9111514,
       1798452963.427946,
       1798453257.3522117,
-      1798453342.0252345
+      1798453342.0252345,
+      1798453552.1927626
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -24150,8 +24175,8 @@
         "super_published": 6
       },
       "2026-12-28": {
-        "seen": 49,
-        "evaluated": 23,
+        "seen": 50,
+        "evaluated": 24,
         "published": 8,
         "super_published": 4
       }
@@ -24593,7 +24618,7 @@
       "e2_batches": 49,
       "e2_batches_vision": 13,
       "rej_low_disc": 22,
-      "rej_no_sources": 27,
+      "rej_no_sources": 28,
       "rej_low_qual": 2,
       "rej_dup": 35,
       "rej_local": 10,
