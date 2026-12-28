@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184271",
     "bilbiamtengarsada/290937",
     "bilbiamtengarsada/290938",
     "descontosAinanas/184272",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185192",
     "descontosAinanas/185193",
     "chollometro/91205",
-    "descontosAinanas/185194"
+    "descontosAinanas/185194",
+    "descontosAinanas/185195"
   ],
   "alerted_items": {
     "asin:B0HDLM434Q": {
@@ -2355,6 +2355,10 @@
     "asin:B0915YKSQ4": {
       "ts": 1798443068,
       "price": 16.52
+    },
+    "asin:B0HN2KMWWW": {
+      "ts": 1798443671,
+      "price": 146.78
     }
   },
   "evaluated_items": {
@@ -3837,6 +3841,10 @@
     "asin:B0915YKSQ4": {
       "ts": 1798443062,
       "price": 16.52
+    },
+    "asin:B0HN2KMWWW": {
+      "ts": 1798443653,
+      "price": 146.78
     }
   },
   "evaluated_fingerprints": [
@@ -10736,6 +10744,27 @@
       "ts": 1798443062.2833328,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185194"
+    },
+    {
+      "tokens": [
+        "caixa",
+        "areia",
+        "automatica",
+        "autolimpante",
+        "gatos",
+        "80l",
+        "controlo",
+        "app",
+        "controlas"
+      ],
+      "codes": [
+        "80l"
+      ],
+      "strong_codes": [],
+      "price": 146.78,
+      "ts": 1798443653.36881,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185195"
     }
   ],
   "pending_verify": {},
@@ -10770,7 +10799,8 @@
       1798439468.7280624,
       1798440956.1048048,
       1798441340.2659879,
-      1798443065.384982
+      1798443065.384982,
+      1798443656.3606997
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -12522,6 +12552,25 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185194",
       "produto": "PUMA Teamliga Pro, 1 unidade"
+    },
+    {
+      "tokens": [
+        "pawhut",
+        "caixa",
+        "areia",
+        "autolimpante",
+        "gatos",
+        "80l"
+      ],
+      "codes": [
+        "80l"
+      ],
+      "strong_codes": [],
+      "price": 146.78,
+      "ts": 1798443671.0113344,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185195",
+      "produto": "PawHut Caixa de Areia Autolimpante para Gatos 80L"
     }
   ],
   "tg_update_offset": 162590788,
@@ -12567,7 +12616,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 73
+      "2026-12-28": 75
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12623,7 +12672,7 @@
       "2026-12-25": 249,
       "2026-12-26": 268,
       "2026-12-27": 365,
-      "2026-12-28": 52
+      "2026-12-28": 55
     },
     "vinted": {
       "2026-12-13": 6,
@@ -23542,6 +23591,13 @@
         "p": 16.52,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0HN2KMWWW": [
+      {
+        "ts": 1798443653,
+        "p": 146.78,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -24104,7 +24160,8 @@
       1798441302.0044286,
       1798441337.0781317,
       1798441854.9529216,
-      1798443062.2832952
+      1798443062.2832952,
+      1798443653.3687656
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -24275,9 +24332,9 @@
         "super_published": 6
       },
       "2026-12-28": {
-        "seen": 13,
-        "evaluated": 9,
-        "published": 3,
+        "seen": 14,
+        "evaluated": 10,
+        "published": 4,
         "super_published": 2
       }
     },
@@ -24710,19 +24767,19 @@
       }
     },
     "2026-12-28": {
-      "e1_candidates": 27,
-      "e2_audited": 27,
-      "e2_approved": 14,
+      "e1_candidates": 28,
+      "e2_audited": 28,
+      "e2_approved": 15,
       "e2_rejected": 13,
-      "e2_batches": 19,
+      "e2_batches": 20,
       "rej_low_disc": 15,
       "rej_no_sources": 8,
       "rej_dup": 9,
       "rej_local": 3,
-      "amz_eu_checked": 10,
+      "amz_eu_checked": 11,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 19
+          "err": 20
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 3
