@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/290968",
-    "chollometro/91061",
-    "chollometro/91062",
     "bilbiamtengarsada/290969",
     "bilbiamtengarsada/290970",
     "bilbiamtengarsada/290971",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/291879",
     "bilbiamtengarsada/291880",
     "bilbiamtengarsada/291881",
-    "descontosAinanas/185205"
+    "descontosAinanas/185205",
+    "descontosAinanas/185206",
+    "descontosAinanas/185207",
+    "chollometro/91210"
   ],
   "alerted_items": {
     "asin:B0GSH6FCBN": {
@@ -4109,6 +4109,14 @@
     "asin:B0FWL55HH6": {
       "ts": 1798448473,
       "price": 28.45
+    },
+    "asin:B0BGLTYW59": {
+      "ts": 1798448764,
+      "price": 16.72
+    },
+    "asin:B07T5SJMZ4": {
+      "ts": 1798448779,
+      "price": 26.22
     }
   },
   "evaluated_fingerprints": [
@@ -11810,6 +11818,42 @@
       "ts": 1798448157.3163717,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291881"
+    },
+    {
+      "tokens": [
+        "blocos",
+        "magneticos",
+        "coodoo",
+        "um",
+        "conjunto",
+        "40",
+        "pecas",
+        "construcao"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.72,
+      "ts": 1798448764.302693,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185206"
+    },
+    {
+      "tokens": [
+        "este",
+        "pack",
+        "qualidade",
+        "permite-te",
+        "renovar",
+        "stock",
+        "roupa",
+        "interior"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 26.22,
+      "ts": 1798448779.082131,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185207"
     }
   ],
   "pending_verify": {},
@@ -11847,7 +11891,8 @@
       1798446877.2727695,
       1798447467.0574846,
       1798447747.1325388,
-      1798447949.0154705
+      1798447949.0154705,
+      1798448897.570188
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -14161,7 +14206,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 158
+      "2026-12-28": 162
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25147,37 +25192,25 @@
         "p": 2.0,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0BGLTYW59": [
+      {
+        "ts": 1798448764,
+        "p": 16.72,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B07T5SJMZ4": [
+      {
+        "ts": 1798448779,
+        "p": 26.22,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798446858,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291855",
-      "produto": "Joyreal, conjunto de instrumentos musicais de madeira Montessori para crianças (8 instrum…",
-      "promo": 22.81,
-      "market": 31.74,
-      "disc": 28,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Sem pelo menos 2 retalhistas independentes para a marca específica Joyreal e com um desconto de apenas 28% sobre a média recente, a oferta não atinge os critér…",
-      "url": "https://www.amazon.es/dp/B0D9XFPC6X"
-    },
-    {
-      "ts": 1798446875,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291856",
-      "produto": "Hot Wheels Premium McLaren F1 Lando Norris #4, 1 unidade",
-      "promo": 7.01,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Não foram encontradas fontes independentes de preço para o mesmo modelo; sem dados de preço habitual a validar o desconto.",
-      "url": "https://www.amazon.es/dp/B0F9Z1LYLZ"
-    },
     {
       "ts": 1798446875,
       "channel": "Dezcontos.pt",
@@ -25346,6 +25379,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 86,90 € é superior aos valores praticados por outros retalhistas no mercado, não constituindo qualquer desconto real ou mínimo histórico…",
       "url": "https://www.amazon.es/dp/B0F9XWWXNW"
+    },
+    {
+      "ts": 1798448779,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185207",
+      "produto": "Jack & Jones Pack 7 Boxers (Homem)",
+      "promo": 26.22,
+      "market": 50.81,
+      "disc": 48,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um preço promocional de 26,22€ face ao valor de referência de 50,81€, mas a ausência de pelo menos dois retalhistas independentes na evidênc…",
+      "url": "https://www.amazon.es/dp/B07T5SJMZ4"
+    },
+    {
+      "ts": 1798448898,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185206",
+      "produto": "Coodoo, Blocos Magnéticos Pack 40 Peças",
+      "promo": 16.72,
+      "market": 30.49,
+      "disc": 45,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Apenas a Amazon indica preço habitual de 30,49 €, mas não há retalhistas independentes que vendam o mesmo pack de 40 peças; assim a confiança é baixa e o desco…",
+      "url": "https://www.amazon.es/dp/B0BGLTYW59"
     }
   ],
   "stage1_usage": {
@@ -25393,7 +25452,9 @@
       1798447883.7253025,
       1798447893.2340076,
       1798448143.051677,
-      1798448157.3163214
+      1798448157.3163214,
+      1798448764.302651,
+      1798448779.0820818
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25563,8 +25624,8 @@
         "super_published": 6
       },
       "2026-12-28": {
-        "seen": 24,
-        "evaluated": 14,
+        "seen": 26,
+        "evaluated": 16,
         "published": 5,
         "super_published": 3
       }
@@ -25638,7 +25699,7 @@
         "super_published": 1
       },
       "2026-12-28": {
-        "seen": 6
+        "seen": 7
       }
     },
     "portugalgeek": {
@@ -25998,22 +26059,22 @@
       }
     },
     "2026-12-28": {
-      "e1_candidates": 65,
-      "e2_audited": 65,
+      "e1_candidates": 66,
+      "e2_audited": 66,
       "e2_approved": 41,
-      "e2_rejected": 23,
-      "e2_batches": 38,
+      "e2_rejected": 24,
+      "e2_batches": 39,
       "e2_batches_vision": 9,
       "rej_low_disc": 18,
-      "rej_no_sources": 20,
+      "rej_no_sources": 22,
       "rej_low_qual": 2,
       "rej_dup": 19,
-      "rej_local": 6,
+      "rej_local": 7,
       "amz_eu_checked": 15,
       "ss_private_sent": 1,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 26
+          "err": 27
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 3
@@ -26028,16 +26089,16 @@
           "5xx": 1
         },
         "gemini-helium": {
-          "5xx": 10
+          "5xx": 11
         },
         "gemini-4-hydrogen": {
-          "5xx": 9
+          "5xx": 10
         },
         "gemini-3.8-flash": {
-          "5xx": 9
+          "5xx": 10
         },
         "gemini-3.6-flash": {
-          "5xx": 6
+          "5xx": 7
         },
         "groq:openai/gpt-oss-120b": {
           "429": 2
