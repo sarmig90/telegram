@@ -187,3 +187,31 @@
 00:41:04 | INFO | [Descontos AINANAS] Sem novas publicações.
 00:41:04 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 00:41:04 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-28 00:45:51 WET (#52197226488) =====
+00:45:51 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:45:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291819 (ASIN=B0BKQSKQRP, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:45:54 | INFO | Pesquisa web [tinysearch] 'Columbia Glennaker Casaco impermeável para homem preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [22 hoje, 11674 mês]
+00:45:54 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:45:54 | INFO | Pesquisa web [exa] 'Columbia Glennaker Casaco impermeável para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [4/45 hoje, 858 mês]
+00:45:57 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (27.5 EUR vs mediana 43.99 EUR, -37%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:45:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291820 (ASIN=B0999GVGY1, modelo=gemini-3.1-flash-lite)...
+00:46:00 | INFO | Pesquisa web [tinysearch] 'Uvex Kid 2 CC Capacete infantil de ciclismo rosa com preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [23 hoje, 11675 mês]
+00:46:12 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (21.82 EUR vs mediana 32.3 EUR, -32%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:46:13 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:46:13 | INFO | [PortugalGeek] Sem novas publicações.
+00:46:13 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:46:13 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:46:13 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:46:13 | INFO | [Chollometro] Sem novas publicações.
+00:46:15 | INFO | Pesquisa reviews [tinysearch] 'Columbia Glennaker Lake II, casaco impermeável para homem review pros cons problemas' -> 10 resultado(s) [24 hoje, 11676 mês]
+00:46:18 | INFO | Pesquisa reviews [tinysearch] 'Uvex Kid 2 CC, capacete infantil de ciclismo review pros cons problemas' -> 10 resultado(s) [25 hoje, 11677 mês]
+00:46:18 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:46:18 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:46:18 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:46:18 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:46:18 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (2 imagem(ns))...
+00:46:18 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+00:46:18 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+00:46:21 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Columbia Glennaker Lake II, casaco impermeável para homem, 1 unidade — Preço promocional de 27,50€ representa um desconto real de ~37% face à mediana de mercado independente (43,99€). Marca Columbia com reputação sólida nesta categoria. [Bloqueado Python (2.ª auditoria): mediana real 39.99 EUR -> -31%]
+00:46:21 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Uvex Kid 2 CC, capacete infantil de ciclismo, 1 unidade — Preço de 21,82€ é significativamente inferior ao preço de mercado independente (32,30€), representando um desconto de ~32%. Marca Uvex é especialista em proteção desportiva. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
