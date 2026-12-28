@@ -5180,3 +5180,34 @@
 18:01:42 | INFO | [Descontos AINANAS] Sem novas publicações.
 18:01:42 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:01:42 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-28 18:05:57 WET (#52354165221) =====
+18:05:57 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:05:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292070 (ASIN=B0G16JJ5MR, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+18:06:01 | INFO | Pesquisa web [tinysearch] 'Furby Furblets Star Wars Grogu Peluche eletrónico colecionável preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [589 hoje, 12241 mês]
+18:06:03 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.59 EUR vs mediana 16.99 EUR, -32%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+18:06:03 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/291924): bilbiamtengarsada/292071
+18:06:04 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:06:04 | INFO | [PortugalGeek] Sem novas publicações.
+18:06:04 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:06:04 | INFO | [Descontos AINANAS] Sem novas publicações.
+18:06:04 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:06:05 | INFO | [Chollometro] Cooldown avaliação levantado por baixa de preço (asin:B0FY5NK8X3: 20.32 -> 16.99 EUR): chollometro/91234
+18:06:05 | INFO | [Chollometro] A avaliar chollometro/91234 (ASIN=B0FY5NK8X3, modelo=gemini-3.1-flash-lite)...
+18:06:18 | INFO | TinyFetch: 1/3 URL(s) lidos -> 1 preço(s) extraído(s) [371/900 hoje, 5833 mês]
+18:06:18 | INFO | Pesquisa web [tinysearch] 'WORKPRO juego de destornillador trinquete magnético 42 en 1 preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [590 hoje, 12242 mês]
+18:06:18 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:06:18 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:06:21 | WARNING | Erro na pesquisa ddgs (WORKPRO juego de destornillador trinquete magnético 42 en 1 preço Portugal Espanha): No results found.
+18:06:28 | INFO | [Chollometro] Rejeitado (gemini-3.1-flash-lite | alta): WORKPRO Conjunto de chaves de fendas e roquete 42 em 1 — O preço promocional de 16,99€ representa um desconto real de cerca de 23% face à média de mercado, não atingindo o limiar de 35% necessário para ser considerado imperdível. [Bloqueado Python: mediana real 22.21 EUR -> -24%]
+18:06:29 | INFO | Pesquisa reviews [tinysearch] 'Hasbro Furby Furblets Star Wars Grogu review pros cons problemas' -> 10 resultado(s) [591 hoje, 12243 mês]
+18:06:29 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:06:29 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:06:29 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:06:29 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:06:29 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+18:06:29 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+18:06:29 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+18:06:29 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+18:06:29 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+18:06:36 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (58/200 hoje)): Hasbro Furby Furblets Star Wars Grogu, 1 unidade (-30% / 4.86 EUR)
