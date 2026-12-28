@@ -461,3 +461,33 @@
 01:37:04 | WARNING | API Gemini indisponível (503 em 0.5s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 01:37:12 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.5s) na Etapa 1 — failover imediato no pool.
 01:37:12 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-28 01:40:44 WET (#52203895908) =====
+01:40:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+01:40:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291836 (ASIN=B0GGB8RF5D, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+01:40:47 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger New Slim Cody T-shirt de manga curta com preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [53 hoje, 11705 mês]
+01:40:47 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger New Slim Cody T-shirt de manga preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [54 hoje, 11706 mês]
+01:40:49 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.85 EUR vs mediana 32.35 EUR, -51%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+01:40:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291837 (ASIN=B0CBQ1D8JK, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+01:40:52 | INFO | Pesquisa web [tinysearch] 'Michael Kors Lg Shldr Tote Mala de ombro preta para preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [55 hoje, 11707 mês]
+01:40:53 | INFO | Pesquisa web [tinysearch] 'Michael Kors Lg Shldr Tote Mala de ombro preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [56 hoje, 11708 mês]
+01:41:00 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (179.92 EUR vs mediana 257.54 EUR, -30%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+01:41:00 | INFO | [Dezcontos.pt] Ignorado (filtro local): bilbiamtengarsada/291838
+01:41:01 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+01:41:01 | INFO | [PortugalGeek] Sem novas publicações.
+01:41:01 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+01:41:01 | INFO | [Descontos AINANAS] Sem novas publicações.
+01:41:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+01:41:01 | INFO | [Chollometro] Sem novas publicações.
+01:41:06 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger New Slim Cody T-shirt de manga review pros cons problemas' -> 8 resultado(s) [57 hoje, 11709 mês]
+01:41:10 | INFO | Pesquisa reviews [tinysearch] 'Michael Kors Lg Shldr Tote review pros cons problemas' -> 3 resultado(s) [58 hoje, 11710 mês]
+01:41:10 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+01:41:10 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+01:41:10 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+01:41:10 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+01:41:10 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (2 imagem(ns))...
+01:41:11 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+01:41:11 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+01:41:11 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+01:41:15 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (4/95 hoje)): Tommy Hilfiger New Slim Cody T-shirt de manga curta, 1 unidade (-51% / 16.5 EUR)
+01:41:15 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Michael Kors Large Shoulder Tote, 1 unidade — O preço habitual médio verificado é 179,21 €, ligeiramente inferior ao preço promocional de 179,92 €, não existindo poupança real.
