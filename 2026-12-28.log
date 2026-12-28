@@ -3135,3 +3135,29 @@
 12:36:44 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 12:36:46 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Haokoo Secador de cabelo profissional iónico de 150 000 rpm com difusor, preto mate, 1 unidade — Não foram encontradas fontes independentes de preço para o mesmo modelo; sem comprovação de desconto real.
 12:36:46 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Helly Hansen Pinehurst Boots, 1 par — Preço habitual médio de €121,90; desconto real de 60 % (≈€73,24). Oferta muito abaixo do mercado e da média histórica, tornando‑a imperdível. [Bloqueado Python (2.ª auditoria): teto média 90d 60.53 EUR (lojas 106.90 EUR) -> -20%]
+
+===== RUN 2026-12-28 12:40:44 WET (#52296982294) =====
+12:40:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:40:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291945 (ASIN=B0FH5FGNP8, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:40:48 | INFO | Pesquisa web [tinysearch] 'TUBBZ Wicked Dorothy Gale Pato colecionável com 9 cm preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [325 hoje, 11977 mês]
+12:40:50 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (8.94 EUR vs mediana 22.45 EUR, -60%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:40:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291946 (ASIN=B0GNMR2J1J, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:40:52 | INFO | Pesquisa web [tinysearch] 'Rowenta Force Pro 300 Centro de engomar com jato de preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [326 hoje, 11978 mês]
+12:41:04 | INFO | Amazon EU [B0GNMR2J1J]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 91.48 € [202/900 hoje, 5664 mês]
+12:41:04 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Rowenta Force Pro 300 VR5430 (1 unidade) — O centro de engomar Rowenta Force Pro 300 está disponível por 91,48€, abaixo da média de 132,14€ e do preço de referência de outras plataformas, representando um excelente desconto de 31%. [Bloqueado Python: mediana real 94.99 EUR -> -4%]
+12:41:05 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:41:05 | INFO | [PortugalGeek] Sem novas publicações.
+12:41:05 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:41:05 | INFO | [Descontos AINANAS] Sem novas publicações.
+12:41:05 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:41:05 | INFO | [Chollometro] Sem novas publicações.
+12:41:08 | INFO | Pesquisa reviews [tinysearch] 'TUBBZ Wicked Dorothy Gale | Pato colecionável com review pros cons problemas' -> 10 resultado(s) [327 hoje, 11979 mês]
+12:41:08 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+12:41:08 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:41:08 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:41:08 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+12:41:08 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (1 imagem(ns))...
+12:41:08 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+12:41:08 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+12:41:08 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+12:41:13 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (47/95 hoje)): TUBBZ Wicked Dorothy Gale, 9 cm, 1 unidade (-64% / 16.01 EUR)
