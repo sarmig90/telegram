@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184263",
-    "descontosAinanas/184264",
     "bilbiamtengarsada/290935",
     "descontosAinanas/184265",
     "descontosAinanas/184266",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185183",
     "descontosAinanas/185184",
     "descontosAinanas/185185",
-    "descontosAinanas/185186"
+    "descontosAinanas/185186",
+    "descontosAinanas/185187",
+    "descontosAinanas/185188"
   ],
   "alerted_items": {
     "asin:B0HDLM434Q": {
@@ -2347,6 +2347,10 @@
     "asin:B0GGB8RF5D": {
       "ts": 1798422075,
       "price": 15.85
+    },
+    "asin:B0BGVQ3FL2": {
+      "ts": 1798440958,
+      "price": 29.67
     }
   },
   "evaluated_items": {
@@ -3817,6 +3821,10 @@
     "asin:B000WNAEJ2": {
       "ts": 1798440367,
       "price": 18.04
+    },
+    "asin:B0BGVQ3FL2": {
+      "ts": 1798440952,
+      "price": 29.67
     }
   },
   "evaluated_fingerprints": [
@@ -10670,6 +10678,26 @@
       "ts": 1798440367.760657,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185185"
+    },
+    {
+      "tokens": [
+        "colete",
+        "forro",
+        "polar",
+        "helly",
+        "hansen",
+        "varde",
+        "2.0",
+        "homem"
+      ],
+      "codes": [
+        "2.0"
+      ],
+      "strong_codes": [],
+      "price": 29.67,
+      "ts": 1798440952.7715902,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185188"
     }
   ],
   "pending_verify": {},
@@ -10701,7 +10729,8 @@
       1798421489.9348385,
       1798422071.2161736,
       1798437949.4483685,
-      1798439468.7280624
+      1798439468.7280624,
+      1798440956.1048048
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -12421,6 +12450,24 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/291836",
       "produto": "Tommy Hilfiger New Slim Cody T-shirt de manga curta, 1 unidade"
+    },
+    {
+      "tokens": [
+        "helly",
+        "hansen",
+        "varde",
+        "2.0",
+        "fleece"
+      ],
+      "codes": [
+        "2.0"
+      ],
+      "strong_codes": [],
+      "price": 29.67,
+      "ts": 1798440958.6720586,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185188",
+      "produto": "Helly Hansen Varde 2.0 Fleece, 1 unidade"
     }
   ],
   "tg_update_offset": 162590788,
@@ -12466,7 +12513,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 63
+      "2026-12-28": 65
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23446,6 +23493,13 @@
         "p": 18.04,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0BGVQ3FL2": [
+      {
+        "ts": 1798440952,
+        "p": 29.67,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -24003,7 +24057,8 @@
       1798422060.4796627,
       1798437946.6930034,
       1798439465.4984078,
-      1798440367.760619
+      1798440367.760619,
+      1798440952.7715526
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": [
@@ -24174,9 +24229,10 @@
         "super_published": 6
       },
       "2026-12-28": {
-        "seen": 5,
-        "evaluated": 4,
-        "published": 1
+        "seen": 7,
+        "evaluated": 5,
+        "published": 2,
+        "super_published": 1
       }
     },
     "chollometro": {
@@ -24605,19 +24661,19 @@
       }
     },
     "2026-12-28": {
-      "e1_candidates": 24,
-      "e2_audited": 24,
-      "e2_approved": 12,
+      "e1_candidates": 25,
+      "e2_audited": 25,
+      "e2_approved": 13,
       "e2_rejected": 12,
-      "e2_batches": 16,
+      "e2_batches": 17,
       "rej_low_disc": 14,
       "rej_no_sources": 6,
-      "rej_dup": 6,
+      "rej_dup": 7,
       "rej_local": 1,
       "amz_eu_checked": 10,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 16
+          "err": 17
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 3
