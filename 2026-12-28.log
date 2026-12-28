@@ -4854,3 +4854,53 @@
 17:12:18 | WARNING | API Gemini indisponível (503 em 0.8s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 17:12:27 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.7s) na Etapa 1 — failover imediato no pool.
 17:12:27 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-28 17:15:46 WET (#52345407768) =====
+17:15:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:15:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292047 (ASIN=B0B5TGHV8G, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+17:15:51 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://tuecompra.pt/estofados-e-interiores -> https://tuecompra.pt/estofados-e-interiores/
+17:16:13 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [348/900 hoje, 5810 mês]
+17:16:13 | INFO | Pesquisa web [tinysearch] 'GOOACC Kit de 19 ferramentas para remoção de molduras e preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [539 hoje, 12191 mês]
+17:16:13 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+17:16:13 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+17:16:18 | INFO | Pesquisa web [ddgs] 'GOOACC Kit de 19 ferramentas para remoção de molduras e preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [43 hoje, 1822 mês]
+17:16:21 | INFO | Pesquisa web [ddgs] 'GOOACC Kit de 19 ferramentas preço' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [44 hoje, 1823 mês]
+17:16:21 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+17:16:23 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (21.7 EUR vs mediana 38.29 EUR, -43%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+17:16:23 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:16:23 | INFO | [PortugalGeek] Sem novas publicações.
+17:16:24 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:16:24 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185300 (ASIN=B0FY5NK8X3, modelo=gemini-3.1-flash-lite)...
+17:16:25 | INFO | Pesquisa web [tinysearch] 'Jogo de chaves de parafusos de roquete WORKPRO 42 em preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [540 hoje, 12192 mês]
+17:16:36 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Jogo de chaves de parafusos de roquete WORKPRO 42 em 1 — O preço promocional de 20,32€ apresenta um desconto de cerca de 34% face ao único retalhista especializado encontrado (30,90€). Embora seja um bom preço para a marca, não atinge o critério de imperdível por falta de maior concorrência de preços no mercado nacional.
+17:16:36 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185301 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+17:16:47 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [349/900 hoje, 5811 mês]
+17:16:47 | INFO | Pesquisa web [tinysearch] 'Óculos inteligentes Bluetooth OhO Elite unissexo preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [541 hoje, 12193 mês]
+17:16:50 | INFO | Pesquisa web [ddgs] 'Óculos inteligentes Bluetooth OhO Elite unissexo preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [45 hoje, 1824 mês]
+17:16:53 | INFO | Pesquisa web [ddgs] 'Óculos inteligentes Bluetooth OhO Elite preço' -> 4 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [46 hoje, 1825 mês]
+17:17:03 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (16.55 EUR vs mediana 35.34 EUR, -53%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+17:17:03 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185302 (ASIN=B0DTHR892R, modelo=gemini-3.1-flash-lite)...
+17:17:05 | INFO | Pesquisa web [tinysearch] 'Extensão Ravensburger GraviTrax Junior Dino com 33 peças incluindo dinossauros preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [542 hoje, 12194 mês]
+17:17:14 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (16.34 EUR vs mediana 25.4 EUR, -36%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+17:17:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:17:14 | INFO | [Chollometro] Sem novas publicações.
+17:17:17 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://tuecompra.pt/estofados-e-interiores -> https://tuecompra.pt/estofados-e-interiores/
+17:17:36 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [351/900 hoje, 5813 mês]
+17:17:36 | INFO | Reforço 2.ª auditoria [tinysearch] 'GOOACC Kit de 19 ferramentas para remoção de molduras preço Portugal Espanha' -> 4 resultado(s) (2 com preço, 2 indep., 0 hist.) [543 hoje, 12195 mês]
+17:17:37 | INFO | Pesquisa reviews [tinysearch] 'GOOACC Kit de 19 ferramentas para remoção de review pros cons problemas' -> 2 resultado(s) [544 hoje, 12196 mês]
+17:17:44 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [353/900 hoje, 5815 mês]
+17:17:44 | INFO | Reforço 2.ª auditoria [tinysearch] 'Óculos inteligentes OhO Sunshine Elite Bluetooth preço Portugal Espanha' -> 3 resultado(s) (0 com preço, 0 indep., 0 hist.) [545 hoje, 12197 mês]
+17:17:45 | INFO | Pesquisa reviews [tinysearch] 'Óculos inteligentes OhO Sunshine Elite Bluetooth review pros cons problemas' -> 10 resultado(s) [546 hoje, 12198 mês]
+17:17:48 | INFO | Pesquisa reviews [tinysearch] 'Ravensburger GraviTrax Junior Extensão Dino review pros cons problemas' -> 10 resultado(s) [547 hoje, 12199 mês]
+17:17:48 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:17:48 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:17:48 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+17:17:48 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:17:48 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (3 imagem(ns))...
+17:17:48 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+17:17:48 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+17:17:48 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+17:17:48 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+17:18:03 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): GOOACC Kit de 19 ferramentas para remoção de molduras e painéis automóveis — Preço promocional de 21,70 EUR confirma desconto real de 43% face à média de 90 dias de 38,29 EUR, configurando mínimo histórico. Kit genérico sem defeitos crónicos conhecidos, valor de compra alto para ferramentas de plástico de remoção de painéis. [Bloqueado Python (2.ª auditoria): apenas 0 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 1]
+17:18:03 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Óculos inteligentes OhO Sunshine Elite Bluetooth — Desconto de 59% face à média de 90 dias (39,99 EUR), mas preço promocional de 16,55 EUR está próximo do mínimo visto noutro canal (21,55 EUR) e marca genérica com especificações limitadas; confiança baixa por falta de retalhista independente para o modelo exato e valor de compra baixo. [Bloqueado Python: relação qualidade/preço baixa — Marca genérica de áudio wearable com especificações modestas (câmara 8 MP interpolada) e histórico de preços volátil, sem qualidade técnica comprovada.]
+17:18:03 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Ravensburger GraviTrax Junior Extensão Dino (33 peças) — Preço de 16,34 EUR representa desconto real de 36% face à média de 90 dias (25,40 EUR) e está abaixo do preço mínimo independente encontrado (24,99 EUR na Idealo.es), configurando mínimo histórico com confiança alta. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
