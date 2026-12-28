@@ -2444,3 +2444,87 @@
 11:02:42 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
 11:02:42 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 11:02:43 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Snorthy Termómetro digital de cozinha com leitura em 2 s, 1 unidade — Não foram encontradas fontes independentes que comprovem um preço habitual para o mesmo modelo; assim o desconto não pode ser validado.
+
+===== RUN 2026-12-28 11:05:40 WET (#52281727129) =====
+11:05:40 | INFO | [Manual] A avaliar mensagem 157 (Encaminhado (Descontos Bilbicos 🇵🇹🔥), ASIN=B07B17YXV1)...
+11:05:48 | INFO | Pesquisa web [tinysearch] 'Extrafino Chocolate de Leite Pack de 66 tabletes de chocolate preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/3 lojas indep. relevantes) [219 hoje, 11871 mês]
+11:05:51 | INFO | [Manual] Etapa 1 devolveu confiança baixa — a reforçar pesquisa (tavily,exa,ddgs+google_shopping) para 'Nestlé Extrafino Chocolate de Leite | Pack de 66 tabletes de 125g (8,25kg)'...
+11:05:51 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+11:05:51 | INFO | Pesquisa web [exa] 'Nestlé Extrafino Chocolate de Leite de 66 tabletes preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/3 lojas indep. relevantes) [31/45 hoje, 885 mês]
+11:06:13 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+11:06:15 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Lindt Classic Milk Chocolate 100 g preço Portugal' -> 10 resultado(s) (0 PDP com preço, 0 PDP sem preço) [220 hoje, 11872 mês]
+11:06:28 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [111/900 hoje, 5573 mês]
+11:06:28 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Lindt Classic Milk Chocolate 100 g amazon.es' -> 10 resultado(s) (0 PDP com preço, 3 PDP sem preço) [221 hoje, 11873 mês]
+11:06:29 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Milka Alpine Milk Chocolate 100 g preço Portugal' -> 10 resultado(s) (1 PDP com preço, 0 PDP sem preço) [222 hoje, 11874 mês]
+11:06:41 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [113/900 hoje, 5575 mês]
+11:06:41 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Milka Alpine Milk Chocolate 100 g amazon.es' -> 10 resultado(s) (0 PDP com preço, 6 PDP sem preço) [223 hoje, 11875 mês]
+11:06:41 | INFO | [Manual] Vinted ignorada (categoria consumível/higiene): Nestlé Extrafino Chocolate de Leite | Pack de 66 tabletes de 125g (Total: 8,25 k
+11:06:43 | INFO | Amazon EU [B07B17YXV1]: 1/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=1) -> nenhuma mais barata que 69.89 € [114/900 hoje, 5576 mês]
+11:06:54 | INFO | [Manual] Resposta enviada (aprovado=False | gemini-3.5-flash-lite): Nestlé Extrafino Chocolate de Leite | Pack de 66 tabletes de 125g (Total: 8,25 kg)
+11:06:56 | INFO | [Manual] A avaliar mensagem 158 (Encaminhado (Descontos Bilbicos 🇵🇹🔥), ASIN=B0HKVSYX5Q)...
+11:07:01 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://chipman.pt/smartwatches-infantis/blackview-z40-pro-4g-gps-rosa -> https://chipman.pt/categorias/smartwatches-infantis
+11:07:19 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [117/900 hoje, 5579 mês]
+11:07:19 | INFO | Pesquisa web [tinysearch] 'Blackview Z40 Relógio inteligente 4G para crianças com GPS chamadas preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 2/3 lojas indep. relevantes) [224 hoje, 11876 mês]
+11:07:21 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://chipman.pt/smartwatches-infantis/blackview-z40-pro-4g-gps-rosa -> https://chipman.pt/categorias/smartwatches-infantis
+11:07:39 | INFO | TinyFetch: 3/3 URL(s) lidos -> 1 preço(s) extraído(s) [120/900 hoje, 5582 mês]
+11:07:39 | INFO | Pesquisa web [tinysearch] 'Blackview Z40 Relógio inteligente para crianças com GPS preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/3 lojas indep. relevantes) [225 hoje, 11877 mês]
+11:07:40 | INFO | Pesquisa web [exa] 'Blackview Z40 Relógio inteligente 4G para crianças com GPS chamadas preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/3 lojas indep. relevantes) [32/45 hoje, 886 mês]
+11:07:54 | INFO | Amazon EU [B0HKVSYX5Q]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 48.28 € [123/900 hoje, 5585 mês]
+11:07:54 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+11:07:59 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Garmin vívofit jr. 3 preço Portugal' -> 10 resultado(s) (8 PDP com preço, 1 PDP sem preço) [226 hoje, 11878 mês]
+11:08:20 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [124/900 hoje, 5586 mês]
+11:08:20 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Xiaomi Mi Bunny 2 preço Portugal' -> 10 resultado(s) (0 PDP com preço, 1 PDP sem preço) [227 hoje, 11879 mês]
+11:08:26 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Xiaomi Mi Bunny 2 amazon.es' -> 10 resultado(s) (1 PDP com preço, 1 PDP sem preço) [228 hoje, 11880 mês]
+11:08:32 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+11:08:32 | INFO | [Manual] Validação semântica Vinted (groq:openai/gpt-oss-120b): 2/2 candidato(s) confirmado(s).
+11:08:32 | INFO | [Manual] Vinted 'Blackview Z40 Pro | Blackview Z40 smartwatch infantil' (tipo=-) -> 3 anúncio(s) bruto(s), 2 pré-filtrado(s), 2 válido(s) [1/10 hoje, 25 mês]
+11:08:34 | INFO | [Manual] Resposta enviada (aprovado=False | gemini-3.5-flash-lite): Blackview Z40 Pro Smartwatch Infantil 4G 1 unidade
+11:08:34 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:08:35 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291897 (ASIN=B07NNRKFM4, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:08:38 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://marmarina.com/pt/topo-de-bolo-de-coracao.html -> https://marmarina.com/pt/topo-de-bolo-de-coracao.html
+11:08:38 | INFO | Pesquisa web [tinysearch] 'Princess Gofreira Coração Gofreira em forma de coração com placas preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [229 hoje, 11881 mês]
+11:08:46 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (13.83 EUR vs mediana 28.2 EUR, -51%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:08:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291898 (ASIN=B0FWM1Q8RQ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:08:52 | INFO | Pesquisa web [tinysearch] 'PUMA Brightstride warmCELL Leggings de alto rendimento para mulher preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [230 hoje, 11882 mês]
+11:09:00 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (21.96 EUR vs mediana 63.98 EUR, -66%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:09:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291899 (ASIN=B0FN4JHZBZ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:09:04 | INFO | Pesquisa web [tinysearch] 'DUODUORENER Óleo de Orégãos com Óleo de Cominho Preto Suplemento preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [231 hoje, 11883 mês]
+11:09:12 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.81 EUR vs mediana 8.93 EUR, -35%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:09:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/291900 (ASIN=B0GTRZBHPJ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:09:27 | INFO | TinyFetch: 2/3 URL(s) lidos -> 0 preço(s) extraído(s) [126/900 hoje, 5588 mês]
+11:09:27 | INFO | Pesquisa web [tinysearch] 'Michael Kors Laila Mala de ombro pequena para mulher preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [232 hoje, 11884 mês]
+11:09:28 | INFO | Pesquisa web [exa] 'Michael Kors Laila Mala de ombro pequena para mulher preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [33/45 hoje, 887 mês]
+11:09:35 | WARNING | API Gemini indisponível (503 em 2.1s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+11:09:45 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (127.01 EUR vs mediana 169.5 EUR, -25%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:09:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:09:46 | INFO | [PortugalGeek] Sem novas publicações.
+11:09:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:09:46 | INFO | [Descontos AINANAS] Sem novas publicações.
+11:09:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:09:47 | INFO | [Chollometro] Sem novas publicações.
+11:09:49 | INFO | Pesquisa reviews [tinysearch] 'Princess Gofreira Coração (Modelo 132380, 1200 W review pros cons problemas' -> 4 resultado(s) [233 hoje, 11885 mês]
+11:09:51 | INFO | Pesquisa reviews [tinysearch] 'PUMA Leggings de alto rendimento Brightstride warmCELL mulher review pros cons problemas' -> 10 resultado(s) [234 hoje, 11886 mês]
+11:09:53 | INFO | Pesquisa reviews [tinysearch] 'Acentialabs Óleo de Orégãos com Óleo de Cominho review pros cons problemas' -> 10 resultado(s) [235 hoje, 11887 mês]
+11:09:53 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+11:09:53 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:09:53 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:09:53 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+11:09:53 | INFO | A executar pedido via SambaNova com gemma-4-31B-it (3 imagem(ns))...
+11:09:53 | WARNING | SambaNova devolveu 402 (sem saldo/créditos) em gemma-4-31B-it — a saltar no pool. Detalhe API: A payment method is required. Add one at https://cloud.sambanova.ai/plans/billing to continue.
+11:09:53 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+11:09:53 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+11:09:55 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Princess Gofreira Coração, modelo 132380, 1 unidade — Não foram encontradas fontes independentes que vendam o mesmo modelo; sem dados de preço habitual real.
+11:09:58 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (30/95 hoje)): PUMA Leggings Brightstride warmCELL, mulher, tamanho M, 1 unidade (-54% / 26.04 EUR)
+11:09:58 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Acentialabs Óleo de Orégãos com Óleo de Cominho Preto, 120 cápsulas, 1 unidade — Não foram encontradas lojas independentes que ofereçam exatamente o mesmo suplemento; falta de dados de preço habitual.
+11:10:00 | INFO | Pesquisa reviews [tinysearch] 'Michael Kors Laila Mala de ombro pequena para review pros cons problemas' -> 10 resultado(s) [236 hoje, 11888 mês]
+11:10:00 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+11:10:00 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:10:00 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:10:00 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+11:10:00 | INFO | Pool: groq:qwen/qwen3.8-27b esgotado hoje (TPD) — a avançar.
+11:10:00 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+11:10:00 | WARNING | Groq com limite temporário 429 em openai/gpt-oss-120b — failover imediato. Detalhe API: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4746, Requested 3311. Please try again in 427.5ms. Need more tokens?…
+11:10:00 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
+11:10:09 | INFO | Amazon EU [B0GTRZBHPJ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 127.01 € [129/900 hoje, 5591 mês]
+11:10:16 | WARNING | Erro em sendPhoto ([Errno 104] Connection reset by peer) — a recuar para sendMessage.
+11:10:17 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b (4/200 hoje)): Michael Kors Laila Mala de ombro pequena para mulher (1 unidade) (-20% / 31.21 EUR)
