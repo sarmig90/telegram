@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184319",
-    "bilbiamtengarsada/290990",
-    "bilbiamtengarsada/290991",
     "bilbiamtengarsada/290992",
     "descontosAinanas/184320",
     "descontosAinanas/184321",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/185237",
     "descontosAinanas/185238",
     "descontosAinanas/185239",
-    "chollometro/91215"
+    "chollometro/91215",
+    "descontosAinanas/185240",
+    "descontosAinanas/185241",
+    "descontosAinanas/185242"
   ],
   "alerted_items": {
     "asin:B0F6X4MK28": {
@@ -2423,24 +2423,20 @@
     "asin:B098PJXRHV": {
       "ts": 1798453309,
       "price": 18.16
+    },
+    "asin:B0BM4BBFHJ": {
+      "ts": 1798455156,
+      "price": 25.4
+    },
+    "asin:B0DP2XPKT2": {
+      "ts": 1798455158,
+      "price": 12.19
     }
   },
   "evaluated_items": {
     "asin:B0F6X4MK28": {
       "ts": 1798445147,
       "price": 26.74
-    },
-    "asin:B0DN149WWY": {
-      "ts": 1798368357,
-      "price": 12.19
-    },
-    "asin:B0B7JB7HT8": {
-      "ts": 1798368371,
-      "price": 9.15
-    },
-    "asin:B086X64DRY": {
-      "ts": 1798368385,
-      "price": 13.61
     },
     "asin:B0CKXZJQNM": {
       "ts": 1798368652,
@@ -3880,57 +3876,21 @@
     "asin:B093Q77719": {
       "ts": 1798454759,
       "price": 10.09
+    },
+    "asin:B0BM4BBFHJ": {
+      "ts": 1798455062,
+      "price": 25.4
+    },
+    "asin:B08GLTYGSX": {
+      "ts": 1798455075,
+      "price": 43.56
+    },
+    "asin:B0DP2XPKT2": {
+      "ts": 1798455097,
+      "price": 12.19
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "tuopuda",
-        "conjunto",
-        "bikini",
-        "cintura",
-        "subida",
-        "efeito",
-        "push-up",
-        "mulher"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 12.19,
-      "ts": 1798368357.2644362,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291631"
-    },
-    {
-      "tokens": [
-        "meias",
-        "bisousox",
-        "crianca",
-        "estampado",
-        "comida"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 9.15,
-      "ts": 1798368371.0909376,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185031"
-    },
-    {
-      "tokens": [
-        "meias",
-        "natal",
-        "divertidas",
-        "bisousox",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 13.61,
-      "ts": 1798368385.0438247,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185032"
-    },
     {
       "tokens": [
         "adidas",
@@ -10611,6 +10571,71 @@
       "ts": 1798454759.7295778,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185239"
+    },
+    {
+      "tokens": [
+        "balanca",
+        "digital",
+        "beurer",
+        "bf",
+        "500",
+        "bluetooth",
+        "analise",
+        "gordura",
+        "agua",
+        "massa",
+        "muscular"
+      ],
+      "codes": [
+        "500"
+      ],
+      "strong_codes": [],
+      "price": 25.4,
+      "ts": 1798455062.4965189,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185240"
+    },
+    {
+      "tokens": [
+        "grinalda",
+        "luzes",
+        "svater",
+        "g40",
+        "exterior",
+        "30",
+        "metros",
+        "50",
+        "lampadas",
+        "led",
+        "ligacao"
+      ],
+      "codes": [
+        "g40"
+      ],
+      "strong_codes": [],
+      "price": 43.56,
+      "ts": 1798455075.3544042,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185241"
+    },
+    {
+      "tokens": [
+        "afiador",
+        "facas",
+        "zwilling",
+        "twinsharp",
+        "afiacao",
+        "duas",
+        "etapas",
+        "angulo",
+        "predefinido"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.19,
+      "ts": 1798455097.4998517,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185242"
     }
   ],
   "pending_verify": {},
@@ -10658,7 +10683,8 @@
       1798450499.449774,
       1798451664.2958558,
       1798451840.4822943,
-      1798453390.6189303
+      1798453390.6189303,
+      1798455152.7427447
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -10703,6 +10729,11 @@
     },
     "gemini-4-hydrogen": {
       "ts": 1798451793,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.8-flash": {
+      "ts": 1798455106,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -12713,6 +12744,40 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185228",
       "produto": "Calções Tommy Hilfiger Brooklyn 1985 para homem (1 unidade)"
+    },
+    {
+      "tokens": [
+        "beurer",
+        "bf",
+        "500",
+        "super",
+        "black",
+        "edition"
+      ],
+      "codes": [
+        "500"
+      ],
+      "strong_codes": [],
+      "price": 25.4,
+      "ts": 1798455156.615217,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185240",
+      "produto": "Beurer BF 500 Super Black Edition, 1 unidade"
+    },
+    {
+      "tokens": [
+        "zwilling",
+        "twinsharp",
+        "amolador",
+        "facas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.19,
+      "ts": 1798455158.8575048,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185242",
+      "produto": "Zwilling TwinSharp Amolador de facas, 1 unidade"
     }
   ],
   "tg_update_offset": 162590788,
@@ -12758,7 +12823,7 @@
       "2026-12-25": 436,
       "2026-12-26": 508,
       "2026-12-27": 554,
-      "2026-12-28": 196
+      "2026-12-28": 201
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12815,7 +12880,7 @@
       "2026-12-25": 249,
       "2026-12-26": 268,
       "2026-12-27": 365,
-      "2026-12-28": 94
+      "2026-12-28": 97
     },
     "vinted": {
       "2026-12-13": 6,
@@ -12830,13 +12895,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GD1SVYHM": [
-      {
-        "ts": 1798020432,
-        "p": 6.75,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "url:chollometro.com/ofertas/tytan-magnetic-tiles-120-piezas-de-zuru-juego-de-construccion-stem-y-sensorial-2127749": [
       {
         "ts": 1798020459,
@@ -23756,24 +23814,32 @@
         "p": 10.09,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0BM4BBFHJ": [
+      {
+        "ts": 1798455062,
+        "p": 25.4,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B08GLTYGSX": [
+      {
+        "ts": 1798455075,
+        "p": 43.56,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0DP2XPKT2": [
+      {
+        "ts": 1798455097,
+        "p": 12.19,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798448145,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291880",
-      "produto": "Soundcore AeroFit 2 Auriculares Open-Ear Brancos (1 unidade)",
-      "promo": 86.9,
-      "market": 73.91,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 86,90 € é superior aos valores praticados por outros retalhistas no mercado, não constituindo qualquer desconto real ou mínimo histórico…",
-      "url": "https://www.amazon.es/dp/B0F9XWWXNW"
-    },
     {
       "ts": 1798448779,
       "channel": "Descontos AINANAS",
@@ -23955,6 +24021,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço com Subscreva e Poupe de 10,09€ representa um desconto real de 30% face à mediana de mercado de 14,46€. Apesar da excelente qualidade da marca, fica ab…",
       "url": "https://www.amazon.es/dp/B093Q77719"
+    },
+    {
+      "ts": 1798455086,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185241",
+      "produto": "Svater Grinalda de luzes G40 exterior 30m 50 LEDs IP45",
+      "promo": 43.56,
+      "market": 59.81,
+      "disc": 27,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 43,56€ fica abaixo da média de mercado encontrada (cerca de 55,30€), representando um desconto real de 27%, o qual não atinge o limiar d…",
+      "url": "https://www.amazon.es/dp/B08GLTYGSX"
     }
   ],
   "stage1_usage": {
@@ -24023,7 +24102,10 @@
       1798453342.0252345,
       1798453552.1927626,
       1798454457.1003327,
-      1798454759.729533
+      1798454759.729533,
+      1798455062.4964767,
+      1798455075.3543603,
+      1798455097.4997864
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -24193,10 +24275,10 @@
         "super_published": 6
       },
       "2026-12-28": {
-        "seen": 58,
-        "evaluated": 26,
-        "published": 8,
-        "super_published": 4
+        "seen": 61,
+        "evaluated": 29,
+        "published": 10,
+        "super_published": 6
       }
     },
     "chollometro": {
@@ -24629,22 +24711,22 @@
       }
     },
     "2026-12-28": {
-      "e1_candidates": 79,
-      "e2_audited": 79,
-      "e2_approved": 48,
+      "e1_candidates": 81,
+      "e2_audited": 81,
+      "e2_approved": 50,
       "e2_rejected": 30,
-      "e2_batches": 50,
+      "e2_batches": 51,
       "e2_batches_vision": 14,
-      "rej_low_disc": 23,
+      "rej_low_disc": 24,
       "rej_no_sources": 29,
       "rej_low_qual": 2,
       "rej_dup": 41,
       "rej_local": 11,
-      "amz_eu_checked": 16,
+      "amz_eu_checked": 17,
       "ss_private_sent": 1,
       "model_errors": {
         "sambanova:gemma-4-31B-it": {
-          "err": 32
+          "err": 33
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 3
@@ -24659,17 +24741,18 @@
           "5xx": 1
         },
         "gemini-helium": {
-          "5xx": 18
+          "5xx": 19
         },
         "gemini-4-hydrogen": {
           "429": 1,
           "5xx": 13
         },
         "gemini-3.8-flash": {
-          "5xx": 17
+          "5xx": 17,
+          "429": 1
         },
         "gemini-3.6-flash": {
-          "5xx": 12
+          "5xx": 13
         },
         "groq:openai/gpt-oss-120b": {
           "429": 3
