@@ -801,3 +801,82 @@
 2026-12-29 14:22:11 [WARNING] IA 'openrouter' (visão) falhou em #11358165571: 503 Server Error: Service Unavailable for url: https://openrouter.ai/api/v1/chat/completions
 2026-12-29 14:22:11 [INFO]   [IA fallback] [uniqlo_homem_L] #11358165571 'Uniqlo Overshirt Twill L' (15.00 € | -56%) -> approved=False score=5 | Sem auditoria visual disponível (todos os modelos de visão falharam nesta tentativa).
 2026-12-29 14:22:11 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 16 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
+2026-12-29 14:47:32 [INFO] ========== RUN 2026-12-29 14:47:32 (WET) ==========
+2026-12-29 14:47:32 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Auditorias IA: até 4/marca (fila global 18) | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-29 14:47:32 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-29 14:47:33 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-29 14:47:33 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-29 14:47:34 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-29 14:47:34 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-29 14:47:35 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-29 14:47:35 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-29 14:47:36 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-29 14:47:36 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-29 14:47:37 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-29 14:47:37 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-29 14:47:38 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-29 14:47:38 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-29 14:47:39 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-29 14:47:39 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-29 14:47:40 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-29 14:47:40 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-29 14:47:41 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-29 14:47:42 [INFO]   [Detalhe #11358373038] fotos: 3/3 selecionadas | descrição: 59 chars
+2026-12-29 14:47:42 [INFO]   [SKIP pós-detalhe] #11358373038 (Pull Lacoste): blacklist global (col v)
+2026-12-29 14:47:43 [INFO]   [Detalhe #11358330273] fotos: 2/2 selecionadas | descrição: 23 chars
+2026-12-29 14:47:43 [INFO]   [SKIP pré-IA] #11358330273 (Lacoste): cobertura fotográfica insuficiente (2 fotos)
+2026-12-29 14:47:43 [INFO]   [Detalhe #11358434746] fotos: 5/5 selecionadas | descrição: 12 chars
+2026-12-29 14:47:45 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-29 14:47:46 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-29 14:47:50 [INFO]   [IA gemini+visão · 5/5 fotos] [lacoste_homem_L] #11358434746 'Pull lacoste' (15.00 € | -67%) -> approved=False score=1 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €); defeito visível, desgaste ou desbotamento; numeração Lacoste na etiqueta fora de T5 (T4); tamanho na etiqueta incompatível com L masculino] | Peça rejeitada por pertencer à linha Lacoste Live (fora do padrão Lacoste clássico exigido) e por apresentar tamanho 4 (equivalente a M), que não cumpre o requisito de tamanho L. Adicionalmente, apresenta sinais de desgaste (borboto) e falta a etiqueta de composição obrigatória.
+2026-12-29 14:47:51 [INFO]   [Detalhe #11358586324] fotos: 3/3 selecionadas | descrição: 65 chars
+2026-12-29 14:47:57 [INFO]   [IA gemini+visão · 3/3 fotos] [massimo_dutti_homem_L] #11358586324 'Camisola de gola redonda Massimo Dutti' (15.00 € | -64%) -> approved=False score=4 [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €)] | Peça rejeitada por falta de fotografia completa das costas e falta de etiqueta interior de composição legível para um artigo acima de 15,00 € à porta.
+2026-12-29 14:47:59 [INFO]   [Detalhe #11141531725] fotos: 3/3 selecionadas | descrição: 26 chars
+2026-12-29 14:48:04 [INFO]   [IA gemini+visão · 3/3 fotos] [mike_davis_homem_L] #11141531725 'Camisa mike Davis slim fit' (15.00 € | -64%) -> approved=False score=3 [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €); etiqueta de tamanho não visível nas fotos; tamanho na etiqueta incompatível com L masculino] | Peça rejeitada por falta de fotografia completa das costas, ausência de etiqueta de composição legível e tamanho desconhecido.
+2026-12-29 14:48:05 [INFO]   [Detalhe #11358555878] fotos: 3/3 selecionadas | descrição: 197 chars
+2026-12-29 14:48:10 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-29 14:48:27 [INFO]   [IA gemini+visão · 3/3 fotos] [ralph_lauren_homem_L] #11358555878 'Chemise Ralph Lauren' (12.00 € | -73%) -> approved=False score=5 [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=16.80 €)] | A peça não possui etiqueta de composição legível nem foto das costas, o que impede a verificação de defeitos ou encolhimento. O anúncio é insuficiente para uma compra segura.
+2026-12-29 14:48:28 [INFO]   [Detalhe #11358540425] fotos: 10/11 selecionadas (5 primeiras + 5 últimas/etiquetas/fita métrica) | descrição: 103 chars
+2026-12-29 14:48:39 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-29 14:48:39 [WARNING] Gemini (gemini-3.5-flash-lite) despromovido para o fim da fila nesta execução (2 falhas HTTP 503).
+2026-12-29 14:48:41 [INFO]   [IA gemini+visão · 10/11 fotos] [gant_homem_L] #11358540425 'Gant cardigan super fine lana 100 % #850' (15.00 € | -64%) -> approved=False score=2 [P:54 C:66 cm] [GATE: defeito visível, desgaste ou desbotamento; peça de senhora mal categorizada ou suspeita; comprimento fora do intervalo (66 cm; alvo 69–80 cm)] | Peça rejeitada devido a sinais claros de desgaste (borboto excessivo) e suspeita de ser peça de senhora (descrição indica 'Bambina' e corte visualmente curto).
+2026-12-29 14:48:42 [INFO]   [Detalhe #11358470943] fotos: 6/6 selecionadas | descrição: 47 chars
+2026-12-29 14:48:42 [INFO]   [SKIP pós-detalhe] #11358470943 (Pullover Tommy hilfiger): palavra excluída (oversize)
+2026-12-29 14:48:42 [INFO]   [Detalhe #11358577304] fotos: 9/9 selecionadas | descrição: 4 chars
+2026-12-29 14:48:53 [INFO]   [IA gemini+visão · 9/9 fotos] [tommy_hilfiger_homem_L] #11358577304 'Pull crewneck Tommy Hilfiger Bordeaux/Gr' (12.35 € | -67%) -> approved=False score=5 [P:58 C:70 cm] [GATE: coleção antiga/vintage] | Camisola de algodão em excelente estado, com medidas dentro do intervalo ideal para o perfil (L, 1.86m).
+2026-12-29 14:48:54 [INFO]   [Detalhe #11357947401] fotos: 7/7 selecionadas | descrição: 119 chars
+2026-12-29 14:49:03 [INFO]   [IA gemini+visão · 7/7 fotos] [uniqlo_homem_L] #11357947401 'Uniqlo unisex sweater' (15.00 € | -56%) -> approved=False score=5 [GATE: defeito visível, desgaste ou desbotamento] | A peça é autêntica e de coleção recente, mas apresenta desgaste visível (borboto) na zona frontal, o que viola os critérios de conservação.
+2026-12-29 14:49:03 [INFO]   [Detalhe #11304324642] fotos: 4/4 selecionadas | descrição: 226 chars
+2026-12-29 14:49:03 [INFO]   [SKIP pós-detalhe] #11304324642 (Camisola Sacoor): palavra excluída (slim fit)
+2026-12-29 14:49:04 [INFO]   [Detalhe #11358367735] fotos: 6/6 selecionadas | descrição: 21 chars
+2026-12-29 14:49:58 [WARNING] Gemini (gemini-3.1-flash-lite) falhou por rede/timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=50)
+2026-12-29 14:50:00 [INFO]   [IA gemini+visão · 6/6 fotos] [lacoste_homem_L] #11358367735 'Veste sweat lacoste' (15.00 € | -67%) -> approved=False score=5 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €)] | O blusão está em bom estado, mas a ausência de etiqueta de composição legível e de medidas físicas impede uma nota superior.
+2026-12-29 14:50:01 [INFO]   [Detalhe #11358365238] fotos: 10/15 selecionadas (5 primeiras + 5 últimas/etiquetas/fita métrica) | descrição: 96 chars
+2026-12-29 14:50:10 [INFO]   [IA gemini+visão · 10/15 fotos] [massimo_dutti_homem_L] #11358365238 'Giacca nera Massimo Dutti' (15.00 € | -64%) -> approved=False score=2 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €); defeito visível, desgaste ou desbotamento; coleção antiga/vintage; tamanho na etiqueta incompatível com L ('XL'); tamanho na etiqueta incompatível com L masculino] | Peça rejeitada por incompatibilidade de tamanho (etiqueta XL vs. requisito L) e presença de defeitos visíveis (fios soltos).
+2026-12-29 14:50:11 [INFO]   [Detalhe #11295753900] fotos: 6/6 selecionadas | descrição: 43 chars
+2026-12-29 14:50:18 [INFO]   [IA gemini+visão · 6/6 fotos] [mike_davis_homem_L] #11295753900 'Camisola Mike davis' (18.00 € | -58%) -> approved=False score=5 [GATE: lã/caxemira sem medidas acima de 17 € (23.10 €); parte de cima maioritariamente sintética (50%)] | Camisola de malha Mike Davis em estado conservado. A composição mista (50% lã/50% acrílico) é aceitável para o preço.
+2026-12-29 14:50:18 [INFO]   [Detalhe #11358294552] fotos: 4/4 selecionadas | descrição: 230 chars
+2026-12-29 14:50:18 [INFO]   [SKIP pós-detalhe] #11358294552 (Sweater Polo Ralph Lauren | Size L): blacklist global (decote em v)
+2026-12-29 14:50:19 [INFO]   [Detalhe #11358588700] fotos: 3/3 selecionadas | descrição: 36 chars
+2026-12-29 14:50:25 [INFO]   [IA gemini+visão · 3/3 fotos] [ralph_lauren_homem_L] #11358588700 'Ralph Lauren trui heren groen' (13.00 € | -71%) -> approved=False score=3 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=17.85 €); etiqueta de tamanho não visível nas fotos; defeito visível, desgaste ou desbotamento] | A peça foi rejeitada devido à presença de borboto visível na gola e ombros, o que constitui um defeito de desgaste.
+2026-12-29 14:50:25 [INFO]   [Detalhe #11358637127] fotos: 5/5 selecionadas | descrição: 41 chars
+2026-12-29 14:50:35 [INFO]   [IA gemini+visão · 5/5 fotos] [tommy_hilfiger_homem_L] #11358637127 'Tommy Hilfiger overhemd. Maat L' (12.50 € | -67%) -> approved=False score=4 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=17.32 €); coleção antiga/vintage] | A peça é rejeitada por ser de uma coleção antiga (marcador UE-8BA sem QR code ou data recente) e pela ausência de etiqueta de composição legível, obrigatória para validar o material.
+2026-12-29 14:50:35 [INFO]   [Detalhe #11358290584] fotos: 5/5 selecionadas | descrição: 16 chars
+2026-12-29 14:50:42 [INFO]   [IA gemini+visão · 5/5 fotos] [lacoste_homem_L] #11358290584 'Cárdigan Lacoste' (15.00 € | -67%) -> approved=False score=2 [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €); defeito visível, desgaste ou desbotamento; coleção antiga/vintage; numeração Lacoste na etiqueta fora de T5 (T4); tamanho na etiqueta incompatível com L masculino] | Peça rejeitada por ser de coleção antiga (etiqueta Devanlay/Chemise Lacoste), tamanho Lacoste 4 (inferior ao T5 exigido) e falta de etiqueta de composição legível.
+2026-12-29 14:50:43 [INFO]   [Detalhe #11355592931] fotos: 10/15 selecionadas (5 primeiras + 5 últimas/etiquetas/fita métrica) | descrição: 214 chars
+2026-12-29 14:50:54 [INFO]   [IA gemini+visão · 10/15 fotos] [ralph_lauren_homem_L] #11355592931 'Pull Homme col Châle Marque Ralph Lauren' (14.00 € | -70%) -> approved=False score=2 [P:61 C:63 cm] [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=18.90 €); defeito visível, desgaste ou desbotamento; peito fora do intervalo (61 cm; alvo 53–58 cm); comprimento fora do intervalo (63 cm; alvo 69–80 cm)] | Peça rejeitada devido à presença de manchas visíveis e sinais claros de encolhimento vertical (comprimento de 63 cm inferior ao mínimo de 69 cm).
+2026-12-29 14:50:55 [INFO]   [Detalhe #11345201075] fotos: 10/10 selecionadas | descrição: 812 chars
+2026-12-29 14:51:04 [INFO]   [IA gemini+visão · 10/10 fotos] [tommy_hilfiger_homem_L] #11345201075 'Tommy Hilfiger Men Bomber Jacket Size L ' (12.99 € | -66%) -> approved=False score=1 [P:60 C:68 cm] [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=17.84 €); defeito visível, desgaste ou desbotamento; coleção antiga/vintage; ano de fabrico anterior a 2020 (2015)] | Peça rejeitada devido a sinais evidentes de desgaste/desbotamento e por pertencer a uma coleção antiga (2015).
+2026-12-29 14:51:05 [INFO]   [Detalhe #11358265652] fotos: 3/3 selecionadas | descrição: 19 chars
+2026-12-29 14:51:11 [INFO]   [IA gemini+visão · 3/3 fotos] [lacoste_homem_L] #11358265652 'Lacoste maat L' (15.00 € | -67%) -> approved=False score=3 [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €); defeito visível, desgaste ou desbotamento] | Peça rejeitada devido ao desgaste visível no logótipo impresso e à ausência de fotografia das costas e da etiqueta de composição obrigatória.
+2026-12-29 14:51:11 [INFO]   [Detalhe #11358465431] fotos: 4/4 selecionadas | descrição: 217 chars
+2026-12-29 14:51:11 [INFO]   [SKIP pós-detalhe] #11358465431 (Sweater Polo Ralph Lauren | Size M): blacklist global (decote em v)
+2026-12-29 14:51:12 [INFO]   [Detalhe #11358283905] fotos: 7/7 selecionadas | descrição: 81 chars | medidas: L 49 cm / C 80 cm
+2026-12-29 14:51:12 [INFO]   [SKIP pós-detalhe] #11358283905 (Camisa Polo Ralph Lauren): medida nativa de largura/peito fora do intervalo (49 cm; alvo 53–58 cm)
+2026-12-29 14:51:13 [INFO]   [Detalhe #11358483066] fotos: 4/4 selecionadas | descrição: 10 chars
+2026-12-29 14:51:22 [INFO]   [IA gemini+visão · 4/4 fotos] [ralph_lauren_homem_L] #11358483066 'Pull Ralph Lauren' (16.00 € | -66%) -> approved=False score=1 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=21.00 €); tamanho na etiqueta incompatível com L masculino] | A peça é de linha júnior (tamanho 14-16 anos), o que não corresponde ao tamanho L de adulto masculino solicitado.
+2026-12-29 14:51:22 [INFO]   [Detalhe #11358442234] fotos: 1/1 selecionadas | descrição: 55 chars
+2026-12-29 14:51:22 [INFO]   [SKIP pré-IA] #11358442234 (Teeshirt Tommy Hilfiger): cobertura fotográfica insuficiente (1 fotos)
+2026-12-29 14:51:23 [INFO]   [Detalhe #11358648998] fotos: 3/3 selecionadas | descrição: 47 chars
+2026-12-29 14:51:29 [INFO]   [IA gemini+visão · 3/3 fotos] [tommy_hilfiger_homem_L] #11358648998 'Pull tommy Hilfiger' (15.00 € | -62%) -> approved=False score=1 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €); coleção antiga/vintage; padrão proibido/datado] | Peça rejeitada por apresentar padrão argyle, proibido pelas diretrizes de auditoria, e por falta de etiqueta de composição legível.
+2026-12-29 14:51:29 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 18 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
