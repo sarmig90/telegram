@@ -1833,3 +1833,38 @@
 09:56:35 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
 09:56:35 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
 09:57:18 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Snakebyte Gamepad Pro X SB918858 Comando com fios para Xbox e PC, Branco (1 unidade) — O preço de 40,65 € atinge novo mínimo histórico comprovado face à média e ao mercado habitual de 54,99 €, representando um desconto real de 26% com sensores Hall Effect a preço muito competitivo. [Bloqueado Python (2.ª auditoria): mediana real 49.99 EUR -> -19%]
+
+===== RUN 2026-12-29 10:01:05 WET (#52496553460) =====
+10:01:05 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:01:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292202 (ASIN=B0C153K65W, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:01:13 | INFO | Pesquisa web [tinysearch] 'Ravensburger Zingo Jogo de bingo para crianças a partir dos preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [128 hoje, 12555 mês]
+10:01:15 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (21.45 EUR vs mediana 33.53 EUR, -36%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+10:01:15 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292203 (ASIN=B0C6KMMYQR, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:01:21 | INFO | Pesquisa web [tinysearch] 'ETEKJOY Fechadura para armário sem chave com de 3 dígitos preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [129 hoje, 12556 mês]
+10:01:30 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.73 EUR vs mediana 21.65 EUR, -46%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:01:30 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:01:30 | INFO | [PortugalGeek] Sem novas publicações.
+10:01:30 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:01:31 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B08GSR6XC8): descontosAinanas/185416
+10:01:31 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B07TNQXQ6N): descontosAinanas/185417
+10:01:31 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:01:31 | INFO | [Chollometro] Sem novas publicações.
+10:01:32 | INFO | Pesquisa reviews [tinysearch] 'Ravensburger Zingo! Jogo de bingo para crianças review pros cons problemas' -> 10 resultado(s) [130 hoje, 12557 mês]
+10:01:33 | INFO | Pesquisa reviews [tinysearch] 'ETEKJOY Fechadura para armário sem chave com código review pros cons problemas' -> 3 resultado(s) [131 hoje, 12558 mês]
+10:01:33 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+10:01:33 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:02:18 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+10:02:18 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+10:02:21 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+10:02:21 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+10:03:05 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+10:03:05 | INFO | A executar pedido via Mistral AI com mistral-small-latest (2 imagem(ns))...
+10:03:06 | WARNING | Mistral AI devolveu 402 (sem saldo/créditos) em mistral-small-latest — a saltar no pool. Detalhe API: You need a subscription to access this API.
+10:03:06 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+10:03:06 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+10:03:51 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+10:03:51 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+10:04:36 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+10:04:36 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+10:04:42 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (9/95 hoje)): Ravensburger Zingo! Jogo de bingo para crianças, 1 unidade (-36% / 12.08 EUR)
+10:04:43 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (9/95 hoje)): ETEKJOY Fechadura para armário sem chave com código de 3 dígitos, 1 unidade (-46% / 9.93 EUR)
