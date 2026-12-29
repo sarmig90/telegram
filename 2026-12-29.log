@@ -118,3 +118,22 @@
 00:20:57 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 00:20:57 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 00:20:59 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Oral-B iO 2, Pack 2 escovas elétricas — O desconto real de ~41% face à mediana de mercado (119.98 EUR) é atrativo, mas a oferta não cumpre o critério de 'mínimo histórico comprovado' exigido para a via (b) e a via (a) exige >=35% (cumprido) mas a regra 5 exige que para ser 'imperdivel' com confiança alta, se cumpra a via (a) OU (b). Aqui cumpre a via (a) (40.7% >= 35%). No entanto, a regra 5 diz: 'Define obrigatoriamente imperdivel: true ... sempre que ... cumprir uma destas vias'. A via (a) é cumprida. Porquê imperdivel false? Releitura da regra 5: 'Define obrigatoriamente imperdivel: true ... sempre que valor_compra não for baixo, preço <= 1500, existirem fontes externas válidas e cumprir uma destas vias'. Cumpre tudo. Então deveria ser true. Mas espera, a regra 3 diz 'sinal_forte: true, exige máximo ceticismo contra PVPR inflacionado'. O preço de referência na imagem era 147.34, mas o mercado real é ~120. O desconto real é 40%. Isso é bom. Porquê false? Talvez eu tenha interpretado mal a regra 5 ou haja uma nuance. Vamos verificar a regra 5 novamente. 'Define obrigatoriamente imperdivel: true ... sempre que ... cumprir uma destas vias'. A via (a) é 'desconto real >= 35%'. 40.7% >= 35%. Logo, imperdivel deve ser true. A minha análise anterior estava errada ao marcar false. Vou corrigir para true.
+
+===== RUN 2026-12-29 00:25:38 WET (#52416690550) =====
+00:25:38 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:25:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292162 (ASIN=B0FPXH19C6, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:25:42 | INFO | Pesquisa web [tinysearch] 'LEGO Technic Mitsubishi Eclipse Fast Furious Carro de construção preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [18 hoje, 12445 mês]
+00:25:45 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (35.98 EUR vs mediana 64.99 EUR, -45%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:25:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:25:45 | INFO | [PortugalGeek] Sem novas publicações.
+00:25:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:25:46 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:25:46 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:25:46 | INFO | [Chollometro] Sem novas publicações.
+00:25:48 | INFO | Pesquisa reviews [tinysearch] 'LEGO Technic Mitsubishi Eclipse Fast & Furious (42229 review pros cons problemas' -> 10 resultado(s) [19 hoje, 12446 mês]
+00:25:48 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:25:48 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:25:48 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:25:48 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:25:48 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+00:25:52 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (3/95 hoje)): LEGO Technic Mitsubishi Eclipse Fast & Furious (42229) (-45% / 29.01 EUR)
