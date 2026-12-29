@@ -1203,3 +1203,26 @@
 07:56:23 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 07:56:23 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 07:56:24 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Brennenstuhl Super-Solid Extensão Elétrica 5 tomadas, cabo 2,5m (Ref: 1153344315) — O desconto real de ~39.5% face à mediana de mercado (25.22€) é significativo, mas o preço final de 15.25€ é apenas ligeiramente inferior ao menor preço independente encontrado (21.89€). Não cumpre o critério de 'imperdivel' por falta de margem de segurança suficiente face ao mercado atual.
+
+===== RUN 2026-12-29 08:01:10 WET (#52477653478) =====
+08:01:10 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:01:10 | INFO | [Dezcontos.pt] Sem novas publicações.
+08:01:10 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:01:10 | INFO | [PortugalGeek] Sem novas publicações.
+08:01:10 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:01:11 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185390 (ASIN=B0GR9JWH4T, modelo=gemini-3.5-flash-lite)...
+08:01:16 | INFO | Pesquisa web [tinysearch] 'GOOGLE TV Smart TV TCL QD-Mini LED 4K de 55 preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [42 hoje, 12469 mês]
+08:01:19 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (436.1 EUR vs mediana 652.0 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:01:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:01:19 | INFO | [Chollometro] Sem novas publicações.
+08:01:21 | INFO | Pesquisa reviews [tinysearch] 'Smart TV TCL 55C6K QD-Mini LED 4K de review pros cons problemas' -> 10 resultado(s) [43 hoje, 12470 mês]
+08:01:21 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+08:01:22 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:01:22 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:02:11 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+08:02:11 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:02:17 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+08:02:17 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+08:02:18 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:02:18 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+08:02:19 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Smart TV TCL 55C6K QD-Mini LED 4K de 55 polegadas — A evidência de mercado independente apenas confirma o preço de 629,00€ na PcComponentes, resultando num desconto real de ~31%, abaixo do limiar de 35% exigido. O preço 'antes' de 710,56€ não é suportado por fontes fiáveis para este modelo específico, e falta histórico de preço verificado (CamelCamelCamel/Keepa) para validar a base de comparação, pelo que a confiança é baixa.
