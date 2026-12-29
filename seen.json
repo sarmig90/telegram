@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291275",
     "descontosAinanas/184647",
     "descontosAinanas/184648",
     "chollometro/91111",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/292304",
     "bilbiamtengarsada/292305",
     "descontosAinanas/185451",
-    "bilbiamtengarsada/292306"
+    "bilbiamtengarsada/292306",
+    "bilbiamtengarsada/292307"
   ],
   "alerted_items": {
     "asin:B0H1HHQJQM": {
@@ -4346,6 +4346,10 @@
     "asin:B0F62JD1JK": {
       "ts": 1798551097,
       "price": 16.25
+    },
+    "asin:B0D924NWGC": {
+      "ts": 1798551360,
+      "price": 31.35
     }
   },
   "evaluated_fingerprints": [
@@ -12402,6 +12406,23 @@
       "ts": 1798551097.9109793,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292306"
+    },
+    {
+      "tokens": [
+        "dream",
+        "pairs",
+        "botas",
+        "neve",
+        "camurca",
+        "plataforma",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 31.35,
+      "ts": 1798551360.4850454,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292307"
     }
   ],
   "pending_verify": {},
@@ -12507,7 +12528,8 @@
       1798548993.9495778,
       1798549592.3625133,
       1798549925.1340117,
-      1798550239.8976982
+      1798550239.8976982,
+      1798551408.0920384
     ]
   },
   "exhausted_models": {
@@ -15601,7 +15623,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 320
+      "2026-12-29": 323
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15662,7 +15684,7 @@
       "2026-12-26": 268,
       "2026-12-27": 365,
       "2026-12-28": 490,
-      "2026-12-29": 199
+      "2026-12-29": 200
     },
     "vinted": {
       "2026-12-13": 6,
@@ -15679,13 +15701,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FV75KN4R": [
-      {
-        "ts": 1798136480,
-        "p": 203.29,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B009NFEYBY": [
       {
         "ts": 1798136752,
@@ -26735,24 +26750,18 @@
         "p": 16.25,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0D924NWGC": [
+      {
+        "ts": 1798551360,
+        "p": 31.35,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798548058,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292283",
-      "produto": "Samsung Galaxy Watch9 44 mm Bluetooth Prateado (1 unidade)",
-      "promo": 334.95,
-      "market": 267.95,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 334,95 € na Amazon é superior ao praticado por vários retalhistas independentes no mercado, que variam entre 243,00 € e 299,99 €, não co…",
-      "url": "https://www.amazon.es/dp/B0H5K5997Y"
-    },
     {
       "ts": 1798548369,
       "channel": "Dezcontos.pt",
@@ -26934,6 +26943,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto anunciado de 35% face ao valor de referência visualizado, a oferta carece de fontes externas independentes suficientes para validar o preço…",
       "url": "https://www.amazon.es/dp/B0F62JD1JK"
+    },
+    {
+      "ts": 1798551458,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292307",
+      "produto": "DREAM PAIRS Botas de neve em camurça com plataforma para mulher (1 par)",
+      "promo": 31.35,
+      "market": 43.49,
+      "disc": 28,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real de 28% face à mediana de mercado (43,49€) é insuficiente para a classificação de imperdível (mínimo 35%). [Bloqueado Python (2.ª auditoria): ap…",
+      "url": "https://www.amazon.es/dp/B0D924NWGC"
     }
   ],
   "stage1_usage": {
@@ -27091,7 +27113,8 @@
       1798550788.3124359,
       1798550984.7792652,
       1798551055.419286,
-      1798551097.9109387
+      1798551097.9109387,
+      1798551360.4850054
     ],
     "gemini-3.1-flash-lite": [
       1798541469.1930602,
@@ -27196,8 +27219,8 @@
         "super_published": 68
       },
       "2026-12-29": {
-        "seen": 156,
-        "evaluated": 137,
+        "seen": 157,
+        "evaluated": 138,
         "published": 58,
         "super_published": 27
       }
@@ -27793,14 +27816,14 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 111,
-      "e2_audited": 111,
+      "e1_candidates": 112,
+      "e2_audited": 112,
       "e2_approved": 72,
-      "e2_rejected": 39,
-      "e2_batches": 66,
-      "e2_batches_vision": 26,
+      "e2_rejected": 40,
+      "e2_batches": 67,
+      "e2_batches_vision": 27,
       "rej_low_disc": 65,
-      "rej_no_sources": 39,
+      "rej_no_sources": 40,
       "rej_low_qual": 4,
       "rej_dup": 65,
       "rej_local": 15,
@@ -27839,7 +27862,7 @@
           "5xx": 16
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "to": 31
+          "to": 32
         },
         "mistral:mistral-small-latest": {
           "err": 2
