@@ -1,267 +1,428 @@
-{
-  "stage1_models": [
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemma-4-31b-it",
-    "gemma-4-26b-a4b-it"
-  ],
-  "priority_verifiers": [
-    "gemini-helium"
-  ],
-  "verifier_models": [
-    "gemini-4-hydrogen",
-    "gemini-3.8-flash",
-    "gemini-3.6-flash",
-    "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
-    "requesty:google/gemma-4-31b-it",
-    "groq:openai/gpt-oss-120b",
-    "groq:qwen/qwen3.8-27b"
-  ],
-  "fallback_verifiers": [
-    "nvidia:qwen/qwen4-35b-a3b",
-    "openrouter:z-ai/glm-5.3:free",
-    "gemma-4-31b-it",
-    "openrouter:openrouter/free"
-  ],
-  "verifier_thinking_level": "LOW",
-  "nvidia_enable_thinking": false,
-  "external_vision_enabled": true,
-  "external_vision_models": [
-    "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
-    "requesty:google/gemma-4-31b-it"
-  ],
-  "nvidia_timeout_seconds": 45,
-  "requesty_timeout_seconds": 75,
-  "openrouter_timeout_seconds": 95,
-  "gemini_timeout_seconds": 45,
-  "verifier_daily_cap": 16,
-  "nvidia_daily_cap": 200,
-  "groq_daily_cap": 95,
-  "openrouter_daily_cap": 45,
-  "requesty_daily_cap": 190,
-  "fallback_daily_cap": 100,
-  "rate_limit_cooldown_min_minutes": 20,
-  "rate_limit_cooldown_max_minutes": 30,
-  "min_real_discount_pct": 35,
-  "hist_low_min_discount_pct": 20,
-  "super_deal_min_discount_pct": 50,
-  "super_deal_hist_low_min_discount_pct": 35,
-  "super_deal_min_market_sources": 2,
-  "super_deal_min_savings_eur": 0,
-  "hydrogen_min_discount_pct": 45,
-  "watchlist_min_discount_pct": 15,
-  "max_price_eur": 1500,
-  "min_market_sources": 2,
-  "strong_signal_min_market_sources": 1,
-  "single_source_private_enabled": true,
-  "single_source_private_min_discount_pct": 45,
-  "strong_signal_keywords": [
-    "erro",
-    "error",
-    "bug",
-    "mínimo"
-  ],
-  "reject_low_quality_value": true,
-  "media_90d_cap_enabled": true,
-  "search_providers": [
-    "tinysearch",
-    "tavily",
-    "exa",
-    "ddgs"
-  ],
-  "manual_search_providers": [
-    "tinysearch",
-    "tavily",
-    "exa",
-    "ddgs"
-  ],
-  "review_search_enabled": true,
-  "review_search_min_price_eur": 0,
-  "review_search_providers": [
-    "tinysearch",
-    "ddgs"
-  ],
-  "search_min_independent_domains": 2,
-  "manual_search_min_independent_domains": 3,
-  "tinysearch_location": "PT",
-  "tinysearch_language": "pt",
-  "tinysearch_daily_cap": 0,
-  "tinyfetch_enabled": true,
-  "tinyfetch_daily_cap": 900,
-  "tavily_daily_cap": 32,
-  "exa_search_type": "lite",
-  "exa_daily_cap": 45,
-  "serpapi_daily_cap": 8,
-  "serpapi_gl": "pt",
-  "serpapi_hl": "pt",
-  "serpapi_google_domain": "google.pt",
-  "amazon_eu_compare_enabled": true,
-  "amazon_eu_rescue_enabled": true,
-  "amazon_eu_min_price_eur": 40,
-  "amazon_eu_shipping_eur": 9.5,
-  "amazon_eu_min_savings_eur": 5,
-  "amazon_eu_min_savings_pct": 5,
-  "amazon_eu_require_fulfilled_by_amazon": true,
-  "vinted_enabled": true,
-  "vinted_daily_cap": 10,
-  "vinted_country": "pt",
-  "vinted_max_products": 8,
-  "vinted_estimated_shipping_eur": 3,
-  "vinted_actor_id": "epicscrapers/vinted-search-scraper",
-  "vinted_conditions": [
-    "new_with_tags",
-    "new_without_tags",
-    "very_good"
-  ],
-  "manual_suggest_alternatives": true,
-  "max_manual_per_run": 5,
-  "daily_status_enabled": true,
-  "daily_status_time": "23:55",
-  "daily_status_timezone": "Europe/Lisbon",
-  "item_cooldown_hours": 24,
-  "evaluated_cooldown_hours": 24,
-  "price_drop_bypass_pct": 10,
-  "channel_history_days": 90,
-  "pending_verify_max_hours": 2,
-  "max_verify_batch": 3,
-  "max_verify_retries": 3,
-  "request_delay_seconds": 5,
-  "gemma_delay_seconds": 15,
-  "stage1_max_seconds": 300,
-  "total_max_seconds": 480,
-  "channels": [
-    {
-      "name": "Dezcontos.pt",
-      "slug": "bilbiamtengarsada",
-      "ignore_link_domains": [
-        "dezcontos.pt"
-      ],
-      "include_keywords": [],
-      "exclude_keywords": [
-        "sorteio",
-        "passatempo",
-        "giveaway",
-        "recondicionado",
-        "reacondicionado",
-        "segunda mão",
-        "usado",
-        "aliexpress",
-        "temu",
-        "shein",
-        "esgotado",
-        "esgotada",
-        "terminado",
-        "terminada"
-      ],
-      "exclude_url_patterns": [
-        "aliexpress.",
-        "temu.",
-        "shein."
-      ]
-    },
-    {
-      "name": "PortugalGeek",
-      "slug": "portugalgeek",
-      "ignore_link_domains": [
-        "portugalgeek.pt"
-      ],
-      "include_keywords": [],
-      "exclude_keywords": [
-        "sorteio",
-        "passatempo",
-        "giveaway",
-        "recondicionado",
-        "reacondicionado",
-        "segunda mão",
-        "usado",
-        "aliexpress",
-        "temu",
-        "shein",
-        "esgotado",
-        "esgotada"
-      ],
-      "exclude_url_patterns": [
-        "aliexpress.",
-        "temu.",
-        "shein."
-      ]
-    },
-    {
-      "name": "Descontos AINANAS",
-      "slug": "descontosAinanas",
-      "ignore_link_domains": [
-        "ainanas.com",
-        "descontosainanas.pt",
-        "boacena.pt"
-      ],
-      "include_keywords": [
-        "€",
-        "eur",
-        "%",
-        "amazon",
-        "worten",
-        "fnac",
-        "pcdiga",
-        "mediamarkt",
-        "radio popular",
-        "el corte ingles",
-        "decathlon",
-        "mínimo",
-        "erro"
-      ],
-      "exclude_keywords": [
-        "sorteio",
-        "passatempo",
-        "giveaway",
-        "recondicionado",
-        "reacondicionado",
-        "segunda mão",
-        "usado",
-        "aliexpress",
-        "temu",
-        "shein",
-        "esgotado",
-        "esgotada"
-      ],
-      "exclude_url_patterns": [
-        "aliexpress.",
-        "temu.",
-        "shein."
-      ]
-    },
-    {
-      "name": "Chollometro",
-      "slug": "chollometro",
-      "ignore_link_domains": [
-        "chollometro.com",
-        "s.chollo.to"
-      ],
-      "include_keywords": [
-        "amazon"
-      ],
-      "exclude_keywords": [
-        "agotado",
-        "agotada",
-        "expirado",
-        "expirada",
-        "caducado",
-        "sorteo",
-        "giveaway",
-        "reacondicionado",
-        "segunda mano",
-        "warehouse",
-        "usado",
-        "aliexpress",
-        "temu",
-        "shein",
-        "miravia"
-      ],
-      "exclude_url_patterns": [
-        "aliexpress.",
-        "temu.",
-        "shein.",
-        "miravia."
-      ]
-    }
-  ]
-}
+name: Monitor Ofertas
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      test_notify:
+        description: "Enviar apenas mensagem de teste para o Telegram"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monitor-ofertas
+  cancel-in-progress: false
+
+jobs:
+  check-deals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Configurar Python
+        id: setup-python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache .venv
+        id: cache-venv
+        uses: actions/cache@v4
+        with:
+          path: .venv
+          key: venv-${{ runner.os }}-${{ runner.arch }}-py${{ steps.setup-python.outputs.python-version || '3.12.16' }}-v1
+
+      - name: Instalar dependências
+        if: steps.cache-venv.outputs.cache-hit != 'true'
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install httpx beautifulsoup4 google-genai ddgs
+
+      - name: Carregar branch logs
+        run: |
+          rm -rf /tmp/logs_branch /tmp/logs_delta
+          mkdir -p /tmp/logs_delta
+          if git fetch --depth 1 origin +refs/heads/logs:refs/remotes/origin/logs 2>/dev/null; then
+            git worktree add --detach /tmp/logs_branch origin/logs
+          else
+            mkdir -p /tmp/logs_branch
+          fi
+
+      - name: Executar monitor
+        env:
+          PYTHONUTF8: "1"
+          DAILY_LOG_DIR: /tmp/logs_branch
+          DAILY_LOG_DELTA_DIR: /tmp/logs_delta
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          REQUESTY_API_KEY: ${{ secrets.REQUESTY_API_KEY }}
+          TINYSEARCH_API_KEY: ${{ secrets.TINYSEARCH_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ADMIN_USER_ID: ${{ secrets.TELEGRAM_ADMIN_USER_ID }}
+          TEST_NOTIFY: ${{ github.event.inputs.test_notify || 'false' }}
+        run: .venv/bin/python monitor.py
+
+      - name: Guardar seen.json
+        run: |
+          set -e
+          if git diff --quiet seen.json; then
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          cp seen.json /tmp/seen_local.json
+          git show HEAD:seen.json > /tmp/seen_base.json 2>/dev/null || rm -f /tmp/seen_base.json
+
+          merge_seen() {
+            if [ -f /tmp/seen_base.json ] && [ -f seen.json ] && cmp -s /tmp/seen_base.json seen.json; then
+              cp /tmp/seen_local.json seen.json
+              return 0
+            fi
+            .venv/bin/python - <<'PY'
+          import json
+          from pathlib import Path
+
+          rem = json.loads(Path("seen.json").read_text(encoding="utf-8"))
+          loc = json.loads(Path("/tmp/seen_local.json").read_text(encoding="utf-8"))
+
+          merged = dict(rem)
+          merged["initialized_channels"] = list(dict.fromkeys(
+              rem.get("initialized_channels", []) + loc.get("initialized_channels", [])
+          ))
+          merged["seen_ids"] = list(dict.fromkeys(
+              rem.get("seen_ids", []) + loc.get("seen_ids", [])
+          ))[-2000:]
+
+          def _entry_ts(val):
+              if isinstance(val, dict):
+                  return float(val.get("ts", 0) or 0)
+              try:
+                  return float(val or 0)
+              except (TypeError, ValueError):
+                  return 0.0
+
+          for k in ("alerted_items", "evaluated_items"):
+              d = dict(rem.get(k, {}))
+              for item_k, val in loc.get(k, {}).items():
+                  if item_k not in d or _entry_ts(val) >= _entry_ts(d[item_k]):
+                      d[item_k] = val
+              merged[k] = d
+
+          d_ex = dict(rem.get("exhausted_models", {}))
+          for item_k, val in loc.get("exhausted_models", {}).items():
+              if item_k not in d_ex or _entry_ts(val) >= _entry_ts(d_ex[item_k]):
+                  d_ex[item_k] = val
+          merged["exhausted_models"] = d_ex
+
+          for fp_field in ("evaluated_fingerprints", "alerted_fingerprints"):
+              fps_by_key = {}
+              for fp in rem.get(fp_field, []) + loc.get(fp_field, []):
+                  if not isinstance(fp, dict):
+                      continue
+                  key = fp.get("post_id") or f"{','.join(fp.get('tokens', []))}:{fp.get('ts', 0)}"
+                  prev = fps_by_key.get(key)
+                  if prev is None or fp.get("ts", 0) >= prev.get("ts", 0):
+                      fps_by_key[key] = fp
+              merged[fp_field] = sorted(
+                  fps_by_key.values(), key=lambda x: x.get("ts", 0)
+              )[-500:]
+
+          merged["pending_verify"] = {**rem.get("pending_verify", {}), **loc.get("pending_verify", {})}
+
+          for u_field in ("verifier_usage", "stage1_usage"):
+              rem_u = rem.get(u_field) if isinstance(rem.get(u_field), dict) else {}
+              loc_u = loc.get(u_field) if isinstance(loc.get(u_field), dict) else {}
+              usage = {}
+              for m in set(rem_u) | set(loc_u):
+                  usage[m] = sorted(set(
+                      (rem_u.get(m) if isinstance(rem_u.get(m), list) else [])
+                      + (loc_u.get(m) if isinstance(loc_u.get(m), list) else [])
+                  ))
+              merged[u_field] = usage
+
+          rem_pe = rem.get("search_provider_errors") if isinstance(rem.get("search_provider_errors"), dict) else {}
+          loc_pe = loc.get("search_provider_errors") if isinstance(loc.get("search_provider_errors"), dict) else {}
+          p_errs = dict(rem_pe)
+          for prov, info in loc_pe.items():
+              if prov not in p_errs or _entry_ts(info) >= _entry_ts(p_errs[prov]):
+                  p_errs[prov] = info
+          merged["search_provider_errors"] = p_errs
+          merged["serpapi_usage"] = sorted(set(
+              rem.get("serpapi_usage", []) + loc.get("serpapi_usage", [])
+          ))
+
+          s_usage = {}
+          rem_su = rem.get("search_usage") if isinstance(rem.get("search_usage"), dict) else {}
+          loc_su = loc.get("search_usage") if isinstance(loc.get("search_usage"), dict) else {}
+          for prov in set(rem_su) | set(loc_su):
+              p_rem = rem_su.get(prov) if isinstance(rem_su.get(prov), dict) else {}
+              p_loc = loc_su.get(prov) if isinstance(loc_su.get(prov), dict) else {}
+              p_merged = {}
+              for day_k in set(p_rem) | set(p_loc):
+                  p_merged[day_k] = max(int(p_rem.get(day_k, 0) or 0), int(p_loc.get(day_k, 0) or 0))
+              s_usage[prov] = dict(sorted(p_merged.items())[-35:])
+          merged["search_usage"] = s_usage
+
+          c_act = {}
+          rem_ca = rem.get("channel_activity") if isinstance(rem.get("channel_activity"), dict) else {}
+          loc_ca = loc.get("channel_activity") if isinstance(loc.get("channel_activity"), dict) else {}
+          for slug_k in set(rem_ca) | set(loc_ca):
+              r_days = rem_ca.get(slug_k) if isinstance(rem_ca.get(slug_k), dict) else {}
+              l_days = loc_ca.get(slug_k) if isinstance(loc_ca.get(slug_k), dict) else {}
+              d_merged = {}
+              for day_k in set(r_days) | set(l_days):
+                  r_row = r_days.get(day_k) if isinstance(r_days.get(day_k), dict) else {}
+                  l_row = l_days.get(day_k) if isinstance(l_days.get(day_k), dict) else {}
+                  row_m = {}
+                  for mk in ("seen", "evaluated", "published", "super_published"):
+                      v = max(int(r_row.get(mk, 0) or 0), int(l_row.get(mk, 0) or 0))
+                      if v > 0:
+                          row_m[mk] = v
+                  if row_m:
+                      d_merged[day_k] = row_m
+              if d_merged:
+                  c_act[slug_k] = dict(sorted(d_merged.items())[-35:])
+          merged["channel_activity"] = c_act
+
+          d_met = {}
+          rem_dm = rem.get("daily_metrics") if isinstance(rem.get("daily_metrics"), dict) else {}
+          loc_dm = loc.get("daily_metrics") if isinstance(loc.get("daily_metrics"), dict) else {}
+          for day_k in set(rem_dm) | set(loc_dm):
+              r_row = rem_dm.get(day_k) if isinstance(rem_dm.get(day_k), dict) else {}
+              l_row = loc_dm.get(day_k) if isinstance(loc_dm.get(day_k), dict) else {}
+              row_m = {}
+              for mk in (set(r_row) | set(l_row)) - {"model_errors"}:
+                  try:
+                      v = max(int(r_row.get(mk, 0) or 0), int(l_row.get(mk, 0) or 0))
+                  except (TypeError, ValueError):
+                      v = 0
+                  if v > 0:
+                      row_m[mk] = v
+              r_me = r_row.get("model_errors") if isinstance(r_row.get("model_errors"), dict) else {}
+              l_me = l_row.get("model_errors") if isinstance(l_row.get("model_errors"), dict) else {}
+              me_m = {}
+              for m_k in set(r_me) | set(l_me):
+                  rb = r_me.get(m_k) if isinstance(r_me.get(m_k), dict) else {}
+                  lb = l_me.get(m_k) if isinstance(l_me.get(m_k), dict) else {}
+                  bm = {}
+                  for bk in set(rb) | set(lb):
+                      try:
+                          bv = max(int(rb.get(bk, 0) or 0), int(lb.get(bk, 0) or 0))
+                      except (TypeError, ValueError):
+                          bv = 0
+                      if bv > 0:
+                          bm[bk] = bv
+                  if bm:
+                      me_m[m_k] = bm
+              if me_m:
+                  row_m["model_errors"] = me_m
+              if row_m:
+                  d_met[day_k] = row_m
+          merged["daily_metrics"] = dict(sorted(d_met.items())[-35:])
+
+          c_hist = {}
+          rem_ch = rem.get("channel_price_history") if isinstance(rem.get("channel_price_history"), dict) else {}
+          loc_ch = loc.get("channel_price_history") if isinstance(loc.get("channel_price_history"), dict) else {}
+          for item_k in set(rem_ch) | set(loc_ch):
+              raw_list = (rem_ch.get(item_k) if isinstance(rem_ch.get(item_k), list) else []) + (
+                  loc_ch.get(item_k) if isinstance(loc_ch.get(item_k), list) else []
+              )
+              by_slot = {}
+              for e in raw_list:
+                  if not isinstance(e, dict):
+                      continue
+                  ts = int(float(e.get("ts", 0) or 0))
+                  p = round(float(e.get("p", 0) or 0), 2)
+                  if ts > 0 and p > 0:
+                      slot = (ts // 3600, p)
+                      if slot not in by_slot or ts > by_slot[slot]["ts"]:
+                          by_slot[slot] = {"ts": ts, "p": p, "ch": str(e.get("ch", ""))[:40]}
+              if by_slot:
+                  c_hist[item_k] = sorted(by_slot.values(), key=lambda x: x["ts"])[-25:]
+          if len(c_hist) > 1500:
+              keep_k = sorted(c_hist.keys(), key=lambda k: c_hist[k][-1]["ts"])[-1500:]
+              c_hist = {k: c_hist[k] for k in keep_k}
+          merged["channel_price_history"] = c_hist
+
+          rem_off = int(rem.get("tg_update_offset", 0) or 0)
+          loc_off = int(loc.get("tg_update_offset", 0) or 0)
+          merged["tg_update_offset"] = max(rem_off, loc_off)
+
+          rem_ds = str(rem.get("last_daily_status_date") or "").strip()
+          loc_ds = str(loc.get("last_daily_status_date") or "").strip()
+          merged["last_daily_status_date"] = max(rem_ds, loc_ds)
+
+          if loc_off >= rem_off:
+              if isinstance(loc.get("dynamic_excludes"), list):
+                  merged["dynamic_excludes"] = loc["dynamic_excludes"][:100]
+              if isinstance(loc.get("watchlist"), list):
+                  merged["watchlist"] = loc["watchlist"][:50]
+          else:
+              if isinstance(rem.get("dynamic_excludes"), list):
+                  merged["dynamic_excludes"] = rem["dynamic_excludes"][:100]
+              if isinstance(rem.get("watchlist"), list):
+                  merged["watchlist"] = rem["watchlist"][:50]
+
+          rej_by_key = {}
+          for r in (rem.get("recent_rejections") or []) + (loc.get("recent_rejections") or []):
+              if not isinstance(r, dict):
+                  continue
+              rk = f"{r.get('post_id') or r.get('produto')}:{int(float(r.get('ts', 0) or 0)) // 60}"
+              prev = rej_by_key.get(rk)
+              if prev is None or float(r.get("ts", 0) or 0) >= float(prev.get("ts", 0) or 0):
+                  rej_by_key[rk] = r
+          merged["recent_rejections"] = sorted(
+              rej_by_key.values(), key=lambda x: float(x.get("ts", 0) or 0)
+          )[-15:]
+
+          Path("seen.json").write_text(
+              json.dumps(merged, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8",
+          )
+          PY
+          }
+
+          pushed=false
+          for attempt in 1 2 3; do
+            if [ "$attempt" -eq 1 ]; then
+              git add seen.json
+              git commit -m "chore: atualizar seen.json"
+              if ! git pull --rebase origin main; then
+                git rebase --abort || true
+                git fetch origin main
+                git reset --hard origin/main
+                merge_seen
+                if ! git diff --quiet seen.json; then
+                  git add seen.json
+                  git commit -m "chore: atualizar seen.json (merge)"
+                fi
+              fi
+            else
+              git fetch origin main
+              git reset --hard origin/main
+              merge_seen
+              if ! git diff --quiet seen.json; then
+                git add seen.json
+                git commit -m "chore: atualizar seen.json (merge)"
+              fi
+            fi
+
+            if git push origin main; then
+              pushed=true
+              break
+            fi
+            echo "Push do seen.json falhou na tentativa $attempt — a repetir..."
+            sleep 2
+          done
+
+          rm -f /tmp/seen_local.json /tmp/seen_base.json
+          if [ "$pushed" != "true" ]; then
+            echo "Falha ao fazer push do seen.json após 3 tentativas." >&2
+            exit 1
+          fi
+
+      - name: Guardar branch logs
+        if: always()
+        run: |
+          set -e
+          if ! compgen -G "/tmp/logs_delta/*.log" > /dev/null; then
+            git worktree remove --force /tmp/logs_branch 2>/dev/null || rm -rf /tmp/logs_branch
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          RETENTION_DAYS=7
+          if [ -f filters.json ]; then
+            RETENTION_DAYS=$(.venv/bin/python -c 'import json; print(max(1, int(json.load(open("filters.json", encoding="utf-8")).get("daily_log_retention_days", 7) or 7)))' 2>/dev/null || echo 7)
+          fi
+
+          logs_pushed=false
+          for attempt in 1 2 3; do
+            git worktree remove --force /tmp/logs_branch 2>/dev/null || true
+            git worktree prune 2>/dev/null || true
+            rm -rf /tmp/logs_branch
+            git branch -D logs 2>/dev/null || true
+
+            ls_rc=0
+            git ls-remote --exit-code --heads origin logs >/dev/null 2>&1 || ls_rc=$?
+            if [ "$ls_rc" -eq 0 ]; then
+              if ! git fetch --depth 1 origin +refs/heads/logs:refs/remotes/origin/logs; then
+                echo "Fetch da branch logs falhou na tentativa $attempt — a repetir..."
+                sleep 2
+                continue
+              fi
+              git worktree add --detach /tmp/logs_branch origin/logs
+            elif [ "$ls_rc" -eq 2 ]; then
+              git worktree add --orphan -b logs /tmp/logs_branch
+            else
+              echo "Erro ao consultar branch logs remota (rc=$ls_rc) na tentativa $attempt — a repetir..."
+              sleep 2
+              continue
+            fi
+
+            for f in /tmp/logs_delta/*.log; do
+              base=$(basename "$f")
+              if [ -s "/tmp/logs_branch/$base" ]; then
+                printf '\n' >> "/tmp/logs_branch/$base"
+              fi
+              cat "$f" >> "/tmp/logs_branch/$base"
+            done
+
+            .venv/bin/python - "/tmp/logs_branch" "$RETENTION_DAYS" <<'PY'
+          import re, sys
+          from pathlib import Path
+
+          log_dir = Path(sys.argv[1])
+          keep_n = max(1, int(sys.argv[2]))
+          files = sorted(
+              p for p in log_dir.iterdir()
+              if p.is_file() and re.match(r"^\d{4}-\d{2}-\d{2}\.log$", p.name)
+          )
+          for old_p in files[:-keep_n]:
+              old_p.unlink(missing_ok=True)
+          PY
+
+            (
+              cd /tmp/logs_branch
+              git add -A
+              if ! git diff --cached --quiet; then
+                git commit -m "chore(logs): atualizar log diário"
+              fi
+            )
+
+            if git -C /tmp/logs_branch push origin HEAD:refs/heads/logs; then
+              logs_pushed=true
+              break
+            fi
+            echo "Push para branch logs falhou na tentativa $attempt — a repetir..."
+            sleep 2
+          done
+
+          git worktree remove --force /tmp/logs_branch 2>/dev/null || rm -rf /tmp/logs_branch
+          git branch -D logs 2>/dev/null || true
+          if [ "$logs_pushed" != "true" ]; then
+            echo "Falha ao fazer push para a branch logs após 3 tentativas." >&2
+            exit 1
+          fi
