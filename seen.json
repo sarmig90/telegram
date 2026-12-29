@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184789",
-    "descontosAinanas/184790",
     "chollometro/91135",
     "descontosAinanas/184792",
     "bilbiamtengarsada/291355",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185526",
     "descontosAinanas/185527",
     "descontosAinanas/185528",
-    "descontosAinanas/185529"
+    "descontosAinanas/185529",
+    "descontosAinanas/185530",
+    "chollometro/91280"
   ],
   "alerted_items": {
     "asin:B0BX1Y6W1D": {
@@ -4153,6 +4153,10 @@
     "asin:B0GF72R1L8": {
       "ts": 1798580487,
       "price": 28.41
+    },
+    "asin:B0DS6T9317": {
+      "ts": 1798580766,
+      "price": 36.65
     }
   },
   "evaluated_fingerprints": [
@@ -11790,6 +11794,31 @@
       "ts": 1798580487.322083,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185528"
+    },
+    {
+      "tokens": [
+        "disipador",
+        "cpu",
+        "thermalright",
+        "royal",
+        "pretor",
+        "130",
+        "black",
+        "full",
+        "doble",
+        "torre",
+        "heatpipes",
+        "259"
+      ],
+      "codes": [
+        "130",
+        "259"
+      ],
+      "strong_codes": [],
+      "price": 36.65,
+      "ts": 1798580766.066037,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91280"
     }
   ],
   "pending_verify": {},
@@ -11950,7 +11979,8 @@
       1798578186.000589,
       1798578705.9406347,
       1798579934.6455538,
-      1798580541.9706802
+      1798580541.9706802,
+      1798580812.8364892
     ]
   },
   "exhausted_models": {
@@ -14567,7 +14597,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 614
+      "2026-12-29": 616
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14609,7 +14639,7 @@
       "2026-12-26": 74,
       "2026-12-27": 117,
       "2026-12-28": 87,
-      "2026-12-29": 67
+      "2026-12-29": 68
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -14628,7 +14658,7 @@
       "2026-12-26": 268,
       "2026-12-27": 365,
       "2026-12-28": 490,
-      "2026-12-29": 434
+      "2026-12-29": 435
     },
     "vinted": {
       "2026-12-13": 6,
@@ -14645,20 +14675,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0CP2N3Z6N": [
-      {
-        "ts": 1798208158,
-        "p": 54.03,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0DX2MYVL7": [
-      {
-        "ts": 1798208170,
-        "p": 6.45,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0FB312CWV": [
       {
         "ts": 1798208195,
@@ -25678,24 +25694,18 @@
         "p": 28.41,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DS6T9317": [
+      {
+        "ts": 1798580766,
+        "p": 36.65,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798577216,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292442",
-      "produto": "Deconovo Toalha de mesa retangular impermeável, 220 x 130 cm",
-      "promo": 14.59,
-      "market": 16.81,
-      "disc": 13,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O desconto real face ao mercado é de aproximadamente 13%, não atingindo o limiar de 20% necessário para ser considerada uma oferta imperdível. [Bloqueado Pytho…",
-      "url": "https://www.amazon.es/dp/B06XRWDFVW"
-    },
     {
       "ts": 1798577366,
       "channel": "Dezcontos.pt",
@@ -25877,6 +25887,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço promocional de 28,41€ representa um desconto real de cerca de 24% face à média dos retalhistas independentes (37,45€), não atingindo o limiar de 35% pa…",
       "url": "https://www.amazon.es/dp/B0GF72R1L8"
+    },
+    {
+      "ts": 1798580874,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91280",
+      "produto": "Thermalright Royal Pretor 130 Black, 1 unidade",
+      "promo": 36.65,
+      "market": 48.4,
+      "disc": 24,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "Desconto real de 24% face à mediana de mercado (48.40€). Não atinge o limiar de 35% nem existe prova de mínimo histórico para validar a via de 20%.",
+      "url": "https://www.amazon.es/dp/B0DS6T9317"
     }
   ],
   "stage1_usage": {
@@ -26226,14 +26249,15 @@
       1798579877.2949202,
       1798579886.6315944,
       1798580475.975942,
-      1798580487.3220391
+      1798580487.3220391,
+      1798580766.066002
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798580469,
+      "ts": 1798580759,
       "reason": "erro 432"
     }
   },
@@ -26407,7 +26431,7 @@
         "super_published": 14
       },
       "2026-12-29": {
-        "seen": 160,
+        "seen": 161,
         "evaluated": 73,
         "published": 18,
         "super_published": 11
@@ -26488,8 +26512,8 @@
         "super_published": 3
       },
       "2026-12-29": {
-        "seen": 36,
-        "evaluated": 10,
+        "seen": 37,
+        "evaluated": 11,
         "published": 4,
         "super_published": 2
       }
@@ -26919,16 +26943,16 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 197,
-      "e2_audited": 197,
+      "e1_candidates": 198,
+      "e2_audited": 198,
       "e2_approved": 126,
-      "e2_rejected": 70,
-      "e2_batches": 121,
-      "e2_batches_vision": 58,
-      "rej_low_disc": 132,
+      "e2_rejected": 71,
+      "e2_batches": 122,
+      "e2_batches_vision": 59,
+      "rej_low_disc": 133,
       "rej_no_sources": 98,
       "rej_low_qual": 6,
-      "rej_dup": 112,
+      "rej_dup": 113,
       "rej_local": 30,
       "amz_eu_checked": 79,
       "amz_eu_cheaper": 1,
@@ -26966,7 +26990,7 @@
           "5xx": 16
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "to": 85
+          "to": 86
         },
         "mistral:mistral-small-latest": {
           "err": 2
