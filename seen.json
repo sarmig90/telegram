@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291199",
-    "bilbiamtengarsada/291200",
-    "bilbiamtengarsada/291201",
     "bilbiamtengarsada/291202",
     "descontosAinanas/184489",
     "bilbiamtengarsada/291203",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/292155",
     "bilbiamtengarsada/292156",
     "bilbiamtengarsada/292157",
-    "bilbiamtengarsada/292158"
+    "bilbiamtengarsada/292158",
+    "bilbiamtengarsada/292159",
+    "bilbiamtengarsada/292160",
+    "bilbiamtengarsada/292161"
   ],
   "alerted_items": {
     "asin:B0F6X4MK28": {
@@ -2697,9 +2697,6 @@
     "asin:B0F6X4MK28": {
       "ts": 1798445147,
       "price": 26.74
-    },
-    "asin:B07T6TK29K": {
-      "ts": 1798416951
     },
     "asin:B08LLW4R6G": {
       "ts": 1798417257,
@@ -4510,6 +4507,16 @@
     "asin:B0B5B2CQCZ": {
       "ts": 1798503380,
       "price": 101.6
+    },
+    "asin:B0BWNRTRMQ": {
+      "ts": 1798503646
+    },
+    "asin:B0GCMNN2ZQ": {
+      "ts": 1798503647
+    },
+    "asin:B0DP1HDP4W": {
+      "ts": 1798503654,
+      "price": 71.11
     }
   },
   "evaluated_fingerprints": [
@@ -13088,6 +13095,24 @@
       "ts": 1798503380.1619146,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292158"
+    },
+    {
+      "tokens": [
+        "oral-b",
+        "io",
+        "escovas",
+        "dentes",
+        "eletricas",
+        "recarregaveis",
+        "cabecas",
+        "estojo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 71.11,
+      "ts": 1798503654.9382527,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292161"
     }
   ],
   "pending_verify": {},
@@ -13119,7 +13144,8 @@
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
-      1798502818.3913968
+      1798502818.3913968,
+      1798503657.0254543
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -16544,7 +16570,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 15
+      "2026-12-29": 17
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16621,20 +16647,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0D25XPK9K": [
-      {
-        "ts": 1798106153,
-        "p": 13.09,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0D6RQY945": [
-      {
-        "ts": 1798106181,
-        "p": 38.12,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0H62V6RNP": [
       {
         "ts": 1798106475,
@@ -27659,24 +27671,18 @@
         "p": 101.6,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DP1HDP4W": [
+      {
+        "ts": 1798503654,
+        "p": 71.11,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798500122,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292134",
-      "produto": "Sensodyne Sensitivity & Gum, Pack 3x75ml",
-      "promo": 9.59,
-      "market": 9.17,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O desconto de 35% face à mediana de retalhistas PT (14,85€) cumpre o limiar, mas a média 90 dias Amazon (13,32€) dá apenas 28% de desconto, abaixo do mínimo de…",
-      "url": "https://www.amazon.es/dp/B0F4RM4FXZ"
-    },
     {
       "ts": 1798500435,
       "channel": "Dezcontos.pt",
@@ -27858,6 +27864,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "Embora o preço seja competitivo, o desconto real face ao mercado atual é de apenas 15%, não atingindo o limiar de 20% necessário para ser considerado imperdíve…",
       "url": "https://www.amazon.es/dp/B0B5B2CQCZ"
+    },
+    {
+      "ts": 1798503659,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292161",
+      "produto": "Oral-B iO 2, Pack 2 escovas elétricas",
+      "promo": 71.11,
+      "market": 119.39,
+      "disc": 40,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real de ~41% face à mediana de mercado (119.98 EUR) é atrativo, mas a oferta não cumpre o critério de 'mínimo histórico comprovado' exigido para a v…",
+      "url": "https://www.amazon.es/dp/B0DP1HDP4W"
     }
   ],
   "stage1_usage": {
@@ -28267,7 +28286,8 @@
       1798503114.1939876,
       1798503155.6906543,
       1798503369.048261,
-      1798503380.1618729
+      1798503380.1618729,
+      1798503654.9382133
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -28363,8 +28383,8 @@
         "super_published": 68
       },
       "2026-12-29": {
-        "seen": 8,
-        "evaluated": 8,
+        "seen": 11,
+        "evaluated": 9,
         "published": 4,
         "super_published": 1
       }
@@ -28944,12 +28964,13 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 4,
-      "e2_audited": 4,
+      "e1_candidates": 5,
+      "e2_audited": 5,
       "e2_approved": 4,
-      "e2_batches": 3,
-      "rej_low_disc": 3,
+      "e2_batches": 4,
+      "rej_low_disc": 4,
       "rej_no_sources": 1,
+      "amz_eu_checked": 1,
       "model_errors": {
         "gemini-3.1-flash-lite": {
           "to": 1
@@ -28964,7 +28985,8 @@
           "429": 2
         }
       },
-      "amz_eu_checked": 1
+      "rej_dup": 2,
+      "e2_rejected": 1
     }
   }
 }
