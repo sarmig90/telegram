@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291374",
     "bilbiamtengarsada/291375",
     "bilbiamtengarsada/291376",
     "bilbiamtengarsada/291377",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185547",
     "chollometro/91282",
     "descontosAinanas/185548",
-    "chollometro/91283"
+    "chollometro/91283",
+    "descontosAinanas/185549"
   ],
   "alerted_items": {
     "asin:B08LNY3FKR": {
@@ -4154,6 +4154,10 @@
     "asin:B0B321X5PP": {
       "ts": 1798584371,
       "price": 59.77
+    },
+    "asin:B0CMC38T6D": {
+      "ts": 1798584964,
+      "price": 16.41
     }
   },
   "evaluated_fingerprints": [
@@ -11812,6 +11816,25 @@
       "ts": 1798584371.4060485,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185548"
+    },
+    {
+      "tokens": [
+        "livro",
+        "atividades",
+        "montessori",
+        "hahaland",
+        "busy",
+        "board",
+        "camadas",
+        "seccoes",
+        "competencias"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.41,
+      "ts": 1798584964.0593872,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185549"
     }
   ],
   "pending_verify": {},
@@ -14591,7 +14614,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 630
+      "2026-12-29": 632
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14633,7 +14656,7 @@
       "2026-12-26": 74,
       "2026-12-27": 117,
       "2026-12-28": 87,
-      "2026-12-29": 72
+      "2026-12-29": 73
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -25688,24 +25711,18 @@
         "p": 59.77,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0CMC38T6D": [
+      {
+        "ts": 1798584964,
+        "p": 16.41,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798578120,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292455",
-      "produto": "Sonos Era 100 SL, 1 unidade",
-      "promo": 137.23,
-      "market": 202.29,
-      "disc": 32,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "A oferta não pode ser validada por falta de fontes externas independentes na evidência, resultando em confiança baixa. Embora o desconto aparente seja signific…",
-      "url": "https://www.amazon.es/dp/B0GK9XS5JR"
-    },
     {
       "ts": 1798578138,
       "channel": "Descontos AINANAS",
@@ -25887,6 +25904,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real face à mediana de mercado (66,36€) é de apenas 10%, ficando muito aquém dos 35% necessários para a classificação de imperdível.",
       "url": "https://www.amazon.es/dp/B0B321X5PP"
+    },
+    {
+      "ts": 1798584964,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185549",
+      "produto": "Hahaland Montessori Busy Board (1 unidade)",
+      "promo": 16.41,
+      "market": 16.41,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "Não existem fontes externas independentes para validar o preço de mercado deste produto genérico. A ausência de histórico de preços impede a confirmação de um…",
+      "url": "https://www.amazon.es/dp/B0CMC38T6D"
     }
   ],
   "stage1_usage": {
@@ -26245,14 +26275,15 @@
       1798581676.8080266,
       1798582259.969946,
       1798583161.9265935,
-      1798584371.4060106
+      1798584371.4060106,
+      1798584964.0593333
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798584361,
+      "ts": 1798584951,
       "reason": "erro 432"
     }
   },
@@ -26426,8 +26457,8 @@
         "super_published": 14
       },
       "2026-12-29": {
-        "seen": 179,
-        "evaluated": 81,
+        "seen": 180,
+        "evaluated": 82,
         "published": 19,
         "super_published": 11
       }
@@ -26945,7 +26976,7 @@
       "e2_batches": 127,
       "e2_batches_vision": 62,
       "rej_low_disc": 135,
-      "rej_no_sources": 103,
+      "rej_no_sources": 104,
       "rej_low_qual": 6,
       "rej_dup": 123,
       "rej_local": 33,
