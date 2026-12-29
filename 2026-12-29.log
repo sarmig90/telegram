@@ -3356,3 +3356,36 @@
 13:56:49 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
 13:56:49 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 13:57:48 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (15/190 hoje)): PUMA Leggings de treino SHAPELUXE para mulher (1 unidade) (-51% / 26.68 EUR)
+
+===== RUN 2026-12-29 14:01:09 WET (#52536431548) =====
+14:01:09 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:01:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292316 (ASIN=B0FLVC992F, modelo=gemini-3.5-flash-lite)...
+14:01:14 | INFO | Pesquisa web [tinysearch] 'ASRock PGO27QFV Monitor gaming QHD de 27 polegadas 360 Hz preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [338 hoje, 12765 mês]
+14:01:20 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (386.82 EUR vs mediana 493.18 EUR, -22%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:01:21 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292317 (ASIN=B07D35JNSJ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:01:23 | INFO | Pesquisa web [tinysearch] 'HYPER HyperDrive Hub USB-C 6 em 2 para MacBook com preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [339 hoje, 12766 mês]
+14:01:33 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (8.62 EUR vs mediana 17.6 EUR, -51%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:01:33 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:01:33 | INFO | [PortugalGeek] Sem novas publicações.
+14:01:34 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:01:34 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185453 (ASIN=B08B61WZMX, modelo=gemini-3.5-flash-lite)...
+14:01:42 | INFO | TinyFetch: 2/3 URL(s) lidos -> 1 preço(s) extraído(s) [210/900 hoje, 6162 mês]
+14:01:42 | INFO | Pesquisa web [tinysearch] 'Jeans skinny ONLY para mulher de cintura média preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [340 hoje, 12767 mês]
+14:01:56 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): ONLY Jeans skinny para mulher de cintura média B08B61WZMX (1 unidade) — Apesar de o preço promocional ser de 19,92€ face aos 35,57€ anunciados, a evidência web não apresenta pelo menos dois retalhistas independentes com o modelo exato para validação rigorosa.
+14:01:56 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B07SBS14T3): descontosAinanas/185454
+14:01:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:01:56 | INFO | [Chollometro] Sem novas publicações.
+14:01:59 | INFO | Pesquisa reviews [tinysearch] 'ASRock PGO27QFV Monitor gaming QHD de 27 polegadas, review pros cons problemas' -> 10 resultado(s) [341 hoje, 12768 mês]
+14:02:01 | INFO | Pesquisa reviews [tinysearch] 'HYPER HyperDrive | Hub USB-C 6 em 2 review pros cons problemas' -> 10 resultado(s) [342 hoje, 12769 mês]
+14:02:01 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:02:01 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:02:01 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:02:01 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:02:01 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+14:02:02 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+14:02:47 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+14:02:47 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+14:04:02 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+14:04:02 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+14:04:04 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): ASRock PGO27QFV Monitor gaming QHD de 27 polegadas, 360 Hz (1 unidade) — Preço habitual médio 538,88 €, desconto real 28 % (152,06 €). Média 90 dias 493,18 € indica preço habitual inferior ao mercado, mas ainda acima do preço promocional.
+14:04:08 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (29/95 hoje)): HYPER HyperDrive Hub USB-C 6 em 2 para MacBook (1 unidade) (-51% / 8.98 EUR)
