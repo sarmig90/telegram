@@ -5131,3 +5131,25 @@
 19:34:34 | WARNING | API Gemini indisponível (503 em 0.9s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 19:34:43 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.7s) na Etapa 1 — failover imediato no pool.
 19:34:43 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-29 19:35:56 WET (#52597871714) =====
+19:35:56 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:35:56 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292417 (ASIN=B0DNFQ7VFR, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:35:57 | INFO | Pesquisa web [tinysearch] 'Transformers EarthSpark Conjunto de jogo com reboque de batalha do preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [540 hoje, 12967 mês]
+19:36:00 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.16 EUR vs mediana 21.71 EUR, -58%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:36:01 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:36:01 | INFO | [PortugalGeek] Sem novas publicações.
+19:36:01 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:36:01 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:36:02 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:36:02 | INFO | [Chollometro] Sem novas publicações.
+19:36:03 | INFO | Pesquisa reviews [tinysearch] 'Hasbro Transformers EarthSpark Conjunto de jogo com reboque review pros cons problemas' -> 10 resultado(s) [541 hoje, 12968 mês]
+19:36:03 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:36:03 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:36:03 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:36:03 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:36:03 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+19:36:04 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+19:36:49 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+19:36:49 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+19:37:43 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (37/190 hoje)): Hasbro Transformers EarthSpark Conjunto de jogo com reboque de batalha do Optimus Prime, 1 unidade (-58% / 12.55 EUR)
