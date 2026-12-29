@@ -4136,3 +4136,58 @@
 17:07:24 | WARNING | API Gemini indisponível (503 em 0.8s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 17:08:16 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.2s) na Etapa 1 — failover imediato no pool.
 17:08:16 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-29 17:08:38 WET (#52570734885) =====
+17:08:38 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:08:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292358 (ASIN=B093HT7FQ6, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:08:44 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [302/900 hoje, 6254 mês]
+17:08:44 | INFO | Pesquisa web [tinysearch] 'Pelikan Griffix Compasso escolar ergonómico com minas e afia azul preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [406 hoje, 12833 mês]
+17:08:44 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+17:08:44 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+17:08:51 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [303/900 hoje, 6255 mês]
+17:08:51 | INFO | Pesquisa web [ddgs] 'Pelikan Griffix Compasso escolar ergonómico com minas e afia azul preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [42 hoje, 1908 mês]
+17:08:59 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [306/900 hoje, 6258 mês]
+17:08:59 | INFO | Pesquisa web [ddgs] 'Pelikan Griffix Compasso escolar ergonómico preço' -> 6 resultados (3 com preço | acumulado: 4/2 lojas indep. relevantes) [43 hoje, 1909 mês]
+17:09:04 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.75 EUR vs mediana 10.0 EUR, -42%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+17:09:05 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292359 (ASIN=B00PB1RL3C, modelo=gemini-3.5-flash-lite)...
+17:09:26 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+17:09:26 | INFO | Pesquisa web [tinysearch] 'HOMCOM Árvore de Natal Árvore de 210 cm com 1036 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [407 hoje, 12834 mês]
+17:09:50 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+17:09:50 | INFO | Pesquisa web [ddgs] 'HOMCOM Árvore de Natal Árvore de 210 cm com 1036 preço Portugal Espanha' -> 5 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [44 hoje, 1910 mês]
+17:09:53 | INFO | Pesquisa web [ddgs] 'HOMCOM Árvore de Natal Árvore preço' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [45 hoje, 1911 mês]
+17:10:05 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (16.75 EUR vs mediana 37.6 EUR, -55%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:10:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292360 (ASIN=B0GGBH7BPC, modelo=gemini-3.5-flash-lite)...
+17:10:10 | INFO | Pesquisa web [tinysearch] 'Calvin Klein Webbing Strap Md Shoulder Bag LV04F3891G Mala de preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [408 hoje, 12835 mês]
+17:10:30 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (48.72 EUR vs mediana 139.99 EUR, -65%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:10:31 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:10:31 | INFO | [PortugalGeek] Sem novas publicações.
+17:10:32 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:10:32 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FCG4B4C7): descontosAinanas/185475
+17:10:32 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FWL56RBH): descontosAinanas/185476
+17:10:32 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0CSPCS3H9): descontosAinanas/185477
+17:10:33 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FQMD1JK6): descontosAinanas/185478
+17:10:33 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0G9528S1M): descontosAinanas/185479
+17:10:33 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0BYDYJ4N7): descontosAinanas/185480
+17:10:34 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FDL65HF3): descontosAinanas/185481
+17:10:34 | INFO | [Descontos AINANAS] Ignorado (marca exclusiva Amazon sem sinal forte): descontosAinanas/185482
+17:10:34 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:10:35 | INFO | [Chollometro] A avaliar chollometro/91268 (ASIN=B0GNSHVZSG, modelo=gemini-3.5-flash-lite)...
+17:10:36 | INFO | Pesquisa web [tinysearch] 'Hitster Batalla Entre Generaciones preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [409 hoje, 12836 mês]
+17:10:44 | INFO | [Chollometro] Rejeitado (gemini-3.5-flash-lite | alta): Jumbo/Diset, Hitster Batalla Entre Generaciones, 1 unidade — O jogo está disponível na Amazon.es por 17.98€, representando um desconto real de 33% face à mediana dos retalhistas encontrados (cerca de 26.00€). [Bloqueado Python: mediana real 25.34 EUR -> -29%]
+17:10:45 | INFO | Pesquisa reviews [tinysearch] 'Pelikan Griffix Compasso escolar ergonómico azul review pros cons problemas' -> 10 resultado(s) [410 hoje, 12837 mês]
+17:10:47 | INFO | Pesquisa reviews [tinysearch] 'HOMCOM Árvore de Natal 210 cm com 1036 review pros cons problemas' -> 10 resultado(s) [411 hoje, 12838 mês]
+17:10:48 | INFO | Pesquisa reviews [tinysearch] 'Calvin Klein Webbing Strap Md Shoulder Bag LV04F3891G review pros cons problemas' -> 9 resultado(s) [412 hoje, 12839 mês]
+17:10:48 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+17:10:48 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:10:48 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:10:48 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:10:49 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (3 imagem(ns))...
+17:10:49 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+17:11:34 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+17:11:34 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (3 imagem(ns))...
+17:12:50 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+17:12:50 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+17:12:58 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (33/95 hoje)): Pelikan Griffix Compasso escolar ergonómico azul (1 unidade) (-42% / 4.25 EUR)
+17:13:01 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (33/95 hoje)): HOMCOM Árvore de Natal 210 cm com 1036 ramos e 48 enfeites (1 unidade) (-55% / 20.85 EUR)
+17:13:10 | INFO | Amazon EU [B0GGBH7BPC]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 48.72 € [309/900 hoje, 6261 mês]
+17:13:13 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (33/95 hoje)): Calvin Klein Webbing Strap Md Shoulder Bag LV04F3891G (1 unidade) (-51% / 51.36 EUR)
