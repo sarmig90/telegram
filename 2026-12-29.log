@@ -2598,3 +2598,32 @@
 11:48:10 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 11:48:20 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (19/95 hoje)): Tommy Hilfiger TH Soho 3.0 Cinto para homem (1 unidade) (-37% / 8.56 EUR)
 11:48:20 | INFO | [Chollometro] Ignorado antes do Telegram (duplicado de produto 'Playmobil City Action 72193 Veículo de resgate dos bombeiros' (Dezcontos.pt)): Playmobil City Action Vehículo de Rescate de Bomberos (Ref. 72193) (1 unidade)
+
+===== RUN 2026-12-29 11:50:45 WET (#52514434162) =====
+11:50:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:50:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292263 (ASIN=B0CKJM9XPY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:50:49 | INFO | Pesquisa web [tinysearch] 'PUMA St Runner V3 NL Sapatilhas casuais para homem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [242 hoje, 12669 mês]
+11:50:57 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (32.53 EUR vs mediana 60.95 EUR, -47%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:50:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292264 (ASIN=B0GV14RX4Z, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:50:59 | INFO | Pesquisa web [tinysearch] 'adidas Real Madrid Mochila infantil preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [243 hoje, 12670 mês]
+11:51:12 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.32 EUR vs mediana 32.5 EUR, -37%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:51:13 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:51:13 | INFO | [PortugalGeek] Sem novas publicações.
+11:51:13 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:51:14 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0BQ7L4625): descontosAinanas/185438
+11:51:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:51:14 | INFO | [Chollometro] Sem novas publicações.
+11:51:15 | INFO | Pesquisa reviews [tinysearch] 'PUMA Sapatilhas casuais St Runner V3 NL (Homem review pros cons problemas' -> 8 resultado(s) [244 hoje, 12671 mês]
+11:51:16 | INFO | Pesquisa reviews [tinysearch] 'adidas Real Madrid Mochila infantil review pros cons problemas' -> 10 resultado(s) [245 hoje, 12672 mês]
+11:51:16 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:51:16 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:51:16 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+11:51:16 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+11:51:16 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+11:51:17 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+11:52:02 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+11:52:02 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+11:53:18 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+11:53:18 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+11:53:20 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): PUMA St Runner V3 NL, 1 par — Preço habitual médio 48.55 EUR; promoção 32.53 EUR gera poupança de 16.02 EUR (33%). Desconto insuficiente para ser considerado imperdível.
+11:53:26 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (20/95 hoje)): adidas Real Madrid Mochila infantil, 1 unidade (-46% / 17.18 EUR)
