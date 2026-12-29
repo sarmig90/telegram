@@ -2746,3 +2746,33 @@
 12:16:51 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
 12:16:51 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 12:16:56 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (22/95 hoje)): JJXX Calças de ganga Jxsydney Skinny HW S774 (1 unidade) (-54% / 17.71 EUR)
+
+===== RUN 2026-12-29 12:18:35 WET (#52518948672) =====
+12:18:35 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:18:35 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292272 (ASIN=B0872N1G1Q, modelo=gemini-3.5-flash-lite)...
+12:18:40 | INFO | Pesquisa web [tinysearch] 'Under Armour HG Armour Comp SS T-shirt desportiva de compressão preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [261 hoje, 12688 mês]
+12:18:43 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (17.79 EUR vs mediana 26.97 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:18:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292273 (ASIN=B0F9X78DHC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:18:45 | INFO | Pesquisa web [tinysearch] 'Braun Series 3 310S Máquina de barbear elétrica para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [262 hoje, 12689 mês]
+12:18:55 | INFO | Amazon EU [B0F9X78DHC]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 45.73 € [151/900 hoje, 6103 mês]
+12:18:55 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Braun Series 3 310S | Máquina de barbear elétrica para homem (1 unidade) — O preço promocional de 45,73 € fica abaixo dos 57,08 € praticados por retalhistas independentes, mas o desconto real de 20% não atinge o limiar de 35% necessário para o estatuto imperdível.
+12:18:56 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:18:56 | INFO | [PortugalGeek] Sem novas publicações.
+12:18:56 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:18:56 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185446 (ASIN=B0DXL3R9WR, modelo=gemini-3.5-flash-lite)...
+12:19:21 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [154/900 hoje, 6106 mês]
+12:19:21 | INFO | Pesquisa web [tinysearch] 'Puzzle Clementoni Collection de 1000 peças com imagem de elefantes preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [263 hoje, 12690 mês]
+12:19:29 | WARNING | API Gemini indisponível (503 em 2.4s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+12:19:38 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Clementoni Puzzle Panorama Herd of Giants High Quality 1000 peças (39895) — O preço promocional de 12,19€ corresponde exatamente ao valor habitual praticado no mercado (encontrado a 12,19€ no KuantoKusta), pelo que não representa um desconto real face à concorrência.
+12:19:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:19:38 | INFO | [Chollometro] Sem novas publicações.
+12:19:40 | INFO | Pesquisa reviews [tinysearch] 'Under Armour HG Armour Comp SS T-shirt de review pros cons problemas' -> 10 resultado(s) [264 hoje, 12691 mês]
+12:19:40 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:19:40 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:19:40 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+12:19:40 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+12:19:40 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+12:19:40 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+12:20:25 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+12:20:25 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+12:21:29 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (4/190 hoje)): Under Armour HG Armour Comp SS, T-shirt de compressão, 1 unidade (-41% / 12.2 EUR)
