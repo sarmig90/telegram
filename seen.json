@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291361",
-    "bilbiamtengarsada/291362",
-    "bilbiamtengarsada/291363",
-    "bilbiamtengarsada/291364",
     "bilbiamtengarsada/291365",
     "bilbiamtengarsada/291366",
     "bilbiamtengarsada/291367",
@@ -2005,7 +2001,11 @@
     "descontosAinanas/185535",
     "descontosAinanas/185536",
     "descontosAinanas/185537",
-    "descontosAinanas/185538"
+    "descontosAinanas/185538",
+    "descontosAinanas/185539",
+    "descontosAinanas/185540",
+    "descontosAinanas/185541",
+    "descontosAinanas/185542"
   ],
   "alerted_items": {
     "asin:B0BX1Y6W1D": {
@@ -4174,6 +4174,10 @@
     "asin:B0DWXRS6JH": {
       "ts": 1798581676,
       "price": 9.65
+    },
+    "asin:B0FPXGSWZ5": {
+      "ts": 1798582259,
+      "price": 76.19
     }
   },
   "evaluated_fingerprints": [
@@ -11901,6 +11905,26 @@
       "ts": 1798581676.8080733,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185536"
+    },
+    {
+      "tokens": [
+        "kit",
+        "lego",
+        "harry",
+        "potter",
+        "lojas",
+        "magicas",
+        "travessa",
+        "tranco",
+        "minifiguras",
+        "figura"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 76.19,
+      "ts": 1798582259.9699826,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185542"
     }
   ],
   "pending_verify": {},
@@ -11998,7 +12022,8 @@
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
     "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": [
       1798545389.9784431,
-      1798581391.790191
+      1798581391.790191,
+      1798582261.5771856
     ],
     "openrouter:meta/muse-ember-1.1:free": [],
     "nvidia:z-ai/glm-5.3-flash": [],
@@ -14699,7 +14724,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 625
+      "2026-12-29": 627
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25796,24 +25821,18 @@
         "p": 9.65,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FPXGSWZ5": [
+      {
+        "ts": 1798582259,
+        "p": 76.19,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798577781,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292450",
-      "produto": "Teka Máquina de lavar roupa 8kg (modelo genérico série WM/TK5)",
-      "promo": 383.23,
-      "market": 431.89,
-      "disc": 11,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o desconto real face ao mercado atual seja de cerca de 11%, o preço de 383,23€ é o mais competitivo encontrado para máquinas Teka de 8kg, situando-se ab…",
-      "url": "https://www.amazon.es/dp/B0HFJKV1RQ"
-    },
     {
       "ts": 1798577796,
       "channel": "Dezcontos.pt",
@@ -25995,6 +26014,19 @@
       "stage": "2.ª auditoria",
       "reason": "Oferta a 6,10€ na Amazon.es sem fontes externas válidas para o mesmo modelo nem histórico de preço; desconto de 45% apoia-se em PVPR riscado (11,17€) não verif…",
       "url": "https://www.amazon.es/dp/B0D4MMGF6L"
+    },
+    {
+      "ts": 1798582305,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185542",
+      "produto": "LEGO Harry Potter Lojas Mágicas da Travessa do Tranco (76471), 788 peças, 1 unidade",
+      "promo": 76.19,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Preço de 76,19 € sem preço habitual confirmado para o modelo 76471; as fontes citadas referem o set 76444 (2750 pçs), produto diferente. Sem desconto real vali…",
+      "url": "https://www.amazon.es/dp/B0FPXGSWZ5"
     }
   ],
   "stage1_usage": {
@@ -26350,7 +26382,8 @@
       1798581090.809869,
       1798581361.9045985,
       1798581390.2039654,
-      1798581676.8080266
+      1798581676.8080266,
+      1798582259.969946
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26531,8 +26564,8 @@
         "super_published": 14
       },
       "2026-12-29": {
-        "seen": 169,
-        "evaluated": 78,
+        "seen": 173,
+        "evaluated": 79,
         "published": 19,
         "super_published": 11
       }
@@ -27043,16 +27076,16 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 201,
-      "e2_audited": 201,
+      "e1_candidates": 202,
+      "e2_audited": 202,
       "e2_approved": 127,
-      "e2_rejected": 73,
-      "e2_batches": 125,
+      "e2_rejected": 74,
+      "e2_batches": 126,
       "e2_batches_vision": 61,
       "rej_low_disc": 134,
-      "rej_no_sources": 101,
+      "rej_no_sources": 102,
       "rej_low_qual": 6,
-      "rej_dup": 116,
+      "rej_dup": 119,
       "rej_local": 30,
       "amz_eu_checked": 80,
       "amz_eu_cheaper": 1,
