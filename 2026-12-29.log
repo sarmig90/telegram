@@ -1255,3 +1255,36 @@
 08:10:47 | INFO | [Descontos AINANAS] Sem novas publicações.
 08:10:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:10:47 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 08:20:50 WET (#52480620013) =====
+08:20:50 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:20:50 | INFO | [Dezcontos.pt] Sem novas publicações.
+08:20:51 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:20:51 | INFO | [PortugalGeek] Sem novas publicações.
+08:20:51 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:20:52 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185393 (ASIN=B0F848211W, modelo=gemini-3.5-flash-lite)...
+08:20:58 | INFO | Pesquisa web [tinysearch] 'Organizador de armário Joseph Joseph CupboardStore o espaço sob as preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [46 hoje, 12473 mês]
+08:21:01 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (9.76 EUR vs mediana 14.23 EUR, -31%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:21:01 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185394 (ASIN=B0FMS4QB9M, modelo=gemini-3.5-flash-lite)...
+08:21:06 | INFO | Pesquisa web [tinysearch] 'Tablet Alexa Tablet 12 Pro 128GB ecrã 2 8K de preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [47 hoje, 12474 mês]
+08:21:22 | INFO | Amazon EU [B0FMS4QB9M]: 3/3 lidas (ok=1, captcha=0, indisp=2, nao_fba=0) -> melhor Amazon.de 300.00 € (~319.58 € PT) vs 354.77 € (-35.19 €) [20/900 hoje, 5972 mês]
+08:21:22 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Amazon Alexa Tablet 12 Pro, 128GB, 12" — O preço promocional de 354,77€ fica abaixo da média praticada por retalhistas independentes e representa um desconto real de 30% face ao valor de referência de 508,25€. [Bloqueado Python: mediana real 358.00 EUR -> -1%]
+08:21:22 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GT55TQJ6): descontosAinanas/185395
+08:21:22 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185396 (ASIN=B077SHRWRD, modelo=gemini-3.5-flash-lite)...
+08:21:24 | INFO | Pesquisa web [tinysearch] 'Meias Puma Liga Core para homem preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [48 hoje, 12475 mês]
+08:21:24 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+08:21:24 | INFO | Pesquisa web [exa] 'Meias Puma Liga Core para homem preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [7/45 hoje, 906 mês]
+08:21:32 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Meias Puma Liga Core para homem (1 unidade) — O preço promocional de 6,60€ compara favoravelmente com o valor habitual de mercado de 10,00€ praticado por retalhistas independentes, representando um desconto real de 34%. [Bloqueado Python: mediana real 10.00 EUR -> -34%]
+08:21:32 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:21:32 | INFO | [Chollometro] Sem novas publicações.
+08:21:33 | INFO | Pesquisa reviews [tinysearch] 'Joseph Joseph Organizador de prateleira CupboardStore para película review pros cons problemas' -> 10 resultado(s) [49 hoje, 12476 mês]
+08:21:33 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+08:21:59 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:21:59 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:22:48 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+08:22:48 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:22:50 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+08:22:50 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+08:23:39 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+08:23:39 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+08:23:41 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Joseph Joseph CupboardStore Organizador de Armário (1 unidade) — O desconto real face ao preço de mercado mais baixo (El Corte Inglés, 14,36€) é de 32%, abaixo do limiar de 35% para ser considerado imperdível. A mediana de mercado (20,90€) sugere que o preço de 9,76€ é competitivo, mas não excecional para uma marca de design como a Joseph Joseph.
