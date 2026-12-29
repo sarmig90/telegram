@@ -2346,3 +2346,44 @@
 11:15:50 | INFO | [Descontos AINANAS] Sem novas publicações.
 11:15:50 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:15:50 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 11:21:07 WET (#52509610804) =====
+11:21:07 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:21:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292239 (ASIN=B0BYDYJ4N7, modelo=gemini-3.5-flash-lite)...
+11:21:13 | INFO | Pesquisa web [tinysearch] 'Lactovit ProLactic10 Gel de duche nutritivo para pele normal e preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [202 hoje, 12629 mês]
+11:21:16 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.68 EUR vs mediana 8.22 EUR, -31%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:21:17 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292240 (ASIN=B0F3PBLH6G, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:21:25 | INFO | TinyFetch: 3/3 URL(s) lidos -> 1 preço(s) extraído(s) [119/900 hoje, 6071 mês]
+11:21:25 | INFO | Pesquisa web [tinysearch] 'Thermaltake CT140 EX Reverse ARGB Sync Pack de 3 ventoinhas preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [203 hoje, 12630 mês]
+11:21:27 | INFO | Pesquisa web [tinysearch] 'Thermaltake CT140 EX Reverse ARGB Sync de 3 preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [204 hoje, 12631 mês]
+11:21:35 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (23.31 EUR vs mediana 76.0 EUR, -69%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:21:36 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292241 (ASIN=B0FPXJ7MGT, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:21:58 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+11:21:58 | INFO | Pesquisa web [tinysearch] 'LEGO Architecture Paris Cidade do Amor 21064 Conjunto de construção preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [205 hoje, 12632 mês]
+11:21:58 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+11:21:58 | INFO | Pesquisa web [exa] 'LEGO Architecture Paris Cidade do Amor 21064 Conjunto de construção preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [30/45 hoje, 929 mês]
+11:22:06 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (44.99 EUR vs mediana 71.99 EUR, -38%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:22:06 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:22:06 | INFO | [PortugalGeek] Sem novas publicações.
+11:22:07 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:22:07 | INFO | [Descontos AINANAS] Sem novas publicações.
+11:22:07 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:22:07 | INFO | [Chollometro] Sem novas publicações.
+11:22:08 | INFO | Pesquisa reviews [tinysearch] 'Lactovit Gel de Duche ProLactic10 Nutritivo review pros cons problemas' -> 8 resultado(s) [206 hoje, 12633 mês]
+11:22:09 | INFO | Pesquisa reviews [tinysearch] 'Thermaltake CT140 EX Reverse ARGB Sync review pros cons problemas' -> 10 resultado(s) [207 hoje, 12634 mês]
+11:22:10 | INFO | Pesquisa reviews [tinysearch] 'LEGO Architecture Paris – Cidade do Amor (21064 review pros cons problemas' -> 10 resultado(s) [208 hoje, 12635 mês]
+11:22:10 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:22:10 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:22:10 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+11:22:10 | INFO | A executar 2.ª auditoria em lote (3 item(ns), 3 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:22:33 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:22:33 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (3 imagem(ns))...
+11:22:34 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+11:23:19 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+11:23:19 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (3 imagem(ns))...
+11:24:35 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+11:24:35 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+11:24:37 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Lactovit Gel de Duche ProLactic10 750 ml (Pack de 3 unidades) — A média de mercado para 3 unidades é ~7,86 €, o desconto real é 28 % (2,18 €), abaixo do limiar de 35 %.
+11:24:42 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (14/95 hoje)): Thermaltake CT140 EX Reverse ARGB Sync Pack de 3 ventoinhas de 140 mm (-69% / 52.69 EUR)
+11:24:50 | INFO | Amazon EU [B0FPXJ7MGT]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 44.99 € [122/900 hoje, 6074 mês]
+11:24:53 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (14/95 hoje)): LEGO Architecture Paris – Cidade do Amor (21064), 958 peças (-42% / 32.1 EUR)
