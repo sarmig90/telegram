@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184752",
     "descontosAinanas/184753",
     "chollometro/91130",
     "descontosAinanas/184754",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/292428",
     "chollometro/91275",
     "bilbiamtengarsada/292429",
-    "bilbiamtengarsada/292430"
+    "bilbiamtengarsada/292430",
+    "bilbiamtengarsada/292431"
   ],
   "alerted_items": {
     "asin:B0FDD5KV9H": {
@@ -4099,6 +4099,10 @@
     "asin:B09PB63F9G": {
       "ts": 1798575072,
       "price": 18.31
+    },
+    "asin:B00RQONAGE": {
+      "ts": 1798575373,
+      "price": 10.04
     }
   },
   "evaluated_fingerprints": [
@@ -11544,6 +11548,26 @@
       "ts": 1798575072.9680777,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292430"
+    },
+    {
+      "tokens": [
+        "aguaplast",
+        "alto",
+        "relleno",
+        "massa",
+        "enchimento",
+        "reforcada",
+        "fibras",
+        "preencher",
+        "alisar",
+        "paredes"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.04,
+      "ts": 1798575373.9176168,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292431"
     }
   ],
   "pending_verify": {},
@@ -14250,7 +14274,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 563
+      "2026-12-29": 564
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14328,20 +14352,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0H93Y497R": [
-      {
-        "ts": 1798199165,
-        "p": 162.63,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0FB95ZJ43": [
-      {
-        "ts": 1798199177,
-        "p": 15.2,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B00XAJJ91Y": [
       {
         "ts": 1798199202,
@@ -25366,24 +25376,18 @@
         "p": 18.31,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B00RQONAGE": [
+      {
+        "ts": 1798575373,
+        "p": 10.04,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798572107,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292409",
-      "produto": "Cayro Jogo de berlindes em caixa metálica, 1 unidade",
-      "promo": 6.0,
-      "market": 8.08,
-      "disc": 26,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço habitual médio 9,39 €, desconto real 36 % (3,39 €) confirma a promoção. [Bloqueado Python (2.ª auditoria): teto média 90d 8.08 EUR (lojas 9.39 EUR) -> -2…",
-      "url": "https://www.amazon.es/dp/B0GTR3YNVF"
-    },
     {
       "ts": 1798572151,
       "channel": "Dezcontos.pt",
@@ -25565,6 +25569,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço de 18,31€ representa um desconto superior a 50% face à média de mercado, tratando-se de uma oportunidade excecional para este artigo. [Bloqueado Python…",
       "url": "https://www.amazon.es/dp/B09PB63F9G"
+    },
+    {
+      "ts": 1798575373,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292431",
+      "produto": "Aguaplast Alto Relleno (Alto Riempimento), 1 kg",
+      "promo": 10.04,
+      "market": 7.99,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 10,04€ é superior aos preços praticados em retalhistas portugueses como a Casa Alves (7,59€) e a Agriloja (8,39€), não constituindo uma…",
+      "url": "https://www.amazon.es/dp/B00RQONAGE"
     }
   ],
   "stage1_usage": {
@@ -25883,7 +25900,8 @@
       1798574517.8627548,
       1798574744.8624594,
       1798575059.65904,
-      1798575072.9680324
+      1798575072.9680324,
+      1798575373.9175758
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -25979,8 +25997,8 @@
         "super_published": 68
       },
       "2026-12-29": {
-        "seen": 280,
-        "evaluated": 255,
+        "seen": 281,
+        "evaluated": 256,
         "published": 95,
         "super_published": 46
       }
@@ -26582,7 +26600,7 @@
       "e2_rejected": 65,
       "e2_batches": 110,
       "e2_batches_vision": 52,
-      "rej_low_disc": 117,
+      "rej_low_disc": 118,
       "rej_no_sources": 93,
       "rej_low_qual": 6,
       "rej_dup": 106,
