@@ -3110,3 +3110,32 @@
 13:17:19 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 13:18:22 | INFO | Amazon EU [B0FWKXXRMR]: 3/3 lidas (ok=1, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 45.24 € [187/900 hoje, 6139 mês]
 13:18:25 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (12/190 hoje)): Pepe Jeans Stanley Tapered Calças de ganga para homem, 1 unidade (-46% / 38.66 EUR)
+
+===== RUN 2026-12-29 13:20:48 WET (#52529424170) =====
+13:20:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:20:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292298 (ASIN=B0FWL56RBH, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:20:51 | INFO | Pesquisa web [tinysearch] 'Pepe Jeans Dylan Camisola de malha para homem preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [307 hoje, 12734 mês]
+13:20:55 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (25.4 EUR vs mediana 33.92 EUR, -25%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:20:55 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292299 (ASIN=B0DVTHCS9Z, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:20:59 | INFO | Pesquisa web [tinysearch] 'Nike Cosmic Runner Sapatilhas de corrida para crianças preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [308 hoje, 12735 mês]
+13:21:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (28.45 EUR vs mediana 41.5 EUR, -31%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:21:08 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:21:08 | INFO | [PortugalGeek] Sem novas publicações.
+13:21:09 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:21:09 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:21:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:21:09 | INFO | [Chollometro] Sem novas publicações.
+13:21:10 | INFO | Pesquisa reviews [tinysearch] 'Pepe Jeans Casaco de malha Dylan para homem review pros cons problemas' -> 10 resultado(s) [309 hoje, 12736 mês]
+13:21:11 | INFO | Pesquisa reviews [tinysearch] 'Nike Cosmic Runner Sapatilhas de corrida para crianças review pros cons problemas' -> 9 resultado(s) [310 hoje, 12737 mês]
+13:21:11 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:21:11 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:21:11 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:21:11 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:21:11 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+13:21:12 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+13:21:57 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+13:21:57 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+13:23:13 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+13:23:13 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+13:23:16 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (26/95 hoje)): Pepe Jeans Casaco de malha Dylan para homem, 1 unidade (-68% / 54.5 EUR)
+13:23:16 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Nike Cosmic Runner Sapatilhas de corrida para crianças, 1 unidade — Preço habitual médio de 41,49 €; desconto real de 31 % não atinge 35 % nem há histórico de preço mais baixo, logo não é imperdível.
