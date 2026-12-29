@@ -1813,3 +1813,23 @@
 09:50:51 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FT2WJTMF): descontosAinanas/185414
 09:50:51 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 09:50:51 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 09:55:41 WET (#52495674029) =====
+09:55:41 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:55:42 | INFO | [Dezcontos.pt] Ignorado (cooldown alerta asin:B0GGSPC7W8): bilbiamtengarsada/292200
+09:55:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292201 (ASIN=B0CH3NDFR5, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:55:45 | INFO | Pesquisa web [tinysearch] 'Snakebyte Gamepad Pro X SB918858 Comando com fios para Xbox preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [126 hoje, 12553 mês]
+09:55:48 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (40.65 EUR vs mediana 54.99 EUR, -26%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:55:48 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:55:48 | INFO | [PortugalGeek] Sem novas publicações.
+09:55:48 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:55:49 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0F2TMP2VG): descontosAinanas/185415
+09:55:49 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:55:49 | INFO | [Chollometro] Sem novas publicações.
+09:55:50 | INFO | Pesquisa reviews [tinysearch] 'Snakebyte Gamepad Pro X SB918858 Comando com fios review pros cons problemas' -> 10 resultado(s) [127 hoje, 12554 mês]
+09:55:50 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:55:50 | WARNING | Quota diária (RPD) esgotada em gemini-helium — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+09:55:50 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:56:35 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+09:56:35 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:57:18 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Snakebyte Gamepad Pro X SB918858 Comando com fios para Xbox e PC, Branco (1 unidade) — O preço de 40,65 € atinge novo mínimo histórico comprovado face à média e ao mercado habitual de 54,99 €, representando um desconto real de 26% com sensores Hall Effect a preço muito competitivo. [Bloqueado Python (2.ª auditoria): mediana real 49.99 EUR -> -19%]
