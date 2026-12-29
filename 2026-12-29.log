@@ -5714,3 +5714,34 @@
 21:25:41 | INFO | [Descontos AINANAS] Sem novas publicações.
 21:25:41 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:25:41 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91279
+
+===== RUN 2026-12-29 21:31:00 WET (#52618017755) =====
+21:31:00 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:31:00 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:31:00 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:31:00 | INFO | [PortugalGeek] Sem novas publicações.
+21:31:00 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:31:01 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185524 (ASIN=B008YETL18, modelo=gemini-3.1-flash-lite)...
+21:31:05 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://delonghi.com/pt-pt/p/desincrustantes-e-filtros-de-agua-decalk-care--500-ml--frasco-com-5-doses/DLSC500.html?pid=AS00006184 -> https://delonghi.com/pt-pt/p/desincrustantes-e-filtros-de-agua-decalk-care--500-ml--frasco-com-5-doses/DLSC500.html?pid=AS00006184
+21:31:05 | INFO | Pesquisa web [tinysearch] 'Descalcificador De Longhi Decalk Care 500ml eficaz contra o calcário preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [606 hoje, 13033 mês]
+21:31:07 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (9.99 EUR vs mediana 16.93 EUR, -41%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:31:08 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185525 (ASIN=B0CSFPV11H, modelo=gemini-3.1-flash-lite)...
+21:31:10 | INFO | Pesquisa web [tinysearch] 'Pack de 3 Boxers Tommy Hilfiger para homem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [607 hoje, 13034 mês]
+21:31:17 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (24.7 EUR vs mediana 42.42 EUR, -42%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:31:17 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185526 (ASIN=B08FC54Q53, modelo=gemini-3.1-flash-lite)...
+21:31:19 | INFO | Pesquisa web [tinysearch] 'T-shirt Tommy Jeans Xslim para homem preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [608 hoje, 13035 mês]
+21:31:26 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): T-shirt Tommy Jeans Xslim Jersey (1 unidade) — O preço de 16,90€ representa um desconto real de 37% face à média de mercado encontrada, posicionando-se abaixo dos retalhistas independentes e da concorrência europeia. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+21:31:27 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:31:27 | INFO | [Chollometro] Sem novas publicações.
+21:31:27 | INFO | Pesquisa reviews [tinysearch] 'Descalcificador De'Longhi Decalk Care (DLSC500 review pros cons problemas' -> 10 resultado(s) [609 hoje, 13036 mês]
+21:31:29 | INFO | Pesquisa reviews [tinysearch] 'Pack de 3 Boxers Tommy Hilfiger (modelo UM0UM03882 review pros cons problemas' -> 10 resultado(s) [610 hoje, 13037 mês]
+21:31:29 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:31:29 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:31:29 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:31:29 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:31:29 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+21:31:29 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+21:32:14 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+21:32:14 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+21:33:24 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Descalcificador De'Longhi Decalk Care, 500ml — Com a mediana de mercado em 14,90€, o desconto real é de 33%, ficando abaixo do limite de 35% para ser classificado como imperdível.
+21:33:32 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (43/190 hoje)): Pack de 3 Boxers Tommy Hilfiger (UM0UM03882) (-38% / 15.27 EUR)
