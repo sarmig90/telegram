@@ -5606,3 +5606,38 @@
 20:56:54 | INFO | [Descontos AINANAS] Sem novas publicações.
 20:56:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 20:56:55 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 21:01:10 WET (#52612831742) =====
+21:01:10 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:01:11 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/292349): bilbiamtengarsada/292453
+21:01:11 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292454 (ASIN=B0DHCQ1NV4, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+21:01:15 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.marquessoares.pt/es/casa/pequenos-electrodomesticos/rowenta/ferro-a-vapor-sem-fios-freemove-force_p1016639.html -> https://www.marquessoares.pt/es/casa/pequenos-electrodomesticos/rowenta/ferro-a-vapor-sem-fios-freemove-force_p1016639.html
+21:01:15 | INFO | Pesquisa web [tinysearch] 'Rowenta Freemove Force Ferro a vapor sem fios com jato preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [600 hoje, 13027 mês]
+21:01:18 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (60.98 EUR vs mediana 79.49 EUR, -23%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:01:18 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292455 (ASIN=B0GK9XS5JR, modelo=gemini-3.1-flash-lite)...
+21:01:25 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [433/900 hoje, 6385 mês]
+21:01:25 | INFO | Pesquisa web [tinysearch] 'Estimativa de envio de 6 a 7 meses geralmente é preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [601 hoje, 13028 mês]
+21:01:25 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:01:25 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:01:28 | WARNING | Erro na pesquisa ddgs (Estimativa de envio de 6 a 7 meses geralmente é preço Portugal Espanha): No results found.
+21:02:00 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): Sonos Era 100 SL, 1 unidade — A oferta não pode ser validada por falta de fontes externas independentes na evidência, resultando em confiança baixa. Embora o desconto aparente seja significativo, a ausência de histórico verificado impede a classificação como imperdível.
+21:02:00 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:02:00 | INFO | [PortugalGeek] Sem novas publicações.
+21:02:01 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:02:01 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185519 (ASIN=B0G5Y8P7N8, modelo=gemini-3.1-flash-lite)...
+21:02:05 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://ortoprime.pt/products/almofada-cervical-ergonomica-de-espuma-viscoelastica -> https://ortoprime.pt/collections/almofadas-de-dormir
+21:02:10 | INFO | Pesquisa web [tinysearch] 'Almofada cervical Vicihoho com apoio ergonómico para cabeça pescoço e preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [602 hoje, 13029 mês]
+21:02:18 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Almofada cervical Vicihoho (unidade) — A marca Vicihoho é genérica e não possui presença comercial consolidada, sendo comparada com alternativas de mercado. O desconto real face à média dos retalhistas encontrados é de 29%, não atingindo o limiar de 35% para ser considerada imperdível.
+21:02:18 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0G2LQD4HN): descontosAinanas/185520
+21:02:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:02:19 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91278
+21:02:20 | INFO | Pesquisa reviews [tinysearch] 'Rowenta Freemove Force DE6725D1 review pros cons problemas' -> 10 resultado(s) [603 hoje, 13030 mês]
+21:02:20 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:02:20 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:02:20 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:02:20 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:02:20 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+21:02:20 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+21:03:06 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+21:03:06 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+21:04:03 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Rowenta Freemove Force DE6725D1, 1 unidade — Preço validado face a retalhistas independentes (mediana 79,66€). O desconto de 23% aliado ao mínimo histórico torna a oferta imperdível. [Bloqueado Python (2.ª auditoria): mediana real 72.99 EUR -> -16%]
