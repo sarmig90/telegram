@@ -3331,3 +3331,28 @@
 13:51:09 | INFO | [Descontos AINANAS] Sem novas publicações.
 13:51:10 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 13:51:10 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 13:55:35 WET (#52535467065) =====
+13:55:35 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:55:36 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292314 (ASIN=B0DKTLNTDG, modelo=gemini-3.5-flash-lite)...
+13:55:38 | INFO | Pesquisa web [tinysearch] 'Fossil Derrick Carteira de viagem castanha para homem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [335 hoje, 12762 mês]
+13:55:45 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Fossil Derrick | Carteira de viagem castanha para homem — A oferta apresenta um desconto de 24% face ao preço habitual visível de 35,10 €, mas não atinge o limiar mínimo de 35% necessário para ser considerada imperdível sem histórico detalhado.
+13:55:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292315 (ASIN=B0FWLS6YCJ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:55:47 | INFO | Pesquisa web [tinysearch] 'PUMA SHAPELUXE Leggings de treino de cintura subida para mulher preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [336 hoje, 12763 mês]
+13:56:00 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (25.81 EUR vs mediana 64.95 EUR, -60%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:56:01 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:56:01 | INFO | [PortugalGeek] Sem novas publicações.
+13:56:01 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:56:01 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:56:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:56:01 | INFO | [Chollometro] Sem novas publicações.
+13:56:03 | INFO | Pesquisa reviews [tinysearch] 'PUMA Leggings de treino SHAPELUXE para mulher review pros cons problemas' -> 10 resultado(s) [337 hoje, 12764 mês]
+13:56:03 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:56:03 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:56:03 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:56:03 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:56:03 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+13:56:03 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+13:56:49 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+13:56:49 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+13:57:48 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (15/190 hoje)): PUMA Leggings de treino SHAPELUXE para mulher (1 unidade) (-51% / 26.68 EUR)
