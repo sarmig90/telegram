@@ -1465,3 +1465,39 @@
 08:47:40 | INFO | [Descontos AINANAS] Sem novas publicações.
 08:47:40 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:47:40 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 08:50:49 WET (#52485234062) =====
+08:50:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:50:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292175 (ASIN=B0GFMY4J3L, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:50:52 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [37/900 hoje, 5989 mês]
+08:50:52 | INFO | Pesquisa web [tinysearch] 'MONSGA Robot aspirador e esfregona 3 em 1 com sucção preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [78 hoje, 12505 mês]
+08:50:52 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+08:50:52 | INFO | Pesquisa web [exa] 'MONSGA Robot aspirador e esfregona 3 em 1 com sucção preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 0/2 lojas indep. relevantes) [12/45 hoje, 911 mês]
+08:50:56 | WARNING | Erro na pesquisa ddgs (MONSGA Robot aspirador e esfregona 3 em 1 com sucção preço Portugal Espanha): No results found.
+08:50:57 | INFO | Pesquisa Google Shopping [serpapi] 'MONSGA Robot aspirador e esfregona 3 em 1 com sucção' -> 7 loja(s) (5 independentes, 3/8 hoje, 147 mês)
+08:51:21 | INFO | Amazon EU [B0GFMY4J3L]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 188.05 € [40/900 hoje, 5992 mês]
+08:51:21 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): MONSGA Robot aspirador e esfregona 3 em 1 (1 unidade) — O robot aspirador MONSGA encontra-se a 188,05 EUR na Amazon.es, abaixo do preço regular de 274,45 EUR encontrado no Google Shopping, representando um desconto real de cerca de 31%. [Bloqueado Python: mediana real 129.99 EUR -> +45%]
+08:51:22 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292176 (ASIN=B0BWDYY9Y7, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:51:27 | INFO | Pesquisa web [tinysearch] 'Gillette ProGlide Máquina de barbear para homem com 4 recargas preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [79 hoje, 12506 mês]
+08:51:37 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (14.77 EUR vs mediana 25.4 EUR, -42%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:51:38 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:51:38 | INFO | [PortugalGeek] Sem novas publicações.
+08:51:38 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:51:39 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185403 (ASIN=B0FV37R9ZG, modelo=gemini-3.5-flash-lite)...
+08:52:01 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [43/900 hoje, 5995 mês]
+08:52:01 | INFO | Pesquisa web [tinysearch] 'Botas de futebol Skechers Razor 2 Club TF para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [80 hoje, 12507 mês]
+08:52:12 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (39.85 EUR vs mediana 67.5 EUR, -41%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:52:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:52:12 | INFO | [Chollometro] Sem novas publicações.
+08:52:13 | INFO | Pesquisa reviews [tinysearch] 'Gillette ProGlide Máquina de barbear para homem com review pros cons problemas' -> 10 resultado(s) [81 hoje, 12508 mês]
+08:52:13 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+08:53:02 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+08:53:02 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:53:04 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+08:53:04 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:53:14 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (4/16 hoje)): Gillette ProGlide Máquina de barbear para homem com 4 recargas (-44% / 11.72 EUR)
+08:53:15 | INFO | Pesquisa reviews [tinysearch] 'Botas de futebol Skechers Razor 2 Club TF review pros cons problemas' -> 10 resultado(s) [82 hoje, 12509 mês]
+08:53:15 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+08:54:04 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+08:54:04 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+08:54:07 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (12/95 hoje)): Botas de futebol Skechers Razor 2 Club TF para homem (1 unidade) (-43% / 30.12 EUR)
