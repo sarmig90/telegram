@@ -1055,3 +1055,24 @@
 07:12:08 | WARNING | API Gemini indisponível (503 em 0.7s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 07:12:17 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.6s) na Etapa 1 — failover imediato no pool.
 07:12:17 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-29 07:15:49 WET (#52471190811) =====
+07:15:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+07:15:49 | INFO | [Dezcontos.pt] Sem novas publicações.
+07:15:50 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+07:15:50 | INFO | [PortugalGeek] Sem novas publicações.
+07:15:50 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+07:15:51 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185377 (ASIN=B0866V21WT, modelo=gemini-3.1-flash-lite)...
+07:15:52 | INFO | Pesquisa web [tinysearch] 'La Roche-Posay Effaclar Gel Purificante Micro-Esfoliante preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [34 hoje, 12461 mês]
+07:16:34 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (16.79 EUR vs mediana 21.77 EUR, -23%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+07:16:35 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+07:16:35 | INFO | [Chollometro] Sem novas publicações.
+07:16:36 | INFO | Pesquisa reviews [tinysearch] 'La Roche-Posay Effaclar Gel Purificante Micro-Esfoliante review pros cons problemas' -> 10 resultado(s) [35 hoje, 12462 mês]
+07:16:36 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+07:16:36 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+07:16:36 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+07:16:36 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+07:16:36 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+07:16:36 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1528. The request's expected output tokens exceed the enforc…
+07:16:36 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+07:16:37 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): La Roche-Posay Effaclar Gel Purificante Micro-Esfoliante 400ml — Preços de retalhistas independentes (25,95 €, 20,00 €, 17,60 €) dão mediana 20,00 €. O preço promocional 16,79 € representa poupança de 3,21 € (16 %). Desconto insuficiente para ser considerado imperdível.
