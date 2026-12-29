@@ -4908,3 +4908,17 @@
 18:56:37 | WARNING | API Gemini indisponível (503 em 0.8s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 18:56:46 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.9s) na Etapa 1 — failover imediato no pool.
 18:56:46 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-29 19:01:13 WET (#52591717915) =====
+19:01:13 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:01:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292403 (ASIN=B0FK5THSPN, modelo=gemini-3.1-flash-lite)...
+19:01:16 | INFO | Pesquisa web [tinysearch] 'BARBERBOSS 5 em 1 Aparador sem fios para barba cabelo preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [504 hoje, 12931 mês]
+19:01:19 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): BARBERBOSS 5 em 1 Aparador multifunções — O preço de 17,00€ representa um desconto de 32% face à média de 25,03€, posicionando-se significativamente abaixo de alternativas de mercado similares. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+19:01:19 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292404 (ASIN=B0081YVDM6, modelo=gemini-3.1-flash-lite)...
+19:01:21 | INFO | Pesquisa web [tinysearch] 'Jack N' Jill JACK011 Pasta dentífrica infantil com sabor a preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [505 hoje, 12932 mês]
+19:02:11 | WARNING | Modelo gemini-3.1-flash-lite indisponível (504 após 45.0s) na Etapa 1 — failover imediato no pool.
+19:02:13 | WARNING | API Gemini indisponível (503 em 1.4s) em gemma-4-31b-it. Nova tentativa em 8s...
+19:03:05 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 44.5s) na Etapa 1 — failover imediato no pool.
+19:03:06 | WARNING | API Gemini indisponível (503 em 0.6s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+19:03:21 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 7.2s) na Etapa 1 — failover imediato no pool.
+19:03:21 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
