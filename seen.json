@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291208",
-    "bilbiamtengarsada/291209",
-    "bilbiamtengarsada/291210",
     "descontosAinanas/184495",
     "descontosAinanas/184496",
     "descontosAinanas/184497",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/185375",
     "descontosAinanas/185376",
     "chollometro/91244",
-    "descontosAinanas/185377"
+    "descontosAinanas/185377",
+    "descontosAinanas/185379",
+    "descontosAinanas/185380",
+    "descontosAinanas/185381"
   ],
   "alerted_items": {
     "asin:B0F6X4MK28": {
@@ -2659,6 +2659,10 @@
     "asin:B0FY788M2Y": {
       "ts": 1798527394,
       "price": 9.1
+    },
+    "asin:B08R9NZ65K": {
+      "ts": 1798528861,
+      "price": 11.3
     }
   },
   "evaluated_items": {
@@ -4365,6 +4369,10 @@
     "asin:B0866V21WT": {
       "ts": 1798528594,
       "price": 16.79
+    },
+    "asin:B08R9NZ65K": {
+      "ts": 1798528854,
+      "price": 11.3
     }
   },
   "evaluated_fingerprints": [
@@ -12427,6 +12435,20 @@
       "ts": 1798528594.5457299,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185377"
+    },
+    {
+      "tokens": [
+        "desodorizante",
+        "axe",
+        "dark",
+        "temptation"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 11.3,
+      "ts": 1798528854.4097772,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185379"
     }
   ],
   "pending_verify": {},
@@ -12465,7 +12487,8 @@
       1798503657.0254543,
       1798503948.355156,
       1798510859.0073044,
-      1798527386.624313
+      1798527386.624313,
+      1798528857.26545
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -15692,6 +15715,27 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185374",
       "produto": "L'Oréal Paris Accord Parfait Hyaluron Tinted Balm (8g/9g)"
+    },
+    {
+      "tokens": [
+        "pack",
+        "6x",
+        "desodorizante",
+        "spray",
+        "axe",
+        "dark",
+        "temptation",
+        "150ml"
+      ],
+      "codes": [
+        "150ml"
+      ],
+      "strong_codes": [],
+      "price": 11.3,
+      "ts": 1798528861.8803973,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185379",
+      "produto": "Pack 6x Desodorizante Spray Axe Dark Temptation 150ml"
     }
   ],
   "tg_update_offset": 162590790,
@@ -15741,7 +15785,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 35
+      "2026-12-29": 37
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15818,13 +15862,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FCG3X22C": [
-      {
-        "ts": 1798107384,
-        "p": 48.18,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B000B6MKMO": [
       {
         "ts": 1798107404,
@@ -26849,6 +26886,13 @@
         "p": 16.79,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B08R9NZ65K": [
+      {
+        "ts": 1798528854,
+        "p": 11.3,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -27466,7 +27510,8 @@
       1798527351.283513,
       1798527366.378949,
       1798527381.5935025,
-      1798528594.5456767
+      1798528594.5456767,
+      1798528854.409737
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -27647,10 +27692,10 @@
         "super_published": 14
       },
       "2026-12-29": {
-        "seen": 10,
-        "evaluated": 7,
-        "published": 3,
-        "super_published": 2
+        "seen": 13,
+        "evaluated": 8,
+        "published": 4,
+        "super_published": 3
       }
     },
     "chollometro": {
@@ -28152,14 +28197,14 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 13,
-      "e2_audited": 13,
-      "e2_approved": 8,
+      "e1_candidates": 14,
+      "e2_audited": 14,
+      "e2_approved": 9,
       "e2_rejected": 5,
-      "e2_batches": 10,
+      "e2_batches": 11,
       "rej_low_disc": 6,
       "rej_no_sources": 3,
-      "rej_dup": 5,
+      "rej_dup": 7,
       "rej_local": 1,
       "amz_eu_checked": 1,
       "model_errors": {
