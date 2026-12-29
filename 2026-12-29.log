@@ -5212,3 +5212,34 @@
 19:47:52 | WARNING | API Gemini indisponível (503 em 0.7s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 19:48:01 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.7s) na Etapa 1 — failover imediato no pool.
 19:48:01 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-29 19:50:50 WET (#52600509155) =====
+19:50:50 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:50:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292423 (ASIN=B0FFMZY995, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:50:57 | INFO | Pesquisa web [tinysearch] 'Havaianas Casual Bag II Mala de mão unissexo preta preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [549 hoje, 12976 mês]
+19:50:59 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (19.3 EUR vs mediana 38.0 EUR, -49%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:51:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292424 (ASIN=B0G7L8TNJ4, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:51:05 | INFO | Pesquisa web [tinysearch] 'PLAYMOBIL I Love Horses Clínica Veterinária 72128 Conjunto de clínica preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [550 hoje, 12977 mês]
+19:51:14 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (28.66 EUR vs mediana 59.95 EUR, -52%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:51:15 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:51:15 | INFO | [PortugalGeek] Sem novas publicações.
+19:51:16 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:51:16 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:51:16 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:51:17 | INFO | [Chollometro] A avaliar chollometro/91274 (ASIN=B0H3P2QSJS, modelo=gemini-3.1-flash-lite)...
+19:51:19 | INFO | Pesquisa web [tinysearch] 'Leche semidesnatada Central Lechera Asturiana 1L preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [551 hoje, 12978 mês]
+19:51:27 | INFO | [Chollometro] Rejeitado (gemini-3.1-flash-lite | alta): Leite semidesnatado Central Lechera Asturiana 1L — Embora o preço seja competitivo face à média de mercado de 1,13€, o desconto real de 24% não atinge o limiar de 35% necessário para ser considerado imperdível.
+19:51:28 | INFO | Pesquisa reviews [tinysearch] 'Havaianas Casual Bag II, Mala de mão unissexo review pros cons problemas' -> 10 resultado(s) [552 hoje, 12979 mês]
+19:51:29 | INFO | Pesquisa reviews [tinysearch] 'PLAYMOBIL I Love Horses Clínica Veterinária 72128 review pros cons problemas' -> 10 resultado(s) [553 hoje, 12980 mês]
+19:51:29 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:51:29 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:51:29 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:51:29 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:51:29 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+19:51:31 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+19:52:16 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+19:52:16 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+19:53:31 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+19:53:31 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+19:53:35 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (43/95 hoje)): Havaianas Casual Bag II, Mala de mão unissexo preta (1 unidade) (-49% / 18.7 EUR)
+19:53:38 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (43/95 hoje)): PLAYMOBIL I Love Horses Clínica Veterinária 72128 (1 unidade) (-52% / 31.29 EUR)
