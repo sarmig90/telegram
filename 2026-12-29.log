@@ -2690,3 +2690,34 @@
 12:05:39 | INFO | [Descontos AINANAS] Sem novas publicações.
 12:05:39 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:05:39 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91259
+
+===== RUN 2026-12-29 12:10:46 WET (#52517643099) =====
+12:10:46 | INFO | [Manual] Alerta já aprovado no canal detetado (Fisher-Price Moves With You Andarilho Tartaruga, 1 unidade) — a pesquisar Vinted e alternativas sem contradizer a auditoria.
+12:10:47 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+12:10:50 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'VTech Baby First Steps - Andarilho interativo preço Portugal' -> 10 resultado(s) (3 PDP com preço, 3 PDP sem preço) [252 hoje, 12679 mês]
+12:10:52 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'LeapFrog My First Learning Tablet preço Portugal' -> 10 resultado(s) (1 PDP com preço, 6 PDP sem preço) [253 hoje, 12680 mês]
+12:10:59 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [142/900 hoje, 6094 mês]
+12:10:59 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'LeapFrog My First Learning Tablet amazon.es' -> 10 resultado(s) (0 PDP com preço, 5 PDP sem preço) [254 hoje, 12681 mês]
+12:11:08 | INFO | [Manual] Vinted 'Fisher-Price Andarilho tortuga | Fisher-Price tortuga caminante' -> 0 resultados [2/10 hoje, 27 mês]
+12:11:09 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:11:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292268 (ASIN=B00FA3O9QI, modelo=gemini-3.5-flash-lite)...
+12:11:12 | INFO | Pesquisa web [tinysearch] 'Beta 1370T 300 Martelo de bola com cabo em fibra preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [255 hoje, 12682 mês]
+12:11:20 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Beta 1370T 300 | Martelo de bola com cabo em fibra, 300 g — O preço promocional de 16,75 € fica abaixo dos valores praticados em retalhistas nacionais, mas o desconto real de 27% não atinge o limiar de 35% exigido para classificar a oferta como imperdível.
+12:11:20 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292269 (ASIN=B09QFYNJMB, modelo=gemini-3.5-flash-lite)...
+12:11:28 | INFO | Pesquisa web [tinysearch] 'Razer BlackShark V2 X Auriculares gaming com fios multiplataforma e preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [256 hoje, 12683 mês]
+12:11:36 | WARNING | API Gemini indisponível (503 em 2.8s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+12:12:02 | INFO | Amazon EU [B09QFYNJMB]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 40.65 € [145/900 hoje, 6097 mês]
+12:12:02 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Razer BlackShark V2 X - Branco (1 unidade) — O preço promocional de 40,65 € fica ligeiramente abaixo dos valores praticados por PcComponentes e Auchan, representando um desconto real de cerca de 10% face ao mercado, insuficiente para ser considerado imperdível. [Bloqueado Python: mediana real 46.99 EUR -> -13%]
+12:12:03 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:12:03 | INFO | [PortugalGeek] Sem novas publicações.
+12:12:03 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:12:04 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185442 (ASIN=B0FPXDNXZH, modelo=gemini-3.5-flash-lite)...
+12:12:06 | INFO | Pesquisa web [tinysearch] 'Maquete LEGO Technic Bugatti Chiron Pur Sport com 771 peças preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [257 hoje, 12684 mês]
+12:12:17 | INFO | Amazon EU [B0FPXDNXZH]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 55.91 € [148/900 hoje, 6100 mês]
+12:12:17 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): LEGO Technic Bugatti Chiron Pur Sport 42222 (771 peças) — O preço promocional de 55,91€ representa um desconto real de cerca de 14% face ao valor de referência de mercado de 64,99€, não atingindo os critérios exigidos para ser considerado imperdível. [Bloqueado Python: teto média 90d 64.06 EUR (lojas 64.99 EUR) -> -13%]
+12:12:17 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0DHVVNHGZ): descontosAinanas/185443
+12:12:17 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185444 (ASIN=B0DK1SZ74C, modelo=gemini-3.5-flash-lite)...
+12:12:20 | INFO | Pesquisa web [tinysearch] 'Óculos de filtro de luz azul VMJFBJ com lentes âmbar preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [258 hoje, 12685 mês]
+12:12:28 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Óculos de filtro de luz azul VMJFBJ com lentes âmbar, 1 unidade — Trata-se de uma marca genérica de marketplace sem presença em retalhistas independentes em Portugal, impossibilitando a validação rigorosa do preço de mercado.
+12:12:28 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:12:28 | INFO | [Chollometro] Sem novas publicações.
