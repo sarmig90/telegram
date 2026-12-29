@@ -5755,3 +5755,34 @@
 21:35:39 | INFO | [Descontos AINANAS] Sem novas publicações.
 21:35:39 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:35:39 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 21:40:49 WET (#52619672410) =====
+21:40:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:40:49 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:40:49 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:40:49 | INFO | [PortugalGeek] Sem novas publicações.
+21:40:49 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:40:50 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185527 (ASIN=B079K5D1VS, modelo=gemini-3.1-flash-lite)...
+21:41:09 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [434/900 hoje, 6386 mês]
+21:41:09 | INFO | Pesquisa web [tinysearch] 'Jeans Lee Elly de corte slim reto para mulher preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [611 hoje, 13038 mês]
+21:41:09 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:41:09 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:41:13 | WARNING | Erro na pesquisa ddgs (Jeans Lee Elly de corte slim reto para mulher preço Portugal Espanha): No results found.
+21:41:15 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (30.6 EUR vs mediana 89.95 EUR, -66%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:41:16 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185528 (ASIN=B0GF72R1L8, modelo=gemini-3.1-flash-lite)...
+21:41:20 | INFO | Pesquisa web [tinysearch] 'T-shirt Calvin Klein Classic Jersey para homem preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [612 hoje, 13039 mês]
+21:41:27 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): T-shirt Calvin Klein Classic Jersey (1 unidade) — O preço promocional de 28,41€ representa um desconto real de cerca de 24% face à média dos retalhistas independentes (37,45€), não atingindo o limiar de 35% para ser considerado imperdível. [Bloqueado Python: mediana real 37.45 EUR -> -24%]
+21:41:27 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FWKXXRMR): descontosAinanas/185529
+21:41:28 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:41:28 | INFO | [Chollometro] Sem novas publicações.
+21:41:35 | INFO | Reforço 2.ª auditoria [tinysearch] 'Lee Jeans Elly Slim Straight Mulher preço Portugal Espanha' -> 5 resultado(s) (2 com preço, 2 indep., 0 hist.) [613 hoje, 13040 mês]
+21:41:36 | INFO | Pesquisa reviews [tinysearch] 'Lee Jeans Elly Slim Straight (Mulher review pros cons problemas' -> 10 resultado(s) [614 hoje, 13041 mês]
+21:41:36 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:41:36 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:41:36 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:41:36 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:41:36 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+21:41:36 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+21:42:21 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+21:42:21 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+21:43:13 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (44/190 hoje)): Lee Jeans Elly Slim Straight (Mulher), 1 unidade (-62% / 49.36 EUR)
