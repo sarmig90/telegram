@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291328",
     "bilbiamtengarsada/291329",
     "bilbiamtengarsada/291330",
     "bilbiamtengarsada/291331",
@@ -2005,13 +2004,10 @@
     "descontosAinanas/185500",
     "descontosAinanas/185501",
     "descontosAinanas/185502",
-    "descontosAinanas/185503"
+    "descontosAinanas/185503",
+    "bilbiamtengarsada/292403"
   ],
   "alerted_items": {
-    "asin:B0DMP5LPQ1": {
-      "ts": 1798484258,
-      "price": 7.01
-    },
     "asin:B0HJBTZ3BF": {
       "ts": 1798484918,
       "price": 5.07
@@ -2522,10 +2518,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0DMP5LPQ1": {
-      "ts": 1798484167,
-      "price": 7.01
-    },
     "asin:B0HJBTZ3BF": {
       "ts": 1798484744,
       "price": 5.07
@@ -4104,33 +4096,13 @@
     "asin:B0GCZPCMT4": {
       "ts": 1798570386,
       "price": 337.03
+    },
+    "asin:B0FK5THSPN": {
+      "ts": 1798570879,
+      "price": 17.0
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "science4you",
-        "lanterna",
-        "projetora",
-        "unicornios",
-        "projetor",
-        "24",
-        "imagens",
-        "cartaz",
-        "brinquedo",
-        "educativo"
-      ],
-      "codes": [
-        "science4you"
-      ],
-      "strong_codes": [
-        "science4you"
-      ],
-      "price": 7.01,
-      "ts": 1798484167.6134412,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292086"
-    },
     {
       "tokens": [
         "boufeida",
@@ -11513,6 +11485,23 @@
       "ts": 1798570386.9794514,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185503"
+    },
+    {
+      "tokens": [
+        "barberboss",
+        "aparador",
+        "fios",
+        "barba",
+        "cabelo",
+        "nariz",
+        "corpo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 17.0,
+      "ts": 1798570879.2526727,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292403"
     }
   ],
   "pending_verify": {},
@@ -11685,25 +11674,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "science4you",
-        "lanterna",
-        "projetora",
-        "unicornios"
-      ],
-      "codes": [
-        "science4you"
-      ],
-      "strong_codes": [
-        "science4you"
-      ],
-      "price": 7.01,
-      "ts": 1798484258.6699066,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292086",
-      "produto": "Science4you Lanterna Projetora de Unicórnios (1 unidade)"
-    },
     {
       "tokens": [
         "boufeida",
@@ -14204,7 +14174,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 503
+      "2026-12-29": 505
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25316,24 +25286,18 @@
         "p": 337.03,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FK5THSPN": [
+      {
+        "ts": 1798570879,
+        "p": 17.0,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798568182,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292387",
-      "produto": "Canal Toys Style 4Ever Mini Deco Kit criativo de decoração com luz",
-      "promo": 4.61,
-      "market": 8.12,
-      "disc": 43,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 4,61€ apresenta um desconto de 43% face à média recente de 8,12€, mas a confiança é baixa por falta de >= 2 preços concorrentes na evidê…",
-      "url": "https://www.amazon.es/dp/B0BQ6YBQ1K"
-    },
     {
       "ts": 1798568339,
       "channel": "Dezcontos.pt",
@@ -25515,6 +25479,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço habitual médio 421,01 €, promoção 337,03 € → poupança 84,0 € (≈20 %). Desconto abaixo do limiar de 35 %, por isso não é imperdível.",
       "url": "https://www.amazon.es/dp/B0GCZPCMT4"
+    },
+    {
+      "ts": 1798570879,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292403",
+      "produto": "BARBERBOSS 5 em 1 Aparador multifunções",
+      "promo": 17.0,
+      "market": 25.03,
+      "disc": 32,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço de 17,00€ representa um desconto de 32% face à média de 25,03€, posicionando-se significativamente abaixo de alternativas de mercado similares. [Bloque…",
+      "url": "https://www.amazon.es/dp/B0FK5THSPN"
     }
   ],
   "stage1_usage": {
@@ -25798,7 +25775,8 @@
       1798570299.2174532,
       1798570339.0950477,
       1798570376.2420409,
-      1798570386.9794173
+      1798570386.9794173,
+      1798570879.2526345
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -25894,8 +25872,8 @@
         "super_published": 68
       },
       "2026-12-29": {
-        "seen": 252,
-        "evaluated": 228,
+        "seen": 253,
+        "evaluated": 229,
         "published": 87,
         "super_published": 40
       }
@@ -26498,7 +26476,7 @@
       "e2_batches": 102,
       "e2_batches_vision": 50,
       "rej_low_disc": 104,
-      "rej_no_sources": 83,
+      "rej_no_sources": 84,
       "rej_low_qual": 5,
       "rej_dup": 98,
       "rej_local": 24,
@@ -26506,14 +26484,14 @@
       "amz_eu_cheaper": 1,
       "model_errors": {
         "gemini-3.1-flash-lite": {
-          "5xx": 4,
+          "5xx": 5,
           "to": 1
         },
         "gemma-4-31b-it": {
-          "5xx": 5
+          "5xx": 6
         },
         "gemma-4-26b-a4b-it": {
-          "5xx": 5
+          "5xx": 6
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 7
