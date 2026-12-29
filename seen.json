@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184669",
-    "descontosAinanas/184670",
     "descontosAinanas/184671",
     "descontosAinanas/184672",
     "descontosAinanas/184673",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185473",
     "descontosAinanas/185474",
     "chollometro/91266",
-    "chollometro/91267"
+    "chollometro/91267",
+    "bilbiamtengarsada/292331",
+    "bilbiamtengarsada/292332"
   ],
   "alerted_items": {
     "asin:B0GSH2GZ98": {
@@ -2499,6 +2499,10 @@
     "asin:B0FBY6MSLM": {
       "ts": 1798555960,
       "price": 30.5
+    },
+    "asin:B0C1T5LK5M": {
+      "ts": 1798561107,
+      "price": 7.11
     }
   },
   "evaluated_items": {
@@ -4050,6 +4054,14 @@
     "asin:B0FBY6MSLM": {
       "ts": 1798555865,
       "price": 30.5
+    },
+    "asin:B0C1T5LK5M": {
+      "ts": 1798560959,
+      "price": 7.11
+    },
+    "asin:B0D95S7KJN": {
+      "ts": 1798560977,
+      "price": 76.27
     }
   },
   "evaluated_fingerprints": [
@@ -11279,6 +11291,37 @@
       "ts": 1798557071.4991715,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185468"
+    },
+    {
+      "tokens": [
+        "dunlop",
+        "flux",
+        "raquete",
+        "tenis",
+        "mesa"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.11,
+      "ts": 1798560959.0699153,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292331"
+    },
+    {
+      "tokens": [
+        "kasanova",
+        "conjunto",
+        "16",
+        "pecas",
+        "panelas",
+        "antiaderentes"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 76.27,
+      "ts": 1798560977.6486034,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292332"
     }
   ],
   "pending_verify": {},
@@ -11331,7 +11374,8 @@
       1798550593.0500343,
       1798550913.1148582,
       1798551810.7013447,
-      1798553042.536705
+      1798553042.536705,
+      1798561101.6441026
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -13784,6 +13828,22 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185462",
       "produto": "Reebok Energen Lux para homem, 1 par"
+    },
+    {
+      "tokens": [
+        "dunlop",
+        "flux",
+        "raquete",
+        "tenis",
+        "mesa"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.11,
+      "ts": 1798561107.1356766,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292331",
+      "produto": "Dunlop Flux, Raquete de ténis de mesa, 1 unidade"
     }
   ],
   "tg_update_offset": 162590795,
@@ -13840,7 +13900,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 364
+      "2026-12-29": 369
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13882,7 +13942,7 @@
       "2026-12-26": 74,
       "2026-12-27": 117,
       "2026-12-28": 87,
-      "2026-12-29": 30
+      "2026-12-29": 31
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -13901,7 +13961,7 @@
       "2026-12-26": 268,
       "2026-12-27": 365,
       "2026-12-28": 490,
-      "2026-12-29": 229
+      "2026-12-29": 230
     },
     "vinted": {
       "2026-12-13": 6,
@@ -24972,24 +25032,25 @@
         "p": 30.5,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0C1T5LK5M": [
+      {
+        "ts": 1798560959,
+        "p": 7.11,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0D95S7KJN": [
+      {
+        "ts": 1798560977,
+        "p": 76.27,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798553770,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292320",
-      "produto": "Oral-B iO Gentle Care Pack de 8 cabeças de substituição brancas",
-      "promo": 39.63,
-      "market": 42.99,
-      "disc": 8,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 39,63€ fica acima do valor praticado no Continente (24,99€), não cumprindo os critérios de imperdibilidade. [Bloqueado Python: mediana r…",
-      "url": "https://www.amazon.es/dp/B0DP15WJDQ"
-    },
     {
       "ts": 1798553809,
       "channel": "Dezcontos.pt",
@@ -25171,6 +25232,19 @@
       "stage": "2.ª auditoria",
       "reason": "Desconto real de 40% face ao preço de mercado validado (49€). Confiança baixa devido à existência de apenas uma fonte independente na evidência. [Bloqueado Pyt…",
       "url": "https://www.amazon.es/dp/B085F9FLCZ"
+    },
+    {
+      "ts": 1798561107,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292332",
+      "produto": "KASANOVA, Conjunto de 16 peças de panelas antiaderentes, 1 conjunto",
+      "promo": 76.27,
+      "market": 97.71,
+      "disc": 22,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Preço habitual médio 97,71 €, promo 76,27 € → poupança 21,44 € (22 %). Desconto abaixo de 35 % e sem histórico de preço mínimo comprovado, por isso a oferta nã…",
+      "url": "https://www.amazon.es/dp/B0D95S7KJN"
     }
   ],
   "stage1_usage": {
@@ -25360,7 +25434,9 @@
       1798554722.0000515,
       1798555297.4715328,
       1798555865.0954773,
-      1798557071.499133
+      1798557071.499133,
+      1798560959.0698757,
+      1798560977.6485643
     ],
     "gemini-3.1-flash-lite": [
       1798541469.1930602,
@@ -25376,7 +25452,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798555267,
+      "ts": 1798560964,
       "reason": "erro 432"
     }
   },
@@ -25465,10 +25541,10 @@
         "super_published": 68
       },
       "2026-12-29": {
-        "seen": 180,
-        "evaluated": 160,
-        "published": 61,
-        "super_published": 29
+        "seen": 182,
+        "evaluated": 162,
+        "published": 62,
+        "super_published": 30
       }
     },
     "descontosainanas": {
@@ -26062,14 +26138,14 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 122,
-      "e2_audited": 122,
-      "e2_approved": 76,
-      "e2_rejected": 46,
-      "e2_batches": 74,
+      "e1_candidates": 124,
+      "e2_audited": 124,
+      "e2_approved": 77,
+      "e2_rejected": 47,
+      "e2_batches": 75,
       "e2_batches_vision": 32,
       "rej_low_disc": 75,
-      "rej_no_sources": 57,
+      "rej_no_sources": 58,
       "rej_low_qual": 4,
       "rej_dup": 80,
       "rej_local": 20,
@@ -26108,14 +26184,14 @@
           "5xx": 16
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "to": 39
+          "to": 40
         },
         "mistral:mistral-small-latest": {
           "err": 2
         },
         "requesty:google/gemma-4-31b-it": {
           "429": 1,
-          "to": 18
+          "to": 19
         },
         "groq:openai/gpt-oss-120b": {
           "429": 2
