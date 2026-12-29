@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291203",
     "descontosAinanas/184490",
     "bilbiamtengarsada/291204",
     "bilbiamtengarsada/291205",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/292160",
     "bilbiamtengarsada/292161",
     "bilbiamtengarsada/292162",
-    "descontosAinanas/185368"
+    "descontosAinanas/185368",
+    "descontosAinanas/185369"
   ],
   "alerted_items": {
     "asin:B0F6X4MK28": {
@@ -4365,6 +4365,10 @@
     "asin:B0FBWV9MS4": {
       "ts": 1798509691,
       "price": 10.95
+    },
+    "asin:B09BW5JRMT": {
+      "ts": 1798510856,
+      "price": 22.35
     }
   },
   "evaluated_fingerprints": [
@@ -12454,6 +12458,25 @@
       "ts": 1798509691.3326283,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185368"
+    },
+    {
+      "tokens": [
+        "pista",
+        "hot",
+        "wheels",
+        "mario",
+        "kart",
+        "circuit",
+        "slam",
+        "metalico",
+        "contador"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 22.35,
+      "ts": 1798510856.954067,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185369"
     }
   ],
   "pending_verify": {},
@@ -12488,7 +12511,8 @@
     "groq:qwen/qwen3.8-27b": [
       1798502818.3913968,
       1798503657.0254543,
-      1798503948.355156
+      1798503948.355156,
+      1798510859.0073044
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -15742,7 +15766,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 22
+      "2026-12-29": 24
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26843,24 +26867,18 @@
         "p": 10.95,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09BW5JRMT": [
+      {
+        "ts": 1798510856,
+        "p": 22.35,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798500435,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292137",
-      "produto": "WOLFANG Câmara de bordo para automóvel com dupla lente, resolução 2.5K",
-      "promo": 28.95,
-      "market": 89.99,
-      "disc": 68,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora não exista histórico de preços externo independente, o desconto de 68% face ao preço de catálogo da Amazon torna a oferta excecional. A confiança é baix…",
-      "url": "https://www.amazon.es/dp/B0F2MX4FJQ"
-    },
     {
       "ts": 1798500469,
       "channel": "Dezcontos.pt",
@@ -27042,6 +27060,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real de ~41% face à mediana de mercado (119.98 EUR) é atrativo, mas a oferta não cumpre o critério de 'mínimo histórico comprovado' exigido para a v…",
       "url": "https://www.amazon.es/dp/B0DP1HDP4W"
+    },
+    {
+      "ts": 1798510860,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185369",
+      "produto": "Hot Wheels Mario Kart Circuit Slam (Mattel HGK59) - 1 unidade",
+      "promo": 22.35,
+      "market": 25.0,
+      "disc": 11,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real face ao preço de mercado independente (Cdiscount) é de apenas 11%, muito abaixo do limiar de 35% exigido para aprovação automática. O preço de…",
+      "url": "https://www.amazon.es/dp/B09BW5JRMT"
     }
   ],
   "stage1_usage": {
@@ -27454,7 +27485,8 @@
       1798503380.1618729,
       1798503654.9382133,
       1798503945.6356413,
-      1798509691.3325815
+      1798509691.3325815,
+      1798510856.9540274
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -27635,8 +27667,8 @@
         "super_published": 14
       },
       "2026-12-29": {
-        "seen": 1,
-        "evaluated": 1,
+        "seen": 2,
+        "evaluated": 2,
         "published": 1,
         "super_published": 1
       }
@@ -28137,13 +28169,13 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 7,
-      "e2_audited": 7,
+      "e1_candidates": 8,
+      "e2_audited": 8,
       "e2_approved": 6,
-      "e2_rejected": 1,
-      "e2_batches": 6,
+      "e2_rejected": 2,
+      "e2_batches": 7,
       "rej_low_disc": 4,
-      "rej_no_sources": 1,
+      "rej_no_sources": 2,
       "rej_dup": 2,
       "amz_eu_checked": 1,
       "model_errors": {
