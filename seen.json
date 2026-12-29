@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291376",
     "bilbiamtengarsada/291377",
     "bilbiamtengarsada/291378",
     "bilbiamtengarsada/291379",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185548",
     "chollometro/91283",
     "descontosAinanas/185549",
-    "descontosAinanas/185550"
+    "descontosAinanas/185550",
+    "bilbiamtengarsada/292457"
   ],
   "alerted_items": {
     "asin:B08LNY3FKR": {
@@ -2531,6 +2531,10 @@
     "asin:B0DWXRS6JH": {
       "ts": 1798581773,
       "price": 9.65
+    },
+    "asin:B097RFM9KT": {
+      "ts": 1798585965,
+      "price": 21.0
     }
   },
   "evaluated_items": {
@@ -4154,6 +4158,10 @@
     "asin:B0CMC38T6D": {
       "ts": 1798584964,
       "price": 16.41
+    },
+    "asin:B097RFM9KT": {
+      "ts": 1798585861,
+      "price": 21.0
     }
   },
   "evaluated_fingerprints": [
@@ -11813,6 +11821,29 @@
       "ts": 1798584964.0593872,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185549"
+    },
+    {
+      "tokens": [
+        "severin",
+        "ek",
+        "3166",
+        "cozedor",
+        "ovos",
+        "controlo",
+        "tempo",
+        "cozedura",
+        "capacidade"
+      ],
+      "codes": [
+        "3166"
+      ],
+      "strong_codes": [
+        "3166"
+      ],
+      "price": 21.0,
+      "ts": 1798585861.2607205,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292457"
     }
   ],
   "pending_verify": {},
@@ -11979,7 +12010,8 @@
       1798580812.8364892,
       1798581144.2775288,
       1798581724.6482506,
-      1798584418.633844
+      1798584418.633844,
+      1798585908.8949952
     ]
   },
   "exhausted_models": {
@@ -14536,6 +14568,28 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185536",
       "produto": "Bourjois Maxi Round Pot Bronzer, 2,5g"
+    },
+    {
+      "tokens": [
+        "severin",
+        "ek",
+        "3166",
+        "cozedor",
+        "ovos",
+        "420w"
+      ],
+      "codes": [
+        "3166",
+        "420w"
+      ],
+      "strong_codes": [
+        "3166"
+      ],
+      "price": 21.0,
+      "ts": 1798585965.8690429,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292457",
+      "produto": "Severin EK 3166, Cozedor de ovos 420W (6 ovos)"
     }
   ],
   "tg_update_offset": 162590795,
@@ -14592,7 +14646,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 632
+      "2026-12-29": 634
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25689,6 +25743,13 @@
         "p": 16.41,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B097RFM9KT": [
+      {
+        "ts": 1798585861,
+        "p": 21.0,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -26247,7 +26308,8 @@
       1798582259.969946,
       1798583161.9265935,
       1798584371.4060106,
-      1798584964.0593333
+      1798584964.0593333,
+      1798585861.260675
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26343,9 +26405,9 @@
         "super_published": 68
       },
       "2026-12-29": {
-        "seen": 306,
-        "evaluated": 278,
-        "published": 103,
+        "seen": 307,
+        "evaluated": 279,
+        "published": 104,
         "super_published": 50
       }
     },
@@ -26940,12 +27002,12 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 203,
-      "e2_audited": 203,
-      "e2_approved": 127,
+      "e1_candidates": 204,
+      "e2_audited": 204,
+      "e2_approved": 128,
       "e2_rejected": 75,
-      "e2_batches": 127,
-      "e2_batches_vision": 62,
+      "e2_batches": 128,
+      "e2_batches_vision": 63,
       "rej_low_disc": 135,
       "rej_no_sources": 104,
       "rej_low_qual": 6,
@@ -26987,7 +27049,7 @@
           "5xx": 16
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "to": 89
+          "to": 90
         },
         "mistral:mistral-small-latest": {
           "err": 2
