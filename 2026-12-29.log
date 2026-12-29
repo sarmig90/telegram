@@ -2721,3 +2721,28 @@
 12:12:28 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Óculos de filtro de luz azul VMJFBJ com lentes âmbar, 1 unidade — Trata-se de uma marca genérica de marketplace sem presença em retalhistas independentes em Portugal, impossibilitando a validação rigorosa do preço de mercado.
 12:12:28 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:12:28 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 12:15:49 WET (#52518469861) =====
+12:15:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:15:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292270 (ASIN=B0F43W974Z, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:15:54 | INFO | Pesquisa web [tinysearch] 'JJXX Jxsydney Skinny HW S774 Calças de de corte skinny preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [259 hoje, 12686 mês]
+12:16:03 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.24 EUR vs mediana 31.97 EUR, -52%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:16:03 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B00XVN7RJU): bilbiamtengarsada/292271
+12:16:03 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:16:03 | INFO | [PortugalGeek] Sem novas publicações.
+12:16:04 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:16:04 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B08X4CZYPS): descontosAinanas/185445
+12:16:04 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:16:04 | INFO | [Chollometro] Sem novas publicações.
+12:16:05 | INFO | Pesquisa reviews [tinysearch] 'JJXX Calças de ganga Jxsydney Skinny HW S774 review pros cons problemas' -> 10 resultado(s) [260 hoje, 12687 mês]
+12:16:05 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:16:05 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:16:05 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+12:16:05 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+12:16:05 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+12:16:06 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+12:16:51 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+12:16:51 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+12:16:51 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+12:16:51 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+12:16:56 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (22/95 hoje)): JJXX Calças de ganga Jxsydney Skinny HW S774 (1 unidade) (-54% / 17.71 EUR)
