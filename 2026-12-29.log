@@ -5186,3 +5186,29 @@
 19:42:15 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
 19:42:15 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 19:43:22 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (38/190 hoje)): Adidas Grand Court 3.0 Sapatilhas para criança (1 par) (-30% / 9.64 EUR)
+
+===== RUN 2026-12-29 19:45:46 WET (#52599632559) =====
+19:45:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:45:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292421 (ASIN=B0DC7758XY, modelo=gemini-3.1-flash-lite)...
+19:45:50 | INFO | Pesquisa web [tinysearch] 'CRAZE Magic Slime POOUPSIE Noise Conjunto de 3 slimes para preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [546 hoje, 12973 mês]
+19:45:53 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): CRAZE Magic Slime POOUPSIE Noise, Pack de 3 unidades (300g total) — O preço promocional de 33,67€ é muito superior ao valor de mercado para o pack de 3 unidades, que ronda os 11€ a 22,50€ em retalhistas independentes. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+19:45:53 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292422 (ASIN=B0DZCVR2FY, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:46:02 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [388/900 hoje, 6340 mês]
+19:46:02 | INFO | Pesquisa web [tinysearch] 'GP Games One More Jogo de tabuleiro de leilões e preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [547 hoje, 12974 mês]
+19:46:02 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+19:46:02 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:46:04 | WARNING | Erro na pesquisa ddgs (GP Games One More Jogo de tabuleiro de leilões e preço Portugal Espanha): No results found.
+19:46:04 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+19:46:11 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): GP Games One More, jogo de tabuleiro — O produto apresenta um desconto real de 52% face ao seu preço habitual de mercado. Sendo um jogo de nicho com preço reduzido, a oferta é genuinamente atrativa e constitui um mínimo histórico. [Bloqueado Python: Amazon é a única fonte sem histórico de preço verificado (CamelCamelCamel/Keepa/Savemoney)]
+19:46:12 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:46:12 | INFO | [PortugalGeek] Sem novas publicações.
+19:46:12 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:46:12 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:46:13 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:46:13 | INFO | [Chollometro] A avaliar chollometro/91274 (ASIN=B0H3P2QSJS, modelo=gemini-3.1-flash-lite)...
+19:46:16 | INFO | Pesquisa web [tinysearch] 'Leche semidesnatada Central Lechera Asturiana 1L preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [548 hoje, 12975 mês]
+19:47:07 | WARNING | Modelo gemini-3.1-flash-lite indisponível (504 após 44.8s) na Etapa 1 — failover imediato no pool.
+19:47:51 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 44.5s) na Etapa 1 — failover imediato no pool.
+19:47:52 | WARNING | API Gemini indisponível (503 em 0.7s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+19:48:01 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.7s) na Etapa 1 — failover imediato no pool.
+19:48:01 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
