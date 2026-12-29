@@ -2790,3 +2790,30 @@
 12:22:13 | INFO | [Descontos AINANAS] Sem novas publicações.
 12:22:13 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:22:13 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 12:25:40 WET (#52520117225) =====
+12:25:40 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:25:41 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292275 (ASIN=B0B69NH2TB, modelo=gemini-3.5-flash-lite)...
+12:25:45 | INFO | Pesquisa web [tinysearch] 'Teorema Giocattoli World Cup Mesa de matraquilhos com 2 bolas preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [267 hoje, 12694 mês]
+12:25:49 | WARNING | API Gemini indisponível (503 em 3.8s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+12:25:59 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Teorema Giocattoli World Cup Mesa de matraquilhos 1 un. — O preço promocional de 64,49 € apresenta um desconto de apenas 13% face ao retalhista verificado, ficando abaixo do limiar exigido para ser considerado imperdível.
+12:26:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292276 (ASIN=B0CLYPBWMM, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:26:06 | INFO | Pesquisa web [tinysearch] 'Vanguard Alta Pro 3VRL 303AT Tripé de vídeo em alumínio preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [268 hoje, 12695 mês]
+12:26:17 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (126.31 EUR vs mediana 295.92 EUR, -57%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:26:17 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:26:17 | INFO | [PortugalGeek] Sem novas publicações.
+12:26:18 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:26:18 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0BN158JWP): descontosAinanas/185447
+12:26:18 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:26:18 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91260
+12:26:20 | INFO | Pesquisa reviews [tinysearch] 'Vanguard Alta Pro 3VRL 303AT Tripé de vídeo review pros cons problemas' -> 10 resultado(s) [269 hoje, 12696 mês]
+12:26:20 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:26:20 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:26:20 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+12:26:20 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+12:26:20 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+12:26:20 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+12:27:05 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+12:27:05 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+12:28:05 | INFO | Amazon EU [B0CLYPBWMM]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 126.31 € [158/900 hoje, 6110 mês]
+12:28:08 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (5/190 hoje)): Vanguard Alta Pro 3VRL 303AT Tripé de vídeo em alumínio, 1 unidade (-57% / 169.61 EUR)
