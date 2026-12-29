@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184501",
-    "descontosAinanas/184502",
     "descontosAinanas/184503",
     "descontosAinanas/184504",
     "descontosAinanas/184505",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185385",
     "descontosAinanas/185386",
     "descontosAinanas/185387",
-    "chollometro/91246"
+    "chollometro/91246",
+    "descontosAinanas/185388",
+    "descontosAinanas/185389"
   ],
   "alerted_items": {
     "asin:B0F6X4MK28": {
@@ -4365,6 +4365,10 @@
     "url:chollometro.com/ofertas/crayola-washimals-patrulla-canina-pack-4-cachorros-figuras-lavables-rotuladores-cepillo-y-pegatinas-2134466": {
       "ts": 1798529153,
       "price": 8.0
+    },
+    "asin:B000YBXU70": {
+      "ts": 1798530981,
+      "price": 15.25
     }
   },
   "evaluated_fingerprints": [
@@ -12420,6 +12424,23 @@
       "ts": 1798529153.434016,
       "channel": "Chollometro",
       "post_id": "chollometro/91245"
+    },
+    {
+      "tokens": [
+        "qualidade",
+        "top",
+        "extensao",
+        "eletrica",
+        "brennenstuhl",
+        "super-solid",
+        "tomadas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 15.25,
+      "ts": 1798530981.7383845,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185389"
     }
   ],
   "pending_verify": {},
@@ -12460,7 +12481,8 @@
       1798510859.0073044,
       1798527386.624313,
       1798528857.26545,
-      1798529155.0835404
+      1798529155.0835404,
+      1798530983.3397655
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -15719,7 +15741,7 @@
       "2026-12-26": 45,
       "2026-12-27": 45,
       "2026-12-28": 45,
-      "2026-12-29": 4
+      "2026-12-29": 5
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -15741,7 +15763,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 39
+      "2026-12-29": 41
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15802,7 +15824,7 @@
       "2026-12-26": 268,
       "2026-12-27": 365,
       "2026-12-28": 490,
-      "2026-12-29": 13
+      "2026-12-29": 16
     },
     "vinted": {
       "2026-12-13": 6,
@@ -26842,24 +26864,18 @@
         "p": 8.0,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B000YBXU70": [
+      {
+        "ts": 1798530981,
+        "p": 15.25,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798501264,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292142",
-      "produto": "Oral-B iO 5, Pack de 2 escovas de dentes elétricas",
-      "promo": 147.34,
-      "market": 179.99,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço de 147,34€ para o pack duplo é competitivo face à média de mercado encontrada (aprox. 180€). Embora o desconto percentual seja inferior a 20% face ao r…",
-      "url": "https://www.amazon.es/dp/B0HF4JW86X"
-    },
     {
       "ts": 1798501553,
       "channel": "Dezcontos.pt",
@@ -27041,6 +27057,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preços de retalhistas independentes (25,95 €, 20,00 €, 17,60 €) dão mediana 20,00 €. O preço promocional 16,79 € representa poupança de 3,21 € (16 %). Desconto…",
       "url": "https://www.amazon.es/dp/B0866V21WT"
+    },
+    {
+      "ts": 1798530984,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185389",
+      "produto": "Brennenstuhl Super-Solid Extensão Elétrica 5 tomadas, cabo 2,5m (Ref: 1153344315)",
+      "promo": 15.25,
+      "market": 26.06,
+      "disc": 41,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real de ~39.5% face à mediana de mercado (25.22€) é significativo, mas o preço final de 15.25€ é apenas ligeiramente inferior ao menor preço indepen…",
+      "url": "https://www.amazon.es/dp/B000YBXU70"
     }
   ],
   "stage1_usage": {
@@ -27461,14 +27490,15 @@
       1798527381.5935025,
       1798528594.5456767,
       1798528854.409737,
-      1798529153.4339802
+      1798529153.4339802,
+      1798530981.7383454
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798527358,
+      "ts": 1798530978,
       "reason": "erro 432"
     }
   },
@@ -27642,8 +27672,8 @@
         "super_published": 14
       },
       "2026-12-29": {
-        "seen": 19,
-        "evaluated": 8,
+        "seen": 21,
+        "evaluated": 9,
         "published": 4,
         "super_published": 3
       }
@@ -28150,14 +28180,14 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 15,
-      "e2_audited": 15,
+      "e1_candidates": 16,
+      "e2_audited": 16,
       "e2_approved": 10,
-      "e2_rejected": 5,
-      "e2_batches": 12,
-      "rej_low_disc": 6,
+      "e2_rejected": 6,
+      "e2_batches": 13,
+      "rej_low_disc": 7,
       "rej_no_sources": 3,
-      "rej_dup": 13,
+      "rej_dup": 14,
       "rej_local": 2,
       "amz_eu_checked": 1,
       "model_errors": {
