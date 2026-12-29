@@ -5426,3 +5426,40 @@
 20:28:43 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 20:29:35 | INFO | Amazon EU [B0BWN3W7CG]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=0) -> nenhuma mais barata que 41.16 € [400/900 hoje, 6352 mês]
 20:29:37 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (40/190 hoje)): Timex Legacy Ocean, 42 mm, preto, 1 unidade (-53% / 46.79 EUR)
+
+===== RUN 2026-12-29 20:31:14 WET (#52607627406) =====
+20:31:14 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:31:15 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292437 (ASIN=B0F6VLXK33, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:31:24 | INFO | TinyFetch: 2/3 URL(s) lidos -> 0 preço(s) extraído(s) [402/900 hoje, 6354 mês]
+20:31:24 | INFO | Pesquisa web [tinysearch] 'Mandarina Duck MD Urban Backpack Soldier Mochila casual com compartimento preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [576 hoje, 13003 mês]
+20:31:24 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+20:31:24 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+20:31:28 | INFO | Pesquisa web [ddgs] 'Mandarina Duck MD Urban Backpack Soldier Mochila casual com compartimento preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [65 hoje, 1931 mês]
+20:31:31 | WARNING | Erro na pesquisa ddgs (Mandarina Duck MD Urban Backpack preço): No results found.
+20:31:31 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+20:31:33 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (56.12 EUR vs mediana 152.5 EUR, -63%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:31:33 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292438 (ASIN=B0HG1F139W, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:31:35 | INFO | Pesquisa web [tinysearch] 'KIKO Milano Twist N Twinkle Holiday To The Max Duo preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [577 hoje, 13004 mês]
+20:31:51 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.69 EUR vs mediana 20.27 EUR, -42%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:31:51 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:31:51 | INFO | [PortugalGeek] Sem novas publicações.
+20:31:51 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:31:52 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FLYDLKP4): descontosAinanas/185518
+20:31:52 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:31:52 | INFO | [Chollometro] Sem novas publicações.
+20:31:55 | INFO | Reforço 2.ª auditoria [tinysearch] 'Mandarina Duck MD Urban Backpack Soldier preço Portugal Espanha' -> 6 resultado(s) (3 com preço, 2 indep., 0 hist.) [578 hoje, 13005 mês]
+20:31:56 | INFO | Pesquisa reviews [tinysearch] 'Mandarina Duck MD Urban Backpack Soldier review pros cons problemas' -> 10 resultado(s) [579 hoje, 13006 mês]
+20:31:58 | INFO | Pesquisa reviews [tinysearch] 'KIKO Milano Twist N Twinkle Holiday To The review pros cons problemas' -> 10 resultado(s) [580 hoje, 13007 mês]
+20:31:58 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:31:58 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:31:58 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:31:58 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:31:58 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+20:31:59 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+20:32:44 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+20:32:44 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+20:33:59 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+20:33:59 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+20:34:12 | INFO | Amazon EU [B0F6VLXK33]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 56.12 € [405/900 hoje, 6357 mês]
+20:34:13 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (46/95 hoje)): Mandarina Duck MD Urban Backpack Soldier, 1 unidade (-61% / 88.88 EUR)
+20:34:15 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (46/95 hoje)): KIKO Milano Twist N Twinkle Holiday To The Max Duo, 1 unidade (-42% / 8.58 EUR)
