@@ -1557,3 +1557,32 @@
 09:04:32 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
 09:04:32 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
 09:04:43 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (5/16 hoje)): Stanley Quencher H2.0 FlowState 1,18 L (Cor Shale) (-49% / 26.99 EUR)
+
+===== RUN 2026-12-29 09:05:36 WET (#52487538866) =====
+09:05:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:05:37 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292180 (ASIN=B07J574S9P, modelo=gemini-3.5-flash-lite)...
+09:05:39 | INFO | Pesquisa web [tinysearch] 'RD9 Grip Correntes de neve têxteis conjunto de 2 com preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [94 hoje, 12521 mês]
+09:05:41 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): RD9 Grip Correntes de neve têxteis, conjunto de 2 com luvas, tamanho 510 — O produto apresenta um desconto de cerca de 16% face ao preço anterior indicado na imagem (27,39 €), mas não existem fontes externas independentes suficientes para validar o preço de mercado.
+09:05:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292181 (ASIN=B0F2N9WTS1, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:05:45 | INFO | Pesquisa web [tinysearch] 'SPC Dickens Light 2 Pro Leitor de livros eletrónicos de preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [95 hoje, 12522 mês]
+09:05:53 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (83.42 EUR vs mediana 106.9 EUR, -22%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:05:54 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:05:54 | INFO | [PortugalGeek] Sem novas publicações.
+09:05:54 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:05:54 | INFO | [Descontos AINANAS] Sem novas publicações.
+09:05:54 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:05:54 | INFO | [Chollometro] Sem novas publicações.
+09:05:57 | INFO | Pesquisa reviews [tinysearch] 'SPC Dickens Light 2 Pro | Leitor de review pros cons problemas' -> 10 resultado(s) [96 hoje, 12523 mês]
+09:05:57 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:06:07 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+09:06:07 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:06:09 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+09:06:09 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:06:52 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+09:06:52 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+09:06:53 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:06:53 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+09:06:54 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+09:07:39 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+09:07:39 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+09:07:41 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): SPC Dickens Light 2 Pro, 6 polegadas, 8 GB, azul — Preço habitual médio 101 €, promoção 83,42 € → poupança 17,58 € (18 %). Sem histórico de preço mínimo, desconto <20 %.
