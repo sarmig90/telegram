@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184556",
     "descontosAinanas/184557",
     "descontosAinanas/184558",
     "descontosAinanas/184559",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/292214",
     "descontosAinanas/185421",
     "bilbiamtengarsada/292215",
-    "bilbiamtengarsada/292216"
+    "bilbiamtengarsada/292216",
+    "bilbiamtengarsada/292217"
   ],
   "alerted_items": {
     "asin:B0BM4BBFHJ": {
@@ -2639,13 +2639,13 @@
     "asin:B0DK2S4L7J": {
       "ts": 1798540650,
       "price": 51.54
+    },
+    "asin:B0FPXCHLDX": {
+      "ts": 1798541064,
+      "price": 16.8
     }
   },
   "evaluated_items": {
-    "asin:B085F2X49W": {
-      "ts": 1798454457,
-      "price": 29.1
-    },
     "asin:B093Q77719": {
       "ts": 1798454759,
       "price": 10.09
@@ -4367,27 +4367,13 @@
     "asin:B0DK2S4L7J": {
       "ts": 1798540559,
       "price": 51.54
+    },
+    "asin:B0FPXCHLDX": {
+      "ts": 1798540867,
+      "price": 16.8
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "caixote",
-        "lixo",
-        "wenko",
-        "auron",
-        "tampa",
-        "oscilante",
-        "pratica",
-        "capacidade"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 29.1,
-      "ts": 1798454457.1003783,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185238"
-    },
     {
       "tokens": [
         "preservativos",
@@ -12526,6 +12512,22 @@
       "ts": 1798540559.320292,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292216"
+    },
+    {
+      "tokens": [
+        "lego",
+        "creator",
+        "caozinho",
+        "brincalhao",
+        "conjunto",
+        "construcao"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.8,
+      "ts": 1798540867.725395,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292217"
     }
   ],
   "pending_verify": {},
@@ -12599,7 +12601,9 @@
     "sambanova:gemma-4-31B-it": [],
     "sambanova:gpt-oss-120b": [],
     "mistral:mistral-small-latest": [],
-    "requesty:google/gemma-4-31b-it": []
+    "requesty:google/gemma-4-31b-it": [
+      1798541004.677384
+    ]
   },
   "exhausted_models": {
     "gemini-helium": {
@@ -15673,6 +15677,29 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292216",
       "produto": "Columbia Konos TRS Outdry Mid Botas de trekking impermeáveis para mulher, tamanho 36 (1 unidade)"
+    },
+    {
+      "tokens": [
+        "lego",
+        "creator",
+        "caozinho",
+        "brincalhao",
+        "31382",
+        "336",
+        "pecas"
+      ],
+      "codes": [
+        "31382",
+        "336"
+      ],
+      "strong_codes": [
+        "31382"
+      ],
+      "price": 16.8,
+      "ts": 1798541064.3494754,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292217",
+      "produto": "LEGO Creator 3 em 1 Cãozinho Brincalhão 31382, 336 peças"
     }
   ],
   "tg_update_offset": 162590794,
@@ -15724,7 +15751,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 161
+      "2026-12-29": 163
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15802,20 +15829,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FB9FP9MN": [
-      {
-        "ts": 1798114267,
-        "p": 45.74,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0H6J5FMH5": [
-      {
-        "ts": 1798114293,
-        "p": 10.16,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B07PPC97HQ": [
       {
         "ts": 1798114561,
@@ -26875,6 +26888,13 @@
         "p": 51.54,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FPXCHLDX": [
+      {
+        "ts": 1798540867,
+        "p": 16.8,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -27145,7 +27165,8 @@
       1798540268.3721545,
       1798540278.632022,
       1798540545.6683927,
-      1798540559.3202517
+      1798540559.3202517,
+      1798540867.7253568
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -27246,10 +27267,10 @@
         "super_published": 68
       },
       "2026-12-29": {
-        "seen": 66,
-        "evaluated": 57,
-        "published": 30,
-        "super_published": 14
+        "seen": 67,
+        "evaluated": 58,
+        "published": 31,
+        "super_published": 15
       }
     },
     "descontosainanas": {
@@ -27843,12 +27864,12 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 58,
-      "e2_audited": 58,
-      "e2_approved": 39,
+      "e1_candidates": 59,
+      "e2_audited": 59,
+      "e2_approved": 40,
       "e2_rejected": 19,
-      "e2_batches": 36,
-      "e2_batches_vision": 13,
+      "e2_batches": 37,
+      "e2_batches_vision": 14,
       "rej_low_disc": 26,
       "rej_no_sources": 22,
       "rej_dup": 37,
@@ -27870,10 +27891,10 @@
           "429": 6
         },
         "gemini-3.8-flash": {
-          "5xx": 13
+          "5xx": 14
         },
         "gemini-4-hydrogen": {
-          "5xx": 15,
+          "5xx": 16,
           "to": 1
         },
         "gemini-helium": {
@@ -27882,10 +27903,10 @@
           "to": 1
         },
         "gemini-3.6-flash": {
-          "5xx": 9
+          "5xx": 10
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "to": 4
+          "to": 5
         },
         "mistral:mistral-small-latest": {
           "err": 2
