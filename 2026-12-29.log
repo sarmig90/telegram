@@ -3969,3 +3969,36 @@
 16:41:18 | INFO | [Descontos AINANAS] Sem novas publicações.
 16:41:18 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 16:41:18 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 16:46:03 WET (#52567074589) =====
+16:46:03 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:46:04 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292346 (ASIN=B0G2LQD4HN, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:46:17 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [256/900 hoje, 6208 mês]
+16:46:17 | INFO | Pesquisa web [tinysearch] 'Dunlop Sports Megamax Raquete de padel para principiantes com forma preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [386 hoje, 12813 mês]
+16:46:19 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (36.69 EUR vs mediana 48.12 EUR, -24%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:46:20 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292347 (ASIN=B0H6JVVJ26, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:46:27 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [258/900 hoje, 6210 mês]
+16:46:27 | INFO | Pesquisa web [tinysearch] 'Enventor Pistola de pintura elétrica de 700 W com 5 preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [387 hoje, 12814 mês]
+16:46:27 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+16:46:27 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+16:46:56 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+16:46:56 | INFO | Pesquisa web [ddgs] 'Enventor Pistola de pintura elétrica de 700 W com 5 preço Portugal Espanha' -> 4 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [35 hoje, 1901 mês]
+16:46:58 | INFO | Pesquisa web [ddgs] 'Enventor Pistola de pintura elétrica preço' -> 4 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [36 hoje, 1902 mês]
+16:46:58 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+16:47:10 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Enventor | Pistola de pintura elétrica de 700 W com 5 bicos e 3 padrões — O preço promocional de 30,52 EUR fica abaixo da média recente de 39,63 EUR, mas o desconto real de 23% não atinge os limiares obrigatórios de 35% de desconto puro ou mínimo histórico absoluto com 20% face a alternativas concorrentes diretas.
+16:47:10 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:47:10 | INFO | [PortugalGeek] Sem novas publicações.
+16:47:11 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+16:47:11 | INFO | [Descontos AINANAS] Sem novas publicações.
+16:47:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:47:11 | INFO | [Chollometro] Sem novas publicações.
+16:47:12 | INFO | Pesquisa reviews [tinysearch] 'Dunlop Sports Megamax - Raquete de Padel review pros cons problemas' -> 10 resultado(s) [388 hoje, 12815 mês]
+16:47:12 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+16:47:12 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+16:47:12 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:47:12 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:47:12 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+16:47:13 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+16:47:58 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+16:47:58 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+16:49:03 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (20/190 hoje)): Dunlop Sports Megamax - Raquete de Padel (-21% / 9.55 EUR)
