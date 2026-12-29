@@ -4434,3 +4434,38 @@
 17:47:50 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
 17:47:50 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 17:48:30 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): HOWAF, Conjunto de 25 adereços para fotografias Ano Novo 2027 — Rejeitado por ausência de retalhistas independentes para o modelo exato e falta de histórico de preços externo validado além da imagem do post.
+
+===== RUN 2026-12-29 17:50:37 WET (#52579015679) =====
+17:50:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:50:37 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292378 (ASIN=B0H7WLXSR1, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:50:45 | INFO | Pesquisa web [tinysearch] 'JADUFHU Eagle Beak Corta-unhas oblíquo preto com lima nano e preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [445 hoje, 12872 mês]
+17:50:57 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): JADUFHU Eagle Beak | Corta-unhas oblíquo preto com lima nano e limpador de unhas — Apesar de o preço promocional ser de 4,83 € face à média apresentada de 10,66 €, a falta de concorrentes independentes ou histórico de preços externo verificável obriga a uma classificação de confiança baixa e impede a validação rigorosa como negócio imperdível.
+17:50:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292379 (ASIN=B0CRRMZ2LJ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:51:01 | INFO | Pesquisa web [tinysearch] 'Sterntaler Gorro de malha canelada em tecido misto preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [446 hoje, 12873 mês]
+17:51:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.72 EUR vs mediana 17.47 EUR, -44%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:51:08 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:51:09 | INFO | [PortugalGeek] A avaliar portugalgeek/306756 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+17:51:10 | INFO | Pesquisa web [tinysearch] 'ÚLTIMOS DIAS EM PROTEÍNAS CAIXA DE BARRAS GRÁTIS NA PROZIS preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [447 hoje, 12874 mês]
+17:51:20 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | baixa): Prozis, proteínas selecionadas (vários formatos e sabores) — A publicação refere-se a uma categoria alargada de proteínas com 50% de desconto e ofertas acumuláveis, não permitindo apurar um preço promocional fixo nem comparar um produto específico com fontes externas independentes.
+17:51:20 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:51:21 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B09GG7VD4N): descontosAinanas/185489
+17:51:21 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185490 (ASIN=B0GY41PQG6, modelo=gemini-3.5-flash-lite)...
+17:51:36 | WARNING | Erro temporário na TinySearch (The read operation timed out) — a avançar na cadeia de pesquisa.
+17:51:36 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+17:51:36 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+17:52:00 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+17:52:00 | INFO | Pesquisa web [ddgs] 'Tapete de pelo comprido Vamcheer lavável e antiderrapante muito suave preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [49 hoje, 1915 mês]
+17:52:03 | INFO | Pesquisa web [ddgs] 'Tapete de pelo comprido Vamcheer preço' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [50 hoje, 1916 mês]
+17:52:13 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Tapete de pelo comprido Vamcheer, lavável e antiderrapante (ASIN B0GY41PQG6) — A oferta apresenta um desconto teórico de 40%, mas não existem pelo menos dois retalhistas independentes na evidência para validar o preço de mercado.
+17:52:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:52:14 | INFO | [Chollometro] Sem novas publicações.
+17:52:16 | INFO | Pesquisa reviews [tinysearch] 'Sterntaler Gorro de malha canelada em tecido misto review pros cons problemas' -> 10 resultado(s) [448 hoje, 12875 mês]
+17:52:16 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+17:52:16 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:52:16 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:52:16 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:52:16 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+17:52:17 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+17:53:02 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+17:53:02 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+17:53:49 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Sterntaler, Gorro de malha canelada em tecido misto, 1 unidade — Rejeitado por ausência de retalhistas independentes ou histórico de preços externo verificado na evidência para validar a solidez do desconto.
