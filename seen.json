@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184750",
-    "descontosAinanas/184751",
     "descontosAinanas/184752",
     "descontosAinanas/184753",
     "chollometro/91130",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/292426",
     "bilbiamtengarsada/292427",
     "bilbiamtengarsada/292428",
-    "chollometro/91275"
+    "chollometro/91275",
+    "bilbiamtengarsada/292429",
+    "bilbiamtengarsada/292430"
   ],
   "alerted_items": {
     "asin:B0FDD5KV9H": {
@@ -2522,16 +2522,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0CVXRZ4QV": {
-      "ts": 1798488343,
-      "price": 55.9
-    },
-    "asin:B0GF9VNJ9Z": {
-      "ts": 1798488628
-    },
-    "asin:B0GF9S7VWF": {
-      "ts": 1798488628
-    },
     "asin:B0GGBVLL94": {
       "ts": 1798489260,
       "price": 33.63
@@ -4101,34 +4091,17 @@
     "asin:B0H87ZW8L6": {
       "ts": 1798574744,
       "price": 11.0
+    },
+    "asin:B0F5B7XNNG": {
+      "ts": 1798575059,
+      "price": 4.82
+    },
+    "asin:B09PB63F9G": {
+      "ts": 1798575072,
+      "price": 18.31
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "philips",
-        "serie",
-        "5000x",
-        "x5004/00",
-        "maquina",
-        "barbear",
-        "eletrica",
-        "rotativa",
-        "homem",
-        "seco"
-      ],
-      "codes": [
-        "5000x",
-        "x5004/00"
-      ],
-      "strong_codes": [
-        "x5004/00"
-      ],
-      "price": 55.9,
-      "ts": 1798488343.024146,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292115"
-    },
     {
       "tokens": [
         "tommy",
@@ -11532,6 +11505,45 @@
       "ts": 1798574744.862506,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292428"
+    },
+    {
+      "tokens": [
+        "oral-b",
+        "advanced",
+        "protecao",
+        "contra",
+        "sensibilidade",
+        "pasta",
+        "dentifrica",
+        "dentes",
+        "sensiveis",
+        "75"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 4.82,
+      "ts": 1798575059.6590824,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292429"
+    },
+    {
+      "tokens": [
+        "enchantimals",
+        "city",
+        "tails",
+        "palmer",
+        "pomeranian",
+        "pommy",
+        "casa",
+        "bonecas",
+        "pisos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 18.31,
+      "ts": 1798575072.9680777,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292430"
     }
   ],
   "pending_verify": {},
@@ -14238,7 +14250,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 561
+      "2026-12-29": 563
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14316,13 +14328,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FWPNVF8K": [
-      {
-        "ts": 1798199153,
-        "p": 33.36,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0H93Y497R": [
       {
         "ts": 1798199165,
@@ -25347,37 +25352,25 @@
         "p": 11.0,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0F5B7XNNG": [
+      {
+        "ts": 1798575059,
+        "p": 4.82,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B09PB63F9G": [
+      {
+        "ts": 1798575072,
+        "p": 18.31,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798571787,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292412",
-      "produto": "AOXONEL Carteira dobrável em couro sintético para mulher",
-      "promo": 12.21,
-      "market": 12.21,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O produto é uma carteira genérica de couro sintético, cujo preço de mercado para artigos equivalentes em retalhistas como a Inside é inferior ou similar ao val…",
-      "url": "https://www.amazon.es/dp/B07H95SCHP"
-    },
-    {
-      "ts": 1798571818,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185508",
-      "produto": "Luvas de guarda-redes Reusch Attrakt Silver Junior (1 par)",
-      "promo": 18.8,
-      "market": 20.04,
-      "disc": 6,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço de 18,80€ está alinhado com o mercado, sendo inclusive superior ao encontrado na Sprinter (17,99€), não configurando uma oportunidade imperdível. [Bloq…",
-      "url": "https://www.amazon.es/dp/B0DNFW1J53"
-    },
     {
       "ts": 1798572107,
       "channel": "Dezcontos.pt",
@@ -25546,6 +25539,32 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço promocional de 11,00€ é significativamente superior aos preços praticados no mercado retalhista português para tapetes de dimensões idênticas, não cons…",
       "url": "https://www.amazon.es/dp/B0H87ZW8L6"
+    },
+    {
+      "ts": 1798575059,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292429",
+      "produto": "Oral-B Advanced Proteção contra a Sensibilidade, Pack 2x 75 ml",
+      "promo": 4.82,
+      "market": 7.96,
+      "disc": 39,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço de 4,82€ para o pack de 2 unidades representa um desconto real de cerca de 39% face ao preço praticado em retalhistas como o Continente (7,96€ por 2 un…",
+      "url": "https://www.amazon.es/dp/B0F5B7XNNG"
+    },
+    {
+      "ts": 1798575072,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292430",
+      "produto": "Mattel Enchantimals City Tails Apartamento de Palmer Pomeranian (HHC18)",
+      "promo": 18.31,
+      "market": 20.47,
+      "disc": 11,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço de 18,31€ representa um desconto superior a 50% face à média de mercado, tratando-se de uma oportunidade excecional para este artigo. [Bloqueado Python…",
+      "url": "https://www.amazon.es/dp/B09PB63F9G"
     }
   ],
   "stage1_usage": {
@@ -25862,7 +25881,9 @@
       1798574195.4371405,
       1798574487.758253,
       1798574517.8627548,
-      1798574744.8624594
+      1798574744.8624594,
+      1798575059.65904,
+      1798575072.9680324
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -25958,8 +25979,8 @@
         "super_published": 68
       },
       "2026-12-29": {
-        "seen": 278,
-        "evaluated": 253,
+        "seen": 280,
+        "evaluated": 255,
         "published": 95,
         "super_published": 46
       }
@@ -26561,7 +26582,7 @@
       "e2_rejected": 65,
       "e2_batches": 110,
       "e2_batches_vision": 52,
-      "rej_low_disc": 115,
+      "rej_low_disc": 117,
       "rej_no_sources": 93,
       "rej_low_qual": 6,
       "rej_dup": 106,
