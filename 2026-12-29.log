@@ -4325,3 +4325,33 @@
 17:25:44 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Lista genérica de 66 ofertas do canal Descontos AINANAS — A publicação refere-se a uma compilação geral de 66 ofertas e não a um produto específico individual, impossibilitando a auditoria rigorosa de preços exigida.
 17:25:44 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 17:25:44 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 17:31:24 WET (#52575439375) =====
+17:31:24 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:31:25 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292370 (ASIN=B0F6DCSGYJ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:31:27 | INFO | Pesquisa web [tinysearch] 'Swarovski Matrix Pulseira de ténis com banho de ruténio negro preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [432 hoje, 12859 mês]
+17:31:30 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (72.19 EUR vs mediana 150.28 EUR, -52%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:31:31 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292371 (ASIN=B0FD48RCHN, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:31:32 | INFO | Pesquisa web [tinysearch] 'Zoggs Long Hair Touca de natação em látex para cabelo preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [433 hoje, 12860 mês]
+17:31:49 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Zoggs Long Hair Touca de natação em látex — O preço promocional de 6,86 € está em linha com o mínimo de mercado e representa um desconto de 31% face à mediana dos retalhistas especializados (9,99 €). [Bloqueado Python: mediana real 7.89 EUR -> -13%]
+17:31:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292372 (ASIN=B0HRJTQVGL, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:31:54 | INFO | Pesquisa web [tinysearch] 'Gigabyte AORUS ELITE FO32U24G Monitor gaming WOLED UHD de 32 preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [434 hoje, 12861 mês]
+17:32:15 | INFO | Amazon EU [B0HRJTQVGL]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 891.49 € [325/900 hoje, 6277 mês]
+17:32:15 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Gigabyte AORUS ELITE FO32U24G | Monitor gaming WOLED UHD de 32" — O preço promocional de 891,49€ é superior aos valores de mercado encontrados (762,42€ a 782,67€), não constituindo uma verdadeira oportunidade. [Bloqueado Python: mediana real 772.54 EUR -> +15%]
+17:32:15 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:32:15 | INFO | [PortugalGeek] Sem novas publicações.
+17:32:16 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:32:16 | INFO | [Descontos AINANAS] Sem novas publicações.
+17:32:16 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:32:16 | INFO | [Chollometro] Sem novas publicações.
+17:32:17 | INFO | Pesquisa reviews [tinysearch] 'Swarovski Matrix Bracelete Tennis Lapidação Redonda Preta Lacado review pros cons problemas' -> 5 resultado(s) [435 hoje, 12862 mês]
+17:32:17 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+17:32:17 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:32:17 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:32:17 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:32:17 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+17:32:18 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+17:33:03 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+17:33:03 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+17:34:02 | INFO | Amazon EU [B0F6DCSGYJ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 72.19 € [328/900 hoje, 6280 mês]
+17:34:08 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (24/190 hoje)): Swarovski Matrix Pulseira de ténis, banho de ruténio negro, 1un. (-55% / 87.76 EUR)
