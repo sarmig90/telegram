@@ -3630,3 +3630,32 @@
 15:05:39 | INFO | [Descontos AINANAS] Sem novas publicações.
 15:05:39 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 15:05:39 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 15:11:04 WET (#52549193513) =====
+15:11:04 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:11:04 | INFO | [Dezcontos.pt] Sem novas publicações.
+15:11:04 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:11:04 | INFO | [PortugalGeek] Sem novas publicações.
+15:11:04 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+15:11:04 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GR9JWH4T): descontosAinanas/185467
+15:11:05 | INFO | [Descontos AINANAS] Cooldown alerta levantado por baixa de preço (asin:B085F9FLCZ: 36.00 -> 29.48 EUR): descontosAinanas/185468
+15:11:05 | INFO | [Descontos AINANAS] Cooldown avaliação levantado por baixa de preço (asin:B085F9FLCZ: 36.00 -> 29.48 EUR): descontosAinanas/185468
+15:11:05 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185468 (ASIN=B085F9FLCZ, modelo=gemini-3.5-flash-lite)...
+15:11:08 | INFO | Pesquisa web [tinysearch] 'Aparador Panasonic para barba cabelo e corpo com 39 regulações preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [363 hoje, 12790 mês]
+15:11:11 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (29.48 EUR vs mediana 49.0 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:11:11 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0CN7BMG2H): descontosAinanas/185469
+15:11:11 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0G6ZHJ9X9): descontosAinanas/185470
+15:11:11 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B081NRZ67M): descontosAinanas/185471
+15:11:12 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B01ET4MO5Q): descontosAinanas/185472
+15:11:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:11:12 | INFO | [Chollometro] Sem novas publicações.
+15:11:13 | INFO | Pesquisa reviews [tinysearch] 'Panasonic Aparador ER-GB80 review pros cons problemas' -> 10 resultado(s) [364 hoje, 12791 mês]
+15:11:13 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+15:11:13 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+15:11:13 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+15:11:13 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:11:13 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+15:11:14 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+15:11:59 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+15:11:59 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+15:12:55 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Panasonic Aparador ER-GB80 (1 unidade) — Desconto real de 40% face ao preço de mercado validado (49€). Confiança baixa devido à existência de apenas uma fonte independente na evidência. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
