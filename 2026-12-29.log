@@ -4982,3 +4982,56 @@
 19:12:26 | WARNING | API Gemini indisponível (503 em 0.8s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
 19:12:34 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.8s) na Etapa 1 — failover imediato no pool.
 19:12:34 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+
+===== RUN 2026-12-29 19:15:45 WET (#52594331632) =====
+19:15:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:15:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292409 (ASIN=B0GTR3YNVF, modelo=gemini-3.1-flash-lite)...
+19:15:49 | INFO | Pesquisa web [tinysearch] 'Cayro Jogo de berlindes Jogo em caixa metálica preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [517 hoje, 12944 mês]
+19:15:51 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.0 EUR vs mediana 8.08 EUR, -26%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:15:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292410 (ASIN=B0GYQ4XH11, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:15:55 | INFO | Pesquisa web [tinysearch] 'LG OLED48C64LA Televisor OLED evo 4K Smart TV com inteligência preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [518 hoje, 12945 mês]
+19:16:07 | INFO | Amazon EU [B0GYQ4XH11]: 2/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=1) -> nenhuma mais barata que 849.92 € [373/900 hoje, 6325 mês]
+19:16:07 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): LG OLED48C64LA, Televisor OLED evo 4K 48 polegadas — O preço promocional de 849,92€ está alinhado com a mediana de mercado (849,00€) e é superior ao preço encontrado na Ibisahome (840,00€), não constituindo uma oportunidade imperdível. [Bloqueado Python: teto média 90d 849.00 EUR (lojas 880.92 EUR) -> -0%]
+19:16:08 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292411 (ASIN=B0G1VH82W7, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:16:11 | INFO | Pesquisa web [tinysearch] 'Hot Wheels Monster Trucks Great Bite RC Monster truck telecomandado preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [519 hoje, 12946 mês]
+19:16:18 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (40.19 EUR vs mediana 81.32 EUR, -51%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:16:18 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292412 (ASIN=B07H95SCHP, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:16:20 | INFO | Pesquisa web [tinysearch] 'AOXONEL Carteira dobrável em couro para mulher rosa preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [520 hoje, 12947 mês]
+19:16:27 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | baixa): AOXONEL Carteira dobrável em couro sintético para mulher — O produto é uma carteira genérica de couro sintético, cujo preço de mercado para artigos equivalentes em retalhistas como a Inside é inferior ou similar ao valor promocional. Não se trata de um mínimo histórico relevante face ao mercado de produtos de gama baixa.
+19:16:28 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:16:28 | INFO | [PortugalGeek] Sem novas publicações.
+19:16:28 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:16:28 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185507 (ASIN=B09Z2LVWVY, modelo=gemini-3.1-flash-lite)...
+19:16:36 | INFO | Pesquisa web [tinysearch] 'Mesa auxiliar dobrável KITHOME com altura e tampo ajustáveis em preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [521 hoje, 12948 mês]
+19:16:43 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (17.23 EUR vs mediana 36.45 EUR, -53%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:16:43 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185508 (ASIN=B0DNFW1J53, modelo=gemini-3.1-flash-lite)...
+19:16:51 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [375/900 hoje, 6327 mês]
+19:16:51 | INFO | Pesquisa web [tinysearch] 'Luvas de guarda-redes Reusch Attrakt Silver Junior com boa aderência preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [522 hoje, 12949 mês]
+19:16:58 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Luvas de guarda-redes Reusch Attrakt Silver Junior (1 par) — O preço de 18,80€ está alinhado com o mercado, sendo inclusive superior ao encontrado na Sprinter (17,99€), não configurando uma oportunidade imperdível. [Bloqueado Python: mediana real 20.04 EUR -> -6%]
+19:16:58 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0CT2F78HP): descontosAinanas/185509
+19:16:59 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0B4SGMNZT): descontosAinanas/185510
+19:16:59 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185511 (ASIN=B0BN54B49F, modelo=gemini-3.1-flash-lite)...
+19:17:08 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [378/900 hoje, 6330 mês]
+19:17:08 | INFO | Pesquisa web [tinysearch] 'Fibras Capilares para cabelo com menos densidade dão um aspeto preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [523 hoje, 12950 mês]
+19:17:59 | WARNING | Modelo gemini-3.1-flash-lite indisponível (504 após 45.0s) na Etapa 1 — failover imediato no pool.
+19:18:44 | WARNING | Modelo gemma-4-31b-it indisponível (504 após 44.5s) na Etapa 1 — failover imediato no pool.
+19:18:44 | WARNING | API Gemini indisponível (503 em 0.8s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+19:19:37 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (504 após 44.5s) na Etapa 1 — failover imediato no pool.
+19:19:37 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+19:19:38 | INFO | Pesquisa reviews [tinysearch] 'Cayro Jogo de berlindes em caixa metálica review pros cons problemas' -> 10 resultado(s) [524 hoje, 12951 mês]
+19:19:39 | INFO | Pesquisa reviews [tinysearch] 'Hot Wheels Monster Trucks All-Terrain Great Bite RC review pros cons problemas' -> 10 resultado(s) [525 hoje, 12952 mês]
+19:19:41 | INFO | Pesquisa reviews [tinysearch] 'Mesa auxiliar dobrável KITHOME (unidade review pros cons problemas' -> 10 resultado(s) [526 hoje, 12953 mês]
+19:19:41 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:19:41 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:19:41 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:19:41 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:19:41 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (3 imagem(ns))...
+19:19:45 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+19:20:30 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+19:20:30 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (3 imagem(ns))...
+19:21:45 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+19:21:45 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+19:21:47 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Cayro Jogo de berlindes em caixa metálica, 1 unidade — Preço habitual médio 9,39 €, desconto real 36 % (3,39 €) confirma a promoção. [Bloqueado Python (2.ª auditoria): teto média 90d 8.08 EUR (lojas 9.39 EUR) -> -26%]
+19:21:54 | INFO | Amazon EU [B0G1VH82W7]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 40.19 € [381/900 hoje, 6333 mês]
+19:21:58 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (40/95 hoje)): Hot Wheels Monster Trucks All-Terrain Great Bite RC (JMM76), 1 unidade (-50% / 40.56 EUR)
+19:21:59 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (40/95 hoje)): KITHOME Mesa auxiliar dobrável, 1 unidade (-63% / 29.76 EUR)
