@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184494",
     "bilbiamtengarsada/291208",
     "bilbiamtengarsada/291209",
     "bilbiamtengarsada/291210",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185374",
     "descontosAinanas/185375",
     "descontosAinanas/185376",
-    "chollometro/91244"
+    "chollometro/91244",
+    "descontosAinanas/185377"
   ],
   "alerted_items": {
     "asin:B0F6X4MK28": {
@@ -2665,10 +2665,6 @@
     "asin:B0F6X4MK28": {
       "ts": 1798445147,
       "price": 26.74
-    },
-    "asin:B0DQY124KR": {
-      "ts": 1798441854,
-      "price": 10.17
     },
     "asin:B0915YKSQ4": {
       "ts": 1798443062,
@@ -4365,27 +4361,13 @@
     "asin:B07LBD6P5P": {
       "ts": 1798527381,
       "price": 21.45
+    },
+    "asin:B0866V21WT": {
+      "ts": 1798528594,
+      "price": 16.79
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "cortador",
-        "batatas",
-        "ibergrif",
-        "laminas",
-        "recipiente",
-        "700ml"
-      ],
-      "codes": [
-        "700ml"
-      ],
-      "strong_codes": [],
-      "price": 10.17,
-      "ts": 1798441854.9529853,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185191"
-    },
     {
       "tokens": [
         "calcas",
@@ -12430,6 +12412,21 @@
       "ts": 1798527381.5935628,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185375"
+    },
+    {
+      "tokens": [
+        "roche-posay",
+        "effaclar",
+        "gel",
+        "purificante",
+        "micro-esfoliante"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.79,
+      "ts": 1798528594.5457299,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185377"
     }
   ],
   "pending_verify": {},
@@ -12459,7 +12456,8 @@
       1798502827.0332685,
       1798503158.6511738,
       1798509693.2608185,
-      1798525883.2467635
+      1798525883.2467635,
+      1798528596.3713872
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -15743,7 +15741,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 33
+      "2026-12-29": 35
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26844,24 +26842,18 @@
         "p": 21.45,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0866V21WT": [
+      {
+        "ts": 1798528594,
+        "p": 16.79,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798500679,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292139",
-      "produto": "Barbie Cutie Reveal, série Cuddly (fantasia de coelho e acessórios)",
-      "promo": 17.37,
-      "market": 32.99,
-      "disc": 47,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Com apenas 1 retalhista independente válido (Tradeinn 32,99 €) para o modelo exato, não cumpre o mínimo de 2 fontes obrigatório para aprovação. O preço de 14,9…",
-      "url": "https://www.amazon.es/dp/B0FGF8MHTZ"
-    },
     {
       "ts": 1798501264,
       "channel": "Dezcontos.pt",
@@ -27043,6 +27035,19 @@
       "stage": "2.ª auditoria",
       "reason": "A evidência de pesquisa não contém preços de retalhistas independentes para o pack de 5 boxers Jack & Jones (os resultados são irrelevantes ou de outras varian…",
       "url": "https://www.amazon.es/dp/B07LBD6P5P"
+    },
+    {
+      "ts": 1798528597,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185377",
+      "produto": "La Roche-Posay Effaclar Gel Purificante Micro-Esfoliante 400ml",
+      "promo": 16.79,
+      "market": 20.0,
+      "disc": 16,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "Preços de retalhistas independentes (25,95 €, 20,00 €, 17,60 €) dão mediana 20,00 €. O preço promocional 16,79 € representa poupança de 3,21 € (16 %). Desconto…",
+      "url": "https://www.amazon.es/dp/B0866V21WT"
     }
   ],
   "stage1_usage": {
@@ -27460,7 +27465,8 @@
       1798525881.6848009,
       1798527351.283513,
       1798527366.378949,
-      1798527381.5935025
+      1798527381.5935025,
+      1798528594.5456767
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -27641,8 +27647,8 @@
         "super_published": 14
       },
       "2026-12-29": {
-        "seen": 9,
-        "evaluated": 6,
+        "seen": 10,
+        "evaluated": 7,
         "published": 3,
         "super_published": 2
       }
@@ -28146,20 +28152,20 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 12,
-      "e2_audited": 12,
+      "e1_candidates": 13,
+      "e2_audited": 13,
       "e2_approved": 8,
-      "e2_rejected": 4,
-      "e2_batches": 9,
-      "rej_low_disc": 5,
+      "e2_rejected": 5,
+      "e2_batches": 10,
+      "rej_low_disc": 6,
       "rej_no_sources": 3,
       "rej_dup": 5,
       "rej_local": 1,
       "amz_eu_checked": 1,
       "model_errors": {
         "gemini-3.1-flash-lite": {
-          "to": 1,
-          "5xx": 1
+          "5xx": 1,
+          "to": 1
         },
         "gemma-4-31b-it": {
           "5xx": 2
@@ -28168,7 +28174,7 @@
           "5xx": 2
         },
         "groq:qwen/qwen3.8-27b": {
-          "429": 4
+          "429": 5
         }
       }
     }
