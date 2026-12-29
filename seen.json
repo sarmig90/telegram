@@ -15743,7 +15743,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 32
+      "2026-12-29": 33
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -28154,22 +28154,23 @@
       "rej_low_disc": 5,
       "rej_no_sources": 3,
       "rej_dup": 5,
+      "rej_local": 1,
       "amz_eu_checked": 1,
       "model_errors": {
         "gemini-3.1-flash-lite": {
-          "to": 1
+          "to": 1,
+          "5xx": 1
         },
         "gemma-4-31b-it": {
-          "5xx": 1
+          "5xx": 2
         },
         "gemma-4-26b-a4b-it": {
-          "5xx": 1
+          "5xx": 2
         },
         "groq:qwen/qwen3.8-27b": {
           "429": 4
         }
-      },
-      "rej_local": 1
+      }
     }
   }
 }
