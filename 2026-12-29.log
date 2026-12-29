@@ -4598,3 +4598,40 @@
 18:11:44 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
 18:11:44 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 18:12:43 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): BRAVELL Torneira de cozinha extraível em aço inoxidável, 1 unidade — Embora o desconto seja de 42% face ao retalhista encontrado, a confiança é baixa por existir apenas uma fonte independente e ausência de histórico de preços verificado.
+
+===== RUN 2026-12-29 18:15:51 WET (#52583564547) =====
+18:15:51 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:15:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292387 (ASIN=B0BQ6YBQ1K, modelo=gemini-3.5-flash-lite)...
+18:16:14 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+18:16:14 | INFO | Pesquisa web [tinysearch] 'Canal Toys Style 4Ever Mini Deco Kit criativo de decoração preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [462 hoje, 12889 mês]
+18:16:14 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:16:14 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:16:18 | WARNING | Erro na pesquisa ddgs (Canal Toys Style 4Ever Mini Deco Kit criativo de decoração preço Portugal Espanha): No results found.
+18:16:22 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Canal Toys Style 4Ever Mini Deco Kit criativo de decoração com luz — O preço promocional de 4,61€ apresenta um desconto de 43% face à média recente de 8,12€, mas a confiança é baixa por falta de >= 2 preços concorrentes na evidência.
+18:16:22 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292388 (ASIN=B0D2R6KX34, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:16:26 | INFO | Pesquisa web [tinysearch] 'PUMA Essentials No 1 Logo Calças desportivas para homem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [463 hoje, 12890 mês]
+18:16:41 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.33 EUR vs mediana 37.47 EUR, -46%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:16:41 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/292388): bilbiamtengarsada/292389
+18:16:41 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292390 (ASIN=B0F94HG16T, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:16:47 | INFO | Pesquisa web [tinysearch] 'furn Seville Leaf Conjunto de capa de edredão verde 230 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [464 hoje, 12891 mês]
+18:16:54 | WARNING | API Gemini indisponível (503 em 2.2s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+18:17:04 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (16.04 EUR vs mediana 29.23 EUR, -45%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:17:04 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:17:04 | INFO | [PortugalGeek] Sem novas publicações.
+18:17:04 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:17:05 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0D62YWJLW): descontosAinanas/185493
+18:17:05 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0C3HBB3MT): descontosAinanas/185494
+18:17:05 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:17:05 | INFO | [Chollometro] Sem novas publicações.
+18:17:07 | INFO | Pesquisa reviews [tinysearch] 'Puma Essentials No. 1 Logo, Calças desportivas para review pros cons problemas' -> 10 resultado(s) [465 hoje, 12892 mês]
+18:17:10 | INFO | Pesquisa reviews [tinysearch] 'furn. Seville Leaf | Conjunto de capa de review pros cons problemas' -> 5 resultado(s) [466 hoje, 12893 mês]
+18:17:10 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:17:10 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:17:10 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:17:10 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:17:10 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+18:17:10 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+18:17:55 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+18:17:55 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+18:18:59 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Puma Essentials No. 1 Logo, Calças desportivas para homem, 1 unidade — A oferta não é imperdível pois a Sport Zone apresenta o mesmo modelo por 17,99€, tornando o preço da Amazon menos competitivo que o mercado nacional.
+18:18:59 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): furn. Seville Leaf, Conjunto de capa de edredão verde 230 x 220 cm, 1 unidade — Rejeitado por falta de evidências de mercado. Trata-se de uma marca genérica sem retalhistas independentes que validem o preço habitual ou a qualidade.
