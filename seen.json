@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184495",
-    "descontosAinanas/184496",
     "descontosAinanas/184497",
     "bilbiamtengarsada/291211",
     "descontosAinanas/184498",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185377",
     "descontosAinanas/185379",
     "descontosAinanas/185380",
-    "descontosAinanas/185381"
+    "descontosAinanas/185381",
+    "descontosAinanas/185382",
+    "chollometro/91245"
   ],
   "alerted_items": {
     "asin:B0F6X4MK28": {
@@ -2663,6 +2663,10 @@
     "asin:B08R9NZ65K": {
       "ts": 1798528861,
       "price": 11.3
+    },
+    "url:chollometro.com/ofertas/crayola-washimals-patrulla-canina-pack-4-cachorros-figuras-lavables-rotuladores-cepillo-y-pegatinas-2134466": {
+      "ts": 1798529163,
+      "price": 8.0
     }
   },
   "evaluated_items": {
@@ -4373,6 +4377,10 @@
     "asin:B08R9NZ65K": {
       "ts": 1798528854,
       "price": 11.3
+    },
+    "url:chollometro.com/ofertas/crayola-washimals-patrulla-canina-pack-4-cachorros-figuras-lavables-rotuladores-cepillo-y-pegatinas-2134466": {
+      "ts": 1798529153,
+      "price": 8.0
     }
   },
   "evaluated_fingerprints": [
@@ -12449,6 +12457,22 @@
       "ts": 1798528854.4097772,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185379"
+    },
+    {
+      "tokens": [
+        "crayola",
+        "washimals",
+        "patrulla",
+        "canina",
+        "pack",
+        "cachorros"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 8.0,
+      "ts": 1798529153.434016,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91245"
     }
   ],
   "pending_verify": {},
@@ -12488,7 +12512,8 @@
       1798503948.355156,
       1798510859.0073044,
       1798527386.624313,
-      1798528857.26545
+      1798528857.26545,
+      1798529155.0835404
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -15736,6 +15761,23 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185379",
       "produto": "Pack 6x Desodorizante Spray Axe Dark Temptation 150ml"
+    },
+    {
+      "tokens": [
+        "crayola",
+        "washimals",
+        "patrulha",
+        "canina",
+        "pack",
+        "figuras"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 8.0,
+      "ts": 1798529163.881196,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91245",
+      "produto": "Crayola Washimals Patrulha Canina (Pack 4 figuras)"
     }
   ],
   "tg_update_offset": 162590790,
@@ -15785,7 +15827,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 37
+      "2026-12-29": 39
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15862,13 +15904,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B000B6MKMO": [
-      {
-        "ts": 1798107404,
-        "p": 14.22,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B09C7PC7HN": [
       {
         "ts": 1798107427,
@@ -26893,6 +26928,13 @@
         "p": 11.3,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "url:chollometro.com/ofertas/crayola-washimals-patrulla-canina-pack-4-cachorros-figuras-lavables-rotuladores-cepillo-y-pegatinas-2134466": [
+      {
+        "ts": 1798529153,
+        "p": 8.0,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -27511,7 +27553,8 @@
       1798527366.378949,
       1798527381.5935025,
       1798528594.5456767,
-      1798528854.409737
+      1798528854.409737,
+      1798529153.4339802
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -27692,7 +27735,7 @@
         "super_published": 14
       },
       "2026-12-29": {
-        "seen": 13,
+        "seen": 14,
         "evaluated": 8,
         "published": 4,
         "super_published": 3
@@ -27773,7 +27816,10 @@
         "super_published": 3
       },
       "2026-12-29": {
-        "seen": 1
+        "seen": 2,
+        "evaluated": 1,
+        "published": 1,
+        "super_published": 1
       }
     },
     "portugalgeek": {
@@ -28197,14 +28243,14 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 14,
-      "e2_audited": 14,
-      "e2_approved": 9,
+      "e1_candidates": 15,
+      "e2_audited": 15,
+      "e2_approved": 10,
       "e2_rejected": 5,
-      "e2_batches": 11,
+      "e2_batches": 12,
       "rej_low_disc": 6,
       "rej_no_sources": 3,
-      "rej_dup": 7,
+      "rej_dup": 8,
       "rej_local": 1,
       "amz_eu_checked": 1,
       "model_errors": {
