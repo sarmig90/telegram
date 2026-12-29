@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/91098",
-    "descontosAinanas/184521",
     "descontosAinanas/184522",
     "bilbiamtengarsada/291227",
     "bilbiamtengarsada/291228",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/292179",
     "descontosAinanas/185404",
     "descontosAinanas/185405",
-    "chollometro/91250"
+    "chollometro/91250",
+    "bilbiamtengarsada/292180",
+    "bilbiamtengarsada/292181"
   ],
   "alerted_items": {
     "asin:B06XNTV9X7": {
@@ -2594,10 +2594,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0FWL55HH6": {
-      "ts": 1798448473,
-      "price": 28.45
-    },
     "asin:B0BGLTYW59": {
       "ts": 1798448764,
       "price": 16.72
@@ -4240,6 +4236,14 @@
     "asin:B0BVR7BD59": {
       "ts": 1798534969,
       "price": 13.72
+    },
+    "asin:B07J574S9P": {
+      "ts": 1798535141,
+      "price": 22.98
+    },
+    "asin:B0F2N9WTS1": {
+      "ts": 1798535153,
+      "price": 83.42
     }
   },
   "evaluated_fingerprints": [
@@ -12002,6 +12006,47 @@
       "ts": 1798534969.9065034,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185404"
+    },
+    {
+      "tokens": [
+        "rd9",
+        "grip",
+        "correntes",
+        "neve",
+        "texteis",
+        "conjunto",
+        "luvas",
+        "incluidas",
+        "tamanho",
+        "n.o"
+      ],
+      "codes": [
+        "rd9"
+      ],
+      "strong_codes": [],
+      "price": 22.98,
+      "ts": 1798535141.9153552,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292180"
+    },
+    {
+      "tokens": [
+        "spc",
+        "dickens",
+        "light",
+        "pro",
+        "leitor",
+        "livros",
+        "eletronicos",
+        "polegadas",
+        "ecra"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 83.42,
+      "ts": 1798535153.6827533,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292181"
     }
   ],
   "pending_verify": {},
@@ -12020,7 +12065,8 @@
       1798509693.2608185,
       1798525883.2467635,
       1798528596.3713872,
-      1798532825.8606954
+      1798532825.8606954,
+      1798535259.6485455
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -14951,7 +14997,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 93
+      "2026-12-29": 96
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15029,20 +15075,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0F24F7D16": [
-      {
-        "ts": 1798109744,
-        "p": 37.39,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0BQ1GDZDT": [
-      {
-        "ts": 1798109757,
-        "p": 40.56,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B000F4OYMQ": [
       {
         "ts": 1798110104,
@@ -19299,18 +19331,6 @@
         "ch": "Dezcontos.pt"
       }
     ],
-    "asin:B0CNTT6QNP": [
-      {
-        "ts": 1798306906,
-        "p": 27.96,
-        "ch": "Dezcontos.pt"
-      },
-      {
-        "ts": 1798534942,
-        "p": 27.96,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0BB2GFK23": [
       {
         "ts": 1798306939,
@@ -21068,18 +21088,6 @@
       {
         "ts": 1798372259,
         "p": 8.28,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0BVR7BD59": [
-      {
-        "ts": 1798372665,
-        "p": 13.72,
-        "ch": "Dezcontos.pt"
-      },
-      {
-        "ts": 1798534969,
-        "p": 13.72,
         "ch": "Descontos AINANAS"
       }
     ],
@@ -26091,10 +26099,48 @@
         "ch": "Dezcontos.pt"
       }
     ],
+    "asin:B0CNTT6QNP": [
+      {
+        "ts": 1798306906,
+        "p": 27.96,
+        "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1798534942,
+        "p": 27.96,
+        "ch": "Dezcontos.pt"
+      }
+    ],
     "asin:B087TG5Q3K": [
       {
         "ts": 1798534954,
         "p": 0.87,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0BVR7BD59": [
+      {
+        "ts": 1798372665,
+        "p": 13.72,
+        "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1798534969,
+        "p": 13.72,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B07J574S9P": [
+      {
+        "ts": 1798535141,
+        "p": 22.98,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0F2N9WTS1": [
+      {
+        "ts": 1798535153,
+        "p": 83.42,
         "ch": "Dezcontos.pt"
       }
     ]
@@ -26102,32 +26148,6 @@
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798532482,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185394",
-      "produto": "Amazon Alexa Tablet 12 Pro, 128GB, 12\"",
-      "promo": 354.77,
-      "market": 358.0,
-      "disc": 1,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 354,77€ fica abaixo da média praticada por retalhistas independentes e representa um desconto real de 30% face ao valor de referência de…",
-      "url": "https://www.amazon.es/dp/B0FMS4QB9M"
-    },
-    {
-      "ts": 1798532492,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185396",
-      "produto": "Meias Puma Liga Core para homem (1 unidade)",
-      "promo": 6.6,
-      "market": 10.0,
-      "disc": 34,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 6,60€ compara favoravelmente com o valor habitual de mercado de 10,00€ praticado por retalhistas independentes, representando um descont…",
-      "url": "https://www.amazon.es/dp/B077SHRWRD"
-    },
     {
       "ts": 1798532621,
       "channel": "Descontos AINANAS",
@@ -26296,6 +26316,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um desconto de 38% com recurso a subscrição, mas a ausência de preços em retalhistas independentes na evidência impede a validação rigorosa…",
       "url": "https://www.amazon.es/dp/B0BVR7BD59"
+    },
+    {
+      "ts": 1798535141,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292180",
+      "produto": "RD9 Grip Correntes de neve têxteis, conjunto de 2 com luvas, tamanho 510",
+      "promo": 22.98,
+      "market": 27.39,
+      "disc": 16,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O produto apresenta um desconto de cerca de 16% face ao preço anterior indicado na imagem (27,39 €), mas não existem fontes externas independentes suficientes…",
+      "url": "https://www.amazon.es/dp/B07J574S9P"
+    },
+    {
+      "ts": 1798535261,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292181",
+      "produto": "SPC Dickens Light 2 Pro, 6 polegadas, 8 GB, azul",
+      "promo": 83.42,
+      "market": 101.45,
+      "disc": 18,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "Preço habitual médio 101 €, promoção 83,42 € → poupança 17,58 € (18 %). Sem histórico de preço mínimo, desconto <20 %.",
+      "url": "https://www.amazon.es/dp/B0F2N9WTS1"
     }
   ],
   "stage1_usage": {
@@ -26328,7 +26374,9 @@
       1798534921.6521451,
       1798534942.9306607,
       1798534954.9657192,
-      1798534969.9064329
+      1798534969.9064329,
+      1798535141.9153054,
+      1798535153.6827126
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -26425,8 +26473,8 @@
         "super_published": 68
       },
       "2026-12-29": {
-        "seen": 29,
-        "evaluated": 26,
+        "seen": 31,
+        "evaluated": 28,
         "published": 13,
         "super_published": 4
       }
@@ -27018,14 +27066,14 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 31,
-      "e2_audited": 31,
+      "e1_candidates": 32,
+      "e2_audited": 32,
       "e2_approved": 20,
-      "e2_rejected": 11,
-      "e2_batches": 23,
+      "e2_rejected": 12,
+      "e2_batches": 24,
       "e2_batches_vision": 5,
       "rej_low_disc": 18,
-      "rej_no_sources": 10,
+      "rej_no_sources": 12,
       "rej_dup": 21,
       "rej_local": 4,
       "amz_eu_checked": 5,
@@ -27045,17 +27093,20 @@
           "429": 6
         },
         "gemini-3.8-flash": {
-          "5xx": 8
+          "5xx": 9
         },
         "gemini-4-hydrogen": {
-          "5xx": 7,
+          "5xx": 8,
           "to": 1
         },
         "gemini-helium": {
-          "5xx": 4
+          "5xx": 5
         },
         "gemini-3.6-flash": {
-          "5xx": 5
+          "5xx": 6
+        },
+        "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "to": 1
         }
       }
     }
