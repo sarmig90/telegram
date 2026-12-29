@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184718",
-    "chollometro/91122",
     "descontosAinanas/184719",
     "descontosAinanas/184720",
     "descontosAinanas/184721",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185489",
     "descontosAinanas/185490",
     "bilbiamtengarsada/292380",
-    "bilbiamtengarsada/292381"
+    "bilbiamtengarsada/292381",
+    "bilbiamtengarsada/292382",
+    "descontosAinanas/185491"
   ],
   "alerted_items": {
     "asin:B0G16JJ5MR": {
@@ -4060,6 +4060,14 @@
     "asin:B0DJCH34H2": {
       "ts": 1798566881,
       "price": 31.46
+    },
+    "asin:B0CR7B3N3B": {
+      "ts": 1798567293,
+      "price": 97.59
+    },
+    "asin:B0D4YVQYHR": {
+      "ts": 1798567331,
+      "price": 21.54
     }
   },
   "evaluated_fingerprints": [
@@ -11267,6 +11275,46 @@
       "ts": 1798566881.2679899,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292381"
+    },
+    {
+      "tokens": [
+        "eagle",
+        "peak",
+        "gazebo",
+        "instantaneo",
+        "dobravel",
+        "painel",
+        "privacidade"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 97.59,
+      "ts": 1798567293.187344,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292382"
+    },
+    {
+      "tokens": [
+        "torno",
+        "eletrico",
+        "unhas",
+        "35",
+        "000rpm",
+        "visor",
+        "lcd",
+        "pedal",
+        "brocas"
+      ],
+      "codes": [
+        "000rpm"
+      ],
+      "strong_codes": [
+        "000rpm"
+      ],
+      "price": 21.54,
+      "ts": 1798567331.1159096,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185491"
     }
   ],
   "pending_verify": {},
@@ -11396,7 +11444,8 @@
       1798566142.3165233,
       1798566470.1405857,
       1798566782.052275,
-      1798566929.6211755
+      1798566929.6211755,
+      1798567379.3516648
     ]
   },
   "exhausted_models": {
@@ -13875,7 +13924,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 452
+      "2026-12-29": 455
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13917,7 +13966,7 @@
       "2026-12-26": 74,
       "2026-12-27": 117,
       "2026-12-28": 87,
-      "2026-12-29": 50
+      "2026-12-29": 52
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -24997,37 +25046,25 @@
         "p": 31.46,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0CR7B3N3B": [
+      {
+        "ts": 1798567293,
+        "p": 97.59,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0D4YVQYHR": [
+      {
+        "ts": 1798567331,
+        "p": 21.54,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798564918,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292365",
-      "produto": "G-Star Lynn Mid Skinny Jeans para mulher, 1 unidade",
-      "promo": 36.19,
-      "market": 28.56,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Preço habitual médio 36,97 €, promoção 36,19 € gera poupança mínima de 0,78 € (2 %).",
-      "url": "https://www.amazon.es/dp/B07N18Q179"
-    },
-    {
-      "ts": 1798565144,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185486",
-      "produto": "Lista genérica de 66 ofertas do canal Descontos AINANAS",
-      "promo": 0.0,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A publicação refere-se a uma compilação geral de 66 ofertas e não a um produto específico individual, impossibilitando a auditoria rigorosa de preços exigida.",
-      "url": "https://s.ort.pt/list/w/aPYZlR5hOGaFS1EpzXgJkQ"
-    },
     {
       "ts": 1798565509,
       "channel": "Dezcontos.pt",
@@ -25196,6 +25233,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto indicado face à média recente da Amazon, não existem preços de retalhistas independentes suficientes na evidência para garantir uma auditori…",
       "url": "https://www.amazon.es/dp/B0H8JW7VKJ"
+    },
+    {
+      "ts": 1798567331,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185491",
+      "produto": "Torno elétrico para unhas 35 000RPM com visor LCD e acessórios",
+      "promo": 21.54,
+      "market": 34.55,
+      "disc": 38,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o desconto anunciado ser de 38%, não existem pelo menos duas fontes independentes na evidência para validar o preço de mercado, pelo que a confiança…",
+      "url": "https://www.amazon.es/dp/B0D4YVQYHR"
+    },
+    {
+      "ts": 1798567449,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292382",
+      "produto": "Eagle Peak, Gazebo instantâneo dobrável 4x4m com painel de privacidade, 1 unidade",
+      "promo": 97.59,
+      "market": 198.13,
+      "disc": 51,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Desconto real de 51% face à média de 90 dias (198,13€) confirmada na imagem. Preço significativamente abaixo do habitual para este modelo. [Bloqueado Python (2…",
+      "url": "https://www.amazon.es/dp/B0CR7B3N3B"
     }
   ],
   "stage1_usage": {
@@ -25438,7 +25501,9 @@
       1798566680.5260093,
       1798566733.7344418,
       1798566862.8788393,
-      1798566881.2679403
+      1798566881.2679403,
+      1798567293.1873076,
+      1798567331.11587
     ],
     "gemini-3.1-flash-lite": [
       1798541469.1930602,
@@ -25457,7 +25522,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798567029,
+      "ts": 1798567278,
       "reason": "erro 432"
     }
   },
@@ -25546,8 +25611,8 @@
         "super_published": 68
       },
       "2026-12-29": {
-        "seen": 231,
-        "evaluated": 209,
+        "seen": 232,
+        "evaluated": 210,
         "published": 80,
         "super_published": 38
       }
@@ -25631,8 +25696,8 @@
         "super_published": 14
       },
       "2026-12-29": {
-        "seen": 122,
-        "evaluated": 50,
+        "seen": 123,
+        "evaluated": 51,
         "published": 12,
         "super_published": 7
       }
@@ -26143,14 +26208,14 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 147,
-      "e2_audited": 147,
+      "e1_candidates": 148,
+      "e2_audited": 148,
       "e2_approved": 95,
-      "e2_rejected": 52,
-      "e2_batches": 90,
-      "e2_batches_vision": 42,
+      "e2_rejected": 53,
+      "e2_batches": 91,
+      "e2_batches_vision": 43,
       "rej_low_disc": 95,
-      "rej_no_sources": 74,
+      "rej_no_sources": 76,
       "rej_low_qual": 4,
       "rej_dup": 92,
       "rej_local": 23,
@@ -26189,7 +26254,7 @@
           "5xx": 16
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "to": 54
+          "to": 55
         },
         "mistral:mistral-small-latest": {
           "err": 2
