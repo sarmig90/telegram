@@ -5886,3 +5886,27 @@
 21:57:47 | INFO | [Descontos AINANAS] Sem novas publicações.
 21:57:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:57:47 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 22:01:10 WET (#52623030076) =====
+22:01:10 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:01:10 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:01:10 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:01:10 | INFO | [PortugalGeek] Sem novas publicações.
+22:01:10 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:01:11 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185536 (ASIN=B0DWXRS6JH, modelo=gemini-3.1-flash-lite)...
+22:01:14 | INFO | Pesquisa web [tinysearch] 'Pó bronzeador Bourjois Maxi Round 2 5g com pigmentos ultrafinos preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [624 hoje, 13051 mês]
+22:01:16 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (9.65 EUR vs mediana 16.82 EUR, -43%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:01:17 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0D7MMSCWQ): descontosAinanas/185537
+22:01:17 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DBQHGBBS): descontosAinanas/185538
+22:01:17 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:01:17 | INFO | [Chollometro] Sem novas publicações.
+22:01:19 | INFO | Pesquisa reviews [tinysearch] 'Bourjois Maxi Round Pot Bronzer 2 review pros cons problemas' -> 10 resultado(s) [625 hoje, 13052 mês]
+22:01:19 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:01:19 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:01:19 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:01:19 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:01:19 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+22:01:19 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+22:02:04 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+22:02:04 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+22:02:53 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (47/190 hoje)): Bourjois Maxi Round Pot Bronzer, 2,5g (-43% / 7.17 EUR)
