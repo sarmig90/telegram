@@ -2527,3 +2527,44 @@
 11:37:12 | INFO | [Descontos AINANAS] Sem novas publicações.
 11:37:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:37:12 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 11:41:02 WET (#52512838163) =====
+11:41:02 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:41:02 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292256 (ASIN=B0DHCXKVPX, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:41:06 | INFO | Pesquisa web [tinysearch] 'L'Oréal Paris Paradise Big Deal Máscara de pestanas preta à preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [231 hoje, 12658 mês]
+11:41:09 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.62 EUR vs mediana 14.49 EUR, -47%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:41:09 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/292176): bilbiamtengarsada/292257
+11:41:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292258 (ASIN=B0H3NYZJ35, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:41:10 | INFO | Pesquisa web [tinysearch] 'KQWVZ Cesta organizadora para fraldas em feltro com compartimentos amovíveis preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [232 hoje, 12659 mês]
+11:41:18 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (10.16 EUR vs mediana 18.29 EUR, -44%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:41:19 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292259 (ASIN=B0F4K4RCJK, modelo=gemini-3.5-flash-lite)...
+11:41:22 | INFO | Pesquisa web [tinysearch] 'L'OR Espresso Colombia 50 cápsulas de café x 2 preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [233 hoje, 12660 mês]
+11:41:29 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (23.94 EUR vs mediana 32.64 EUR, -27%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:41:30 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292260 (ASIN=B0HMK5RGPZ, modelo=gemini-3.5-flash-lite)...
+11:41:32 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://jimmyleaks.com/pt/dp/7Ab4Q20 -> https://jimmyleaks.com/pt/dp/7Ab4Q20
+11:41:32 | INFO | Pesquisa web [tinysearch] 'Lefant M210 Omni Robot aspirador com mopa de rolo e preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [234 hoje, 12661 mês]
+11:41:50 | WARNING | Modelo gemini-3.5-flash-lite indisponível (503 após 12.8s) na Etapa 1 — failover imediato no pool.
+11:41:54 | INFO | Amazon EU [B0HMK5RGPZ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 172.80 € [137/900 hoje, 6089 mês]
+11:41:54 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Lefant M210 Omni Robot aspirador e mopa — O preço de 172,80€ é significativamente inferior à média de mercado de 210€, representando um mínimo histórico real para este modelo. A oferta é sólida e apresenta um desconto competitivo face aos canais oficiais da marca. [Bloqueado Python: mediana real 209.49 EUR -> -18%]
+11:41:54 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:41:54 | INFO | [PortugalGeek] Sem novas publicações.
+11:41:54 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:41:54 | INFO | [Descontos AINANAS] Sem novas publicações.
+11:41:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:41:55 | INFO | [Chollometro] Sem novas publicações.
+11:41:56 | INFO | Pesquisa reviews [tinysearch] 'L'Oréal Paris Paradise Big Deal Máscara de pestanas review pros cons problemas' -> 10 resultado(s) [235 hoje, 12662 mês]
+11:41:58 | INFO | Pesquisa reviews [tinysearch] 'KQWVZ Cesta organizadora para fraldas em feltro review pros cons problemas' -> 10 resultado(s) [236 hoje, 12663 mês]
+11:41:59 | INFO | Pesquisa reviews [tinysearch] 'L'OR Espresso Colombia | review pros cons problemas' -> 9 resultado(s) [237 hoje, 12664 mês]
+11:41:59 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:41:59 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:41:59 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+11:41:59 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+11:41:59 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (3 imagem(ns))...
+11:42:01 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+11:42:46 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+11:42:46 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (3 imagem(ns))...
+11:44:01 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+11:44:01 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+11:44:06 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (18/95 hoje)): L'Oréal Paris Paradise Big Deal Máscara de pestanas 9,9 ml (-46% / 6.37 EUR)
+11:44:06 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (18/95 hoje)): KQWVZ Cesta organizadora para fraldas em feltro (-44% / 8.13 EUR)
+11:44:06 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): L'OR Espresso Colombia Pack 2x 50 cápsulas — Preço habitual médio 32,64 €, promoção 23,94 € → poupança de 8,70 € (≈27 %). Desconto insuficiente para ser considerado imperdível.
