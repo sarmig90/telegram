@@ -839,35 +839,35 @@
       "apify_cu_start": 0.0,
       "scripts": {
         "vinted_deals": {
-          "runs": 5,
-          "direct_ok": 45,
+          "runs": 6,
+          "direct_ok": 54,
           "direct_fail": 0,
-          "direct_items": 2160,
+          "direct_items": 2592,
           "proxy_ok": 0,
           "proxy_fail": 0,
           "proxy_items": 0,
           "apify_calls": 0,
           "apify_items": 0,
-          "ai_calls": 52,
+          "ai_calls": 74,
           "ai_429": 0
         }
       },
       "providers": {
         "gemini": {
-          "calls": 52,
-          "ok": 45,
+          "calls": 74,
+          "ok": 59,
           "err_429": 0,
-          "err_other": 7,
-          "tokens": 472516,
+          "err_other": 15,
+          "tokens": 627043,
           "models": {
             "gemini-3.5-flash-lite": {
-              "calls": 33,
-              "ok": 29,
+              "calls": 43,
+              "ok": 36,
               "err_429": 0,
-              "tokens": 307969
+              "tokens": 383328
             },
             "gemini-3.8-flash": {
-              "calls": 1,
+              "calls": 2,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
@@ -885,10 +885,28 @@
               "tokens": 12706
             },
             "gemini-3.1-flash-lite": {
-              "calls": 14,
-              "ok": 14,
+              "calls": 22,
+              "ok": 21,
               "err_429": 0,
-              "tokens": 137415
+              "tokens": 216583
+            },
+            "gemini-3.1-flash-lite-preview": {
+              "calls": 1,
+              "ok": 0,
+              "err_429": 0,
+              "tokens": 0
+            },
+            "gemini-3.7-flash": {
+              "calls": 1,
+              "ok": 0,
+              "err_429": 0,
+              "tokens": 0
+            },
+            "gemini-3.6-flash": {
+              "calls": 1,
+              "ok": 0,
+              "err_429": 0,
+              "tokens": 0
             }
           }
         }
