@@ -6019,3 +6019,30 @@
 22:40:55 | INFO | [Descontos AINANAS] Sem novas publicações.
 22:40:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:40:55 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 22:45:46 WET (#52630281507) =====
+22:45:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:45:46 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:45:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:45:46 | INFO | [PortugalGeek] Sem novas publicações.
+22:45:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:45:47 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185548 (ASIN=B0B321X5PP, modelo=gemini-3.1-flash-lite)...
+22:45:49 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://clarks.com/pt-pt/nalle-lace/26165001-p -> https://www.clarks.com/pt-pt
+22:46:00 | INFO | TinyFetch: 3/3 URL(s) lidos -> 1 preço(s) extraído(s) [450/900 hoje, 6402 mês]
+22:46:00 | INFO | Pesquisa web [tinysearch] 'Sapatilhas Clarks Nalle Lace preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [629 hoje, 13056 mês]
+22:46:01 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+22:46:01 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+22:46:03 | INFO | Pesquisa web [ddgs] 'Sapatilhas Clarks Nalle Lace preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [72 hoje, 1938 mês]
+22:46:11 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (59.77 EUR vs mediana 96.57 EUR, -38%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:46:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:46:11 | INFO | [Chollometro] Sem novas publicações.
+22:46:12 | INFO | Pesquisa reviews [tinysearch] 'Clarks Nalle Lace, sapatilhas de pele (1 par review pros cons problemas' -> 10 resultado(s) [630 hoje, 13057 mês]
+22:46:12 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:46:12 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:46:12 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:46:12 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:46:12 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+22:46:13 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+22:46:58 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+22:46:58 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+22:47:47 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Clarks Nalle Lace, sapatilhas de pele (1 par) — O desconto real face à mediana de mercado (66,36€) é de apenas 10%, ficando muito aquém dos 35% necessários para a classificação de imperdível.
