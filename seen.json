@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291319",
     "bilbiamtengarsada/291320",
     "bilbiamtengarsada/291321",
     "bilbiamtengarsada/291322",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185496",
     "descontosAinanas/185497",
     "bilbiamtengarsada/292394",
-    "bilbiamtengarsada/292395"
+    "bilbiamtengarsada/292395",
+    "bilbiamtengarsada/292396"
   ],
   "alerted_items": {
     "asin:B0GZ46Q1RC": {
@@ -4104,6 +4104,10 @@
     "asin:B0F5B96XNL": {
       "ts": 1798569376,
       "price": 20.01
+    },
+    "asin:B0FWD38RQX": {
+      "ts": 1798569541,
+      "price": 11.17
     }
   },
   "evaluated_fingerprints": [
@@ -11471,6 +11475,25 @@
       "ts": 1798569376.9383185,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292395"
+    },
+    {
+      "tokens": [
+        "giotto",
+        "artlab",
+        "pintar",
+        "numeros",
+        "flowers",
+        "conjunto",
+        "criativo",
+        "pintura",
+        "14"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 11.17,
+      "ts": 1798569541.9702551,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292396"
     }
   ],
   "pending_verify": {},
@@ -11608,7 +11631,8 @@
       1798567656.6807811,
       1798567904.5649207,
       1798568275.511953,
-      1798568542.2249582
+      1798568542.2249582,
+      1798569590.0557125
     ]
   },
   "exhausted_models": {
@@ -14171,7 +14195,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 483
+      "2026-12-29": 485
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14249,20 +14273,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B07283YK9D": [
-      {
-        "ts": 1798190480,
-        "p": 9.14,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0DFX5QMMD": [
-      {
-        "ts": 1798190783,
-        "p": 12.19,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B07MQDTNZY": [
       {
         "ts": 1798191158,
@@ -25302,24 +25312,18 @@
         "p": 20.01,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FWD38RQX": [
+      {
+        "ts": 1798569541,
+        "p": 11.17,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798566657,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292378",
-      "produto": "JADUFHU Eagle Beak | Corta-unhas oblíquo preto com lima nano e limpador de unhas",
-      "promo": 4.83,
-      "market": 10.66,
-      "disc": 55,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o preço promocional ser de 4,83 € face à média apresentada de 10,66 €, a falta de concorrentes independentes ou histórico de preços externo verificáv…",
-      "url": "https://www.amazon.es/dp/B0H7WLXSR1"
-    },
     {
       "ts": 1798566680,
       "channel": "PortugalGeek",
@@ -25501,6 +25505,19 @@
       "stage": "2.ª auditoria",
       "reason": "Só há um retalhista independente (Continente) com preço 9,28 €, o que indica que o preço promocional de 20,01 € está acima do mercado e não cumpre os critérios…",
       "url": "https://www.amazon.es/dp/B0F5B96XNL"
+    },
+    {
+      "ts": 1798569662,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292396",
+      "produto": "Giotto Artlab+ Pintar por Números Flowers (1 unidade)",
+      "promo": 11.17,
+      "market": 13.64,
+      "disc": 18,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real face à mediana de mercado (13.64€) é de 18%, não atingindo o patamar mínimo de 20% exigido para a classificação de imperdível.",
+      "url": "https://www.amazon.es/dp/B0FWD38RQX"
     }
   ],
   "stage1_usage": {
@@ -25760,7 +25777,8 @@
       1798569068.8905807,
       1798569079.0612664,
       1798569349.1859908,
-      1798569376.9382768
+      1798569376.9382768,
+      1798569541.970218
     ],
     "gemini-3.1-flash-lite": [
       1798541469.1930602,
@@ -25868,8 +25886,8 @@
         "super_published": 68
       },
       "2026-12-29": {
-        "seen": 245,
-        "evaluated": 221,
+        "seen": 246,
+        "evaluated": 222,
         "published": 84,
         "super_published": 40
       }
@@ -26465,13 +26483,13 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 159,
-      "e2_audited": 159,
+      "e1_candidates": 160,
+      "e2_audited": 160,
       "e2_approved": 102,
-      "e2_rejected": 57,
-      "e2_batches": 98,
-      "e2_batches_vision": 47,
-      "rej_low_disc": 98,
+      "e2_rejected": 58,
+      "e2_batches": 99,
+      "e2_batches_vision": 48,
+      "rej_low_disc": 99,
       "rej_no_sources": 80,
       "rej_low_qual": 5,
       "rej_dup": 97,
@@ -26511,7 +26529,7 @@
           "5xx": 16
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "to": 62
+          "to": 63
         },
         "mistral:mistral-small-latest": {
           "err": 2
