@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184782",
-    "descontosAinanas/184783",
     "descontosAinanas/184784",
     "descontosAinanas/184785",
     "descontosAinanas/184786",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185519",
     "descontosAinanas/185520",
     "chollometro/91278",
-    "bilbiamtengarsada/292456"
+    "bilbiamtengarsada/292456",
+    "descontosAinanas/185521",
+    "descontosAinanas/185522"
   ],
   "alerted_items": {
     "asin:B096QQ43MZ": {
@@ -4165,6 +4165,10 @@
     },
     "asin:B0GR9FLCYT": {
       "ts": 1798578339
+    },
+    "asin:B0F5X1YYH8": {
+      "ts": 1798578658,
+      "price": 14.31
     }
   },
   "evaluated_fingerprints": [
@@ -11854,6 +11858,25 @@
       "ts": 1798578138.65309,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185519"
+    },
+    {
+      "tokens": [
+        "jogo",
+        "mesa",
+        "educa",
+        "dinox",
+        "dinossauros",
+        "perguntas",
+        "videos",
+        "interativos",
+        "app"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.31,
+      "ts": 1798578658.2503016,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185521"
     }
   ],
   "pending_verify": {},
@@ -12011,7 +12034,8 @@
       1798573335.5940368,
       1798575699.3521206,
       1798576123.8834257,
-      1798578186.000589
+      1798578186.000589,
+      1798578705.9406347
     ]
   },
   "exhausted_models": {
@@ -14624,7 +14648,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 603
+      "2026-12-29": 605
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25726,24 +25750,18 @@
         "p": 27.53,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0F5X1YYH8": [
+      {
+        "ts": 1798578658,
+        "p": 14.31,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798576037,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292435",
-      "produto": "DenTek Slim Brush Extra Fine, 32 unidades",
-      "promo": 8.29,
-      "market": 6.83,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço promocional de 8,29€ é superior à média de mercado encontrada (6,83€), tornando a oferta desvantajosa face aos retalhistas independentes. [Bloqueado Py…",
-      "url": "https://www.amazon.es/dp/B076KXJDVM"
-    },
     {
       "ts": 1798576075,
       "channel": "Dezcontos.pt",
@@ -25925,6 +25943,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço validado face a retalhistas independentes (mediana 79,66€). O desconto de 23% aliado ao mínimo histórico torna a oferta imperdível. [Bloqueado Python (2.…",
       "url": "https://www.amazon.es/dp/B0DHCQ1NV4"
+    },
+    {
+      "ts": 1798578753,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185521",
+      "produto": "Educa Jogo de mesa Dinox (Ref: 203799), 1 unidade",
+      "promo": 14.31,
+      "market": 24.95,
+      "disc": 43,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Desconto real de 43% validado face ao preço de retalhista independente (24.95€), superando o limite de 35%. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s…",
+      "url": "https://www.amazon.es/dp/B0F5X1YYH8"
     }
   ],
   "stage1_usage": {
@@ -26268,7 +26299,8 @@
       1798577810.3251667,
       1798578078.042733,
       1798578120.2130806,
-      1798578138.6530535
+      1798578138.6530535,
+      1798578658.2502635
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26449,8 +26481,8 @@
         "super_published": 14
       },
       "2026-12-29": {
-        "seen": 152,
-        "evaluated": 67,
+        "seen": 154,
+        "evaluated": 68,
         "published": 16,
         "super_published": 10
       }
@@ -26961,17 +26993,17 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 193,
-      "e2_audited": 193,
+      "e1_candidates": 194,
+      "e2_audited": 194,
       "e2_approved": 124,
-      "e2_rejected": 68,
-      "e2_batches": 118,
-      "e2_batches_vision": 55,
+      "e2_rejected": 69,
+      "e2_batches": 119,
+      "e2_batches_vision": 56,
       "rej_low_disc": 130,
-      "rej_no_sources": 96,
+      "rej_no_sources": 97,
       "rej_low_qual": 6,
       "rej_dup": 111,
-      "rej_local": 28,
+      "rej_local": 29,
       "amz_eu_checked": 79,
       "amz_eu_cheaper": 1,
       "ss_private_sent": 1,
@@ -27008,7 +27040,7 @@
           "5xx": 16
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "to": 82
+          "to": 83
         },
         "mistral:mistral-small-latest": {
           "err": 2
