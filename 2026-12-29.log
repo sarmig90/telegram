@@ -6316,3 +6316,33 @@
 23:45:59 | INFO | [Descontos AINANAS] Sem novas publicações.
 23:45:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 23:45:59 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 23:50:49 WET (#52640278529) =====
+23:50:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:50:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292471 (ASIN=B00UFSQ4FC, modelo=gemini-3.1-flash-lite)...
+23:50:51 | INFO | Pesquisa web [tinysearch] 'dobar 94350FSC Caixa de areia em madeira com teto ajustável preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [654 hoje, 13081 mês]
+23:50:53 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (88.15 EUR vs mediana 118.93 EUR, -26%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:50:53 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292472 (ASIN=B0HCZYP4DK, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:50:59 | INFO | Pesquisa web [tinysearch] 'Trailmark Games The Walking Dead Streets of Survival Jogo para preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [655 hoje, 13082 mês]
+23:51:06 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (21.67 EUR vs mediana 31.95 EUR, -32%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:51:07 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/292465): bilbiamtengarsada/292473
+23:51:08 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:51:08 | INFO | [PortugalGeek] Sem novas publicações.
+23:51:08 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:51:08 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:51:08 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:51:08 | INFO | [Chollometro] Sem novas publicações.
+23:51:10 | INFO | Pesquisa reviews [tinysearch] 'dobar 94350FSC Caixa de areia em madeira com review pros cons problemas' -> 7 resultado(s) [656 hoje, 13083 mês]
+23:51:11 | INFO | Pesquisa reviews [tinysearch] 'Trailmark Games, The Walking Dead: Streets of Survival review pros cons problemas' -> 10 resultado(s) [657 hoje, 13084 mês]
+23:51:11 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+23:51:11 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:51:11 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:51:11 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:51:11 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+23:51:12 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+23:51:57 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+23:51:57 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+23:53:13 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+23:53:13 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+23:53:14 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): dobAR 94350FSC Caixa de areia em madeira com teto ajustável, 1 unidade — Não foram encontradas fontes independentes com o mesmo modelo; o preço promocional não ultrapassa 35% de desconto.
+23:53:14 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Trailmark Games The Walking Dead: Streets of Survival Deluxe Edition para Nintendo Switch, 1 unidade — Não foram encontradas lojas independentes com o mesmo produto; o desconto real não atinge 35% nem há histórico mínimo comprovado.
