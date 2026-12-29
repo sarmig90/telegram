@@ -95,6 +95,8 @@ GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 NVIDIA_API_KEY = os.environ.get("NVIDIA_API_KEY", "").strip()
 OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "").strip()
 SAMBANOVA_API_KEY = os.environ.get("SAMBANOVA_API_KEY", "").strip()
+MISTRAL_API_KEY = os.environ.get("MISTRAL_API_KEY", "").strip()
+REQUESTY_API_KEY = os.environ.get("REQUESTY_API_KEY", "").strip()
 TINYSEARCH_API_KEY = os.environ.get("TINYSEARCH_API_KEY", "").strip()
 TAVILY_API_KEY = os.environ.get("TAVILY_API_KEY", "").strip()
 EXA_API_KEY = os.environ.get("EXA_API_KEY", "").strip()
@@ -2056,6 +2058,24 @@ EXTERNAL_LLM_PROVIDERS: dict[str, dict] = {
         "cap_cfg_key": "sambanova_daily_cap",
         "shared_cap": False,
     },
+    "mistral": {
+        "label": "Mistral AI",
+        "endpoint": "https://api.mistral.ai/v1/chat/completions",
+        "env_name": "MISTRAL_API_KEY",
+        "timeout": 45,
+        "default_cap": 200,
+        "cap_cfg_key": "mistral_daily_cap",
+        "shared_cap": True,
+    },
+    "requesty": {
+        "label": "Requesty",
+        "endpoint": "https://router.requesty.ai/v1/chat/completions",
+        "env_name": "REQUESTY_API_KEY",
+        "timeout": 45,
+        "default_cap": 190,
+        "cap_cfg_key": "requesty_daily_cap",
+        "shared_cap": True,
+    },
 }
 
 
@@ -2088,6 +2108,10 @@ def get_external_llm_api_key(provider: str | None) -> str:
         return OPENROUTER_API_KEY
     if provider == "sambanova":
         return SAMBANOVA_API_KEY
+    if provider == "mistral":
+        return MISTRAL_API_KEY
+    if provider == "requesty":
+        return REQUESTY_API_KEY
     return ""
 
 
@@ -2114,9 +2138,24 @@ def is_sambanova_model(model_name: str) -> bool:
     return get_external_llm_provider(model_name) == "sambanova"
 
 
+def is_mistral_model(model_name: str) -> bool:
+    return get_external_llm_provider(model_name) == "mistral"
+
+
+def is_requesty_model(model_name: str) -> bool:
+    return get_external_llm_provider(model_name) == "requesty"
+
+
+def _canonical_model_base(model_name: str) -> str:
+    base = strip_external_llm_prefix(model_name).strip().lower()
+    if "/" in base:
+        base = base.rsplit("/", 1)[-1].strip()
+    return base
+
+
 EXTERNAL_VISION_MODEL_RE = re.compile(
-    r"(?:[-_/]vl(?:[-_/\d]|$)|vision|pixtral|llava|internvl|gpt-4o|"
-    r"llama-4-(?:scout|maverick)|qwen[\d.]*-vl|nemotron[^/]*-vl|gemma-4-)",
+    r"(?:[-_/]vl(?:[-_/\d]|$)|vision|pixtral|mistral-(?:small|medium|large)|ministral|"
+    r"llava|internvl|gpt-4o|llama-4-(?:scout|maverick)|qwen[\d.]*-vl|nemotron[^/]*-vl|gemma-4-)",
     re.IGNORECASE,
 )
 MEDIA_90D_TEXT_RE = re.compile(
@@ -7876,7 +7915,7 @@ def _call_openai_compat_verifier_text(
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
     }
-    if prov == "openrouter":
+    if prov in ("openrouter", "requesty"):
         headers["HTTP-Referer"] = "https://github.com/monitor-ofertas"
         headers["X-Title"] = "Monitor Ofertas"
 
@@ -8063,6 +8102,8 @@ def _call_openai_compat_verifier_text(
                     record_model_quota_block(state, verifier_model, q_kind, detail=q_detail)
                     if prov == "openrouter" and "free-models-per-day" in resp_text.lower():
                         record_model_quota_block(state, "openrouter:*", "rpd", detail=q_detail)
+                    elif prov in ("mistral", "requesty"):
+                        record_model_quota_block(state, f"{prov}:*", q_kind, detail=q_detail)
                 return "", f"Quota diária {q_kind.upper()} esgotada ({verifier_model})", "quota_blocked"
             if q_kind == "cooldown":
                 log.warning(
@@ -8466,11 +8507,11 @@ def verify_deals_with_pool(
         if is_external_llm_model(model_name) and not has_external_llm_key(model_name):
             continue
 
-        norm_verifier = strip_external_llm_prefix(model_name).strip().lower()
+        norm_verifier = _canonical_model_base(model_name)
         eligible_batch = [
             c
             for c in batch
-            if strip_external_llm_prefix(str((c or {}).get("stage1_model") or "")).strip().lower() != norm_verifier
+            if _canonical_model_base(str((c or {}).get("stage1_model") or "")) != norm_verifier
         ]
         if not eligible_batch:
             log.info(
@@ -9545,7 +9586,11 @@ def format_status_telegram_html(
     all_v = list(dict.fromkeys(priority_v + standard_v + fallback_v))
     fallback_set = set(fallback_v)
     v_usage = state.get("verifier_usage") or {}
-    or_total = get_provider_daily_usage_count(v_usage, "openrouter", ref_dt=ref_dt)
+    shared_prov_totals = {
+        p: get_provider_daily_usage_count(v_usage, p, ref_dt=ref_dt)
+        for p, meta in EXTERNAL_LLM_PROVIDERS.items()
+        if meta.get("shared_cap")
+    }
 
     lines.extend(["", "<b>Modelos de auditoria (hoje):</b>"])
     for m in all_v:
@@ -9559,7 +9604,7 @@ def format_status_telegram_html(
             tag = " ⚠️ sem chave"
         elif block_info is not None:
             tag = format_model_block_tag(block_info)
-        elif ext_prov == "openrouter" and cap > 0 and or_total >= cap:
+        elif ext_prov in shared_prov_totals and cap > 0 and shared_prov_totals[ext_prov] >= cap:
             tag = " ⛔ teto"
         elif cap > 0 and used >= cap:
             tag = " ⛔ teto"
