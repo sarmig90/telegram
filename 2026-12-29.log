@@ -3243,3 +3243,41 @@
 13:36:48 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
 13:36:48 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 13:37:38 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): DREAM PAIRS Botas de neve em camurça com plataforma para mulher (1 par) — O desconto real de 28% face à mediana de mercado (43,49€) é insuficiente para a classificação de imperdível (mínimo 35%). [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
+
+===== RUN 2026-12-29 13:40:48 WET (#52532882812) =====
+13:40:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:40:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292308 (ASIN=B012I6DLXG, modelo=gemini-3.5-flash-lite)...
+13:40:53 | INFO | Pesquisa web [tinysearch] 'Lavazza Espresso Italiano Classico Café moído natural 250 g preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [324 hoje, 12751 mês]
+13:40:55 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Lavazza Espresso Italiano Classico, Café moído natural, Pack 2x 250 g — O preço promocional de 11,18€ para duas embalagens de 250g resulta num desconto de apenas 10% face ao preço médio de mercado encontrado, ficando acima do valor praticado por alguns retalhistas independentes.
+13:40:56 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292309 (ASIN=B0CS19YRM6, modelo=gemini-3.5-flash-lite)...
+13:41:05 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [201/900 hoje, 6153 mês]
+13:41:05 | INFO | Pesquisa web [tinysearch] 'G-STAR Dakota Slim Shirt LS Camisa de corte slim e preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [325 hoje, 12752 mês]
+13:41:14 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (45.24 EUR vs mediana 69.96 EUR, -35%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:41:14 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292310 (ASIN=B0G8LYV9L2, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:41:18 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [202/900 hoje, 6154 mês]
+13:41:18 | INFO | Pesquisa web [tinysearch] 'MANTRA SPORTS Anel de Pilates Aro de resistência de 33 preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [326 hoje, 12753 mês]
+13:41:18 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+13:41:18 | INFO | Pesquisa web [exa] 'MANTRA SPORTS Anel de Pilates Aro de resistência de 33 preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [42/45 hoje, 941 mês]
+13:41:25 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.28 EUR vs mediana 29.45 EUR, -31%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:41:25 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:41:25 | INFO | [PortugalGeek] Sem novas publicações.
+13:41:26 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:41:26 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:41:26 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:41:26 | INFO | [Chollometro] Sem novas publicações.
+13:41:27 | INFO | Pesquisa reviews [tinysearch] 'G-STAR Dakota Slim Shirt LS review pros cons problemas' -> 9 resultado(s) [327 hoje, 12754 mês]
+13:41:29 | INFO | Pesquisa reviews [tinysearch] 'Mantra Sports Anel de Pilates 33 cm / review pros cons problemas' -> 10 resultado(s) [328 hoje, 12755 mês]
+13:41:29 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:41:29 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:41:29 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:41:29 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:41:29 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+13:41:30 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+13:42:15 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+13:42:15 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+13:43:30 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+13:43:30 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+13:43:40 | INFO | Amazon EU [B0CS19YRM6]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 45.24 € [205/900 hoje, 6157 mês]
+13:43:45 | WARNING | Erro em sendPhoto na tentativa 1/3 ([Errno 104] Connection reset by peer) — a repetir...
+13:43:47 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (28/95 hoje)): G‑Star, Dakota Slim Shirt LS, 1 unidade (-35% / 24.72 EUR)
+13:43:47 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Mantra Sports, Anel de Pilates 33 cm / Magic Circle, 1 unidade — Preço habitual médio 21,40 € (mediana de 5 retalhistas independentes). Promo de 20,28 € gera poupança de apenas 1,12 € (5 % de desconto), insuficiente para ser imperdível.
