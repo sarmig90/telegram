@@ -4511,3 +4511,34 @@
 17:57:19 | WARNING | [Descontos AINANAS] Erro na pesquisa web para descontosAinanas/185491 — fica para a próxima execução.
 17:57:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 17:57:19 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 18:01:13 WET (#52580884450) =====
+18:01:13 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:01:14 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292382 (ASIN=B0CR7B3N3B, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:01:18 | INFO | Pesquisa web [tinysearch] 'Eagle Peak Gazebo instantâneo dobrável de 4 x 4 m preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [453 hoje, 12880 mês]
+18:01:18 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+18:01:18 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:01:22 | WARNING | Erro na pesquisa ddgs (Eagle Peak Gazebo instantâneo dobrável de 4 x 4 m preço Portugal Espanha): No results found.
+18:01:22 | INFO | Google Shopping [serpapi] no teto diário (8/8) — a saltar reforço.
+18:01:33 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (97.59 EUR vs mediana 140.0 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:01:33 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:01:33 | INFO | [PortugalGeek] Sem novas publicações.
+18:01:34 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:01:34 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185491 (ASIN=B0D4YVQYHR, modelo=gemini-3.5-flash-lite)...
+18:01:56 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+18:01:56 | INFO | Pesquisa web [tinysearch] 'Torno elétrico para unhas com 35 000RPM visor LCD pedal preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [454 hoje, 12881 mês]
+18:01:58 | INFO | Pesquisa web [ddgs] 'Torno elétrico para unhas com 35 000RPM visor LCD pedal preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [51 hoje, 1917 mês]
+18:02:01 | INFO | Pesquisa web [ddgs] 'Torno elétrico para unhas com preço' -> 4 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [52 hoje, 1918 mês]
+18:02:11 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Torno elétrico para unhas 35 000RPM com visor LCD e acessórios — Apesar de o desconto anunciado ser de 38%, não existem pelo menos duas fontes independentes na evidência para validar o preço de mercado, pelo que a confiança é baixa.
+18:02:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:02:11 | INFO | [Chollometro] Sem novas publicações.
+18:02:13 | INFO | Pesquisa reviews [tinysearch] 'Eagle Peak | Gazebo instantâneo dobrável de review pros cons problemas' -> 10 resultado(s) [455 hoje, 12882 mês]
+18:02:13 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:02:13 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:02:13 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:02:13 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:02:13 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+18:02:14 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+18:02:59 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+18:02:59 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+18:04:09 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Eagle Peak, Gazebo instantâneo dobrável 4x4m com painel de privacidade, 1 unidade — Desconto real de 51% face à média de 90 dias (198,13€) confirmada na imagem. Preço significativamente abaixo do habitual para este modelo. [Bloqueado Python (2.ª auditoria): apenas 0 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 1]
