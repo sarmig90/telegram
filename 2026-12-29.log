@@ -6356,3 +6356,36 @@
 23:54:08 | INFO | [Descontos AINANAS] Sem novas publicações.
 23:54:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 23:54:09 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 23:55:53 WET (#52641007741) =====
+23:55:53 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:55:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292474 (ASIN=B0H2YX2K2D, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:55:57 | INFO | Pesquisa web [tinysearch] 'JAPORIA Garrafa de água desportiva de 1 L com filtro preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [658 hoje, 13085 mês]
+23:56:20 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+23:56:20 | INFO | Pesquisa web [tinysearch] 'JAPORIA Garrafa de água desportiva de L com preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [659 hoje, 13086 mês]
+23:56:22 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.77 EUR vs mediana 11.02 EUR, -48%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:56:23 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292475 (ASIN=B09YSY981P, modelo=gemini-3.1-flash-lite)...
+23:56:28 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://colorlandtoys.com/ar/products/maisto-tech-rc-whipflash-light-up-buggy-multicolour -> https://colorlandtoys.com/ar/products/maisto-tech-rc-whipflash-light-up-buggy-multicolour
+23:56:29 | INFO | Pesquisa web [tinysearch] 'Maisto Tech R/C WhipFlash Buggy telecomandado com luz 2 4 preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [660 hoje, 13087 mês]
+23:56:36 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (13.96 EUR vs mediana 19.21 EUR, -27%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:56:37 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:56:37 | INFO | [PortugalGeek] Sem novas publicações.
+23:56:37 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:56:37 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:56:37 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:56:37 | INFO | [Chollometro] Sem novas publicações.
+23:56:39 | INFO | Pesquisa reviews [tinysearch] 'JAPORIA Garrafa de água desportiva review pros cons problemas' -> 10 resultado(s) [661 hoje, 13088 mês]
+23:56:41 | INFO | Pesquisa reviews [tinysearch] 'Maisto Tech R/C WhipFlash (Ref: 81791 review pros cons problemas' -> 10 resultado(s) [662 hoje, 13089 mês]
+23:56:41 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+23:56:41 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:56:41 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:56:41 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:56:41 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+23:56:41 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+23:57:26 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+23:57:26 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+23:58:42 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+23:58:42 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+23:58:44 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): JAPORIA Garrafa de água desportiva 1L com filtro e marcações — Nenhuma fonte independente encontrada para o mesmo modelo; sem comprovação de desconto real.
+23:58:47 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (52/95 hoje)): Maisto Tech R/C WhipFlash (Ref: 81791) 1 unidade (-27% / 5.25 EUR)
+23:58:48 | INFO | Resumo diário /status enviado no privado (2026-12-29).
