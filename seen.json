@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184489",
     "bilbiamtengarsada/291203",
     "descontosAinanas/184490",
     "bilbiamtengarsada/291204",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/292159",
     "bilbiamtengarsada/292160",
     "bilbiamtengarsada/292161",
-    "bilbiamtengarsada/292162"
+    "bilbiamtengarsada/292162",
+    "descontosAinanas/185368"
   ],
   "alerted_items": {
     "asin:B0F6X4MK28": {
@@ -2651,6 +2651,10 @@
     "asin:B0FPXH19C6": {
       "ts": 1798503952,
       "price": 35.98
+    },
+    "asin:B0FBWV9MS4": {
+      "ts": 1798509696,
+      "price": 10.95
     }
   },
   "evaluated_items": {
@@ -4357,6 +4361,10 @@
     "asin:B0FPXH19C6": {
       "ts": 1798503945,
       "price": 35.98
+    },
+    "asin:B0FBWV9MS4": {
+      "ts": 1798509691,
+      "price": 10.95
     }
   },
   "evaluated_fingerprints": [
@@ -12427,6 +12435,25 @@
       "ts": 1798503945.6356828,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292162"
+    },
+    {
+      "tokens": [
+        "chupetas",
+        "philips",
+        "avent",
+        "ultra",
+        "air",
+        "pack",
+        "bebes",
+        "aos",
+        "18"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.95,
+      "ts": 1798509691.3326283,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185368"
     }
   ],
   "pending_verify": {},
@@ -12454,7 +12481,8 @@
     "gemini-3-flash": [],
     "groq:openai/gpt-oss-120b": [
       1798502827.0332685,
-      1798503158.6511738
+      1798503158.6511738,
+      1798509693.2608185
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -15642,6 +15670,29 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292162",
       "produto": "LEGO Technic Mitsubishi Eclipse Fast & Furious (42229)"
+    },
+    {
+      "tokens": [
+        "philips",
+        "avent",
+        "ultra",
+        "air",
+        "pack",
+        "chupetas",
+        "6-18",
+        "meses"
+      ],
+      "codes": [
+        "6-18"
+      ],
+      "strong_codes": [
+        "6-18"
+      ],
+      "price": 10.95,
+      "ts": 1798509696.5233352,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185368",
+      "produto": "Philips Avent Ultra Air, pack de 4 chupetas (6-18 meses)"
     }
   ],
   "tg_update_offset": 162590790,
@@ -15691,7 +15742,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 19
+      "2026-12-29": 22
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15752,7 +15803,7 @@
       "2026-12-26": 268,
       "2026-12-27": 365,
       "2026-12-28": 490,
-      "2026-12-29": 8
+      "2026-12-29": 10
     },
     "vinted": {
       "2026-12-13": 6,
@@ -26792,6 +26843,13 @@
         "p": 35.98,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FBWV9MS4": [
+      {
+        "ts": 1798509691,
+        "p": 10.95,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -27402,7 +27460,8 @@
       1798503369.048261,
       1798503380.1618729,
       1798503654.9382133,
-      1798503945.6356413
+      1798503945.6356413,
+      1798509691.3325815
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -27581,6 +27640,12 @@
         "evaluated": 93,
         "published": 26,
         "super_published": 14
+      },
+      "2026-12-29": {
+        "seen": 1,
+        "evaluated": 1,
+        "published": 1,
+        "super_published": 1
       }
     },
     "chollometro": {
@@ -28079,11 +28144,11 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 6,
-      "e2_audited": 6,
-      "e2_approved": 5,
+      "e1_candidates": 7,
+      "e2_audited": 7,
+      "e2_approved": 6,
       "e2_rejected": 1,
-      "e2_batches": 5,
+      "e2_batches": 6,
       "rej_low_disc": 4,
       "rej_no_sources": 1,
       "rej_dup": 2,
@@ -28099,7 +28164,7 @@
           "5xx": 1
         },
         "groq:qwen/qwen3.8-27b": {
-          "429": 2
+          "429": 3
         }
       }
     }
