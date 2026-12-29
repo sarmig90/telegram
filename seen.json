@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291356",
-    "bilbiamtengarsada/291357",
     "bilbiamtengarsada/291359",
     "descontosAinanas/184793",
     "bilbiamtengarsada/291360",
@@ -2005,7 +2003,9 @@
     "chollometro/91280",
     "descontosAinanas/185531",
     "descontosAinanas/185532",
-    "descontosAinanas/185533"
+    "descontosAinanas/185533",
+    "descontosAinanas/185534",
+    "descontosAinanas/185535"
   ],
   "alerted_items": {
     "asin:B0BX1Y6W1D": {
@@ -2534,10 +2534,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0FDCLBQT3": {
-      "ts": 1798494669,
-      "price": 52.28
-    },
     "asin:B00NQ4LS5I": {
       "ts": 1798495865,
       "price": 35.58
@@ -4162,6 +4158,14 @@
     "asin:B0G944CV5P": {
       "ts": 1798581090,
       "price": 76.24
+    },
+    "asin:B0D8VGVGHQ": {
+      "ts": 1798581361,
+      "price": 19.3
+    },
+    "asin:B0D4MMGF6L": {
+      "ts": 1798581390,
+      "price": 6.1
     }
   },
   "evaluated_fingerprints": [
@@ -11838,6 +11842,36 @@
       "ts": 1798581090.8099086,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185533"
+    },
+    {
+      "tokens": [
+        "conjunto",
+        "roupa",
+        "interior",
+        "termica",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 19.3,
+      "ts": 1798581361.9046373,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185534"
+    },
+    {
+      "tokens": [
+        "t-shirt",
+        "name",
+        "it",
+        "mini",
+        "crianca"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 6.1,
+      "ts": 1798581390.2040136,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185535"
     }
   ],
   "pending_verify": {},
@@ -11934,7 +11968,8 @@
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
     "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": [
-      1798545389.9784431
+      1798545389.9784431,
+      1798581391.790191
     ],
     "openrouter:meta/muse-ember-1.1:free": [],
     "nvidia:z-ai/glm-5.3-flash": [],
@@ -14617,7 +14652,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 620
+      "2026-12-29": 623
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14659,7 +14694,7 @@
       "2026-12-26": 74,
       "2026-12-27": 117,
       "2026-12-28": 87,
-      "2026-12-29": 69
+      "2026-12-29": 71
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -14678,7 +14713,7 @@
       "2026-12-26": 268,
       "2026-12-27": 365,
       "2026-12-28": 490,
-      "2026-12-29": 439
+      "2026-12-29": 444
     },
     "vinted": {
       "2026-12-13": 6,
@@ -14695,20 +14730,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B083FPMRST": [
-      {
-        "ts": 1798208465,
-        "p": 30.54,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0F627K74P": [
-      {
-        "ts": 1798208743,
-        "p": 33.37,
-        "ch": "Chollometro"
-      }
-    ],
     "asin:B0D6NFH7TZ": [
       {
         "ts": 1798209113,
@@ -25728,37 +25749,25 @@
         "p": 76.24,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0D8VGVGHQ": [
+      {
+        "ts": 1798581361,
+        "p": 19.3,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0D4MMGF6L": [
+      {
+        "ts": 1798581390,
+        "p": 6.1,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798577621,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292445",
-      "produto": "Eveready Gold, pilhas alcalinas AAA, Pack de 40 unidades",
-      "promo": 10.52,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Não foram encontradas fontes independentes com o mesmo pack de 40 pilhas; sem preço de referência, o desconto não pode ser validado.",
-      "url": "https://www.amazon.es/dp/B09L1N414Z"
-    },
-    {
-      "ts": 1798577752,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292449",
-      "produto": "Invicta Speedway (modelo 9211 ou similar da série Speedway), 1 unidade",
-      "promo": 68.72,
-      "market": 84.28,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O desconto real face ao preço de mercado praticado em retalhistas oficiais é de aproximadamente 19%, não atingindo o limiar de 35% necessário para ser consider…",
-      "url": "https://www.amazon.es/dp/B00FFVD5X8"
-    },
     {
       "ts": 1798577781,
       "channel": "Dezcontos.pt",
@@ -25927,6 +25936,32 @@
       "stage": "2.ª auditoria",
       "reason": "Ausência de retalhistas independentes com preços consistentes para validar o desconto; a evidência da Cadena88 é inconclusiva e contraditória.",
       "url": "https://www.amazon.es/dp/B08Y618RPC"
+    },
+    {
+      "ts": 1798581361,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185534",
+      "produto": "Conjunto de roupa interior térmica para homem (marca genérica/não identificada)",
+      "promo": 19.3,
+      "market": 34.95,
+      "disc": 45,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O produto é de marca genérica sem presença comercial consolidada, tornando a comparação de mercado pouco fiável. Embora o desconto pareça elevado face a alguma…",
+      "url": "https://www.amazon.es/dp/B0D8VGVGHQ"
+    },
+    {
+      "ts": 1798581430,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185535",
+      "produto": "T-shirt Name It Mini (unidade)",
+      "promo": 6.1,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Oferta a 6,10€ na Amazon.es sem fontes externas válidas para o mesmo modelo nem histórico de preço; desconto de 45% apoia-se em PVPR riscado (11,17€) não verif…",
+      "url": "https://www.amazon.es/dp/B0D4MMGF6L"
     }
   ],
   "stage1_usage": {
@@ -26279,14 +26314,16 @@
       1798580487.3220391,
       1798580766.066002,
       1798581078.6463609,
-      1798581090.809869
+      1798581090.809869,
+      1798581361.9045985,
+      1798581390.2039654
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798581055,
+      "ts": 1798581348,
       "reason": "erro 432"
     }
   },
@@ -26460,8 +26497,8 @@
         "super_published": 14
       },
       "2026-12-29": {
-        "seen": 164,
-        "evaluated": 75,
+        "seen": 166,
+        "evaluated": 77,
         "published": 18,
         "super_published": 11
       }
@@ -26972,14 +27009,14 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 199,
-      "e2_audited": 199,
+      "e1_candidates": 200,
+      "e2_audited": 200,
       "e2_approved": 126,
-      "e2_rejected": 72,
-      "e2_batches": 123,
+      "e2_rejected": 73,
+      "e2_batches": 124,
       "e2_batches_vision": 60,
       "rej_low_disc": 134,
-      "rej_no_sources": 99,
+      "rej_no_sources": 101,
       "rej_low_qual": 6,
       "rej_dup": 114,
       "rej_local": 30,
