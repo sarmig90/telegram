@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/91120",
-    "chollometro/91121",
     "descontosAinanas/184718",
     "chollometro/91122",
     "descontosAinanas/184719",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/292379",
     "portugalgeek/306756",
     "descontosAinanas/185489",
-    "descontosAinanas/185490"
+    "descontosAinanas/185490",
+    "bilbiamtengarsada/292380",
+    "bilbiamtengarsada/292381"
   ],
   "alerted_items": {
     "asin:B09ZVLSQRP": {
@@ -2507,6 +2507,10 @@
     "asin:B0GS5WCV7Q": {
       "ts": 1798566202,
       "price": 8.71
+    },
+    "asin:B0DJCH34H2": {
+      "ts": 1798566987,
+      "price": 31.46
     }
   },
   "evaluated_items": {
@@ -4064,6 +4068,14 @@
     "asin:B0GY41PQG6": {
       "ts": 1798566733,
       "price": 46.35
+    },
+    "asin:B0H8JW7VKJ": {
+      "ts": 1798566862,
+      "price": 4.06
+    },
+    "asin:B0DJCH34H2": {
+      "ts": 1798566881,
+      "price": 31.46
     }
   },
   "evaluated_fingerprints": [
@@ -11284,6 +11296,41 @@
       "ts": 1798566733.7344801,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185490"
+    },
+    {
+      "tokens": [
+        "cavixo",
+        "arnes",
+        "seguranca",
+        "ajustavel",
+        "caes",
+        "automovel",
+        "amortecimento",
+        "elastico"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 4.06,
+      "ts": 1798566862.8788815,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292380"
+    },
+    {
+      "tokens": [
+        "puma",
+        "milenio",
+        "tech",
+        "suede",
+        "sapatilhas",
+        "casuais",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 31.46,
+      "ts": 1798566881.2679899,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292381"
     }
   ],
   "pending_verify": {},
@@ -11412,7 +11459,8 @@
       1798565583.0575738,
       1798566142.3165233,
       1798566470.1405857,
-      1798566782.052275
+      1798566782.052275,
+      1798566929.6211755
     ]
   },
   "exhausted_models": {
@@ -13833,6 +13881,24 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292374",
       "produto": "Ultrasport Bola de exercício 55 cm com bomba (1 unidade)"
+    },
+    {
+      "tokens": [
+        "puma",
+        "sapatilhas",
+        "milenio",
+        "tech",
+        "suede",
+        "homem",
+        "par"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 31.46,
+      "ts": 1798566987.9574003,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292381",
+      "produto": "PUMA Sapatilhas Milenio Tech Suede para homem, 1 par"
     }
   ],
   "tg_update_offset": 162590795,
@@ -13889,7 +13955,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 448
+      "2026-12-29": 451
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13967,27 +14033,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0D6GT7GMH": [
-      {
-        "ts": 1798164556,
-        "p": 125.44,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B08Q3MWSV2": [
-      {
-        "ts": 1798182691,
-        "p": 40.65,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B096MPZH4K": [
-      {
-        "ts": 1798182717,
-        "p": 6.63,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B09QHD45P4": [
       {
         "ts": 1798183259,
@@ -25032,24 +25077,25 @@
         "p": 46.35,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0H8JW7VKJ": [
+      {
+        "ts": 1798566862,
+        "p": 4.06,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0DJCH34H2": [
+      {
+        "ts": 1798566881,
+        "p": 31.46,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798564918,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292364",
-      "produto": "VAUDE Attendant 1 L Bolsa de cintura para caminhada, 1 unidade",
-      "promo": 25.66,
-      "market": 38.48,
-      "disc": 33,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço habitual médio 45 €, promoção 25,66 € gera poupança de 19,34 € (43 %). [Bloqueado Python (2.ª auditoria): teto média 90d 38.48 EUR (lojas 45.00 EUR) -> -…",
-      "url": "https://www.amazon.es/dp/B0BYMGDZ73"
-    },
     {
       "ts": 1798564918,
       "channel": "Dezcontos.pt",
@@ -25231,6 +25277,19 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por ausência de retalhistas independentes ou histórico de preços externo verificado na evidência para validar a solidez do desconto.",
       "url": "https://www.amazon.es/dp/B0CRRMZ2LJ"
+    },
+    {
+      "ts": 1798566862,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292380",
+      "produto": "CAVIXO | Arnês de segurança ajustável para cães no automóvel com amortecimento elástico (…",
+      "promo": 4.06,
+      "market": 9.44,
+      "disc": 57,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do desconto indicado face à média recente da Amazon, não existem preços de retalhistas independentes suficientes na evidência para garantir uma auditori…",
+      "url": "https://www.amazon.es/dp/B0H8JW7VKJ"
     }
   ],
   "stage1_usage": {
@@ -25471,7 +25530,9 @@
       1798566657.3426723,
       1798566668.4208393,
       1798566680.5260093,
-      1798566733.7344418
+      1798566733.7344418,
+      1798566862.8788393,
+      1798566881.2679403
     ],
     "gemini-3.1-flash-lite": [
       1798541469.1930602,
@@ -25579,9 +25640,9 @@
         "super_published": 68
       },
       "2026-12-29": {
-        "seen": 229,
-        "evaluated": 207,
-        "published": 79,
+        "seen": 231,
+        "evaluated": 209,
+        "published": 80,
         "super_published": 38
       }
     },
@@ -26176,14 +26237,14 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 146,
-      "e2_audited": 146,
-      "e2_approved": 94,
+      "e1_candidates": 147,
+      "e2_audited": 147,
+      "e2_approved": 95,
       "e2_rejected": 52,
-      "e2_batches": 89,
-      "e2_batches_vision": 41,
+      "e2_batches": 90,
+      "e2_batches_vision": 42,
       "rej_low_disc": 95,
-      "rej_no_sources": 73,
+      "rej_no_sources": 74,
       "rej_low_qual": 4,
       "rej_dup": 92,
       "rej_local": 23,
@@ -26222,7 +26283,7 @@
           "5xx": 16
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "to": 53
+          "to": 54
         },
         "mistral:mistral-small-latest": {
           "err": 2
