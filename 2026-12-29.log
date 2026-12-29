@@ -5504,3 +5504,42 @@
 20:40:59 | INFO | [Descontos AINANAS] Sem novas publicações.
 20:41:00 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 20:41:00 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 20:45:57 WET (#52610209449) =====
+20:45:57 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:45:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292442 (ASIN=B06XRWDFVW, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:46:21 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+20:46:21 | INFO | Pesquisa web [tinysearch] 'Deconovo Toalha de mesa retangular impermeável e resistente a manchas preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [585 hoje, 13012 mês]
+20:46:21 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+20:46:21 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+20:46:44 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+20:46:44 | INFO | Pesquisa web [ddgs] 'Deconovo Toalha de mesa retangular impermeável e resistente a manchas preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [66 hoje, 1932 mês]
+20:46:52 | INFO | Pesquisa web [ddgs] 'Deconovo Toalha de mesa retangular preço' -> 4 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [67 hoje, 1933 mês]
+20:46:56 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Deconovo Toalha de mesa retangular impermeável, 220 x 130 cm — O desconto real face ao mercado é de aproximadamente 13%, não atingindo o limiar de 20% necessário para ser considerada uma oferta imperdível. [Bloqueado Python: mediana real 16.81 EUR -> -13%]
+20:46:56 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292443 (ASIN=B0DP1SJ555, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:47:01 | INFO | Pesquisa web [tinysearch] 'Oral-B iO 2 Escova de dentes elétrica rotativa rosa suave preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [586 hoje, 13013 mês]
+20:47:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (45.69 EUR vs mediana 59.9 EUR, -24%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:47:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292444 (ASIN=B0G4WGHLPZ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:47:12 | INFO | Pesquisa web [tinysearch] 'Levi s Red Tab Vintage Tee T-shirt para homem preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [587 hoje, 13014 mês]
+20:47:19 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (10.16 EUR vs mediana 22.74 EUR, -55%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:47:19 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:47:19 | INFO | [PortugalGeek] Sem novas publicações.
+20:47:20 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:47:20 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:47:20 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:47:20 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91277
+20:47:21 | INFO | Pesquisa reviews [tinysearch] 'Oral-B iO 2 Escova de dentes elétrica rotativa review pros cons problemas' -> 10 resultado(s) [588 hoje, 13015 mês]
+20:47:22 | INFO | Pesquisa reviews [tinysearch] 'Levi's Red Tab Vintage Tee review pros cons problemas' -> 10 resultado(s) [589 hoje, 13016 mês]
+20:47:22 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:47:22 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:47:22 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:47:22 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:47:22 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+20:47:23 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+20:48:08 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+20:48:08 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+20:49:24 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+20:49:24 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+20:49:26 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Oral‑B iO 2, escova de dentes elétrica rotativa rosa suave, 1 unidade — A mediana dos preços de retalhistas independentes é 59,90 €, resultando numa poupança de 14,21 € (≈24 %). Não há prova de preço histórico mínimo, pelo que o desconto não atinge 35 % nem tem base histórica comprovada.
+20:49:30 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://lpoint.pt/lojaonline/46008-tshirt-levis-red-tab-vintage -> https://www.lpoint.pt/lojaonline/46008-tshirt-levis-red-tab-vintage
+20:49:32 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (48/95 hoje)): Levi's Red Tab Vintage Tee, T‑shirt masculina, 1 unidade (-42% / 7.34 EUR)
