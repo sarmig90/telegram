@@ -2998,3 +2998,39 @@
 12:56:33 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
 12:56:33 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 12:57:36 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (9/190 hoje)): Oral-B Pro-Expert Blanqueamento Saudável, 75 ml (-35% / 1.17 EUR)
+
+===== RUN 2026-12-29 13:01:13 WET (#52526036977) =====
+13:01:13 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:01:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292289 (ASIN=B014X7C7EC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:01:18 | INFO | Pesquisa web [tinysearch] 'Kidrobot Gremlins Gizmo Peluche de 20 cm preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [294 hoje, 12721 mês]
+13:01:21 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.89 EUR vs mediana 10.31 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:01:22 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292290 (ASIN=B09YRMHFBT, modelo=gemini-3.5-flash-lite)...
+13:01:31 | INFO | Pesquisa web [tinysearch] 'Bedsure Edredão nórdico reversível para todo o ano 300 g/m2 preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [295 hoje, 12722 mês]
+13:01:31 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+13:01:32 | INFO | Pesquisa web [exa] 'Bedsure Edredão nórdico reversível para todo o ano 300 g/m2 preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [36/45 hoje, 935 mês]
+13:01:40 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Bedsure Edredão nórdico reversível 135 x 200 cm, 300 g/m² — O preço promocional de 31,86 € apresenta apenas um desconto marginal de 5% face ao retalhista independente encontrado (33,53 €), ficando longe dos critérios para considerar a oferta imperdível. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+13:01:41 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292291 (ASIN=B0HCP24FSS, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:01:49 | INFO | TinyFetch: 2/3 URL(s) lidos -> 1 preço(s) extraído(s) [178/900 hoje, 6130 mês]
+13:01:49 | INFO | Pesquisa web [tinysearch] 'AEAC 1 85 Relógio inteligente com 110 modos desportivos notificações preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [296 hoje, 12723 mês]
+13:01:49 | INFO | Pesquisa web [exa] 'AEAC 1 85 Relógio inteligente com 110 modos desportivos notificações preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [37/45 hoje, 936 mês]
+13:01:57 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (21.3 EUR vs mediana 51.13 EUR, -58%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:01:57 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:01:57 | INFO | [PortugalGeek] Sem novas publicações.
+13:01:58 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:01:58 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:01:58 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:01:58 | INFO | [Chollometro] Sem novas publicações.
+13:01:59 | INFO | Pesquisa reviews [tinysearch] 'Kidrobot Gremlins Gizmo Peluche de 20 cm review pros cons problemas' -> 10 resultado(s) [297 hoje, 12724 mês]
+13:02:01 | INFO | Pesquisa reviews [tinysearch] 'AEAC Relógio Inteligente 1,85 110 Modos Desportivos review pros cons problemas' -> 6 resultado(s) [298 hoje, 12725 mês]
+13:02:01 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:02:01 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:02:01 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:02:01 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:02:01 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+13:02:01 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+13:02:46 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+13:02:46 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+13:04:02 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+13:04:02 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+13:04:04 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Kidrobot Gremlins Gizmo, peluche de 20 cm, 1 unidade — Preço habitual médio 21,16 €; promoção de 6,89 € representa 68 % de desconto, com três retalhistas independentes confirmados. [Bloqueado Python (2.ª auditoria): teto média 90d 10.31 EUR (lojas 19.99 EUR) -> -33%]
+13:04:04 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): AEAC Relógio Inteligente 1,85", 110 modos, 1 unidade — Preço habitual médio 50,71 €; promoção de 21,30 € representa 58 % de desconto, mas a marca genérica e a qualidade limitada reduzem o valor da compra. [Bloqueado Python: relação qualidade/preço baixa — AEAC é marca genérica; o smartwatch tem funcionalidades limitadas e qualidade questionável, tornando o preço de 21,30 € pouco atrativo.]
