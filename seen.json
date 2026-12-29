@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291372",
     "bilbiamtengarsada/291373",
     "bilbiamtengarsada/291374",
     "bilbiamtengarsada/291375",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185546",
     "chollometro/91281",
     "descontosAinanas/185547",
-    "chollometro/91282"
+    "chollometro/91282",
+    "descontosAinanas/185548"
   ],
   "alerted_items": {
     "asin:B08LNY3FKR": {
@@ -4150,6 +4150,10 @@
     "asin:B0H6D6YDX2": {
       "ts": 1798583161,
       "price": 12.29
+    },
+    "asin:B0B321X5PP": {
+      "ts": 1798584371,
+      "price": 59.77
     }
   },
   "evaluated_fingerprints": [
@@ -11794,6 +11798,20 @@
       "ts": 1798583161.926638,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185547"
+    },
+    {
+      "tokens": [
+        "sapatilhas",
+        "clarks",
+        "nalle",
+        "lace"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 59.77,
+      "ts": 1798584371.4060485,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185548"
     }
   ],
   "pending_verify": {},
@@ -11959,7 +11977,8 @@
       1798580541.9706802,
       1798580812.8364892,
       1798581144.2775288,
-      1798581724.6482506
+      1798581724.6482506,
+      1798584418.633844
     ]
   },
   "exhausted_models": {
@@ -14572,7 +14591,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 628
+      "2026-12-29": 630
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14614,7 +14633,7 @@
       "2026-12-26": 74,
       "2026-12-27": 117,
       "2026-12-28": 87,
-      "2026-12-29": 71
+      "2026-12-29": 72
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -14633,7 +14652,7 @@
       "2026-12-26": 268,
       "2026-12-27": 365,
       "2026-12-28": 490,
-      "2026-12-29": 447
+      "2026-12-29": 450
     },
     "vinted": {
       "2026-12-13": 6,
@@ -25669,24 +25688,18 @@
         "p": 12.29,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0B321X5PP": [
+      {
+        "ts": 1798584371,
+        "p": 59.77,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798577814,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292452",
-      "produto": "Lexibook iParty BTS500ZLXB, conjunto de 2 colunas estéreo Bluetooth com microfone",
-      "promo": 84.17,
-      "market": 80.36,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o preço atual seja inferior ao praticado pela PcComponentes, existem retalhistas no mercado espanhol com preços significativamente mais baixos (desde 49…",
-      "url": "https://www.amazon.es/dp/B0GJDSNRTY"
-    },
     {
       "ts": 1798578120,
       "channel": "Dezcontos.pt",
@@ -25868,6 +25881,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O produto é de uma marca sem presença comercial em retalhistas independentes em Portugal, impossibilitando a validação de um preço de mercado real. Os jogos en…",
       "url": "https://www.amazon.es/dp/B0H6D6YDX2"
+    },
+    {
+      "ts": 1798584467,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185548",
+      "produto": "Clarks Nalle Lace, sapatilhas de pele (1 par)",
+      "promo": 59.77,
+      "market": 62.97,
+      "disc": 5,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real face à mediana de mercado (66,36€) é de apenas 10%, ficando muito aquém dos 35% necessários para a classificação de imperdível.",
+      "url": "https://www.amazon.es/dp/B0B321X5PP"
     }
   ],
   "stage1_usage": {
@@ -26225,14 +26251,15 @@
       1798581390.2039654,
       1798581676.8080266,
       1798582259.969946,
-      1798583161.9265935
+      1798583161.9265935,
+      1798584371.4060106
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798581348,
+      "ts": 1798584361,
       "reason": "erro 432"
     }
   },
@@ -26406,8 +26433,8 @@
         "super_published": 14
       },
       "2026-12-29": {
-        "seen": 178,
-        "evaluated": 80,
+        "seen": 179,
+        "evaluated": 81,
         "published": 19,
         "super_published": 11
       }
@@ -26918,13 +26945,13 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 202,
-      "e2_audited": 202,
+      "e1_candidates": 203,
+      "e2_audited": 203,
       "e2_approved": 127,
-      "e2_rejected": 74,
-      "e2_batches": 126,
-      "e2_batches_vision": 61,
-      "rej_low_disc": 134,
+      "e2_rejected": 75,
+      "e2_batches": 127,
+      "e2_batches_vision": 62,
+      "rej_low_disc": 135,
       "rej_no_sources": 103,
       "rej_low_qual": 6,
       "rej_dup": 123,
@@ -26965,7 +26992,7 @@
           "5xx": 16
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "to": 88
+          "to": 89
         },
         "mistral:mistral-small-latest": {
           "err": 2
