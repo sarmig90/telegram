@@ -5845,3 +5845,34 @@
 21:52:24 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
 21:52:24 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 21:53:08 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Moritz & Moritz, Pack de 4 tábuas de corte flexíveis — Ausência de retalhistas independentes com preços consistentes para validar o desconto; a evidência da Cadena88 é inconclusiva e contraditória.
+
+===== RUN 2026-12-29 21:55:37 WET (#52622137588) =====
+21:55:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:55:37 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:55:38 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:55:38 | INFO | [PortugalGeek] Sem novas publicações.
+21:55:38 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:55:39 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185534 (ASIN=B0D8VGVGHQ, modelo=gemini-3.1-flash-lite)...
+21:55:42 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://pt.shein.com/2pcs-Men-s-Thermal-Underwear-Set-Autumn-Winter-Long-Johns-Shirt-Pants-Adult-Crew-Neck-Thermal-Clothing-Set-p-184333269.html -> https://pt.shein.com/risk/challenge?captcha_type=903&redirection=https%3A%2F%2Fpt.shein.com%2F2pcs-Men-s-Thermal-Underwear-Set-Autumn-Winter-Long-Johns-Shirt-Pants-Adult-Crew-Neck-Thermal-Clothing-Set-p-184333269.html&risk-id=E4985849320113199489
+21:55:48 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [440/900 hoje, 6392 mês]
+21:55:48 | INFO | Pesquisa web [tinysearch] 'Conjunto de roupa interior térmica para homem preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [621 hoje, 13048 mês]
+21:55:48 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:55:48 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:55:59 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [443/900 hoje, 6395 mês]
+21:55:59 | INFO | Pesquisa web [ddgs] 'Conjunto de roupa interior térmica para homem preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 5/2 lojas indep. relevantes) [70 hoje, 1936 mês]
+21:56:01 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Conjunto de roupa interior térmica para homem (marca genérica/não identificada) — O produto é de marca genérica sem presença comercial consolidada, tornando a comparação de mercado pouco fiável. Embora o desconto pareça elevado face a algumas referências, a falta de uma marca reconhecida impede a classificação como imperdível.
+21:56:02 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185535 (ASIN=B0D4MMGF6L, modelo=gemini-3.1-flash-lite)...
+21:56:19 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [444/900 hoje, 6396 mês]
+21:56:19 | INFO | Pesquisa web [tinysearch] 'T-shirt Name It Mini para criança preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [622 hoje, 13049 mês]
+21:56:22 | INFO | Pesquisa web [ddgs] 'T-shirt Name It Mini para criança preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [71 hoje, 1937 mês]
+21:56:30 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (6.1 EUR vs mediana 10.54 EUR, -42%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:56:30 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:56:30 | INFO | [Chollometro] Sem novas publicações.
+21:56:31 | INFO | Pesquisa reviews [tinysearch] 'T-shirt Name It Mini (unidade review pros cons problemas' -> 10 resultado(s) [623 hoje, 13050 mês]
+21:56:31 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:56:31 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:56:31 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:56:31 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:56:31 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+21:56:32 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+21:57:10 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): T-shirt Name It Mini (unidade) — Oferta a 6,10€ na Amazon.es sem fontes externas válidas para o mesmo modelo nem histórico de preço; desconto de 45% apoia-se em PVPR riscado (11,17€) não verificável, pelo que não se pode confirmar poupança real.
