@@ -939,7 +939,8 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
         self.assertIn("gemini-3.5-flash-lite", cfg["stage1_models"])
         self.assertIn("gemini-3.8-flash", cfg["verifier_models"])
         self.assertEqual(cfg["gemini_timeout_seconds"], 50)
-        self.assertEqual(cfg["external_vision_models"], [])
+        self.assertEqual(cfg["requesty_timeout_seconds"], 50)
+        self.assertEqual(cfg["external_vision_models"], ["requesty:google/gemma-4-31b-it"])
 
         client = core.MultiProviderAIClient(
             config=cfg,
@@ -949,11 +950,15 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
                 "sambanova": "smb_k",
                 "nvidia": "nv_k",
                 "openrouter": "or_k",
+                "requesty": "req_k",
             },
         )
         vis_pool = client.build_verifier_pool(require_vision=True)
         self.assertIn("gemini-3.8-flash", vis_pool)
+        self.assertIn("requesty:google/gemma-4-31b-it", vis_pool)
         self.assertIn("gemini-3.1-flash-lite", vis_pool)
+        self.assertLess(vis_pool.index("gemini-3.6-flash"), vis_pool.index("requesty:google/gemma-4-31b-it"))
+        self.assertLess(vis_pool.index("requesty:google/gemma-4-31b-it"), vis_pool.index("gemini-3.1-flash-lite"))
         self.assertLess(vis_pool.index("gemini-3.1-flash-lite"), vis_pool.index("openrouter:openrouter/free"))
         self.assertNotIn("sambanova:gemma-4-31B-it", vis_pool)
         self.assertNotIn("nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", vis_pool)
@@ -2257,6 +2262,113 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
         self.assertFalse(out_rej["approved"])
         self.assertLessEqual(out_rej["score"], 5)
         self.assertEqual(out_rej["stage2_status"], "rejected")
+
+    def test_requesty_vision_stage1_fallback_stage2_pool_independent_confirm_and_429(self):
+        import json
+        from unittest import mock
+        import requests as _req
+        import ai_auditor_core as core
+
+        # 1. Parsing e capacidade de visão Requesty
+        self.assertEqual(core.parse_model_spec("requesty:google/gemma-4-31b-it"), ("requesty", "google/gemma-4-31b-it"))
+        self.assertTrue(core.is_vision_capable_model("requesty:google/gemma-4-31b-it"))
+
+        # 2. Sem REQUESTY_API_KEY, o modelo fica fora do pool sem erro
+        cfg = core.load_shared_ai_config("filters.json")
+        with mock.patch.dict(os.environ, {"REQUESTY_API_KEY": ""}, clear=False):
+            c_nokey = core.MultiProviderAIClient(config=cfg, api_keys={"gemini": "gk", "openrouter": "ok"})
+            self.assertNotIn("requesty:google/gemma-4-31b-it", c_nokey.build_verifier_pool(require_vision=True))
+
+        # 3. Chamada Requesty na Fase 2 via MultiProviderAIClient usa router.requesty.ai e regista quota
+        recorded = []
+
+        class _QuotaStub:
+            def record_ai(self, provider, model, ok=True, is_429=False, **kw):
+                recorded.append((provider, model, ok, is_429))
+
+        class _FakeResp:
+            def __init__(self, code, payload=None):
+                self.status_code = code
+                self.ok = 200 <= code < 300
+                self.headers = {}
+                self._payload = payload or {}
+
+            def raise_for_status(self):
+                if self.status_code >= 400:
+                    raise _req.HTTPError(f"HTTP {self.status_code}")
+
+            def json(self):
+                return self._payload
+
+        c_req = core.MultiProviderAIClient(
+            config=cfg,
+            api_keys={"requesty": "req_secret_123456"},
+            quota_tracker=_QuotaStub(),
+        )
+        ok_body = {
+            "choices": [{"message": {"content": json.dumps(_valid_audit(approved=True, score=8))}}],
+            "usage": {"total_tokens": 1234},
+        }
+        with mock.patch.object(core.requests, "post", return_value=_FakeResp(200, ok_body)) as m_post:
+            parsed, lbl, n_sent = c_req.invoke_json_pool(
+                ["requesty:google/gemma-4-31b-it"],
+                "sys",
+                "usr",
+                photos_bytes=[b"img1", b"img2"],
+            )
+        self.assertEqual(lbl, "requesty:google/gemma-4-31b-it")
+        self.assertEqual(n_sent, 2)
+        self.assertTrue(parsed["approved"])
+        self.assertEqual(m_post.call_args[0][0], "https://router.requesty.ai/v1/chat/completions")
+        self.assertIn(("requesty", "google/gemma-4-31b-it", True, False), recorded)
+
+        # 4. Fase 1 (3.1-flash-lite) + Fase 2 (requesty:google/gemma-4-31b-it) -> confirmação independente (sem teto 7)
+        pipe_indep = core.TwoStageAuditPipeline(max_stage2_per_run=4, stage2_enabled=True, min_stage1_score=7)
+        res_indep = pipe_indep.run(
+            stage1_fn=lambda: {"approved": True, "score": 8, "stage1_model": "gemini-3.1-flash-lite"},
+            stage2_fn=lambda s1: {"approved": True, "score": 8, "stage2_model": "requesty:google/gemma-4-31b-it"},
+        )
+        self.assertEqual(res_indep["stage2_status"], "confirmed")
+        self.assertEqual(res_indep["score"], 8)
+
+        # 5. Auto-validação Requesty (Fase 1 e Fase 2 iguais) -> teto 7 (confirmed_lite)
+        pipe_self = core.TwoStageAuditPipeline(max_stage2_per_run=4, stage2_enabled=True, min_stage1_score=7)
+        res_self = pipe_self.run(
+            stage1_fn=lambda: {"approved": True, "score": 9, "stage1_model": "requesty:google/gemma-4-31b-it"},
+            stage2_fn=lambda s1: {"approved": True, "score": 9, "stage2_model": "requesty:google/gemma-4-31b-it"},
+        )
+        self.assertEqual(res_self["stage2_status"], "confirmed_lite")
+        self.assertEqual(res_self["score"], 7)
+
+        # 6. Fase 1 usa Requesty antes do OpenRouter quando Gemini falha + mascara segredo nos logs
+        watch = {"id": "gant", "name": "Gant — Geral (Homem · L)", "market_ref_price": 55.0}
+        item = {
+            "vinted_id": "99303",
+            "title": "Sweatshirt Gant algodão L",
+            "brand": "Gant",
+            "size": "L",
+            "condition": "Muito bom",
+            "price": 14.0,
+            "description": "",
+            "url": "https://www.vinted.pt/items/99303",
+            "photo_urls": ["https://images1.vinted.net/t/a.jpg"] * 5,
+            "total_photos_found": 5,
+        }
+        s1_req_json = json.dumps(_valid_audit(approved=True, score=8, chest_cm=55.0, length_cm=72.0))
+        pipe_s1 = vd.TwoStageAuditPipeline(max_stage2_per_run=0, stage2_enabled=False, min_stage1_score=7)
+        with mock.patch.object(vd, "REQUESTY_API_KEY", "req_super_secret_key"),              mock.patch.object(vd, "_REQUESTY_EXHAUSTED", False),              mock.patch.object(vd, "GROQ_API_KEY", ""),              mock.patch.object(vd, "OPENROUTER_API_KEY", "or_test"),              mock.patch.object(vd, "call_gemini", side_effect=RuntimeError("HTTP 503")),              mock.patch.object(vd, "call_requesty_vision", return_value=(s1_req_json, True, 5)) as m_req,              mock.patch.object(vd, "call_openrouter_vision") as m_or:
+            self.assertNotIn("req_super_secret_key", vd.sanitize_log_text("erro com req_super_secret_key"))
+            out_s1 = vd.audit_deal_with_ai(watch, item, [b"jpg"] * 5, pipeline=pipe_s1)
+            self.assertTrue(out_s1["approved"])
+            self.assertEqual(out_s1["source"], "requesty")
+            m_req.assert_called_once()
+            m_or.assert_not_called()
+
+        # 7. HTTP 429 em call_requesty_vision marca _REQUESTY_EXHAUSTED=True
+        with mock.patch.object(vd, "REQUESTY_API_KEY", "req_key_429"),              mock.patch.object(vd, "_REQUESTY_EXHAUSTED", False),              mock.patch.object(vd.requests, "post", return_value=_FakeResp(429)):
+            with self.assertRaises(_req.HTTPError):
+                vd.call_requesty_vision("prompt", [b"jpg"])
+            self.assertTrue(vd._REQUESTY_EXHAUSTED)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

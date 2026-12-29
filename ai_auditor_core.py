@@ -130,6 +130,7 @@ def load_shared_ai_config(filters_path: str | Path = "filters.json") -> dict[str
         "sambanova_timeout_seconds": int(raw.get("sambanova_timeout_seconds") or 45),
         "nvidia_timeout_seconds": int(raw.get("nvidia_timeout_seconds") or 45),
         "openrouter_timeout_seconds": int(raw.get("openrouter_timeout_seconds") or 95),
+        "requesty_timeout_seconds": int(raw.get("requesty_timeout_seconds") or 50),
         "verifier_daily_cap": int(raw.get("verifier_daily_cap") or 16),
         "rate_limit_cooldown_min_minutes": int(raw.get("rate_limit_cooldown_min_minutes") or 20),
         "raw": raw,
@@ -142,7 +143,7 @@ def parse_model_spec(spec: str) -> tuple[str, str]:
     if ":" in s:
         prov, rest = s.split(":", 1)
         prov_l = prov.strip().lower()
-        if prov_l in ("gemini", "groq", "openrouter", "sambanova", "nvidia"):
+        if prov_l in ("gemini", "groq", "openrouter", "sambanova", "nvidia", "requesty"):
             return prov_l, rest.strip()
     return "gemini", s
 
@@ -251,7 +252,7 @@ def _parse_int_header(headers: Any, key: str) -> int | None:
 
 
 class MultiProviderAIClient:
-    """Cliente multi-fornecedor (Gemini, SambaNova, NVIDIA NIM, Groq, OpenRouter) para texto e visão."""
+    """Cliente multi-fornecedor (Gemini, Requesty, SambaNova, NVIDIA NIM, Groq, OpenRouter) para texto e visão."""
 
     def __init__(
         self,
@@ -268,6 +269,7 @@ class MultiProviderAIClient:
             "openrouter": (keys.get("openrouter") or os.getenv("OPENROUTER_API_KEY") or "").strip(),
             "sambanova": (keys.get("sambanova") or os.getenv("SAMBANOVA_API_KEY") or "").strip(),
             "nvidia": (keys.get("nvidia") or os.getenv("NVIDIA_API_KEY") or "").strip(),
+            "requesty": (keys.get("requesty") or os.getenv("REQUESTY_API_KEY") or "").strip(),
         }
         self.quota = quota_tracker
         self.demote_after_5xx = max(1, int(demote_after_5xx))
@@ -328,7 +330,7 @@ class MultiProviderAIClient:
             if prov == "gemini" and model.lower() in GEMINI_BLOCKED_MODELS:
                 continue
             if require_vision:
-                if prov not in ("gemini", "groq", "openrouter") and not ext_vis_enabled:
+                if prov not in ("gemini", "groq", "openrouter", "requesty") and not ext_vis_enabled:
                     continue
                 if not is_vision_capable_model(s, external_vision_models=ext_vis):
                     continue
@@ -457,6 +459,7 @@ class MultiProviderAIClient:
             "openrouter": ("https://openrouter.ai/api/v1/chat/completions", int(self.config.get("openrouter_timeout_seconds") or 95)),
             "sambanova": ("https://api.sambanova.ai/v1/chat/completions", int(self.config.get("sambanova_timeout_seconds") or 45)),
             "nvidia": ("https://integrate.api.nvidia.com/v1/chat/completions", int(self.config.get("nvidia_timeout_seconds") or 45)),
+            "requesty": ("https://router.requesty.ai/v1/chat/completions", int(self.config.get("requesty_timeout_seconds") or 50)),
         }
         url, timeout = endpoints[provider]
         selected = _pick_head_tail(photos_bytes, max_photos) if photos_bytes else []

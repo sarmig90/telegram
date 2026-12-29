@@ -86,8 +86,10 @@ GROQ_API_KEY = (os.getenv("GROQ_API_KEY") or "").strip()
 OPENROUTER_API_KEY = (os.getenv("OPENROUTER_API_KEY") or "").strip()
 SAMBANOVA_API_KEY = (os.getenv("SAMBANOVA_API_KEY") or "").strip()
 NVIDIA_API_KEY = (os.getenv("NVIDIA_API_KEY") or "").strip()
+REQUESTY_API_KEY = (os.getenv("REQUESTY_API_KEY") or "").strip()
 AI_GEMINI_MODEL = (os.getenv("AI_GEMINI_MODEL") or "").strip()
 AI_GROQ_MODEL = (os.getenv("AI_GROQ_MODEL") or "").strip()
+AI_REQUESTY_MODEL = (os.getenv("AI_REQUESTY_MODEL") or "google/gemma-4-31b-it").strip()
 
 WATCHES_FILE = Path(os.getenv("WATCHES_FILE") or "vinted_watches.json")
 SEEN_FILE = Path(os.getenv("SEEN_FILE") or "vinted_deals_seen.json")
@@ -405,6 +407,7 @@ _DEGRADED_GEMINI_MODELS: set[str] = set()
 _GROQ_MODELS_CACHE: list[str] | None = None
 _GROQ_VISION_WARNED = False
 _GROQ_VISION_UNAVAILABLE = False
+_REQUESTY_EXHAUSTED = False
 
 _SENSITIVE_QUERY_RE = re.compile(
     r"([?&](?:key|apikey|api_key|x-api-key|token|access_token)=)[^&\s\x27\x22\)\]]+",
@@ -421,6 +424,7 @@ def _active_secret_values() -> list[str]:
         OPENROUTER_API_KEY,
         SAMBANOVA_API_KEY,
         NVIDIA_API_KEY,
+        REQUESTY_API_KEY,
         ZENROWS_API_KEY,
         SCRAPINGANT_API_KEY,
         SCRAPEDO_API_KEY,
@@ -4089,6 +4093,81 @@ def call_groq_vision(user_prompt: str, photos_bytes: list[bytes], system_prompt:
     return data["choices"][0]["message"]["content"], True, len(selected_photos)
 
 
+def call_requesty_vision(user_prompt: str, photos_bytes: list[bytes], system_prompt: str | None = None) -> tuple[str, bool, int]:
+    if not photos_bytes:
+        raise RuntimeError("Sem fotografia para auditoria visual na Requesty.")
+
+    global _REQUESTY_EXHAUSTED, _LAST_AI_MODEL_USED
+    if _REQUESTY_EXHAUSTED:
+        raise RuntimeError("Requesty esgotada/indisponível nesta execução.")
+
+    model = AI_REQUESTY_MODEL or "google/gemma-4-31b-it"
+    timeout = int(SHARED_AI_CONFIG.get("requesty_timeout_seconds") or 50)
+    selected_photos = _pick_head_tail_bytes(photos_bytes, min(MAX_AUDIT_PHOTOS, 5))
+    attempts = [selected_photos]
+    if len(selected_photos) > 1:
+        attempts.append(selected_photos[:1])
+
+    last_resp = None
+    for batch in attempts:
+        prompt_text = user_prompt
+        if len(batch) != len(photos_bytes):
+            prompt_text = re.sub(
+                r"Fotos enviadas: \d+.*",
+                f"Fotos enviadas: {len(batch)}",
+                user_prompt,
+            )
+        user_content: list[dict[str, Any]] = [{"type": "text", "text": prompt_text}]
+        for pb in batch:
+            b64 = base64.b64encode(pb).decode("ascii")
+            user_content.append(
+                {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}
+            )
+
+        r = requests.post(
+            "https://router.requesty.ai/v1/chat/completions",
+            headers={"Authorization": f"Bearer {REQUESTY_API_KEY}", "Content-Type": "application/json"},
+            json={
+                "model": model,
+                "temperature": AI_TEMPERATURE,
+                "messages": [
+                    {"role": "system", "content": system_prompt or AUDITOR_SYSTEM_PROMPT},
+                    {"role": "user", "content": user_content},
+                ],
+            },
+            timeout=timeout,
+        )
+        last_resp = r
+        if r.status_code == 400 and len(batch) > 1:
+            log.warning("Requesty recusou %d fotos (HTTP 400); a tentar fallback com 1 foto.", len(batch))
+            continue
+        if r.status_code == 429:
+            _REQUESTY_EXHAUSTED = True
+            if QUOTA:
+                QUOTA.record_ai("requesty", model, ok=False, is_429=True)
+            r.raise_for_status()
+        if r.status_code in (401, 402, 403, 404):
+            _REQUESTY_EXHAUSTED = True
+            if QUOTA:
+                QUOTA.record_ai("requesty", model, ok=False, is_429=False)
+            r.raise_for_status()
+        if not r.ok:
+            if QUOTA:
+                QUOTA.record_ai("requesty", model, ok=False)
+            r.raise_for_status()
+
+        data = r.json()
+        tokens = int((data.get("usage") or {}).get("total_tokens") or 0)
+        if QUOTA:
+            QUOTA.record_ai("requesty", model, ok=True, tokens=tokens)
+        _LAST_AI_MODEL_USED = f"requesty:{model}"
+        return data["choices"][0]["message"]["content"], True, len(batch)
+
+    assert last_resp is not None
+    last_resp.raise_for_status()
+    raise RuntimeError("Requesty falhou sem resposta válida.")
+
+
 def call_openrouter_vision(user_prompt: str, photos_bytes: list[bytes], system_prompt: str | None = None) -> tuple[str, bool, int]:
     if not photos_bytes:
         raise RuntimeError("Sem fotografia para auditoria visual no OpenRouter.")
@@ -5031,6 +5110,7 @@ def _get_shared_ai_client() -> MultiProviderAIClient:
                 "openrouter": OPENROUTER_API_KEY,
                 "sambanova": SAMBANOVA_API_KEY,
                 "nvidia": NVIDIA_API_KEY,
+                "requesty": REQUESTY_API_KEY,
             },
             quota_tracker=QUOTA,
             demote_after_5xx=GEMINI_DEMOTE_AFTER_5XX,
@@ -5230,6 +5310,32 @@ def audit_deal_with_ai(
                     return out
             except Exception as exc:
                 log.warning("IA 'groq' (visão) falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
+
+        if REQUESTY_API_KEY and not _REQUESTY_EXHAUSTED:
+            try:
+                raw, used_vis, n_sent = call_requesty_vision(user_prompt, photos_bytes, system_prompt=stage1_sys_prompt)
+                parsed = extract_json_payload(raw)
+                if isinstance(parsed, dict) and "approved" in parsed:
+                    out = _format_audit(
+                        parsed,
+                        "requesty",
+                        used_vis,
+                        photos_analyzed=n_sent,
+                        door_price=door_price,
+                        brand=brand,
+                        title=title,
+                        default_item_type=default_item_type,
+                        photo_count=len(photos_bytes),
+                        photos_total=photos_total,
+                        description=description,
+                        size=size,
+                        native_width_cm=item.get("measurement_width_cm"),
+                        native_length_cm=item.get("measurement_length_cm"),
+                    )
+                    out["stage1_model"] = _LAST_AI_MODEL_USED or "requesty"
+                    return out
+            except Exception as exc:
+                log.warning("IA 'requesty' (visão) falhou em #%s: %s", item["vinted_id"], sanitize_log_text(exc))
 
         if OPENROUTER_API_KEY:
             try:
