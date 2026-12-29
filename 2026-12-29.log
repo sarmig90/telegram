@@ -3034,3 +3034,25 @@
 13:04:02 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 13:04:04 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Kidrobot Gremlins Gizmo, peluche de 20 cm, 1 unidade — Preço habitual médio 21,16 €; promoção de 6,89 € representa 68 % de desconto, com três retalhistas independentes confirmados. [Bloqueado Python (2.ª auditoria): teto média 90d 10.31 EUR (lojas 19.99 EUR) -> -33%]
 13:04:04 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): AEAC Relógio Inteligente 1,85", 110 modos, 1 unidade — Preço habitual médio 50,71 €; promoção de 21,30 € representa 58 % de desconto, mas a marca genérica e a qualidade limitada reduzem o valor da compra. [Bloqueado Python: relação qualidade/preço baixa — AEAC é marca genérica; o smartwatch tem funcionalidades limitadas e qualidade questionável, tornando o preço de 21,30 € pouco atrativo.]
+
+===== RUN 2026-12-29 13:05:38 WET (#52526808888) =====
+13:05:38 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:05:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292292 (ASIN=B09GG7VD4N, modelo=gemini-3.5-flash-lite)...
+13:05:40 | INFO | Pesquisa web [tinysearch] 'Di4 Steamclean Multi 10 Max Máquina de limpeza a vapor preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [299 hoje, 12726 mês]
+13:05:42 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (28.55 EUR vs mediana 71.14 EUR, -60%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:05:43 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:05:43 | INFO | [PortugalGeek] Sem novas publicações.
+13:05:43 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:05:43 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:05:43 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:05:43 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91262
+13:05:46 | INFO | Pesquisa reviews [tinysearch] 'Di4 Steamclean Multi 10 Max | Máquina de review pros cons problemas' -> 9 resultado(s) [300 hoje, 12727 mês]
+13:05:46 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:05:46 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:05:46 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:05:46 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:05:46 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+13:05:47 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+13:06:32 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+13:06:32 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+13:07:22 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (10/190 hoje)): Di4 Steamclean Multi 10 Max, Máquina de limpeza a vapor 10 em 1, 1 unidade (-56% / 36.44 EUR)
