@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184704",
     "descontosAinanas/184705",
     "descontosAinanas/184706",
     "descontosAinanas/184707",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/292368",
     "descontosAinanas/185485",
     "bilbiamtengarsada/292369",
-    "chollometro/91269"
+    "chollometro/91269",
+    "descontosAinanas/185486"
   ],
   "alerted_items": {
     "asin:B0F4W9G8KX": {
@@ -4085,6 +4085,9 @@
     "asin:B0H425MZ87": {
       "ts": 1798564964,
       "price": 40.61
+    },
+    "url:s.ort.pt/list/w/aPYZlR5hOGaFS1EpzXgJkQ": {
+      "ts": 1798565144
     }
   },
   "evaluated_fingerprints": [
@@ -11338,6 +11341,19 @@
       "ts": 1798564964.7896838,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292369"
+    },
+    {
+      "tokens": [
+        "terca-feira",
+        "29",
+        "dezembro"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": null,
+      "ts": 1798565144.5380585,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185486"
     }
   ],
   "pending_verify": {},
@@ -13999,7 +14015,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 430
+      "2026-12-29": 431
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14077,13 +14093,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DY84G45Z": [
-      {
-        "ts": 1798160181,
-        "p": 7.6,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B01HFF6BI2": [
       {
         "ts": 1798160194,
@@ -25134,19 +25143,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1798562830,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292347",
-      "produto": "Enventor | Pistola de pintura elétrica de 700 W com 5 bicos e 3 padrões",
-      "promo": 30.52,
-      "market": 39.63,
-      "disc": 23,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 30,52 EUR fica abaixo da média recente de 39,63 EUR, mas o desconto real de 23% não atinge os limiares obrigatórios de 35% de desconto p…",
-      "url": "https://www.amazon.es/dp/B0H6JVVJ26"
-    },
-    {
       "ts": 1798563093,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292348",
@@ -25327,6 +25323,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço habitual médio 36,97 €, promoção 36,19 € gera poupança mínima de 0,78 € (2 %).",
       "url": "https://www.amazon.es/dp/B07N18Q179"
+    },
+    {
+      "ts": 1798565144,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185486",
+      "produto": "Lista genérica de 66 ofertas do canal Descontos AINANAS",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A publicação refere-se a uma compilação geral de 66 ofertas e não a um produto específico individual, impossibilitando a auditoria rigorosa de preços exigida.",
+      "url": "https://s.ort.pt/list/w/aPYZlR5hOGaFS1EpzXgJkQ"
     }
   ],
   "stage1_usage": {
@@ -25552,7 +25561,8 @@
       1798564759.4851167,
       1798564777.601045,
       1798564790.8501449,
-      1798564964.7896225
+      1798564964.7896225,
+      1798565144.5380197
     ],
     "gemini-3.1-flash-lite": [
       1798541469.1930602,
@@ -25745,8 +25755,8 @@
         "super_published": 14
       },
       "2026-12-29": {
-        "seen": 117,
-        "evaluated": 46,
+        "seen": 118,
+        "evaluated": 47,
         "published": 12,
         "super_published": 7
       }
@@ -26264,7 +26274,7 @@
       "e2_batches": 85,
       "e2_batches_vision": 37,
       "rej_low_disc": 91,
-      "rej_no_sources": 64,
+      "rej_no_sources": 65,
       "rej_low_qual": 4,
       "rej_dup": 91,
       "rej_local": 22,
