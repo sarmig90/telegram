@@ -1512,3 +1512,48 @@
 08:55:47 | INFO | [Descontos AINANAS] Sem novas publicações.
 08:55:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:55:47 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 09:01:08 WET (#52486822160) =====
+09:01:08 | INFO | [Manual] A avaliar mensagem 169 (Encaminhado (Descontos Bilbicos 🇵🇹🔥), ASIN=B0F8VZZSTN)...
+09:01:30 | INFO | TinyFetch: 3/3 URL(s) lidos -> 1 preço(s) extraído(s) [46/900 hoje, 5998 mês]
+09:01:30 | INFO | Pesquisa web [tinysearch] 'Chicco Casaco para bebé com fecho de correr cinzento preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/3 lojas indep. relevantes) [83 hoje, 12510 mês]
+09:01:30 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:01:31 | INFO | Pesquisa web [exa] 'Chicco Casaco para bebé com fecho de correr cinzento preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/3 lojas indep. relevantes) [13/45 hoje, 912 mês]
+09:01:33 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+09:01:35 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Carter's Casaco de Inverno com Capuz preço Portugal' -> 10 resultado(s) (0 PDP com preço, 0 PDP sem preço) [84 hoje, 12511 mês]
+09:01:36 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'Carter's Casaco de Inverno com Capuz amazon.es' -> 10 resultado(s) (0 PDP com preço, 0 PDP sem preço) [85 hoje, 12512 mês]
+09:01:38 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'H&M Casaco de Lã para Bebé preço Portugal' -> 10 resultado(s) (0 PDP com preço, 0 PDP sem preço) [86 hoje, 12513 mês]
+09:01:41 | INFO | [Manual] Pesquisa alternativa [tinysearch] 'H&M Casaco de Lã para Bebé amazon.es' -> 10 resultado(s) (0 PDP com preço, 0 PDP sem preço) [87 hoje, 12514 mês]
+09:01:47 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+09:01:48 | INFO | [Manual] Validação semântica Vinted (groq:qwen/qwen3.8-27b): 0/12 candidato(s) confirmado(s).
+09:01:48 | INFO | [Manual] Vinted 'Chicco manteau bébé | Chicco abrigo bebé' (tipo=jacket) -> 24 anúncio(s) bruto(s), 12 pré-filtrado(s), 0 válido(s) [1/10 hoje, 26 mês]
+09:01:49 | INFO | [Manual] Resposta enviada (aprovado=False | gemini-3.5-flash-lite): Chicco Casaco para bebé com fecho de correr
+09:01:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:01:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292177 (ASIN=B0BN158JWP, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:01:53 | INFO | Pesquisa web [tinysearch] 'Hot Wheels Racerverse Star Wars Carro de brincar com personagem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [88 hoje, 12515 mês]
+09:02:01 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Hot Wheels Racerverse Star Wars Racing Track — O preço promocional de 20,90€ apresenta um desconto de 46% face ao retalhista independente (38,99€), mas face à média recente de 27,91€ o desconto real é inferior a 35%, não cumprindo o critério absoluto de imperdibilidade. [Bloqueado Python: apenas 0 fonte(s) externa(s) válida(s), mínimo 1]
+09:02:01 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292178 (ASIN=B0CNTT6QNP, modelo=gemini-3.5-flash-lite)...
+09:02:11 | INFO | Pesquisa web [tinysearch] 'Stanley Quencher H2.0 FlowState Copo térmico com tampa e palhinha preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [89 hoje, 12516 mês]
+09:02:22 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (27.96 EUR vs mediana 40.66 EUR, -31%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:02:23 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292179 (ASIN=B087TG5Q3K, modelo=gemini-3.5-flash-lite)...
+09:02:27 | INFO | Pesquisa web [tinysearch] 'Close Up Red Hot Gel dentífrico branqueador com flúor 90 preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [90 hoje, 12517 mês]
+09:02:34 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Closeup Gel Dentífrico Red Hot 90 g — O preço promocional de 0,87 € apresenta uma poupança reduzida de cerca de 8% face ao valor praticado na concorrência (0,95 €), não atingindo o patamar de oportunidade imperdível. [Bloqueado Python: teto média 90d 0.97 EUR (lojas 1.08 EUR) -> -10%]
+09:02:35 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:02:35 | INFO | [PortugalGeek] Sem novas publicações.
+09:02:35 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:02:35 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185404 (ASIN=B0BVR7BD59, modelo=gemini-3.5-flash-lite)...
+09:02:37 | INFO | Pesquisa web [tinysearch] 'Mandei vir 4 sacos 292 lavagens preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 0/2 lojas indep. relevantes) [91 hoje, 12518 mês]
+09:02:38 | INFO | Pesquisa web [tinysearch] 'Mandei vir sacos lavagens preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 0/2 lojas indep. relevantes) [92 hoje, 12519 mês]
+09:02:39 | INFO | Pesquisa web [exa] 'Mandei vir sacos lavagens preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 0/2 lojas indep. relevantes) [14/45 hoje, 913 mês]
+09:02:42 | WARNING | Erro na pesquisa ddgs (Mandei vir 4 sacos 292 lavagens preço Portugal Espanha): No results found.
+09:02:49 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Finish Powerball Ultimate Plus All in One, 4 sacos (292 pastilhas) — A oferta apresenta um desconto de 38% com recurso a subscrição, mas a ausência de preços em retalhistas independentes na evidência impede a validação rigorosa de mercado.
+09:02:50 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DP1HDP4W): descontosAinanas/185405
+09:02:50 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:02:50 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91250
+09:02:53 | INFO | Pesquisa reviews [tinysearch] 'Stanley Quencher H2.0 FlowState 1 review pros cons problemas' -> 10 resultado(s) [93 hoje, 12520 mês]
+09:02:53 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:03:42 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+09:03:42 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:04:32 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+09:04:32 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:04:43 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (5/16 hoje)): Stanley Quencher H2.0 FlowState 1,18 L (Cor Shale) (-49% / 26.99 EUR)
