@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291359",
-    "descontosAinanas/184793",
-    "bilbiamtengarsada/291360",
     "bilbiamtengarsada/291361",
     "bilbiamtengarsada/291362",
     "bilbiamtengarsada/291363",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/185532",
     "descontosAinanas/185533",
     "descontosAinanas/185534",
-    "descontosAinanas/185535"
+    "descontosAinanas/185535",
+    "descontosAinanas/185536",
+    "descontosAinanas/185537",
+    "descontosAinanas/185538"
   ],
   "alerted_items": {
     "asin:B0BX1Y6W1D": {
@@ -2531,6 +2531,10 @@
     "asin:B079K5D1VS": {
       "ts": 1798580593,
       "price": 30.6
+    },
+    "asin:B0DWXRS6JH": {
+      "ts": 1798581773,
+      "price": 9.65
     }
   },
   "evaluated_items": {
@@ -4166,6 +4170,10 @@
     "asin:B0D4MMGF6L": {
       "ts": 1798581390,
       "price": 6.1
+    },
+    "asin:B0DWXRS6JH": {
+      "ts": 1798581676,
+      "price": 9.65
     }
   },
   "evaluated_fingerprints": [
@@ -11872,6 +11880,27 @@
       "ts": 1798581390.2040136,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185535"
+    },
+    {
+      "tokens": [
+        "po",
+        "bronzeador",
+        "bourjois",
+        "maxi",
+        "round",
+        "5g",
+        "pigmentos",
+        "ultrafinos",
+        "acabamento",
+        "mate",
+        "duradouro"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.65,
+      "ts": 1798581676.8080733,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185536"
     }
   ],
   "pending_verify": {},
@@ -12035,7 +12064,8 @@
       1798579934.6455538,
       1798580541.9706802,
       1798580812.8364892,
-      1798581144.2775288
+      1798581144.2775288,
+      1798581724.6482506
     ]
   },
   "exhausted_models": {
@@ -14596,6 +14626,23 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185527",
       "produto": "Lee Jeans Elly Slim Straight (Mulher), 1 unidade"
+    },
+    {
+      "tokens": [
+        "bourjois",
+        "maxi",
+        "round",
+        "pot",
+        "bronzer",
+        "5g"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.65,
+      "ts": 1798581773.8611932,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185536",
+      "produto": "Bourjois Maxi Round Pot Bronzer, 2,5g"
     }
   ],
   "tg_update_offset": 162590795,
@@ -14652,7 +14699,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 623
+      "2026-12-29": 625
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25749,6 +25796,13 @@
         "p": 6.1,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DWXRS6JH": [
+      {
+        "ts": 1798581676,
+        "p": 9.65,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -26302,7 +26356,8 @@
       1798581078.6463609,
       1798581090.809869,
       1798581361.9045985,
-      1798581390.2039654
+      1798581390.2039654,
+      1798581676.8080266
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26483,9 +26538,9 @@
         "super_published": 14
       },
       "2026-12-29": {
-        "seen": 166,
-        "evaluated": 77,
-        "published": 18,
+        "seen": 169,
+        "evaluated": 78,
+        "published": 19,
         "super_published": 11
       }
     },
@@ -26995,16 +27050,16 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 200,
-      "e2_audited": 200,
-      "e2_approved": 126,
+      "e1_candidates": 201,
+      "e2_audited": 201,
+      "e2_approved": 127,
       "e2_rejected": 73,
-      "e2_batches": 124,
-      "e2_batches_vision": 60,
+      "e2_batches": 125,
+      "e2_batches_vision": 61,
       "rej_low_disc": 134,
       "rej_no_sources": 101,
       "rej_low_qual": 6,
-      "rej_dup": 114,
+      "rej_dup": 116,
       "rej_local": 30,
       "amz_eu_checked": 80,
       "amz_eu_cheaper": 1,
@@ -27042,7 +27097,7 @@
           "5xx": 16
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "to": 87
+          "to": 88
         },
         "mistral:mistral-small-latest": {
           "err": 2
