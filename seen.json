@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291241",
-    "descontosAinanas/184539",
-    "descontosAinanas/184540",
-    "descontosAinanas/184541",
     "portugalgeek/306755",
     "descontosAinanas/184542",
     "descontosAinanas/184543",
@@ -2005,13 +2001,13 @@
     "descontosAinanas/185414",
     "bilbiamtengarsada/292200",
     "bilbiamtengarsada/292201",
-    "descontosAinanas/185415"
+    "descontosAinanas/185415",
+    "bilbiamtengarsada/292202",
+    "bilbiamtengarsada/292203",
+    "descontosAinanas/185416",
+    "descontosAinanas/185417"
   ],
   "alerted_items": {
-    "asin:B0009OAI8G": {
-      "ts": 1798451843,
-      "price": 18.03
-    },
     "asin:B005J8V24G": {
       "ts": 1798453086,
       "price": 17.79
@@ -2603,13 +2599,17 @@
     "asin:B0G544Y8VN": {
       "ts": 1798537820,
       "price": 5.08
+    },
+    "asin:B0C153K65W": {
+      "ts": 1798538682,
+      "price": 21.45
+    },
+    "asin:B0C6KMMYQR": {
+      "ts": 1798538683,
+      "price": 11.73
     }
   },
   "evaluated_items": {
-    "asin:B0009OAI8G": {
-      "ts": 1798451745,
-      "price": 18.03
-    },
     "asin:B0DK2CNRDT": {
       "ts": 1798452102,
       "price": 21.37
@@ -4284,30 +4284,17 @@
     "asin:B0CH3NDFR5": {
       "ts": 1798538148,
       "price": 40.65
+    },
+    "asin:B0C153K65W": {
+      "ts": 1798538475,
+      "price": 21.45
+    },
+    "asin:B0C6KMMYQR": {
+      "ts": 1798538490,
+      "price": 11.73
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "elizabeth",
-        "taylor",
-        "white",
-        "diamonds",
-        "agua",
-        "toilette",
-        "floral",
-        "spray",
-        "mulher",
-        "50",
-        "ml"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 18.03,
-      "ts": 1798451745.2863967,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291889"
-    },
     {
       "tokens": [
         "surreal",
@@ -12240,6 +12227,40 @@
       "ts": 1798538148.0285413,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292201"
+    },
+    {
+      "tokens": [
+        "ravensburger",
+        "zingo",
+        "jogo",
+        "bingo",
+        "criancas",
+        "partir",
+        "anos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 21.45,
+      "ts": 1798538475.4622636,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292202"
+    },
+    {
+      "tokens": [
+        "etekjoy",
+        "fechadura",
+        "armario",
+        "chave",
+        "digitos",
+        "gavetas",
+        "madeira"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 11.73,
+      "ts": 1798538490.064852,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292203"
     }
   ],
   "pending_verify": {},
@@ -12267,7 +12288,8 @@
       1798528596.3713872,
       1798532825.8606954,
       1798535259.6485455,
-      1798537813.8048112
+      1798537813.8048112,
+      1798538676.8391438
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -12305,7 +12327,9 @@
       1798536409.041318
     ],
     "sambanova:gemma-4-31B-it": [],
-    "sambanova:gpt-oss-120b": []
+    "sambanova:gpt-oss-120b": [],
+    "mistral:mistral-small-latest": [],
+    "requesty:google/gemma-4-31b-it": []
   },
   "exhausted_models": {
     "gemini-helium": {
@@ -12315,26 +12339,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "elizabeth",
-        "taylor",
-        "white",
-        "diamonds",
-        "eau",
-        "toilette",
-        "spray",
-        "50",
-        "ml"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 18.03,
-      "ts": 1798451843.0804877,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/291889",
-      "produto": "Elizabeth Taylor White Diamonds Eau de Toilette Spray 50 ml"
-    },
     {
       "tokens": [
         "cinto",
@@ -15214,6 +15218,38 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185412",
       "produto": "Safta, Estojo Triplo Sonic The Hedgehog, 1 unidade"
+    },
+    {
+      "tokens": [
+        "ravensburger",
+        "zingo",
+        "jogo",
+        "bingo",
+        "criancas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 21.45,
+      "ts": 1798538682.7135677,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292202",
+      "produto": "Ravensburger Zingo! Jogo de bingo para crianças, 1 unidade"
+    },
+    {
+      "tokens": [
+        "etekjoy",
+        "fechadura",
+        "armario",
+        "chave",
+        "digitos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 11.73,
+      "ts": 1798538683.409383,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292203",
+      "produto": "ETEKJOY Fechadura para armário sem chave com código de 3 dígitos, 1 unidade"
     }
   ],
   "tg_update_offset": 162590792,
@@ -15265,7 +15301,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 127
+      "2026-12-29": 131
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15343,13 +15379,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0F72CNWTF": [
-      {
-        "ts": 1798111867,
-        "p": 131.54,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0CZP4M6YX": [
       {
         "ts": 1798111894,
@@ -26409,6 +26438,20 @@
         "p": 40.65,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0C153K65W": [
+      {
+        "ts": 1798538475,
+        "p": 21.45,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0C6KMMYQR": [
+      {
+        "ts": 1798538490,
+        "p": 11.73,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -26660,7 +26703,9 @@
       1798537630.981282,
       1798537645.166372,
       1798537664.4173725,
-      1798538148.0285048
+      1798538148.0285048,
+      1798538475.46222,
+      1798538490.0648072
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -26761,9 +26806,9 @@
         "super_published": 68
       },
       "2026-12-29": {
-        "seen": 51,
-        "evaluated": 43,
-        "published": 19,
+        "seen": 53,
+        "evaluated": 45,
+        "published": 21,
         "super_published": 7
       }
     },
@@ -26846,7 +26891,7 @@
         "super_published": 14
       },
       "2026-12-29": {
-        "seen": 47,
+        "seen": 49,
         "evaluated": 23,
         "published": 6,
         "super_published": 4
@@ -27354,15 +27399,15 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 44,
-      "e2_audited": 44,
-      "e2_approved": 27,
+      "e1_candidates": 46,
+      "e2_audited": 46,
+      "e2_approved": 29,
       "e2_rejected": 17,
-      "e2_batches": 30,
+      "e2_batches": 31,
       "e2_batches_vision": 10,
       "rej_low_disc": 23,
       "rej_no_sources": 18,
-      "rej_dup": 32,
+      "rej_dup": 34,
       "rej_local": 7,
       "amz_eu_checked": 7,
       "amz_eu_cheaper": 1,
@@ -27381,22 +27426,28 @@
           "429": 6
         },
         "gemini-3.8-flash": {
-          "5xx": 11
+          "5xx": 12
         },
         "gemini-4-hydrogen": {
-          "5xx": 12,
+          "5xx": 13,
           "to": 1
         },
         "gemini-helium": {
+          "429": 1,
           "5xx": 8,
-          "to": 1,
-          "429": 1
+          "to": 1
         },
         "gemini-3.6-flash": {
-          "5xx": 7
+          "5xx": 8
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "to": 2
+          "to": 3
+        },
+        "mistral:mistral-small-latest": {
+          "err": 1
+        },
+        "requesty:google/gemma-4-31b-it": {
+          "to": 1
         }
       }
     }
