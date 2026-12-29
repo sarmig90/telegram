@@ -5264,3 +5264,42 @@
 19:56:36 | INFO | [Descontos AINANAS] Sem novas publicações.
 19:56:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 19:56:36 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 20:01:12 WET (#52602314694) =====
+20:01:12 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:01:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292426 (ASIN=B0F7XR5J3C, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:01:15 | INFO | Pesquisa web [tinysearch] 'Valentino Queen Re Mala de ombro multicolorida preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [557 hoje, 12984 mês]
+20:01:15 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+20:01:15 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+20:01:18 | INFO | Pesquisa web [ddgs] 'Valentino Queen Re Mala de ombro multicolorida preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [63 hoje, 1929 mês]
+20:01:25 | INFO | Pesquisa web [ddgs] 'Valentino Queen Re Mala de preço' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [64 hoje, 1930 mês]
+20:01:27 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (59.73 EUR vs mediana 125.91 EUR, -53%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:01:28 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292427 (ASIN=B0C5DTR95K, modelo=gemini-3.1-flash-lite)...
+20:01:32 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://citizen.pt/categoria-producto/promaster-pt/aqualand-eco-drive-pt/bn2024-05e -> https://citizen.pt/colecciones/promaster/bn2024-05e/bn2024-05e/
+20:01:33 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://citizen.pt/categoria-producto/of-collection-pt/aw5000-16l-pt-pt/aw5000-16l -> https://citizen.pt/colecciones/of-collection/aw5000-16l/aw5000-16l/
+20:01:34 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://citizen.pt/categoria-producto/promaster/bn0151-17l -> https://citizen.pt/colecciones/promaster/bn0151-17l/bn0151-17l/
+20:01:50 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [390/900 hoje, 6342 mês]
+20:01:50 | INFO | Pesquisa web [tinysearch] 'Citizen Eco-Drive 32024730 Relógio de pulso azul para homem preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [558 hoje, 12985 mês]
+20:01:57 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (163.9 EUR vs mediana 209.48 EUR, -22%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:01:58 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:01:58 | INFO | [PortugalGeek] Sem novas publicações.
+20:01:58 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:01:58 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:01:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:01:59 | INFO | [Chollometro] Sem novas publicações.
+20:02:01 | INFO | Pesquisa reviews [tinysearch] 'Valentino Bags Queen Re, Mala de ombro review pros cons problemas' -> 10 resultado(s) [559 hoje, 12986 mês]
+20:02:02 | INFO | Pesquisa reviews [tinysearch] 'Citizen Eco-Drive AW1887 review pros cons problemas' -> 10 resultado(s) [560 hoje, 12987 mês]
+20:02:02 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:02:02 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:02:02 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:02:02 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:02:02 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+20:02:02 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+20:02:47 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+20:02:47 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+20:04:03 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+20:04:03 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+20:04:13 | INFO | Amazon EU [B0F7XR5J3C]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 59.73 € [393/900 hoje, 6345 mês]
+20:04:16 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://www.boozt.com/eu/en/valentino-by-mario-valentino/queen-re_33041357 -> https://www.boozt.com/eu/en/valentino-by-mario-valentino/queen-re_33041357
+20:04:17 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (44/95 hoje)): Valentino Queen Re, Mala de ombro (1 unidade) (-50% / 60.26 EUR)
+20:04:17 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Citizen Eco-Drive AW1887-56L (Relógio de pulso) (1 unidade) — Preço habitual mediano 294 €; promoção 163,90 € corresponde a 44 % de desconto, superior ao limiar de 35 %. [Bloqueado Python (2.ª auditoria): teto média 90d 209.48 EUR (lojas 349.00 EUR) -> -22%]
