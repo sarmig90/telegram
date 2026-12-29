@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184753",
     "chollometro/91130",
     "descontosAinanas/184754",
     "descontosAinanas/184755",
@@ -2005,7 +2004,8 @@
     "chollometro/91275",
     "bilbiamtengarsada/292429",
     "bilbiamtengarsada/292430",
-    "bilbiamtengarsada/292431"
+    "bilbiamtengarsada/292431",
+    "bilbiamtengarsada/292432"
   ],
   "alerted_items": {
     "asin:B0FDD5KV9H": {
@@ -2519,6 +2519,10 @@
     "asin:B0F7XR5J3C": {
       "ts": 1798574657,
       "price": 59.73
+    },
+    "asin:B0GP2R1RWG": {
+      "ts": 1798575739,
+      "price": 4.78
     }
   },
   "evaluated_items": {
@@ -4103,6 +4107,10 @@
     "asin:B00RQONAGE": {
       "ts": 1798575373,
       "price": 10.04
+    },
+    "asin:B0GP2R1RWG": {
+      "ts": 1798575651,
+      "price": 4.78
     }
   },
   "evaluated_fingerprints": [
@@ -11568,6 +11576,23 @@
       "ts": 1798575373.9176168,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292431"
+    },
+    {
+      "tokens": [
+        "hasbro",
+        "gaming",
+        "hi9",
+        "jogo",
+        "cartas"
+      ],
+      "codes": [
+        "hi9"
+      ],
+      "strong_codes": [],
+      "price": 4.78,
+      "ts": 1798575651.491423,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292432"
     }
   ],
   "pending_verify": {},
@@ -11717,7 +11742,8 @@
       1798569845.939834,
       1798570003.4037728,
       1798573009.585874,
-      1798573335.5940368
+      1798573335.5940368,
+      1798575699.3521206
     ]
   },
   "exhausted_models": {
@@ -14218,6 +14244,24 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292426",
       "produto": "Valentino Queen Re, Mala de ombro (1 unidade)"
+    },
+    {
+      "tokens": [
+        "hasbro",
+        "gaming",
+        "hi9",
+        "jogo",
+        "cartas"
+      ],
+      "codes": [
+        "hi9"
+      ],
+      "strong_codes": [],
+      "price": 4.78,
+      "ts": 1798575739.0906858,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292432",
+      "produto": "Hasbro Gaming HI9 Jogo de cartas (1 unidade)"
     }
   ],
   "tg_update_offset": 162590795,
@@ -14274,7 +14318,7 @@
       "2026-12-26": 508,
       "2026-12-27": 554,
       "2026-12-28": 775,
-      "2026-12-29": 564
+      "2026-12-29": 566
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14352,13 +14396,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B00XAJJ91Y": [
-      {
-        "ts": 1798199202,
-        "p": 18.3,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0G6FJ5VZH": [
       {
         "ts": 1798199213,
@@ -25383,6 +25420,13 @@
         "p": 10.04,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0GP2R1RWG": [
+      {
+        "ts": 1798575651,
+        "p": 4.78,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -25901,7 +25945,8 @@
       1798574744.8624594,
       1798575059.65904,
       1798575072.9680324,
-      1798575373.9175758
+      1798575373.9175758,
+      1798575651.4913843
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -25997,10 +26042,10 @@
         "super_published": 68
       },
       "2026-12-29": {
-        "seen": 281,
-        "evaluated": 256,
-        "published": 95,
-        "super_published": 46
+        "seen": 282,
+        "evaluated": 257,
+        "published": 96,
+        "super_published": 47
       }
     },
     "descontosainanas": {
@@ -26594,12 +26639,12 @@
       }
     },
     "2026-12-29": {
-      "e1_candidates": 181,
-      "e2_audited": 181,
-      "e2_approved": 115,
+      "e1_candidates": 182,
+      "e2_audited": 182,
+      "e2_approved": 116,
       "e2_rejected": 65,
-      "e2_batches": 110,
-      "e2_batches_vision": 52,
+      "e2_batches": 111,
+      "e2_batches_vision": 53,
       "rej_low_disc": 118,
       "rej_no_sources": 93,
       "rej_low_qual": 6,
@@ -26641,7 +26686,7 @@
           "5xx": 16
         },
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "to": 74
+          "to": 75
         },
         "mistral:mistral-small-latest": {
           "err": 2
