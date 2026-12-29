@@ -5814,3 +5814,34 @@
 21:46:52 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
 21:46:52 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 21:47:54 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (alta): Thermalright Royal Pretor 130 Black, 1 unidade — Desconto real de 24% face à mediana de mercado (48.40€). Não atinge o limiar de 35% nem existe prova de mínimo histórico para validar a via de 20%.
+
+===== RUN 2026-12-29 21:50:46 WET (#52621333049) =====
+21:50:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:50:46 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:50:47 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:50:47 | INFO | [PortugalGeek] Sem novas publicações.
+21:50:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:50:48 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0CY2D984Z): descontosAinanas/185531
+21:50:48 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185532 (ASIN=B08Y618RPC, modelo=gemini-3.1-flash-lite)...
+21:50:50 | INFO | Pesquisa web [tinysearch] 'Pack de 4 tábuas de corte flexíveis Moritz Moritz com preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [617 hoje, 13044 mês]
+21:50:55 | INFO | Pesquisa web [tinysearch] 'de 4 tábuas de corte flexíveis Moritz Moritz preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [618 hoje, 13045 mês]
+21:50:55 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+21:50:55 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:51:15 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [436/900 hoje, 6388 mês]
+21:51:15 | INFO | Pesquisa web [ddgs] 'Pack de 4 tábuas de corte flexíveis Moritz Moritz com preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [69 hoje, 1935 mês]
+21:51:18 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (8.12 EUR vs mediana 29.6 EUR, -73%, gemini-3.1-flash-lite) [1 fonte -> privado/reforço] -> fila 2.ª auditoria.
+21:51:18 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185533 (ASIN=B0G944CV5P, modelo=gemini-3.1-flash-lite)...
+21:51:23 | INFO | Pesquisa web [tinysearch] 'Sapatilhas Geox Diamanta para mulher preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [619 hoje, 13046 mês]
+21:51:36 | INFO | Amazon EU [B0G944CV5P]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 76.24 € [439/900 hoje, 6391 mês]
+21:51:36 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Sapatilhas Geox D Diamanta E (1 par) — Embora o desconto real face ao mercado seja de 16% e não 46% como anunciado, o preço de 76,24€ é o mais baixo encontrado entre retalhistas independentes, tornando a compra vantajosa. [Bloqueado Python: mediana real 90.93 EUR -> -16%]
+21:51:37 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:51:37 | INFO | [Chollometro] Sem novas publicações.
+21:51:38 | INFO | Pesquisa reviews [tinysearch] 'Pack de 4 tábuas de corte flexíveis Moritz review pros cons problemas' -> 10 resultado(s) [620 hoje, 13047 mês]
+21:51:38 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:51:38 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:51:38 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:51:38 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+21:51:39 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+21:52:24 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+21:52:24 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+21:53:08 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Moritz & Moritz, Pack de 4 tábuas de corte flexíveis — Ausência de retalhistas independentes com preços consistentes para validar o desconto; a evidência da Cadena88 é inconclusiva e contraditória.
