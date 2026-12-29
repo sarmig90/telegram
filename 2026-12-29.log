@@ -2913,3 +2913,36 @@
 12:42:00 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 12:43:09 | INFO | Amazon EU [B0GF9VFKZB]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 51.03 € [176/900 hoje, 6128 mês]
 12:43:18 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (8/190 hoje)): Tommy Hilfiger, Calças de ganga River Relaxed para homem, 1 unidade (-37% / 30.44 EUR)
+
+===== RUN 2026-12-29 12:45:48 WET (#52523478517) =====
+12:45:48 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:45:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292284 (ASIN=B0FJLXK3K9, modelo=gemini-3.5-flash-lite)...
+12:45:52 | INFO | Pesquisa web [tinysearch] 'Ufesa Barley Torradeira horizontal de 900 W para 4 fatias preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [282 hoje, 12709 mês]
+12:45:55 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (23.28 EUR vs mediana 34.99 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:45:55 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292285 (ASIN=B00424Q4J6, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:45:59 | INFO | Pesquisa web [tinysearch] 'Ewent Eminent EM5601 Spray de ar comprimido para limpeza de preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [283 hoje, 12710 mês]
+12:46:02 | INFO | Pesquisa web [tinysearch] 'Ewent Eminent EM5601 Spray de ar comprimido para preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [284 hoje, 12711 mês]
+12:46:09 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Ewent Eminent EW5601 Spray de ar comprimido 400 ml — O preço promocional de 3,35 EUR é superior ao valor praticado habitualmente por retalhistas nacionais (a partir de 2,90 EUR), pelo que não se trata de uma oportunidade real de poupança.
+12:46:10 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:46:10 | INFO | [PortugalGeek] Sem novas publicações.
+12:46:12 | INFO | [Descontos AINANAS] Encontradas 0 publicações na pré-visualização.
+12:46:12 | INFO | [Descontos AINANAS] Sem novas publicações.
+12:46:13 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:46:13 | INFO | [Chollometro] A avaliar chollometro/91261 (ASIN=B0GY991KKK, modelo=gemini-3.5-flash-lite)...
+12:46:15 | INFO | Pesquisa web [tinysearch] 'Bizak Power Rangers Ultimate Megazord Electrónico preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [285 hoje, 12712 mês]
+12:46:26 | INFO | [Chollometro] Candidato aprovado no crivo Python (35.99 EUR vs mediana 52.42 EUR, -31%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:46:28 | INFO | Pesquisa reviews [tinysearch] 'Ufesa Torradeira horizontal Barley 900W XL para 4 review pros cons problemas' -> 0 resultado(s) [286 hoje, 12713 mês]
+12:46:31 | INFO | Pesquisa reviews [ddgs] 'Ufesa Torradeira horizontal Barley 900W XL para 4 review pros cons problemas' -> 6 resultado(s) [23 hoje, 1889 mês]
+12:46:32 | INFO | Pesquisa reviews [tinysearch] 'Bizak Power Rangers Ultimate Megazord Electrónico (Ref. 62518691 review pros cons problemas' -> 10 resultado(s) [287 hoje, 12714 mês]
+12:46:32 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:46:32 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:46:32 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+12:46:32 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+12:46:32 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+12:46:33 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+12:47:18 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+12:47:18 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+12:48:33 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+12:48:33 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+12:48:36 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Ufesa Barley Torradeira horizontal 900W 4 fatias — Preço habitual médio 34,99 €, desconto real 33 % (11,71 €); não atinge 35 % nem há histórico comprovado, por isso não é considerado imperdível.
+12:48:36 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (alta): Bizak Power Rangers Ultimate Megazord Electrónico 1 unidade — Preço habitual médio 57,45 €, desconto real 37 % (21,46 €) ≥35 %; com várias fontes independentes o produto é considerado imperdível. [Bloqueado Python (2.ª auditoria): teto média 90d 52.42 EUR (lojas 57.45 EUR) -> -31%]
