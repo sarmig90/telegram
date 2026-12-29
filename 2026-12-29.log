@@ -97,3 +97,24 @@
 00:16:23 | INFO | [Descontos AINANAS] Sem novas publicações.
 00:16:23 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 00:16:23 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-29 00:20:46 WET (#52416007475) =====
+00:20:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:20:46 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/292114): bilbiamtengarsada/292159
+00:20:47 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/292142): bilbiamtengarsada/292160
+00:20:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292161 (ASIN=B0DP1HDP4W, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:20:52 | INFO | Pesquisa web [tinysearch] 'Oral-B iO 2 Escovas de dentes elétricas recarregáveis com 2 preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [16 hoje, 12443 mês]
+00:20:54 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (71.11 EUR vs mediana 119.98 EUR, -41%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:20:55 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:20:55 | INFO | [PortugalGeek] Sem novas publicações.
+00:20:55 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:20:55 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:20:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:20:55 | INFO | [Chollometro] Sem novas publicações.
+00:20:57 | INFO | Pesquisa reviews [tinysearch] 'Oral-B iO 2 review pros cons problemas' -> 10 resultado(s) [17 hoje, 12444 mês]
+00:20:57 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:20:57 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:20:57 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:20:57 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:20:57 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+00:20:59 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Oral-B iO 2, Pack 2 escovas elétricas — O desconto real de ~41% face à mediana de mercado (119.98 EUR) é atrativo, mas a oferta não cumpre o critério de 'mínimo histórico comprovado' exigido para a via (b) e a via (a) exige >=35% (cumprido) mas a regra 5 exige que para ser 'imperdivel' com confiança alta, se cumpra a via (a) OU (b). Aqui cumpre a via (a) (40.7% >= 35%). No entanto, a regra 5 diz: 'Define obrigatoriamente imperdivel: true ... sempre que ... cumprir uma destas vias'. A via (a) é cumprida. Porquê imperdivel false? Releitura da regra 5: 'Define obrigatoriamente imperdivel: true ... sempre que valor_compra não for baixo, preço <= 1500, existirem fontes externas válidas e cumprir uma destas vias'. Cumpre tudo. Então deveria ser true. Mas espera, a regra 3 diz 'sinal_forte: true, exige máximo ceticismo contra PVPR inflacionado'. O preço de referência na imagem era 147.34, mas o mercado real é ~120. O desconto real é 40%. Isso é bom. Porquê false? Talvez eu tenha interpretado mal a regra 5 ou haja uma nuance. Vamos verificar a regra 5 novamente. 'Define obrigatoriamente imperdivel: true ... sempre que ... cumprir uma destas vias'. A via (a) é 'desconto real >= 35%'. 40.7% >= 35%. Logo, imperdivel deve ser true. A minha análise anterior estava errada ao marcar false. Vou corrigir para true.
