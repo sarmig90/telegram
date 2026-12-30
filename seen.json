@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/91136",
-    "descontosAinanas/184800",
     "chollometro/91137",
     "descontosAinanas/184801",
     "chollometro/91138",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185553",
     "descontosAinanas/185554",
     "descontosAinanas/185555",
-    "descontosAinanas/185556"
+    "descontosAinanas/185556",
+    "descontosAinanas/185557",
+    "descontosAinanas/185558"
   ],
   "alerted_items": {
     "asin:B001N2MLYC": {
@@ -2547,6 +2547,10 @@
     "asin:B0DZPG4F62": {
       "ts": 1798591496,
       "price": 8.94
+    },
+    "asin:B08VDXNW2X": {
+      "ts": 1798612325,
+      "price": 7.83
     }
   },
   "evaluated_items": {
@@ -4190,6 +4194,10 @@
     "asin:B0H41GH2SV": {
       "ts": 1798595152,
       "price": 7.62
+    },
+    "asin:B08VDXNW2X": {
+      "ts": 1798612262,
+      "price": 7.83
     }
   },
   "evaluated_fingerprints": [
@@ -11947,6 +11955,23 @@
       "ts": 1798595152.8894823,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185556"
+    },
+    {
+      "tokens": [
+        "top",
+        "manga",
+        "curta",
+        "name",
+        "it",
+        "onlbelia",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.83,
+      "ts": 1798612262.8101723,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185557"
     }
   ],
   "pending_verify": {},
@@ -12005,7 +12030,8 @@
       1798590396.275739,
       1798590724.8275602,
       1798591448.6563656,
-      1798593356.6730876
+      1798593356.6730876,
+      1798612264.2562335
     ]
   },
   "exhausted_models": {
@@ -14626,6 +14652,22 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292490",
       "produto": "KIKO Milano Skin Lover Intensive Serum Foundation, 28ml"
+    },
+    {
+      "tokens": [
+        "only",
+        "top",
+        "onlbelia",
+        "cap",
+        "sleeve"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.83,
+      "ts": 1798612325.3043222,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185557",
+      "produto": "ONLY Top 'ONLBelia' (Cap Sleeve), 1 unidade"
     }
   ],
   "tg_update_offset": 162590796,
@@ -14654,7 +14696,7 @@
       "2026-12-27": 45,
       "2026-12-28": 45,
       "2026-12-29": 45,
-      "2026-12-30": 6
+      "2026-12-30": 7
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -14677,7 +14719,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 37
+      "2026-12-30": 39
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25778,6 +25820,13 @@
         "p": 7.62,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B08VDXNW2X": [
+      {
+        "ts": 1798612262,
+        "p": 7.83,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -26372,14 +26421,15 @@
       1798593060.5839646,
       1798593354.441602,
       1798594562.0474386,
-      1798595152.8894455
+      1798595152.8894455,
+      1798612262.8101296
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798594547,
+      "ts": 1798612260,
       "reason": "erro 432"
     }
   },
@@ -26565,8 +26615,9 @@
         "super_published": 11
       },
       "2026-12-30": {
-        "seen": 6,
-        "evaluated": 5
+        "seen": 8,
+        "evaluated": 6,
+        "published": 1
       }
     },
     "chollometro": {
@@ -27145,15 +27196,15 @@
       }
     },
     "2026-12-30": {
-      "e1_candidates": 12,
-      "e2_audited": 12,
-      "e2_approved": 8,
+      "e1_candidates": 13,
+      "e2_audited": 13,
+      "e2_approved": 9,
       "e2_rejected": 4,
-      "e2_batches": 9,
-      "e2_batches_vision": 6,
+      "e2_batches": 10,
+      "e2_batches_vision": 7,
       "rej_low_disc": 7,
       "rej_no_sources": 3,
-      "rej_dup": 2,
+      "rej_dup": 3,
       "amz_eu_checked": 2,
       "model_errors": {
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
