@@ -4055,3 +4055,34 @@
 16:42:51 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 16:42:54 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): The North Face M EVO Box NSE T-shirt de homem — A média dos preços independentes é ~31,98 €, logo o preço promocional de 39,64 € está 7,66 € acima, sem desconto real. [Bloqueado Python: relação qualidade/preço baixa — The North Face é marca reconhecida, mas o preço promocional está acima do valor de mercado.]
 16:42:57 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (28/95 hoje)): LEGO City 60480 Retroescavadora Amarela (301 peças) (-44% / 13.19 EUR)
+
+===== RUN 2026-12-30 16:45:49 WET (#52794880670) =====
+16:45:49 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+16:45:50 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:45:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292650 (ASIN=B0GRKGSNYQ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:46:14 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [219/900 hoje, 6642 mês]
+16:46:14 | INFO | Pesquisa web [tinysearch] 'OURA Ring 5 Stealth Anel inteligente tamanho 11 preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [415 hoje, 13504 mês]
+16:46:14 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+16:46:17 | WARNING | Erro na pesquisa ddgs (OURA Ring 5 Stealth Anel inteligente tamanho 11 preço Portugal Espanha): No results found.
+16:46:17 | INFO | Google Shopping [serpapi] no teto diário (8/7) — a saltar reforço.
+16:46:24 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (303.95 EUR vs mediana 529.0 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:46:25 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0GJ6LRC9F): bilbiamtengarsada/292651
+16:46:25 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292652 (ASIN=B00EBIGSBW, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:46:32 | INFO | Pesquisa web [tinysearch] 'LEGO City 60478 Set de construção de uma betoneira preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [416 hoje, 13505 mês]
+16:46:39 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (25.4 EUR vs mediana 39.95 EUR, -36%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:46:40 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:46:40 | INFO | [PortugalGeek] Sem novas publicações.
+16:46:40 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+16:46:40 | INFO | [Descontos AINANAS] Sem novas publicações.
+16:46:41 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:46:41 | INFO | [Chollometro] Sem novas publicações.
+16:46:43 | INFO | Pesquisa reviews [tinysearch] 'OURA Ring 5 Stealth | Anel inteligente, tamanho review pros cons problemas' -> 10 resultado(s) [417 hoje, 13506 mês]
+16:46:44 | INFO | Pesquisa reviews [tinysearch] 'LEGO City 60478 Camião com Betoneira review pros cons problemas' -> 10 resultado(s) [418 hoje, 13507 mês]
+16:46:44 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+16:46:44 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+16:46:44 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:46:44 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:46:44 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+16:47:55 | INFO | Amazon EU [B0GRKGSNYQ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 303.95 € [222/900 hoje, 6645 mês]
+16:47:56 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (47/190 hoje)): OURA Ring 5 Stealth, tamanho 11, 1 unidade (-43% / 225.05 EUR)
+16:48:00 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (47/190 hoje)): LEGO City 60478 Camião com Betoneira, 371 peças, 1 unidade (-36% / 14.55 EUR)
