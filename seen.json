@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291397",
-    "bilbiamtengarsada/291398",
     "bilbiamtengarsada/291399",
     "bilbiamtengarsada/291400",
     "bilbiamtengarsada/291401",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/292474",
     "bilbiamtengarsada/292475",
     "bilbiamtengarsada/292476",
-    "descontosAinanas/185551"
+    "descontosAinanas/185551",
+    "bilbiamtengarsada/292477",
+    "bilbiamtengarsada/292478"
   ],
   "alerted_items": {
     "asin:B0DH6BS1WN": {
@@ -2539,6 +2539,10 @@
     "asin:B09YSY981P": {
       "ts": 1798588727,
       "price": 13.96
+    },
+    "asin:B00XAFFABQ": {
+      "ts": 1798589210,
+      "price": 9.36
     }
   },
   "evaluated_items": {
@@ -4165,6 +4169,14 @@
     "asin:B0GPLW6HWY": {
       "ts": 1798588886,
       "price": 10.68
+    },
+    "asin:B00XAFFABQ": {
+      "ts": 1798589142,
+      "price": 9.36
+    },
+    "asin:B0HBCNNJLN": {
+      "ts": 1798589155,
+      "price": 15.97
     }
   },
   "evaluated_fingerprints": [
@@ -11838,6 +11850,46 @@
       "ts": 1798588886.5669346,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292476"
+    },
+    {
+      "tokens": [
+        "nivea",
+        "men",
+        "sensitive",
+        "balsamo",
+        "after",
+        "shave",
+        "pele",
+        "sensivel",
+        "alcool",
+        "100",
+        "ml"
+      ],
+      "codes": [
+        "100"
+      ],
+      "strong_codes": [],
+      "price": 9.36,
+      "ts": 1798589142.2373283,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292477"
+    },
+    {
+      "tokens": [
+        "mentos",
+        "incredible",
+        "chew",
+        "cola",
+        "rebucados",
+        "mastigaveis",
+        "20"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 15.97,
+      "ts": 1798589155.9767604,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292478"
     }
   ],
   "pending_verify": {},
@@ -11861,7 +11913,9 @@
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
     "gemini-3-flash": [],
-    "groq:openai/gpt-oss-120b": [],
+    "groq:openai/gpt-oss-120b": [
+      1798589204.0301373
+    ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [],
     "groq:openai/gpt-oss-20b": [],
@@ -14484,6 +14538,28 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292475",
       "produto": "Maisto Tech R/C WhipFlash (Ref: 81791) 1 unidade"
+    },
+    {
+      "tokens": [
+        "nivea",
+        "men",
+        "sensitive",
+        "balsamo",
+        "after",
+        "shave",
+        "100",
+        "ml",
+        "pack"
+      ],
+      "codes": [
+        "100"
+      ],
+      "strong_codes": [],
+      "price": 9.36,
+      "ts": 1798589210.6202965,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292477",
+      "produto": "NIVEA MEN Sensitive Bálsamo After Shave 100 ml (Pack de 3 unidades)"
     }
   ],
   "tg_update_offset": 162590795,
@@ -14532,7 +14608,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 2
+      "2026-12-30": 5
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14610,13 +14686,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B07R1D55ZN": [
-      {
-        "ts": 1798222015,
-        "p": 7.1,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0D47ZS2DX": [
       {
         "ts": 1798222567,
@@ -25641,24 +25710,25 @@
         "p": 10.68,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B00XAFFABQ": [
+      {
+        "ts": 1798589142,
+        "p": 9.36,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0HBCNNJLN": [
+      {
+        "ts": 1798589155,
+        "p": 15.97,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798583161,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185547",
-      "produto": "Jogo de tabuleiro Kitojoy Os Três Porquinhos (Run Piggy Run)",
-      "promo": 12.29,
-      "market": 12.29,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O produto é de uma marca sem presença comercial em retalhistas independentes em Portugal, impossibilitando a validação de um preço de mercado real. Os jogos en…",
-      "url": "https://www.amazon.es/dp/B0H6D6YDX2"
-    },
     {
       "ts": 1798584467,
       "channel": "Descontos AINANAS",
@@ -25840,6 +25910,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real de 33% face à mediana de mercado (15,99€) não atinge o limiar de 35% e o mínimo histórico não foi comprovado por fonte independente.",
       "url": "https://www.amazon.es/dp/B0GPLW6HWY"
+    },
+    {
+      "ts": 1798589155,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292478",
+      "produto": "Mentos Incredible Chew Cola, caixa com 20 unidades",
+      "promo": 15.97,
+      "market": 17.6,
+      "disc": 9,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 15,97€ é inferior à média de mercado, mas não atinge o limiar de desconto necessário para ser considerado imperdível, sendo inclusive su…",
+      "url": "https://www.amazon.es/dp/B0HBCNNJLN"
     }
   ],
   "stage1_usage": {
@@ -26217,7 +26300,9 @@
       1798588266.403219,
       1798588582.925052,
       1798588596.4996283,
-      1798588886.5668938
+      1798588886.5668938,
+      1798589142.237289,
+      1798589155.97672
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26314,8 +26399,10 @@
         "super_published": 52
       },
       "2026-12-30": {
-        "seen": 1,
-        "evaluated": 1
+        "seen": 3,
+        "evaluated": 3,
+        "published": 1,
+        "super_published": 1
       }
     },
     "descontosainanas": {
@@ -26982,18 +27069,22 @@
       }
     },
     "2026-12-30": {
-      "e1_candidates": 1,
+      "e1_candidates": 2,
+      "e2_audited": 2,
+      "e2_rejected": 1,
+      "e2_batches": 2,
+      "e2_batches_vision": 1,
+      "rej_low_disc": 2,
       "rej_dup": 1,
       "model_errors": {
         "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b": {
-          "to": 1
+          "to": 2
+        },
+        "requesty:google/gemma-4-31b-it": {
+          "429": 1
         }
       },
-      "e2_batches": 1,
-      "e2_batches_vision": 1,
-      "e2_audited": 1,
-      "e2_rejected": 1,
-      "rej_low_disc": 1
+      "e2_approved": 1
     }
   }
 }
