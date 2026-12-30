@@ -5699,3 +5699,27 @@
 22:00:17 | INFO | [Descontos AINANAS] Sem novas publicações.
 22:00:18 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:00:18 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-30 22:01:13 WET (#52848735884) =====
+22:01:13 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+22:01:14 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:01:14 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:01:15 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:01:15 | INFO | [PortugalGeek] Sem novas publicações.
+22:01:15 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:01:15 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185760 (ASIN=B0HFRYZPL3, modelo=gemini-3.1-flash-lite)...
+22:01:19 | INFO | Pesquisa web [tinysearch] 'Luvas térmicas táteis Origem unissexo preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [604 hoje, 13693 mês]
+22:01:22 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Luvas térmicas táteis Origem (unidade) — A marca 'Origem' é genérica e não possui comparativos de mercado diretos. O desconto real face a produtos equivalentes de entrada de gama é de apenas 14%, não atingindo o critério de imperdível.
+22:01:22 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185761 (ASIN=B01BGTVYVW, modelo=gemini-3.1-flash-lite)...
+22:01:26 | INFO | Pesquisa web [tinysearch] 'Calças G-STAR Rovic Zip 3D para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [605 hoje, 13694 mês]
+22:01:33 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (51.94 EUR vs mediana 99.95 EUR, -48%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:01:34 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:01:34 | INFO | [Chollometro] Sem novas publicações.
+22:01:35 | INFO | Pesquisa reviews [tinysearch] 'Calças G-STAR Rovic Zip 3D Tapered review pros cons problemas' -> 10 resultado(s) [606 hoje, 13695 mês]
+22:01:35 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:01:35 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:01:35 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:01:35 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:01:35 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+22:02:37 | INFO | Amazon EU [B01BGTVYVW]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 51.94 € [320/900 hoje, 6743 mês]
+22:02:45 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (70/190 hoje)): G-STAR, Calças Rovic Zip 3D Tapered, 1 unidade (-42% / 37.01 EUR)
