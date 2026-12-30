@@ -4695,3 +4695,33 @@
 18:36:22 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 18:36:22 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 18:37:17 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (57/190 hoje)): LEGO Disney Pixar Kevin e Dug 43290 (628 peças) (-40% / 24.0 EUR)
+
+===== RUN 2026-12-30 18:40:49 WET (#52815316700) =====
+18:40:49 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+18:40:50 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:40:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292695 (ASIN=B07SD3W9SN, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:40:55 | INFO | Pesquisa web [tinysearch] 'adidas Strutter Sapatilhas casuais para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [495 hoje, 13584 mês]
+18:41:03 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (30.43 EUR vs mediana 45.95 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:41:03 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:41:03 | INFO | [PortugalGeek] Sem novas publicações.
+18:41:04 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:41:04 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0771ND3VV): descontosAinanas/185725
+18:41:04 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185726 (ASIN=B01BGTV6CY, modelo=gemini-3.5-flash-lite)...
+18:41:06 | INFO | Pesquisa web [tinysearch] 'Jeans G-STAR Midge Saddle Straight para mulher preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 0/2 lojas indep. relevantes) [496 hoje, 13585 mês]
+18:41:06 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:41:10 | INFO | Pesquisa web [ddgs] 'Jeans G-STAR Midge Saddle Straight para mulher preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [49 hoje, 1995 mês]
+18:41:18 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (43.2 EUR vs mediana 83.97 EUR, -49%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:41:18 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FQP58M4R): descontosAinanas/185727
+18:41:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:41:19 | INFO | [Chollometro] Sem novas publicações.
+18:41:20 | INFO | Pesquisa reviews [tinysearch] 'adidas Strutter Sapatilhas casuais para homem - 1 review pros cons problemas' -> 2 resultado(s) [497 hoje, 13586 mês]
+18:41:21 | INFO | Pesquisa reviews [tinysearch] 'Jeans G-STAR Midge Saddle Straight para mulher review pros cons problemas' -> 10 resultado(s) [498 hoje, 13587 mês]
+18:41:21 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:41:21 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:41:21 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:41:21 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:41:21 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+18:42:36 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+18:42:36 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+18:42:42 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (37/95 hoje)): Adidas Strutter, 1 par (-36% / 17.05 EUR)
+18:42:42 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): G‑Star Midge Saddle Straight, 1 unidade — Preço habitual mediano 58,49 €, desconto real 26 % (43,20 €) não atinge 35 % nem tem histórico mínimo comprovado, por isso não é considerado imperdível.
