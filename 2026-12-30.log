@@ -6251,3 +6251,30 @@
 23:51:01 | INFO | [Descontos AINANAS] Sem novas publicações.
 23:51:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 23:51:01 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-30 23:55:52 WET (#52865989898) =====
+23:55:52 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+23:55:53 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:55:53 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292760 (ASIN=B0F6ZY3THD, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:55:55 | INFO | Pesquisa web [tinysearch] 'Fjällräven Abisko Hike Lite 20 Mochila de caminhada leve de preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [666 hoje, 13755 mês]
+23:55:58 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (73.86 EUR vs mediana 126.44 EUR, -42%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:55:58 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:55:58 | INFO | [PortugalGeek] Sem novas publicações.
+23:55:58 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:55:58 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:55:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:55:59 | INFO | [Chollometro] Sem novas publicações.
+23:56:00 | INFO | Pesquisa reviews [tinysearch] 'Fjällräven Abisko Hike Lite 20 review pros cons problemas' -> 10 resultado(s) [667 hoje, 13756 mês]
+23:56:00 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+23:56:00 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:56:00 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:56:00 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:56:00 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+23:56:00 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+23:56:00 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+23:56:00 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+23:56:00 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1152. The request's expected output tokens exceed the enforc…
+23:56:00 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+23:56:45 | INFO | Amazon EU [B0F6ZY3THD]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 73.86 € [346/900 hoje, 6769 mês]
+23:56:49 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (9/200 hoje)): Fjällräven Abisko Hike Lite 20, 1 unidade (-42% / 52.58 EUR)
+23:56:50 | INFO | Resumo diário /status enviado no privado (2026-12-30).
