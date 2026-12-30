@@ -1,5 +1,7 @@
 import base64
+import hashlib
 import html
+import unicodedata
 import io
 import json
 import logging
@@ -130,6 +132,8 @@ GEMINI_REQUEST_TIMEOUT = max(10, int(os.getenv("GEMINI_REQUEST_TIMEOUT") or "50"
 GEMINI_POOL_SIZE = max(1, int(os.getenv("GEMINI_POOL_SIZE") or "6"))
 GEMINI_BLOCKED_MODELS = frozenset({"gemini-2.5-flash-lite"})
 RE_ALERT_PRICE_DROP_RATIO = 0.15
+MAX_SEEN_ENTRIES = max(3000, int(os.getenv("MAX_SEEN_ENTRIES") or "10000"))
+REPOST_DEDUP_DAYS = max(0, int(os.getenv("REPOST_DEDUP_DAYS") or "7"))
 QUOTA_SUMMARY_UTC_HOUR = int(os.getenv("QUOTA_SUMMARY_UTC_HOUR") or "22")
 
 DRY_RUN = (os.getenv("DRY_RUN") or "false").lower() == "true"
@@ -186,7 +190,7 @@ CONDITION_RANK: dict[str, int] = {
 GLOBAL_BLACKLIST_WORDS = (
     "para peças", "caixa vazia", "réplica", "replica", "imitação", "imitacao",
     "falso", "fake", "estragado", "rasgado", "queimado", "manchado", "descosido",
-    "super slim", "body fit", "extra slim", "muscle fit", "skinny fit",
+    "super slim", "body fit", "extra slim", "muscle fit", "skinny fit", "custom slim fit", "custom slim", "kreuzlingen", "sonnenwiesenstr",
     "decote em v", "gola em v", "gola v", "v-neck", "v neck", "col v", "col en v",
     "cuello pico", "cuello en v", "cuello v", "scollo a v", "collo a v", "v hals", "v-hals",
     "loungewear", "pijama", "pyjama", "sleepwear", "homewear",
@@ -299,11 +303,11 @@ Rejeita de imediato — SEM EXCEÇÕES, mesmo com preço baixo ou fibra nobre �
 - Qualquer peça com `production_year` conhecido anterior a 2020 (ex.: etiquetas de data `8/08`, `6/13`, `04/14`, `2018`, `2019`) -> REJEIÇÃO IMEDIATA.
 - Tommy Hilfiger / Tommy Jeans (idade real vs. `www.tommy.com`):
   - O URL `www.tommy.com` sozinho NÃO indica coleção antiga (aparece em peças de 2023+ como `0623` e em peças com código QR). Preencher `has_tommy_legacy_url = true` quando surgir `www.tommy.com`, extrair sempre `production_year` quando houver código MMYY ou M/YY (ex.: `0623` = `2023`, `8/08` = `2008`, `6/13` = `2013`) e preencher `has_qr_code = true` se existir QR code numa etiqueta interior.
-  - Continuar a marcar `is_old_collection = true` (-> REJEITAR) perante datas `< 2020`, triângulo interior às riscas diagonais com sub-etiqueta de tecido separada por baixo (ex.: "Cotton Cashmere", "Pima Cotton", "Premium Cotton"), vivo turquesa no interior da gola, etiqueta larga antiga com "L/G" estampado, ou `www.tommy.com` SEM QR code e SEM data >= 2020.
+  - Continuar a marcar `is_old_collection = true` (-> REJEITAR) perante datas `< 2020`, etiqueta da antiga linha `Tommy Hilfiger Tailored` com morada `Kreuzlingen` / `Sonnenwiesenstr.` / `SWITZERLAND` (antiga licença Holy Fashion Group, pré-2020), triângulo interior às riscas com sub-etiqueta separada por baixo (ex.: "Cotton Cashmere", "Pima Cotton", "Premium Cotton", "Linen Regular Fit" sem QR), vivo turquesa no interior da gola, etiqueta larga antiga com "L/G" estampado, ou `www.tommy.com` SEM QR code e SEM data >= 2020.
 - Casacos Ultra Light Down — brilho metálico e coleções antigas (`is_old_collection`):
   - Marcar `is_old_collection = true` e REJEITAR nos casacos Ultra Light Down (Uniqlo ou equivalentes) com nylon fortemente brilhante ou efeito espelhado, sobretudo em tons metálicos (bronze, castanho-dourado, cinza-prateado brilhante), típicos de gerações anteriores à transição para acabamentos mate/semi-mate e com menor versatilidade numa rotação sóbria.
   - Penalizar também a estética quando o acabamento brilhante/metálico comprometer a integração com roupa casual neutra, mesmo que o enchimento (ex.: 90% penugem / 10% penas) e o estado de conservação sejam bons.
-- Ralph Lauren antiga (pré-2020): marcar `is_old_collection = true` (-> REJEITAR) em etiqueta "Polo by Ralph Lauren" (com "by"), etiqueta antiga azul-marinho "Ralph Lauren" em letras brancas com o pónei ao centro (sem a palavra "Polo") acompanhada de etiqueta interior branca curta sem código QR nem data, etiquetas antigas de linha descontinuada sem QR code, "Polo Retail Europe / London", "Northern Mariana Islands", ou etiqueta pequena lateral separada com o tamanho. Aprova apenas etiquetas modernas ("Polo Ralph Lauren" sem "by").
+- Ralph Lauren antiga (pré-2020): marcar `is_old_collection = true` (-> REJEITAR) em etiqueta "Polo by Ralph Lauren" (com "by"), etiqueta antiga azul-marinho "Ralph Lauren" em letras brancas com o pónei ao centro (sem a palavra "Polo") acompanhada de etiqueta interior branca curta sem código QR nem data, `POLO RALPH LAUREN` com aba lateral pequena isolada (`L` sem `L/G`) e etiqueta interior `RN 41381` + `SUPPLIER / PO#` sem código QR (~2014–2018), etiquetas antigas de linha descontinuada sem QR code, "Polo Retail Europe / London", "Northern Mariana Islands", ou etiqueta pequena lateral separada com o tamanho. Aprova apenas etiquetas modernas ("Polo Ralph Lauren" sem "by").
 - Gant antiga: etiqueta preta vertical "GANT CARE" com botões suplentes cosidos, etiqueta interior "Made in Great Britain", ou etiquetas antigas com corte largo/quadrado.
 - Lacoste antiga: remendo cosido na base da carcela com "Modèle déposé" / crocodilo / "Lacoste" em cursivo, ou etiqueta quadrada antiga com botões suplentes cosidos diretamente na etiqueta de composição.
 - Títulos ou estética claramente vintage / Y2K / retro / "Old Money Preppy" de revendedores vintage.
@@ -331,7 +335,7 @@ Rejeita de imediato perante QUALQUER um destes sinais:
 - Lista negra absoluta: QUALQUER polo (manga curta ou comprida, piqué ou malha com gola de polo e carcela curta — marcar `is_polo = true`), roupa desportiva/polar/sintética (`sweatpants`, `jogging`, `jogger`, `trackpants`, `tracksuit`, `survêtement`, `fato de treino`, `calções`, `shorts`, `heattech`, `polar`, `polaire`, `fleece`, `pile`), linha Uniqlo UT (KAWS, Warhol, anime/cultura pop), Lacoste Sport, Lacoste Live, crocodilos/brasões/estampados gigantes, camisas Uniqlo e camisas Calvin Klein Slim Fit.
 - Sacoor Brothers e Massimo Dutti: atenção redobrada a cortes Slim Fit estreitos no peito/cintura — rejeita Slim Fit justo e confirma proporções retas.
 - Sintéticos: rejeita TODAS as calças (`category = "pants"`, não apenas chinos) com `synthetic_pct >= 30` ou composição maioritariamente poliéster/nylon/poliamida; rejeita malhas/tops com sintéticos fracos como fibra principal (acrílico, poliéster). Nota: em casacos exteriores acolchoados (`outerwear`), exterior em poliéster/algodão ou nylon é normal.
-- Cortes Super Slim/Body Fit/Skinny ou vintage largos (Ralph Lauren Caldwell, Custom Fit antigo).
+- Cortes Super Slim/Body Fit/Skinny/Custom Slim Fit, camisas de corte Fitted (ex.: Tailored Fitted) ou vintage largos (Ralph Lauren Caldwell, Custom Fit antigo), e camisas formais às riscas finas (`a righe`, `rayures`, `rayas`, `riscas`, `pinstripe`).
 
 TETOS RÍGIDOS DE PREÇO À PORTA (INEGOCIÁVEIS) E CALIBRAÇÃO (ANTI-INFLAÇÃO)
 - NUNCA aproves uma peça cujo preço total à porta ultrapasse o teto da sua categoria/marca nem uses justificações como "ligeiramente acima do teto" (ex.: 24,50 € ou 25,20 € > 24,00 € = REJEIÇÃO IMEDIATA).
@@ -507,15 +511,51 @@ def load_seen() -> dict[str, dict[str, Any]]:
     return {}
 
 
+def prune_recent_repost_signatures(
+    seen: dict[str, dict[str, Any]],
+    now_dt: datetime | None = None,
+) -> None:
+    meta = seen.get("_meta")
+    if not isinstance(meta, dict):
+        return
+    sigs = meta.get("recent_sigs")
+    if not isinstance(sigs, dict):
+        return
+    now_ref = now_dt or datetime.now(timezone.utc)
+    cutoff = now_ref - timedelta(days=max(1, REPOST_DEDUP_DAYS))
+    kept: dict[str, dict[str, Any]] = {}
+    for k, rec in sigs.items():
+        if not isinstance(rec, dict):
+            continue
+        ts_raw = str(rec.get("ts") or "").strip()
+        try:
+            ts_dt = datetime.fromisoformat(ts_raw.replace("Z", "+00:00"))
+            if ts_dt.tzinfo is None:
+                ts_dt = ts_dt.replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        if ts_dt >= cutoff:
+            kept[k] = rec
+    if len(kept) > MAX_SEEN_ENTRIES:
+        ordered = sorted(
+            kept.items(),
+            key=lambda kv: str(kv[1].get("ts") or ""),
+            reverse=True,
+        )[:MAX_SEEN_ENTRIES]
+        kept = dict(ordered)
+    meta["recent_sigs"] = kept
+
+
 def save_seen(seen: dict[str, dict[str, Any]]) -> None:
+    prune_recent_repost_signatures(seen)
     meta = seen.get("_meta")
     entries = {k: v for k, v in seen.items() if k != "_meta"}
-    if len(entries) > 3000:
+    if len(entries) > MAX_SEEN_ENTRIES:
         ordered = sorted(
             entries.items(),
             key=lambda kv: kv[1].get("ts", "") if isinstance(kv[1], dict) else "",
             reverse=True,
-        )[:3000]
+        )[:MAX_SEEN_ENTRIES]
         entries = dict(ordered)
     if meta is not None:
         entries["_meta"] = meta
@@ -2607,6 +2647,29 @@ CHECK_SHIRT_PATTERN = re.compile(
     r"\b(quadretti|cuadritos|vichy|gingham|carreaux|xadrez\s+mi[úu]do)\b",
     re.IGNORECASE,
 )
+STRIPED_SHIRT_PATTERN = re.compile(
+    r"(?<![0-9a-zà-ÿ])(?:"
+    r"a\s+righe|rigat[aeo]|rayures?|ray[ée]e?s?|"
+    r"(?:a|de)\s+rayas|rayas|(?:[àa]s\s+)?riscas?|gestreift|pinstripes?|striped"
+    r")(?![0-9a-zà-ÿ])",
+    re.IGNORECASE,
+)
+CUSTOM_SLIM_FIT_PATTERN = re.compile(
+    r"\bcustom\s+slim(?:\s+fit)?\b",
+    re.IGNORECASE,
+)
+SHIRT_FITTED_CUT_PATTERN = re.compile(
+    r"\bfitted\b",
+    re.IGNORECASE,
+)
+SHIRT_TAILORED_FITTED_DESC_PATTERN = re.compile(
+    r"\btailored\s+fitted\b",
+    re.IGNORECASE,
+)
+TOMMY_KREUZLINGEN_PATTERN = re.compile(
+    r"\b(?:kreuzlingen|sonnenwiesenstr)\b",
+    re.IGNORECASE,
+)
 UNCONFIRMED_MATERIALS = (
     "", "não legível", "não visível", "nao legivel", "nao visivel",
     "desconhecido", "n/a", "null", "none", "-",
@@ -3173,8 +3236,20 @@ def should_skip_before_ai(
         shirt_inch_err = check_shirt_inch_collar_sleeve_violation(size_hay)
         if shirt_inch_err:
             return shirt_inch_err
+    if CUSTOM_SLIM_FIT_PATTERN.search(size_hay):
+        return "corte Custom Slim Fit excluído (afunila na cintura)"
+    if TOMMY_KREUZLINGEN_PATTERN.search(text_hay):
+        return "coleção antiga Tommy Tailored (Kreuzlingen)"
+    if is_shirt and (
+        SHIRT_FITTED_CUT_PATTERN.search(title_l)
+        or SHIRT_FITTED_CUT_PATTERN.search(size_l)
+        or SHIRT_TAILORED_FITTED_DESC_PATTERN.search(desc_l)
+    ):
+        return "camisa de corte Fitted excluída (afunila na cintura)"
     if is_shirt and CHECK_SHIRT_PATTERN.search(title_l):
         return "camisa em xadrez miúdo/vichy"
+    if is_shirt and STRIPED_SHIRT_PATTERN.search(title_l):
+        return "camisa formal às riscas excluída"
     if ("lacoste" in brand_l or "lacoste" in title_l) and BAD_LACOSTE_SIZE_PATTERN.search(title_l):
         return "numeração Lacoste fora de T5"
     meas_err = check_native_measurements_violation(
@@ -4653,6 +4728,11 @@ def apply_audit_gates(
             is_old_collection = True
             audit["is_old_collection"] = True
             audit["is_vintage_label"] = True
+    if TOMMY_KREUZLINGEN_PATTERN.search(" ".join((text_hay, age_markers_l, care_lit_l, care_text_hay.lower()))):
+        is_old_collection = True
+        audit["is_old_collection"] = True
+        audit["is_vintage_label"] = True
+        reasons.append("etiqueta antiga Tommy Tailored (Kreuzlingen/Suíça pré-2020)")
     if is_old_collection is True:
         reasons.append("coleção antiga/vintage")
     if production_year is not None and production_year < 2020:
@@ -4689,8 +4769,24 @@ def apply_audit_gates(
         reasons.append("anúncio com descritor vintage/revendedor")
     if disallowed_pattern is True:
         reasons.append("padrão proibido/datado")
+    if CUSTOM_SLIM_FIT_PATTERN.search(" ".join((size_hay, raw_label.lower(), care_lit_l))):
+        reasons.append("corte Custom Slim Fit excluído (afunila na cintura)")
+    elif care_text_hay:
+        m_csf = CUSTOM_SLIM_FIT_PATTERN.search(care_text_hay)
+        if m_csf and not _AI_SPORT_NEGATION_RE.search(care_text_hay[max(0, m_csf.start() - 40) : m_csf.start()]):
+            reasons.append("corte Custom Slim Fit excluído (afunila na cintura)")
+    if is_shirt and (
+        SHIRT_FITTED_CUT_PATTERN.search(title_l)
+        or SHIRT_FITTED_CUT_PATTERN.search(size_l)
+        or SHIRT_FITTED_CUT_PATTERN.search(raw_label.lower())
+        or SHIRT_FITTED_CUT_PATTERN.search(care_lit_l)
+        or SHIRT_TAILORED_FITTED_DESC_PATTERN.search(desc_l)
+    ):
+        reasons.append("camisa de corte Fitted excluída (afunila na cintura)")
     if is_shirt and CHECK_SHIRT_PATTERN.search(title_l):
         reasons.append("camisa em xadrez miúdo/vichy")
+    if is_shirt and STRIPED_SHIRT_PATTERN.search(title_l):
+        reasons.append("camisa formal às riscas excluída")
     if "uniqlo" in brand_l and UT_PATTERN.search(title_l):
         reasons.append("linha gráfica Uniqlo UT (lista negra)")
     m_sport = SPORT_SYNTHETIC_PATTERN.search(text_hay)
@@ -5397,16 +5493,150 @@ def audit_deal_with_ai(
 # =============================================================================
 # 7. RANKING GLOBAL, ROTAÇÃO JUSTA E ORQUESTRAÇÃO
 # =============================================================================
-def should_evaluate_item(
-    vid: str, price: float, seen: dict[str, dict[str, Any]]
-) -> bool:
-    if IGNORE_SEEN or vid not in seen:
-        return True
-    prev_price = float(seen[vid].get("price") or 0)
+_GENERIC_REPOST_TOKENS = frozenset(
+    {
+        "pull", "pullover", "sweater", "sueter", "jersey", "camisola", "malha", "maglione", "maglia", "trui",
+        "camisa", "chemise", "camicia", "shirt", "overhemd", "hemd",
+        "t", "tshirt", "tee", "camiseta", "maglietta", "herenshirt",
+        "sweat", "sweatshirt", "sudadera", "felpa", "hoodie",
+        "casaco", "veste", "vest", "jacket", "coat", "chaqueta", "cazadora", "blouson", "giacca", "giubbotto",
+        "blazer", "doudoune", "parka", "bomber", "gilet", "colete", "cardigan", "sobrecamisa", "overshirt",
+        "calcas", "calca", "pantalon", "pantalones", "pantaloni", "trousers", "pants", "chino", "chinos", "jeans", "jean",
+        "polo", "haut", "top",
+        "homme", "homem", "uomo", "hombre", "man", "men", "heren", "masculino", "male",
+        "taille", "tamanho", "taglia", "talla", "size", "maat", "tg",
+        "l", "m", "xl", "t5", "fr", "us", "eu", "it", "pt", "es", "5", "41", "42", "44", "46", "34", "35", "36",
+        "de", "da", "do", "das", "dos", "en", "et", "a", "e", "o", "em", "com", "para", "por", "con", "di", "del",
+        "new", "novo", "nova", "neuf", "neuve", "nuovo", "nuevo", "original",
+    }
+)
+
+
+def _norm_ascii_tokens(text: str) -> list[str]:
+    nfd = unicodedata.normalize("NFKD", str(text or ""))
+    plain = "".join(ch for ch in nfd if not unicodedata.combining(ch)).lower()
+    return re.findall(r"[a-z0-9]+", plain)
+
+
+def build_repost_signature(
+    item: dict[str, Any],
+    include_description: bool = False,
+) -> str | None:
+    """
+    Gera assinatura normalizada para detetar republicações idênticas na Vinted (novo vinted_id):
+    - No catálogo (`include_description=False`), exige pelo menos 1 termo distintivo além da marca
+      e do tipo genérico de peça (ex.: 'Casaco Sacoor Azul' -> 'azul'), evitando falsos bloqueios
+      em títulos vagos como 'Pull Ralph Lauren'.
+    - Pós-detalhe (`include_description=True`), inclui hash da descrição normalizada quando presente,
+      cobrindo também títulos genéricos com a mesma descrição.
+    """
+    brand_toks = _norm_ascii_tokens(str(item.get("brand") or ""))
+    title_toks = _norm_ascii_tokens(str(item.get("title") or ""))
+    if not title_toks:
+        return None
+    size_toks = _norm_ascii_tokens(str(item.get("size") or ""))
+    norm_brand = " ".join(brand_toks)
+    norm_title = " ".join(title_toks)
+    norm_size = " ".join(size_toks)
+
+    if include_description:
+        desc_toks = _norm_ascii_tokens(str(item.get("description") or ""))
+        if len(" ".join(desc_toks)) < 12:
+            return None
+        desc_hash = hashlib.sha1(" ".join(desc_toks[:80]).encode("utf-8")).hexdigest()[:12]
+        return f"det:{norm_brand}|{norm_title}|{norm_size}|{desc_hash}"
+
+    brand_set = set(brand_toks)
+    distinguishing = [
+        t for t in title_toks
+        if t not in brand_set and t not in _GENERIC_REPOST_TOKENS and len(t) >= 2
+    ]
+    if not distinguishing:
+        return None
+    return f"cat:{norm_brand}|{norm_title}|{norm_size}"
+
+
+def record_repost_signature(
+    seen: dict[str, dict[str, Any]],
+    item: dict[str, Any],
+    price: float,
+    vid: str,
+    include_description: bool = False,
+) -> None:
+    if REPOST_DEDUP_DAYS <= 0:
+        return
+    sig = build_repost_signature(item, include_description=include_description)
+    if not sig:
+        return
+    meta = seen.get("_meta") if isinstance(seen.get("_meta"), dict) else {}
+    sigs = meta.get("recent_sigs") if isinstance(meta.get("recent_sigs"), dict) else {}
+    sigs[sig] = {
+        "ts": iso_now(),
+        "price": round(float(price), 2),
+        "vid": str(vid),
+    }
+    meta["recent_sigs"] = sigs
+    meta["updated_at"] = iso_now()
+    seen["_meta"] = meta
+
+
+def is_recent_repost(
+    seen: dict[str, dict[str, Any]],
+    item: dict[str, Any],
+    price: float,
+    include_description: bool = False,
+    now_dt: datetime | None = None,
+) -> tuple[bool, str]:
+    if IGNORE_SEEN or REPOST_DEDUP_DAYS <= 0:
+        return False, ""
+    sig = build_repost_signature(item, include_description=include_description)
+    if not sig:
+        return False, ""
+    meta = seen.get("_meta") if isinstance(seen.get("_meta"), dict) else {}
+    sigs = meta.get("recent_sigs") if isinstance(meta.get("recent_sigs"), dict) else {}
+    rec = sigs.get(sig)
+    if not isinstance(rec, dict):
+        return False, ""
+    prev_vid = str(rec.get("vid") or "")
+    cur_vid = str(item.get("vinted_id") or "")
+    if prev_vid and cur_vid and prev_vid == cur_vid:
+        return False, ""
+    ts_raw = str(rec.get("ts") or "").strip()
+    try:
+        ts_dt = datetime.fromisoformat(ts_raw.replace("Z", "+00:00"))
+        if ts_dt.tzinfo is None:
+            ts_dt = ts_dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return False, ""
+    now_ref = now_dt or datetime.now(timezone.utc)
+    if (now_ref - ts_dt) > timedelta(days=REPOST_DEDUP_DAYS):
+        return False, ""
+    prev_price = float(rec.get("price") or 0.0)
     if prev_price > 0 and price <= prev_price * (1.0 - RE_ALERT_PRICE_DROP_RATIO):
-        log.info("Queda relevante de preço em #%s: %.2f € -> %.2f €", vid, prev_price, price)
+        return False, ""
+    return True, f"republicação recente de #{prev_vid or '?'} ({prev_price:.2f} €)"
+
+
+def should_evaluate_item(
+    vid: str,
+    price: float,
+    seen: dict[str, dict[str, Any]],
+    item: dict[str, Any] | None = None,
+) -> bool:
+    if IGNORE_SEEN:
         return True
-    return False
+    if vid in seen:
+        prev_price = float(seen[vid].get("price") or 0)
+        if prev_price > 0 and price <= prev_price * (1.0 - RE_ALERT_PRICE_DROP_RATIO):
+            log.info("Queda relevante de preço em #%s: %.2f € -> %.2f €", vid, prev_price, price)
+            return True
+        return False
+    if item is not None:
+        is_rep, rep_reason = is_recent_repost(seen, item, price, include_description=False)
+        if is_rep:
+            log.info("  [SKIP republicação] #%s (%s): %s", vid, str(item.get("title") or "")[:35], rep_reason)
+            return False
+    return True
 
 
 def rank_approved_deals(approved_pool: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -5626,12 +5856,15 @@ def main() -> None:
         for item in items:
             vid = item["vinted_id"]
             price = float(item["price"])
-            if not should_evaluate_item(vid, price, seen):
+            if not should_evaluate_item(vid, price, seen, item=item):
+                if vid not in seen:
+                    seen[vid] = {"ts": iso_now(), "price": price, "watch": watch.get("id", "")}
                 continue
 
             ok, reason = passes_deterministic_filters(watch, item)
             if not ok:
                 seen[vid] = {"ts": iso_now(), "price": price, "watch": watch.get("id", "")}
+                record_repost_signature(seen, item, price, vid, include_description=False)
                 log.debug("  [SKIP] #%s (%s): %s", vid, item["title"][:35], reason)
                 continue
 
@@ -5660,9 +5893,20 @@ def main() -> None:
         price = float(item["price"])
         ref = float(watch.get("market_ref_price") or 0)
         seen[vid] = {"ts": iso_now(), "price": price, "watch": watch.get("id", "")}
+        record_repost_signature(seen, item, price, vid, include_description=False)
 
         prev_size = (item.get("size") or "").strip()
         item = enrich_item_details(item)
+        is_rep_det, rep_det_reason = is_recent_repost(seen, item, price, include_description=True)
+        if is_rep_det:
+            log.info(
+                "  [SKIP republicação pós-detalhe] #%s (%s): %s",
+                vid,
+                item["title"][:35],
+                rep_det_reason,
+            )
+            return False
+        record_repost_signature(seen, item, price, vid, include_description=True)
         if not _is_valid_size_value(item.get("size") or "") and _is_valid_size_value(prev_size):
             item["size"] = prev_size
         has_valid_size = _is_valid_size_value(item.get("size") or "")

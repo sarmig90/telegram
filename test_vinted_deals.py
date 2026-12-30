@@ -2322,14 +2322,15 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
         self.assertEqual(m_post.call_args[0][0], "https://router.requesty.ai/v1/chat/completions")
         self.assertIn(("requesty", "google/gemma-4-31b-it", True, False), recorded)
 
-        # 4. Fase 1 (3.1-flash-lite) + Fase 2 (requesty:google/gemma-4-31b-it) -> confirmação independente (sem teto 7)
+        # 4. Fase 1 (3.1-flash-lite) + Fase 2 (requesty:google/gemma-4-31b-it) -> travão de rigor <= 7 (confirmed_lite)
         pipe_indep = core.TwoStageAuditPipeline(max_stage2_per_run=4, stage2_enabled=True, min_stage1_score=7)
         res_indep = pipe_indep.run(
-            stage1_fn=lambda: {"approved": True, "score": 8, "stage1_model": "gemini-3.1-flash-lite"},
-            stage2_fn=lambda s1: {"approved": True, "score": 8, "stage2_model": "requesty:google/gemma-4-31b-it"},
+            stage1_fn=lambda: {"approved": True, "score": 9, "stage1_model": "gemini-3.1-flash-lite"},
+            stage2_fn=lambda s1: {"approved": True, "score": 9, "stage2_model": "requesty:google/gemma-4-31b-it"},
         )
-        self.assertEqual(res_indep["stage2_status"], "confirmed")
-        self.assertEqual(res_indep["score"], 8)
+        self.assertEqual(res_indep["stage2_status"], "confirmed_lite")
+        self.assertEqual(res_indep["score"], 7)
+        self.assertIn("2.ª verificação em modelo gemma-4", res_indep["score_cap_reasons"])
 
         # 5. Auto-validação Requesty (Fase 1 e Fase 2 iguais) -> teto 7 (confirmed_lite)
         pipe_self = core.TwoStageAuditPipeline(max_stage2_per_run=4, stage2_enabled=True, min_stage1_score=7)
@@ -2369,6 +2370,139 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
             with self.assertRaises(_req.HTTPError):
                 vd.call_requesty_vision("prompt", [b"jpg"])
             self.assertTrue(vd._REQUESTY_EXHAUSTED)
+
+    def test_custom_slim_fit_shirt_fitted_striped_and_tommy_kreuzlingen_blocked(self):
+        # 1. Camisa Tommy Tailored Fitted às riscas (caso real italiano) bloqueada a 0 €
+        for title, brand, desc in (
+            ("Camicia Tommy Hilfiger Uomo Taglia L 41/16 Tailored Fitted Azzurra a Righe", "Tommy Hilfiger", ""),
+            ("Camicia Tommy Hilfiger azzurra a righe L", "Tommy Hilfiger", ""),
+            ("Chemise Gant rayures bleu L", "Gant", ""),
+            ("Camisa Ralph Lauren às riscas L", "Ralph Lauren", ""),
+            ("Camisa Tommy Hilfiger Fitted branca L", "Tommy Hilfiger", ""),
+            ("Polo Ralph Lauren herenshirt Custom Slim Fit maat L", "Ralph Lauren", ""),
+            ("Camisa Tommy Hilfiger L", "Tommy Hilfiger", "Etiqueta Sonnenwiesenstr 21 Kreuzlingen"),
+        ):
+            skip = vd.should_skip_before_ai(
+                title=title,
+                brand=brand,
+                description=desc,
+                size="L",
+                photo_count=6,
+                door_price=18.50,
+            )
+            self.assertIsNotNone(skip, f"Devia bloquear a 0 €: {title!r}")
+
+        # 2. Camisa Oxford lisa Slim Fit da Ralph Lauren (sem Fitted/Custom Slim/Riscas) NÃO é bloqueada
+        self.assertIsNone(
+            vd.should_skip_before_ai(
+                title="Camicia Polo Ralph Lauren Oxford beige Slim Fit - Taglia L",
+                brand="Ralph Lauren",
+                size="L",
+                photo_count=6,
+                door_price=19.95,
+            )
+        )
+
+        # 3. Gates pós-IA bloqueiam Custom Slim Fit na etiqueta, camisa Fitted na etiqueta e Kreuzlingen/SWITZERLAND
+        res_csf = vd.apply_audit_gates(
+            _valid_audit(category="top", score=8, label_size_raw="L/G CUSTOM SLIM FIT"),
+            door_price=15.00,
+            brand="Ralph Lauren",
+            title="Ralph Lauren herenshirt maat L",
+            photo_count=6,
+        )
+        self.assertFalse(res_csf["approved"])
+        self.assertTrue(any("Custom Slim Fit" in r for r in res_csf["audit_gate_reasons"]))
+
+        res_fitted = vd.apply_audit_gates(
+            _valid_audit(category="top", score=8, label_size_raw="41/16 Fitted"),
+            door_price=17.32,
+            brand="Tommy Hilfiger",
+            title="Camicia Tommy Hilfiger L 41/16",
+            photo_count=6,
+        )
+        self.assertFalse(res_fitted["approved"])
+        self.assertTrue(any("Fitted" in r for r in res_fitted["audit_gate_reasons"]))
+
+        res_krz = vd.apply_audit_gates(
+            _valid_audit(
+                category="top",
+                score=8,
+                is_old_collection=False,
+                age_markers_found="Sonnenwiesenstr. 21 CH 8280 Kreuzlingen SWITZERLAND",
+            ),
+            door_price=17.32,
+            brand="Tommy Hilfiger",
+            title="Camisa Tommy Hilfiger azul L",
+            photo_count=6,
+        )
+        self.assertFalse(res_krz["approved"])
+        self.assertTrue(res_krz["is_old_collection"])
+        self.assertTrue(any("Kreuzlingen" in r for r in res_krz["audit_gate_reasons"]))
+
+        # 4. Prompts (monolítico e modulares) contêm as novas cláusulas
+        for p_txt in (
+            vd.AUDITOR_SYSTEM_PROMPT,
+            vd.build_vinted_system_prompt(brand="Tommy Hilfiger", category="top", stage=1),
+            vd.build_vinted_system_prompt(brand="Ralph Lauren", category="top", stage=2),
+        ):
+            self.assertIn("Custom Slim Fit", p_txt)
+            self.assertIn("Fitted", p_txt)
+        self.assertIn("Kreuzlingen", vd.build_vinted_system_prompt(brand="Tommy Hilfiger", category="top", stage=1))
+        self.assertIn("RN 41381", vd.build_vinted_system_prompt(brand="Ralph Lauren", category="top", stage=1))
+
+    def test_repost_signature_dedup_7_days_generic_safety_price_drop_and_10k_seen_cap(self):
+        from datetime import datetime, timedelta, timezone
+
+        self.assertGreaterEqual(vd.MAX_SEEN_ENTRIES, 10000)
+        self.assertEqual(vd.REPOST_DEDUP_DAYS, 7)
+
+        seen = {}
+        item_orig = {
+            "vinted_id": "11319990166",
+            "title": "Casaco Sacoor Azul",
+            "brand": "Sacoor Brothers",
+            "size": "L",
+            "price": 17.50,
+            "description": "Casaco azul marinho em excelente estado usado poucas vezes.",
+        }
+        seen[item_orig["vinted_id"]] = {"ts": vd.iso_now(), "price": 17.50, "watch": "sacoor"}
+        vd.record_repost_signature(seen, item_orig, 17.50, item_orig["vinted_id"], include_description=False)
+        vd.record_repost_signature(seen, item_orig, 17.50, item_orig["vinted_id"], include_description=True)
+
+        # 1. Republicação idêntica com novo vinted_id ao mesmo preço -> bloqueada
+        item_repost = dict(item_orig, vinted_id="11399999999")
+        self.assertFalse(vd.should_evaluate_item(item_repost["vinted_id"], 17.50, seen, item=item_repost))
+
+        # 2. Republicação com queda de preço >= 15% (17.50 -> 14.50) -> permitida
+        self.assertTrue(vd.should_evaluate_item(item_repost["vinted_id"], 14.50, seen, item=item_repost))
+
+        # 3. Republicação após expirarem os 7 dias -> permitida
+        future_dt = datetime.now(timezone.utc) + timedelta(days=8)
+        is_rep_old, _ = vd.is_recent_repost(seen, item_repost, 17.50, include_description=False, now_dt=future_dt)
+        self.assertFalse(is_rep_old)
+
+        # 4. Título genérico ("Pull Ralph Lauren") NÃO bloqueia no catálogo (evita falsos positivos entre vendedores),
+        #    mas bloqueia no pós-detalhe se a descrição for idêntica!
+        item_gen1 = {
+            "vinted_id": "20001",
+            "title": "Pull Ralph Lauren",
+            "brand": "Ralph Lauren",
+            "size": "L",
+            "price": 15.0,
+            "description": "Camisola usada duas vezes, envio rapido em 24h.",
+        }
+        item_gen2_other_seller = dict(item_gen1, vinted_id="20002", description="Outro vendedor completamente diferente.")
+        item_gen2_repost = dict(item_gen1, vinted_id="20003")
+
+        self.assertIsNone(vd.build_repost_signature(item_gen1, include_description=False))
+        vd.record_repost_signature(seen, item_gen1, 15.0, item_gen1["vinted_id"], include_description=True)
+
+        self.assertTrue(vd.should_evaluate_item("20002", 15.0, seen, item=item_gen2_other_seller))
+        is_rep_other, _ = vd.is_recent_repost(seen, item_gen2_other_seller, 15.0, include_description=True)
+        self.assertFalse(is_rep_other)
+        is_rep_same_desc, _ = vd.is_recent_repost(seen, item_gen2_repost, 15.0, include_description=True)
+        self.assertTrue(is_rep_same_desc)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
