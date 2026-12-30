@@ -19,3 +19,30 @@
 00:02:14 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
 00:02:14 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 00:03:23 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): NOVOTECK HK-098 Leitor de cartões 3 em 1 USB-C, 1 unidade — O desconto real de 33% face à mediana de mercado (15,99€) não atinge o limiar de 35% e o mínimo histórico não foi comprovado por fonte independente.
+
+===== RUN 2026-12-30 00:05:35 WET (#52642501454) =====
+00:05:35 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:05:35 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292477 (ASIN=B00XAFFABQ, modelo=gemini-3.1-flash-lite)...
+00:05:40 | INFO | Pesquisa web [tinysearch] 'NIVEA MEN Sensitive Bálsamo after shave para pele sensível sem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [3 hoje, 13092 mês]
+00:05:42 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.36 EUR vs mediana 22.77 EUR, -59%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:05:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292478 (ASIN=B0HBCNNJLN, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:05:49 | INFO | Pesquisa web [tinysearch] 'Mentos Incredible Chew Cola Rebuçados mastigáveis de cola 20 preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [4 hoje, 13093 mês]
+00:05:55 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Mentos Incredible Chew Cola, caixa com 20 unidades — O preço promocional de 15,97€ é inferior à média de mercado, mas não atinge o limiar de desconto necessário para ser considerado imperdível, sendo inclusive superior ao preço encontrado na Placido Shop.
+00:05:56 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:05:56 | INFO | [PortugalGeek] Sem novas publicações.
+00:05:56 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:05:56 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:05:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:05:56 | INFO | [Chollometro] Sem novas publicações.
+00:05:57 | INFO | Pesquisa reviews [tinysearch] 'NIVEA MEN Sensitive Bálsamo After Shave review pros cons problemas' -> 10 resultado(s) [5 hoje, 13094 mês]
+00:05:57 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:05:57 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:05:57 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:05:57 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:05:57 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (1 imagem(ns))...
+00:05:58 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+00:06:43 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+00:06:43 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+00:06:44 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+00:06:44 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+00:06:50 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (1/95 hoje)): NIVEA MEN Sensitive Bálsamo After Shave 100 ml (Pack de 3 unidades) (-63% / 16.26 EUR)
