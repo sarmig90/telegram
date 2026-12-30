@@ -6134,3 +6134,26 @@
 23:25:37 | INFO | [Descontos AINANAS] Sem novas publicações.
 23:25:37 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 23:25:37 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-30 23:31:04 WET (#52862469723) =====
+23:31:04 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+23:31:05 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:31:05 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292754 (ASIN=B0H2F3C5QF, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:31:09 | INFO | Pesquisa web [tinysearch] 'Demegimi T-shirt às riscas de manga comprida com decote abotoado preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [654 hoje, 13743 mês]
+23:31:11 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.41 EUR vs mediana 8.48 EUR, -24%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:31:11 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:31:11 | INFO | [PortugalGeek] Sem novas publicações.
+23:31:11 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:31:11 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:31:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:31:12 | INFO | [Chollometro] Sem novas publicações.
+23:31:13 | INFO | Pesquisa reviews [tinysearch] 'Demegimi T-shirt de manga comprida com decote abotoado review pros cons problemas' -> 10 resultado(s) [655 hoje, 13744 mês]
+23:31:13 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+23:31:13 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:31:13 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:31:13 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:31:13 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+23:31:14 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+23:31:14 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+23:31:14 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+23:31:15 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Demegimi T-shirt de manga comprida com decote abotoado (1 unidade) — Rejeitado por falta de fontes independentes válidas para o mesmo modelo Demegimi; as evidências de mercado referem-se a marcas diferentes (Zara, Bershka), impossibilitando a validação do desconto real e da relação qualidade/preço face ao mercado.
