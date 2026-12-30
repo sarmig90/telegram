@@ -1314,3 +1314,27 @@
 07:40:50 | INFO | [Descontos AINANAS] Sem novas publicações.
 07:40:50 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 07:40:50 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-30 07:46:02 WET (#52705645014) =====
+07:46:02 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+07:46:02 | INFO | [Dezcontos.pt] Sem novas publicações.
+07:46:02 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+07:46:02 | INFO | [PortugalGeek] Sem novas publicações.
+07:46:02 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+07:46:03 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185583 (ASIN=B075RFD1HR, modelo=gemini-3.1-flash-lite)...
+07:46:08 | INFO | Pesquisa web [tinysearch] 'Chupa-chupas Cerdán Conde Drácula com sabor a cereja e recheio preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [64 hoje, 13153 mês]
+07:46:11 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Cerdán Chupa-chupas Conde Drácula, Pack 200 unidades — O preço promocional de 13,16€ está praticamente alinhado com o valor de mercado habitual em lojas especializadas (média de ~13,78€), não representando um desconto real significativo. [Bloqueado Python: mediana real 13.78 EUR -> -4%]
+07:46:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+07:46:12 | INFO | [Chollometro] A avaliar chollometro/91286 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+07:46:16 | INFO | Pesquisa web [tinysearch] 'Maletín artista Pokémon Crayola 115 piezas preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [65 hoje, 13154 mês]
+07:47:06 | WARNING | Modelo gemini-3.1-flash-lite indisponível (504 após 44.4s) na Etapa 1 — failover imediato no pool.
+07:47:08 | WARNING | API Gemini indisponível (503 em 1.5s) em gemma-4-31b-it. Nova tentativa em 8s...
+07:47:16 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 0.4s) na Etapa 1 — failover imediato no pool.
+07:47:59 | INFO | [Chollometro] Candidato aprovado no crivo Python (12.0 EUR vs mediana 32.47 EUR, -63%, gemma-4-26b-a4b-it) -> fila 2.ª auditoria.
+07:48:01 | INFO | Pesquisa reviews [tinysearch] 'Crayola, Maletín artista Pokémon, 115 piezas review pros cons problemas' -> 10 resultado(s) [66 hoje, 13155 mês]
+07:48:01 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+07:48:01 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+07:48:01 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+07:48:01 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+07:48:01 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+07:48:55 | INFO | [Chollometro] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemma-4-26b-a4b-it | Validado em lote por requesty:google/gemma-4-31b-it (13/190 hoje)): Crayola, Maletín artista Pokémon, 115 peças (-63% / 20.47 EUR)
