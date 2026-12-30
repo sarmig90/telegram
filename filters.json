@@ -1,4 +1,3 @@
-
 {
   "stage1_models": [
     "gemini-3.5-flash-lite",
@@ -13,7 +12,6 @@
     "gemini-4-hydrogen",
     "gemini-3.8-flash",
     "gemini-3.6-flash",
-    "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
     "requesty:google/gemma-4-31b-it",
     "groq:openai/gpt-oss-120b",
     "groq:qwen/qwen3.8-27b"
@@ -21,6 +19,7 @@
   "fallback_verifiers": [
     "nvidia:qwen/qwen4-35b-a3b",
     "openrouter:z-ai/glm-5.3:free",
+    "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
     "gemma-4-31b-it",
     "openrouter:openrouter/free"
   ],
@@ -28,7 +27,6 @@
   "nvidia_enable_thinking": false,
   "external_vision_enabled": true,
   "external_vision_models": [
-    "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b",
     "requesty:google/gemma-4-31b-it"
   ],
   "nvidia_timeout_seconds": 45,
@@ -124,7 +122,7 @@
   "price_drop_bypass_pct": 10,
   "channel_history_days": 90,
   "pending_verify_max_hours": 2,
-  "max_verify_batch": 3,
+  "max_verify_batch": 2,
   "max_verify_retries": 3,
   "request_delay_seconds": 5,
   "gemma_delay_seconds": 15,
