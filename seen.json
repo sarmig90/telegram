@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291535",
     "bilbiamtengarsada/291536",
     "chollometro/91163",
     "descontosAinanas/184956",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185698",
     "bilbiamtengarsada/292635",
     "bilbiamtengarsada/292636",
-    "chollometro/91307"
+    "chollometro/91307",
+    "bilbiamtengarsada/292637"
   ],
   "alerted_items": {
     "asin:B0DR28N32L": {
@@ -4245,6 +4245,10 @@
     "asin:B0GJZC1M2J": {
       "ts": 1798647974,
       "price": 37.01
+    },
+    "asin:B0FD3R6VZD": {
+      "ts": 1798648311,
+      "price": 27.5
     }
   },
   "evaluated_fingerprints": [
@@ -12243,6 +12247,30 @@
       "ts": 1798647974.2689312,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292636"
+    },
+    {
+      "tokens": [
+        "greenkinder",
+        "camara",
+        "fotografica",
+        "infantil",
+        "instantanea",
+        "video",
+        "hd",
+        "1080p",
+        "cartao",
+        "rolos"
+      ],
+      "codes": [
+        "1080p"
+      ],
+      "strong_codes": [
+        "1080p"
+      ],
+      "price": 27.5,
+      "ts": 1798648311.3940387,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292637"
     }
   ],
   "pending_verify": {},
@@ -15305,7 +15333,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 392
+      "2026-12-30": 394
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15349,7 +15377,7 @@
       "2026-12-27": 117,
       "2026-12-28": 87,
       "2026-12-29": 80,
-      "2026-12-30": 31
+      "2026-12-30": 34
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -15369,7 +15397,7 @@
       "2026-12-27": 365,
       "2026-12-28": 490,
       "2026-12-29": 471,
-      "2026-12-30": 204
+      "2026-12-30": 206
     },
     "vinted": {
       "2026-12-13": 6,
@@ -26411,24 +26439,18 @@
         "p": 37.01,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FD3R6VZD": [
+      {
+        "ts": 1798648311,
+        "p": 27.5,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798642030,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292628",
-      "produto": "Beurer FM90 Massajador de pés, 1 unidade",
-      "promo": 101.65,
-      "market": 140.17,
-      "disc": 27,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço habitual médio 162,5 €, promoção 101,65 € → poupança de 60,85 € (38 %). Desconto real superior a 35 %. [Bloqueado Python (2.ª auditoria): teto média 90d…",
-      "url": "https://www.amazon.es/dp/B07H7QZVSP"
-    },
     {
       "ts": 1798642080,
       "channel": "Dezcontos.pt",
@@ -26610,6 +26632,19 @@
       "stage": "2.ª auditoria",
       "reason": "Não foram encontradas fontes independentes com o mesmo produto; sem preço de mercado habitual não se pode confirmar o desconto.",
       "url": "https://www.amazon.es/dp/B0FXSJJ7KC"
+    },
+    {
+      "ts": 1798648311,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292637",
+      "produto": "GREENKINDER Câmara Fotográfica Infantil Instantânea com vídeo HD 1080p, cartão e 5 rolos",
+      "promo": 27.5,
+      "market": 46.74,
+      "disc": 41,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do desconto aparente de 41% face ao preço indicado na imagem (46,74 EUR), não existem retalhistas independentes suficientes nem histórico verificado na…",
+      "url": "https://www.amazon.es/dp/B0FD3R6VZD"
     }
   ],
   "stage1_usage": {
@@ -26806,7 +26841,8 @@
       1798643233.9224808,
       1798643250.5008545,
       1798643760.3925135,
-      1798644062.581864
+      1798644062.581864,
+      1798648311.3939893
     ],
     "gemini-3.1-flash-lite": [
       1798642910.4448204,
@@ -26916,8 +26952,8 @@
         "super_published": 52
       },
       "2026-12-30": {
-        "seen": 160,
-        "evaluated": 153,
+        "seen": 161,
+        "evaluated": 154,
         "published": 70,
         "super_published": 36
       }
@@ -27602,7 +27638,7 @@
       "e2_batches": 91,
       "e2_batches_vision": 66,
       "rej_low_disc": 77,
-      "rej_no_sources": 64,
+      "rej_no_sources": 65,
       "rej_low_qual": 4,
       "rej_dup": 73,
       "rej_local": 21,
