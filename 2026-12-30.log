@@ -5293,3 +5293,26 @@
 20:07:21 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
 20:07:21 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 20:07:23 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Reebok Viva Speed, 1 par — O preço promocional de 24,39€ representa um desconto real de 32% face à mediana de mercado de 36,00€. Embora não atinja o limiar de 35%, o valor absoluto é excecionalmente baixo para uma sapatilha de corrida de marca reconhecida, justificando a aprovação como oportunidade de compra sólida. [Bloqueado Python (2.ª auditoria): mediana real 22.20 EUR -> +10%]
+
+===== RUN 2026-12-30 20:11:03 WET (#52830701840) =====
+20:11:03 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+20:11:03 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:11:04 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/292608): bilbiamtengarsada/292727
+20:11:04 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292728 (ASIN=B0G2BZ5JN9, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:11:12 | INFO | Pesquisa web [tinysearch] 'Reebok Floatzig Double Sapatilhas desportivas para homem preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [577 hoje, 13666 mês]
+20:11:15 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (61.0 EUR vs mediana 94.0 EUR, -35%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:11:15 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292729 (ASIN=B0FBFYQZ7Q, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:11:16 | INFO | Pesquisa web [tinysearch] 'Reebok Engine LT Sapatilhas casuais para homem preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [578 hoje, 13667 mês]
+20:12:06 | WARNING | Timeout em gemini-3.1-flash-lite após 45.1s na Etapa 1 — failover imediato no pool.
+20:12:39 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 32.8s) na Etapa 1 — failover imediato no pool.
+20:12:40 | WARNING | API Gemini indisponível (503 em 0.5s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+20:12:48 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.8s) na Etapa 1 — failover imediato no pool.
+20:12:48 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+20:12:50 | INFO | Pesquisa reviews [tinysearch] 'Reebok Floatzig Double, 1 par review pros cons problemas' -> 7 resultado(s) [579 hoje, 13668 mês]
+20:12:50 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:12:50 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:12:50 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:12:50 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:12:50 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+20:13:46 | INFO | Amazon EU [B0G2BZ5JN9]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=1) -> nenhuma mais barata que 61.00 € [308/900 hoje, 6731 mês]
+20:13:49 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (67/190 hoje)): Reebok Floatzig Double, 1 par (-35% / 33.0 EUR)
