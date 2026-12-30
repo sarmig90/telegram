@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291566",
     "bilbiamtengarsada/291567",
     "bilbiamtengarsada/291568",
     "bilbiamtengarsada/291569",
@@ -2005,13 +2004,10 @@
     "bilbiamtengarsada/292682",
     "bilbiamtengarsada/292683",
     "bilbiamtengarsada/292684",
-    "descontosAinanas/185713"
+    "descontosAinanas/185713",
+    "bilbiamtengarsada/292685"
   ],
   "alerted_items": {
-    "asin:B0DJCH34H2": {
-      "ts": 1798566987,
-      "price": 31.46
-    },
     "asin:B07VNV6RDX": {
       "ts": 1798567727,
       "price": 71.06
@@ -4211,6 +4207,10 @@
     "asin:B0771ND3VV": {
       "ts": 1798653353,
       "price": 77.47
+    },
+    "asin:B0FDQGZL7C": {
+      "ts": 1798653685,
+      "price": 18.34
     }
   },
   "evaluated_fingerprints": [
@@ -12012,6 +12012,25 @@
       "ts": 1798653353.458234,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292684"
+    },
+    {
+      "tokens": [
+        "meyuxg",
+        "capas",
+        "elasticas",
+        "veludo",
+        "apoios",
+        "bracos",
+        "cadeira",
+        "escritorio",
+        "removiveis"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 18.34,
+      "ts": 1798653685.1275218,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292685"
     }
   ],
   "pending_verify": {},
@@ -12184,24 +12203,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "puma",
-        "sapatilhas",
-        "milenio",
-        "tech",
-        "suede",
-        "homem",
-        "par"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 31.46,
-      "ts": 1798566987.9574003,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292381",
-      "produto": "PUMA Sapatilhas Milenio Tech Suede para homem, 1 par"
-    },
     {
       "tokens": [
         "c.a.m.p",
@@ -15108,7 +15109,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 467
+      "2026-12-30": 468
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15190,13 +15191,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0D1BY7XTL": [
-      {
-        "ts": 1798307064,
-        "p": 9.1,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0HHFBNXGJ": [
       {
         "ts": 1798307101,
@@ -26226,24 +26220,18 @@
         "p": 77.47,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FDQGZL7C": [
+      {
+        "ts": 1798653685,
+        "p": 18.34,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798649926,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292657",
-      "produto": "Philips Lumea IPL Série 9000 BRI938/00, 1 unidade",
-      "promo": 406.6,
-      "market": 555.43,
-      "disc": 27,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço habitual médio 559,99 €; promoção 406,60 € gera poupança de 153,39 € (27 %). Desconto insuficiente para classificar como imperdível.",
-      "url": "https://www.amazon.es/dp/B0H2F4JCGF"
-    },
     {
       "ts": 1798649926,
       "channel": "Dezcontos.pt",
@@ -26425,6 +26413,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 145,00 EUR fica abaixo do mercado de referência (179,56 EUR), mas o desconto real de 19% não atinge o limiar mínimo de 35% necessário pa…",
       "url": "https://www.amazon.es/dp/B0CST33C5W"
+    },
+    {
+      "ts": 1798653685,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292685",
+      "produto": "MeYuxg Capas elásticas de veludo para apoios de braços de cadeira de escritório (1 par)",
+      "promo": 18.34,
+      "market": 24.39,
+      "disc": 25,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Trata-se de uma marca genérica/desconhecida sem presença em retalhistas independentes na evidência, impedindo uma validação de mercado rigorosa.",
+      "url": "https://www.amazon.es/dp/B0FDQGZL7C"
     }
   ],
   "stage1_usage": {
@@ -26664,7 +26665,8 @@
       1798652493.265748,
       1798652753.7325284,
       1798652768.8989785,
-      1798653353.4581923
+      1798653353.4581923,
+      1798653685.1274798
     ],
     "gemini-3.1-flash-lite": [
       1798642910.4448204,
@@ -26774,8 +26776,8 @@
         "super_published": 52
       },
       "2026-12-30": {
-        "seen": 207,
-        "evaluated": 195,
+        "seen": 208,
+        "evaluated": 196,
         "published": 87,
         "super_published": 42
       }
@@ -27460,7 +27462,7 @@
       "e2_batches": 109,
       "e2_batches_vision": 76,
       "rej_low_disc": 91,
-      "rej_no_sources": 73,
+      "rej_no_sources": 74,
       "rej_low_qual": 7,
       "rej_dup": 91,
       "rej_local": 24,
