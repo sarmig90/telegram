@@ -2352,3 +2352,33 @@
 10:54:37 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 10:54:41 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (11/95 hoje)): Gym Nutrition Creatina Monohidratada Extrapura, 500 g (147 doses) (-30% / 3.34 EUR)
 10:54:43 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (11/95 hoje)): Speedo Essential Calções de banho 13" para criança, 1 unidade (-45% / 10.17 EUR)
+
+===== RUN 2026-12-30 10:55:50 WET (#52735230174) =====
+10:55:50 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:55:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292562 (ASIN=B0105US20Y, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:55:51 | INFO | Pesquisa web [tinysearch] 'ABB SD202/63 Interruptor seccionador bipolar de 63 A preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [207 hoje, 13296 mês]
+10:55:58 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.39 EUR vs mediana 18.0 EUR, -37%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:55:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292563 (ASIN=B084BJWM92, modelo=gemini-3.5-flash-lite)...
+10:56:20 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [115/900 hoje, 6538 mês]
+10:56:20 | INFO | Pesquisa web [tinysearch] 'THE PROTEIN WORKS Diet Breakfast 360 Gold Preparado para pequeno-almoço preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [208 hoje, 13297 mês]
+10:56:20 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+10:56:20 | INFO | Pesquisa web [exa] 'THE PROTEIN WORKS Diet Breakfast 360 Gold Preparado para pequeno-almoço preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [44/45 hoje, 988 mês]
+10:56:27 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): THE PROTEIN WORKS Diet Breakfast 360 Gold Caramel Latte, 500 g — O preço promocional de 11,96 € com Subscreva e Poupe representa um desconto de cerca de 19% face aos 14,70 € habituais noutra variante de 500g na Amazon, ficando abaixo dos 20,22 € indicados na imagem, mas sem atingir o limiar de 35% necessário para ser considerado imperdível.
+10:56:28 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:56:28 | INFO | [PortugalGeek] Sem novas publicações.
+10:56:28 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:56:28 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DZCVR2FY): descontosAinanas/185615
+10:56:28 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0DMWBSC31): descontosAinanas/185616
+10:56:29 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FST1GGJD): descontosAinanas/185617
+10:56:29 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:56:29 | INFO | [Chollometro] Sem novas publicações.
+10:56:30 | INFO | Pesquisa reviews [tinysearch] 'ABB SD202/63 Interruptor seccionador bipolar de 63 A review pros cons problemas' -> 10 resultado(s) [209 hoje, 13298 mês]
+10:56:30 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+10:56:30 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+10:56:30 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+10:57:14 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+10:57:14 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+10:57:14 | WARNING | Quota diária (RPD) esgotada em gemini-3.6-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+10:57:14 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+10:58:08 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://lojadoeletricista.pt/produto/interruptor-2p-63a-abb/ -> https://manutencao.lojadoeletricista.pt/
+10:58:11 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (19/190 hoje)): ABB SD202/63 Interruptor seccionador bipolar de 63 A (1 unidade) (-41% / 7.81 EUR)
