@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291573",
-    "bilbiamtengarsada/291574",
     "bilbiamtengarsada/291575",
     "bilbiamtengarsada/291576",
     "bilbiamtengarsada/291577",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/292687",
     "bilbiamtengarsada/292688",
     "descontosAinanas/185714",
-    "descontosAinanas/185715"
+    "descontosAinanas/185715",
+    "bilbiamtengarsada/292689",
+    "bilbiamtengarsada/292690"
   ],
   "alerted_items": {
     "asin:B000M9T5V4": {
@@ -2593,10 +2593,6 @@
     "asin:B093HT7FQ6": {
       "ts": 1798619958,
       "price": 4.77
-    },
-    "asin:B0GH8K643G": {
-      "ts": 1798567855,
-      "price": 20.32
     },
     "asin:B0BQ6YBQ1K": {
       "ts": 1798568182,
@@ -4223,27 +4219,16 @@
     "asin:B09ZQF5GZW": {
       "ts": 1798654314,
       "price": 26.15
+    },
+    "asin:B00XA0WILG": {
+      "ts": 1798654558,
+      "price": 1.36
+    },
+    "asin:B0FC2VLBKH": {
+      "ts": 1798654559
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "bravell",
-        "torneira",
-        "cozinha",
-        "extraivel",
-        "aco",
-        "inoxidavel",
-        "modos",
-        "jato"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 20.32,
-      "ts": 1798567855.6303995,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292386"
-    },
     {
       "tokens": [
         "canal",
@@ -12068,6 +12053,26 @@
       "ts": 1798654314.782453,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185715"
+    },
+    {
+      "tokens": [
+        "milka",
+        "chips",
+        "ahoy",
+        "tablete",
+        "chocolate",
+        "leite",
+        "bolacha",
+        "100"
+      ],
+      "codes": [
+        "100"
+      ],
+      "strong_codes": [],
+      "price": 1.36,
+      "ts": 1798654558.7789087,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292689"
     }
   ],
   "pending_verify": {},
@@ -15168,7 +15173,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 476
+      "2026-12-30": 477
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15250,34 +15255,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B08THYJ51C": [
-      {
-        "ts": 1798307129,
-        "p": 23.99,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B092C8F1BQ": [
-      {
-        "ts": 1798307176,
-        "p": 18.81,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0CKWGQMNP": [
-      {
-        "ts": 1798307451,
-        "p": 85.37,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0DQYHD9NC": [
-      {
-        "ts": 1798307463,
-        "p": 35.18,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0DGXXDL7K": [
       {
         "ts": 1798307479,
@@ -26307,24 +26284,18 @@
         "p": 26.15,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B00XA0WILG": [
+      {
+        "ts": 1798654558,
+        "p": 1.36,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798650456,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185701",
-      "produto": "Dermastamp ajustável 0-3mm com 140 microagulhas (Marca SWORCHI)",
-      "promo": 11.29,
-      "market": 16.21,
-      "disc": 30,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 11,29€ compara favoravelmente com a média de mercado e retalhistas em Portugal (entre 15,74€ e 24,99€), representando um desconto real d…",
-      "url": "https://www.amazon.es/dp/B0DK3HJGDT"
-    },
     {
       "ts": 1798650537,
       "channel": "Dezcontos.pt",
@@ -26506,6 +26477,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um preço promocional de 26,15€ face a um valor base de 40,65€, mas não existem retalhistas independentes suficientes na evidência para valid…",
       "url": "https://www.amazon.es/dp/B09ZQF5GZW"
+    },
+    {
+      "ts": 1798654558,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292689",
+      "produto": "Milka Chips Ahoy! Tablete de chocolate de leite com bolacha, 100 g",
+      "promo": 1.36,
+      "market": 2.03,
+      "disc": 33,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 1,36 € na Amazon apresenta um desconto de 35% face à mediana de mercado de 2,10 €, mas existem retalhistas independentes como a Ibercoff…",
+      "url": "https://www.amazon.es/dp/B00XA0WILG"
     }
   ],
   "stage1_usage": {
@@ -26751,7 +26735,8 @@
       1798654255.0707555,
       1798654265.3522973,
       1798654276.960583,
-      1798654314.782417
+      1798654314.782417,
+      1798654558.7788737
     ],
     "gemini-3.1-flash-lite": [
       1798642910.4448204,
@@ -26861,8 +26846,8 @@
         "super_published": 52
       },
       "2026-12-30": {
-        "seen": 211,
-        "evaluated": 199,
+        "seen": 213,
+        "evaluated": 200,
         "published": 88,
         "super_published": 43
       }
@@ -27546,10 +27531,10 @@
       "e2_rejected": 50,
       "e2_batches": 110,
       "e2_batches_vision": 76,
-      "rej_low_disc": 92,
+      "rej_low_disc": 93,
       "rej_no_sources": 76,
       "rej_low_qual": 7,
-      "rej_dup": 92,
+      "rej_dup": 93,
       "rej_local": 24,
       "amz_eu_checked": 43,
       "amz_eu_cheaper": 1,
