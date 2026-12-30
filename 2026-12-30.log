@@ -5126,3 +5126,31 @@
 19:47:37 | INFO | [Descontos AINANAS] Sem novas publicações.
 19:47:37 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 19:47:37 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-30 19:50:43 WET (#52827344379) =====
+19:50:43 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+19:50:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:50:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292715 (ASIN=B0FST4SFZ1, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:50:47 | INFO | Pesquisa web [tinysearch] 'adidas Tensaur Sport 3.0 K Sapatilhas desportivas para crianças preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [552 hoje, 13641 mês]
+19:50:49 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (21.29 EUR vs mediana 38.0 EUR, -44%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:50:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292716 (ASIN=B0GW6G15GJ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:50:54 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.sportsdirect.pt/blokees-transformers-galaxy-03-the-autobot-run-single-box-708219 -> https://www.sportsdirect.pt/blokees
+19:51:03 | INFO | TinyFetch: 1/2 URL(s) lidos -> 0 preço(s) extraído(s) [290/900 hoje, 6713 mês]
+19:51:03 | INFO | Pesquisa web [tinysearch] 'BLOKEES Transformers Galaxy 03 Autobot Run Figura robótica de montar preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [553 hoje, 13642 mês]
+19:51:03 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:51:07 | WARNING | Erro na pesquisa ddgs (BLOKEES Transformers Galaxy 03 Autobot Run Figura robótica de montar preço Portugal Espanha): No results found.
+19:51:07 | INFO | Google Shopping [serpapi] no teto diário (8/7) — a saltar reforço.
+19:51:13 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): BLOKEES Transformers Galaxy 03 Autobot Run (1 unidade) — O desconto real face ao preço de mercado verificado é de apenas 10%, não atingindo o limiar de 20% necessário para ser considerado uma oportunidade imperdível. [Bloqueado Python: teto média 90d 10.61 EUR (lojas 11.00 EUR) -> -6%]
+19:51:14 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:51:14 | INFO | [PortugalGeek] Sem novas publicações.
+19:51:14 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:51:14 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:51:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:51:14 | INFO | [Chollometro] Sem novas publicações.
+19:51:16 | INFO | Pesquisa reviews [tinysearch] 'adidas Tensaur Sport 3.0 K, 1 par review pros cons problemas' -> 9 resultado(s) [554 hoje, 13643 mês]
+19:51:16 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:51:16 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:51:16 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:51:16 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:51:16 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+19:52:10 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (66/190 hoje)): adidas Tensaur Sport 3.0 K, 1 par (-45% / 17.71 EUR)
