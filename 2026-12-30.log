@@ -5154,3 +5154,49 @@
 19:51:16 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 19:51:16 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 19:52:10 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (66/190 hoje)): adidas Tensaur Sport 3.0 K, 1 par (-45% / 17.71 EUR)
+
+===== RUN 2026-12-30 19:55:41 WET (#52828168363) =====
+19:55:41 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+19:55:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:55:44 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292717 (ASIN=B002CMVU7Q, modelo=gemini-3.1-flash-lite)...
+19:56:09 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+19:56:09 | INFO | Pesquisa web [tinysearch] 'American Crew Defining Paste Pack de 2 ceras de definição preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [555 hoje, 13644 mês]
+19:56:16 | INFO | TinyFetch: 3/3 URL(s) lidos -> 1 preço(s) extraído(s) [293/900 hoje, 6716 mês]
+19:56:16 | INFO | Pesquisa web [tinysearch] 'American Crew Defining Paste de 2 ceras de preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [556 hoje, 13645 mês]
+19:56:18 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.51 EUR vs mediana 26.99 EUR, -65%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:56:19 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292718 (ASIN=B0DWDWH5MZ, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:56:23 | INFO | Pesquisa web [tinysearch] 'LEGO Star Wars K-2SO 75434 Figura de construção do droide preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [557 hoje, 13646 mês]
+19:56:31 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (53.99 EUR vs mediana 89.95 EUR, -40%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:56:31 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292719 (ASIN=B0H3BDSX9G, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:56:37 | INFO | Pesquisa web [tinysearch] 'Candy WAVE 300 Micro-ondas com grill de 20 L branco preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [558 hoje, 13647 mês]
+19:56:54 | INFO | Amazon EU [B0H3BDSX9G]: 3/3 lidas (ok=1, captcha=0, indisp=0, nao_fba=2) -> melhor Amazon.de 30.00 € (~40.51 € PT) vs 61.99 € (-21.48 €) [296/900 hoje, 6719 mês]
+19:56:54 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (40.51 EUR vs mediana 63.4 EUR, -36%, gemini-3.1-flash-lite) [resgatado Amazon.de] -> fila 2.ª auditoria.
+19:56:54 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:56:54 | INFO | [PortugalGeek] Sem novas publicações.
+19:56:55 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:56:55 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:56:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:56:55 | INFO | [Chollometro] Sem novas publicações.
+19:56:56 | INFO | Pesquisa reviews [tinysearch] 'American Crew Defining Paste review pros cons problemas' -> 10 resultado(s) [559 hoje, 13648 mês]
+19:56:57 | INFO | Pesquisa reviews [tinysearch] 'LEGO Star Wars Droide de Segurança K-2SO (75434 review pros cons problemas' -> 10 resultado(s) [560 hoje, 13649 mês]
+19:56:57 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:56:57 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:56:57 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:56:57 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:56:57 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+19:58:12 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+19:58:12 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+19:58:12 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:58:12 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforc…
+19:58:12 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+19:58:27 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (2/200 hoje)): American Crew Defining Paste, Pack de 2 unidades (2x 85g) (-70% / 22.49 EUR)
+19:58:32 | INFO | Amazon EU [B0DWDWH5MZ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 53.99 € [299/900 hoje, 6722 mês]
+19:58:35 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (2/200 hoje)): LEGO Star Wars Droide de Segurança K-2SO (75434), 1 unidade (-40% / 35.96 EUR)
+19:58:37 | INFO | Pesquisa reviews [tinysearch] 'Candy WAVE 300, Micro-ondas com grill review pros cons problemas' -> 8 resultado(s) [561 hoje, 13650 mês]
+19:58:37 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:58:37 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:58:37 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:58:37 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:58:37 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+19:58:37 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+19:58:47 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (3/200 hoje)): Candy WAVE 300, Micro-ondas com grill 20L, branco, 1 unidade (-36% / 22.89 EUR)
