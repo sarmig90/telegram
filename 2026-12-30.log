@@ -3629,3 +3629,50 @@
 14:57:15 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
 14:58:29 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Utopia Bedding Conjunto de lençóis 4 peças, King — Ausência de retalhistas independentes para validar o preço de mercado; a evidência de 141€ é irrealista para este tipo de produto.
 14:58:34 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (46/190 hoje)): Skechers Hotshot Pyke Sapatilhas Casuais Homem (-34% / 19.29 EUR)
+
+===== RUN 2026-12-30 15:01:10 WET (#52775868912) =====
+15:01:10 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:01:10 | INFO | [Dezcontos.pt] Sem novas publicações.
+15:01:11 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:01:11 | INFO | [PortugalGeek] Sem novas publicações.
+15:01:11 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+15:01:11 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185678 (ASIN=B0B8DS337Z, modelo=gemini-3.5-flash-lite)...
+15:01:17 | INFO | Pesquisa web [tinysearch] 'Cafeteira De Longhi Nespresso Vertuo Pop compacta com tecnologia Centrifusion preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [373 hoje, 13462 mês]
+15:01:19 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (43.61 EUR vs mediana 62.61 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:01:19 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185679 (ASIN=B0DP1HDP4W, modelo=gemini-3.5-flash-lite)...
+15:01:27 | INFO | Pesquisa web [tinysearch] 'Pack de 2 escovas de dentes elétricas Oral-B iO 2 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [374 hoje, 13463 mês]
+15:01:34 | WARNING | API Gemini indisponível (503 em 1.1s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+15:01:48 | WARNING | Modelo gemini-3.5-flash-lite indisponível (503 após 6.6s) na Etapa 1 — failover imediato no pool.
+15:01:50 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (71.11 EUR vs mediana 89.9 EUR, -21%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+15:01:50 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185680 (ASIN=B00CGVKXYO, modelo=gemini-3.1-flash-lite)...
+15:01:54 | INFO | Pesquisa web [tinysearch] 'Gel de massagem e lubrificante íntimo Durex Play Ylang Ylang preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [375 hoje, 13464 mês]
+15:02:04 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (8.93 EUR vs mediana 15.47 EUR, -42%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+15:02:04 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185681 (ASIN=B0FT4QC2BH, modelo=gemini-3.1-flash-lite)...
+15:02:09 | INFO | Pesquisa web [tinysearch] 'Dentífrico Oral-B Pro 3D White Clinical pack de 2 de preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [376 hoje, 13465 mês]
+15:02:18 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (4.83 EUR vs mediana 11.5 EUR, -58%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+15:02:19 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GR9FLCYT): descontosAinanas/185682
+15:02:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:02:19 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91303
+15:02:20 | INFO | Pesquisa reviews [tinysearch] 'De'Longhi Nespresso Vertuo Pop ENV90.B review pros cons problemas' -> 10 resultado(s) [377 hoje, 13466 mês]
+15:02:21 | INFO | Pesquisa reviews [tinysearch] 'Oral-B iO Series 2 review pros cons problemas' -> 10 resultado(s) [378 hoje, 13467 mês]
+15:02:21 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+15:02:21 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+15:02:21 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+15:02:21 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:02:21 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+15:02:22 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+15:02:22 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+15:02:23 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): De'Longhi Nespresso Vertuo Pop ENV90.B, 1 unidade — Preço habitual médio 62,61 €; promoção 43,61 € gera 30 % de desconto, abaixo do limiar de 35 % exigido.
+15:02:23 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Oral‑B iO Series 2, Pack de 2 escovas, 1 unidade — Preço habitual médio 76,19 €; promoção 71,11 € gera apenas 7 % de desconto, insuficiente para ser considerado imperdível.
+15:02:24 | INFO | Pesquisa reviews [tinysearch] 'Durex Play Massage 2 em 1 Ylang Ylang review pros cons problemas' -> 10 resultado(s) [379 hoje, 13468 mês]
+15:02:26 | INFO | Pesquisa reviews [tinysearch] 'Oral-B Pro 3D White Clinical review pros cons problemas' -> 10 resultado(s) [380 hoje, 13469 mês]
+15:02:26 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+15:02:26 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+15:02:26 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+15:02:26 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:02:26 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+15:02:26 | WARNING | Groq com limite temporário 429 em openai/gpt-oss-120b — failover imediato. Detalhe API: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4067, Requested 4103. Please try again in 1.275s. Need more tokens? U…
+15:02:26 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+15:02:32 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (1/95 hoje)): Durex Play Massage 2 em 1 Ylang Ylang 200ml (-36% / 5.02 EUR)
+15:02:32 | INFO | [Descontos AINANAS] Contradição recuperada na 2.ª auditoria (5 lojas indep., -58%): Oral-B Pro 3D White Clinical, pack de 2 unidades de 75ml
+15:02:34 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (1/95 hoje)): Oral-B Pro 3D White Clinical, pack de 2 unidades de 75ml (-58% / 6.67 EUR)
