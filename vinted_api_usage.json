@@ -971,38 +971,38 @@
       "apify_cu_start": 0.0,
       "scripts": {
         "vinted_deals": {
-          "runs": 12,
-          "direct_ok": 108,
+          "runs": 13,
+          "direct_ok": 117,
           "direct_fail": 0,
-          "direct_items": 5184,
+          "direct_items": 5616,
           "proxy_ok": 0,
           "proxy_fail": 0,
           "proxy_items": 0,
           "apify_calls": 0,
           "apify_items": 0,
-          "ai_calls": 207,
-          "ai_429": 4
+          "ai_calls": 236,
+          "ai_429": 7
         }
       },
       "providers": {
         "gemini": {
-          "calls": 200,
-          "ok": 139,
-          "err_429": 4,
-          "err_other": 57,
-          "tokens": 1470973,
+          "calls": 229,
+          "ok": 153,
+          "err_429": 7,
+          "err_other": 69,
+          "tokens": 1612954,
           "models": {
             "gemini-3.5-flash-lite": {
-              "calls": 107,
-              "ok": 80,
+              "calls": 118,
+              "ok": 87,
               "err_429": 0,
-              "tokens": 850353
+              "tokens": 919176
             },
             "gemini-3.1-flash-lite": {
-              "calls": 54,
-              "ok": 52,
+              "calls": 63,
+              "ok": 58,
               "err_429": 0,
-              "tokens": 538390
+              "tokens": 603914
             },
             "gemini-helium": {
               "calls": 10,
@@ -1017,15 +1017,15 @@
               "tokens": 26972
             },
             "gemini-3.8-flash": {
-              "calls": 8,
+              "calls": 10,
               "ok": 0,
-              "err_429": 2,
+              "err_429": 3,
               "tokens": 0
             },
             "gemini-3.6-flash": {
-              "calls": 8,
+              "calls": 10,
               "ok": 3,
-              "err_429": 0,
+              "err_429": 1,
               "tokens": 38001
             },
             "gemma-4-31b-it": {
@@ -1035,10 +1035,16 @@
               "tokens": 0
             },
             "gemini-3.1-flash-lite-preview": {
-              "calls": 2,
-              "ok": 2,
+              "calls": 5,
+              "ok": 3,
               "err_429": 0,
-              "tokens": 17257
+              "tokens": 24891
+            },
+            "gemini-3.7-flash": {
+              "calls": 2,
+              "ok": 0,
+              "err_429": 1,
+              "tokens": 0
             }
           }
         },
