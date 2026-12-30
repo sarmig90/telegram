@@ -5621,3 +5621,37 @@
 21:35:39 | INFO | [Descontos AINANAS] Sem novas publicações.
 21:35:40 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:35:40 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-30 21:41:07 WET (#52845562676) =====
+21:41:07 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+21:41:08 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:41:08 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:41:09 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:41:09 | INFO | [PortugalGeek] Sem novas publicações.
+21:41:10 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:41:10 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185756 (ASIN=B0G43PN6HL, modelo=gemini-3.1-flash-lite)...
+21:41:33 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+21:41:33 | INFO | Pesquisa web [tinysearch] 'Boneca Mattel Disney Rapunzel Sparkling Princess articulada com 11 pontos preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [601 hoje, 13690 mês]
+21:41:33 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:42:03 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+21:42:03 | INFO | Pesquisa web [ddgs] 'Boneca Mattel Disney Rapunzel Sparkling Princess articulada com 11 pontos preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [63 hoje, 2009 mês]
+21:42:06 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Boneca Mattel Disney Rapunzel Sparkling Princess (1 unidade) — A oferta da Amazon é significativamente mais cara do que o preço praticado em retalhistas portugueses, que vendem o mesmo produto por uma média de 22,43€. [Bloqueado Python: mediana real 22.42 EUR -> +27%]
+21:42:06 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185757 (ASIN=B074JFWBVZ, modelo=gemini-3.1-flash-lite)...
+21:42:09 | INFO | Pesquisa web [tinysearch] 'Jogo de cartas Asmodee Cortex2 Challenge Kids para 2 a preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [602 hoje, 13691 mês]
+21:42:17 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (10.77 EUR vs mediana 17.95 EUR, -40%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+21:42:17 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DWDTK29J): descontosAinanas/185758
+21:42:17 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0DQ8NBK49): descontosAinanas/185759
+21:42:18 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:42:18 | INFO | [Chollometro] Sem novas publicações.
+21:42:20 | INFO | Pesquisa reviews [tinysearch] 'Asmodee, Jogo de cartas Cortex² Challenge Kids review pros cons problemas' -> 10 resultado(s) [603 hoje, 13692 mês]
+21:42:20 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:42:20 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:42:20 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:42:20 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:42:20 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+21:43:35 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+21:43:35 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+21:43:35 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+21:43:35 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2048. The request's expected output tokens exceed the enforc…
+21:43:35 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+21:43:43 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (6/200 hoje)): Asmodee, Jogo de cartas Cortex² Challenge Kids (-40% / 7.18 EUR)
