@@ -5871,3 +5871,30 @@
 22:31:08 | INFO | [Descontos AINANAS] Sem novas publicações.
 22:31:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:31:09 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-30 22:35:38 WET (#52854224962) =====
+22:35:38 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+22:35:39 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:35:40 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292741 (ASIN=B0FC71JJT4, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+22:35:45 | INFO | Pesquisa web [tinysearch] 'Levi's Carrier Cargo Calções cargo para homem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [627 hoje, 13716 mês]
+22:35:47 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.24 EUR vs mediana 39.97 EUR, -62%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:35:47 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:35:47 | INFO | [PortugalGeek] Sem novas publicações.
+22:35:48 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:35:48 | INFO | [Descontos AINANAS] Sem novas publicações.
+22:35:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:35:48 | INFO | [Chollometro] A avaliar chollometro/91319 (ASIN=B0B12QZXMZ, modelo=gemini-3.1-flash-lite)...
+22:35:50 | INFO | Pesquisa web [tinysearch] 'Funko Pop Pokémon Glaceon preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [628 hoje, 13717 mês]
+22:35:57 | INFO | [Chollometro] Candidato aprovado no crivo Python (9.99 EUR vs mediana 16.0 EUR, -38%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:35:59 | INFO | Pesquisa reviews [tinysearch] 'Levi's Carrier Cargo Shorts review pros cons problemas' -> 10 resultado(s) [629 hoje, 13718 mês]
+22:36:01 | INFO | Pesquisa reviews [tinysearch] 'Funko Pop! Pokémon Glaceon #921 review pros cons problemas' -> 10 resultado(s) [630 hoje, 13719 mês]
+22:36:01 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:36:01 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:36:01 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:36:01 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:36:01 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+22:36:01 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+22:36:01 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+22:36:01 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+22:36:12 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (10/95 hoje)): Levi's Carrier Cargo Shorts, 1 unidade (-62% / 24.73 EUR)
+22:36:14 | INFO | [Chollometro] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (10/95 hoje)): Funko Pop! Pokémon Glaceon #921, 1 unidade (-38% / 6.01 EUR)
