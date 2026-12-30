@@ -1485,3 +1485,27 @@
 08:39:21 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
 08:39:33 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): DMOAO Android 17 Tablet de 10,1 polegadas com 30 GB de RAM, teclado e rato (1 unidade) — Sem retalhistas independentes acima dos 109,99 € nem histórico Amazon na evidência, e o único retalhista externo vende ao mesmo preço. Além disso, é uma marca genérica com marketing inflacionado (30 GB RAM virtual), com pior relação qualidade/preço face a tablets de marcas estabelecidas. [Bloqueado Python: relação qualidade/preço baixa — Marca genérica com especificações inflacionadas (30 GB RAM virtual); fraca alternativa face a marcas fiáveis nos 110€.]
 08:39:33 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Geox B Iupidoo Sapato de primeiros passos para bebé (1 par) — O preço de 29,28 € fica apenas cerca de 16% abaixo da mediana de mercado validada (~32,44 € a 34,93 €), longe do limiar de 35% exigido. Não é mínimo histórico real, existindo alternativas do mesmo modelo desde 24,00 € a 29,94 € noutras lojas.
+
+===== RUN 2026-12-30 08:40:20 WET (#52713750046) =====
+08:40:20 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:40:21 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292494 (ASIN=B0BCPWJ43P, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:40:24 | INFO | Pesquisa web [tinysearch] 'Timberland Greyfield Botas com atacadores para mulher preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [74 hoje, 13163 mês]
+08:40:26 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (85.36 EUR vs mediana 112.0 EUR, -24%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:40:27 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:40:27 | INFO | [PortugalGeek] Sem novas publicações.
+08:40:27 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:40:27 | INFO | [Descontos AINANAS] Sem novas publicações.
+08:40:27 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:40:27 | INFO | [Chollometro] Sem novas publicações.
+08:40:28 | INFO | Pesquisa reviews [tinysearch] 'Timberland Greyfield Botas com atacadores para mulher review pros cons problemas' -> 10 resultado(s) [75 hoje, 13164 mês]
+08:40:28 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:41:13 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+08:41:13 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:41:57 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+08:41:57 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+08:42:41 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+08:42:41 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+08:42:45 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:42:45 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+08:43:47 | INFO | Amazon EU [B0BCPWJ43P]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 85.36 € [56/900 hoje, 6479 mês]
+08:43:52 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (14/190 hoje)): Timberland Greyfield Botas com atacadores para mulher, 1 par (-24% / 26.64 EUR)
