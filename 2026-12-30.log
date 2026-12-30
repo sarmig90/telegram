@@ -3593,3 +3593,39 @@
 14:51:35 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
 14:52:49 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): PureCozy, Tapete de pelo curto 200 x 300 cm, 1 unidade — Rejeitado por falta de evidência de preços em retalhistas independentes ou histórico de preços verificado para validar a solidez do desconto.
 14:52:51 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (45/190 hoje)): Tataway Disney Princesses, Proteção solar estática para janela, 1 unidade (-70% / 9.68 EUR)
+
+===== RUN 2026-12-30 14:55:42 WET (#52774895548) =====
+14:55:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:55:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292632 (ASIN=B00J602DTG, modelo=gemini-3.5-flash-lite)...
+14:55:47 | INFO | Pesquisa web [tinysearch] 'Utopia Bedding Conjunto de lençóis de 4 peças em microfibra preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [367 hoje, 13456 mês]
+14:55:56 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.19 EUR vs mediana 18.81 EUR, -41%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:55:56 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292633 (ASIN=B0DDTN68VH, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:55:59 | INFO | Pesquisa web [tinysearch] 'Skechers Hotshot Pyke Sapatilhas casuais para homem preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [368 hoje, 13457 mês]
+14:56:12 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (37.64 EUR vs mediana 56.93 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:56:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292634 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+14:56:15 | INFO | Pesquisa web [tinysearch] 'Aqui ficam as melhores do dia até ao momento preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [369 hoje, 13458 mês]
+14:56:15 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+14:56:15 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:56:21 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [197/900 hoje, 6620 mês]
+14:56:21 | INFO | Pesquisa web [ddgs] 'Aqui ficam as melhores do dia até ao momento preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [29 hoje, 1975 mês]
+14:56:24 | WARNING | Erro na pesquisa ddgs (Aqui ficam as melhores do preço): No results found.
+14:56:39 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Múltiplos produtos genéricos e sem referência exata na publicação (Top Vendas do dia) — A publicação consiste num índice geral de promoções sem especificar um produto único, impossibilitando a auditoria de preço de mercado.
+14:56:39 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:56:39 | INFO | [PortugalGeek] Sem novas publicações.
+14:56:39 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:56:40 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185677 (ASIN=B0GSVJFDRJ, modelo=gemini-3.5-flash-lite)...
+14:57:01 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+14:57:01 | INFO | Pesquisa web [tinysearch] 'Aspirador vertical sem fios Rowenta X-Pert 6.80 Flex com até preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [370 hoje, 13459 mês]
+14:57:05 | WARNING | Erro na pesquisa ddgs (Aspirador vertical sem fios Rowenta X-Pert 6.80 Flex com até preço Portugal Espanha): No results found.
+14:57:12 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Rowenta Aspirador vertical sem fios X-Pert 6.80 Flex (1 unidade) — O preço promocional de 142,30€ representa um desconto real de cerca de 16% face ao valor de mercado de 169,00€, ficando abaixo do limiar de 35% necessário para ser considerado imperdível.
+14:57:13 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:57:13 | INFO | [Chollometro] Sem novas publicações.
+14:57:15 | INFO | Pesquisa reviews [tinysearch] 'Utopia Bedding Conjunto de lençóis de 4 peças review pros cons problemas' -> 5 resultado(s) [371 hoje, 13460 mês]
+14:57:15 | INFO | Pesquisa reviews [tinysearch] 'Skechers Hotshot Pyke Sapatilhas Casuais Homem review pros cons problemas' -> 10 resultado(s) [372 hoje, 13461 mês]
+14:57:15 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:57:15 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:57:15 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:57:15 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:57:15 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+14:58:29 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Utopia Bedding Conjunto de lençóis 4 peças, King — Ausência de retalhistas independentes para validar o preço de mercado; a evidência de 141€ é irrealista para este tipo de produto.
+14:58:34 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (46/190 hoje)): Skechers Hotshot Pyke Sapatilhas Casuais Homem (-34% / 19.29 EUR)
