@@ -6213,3 +6213,28 @@
 23:41:46 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 23:41:48 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): L'Oréal Paris Accord Parfait Base de maquilhagem em pó hidratante (1 unidade) — O preço promocional de 6,70€ representa um desconto de ~29% face ao preço mínimo de mercado (9,44€) e ~33% face à média de 90 dias (10,04€). Embora o desconto face à mediana de mercado seja ligeiramente inferior a 35%, a diferença face à média histórica validada e a disponibilidade em retalho físico confirmam a oportunidade. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
 23:41:48 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Geox J55LBE Sapatilhas casuais para criança (1 par) — O preço de 33,53€ representa um desconto de 35% face ao preço de mercado encontrado na Zacaris (52,00€) e de 42% face à média de 90 dias (57,93€). Cumpre o critério de desconto real >= 35% face à mediana de mercado validada. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
+
+===== RUN 2026-12-30 23:45:51 WET (#52864615869) =====
+23:45:51 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+23:45:53 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+23:45:53 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292758 (ASIN=B0D2YZNQWP, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+23:45:56 | INFO | Pesquisa web [tinysearch] 'BOSS Aryeh Slide Chinelos para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [663 hoje, 13752 mês]
+23:45:59 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (28.45 EUR vs mediana 42.54 EUR, -33%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+23:45:59 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+23:45:59 | INFO | [PortugalGeek] Sem novas publicações.
+23:46:00 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+23:46:00 | INFO | [Descontos AINANAS] Sem novas publicações.
+23:46:00 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+23:46:00 | INFO | [Chollometro] Sem novas publicações.
+23:46:01 | INFO | Pesquisa reviews [tinysearch] 'BOSS Aryeh Slide (Chinelos para homem review pros cons problemas' -> 10 resultado(s) [664 hoje, 13753 mês]
+23:46:01 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+23:46:01 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+23:46:01 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+23:46:01 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+23:46:01 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+23:46:01 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+23:46:01 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+23:46:01 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+23:46:01 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1032. The request's expected output tokens exceed the enforc…
+23:46:01 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+23:46:26 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (8/200 hoje)): BOSS Aryeh Slide (Chinelos para homem) (-33% / 14.09 EUR)
