@@ -4586,3 +4586,42 @@
 18:20:51 | INFO | [Descontos AINANAS] Sem novas publicações.
 18:20:51 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:20:51 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-30 18:25:36 WET (#52812643631) =====
+18:25:36 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+18:25:38 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:25:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292691 (ASIN=B0FM5YRDMY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:25:44 | INFO | Pesquisa web [tinysearch] 'Mibro OpenEar Pro Auriculares sem fios de ouvido aberto Bluetooth preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [478 hoje, 13567 mês]
+18:25:54 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (28.82 EUR vs mediana 46.53 EUR, -38%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:25:54 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:25:54 | INFO | [PortugalGeek] Sem novas publicações.
+18:25:55 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:25:55 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185716 (ASIN=B0D54CF2GW, modelo=gemini-3.5-flash-lite)...
+18:25:57 | INFO | Pesquisa web [tinysearch] 'Colete Urban Classics Light Weight para homem preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [479 hoje, 13568 mês]
+18:25:57 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:25:59 | INFO | Pesquisa web [ddgs] 'Colete Urban Classics Light Weight para homem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [45 hoje, 1991 mês]
+18:26:02 | INFO | Pesquisa web [ddgs] 'Colete Urban Classics Light Weight preço' -> 6 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [46 hoje, 1992 mês]
+18:26:09 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (18.29 EUR vs mediana 59.95 EUR, -69%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:26:09 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185717 (ASIN=B0CWN79MT8, modelo=gemini-3.5-flash-lite)...
+18:26:11 | INFO | Pesquisa web [tinysearch] 'T-shirt desportiva Gyabnw para mulher preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [480 hoje, 13569 mês]
+18:26:18 | WARNING | API Gemini indisponível (503 em 1.3s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+18:26:32 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): T-shirt desportiva Gyabnw para mulher, 1 unidade — Trata-se de uma marca genérica da Amazon sem presença comercial em retalhistas independentes na evidência, impedindo a validação rigorosa do preço de mercado.
+18:26:33 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185718 (ASIN=B0D929L57C, modelo=gemini-3.5-flash-lite)...
+18:26:36 | INFO | Pesquisa web [tinysearch] 'Lâmpada LED OSRAM mini bola clássica de filamento 35mm embalagem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [481 hoje, 13570 mês]
+18:26:49 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): OSRAM Lâmpada LED mini bola clássica de filamento 35mm E14 Classe A, 1 unidade — O preço promocional de 5,07€ é superior ao valor praticado por retalhistas independentes em Portugal (média de 4,24€), tornando o negócio desvantajoso. [Bloqueado Python: mediana real 4.24 EUR -> +20%]
+18:26:50 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FPXHZZFF): descontosAinanas/185719
+18:26:50 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:26:51 | INFO | [Chollometro] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/292665): chollometro/91311
+18:26:53 | INFO | Pesquisa reviews [tinysearch] 'Mibro OpenEar Pro Auriculares sem fios de ouvido review pros cons problemas' -> 10 resultado(s) [482 hoje, 13571 mês]
+18:27:01 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [260/900 hoje, 6683 mês]
+18:27:01 | INFO | Reforço 2.ª auditoria [tinysearch] 'Urban Classics Colete Light Weight para homem preço Portugal Espanha' -> 1 resultado(s) (0 com preço, 0 indep., 0 hist.) [483 hoje, 13572 mês]
+18:27:03 | INFO | Pesquisa reviews [tinysearch] 'Urban Classics Colete Light Weight para homem review pros cons problemas' -> 10 resultado(s) [484 hoje, 13573 mês]
+18:27:03 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:27:03 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:27:03 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:27:03 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:27:03 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+18:28:18 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+18:28:18 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+18:28:23 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (34/95 hoje)): Mibro OpenEar Pro Auriculares sem fios de ouvido aberto (1 unidade) (-38% / 17.71 EUR)
+18:28:23 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Urban Classics Colete Light Weight para homem (1 unidade) — Preço habitual médio de €51,82 a partir de 10 retalhistas; o desconto real é de 65 % (€33,53 de poupança), mas a qualidade do colete é baixa, tornando a compra pouco recomendável. [Bloqueado Python: relação qualidade/preço baixa — Colete Urban Classics é peça de moda barata com qualidade limitada.]
