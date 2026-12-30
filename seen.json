@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184797",
     "descontosAinanas/184798",
     "descontosAinanas/184799",
     "chollometro/91136",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/292489",
     "bilbiamtengarsada/292490",
     "descontosAinanas/185552",
-    "descontosAinanas/185553"
+    "descontosAinanas/185553",
+    "descontosAinanas/185554"
   ],
   "alerted_items": {
     "asin:B0FBWV9MS4": {
@@ -4190,6 +4190,10 @@
     "asin:B00A4ECY3I": {
       "ts": 1798593060,
       "price": 8.53
+    },
+    "asin:B0GF9T53T1": {
+      "ts": 1798593354,
+      "price": 45.74
     }
   },
   "evaluated_fingerprints": [
@@ -11941,6 +11945,20 @@
       "ts": 1798593060.5840037,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185553"
+    },
+    {
+      "tokens": [
+        "hoodie",
+        "tommy",
+        "hilfiger",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 45.74,
+      "ts": 1798593354.4416444,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185554"
     }
   ],
   "pending_verify": {},
@@ -11998,7 +12016,8 @@
       1798589507.9956517,
       1798590396.275739,
       1798590724.8275602,
-      1798591448.6563656
+      1798591448.6563656,
+      1798593356.6730876
     ]
   },
   "exhausted_models": {
@@ -14693,7 +14712,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 32
+      "2026-12-30": 34
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14775,13 +14794,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DQBV74LP": [
-      {
-        "ts": 1798224047,
-        "p": 9.73,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0BW4PS6RY": [
       {
         "ts": 1798224057,
@@ -25801,24 +25813,18 @@
         "p": 8.53,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0GF9T53T1": [
+      {
+        "ts": 1798593354,
+        "p": 45.74,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798586748,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292463",
-      "produto": "Majority Sierra Plus Barra de som Dolby Atmos 2.1.2 400W",
-      "promo": 319.25,
-      "market": 344.0,
-      "disc": 7,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o desconto face ao mercado atual seja de cerca de 9%, o preço de 319,25€ é significativamente inferior à média de 90 dias (485,41€) e constitui um mínim…",
-      "url": "https://www.amazon.es/dp/B09F9TMGHQ"
-    },
     {
       "ts": 1798587174,
       "channel": "Dezcontos.pt",
@@ -26000,6 +26006,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço promocional de 8,53€ é competitivo face ao mercado, representando um desconto real de 22% sobre a média dos retalhistas encontrados, mas não atinge o l…",
       "url": "https://www.amazon.es/dp/B00A4ECY3I"
+    },
+    {
+      "ts": 1798593408,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185554",
+      "produto": "Tommy Hilfiger Hoodie para Homem, 1 unidade",
+      "promo": 45.74,
+      "market": 69.0,
+      "disc": 34,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real de 34% face à mediana de mercado (69€) é sólido, mas não atinge o limiar de 35% exigido para a classificação de imperdível.",
+      "url": "https://www.amazon.es/dp/B0GF9T53T1"
     }
   ],
   "stage1_usage": {
@@ -26392,7 +26411,8 @@
       1798591301.4798546,
       1798591379.0691044,
       1798591401.0370355,
-      1798593060.5839646
+      1798593060.5839646,
+      1798593354.441602
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26585,8 +26605,8 @@
         "super_published": 11
       },
       "2026-12-30": {
-        "seen": 3,
-        "evaluated": 2
+        "seen": 4,
+        "evaluated": 3
       }
     },
     "chollometro": {
@@ -27165,13 +27185,13 @@
       }
     },
     "2026-12-30": {
-      "e1_candidates": 11,
-      "e2_audited": 11,
+      "e1_candidates": 12,
+      "e2_audited": 12,
       "e2_approved": 8,
-      "e2_rejected": 3,
-      "e2_batches": 8,
-      "e2_batches_vision": 5,
-      "rej_low_disc": 5,
+      "e2_rejected": 4,
+      "e2_batches": 9,
+      "e2_batches_vision": 6,
+      "rej_low_disc": 6,
       "rej_no_sources": 2,
       "rej_dup": 2,
       "amz_eu_checked": 2,
