@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291642",
     "descontosAinanas/185037",
     "descontosAinanas/185038",
     "descontosAinanas/185039",
@@ -2005,7 +2004,8 @@
     "chollometro/91320",
     "bilbiamtengarsada/292751",
     "bilbiamtengarsada/292752",
-    "bilbiamtengarsada/292753"
+    "bilbiamtengarsada/292753",
+    "descontosAinanas/185774"
   ],
   "alerted_items": {
     "asin:B097RFM9KT": {
@@ -2633,10 +2633,6 @@
     "asin:B093HT7FQ6": {
       "ts": 1798619958,
       "price": 4.77
-    },
-    "asin:B097RFM9KT": {
-      "ts": 1798585861,
-      "price": 21.0
     },
     "asin:B0FTFTDTGR": {
       "ts": 1798586078,
@@ -4243,32 +4239,13 @@
     "asin:B0872MQV1J": {
       "ts": 1798671397,
       "price": 18.09
+    },
+    "asin:B091YWJLMW": {
+      "ts": 1798672275,
+      "price": 16.88
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "severin",
-        "ek",
-        "3166",
-        "cozedor",
-        "ovos",
-        "controlo",
-        "tempo",
-        "cozedura",
-        "capacidade"
-      ],
-      "codes": [
-        "3166"
-      ],
-      "strong_codes": [
-        "3166"
-      ],
-      "price": 21.0,
-      "ts": 1798585861.2607205,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292457"
-    },
     {
       "tokens": [
         "lego",
@@ -11966,6 +11943,24 @@
       "ts": 1798671397.1133773,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292753"
+    },
+    {
+      "tokens": [
+        "pack",
+        "12",
+        "velas",
+        "aromaticas",
+        "copos",
+        "decorativos",
+        "fragrancias",
+        "distintas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.88,
+      "ts": 1798672275.648271,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185774"
     }
   ],
   "pending_verify": {},
@@ -15317,7 +15312,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 652
+      "2026-12-30": 653
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26413,24 +26408,18 @@
         "p": 18.09,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B091YWJLMW": [
+      {
+        "ts": 1798672275,
+        "p": 16.88,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798669526,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185765",
-      "produto": "Maxesla, Conjunto de futebol flutuante (1 bola, 2 balizas, acessórios)",
-      "promo": 21.48,
-      "market": 49.95,
-      "disc": 57,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Marca genérica/dropshipping sem a existência de pelo menos 2 fontes independentes fiáveis, o que impede a validação do desconto.",
-      "url": "https://www.amazon.es/dp/B08TQZDFGT"
-    },
     {
       "ts": 1798669566,
       "channel": "Dezcontos.pt",
@@ -26612,6 +26601,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real face ao preço de mercado verificado (23.99€) é de apenas ~25%, abaixo do limiar de 35% para aprovação automática. A ausência de histórico de pr…",
       "url": "https://www.amazon.es/dp/B0872MQV1J"
+    },
+    {
+      "ts": 1798672275,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185774",
+      "produto": "Pack de 12 velas aromáticas em latas decorativas (Marca genérica Amorxiao)",
+      "promo": 16.88,
+      "market": 29.8,
+      "disc": 43,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "Embora o desconto pareça elevado, trata-se de uma marca genérica de dropshipping sem presença em retalho físico estabelecido, o que torna a comparação de preço…",
+      "url": "https://www.amazon.es/dp/B091YWJLMW"
     }
   ],
   "stage1_usage": {
@@ -26959,7 +26961,8 @@
       1798671052.869806,
       1798671343.6269488,
       1798671361.7222173,
-      1798671397.1133387
+      1798671397.1133387,
+      1798672275.6482358
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -27153,8 +27156,8 @@
         "super_published": 11
       },
       "2026-12-30": {
-        "seen": 219,
-        "evaluated": 111,
+        "seen": 220,
+        "evaluated": 112,
         "published": 25,
         "super_published": 12
       }
@@ -27748,7 +27751,7 @@
       "e2_batches": 154,
       "e2_batches_vision": 92,
       "rej_low_disc": 123,
-      "rej_no_sources": 97,
+      "rej_no_sources": 98,
       "rej_low_qual": 8,
       "rej_dup": 123,
       "rej_local": 30,
