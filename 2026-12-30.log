@@ -2281,3 +2281,32 @@
 10:40:58 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
 10:40:58 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
 10:41:05 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (3/16 hoje)): Tommy Hilfiger Dover Calças de ganga de corte direito para homem, 1 unidade (-49% / 25.06 EUR)
+
+===== RUN 2026-12-30 10:45:46 WET (#52733683293) =====
+10:45:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:45:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292557 (ASIN=B0F7L68J7L, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:45:50 | INFO | Pesquisa web [tinysearch] 'LOFIR 5 pares de meias de cano curto para homem preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [195 hoje, 13284 mês]
+10:45:52 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): LOFIR | Pack de 5 pares de meias de cano curto para homem — Apesar de o post indicar uma descida acentuada face aos 23,36 EUR, a ausência de histórico verificado na Amazon ou de retalhistas independentes comparáveis impede a validação rigorosa do desconto real.
+10:45:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292558 (ASIN=B0DPG6XWDV, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:45:57 | INFO | Pesquisa web [tinysearch] 'Joseph Joseph GrillOut Conjunto de 3 utensílios para churrasco em preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [196 hoje, 13285 mês]
+10:46:04 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (38.12 EUR vs mediana 70.36 EUR, -46%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:46:04 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:46:04 | INFO | [PortugalGeek] Sem novas publicações.
+10:46:04 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+10:46:05 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185612 (ASIN=B0GCMNN2ZQ, modelo=gemini-3.5-flash-lite)...
+10:46:07 | INFO | Pesquisa web [tinysearch] 'Pack de 2 escovas de dentes elétricas Oral-B iO 3 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [197 hoje, 13286 mês]
+10:46:15 | WARNING | API Gemini indisponível (503 em 2.9s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+10:46:36 | INFO | Amazon EU [B0GCMNN2ZQ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 116.85 € [113/900 hoje, 6536 mês]
+10:46:36 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Oral-B iO Series 3 Pack Duo (2 escovas elétricas) — O pack Duo da Oral-B iO 3 é encontrado no mercado entre 127,01€ e 151,00€, tornando a oferta da Amazon a 116,85€ a mais barata com uma poupança sólida face à mediana. [Bloqueado Python: mediana real 133.12 EUR -> -12%]
+10:46:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:46:36 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91294
+10:46:37 | INFO | Pesquisa reviews [tinysearch] 'Joseph Joseph GrillOut Conjunto de 3 utensílios para review pros cons problemas' -> 10 resultado(s) [198 hoje, 13287 mês]
+10:46:37 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+10:46:37 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:47:22 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+10:47:22 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+10:47:25 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+10:47:25 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+10:48:09 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+10:48:09 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+10:49:08 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (18/190 hoje)): Joseph Joseph GrillOut, Conjunto de 3 utensílios para churrasco (-46% / 32.24 EUR)
