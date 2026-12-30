@@ -2413,3 +2413,26 @@
 11:05:40 | INFO | [Descontos AINANAS] Sem novas publicações.
 11:05:40 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:05:40 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91295
+
+===== RUN 2026-12-30 11:10:51 WET (#52737683258) =====
+11:10:51 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:10:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292565 (ASIN=B07S7MYDGC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:10:55 | INFO | Pesquisa web [tinysearch] 'Johnson's Baby Brilho e Força Champô infantil 500 ml x preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [212 hoje, 13301 mês]
+11:11:00 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.9 EUR vs mediana 13.11 EUR, -47%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:11:01 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292566 (ASIN=B01KLSXBJ2, modelo=gemini-3.5-flash-lite)...
+11:11:04 | INFO | Pesquisa web [tinysearch] 'Lavazza Espresso Italiano Classico Café em grão torrado 1 kg preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [213 hoje, 13302 mês]
+11:11:11 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Lavazza Espresso Italiano Classico Café em grão 1kg x 2 — Apenas foi encontrada uma fonte de mercado independente válida, sendo insuficiente para garantir alta confiança. O desconto real face ao preço de mercado encontrado é de apenas 8%.
+11:11:11 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:11:11 | INFO | [PortugalGeek] Sem novas publicações.
+11:11:12 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:11:12 | INFO | [Descontos AINANAS] Sem novas publicações.
+11:11:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:11:12 | INFO | [Chollometro] Sem novas publicações.
+11:11:13 | INFO | Pesquisa reviews [tinysearch] 'Johnson's Baby Brilho e Força Champô infantil review pros cons problemas' -> 10 resultado(s) [214 hoje, 13303 mês]
+11:11:13 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:11:13 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:11:13 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:11:16 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:11:16 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+11:11:16 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+11:12:31 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (21/190 hoje)): Johnson's Baby Kids Brilho e Força Champô infantil, 500 ml x 3 unidades (-47% / 6.21 EUR)
