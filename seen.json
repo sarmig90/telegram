@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291523",
-    "bilbiamtengarsada/291524",
     "bilbiamtengarsada/291525",
     "bilbiamtengarsada/291526",
     "bilbiamtengarsada/291527",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185689",
     "descontosAinanas/185690",
     "descontosAinanas/185691",
-    "descontosAinanas/185692"
+    "descontosAinanas/185692",
+    "descontosAinanas/185693",
+    "descontosAinanas/185694"
   ],
   "alerted_items": {
     "asin:B0C1T5LK5M": {
@@ -4242,6 +4242,10 @@
     "asin:B0DJVZJY4Z": {
       "ts": 1798643760,
       "price": 5.58
+    },
+    "asin:B0FB3XFSTF": {
+      "ts": 1798644062,
+      "price": 16.25
     }
   },
   "evaluated_fingerprints": [
@@ -12220,6 +12224,26 @@
       "ts": 1798643760.392552,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185692"
+    },
+    {
+      "tokens": [
+        "aparador",
+        "relva",
+        "fios",
+        "outigo",
+        "dobravel",
+        "regulavel",
+        "baterias",
+        "21v"
+      ],
+      "codes": [
+        "21v"
+      ],
+      "strong_codes": [],
+      "price": 16.25,
+      "ts": 1798644062.5819073,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185694"
     }
   ],
   "pending_verify": {},
@@ -15279,7 +15303,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 385
+      "2026-12-30": 386
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15361,13 +15385,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0B68Y8PLD": [
-      {
-        "ts": 1798289753,
-        "p": 33.96,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FDH1WBJK": [
       {
         "ts": 1798289765,
@@ -26392,24 +26409,18 @@
         "p": 5.58,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FB3XFSTF": [
+      {
+        "ts": 1798644062,
+        "p": 16.25,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798641901,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185672",
-      "produto": "Estante Furinno Luder com 11 compartimentos abertos",
-      "promo": 44.68,
-      "market": 63.82,
-      "disc": 30,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto de 30% face ao preço anterior na Amazon, mas faltam retalhistas independentes na evidência para validar o preço de mercado.",
-      "url": "https://www.amazon.es/dp/B0CM5VV8Y5"
-    },
     {
       "ts": 1798641937,
       "channel": "Descontos AINANAS",
@@ -26591,6 +26602,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O pack de 4 lâmpadas custa 5,58€ na Amazon, apresentando um desconto real de cerca de 30% face à mediana dos preços de mercado encontrados. [Bloqueado Python:…",
       "url": "https://www.amazon.es/dp/B0DJVZJY4Z"
+    },
+    {
+      "ts": 1798644062,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185694",
+      "produto": "OUTIGO Aparador de relva sem fios dobrável e regulável com 2 baterias de 21V e 4 tipos de…",
+      "promo": 16.25,
+      "market": 59.99,
+      "disc": 73,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O aparador OUTIGO está disponível por 16,25€ na Amazon.es, representando um desconto massivo de 73% face ao preço praticado no retalho nacional (Leroy Merlin a…",
+      "url": "https://www.amazon.es/dp/B0FB3XFSTF"
     }
   ],
   "stage1_usage": {
@@ -26786,7 +26810,8 @@
       1798643214.7530262,
       1798643233.9224808,
       1798643250.5008545,
-      1798643760.3925135
+      1798643760.3925135,
+      1798644062.581864
     ],
     "gemini-3.1-flash-lite": [
       1798642910.4448204,
@@ -26984,8 +27009,8 @@
         "super_published": 11
       },
       "2026-12-30": {
-        "seen": 139,
-        "evaluated": 74,
+        "seen": 141,
+        "evaluated": 75,
         "published": 16,
         "super_published": 9
       }
@@ -27579,9 +27604,9 @@
       "e2_batches": 90,
       "e2_batches_vision": 66,
       "rej_low_disc": 77,
-      "rej_no_sources": 61,
+      "rej_no_sources": 62,
       "rej_low_qual": 4,
-      "rej_dup": 69,
+      "rej_dup": 70,
       "rej_local": 17,
       "amz_eu_checked": 33,
       "amz_eu_cheaper": 1,
