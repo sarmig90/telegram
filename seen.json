@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185037",
     "descontosAinanas/185038",
     "descontosAinanas/185039",
     "bilbiamtengarsada/291643",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/292751",
     "bilbiamtengarsada/292752",
     "bilbiamtengarsada/292753",
-    "descontosAinanas/185774"
+    "descontosAinanas/185774",
+    "bilbiamtengarsada/292754"
   ],
   "alerted_items": {
     "asin:B0BVW9V5L6": {
@@ -2621,10 +2621,6 @@
     "asin:B093HT7FQ6": {
       "ts": 1798619958,
       "price": 4.77
-    },
-    "asin:B09F9TMGHQ": {
-      "ts": 1798586745,
-      "price": 319.25
     },
     "asin:B0BVW9V5L6": {
       "ts": 1798587135,
@@ -4211,34 +4207,13 @@
     "asin:B091YWJLMW": {
       "ts": 1798672275,
       "price": 16.88
+    },
+    "asin:B0H2F3C5QF": {
+      "ts": 1798673471,
+      "price": 6.41
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "majority",
-        "sierra",
-        "plus",
-        "barra",
-        "som",
-        "dolby",
-        "atmos",
-        "2.1.2",
-        "400",
-        "subwoofer"
-      ],
-      "codes": [
-        "2.1.2",
-        "400"
-      ],
-      "strong_codes": [
-        "2.1.2"
-      ],
-      "price": 319.25,
-      "ts": 1798586745.1873918,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292463"
-    },
     {
       "tokens": [
         "salter",
@@ -11829,6 +11804,25 @@
       "ts": 1798672275.648271,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185774"
+    },
+    {
+      "tokens": [
+        "demegimi",
+        "t-shirt",
+        "as",
+        "riscas",
+        "manga",
+        "comprida",
+        "decote",
+        "abotoado",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 6.41,
+      "ts": 1798673471.2146978,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292754"
     }
   ],
   "pending_verify": {},
@@ -11917,7 +11911,8 @@
       1798670526.5453851,
       1798671054.6224399,
       1798671400.6053045,
-      1798671410.8975983
+      1798671410.8975983,
+      1798673474.24225
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -15116,7 +15111,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 653
+      "2026-12-30": 655
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26212,24 +26207,18 @@
         "p": 16.88,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0H2F3C5QF": [
+      {
+        "ts": 1798673471,
+        "p": 6.41,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798669566,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292740",
-      "produto": "MANKIW Smart Band (1 unidade)",
-      "promo": 39.83,
-      "market": 49.45,
-      "disc": 19,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O desconto real face à média de mercado (aprox. 49,45€) é de 19%, não atingindo o limiar de 20% necessário para ser considerado imperdível, apesar de ser um pr…",
-      "url": "https://www.amazon.es/dp/B0HRZCR8CL"
-    },
     {
       "ts": 1798669578,
       "channel": "Descontos AINANAS",
@@ -26411,6 +26400,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "Embora o desconto pareça elevado, trata-se de uma marca genérica de dropshipping sem presença em retalho físico estabelecido, o que torna a comparação de preço…",
       "url": "https://www.amazon.es/dp/B091YWJLMW"
+    },
+    {
+      "ts": 1798673475,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292754",
+      "produto": "Demegimi T-shirt de manga comprida com decote abotoado (1 unidade)",
+      "promo": 6.41,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Rejeitado por falta de fontes independentes válidas para o mesmo modelo Demegimi; as evidências de mercado referem-se a marcas diferentes (Zara, Bershka), impo…",
+      "url": "https://www.amazon.es/dp/B0H2F3C5QF"
     }
   ],
   "stage1_usage": {
@@ -26759,7 +26761,8 @@
       1798671343.6269488,
       1798671361.7222173,
       1798671397.1133387,
-      1798672275.6482358
+      1798672275.6482358,
+      1798673471.214659
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26862,8 +26865,8 @@
         "super_published": 52
       },
       "2026-12-30": {
-        "seen": 276,
-        "evaluated": 258,
+        "seen": 277,
+        "evaluated": 259,
         "published": 118,
         "super_published": 55
       }
@@ -27541,14 +27544,14 @@
       }
     },
     "2026-12-30": {
-      "e1_candidates": 225,
-      "e2_audited": 225,
+      "e1_candidates": 226,
+      "e2_audited": 226,
       "e2_approved": 150,
-      "e2_rejected": 73,
-      "e2_batches": 154,
+      "e2_rejected": 74,
+      "e2_batches": 155,
       "e2_batches_vision": 92,
       "rej_low_disc": 123,
-      "rej_no_sources": 98,
+      "rej_no_sources": 99,
       "rej_low_qual": 8,
       "rej_dup": 123,
       "rej_local": 30,
@@ -27561,7 +27564,7 @@
           "to": 8
         },
         "requesty:google/gemma-4-31b-it": {
-          "429": 13,
+          "429": 14,
           "to": 33
         },
         "gemini-3.1-flash-lite": {
