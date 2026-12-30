@@ -6009,3 +6009,49 @@
 22:50:54 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
 22:50:54 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 22:50:56 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Escova redonda Olivia Garden Expert Blowout Speed (1 unidade) — O preço promocional de 17,18€ representa um desconto real de ~34% face à mediana de mercado independente (25,93€), validado por 4 fontes externas fiáveis. A marca Olivia Garden é reconhecida na categoria, tornando a oferta sólida apesar da ausência de histórico de mínimo histórico comprovado. [Bloqueado Python (2.ª auditoria): mediana real 25.85 EUR -> -34%]
+
+===== RUN 2026-12-30 22:55:37 WET (#52857212278) =====
+22:55:37 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+22:55:38 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:55:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292751 (ASIN=B0DWF9HK82, modelo=gemini-3.1-flash-lite)...
+22:55:41 | INFO | Pesquisa web [tinysearch] 'LEGO Disney Angel 43257 Figura de construção articulada preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [647 hoje, 13736 mês]
+22:55:43 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (38.99 EUR vs mediana 57.88 EUR, -33%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:55:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292752 (ASIN=B0F21LNT1H, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+22:55:54 | INFO | Pesquisa web [tinysearch] 'HUAWEI WiFi BE3 Pro Router Wi-Fi 7 de banda dupla preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [648 hoje, 13737 mês]
+22:56:01 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (55.9 EUR vs mediana 101.65 EUR, -45%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:56:02 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292753 (ASIN=B0872MQV1J, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+22:56:04 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [340/900 hoje, 6763 mês]
+22:56:04 | INFO | Pesquisa web [tinysearch] 'Under Armour HeatGear Leggings desportivas para homem preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [649 hoje, 13738 mês]
+22:56:04 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+22:56:27 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+22:56:27 | INFO | Pesquisa web [ddgs] 'Under Armour HeatGear Leggings desportivas para homem preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [71 hoje, 2017 mês]
+22:56:30 | INFO | Pesquisa web [ddgs] 'Under Armour HeatGear Leggings desportivas preço' -> 6 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [72 hoje, 2018 mês]
+22:56:30 | INFO | Google Shopping [serpapi] no teto diário (8/7) — a saltar reforço.
+22:56:37 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (18.09 EUR vs mediana 23.99 EUR, -25%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:56:37 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:56:37 | INFO | [PortugalGeek] Sem novas publicações.
+22:56:37 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:56:37 | INFO | [Descontos AINANAS] Sem novas publicações.
+22:56:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:56:38 | INFO | [Chollometro] Sem novas publicações.
+22:56:39 | INFO | Pesquisa reviews [tinysearch] 'LEGO Disney Angel 43257 review pros cons problemas' -> 10 resultado(s) [650 hoje, 13739 mês]
+22:56:40 | INFO | Pesquisa reviews [tinysearch] 'Router Huawei WiFi BE3 Pro review pros cons problemas' -> 10 resultado(s) [651 hoje, 13740 mês]
+22:56:40 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:56:40 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:56:40 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:56:40 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:56:40 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+22:56:40 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+22:56:40 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+22:56:40 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+22:56:42 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): LEGO Disney Angel 43257 (1 unidade) — O preço promocional de 38,99€ está significativamente abaixo da mediana de mercado (57,88€), representando uma poupança real de 18,89€. Embora o desconto percentual (33%) esteja ligeiramente abaixo do limiar de 35%, a diferença absoluta face ao preço mais baixo do mercado (50,77€) é substancial (11,78€), tornando a oferta altamente vantajosa para um produto LEGO de 784 peças. [Bloqueado Python (2.ª auditoria): mediana real 57.88 EUR -> -33%]
+22:56:47 | INFO | Amazon EU [B0F21LNT1H]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 55.90 € [343/900 hoje, 6766 mês]
+22:56:49 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (13/95 hoje)): Router Huawei WiFi BE3 Pro (1 unidade) (-32% / 25.99 EUR)
+22:56:50 | INFO | Pesquisa reviews [tinysearch] 'Under Armour HeatGear Leggings desportivas para homem review pros cons problemas' -> 10 resultado(s) [652 hoje, 13741 mês]
+22:56:50 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:56:50 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:56:50 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:56:50 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:56:50 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+22:56:50 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+22:56:51 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Under Armour HeatGear Leggings desportivas para homem (1 unidade) — O desconto real face ao preço de mercado verificado (23.99€) é de apenas ~25%, abaixo do limiar de 35% para aprovação automática. A ausência de histórico de preço na Amazon e a falta de múltiplas fontes independentes impedem validar o 'mínimo histórico' alegado, resultando em confiança baixa.
