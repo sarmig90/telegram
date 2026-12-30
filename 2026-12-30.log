@@ -4625,3 +4625,49 @@
 18:28:18 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 18:28:23 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (34/95 hoje)): Mibro OpenEar Pro Auriculares sem fios de ouvido aberto (1 unidade) (-38% / 17.71 EUR)
 18:28:23 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Urban Classics Colete Light Weight para homem (1 unidade) — Preço habitual médio de €51,82 a partir de 10 retalhistas; o desconto real é de 65 % (€33,53 de poupança), mas a qualidade do colete é baixa, tornando a compra pouco recomendável. [Bloqueado Python: relação qualidade/preço baixa — Colete Urban Classics é peça de moda barata com qualidade limitada.]
+
+===== RUN 2026-12-30 18:31:03 WET (#52813587164) =====
+18:31:03 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+18:31:04 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:31:05 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292692 (ASIN=B0F1X7BFFG, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:31:06 | INFO | Pesquisa web [tinysearch] 'adidas Tensaur Sport 3.0 CF K Sapatilhas casuais para criança preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [485 hoje, 13574 mês]
+18:31:09 | WARNING | API Gemini indisponível (503 em 1.8s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+18:31:18 | WARNING | Modelo gemini-3.5-flash-lite indisponível (503 após 1.2s) na Etapa 1 — failover imediato no pool.
+18:31:20 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (25.1 EUR vs mediana 38.0 EUR, -34%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+18:31:21 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:31:21 | INFO | [PortugalGeek] Sem novas publicações.
+18:31:21 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:31:22 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DHGR23CN): descontosAinanas/185720
+18:31:22 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185721 (ASIN=B083X6NKYV, modelo=gemini-3.1-flash-lite)...
+18:31:28 | INFO | Pesquisa web [tinysearch] 'Jogo EXIT Kosmos Floresta Encantada para principiantes para 1 a preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [486 hoje, 13575 mês]
+18:31:40 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (4.57 EUR vs mediana 15.24 EUR, -70%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+18:31:40 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185722 (ASIN=B0F942CW8H, modelo=gemini-3.1-flash-lite)...
+18:32:01 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+18:32:01 | INFO | Pesquisa web [tinysearch] 'Despertador YsyYey retro de 10cm com campainha dupla alarme forte preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [487 hoje, 13576 mês]
+18:32:01 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:32:25 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+18:32:25 | INFO | Pesquisa web [ddgs] 'Despertador YsyYey retro de 10cm com campainha dupla alarme forte preço Portugal Espanha' -> 4 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [47 hoje, 1993 mês]
+18:32:28 | INFO | Pesquisa web [ddgs] 'Despertador YsyYey retro de 10cm preço' -> 5 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [48 hoje, 1994 mês]
+18:32:37 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (9.72 EUR vs mediana 23.05 EUR, -58%, gemini-3.1-flash-lite) [1 fonte -> privado/reforço] -> fila 2.ª auditoria.
+18:32:37 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B003TOF1IU): descontosAinanas/185723
+18:32:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:32:38 | INFO | [Chollometro] Sem novas publicações.
+18:32:40 | INFO | Pesquisa reviews [tinysearch] 'Adidas Tensaur Sport 3.0 CF K (Sapatilhas de review pros cons problemas' -> 9 resultado(s) [488 hoje, 13577 mês]
+18:32:41 | INFO | Pesquisa reviews [tinysearch] 'Jogo de tabuleiro EXIT: A Floresta Encantada (Kosmos review pros cons problemas' -> 9 resultado(s) [489 hoje, 13578 mês]
+18:32:41 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:32:41 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:32:41 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:32:41 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:32:41 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+18:33:56 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+18:33:56 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+18:33:58 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Adidas Tensaur Sport 3.0 CF K, 1 par — Preço habitual verificado em adidas.pt (38 €) e elcorteingles.pt (37,99 €); promoção de 25,10 € representa 34 % de desconto, abaixo do limiar de 35 %.
+18:34:02 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (35/95 hoje)): EXIT: A Floresta Encantada (Kosmos), 1 unidade (-71% / 11.42 EUR)
+18:34:23 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+18:34:23 | INFO | Reforço 2.ª auditoria [tinysearch] 'Despertador YsyYey retro 10cm preço Portugal Espanha' -> 3 resultado(s) (0 com preço, 0 indep., 0 hist.) [490 hoje, 13579 mês]
+18:34:25 | INFO | Pesquisa reviews [tinysearch] 'Despertador YsyYey retro 10cm review pros cons problemas' -> 9 resultado(s) [491 hoje, 13580 mês]
+18:34:25 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:34:25 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:34:25 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:34:25 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+18:34:27 | INFO | [Descontos AINANAS] ALERTA 1 FONTE enviado no privado (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (36/95 hoje)): YsyYey, Despertador retro 10cm, 1 unidade (-58% / 13.33 EUR)
