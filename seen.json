@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/91162",
-    "bilbiamtengarsada/291522",
     "bilbiamtengarsada/291523",
     "bilbiamtengarsada/291524",
     "bilbiamtengarsada/291525",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185687",
     "descontosAinanas/185688",
     "descontosAinanas/185689",
-    "descontosAinanas/185690"
+    "descontosAinanas/185690",
+    "descontosAinanas/185691",
+    "descontosAinanas/185692"
   ],
   "alerted_items": {
     "asin:B0C1T5LK5M": {
@@ -2590,10 +2590,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B085F9FLCZ": {
-      "ts": 1798557071,
-      "price": 29.48
-    },
     "asin:B0C1T5LK5M": {
       "ts": 1798560959,
       "price": 7.11
@@ -4242,27 +4238,13 @@
     "asin:B0GT55TQJ6": {
       "ts": 1798643250,
       "price": 91.48
+    },
+    "asin:B0DJVZJY4Z": {
+      "ts": 1798643760,
+      "price": 5.58
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "aparador",
-        "panasonic",
-        "barba",
-        "cabelo",
-        "corpo",
-        "39",
-        "regulacoes",
-        "comprimento"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 29.48,
-      "ts": 1798557071.4991715,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185468"
-    },
     {
       "tokens": [
         "dunlop",
@@ -12215,6 +12197,29 @@
       "ts": 1798643250.5009131,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185687"
+    },
+    {
+      "tokens": [
+        "pack",
+        "lampadas",
+        "led",
+        "osram",
+        "base",
+        "b40",
+        "luz",
+        "branco",
+        "quente",
+        "acendimento",
+        "instantaneo"
+      ],
+      "codes": [
+        "b40"
+      ],
+      "strong_codes": [],
+      "price": 5.58,
+      "ts": 1798643760.392552,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185692"
     }
   ],
   "pending_verify": {},
@@ -15274,7 +15279,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 384
+      "2026-12-30": 385
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26380,24 +26385,18 @@
         "p": 91.48,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DJVZJY4Z": [
+      {
+        "ts": 1798643760,
+        "p": 5.58,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798641706,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185669",
-      "produto": "Mafiti Saca-rolhas elétrico 3 em 1 (1 un.)",
-      "promo": 11.17,
-      "market": 15.24,
-      "disc": 27,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 11,17€ representa um mínimo histórico para o modelo na Amazon.es, mas a oferta não atinge o limiar de 35% de desconto nem dispõe de reta…",
-      "url": "https://www.amazon.es/dp/B09JSDK6Q8"
-    },
     {
       "ts": 1798641901,
       "channel": "Descontos AINANAS",
@@ -26579,6 +26578,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 91,48€ na Amazon é superior aos valores praticados no mercado nacional por retalhistas como a Worten (80,00€) e a Lampamania (80,90€), n…",
       "url": "https://www.amazon.es/dp/B0GT55TQJ6"
+    },
+    {
+      "ts": 1798643760,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185692",
+      "produto": "Pack de 4 lâmpadas LED OSRAM BASE B40 E14 4W 2700K",
+      "promo": 5.58,
+      "market": 8.12,
+      "disc": 31,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O pack de 4 lâmpadas custa 5,58€ na Amazon, apresentando um desconto real de cerca de 30% face à mediana dos preços de mercado encontrados. [Bloqueado Python:…",
+      "url": "https://www.amazon.es/dp/B0DJVZJY4Z"
     }
   ],
   "stage1_usage": {
@@ -26773,7 +26785,8 @@
       1798643173.868529,
       1798643214.7530262,
       1798643233.9224808,
-      1798643250.5008545
+      1798643250.5008545,
+      1798643760.3925135
     ],
     "gemini-3.1-flash-lite": [
       1798642910.4448204,
@@ -26971,8 +26984,8 @@
         "super_published": 11
       },
       "2026-12-30": {
-        "seen": 137,
-        "evaluated": 73,
+        "seen": 139,
+        "evaluated": 74,
         "published": 16,
         "super_published": 9
       }
@@ -27565,10 +27578,10 @@
       "e2_rejected": 39,
       "e2_batches": 90,
       "e2_batches_vision": 66,
-      "rej_low_disc": 76,
+      "rej_low_disc": 77,
       "rej_no_sources": 61,
       "rej_low_qual": 4,
-      "rej_dup": 68,
+      "rej_dup": 69,
       "rej_local": 17,
       "amz_eu_checked": 33,
       "amz_eu_cheaper": 1,
