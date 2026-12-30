@@ -85,7 +85,11 @@ UNIT_TOKEN_RE = re.compile(
 STATIC_ASSET_EXTS = (
     ".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".bmp",
     ".css", ".js", ".mjs", ".woff", ".woff2", ".ttf", ".eot", ".otf",
-    ".mp4", ".webm", ".mp3", ".wav", ".xml", ".zip", ".gz",
+    ".mp4", ".webm", ".mp3", ".wav", ".xml", ".zip", ".gz", ".json", ".ashx",
+)
+INTERNAL_VIEWER_ASSET_RE = re.compile(
+    r"(?:^https?://(?:cdn|files\.cdn|embeds)\.ipaper\.io/|opengraphimage\.ashx|/enrichments/|/ipaper/(?:papers|files)/)",
+    re.IGNORECASE,
 )
 
 PDF_URL_RE = re.compile(r"https?://[^\s\"'<>\\()]+?\.pdf(?:\?[^\s\"'<>\\()]*)?", re.IGNORECASE)
@@ -271,8 +275,13 @@ def send_telegram(
 
 
 def is_static_asset_url(url: str) -> bool:
-    path_low = urlparse(str(url or "").strip()).path.lower()
-    return path_low.endswith(STATIC_ASSET_EXTS)
+    s = str(url or "").strip()
+    path_low = urlparse(s).path.lower()
+    if path_low.endswith(".pdf"):
+        return False
+    if path_low.endswith(STATIC_ASSET_EXTS):
+        return True
+    return bool(INTERNAL_VIEWER_ASSET_RE.search(s))
 
 
 def is_valid_flyer_pdf_url(url: str) -> bool:
@@ -963,8 +972,8 @@ def _extract_sfcc_web_catalog_lines(http: httpx.Client, page_url: str, raw_html:
         base_sfcc = html.unescape(m_cgid.group(1)).split("?", 1)[0]
         grid_base = base_sfcc.replace("Search-IncludeSearchShow", "Search-UpdateGrid")
         for grid_url in (
-            f"{grid_base}?cgid={cgid}&start=0&sz=120",
             f"{base_sfcc}?cgid={cgid}&start=0&sz=120",
+            f"{grid_base}?cgid={cgid}&start=0&sz=120",
         ):
             g_html, _, g_code = fetch_direct_html(http, grid_url)
             if g_code == 200 and len(g_html) > 1000 and PRICE_EURO_RE.search(g_html):
@@ -1165,6 +1174,20 @@ def _resolve_viewer_flyer_source(
             "valid_from": "",
             "valid_to": "",
         }
+
+    # 5b. SFCC / Demandware web catalog fast-path (avoids 6 unnecessary 404 PDF probes on Auchan pages)
+    if raw_html and ("demandware" in raw_html.lower() or "search-includesearchshow" in raw_html.lower()):
+        web_lines = _extract_sfcc_web_catalog_lines(http, final_u, raw_html)
+        if len(web_lines) >= 5:
+            log.info("[%s] Extraídas %d linhas de catálogo web HTML em %s.", chain_label, len(web_lines), final_u)
+            return {
+                "chain": chain_key,
+                "title": title,
+                "page_url": final_u,
+                "web_text_lines": web_lines,
+                "valid_from": "",
+                "valid_to": "",
+            }
 
     # 6. Direct probes for custom-domain flyer platforms (skip probing on .html/.php pages that aren't viewer paths)
     probe_base = base_u.split("/page/", 1)[0].rstrip("/")
@@ -1441,12 +1464,25 @@ def discover_generic_flyers(
             continue
         visited.add(idx_url)
         raw_html, final_u, code = fetch_direct_html(http, idx_url)
-        visited.add(final_u)
         if code == 404:
+            visited.add(final_u)
             continue
+        c_idx = canonical_flyer_url(idx_url)
+        c_fin = canonical_flyer_url(final_u)
+        # If an index/rolling URL redirected directly to a specific flyer viewer page (e.g., Aldi esta-semana.html -> folhetos.aldi.pt/2026/s53/...),
+        # treat final_u as the flyer candidate itself so Layer 1 dedup & GetPDF.ashx run directly on it!
+        if (
+            c_fin
+            and c_fin != c_idx
+            and not is_static_asset_url(final_u)
+            and (VIEWER_EMBED_URL_RE.match(final_u) or ROLLING_PAGE_SLUG_RE.search(idx_url))
+        ):
+            if final_u not in sub_pages:
+                sub_pages.append(final_u)
+            break
+        visited.add(final_u)
         if raw_html:
             last_raw_html, last_final_u = raw_html, final_u
-        c_fin = canonical_flyer_url(final_u)
         if c_fin:
             index_canon_set.add(c_fin)
 
@@ -1684,13 +1720,37 @@ def split_pdf_into_chunks(pdf_bytes: bytes, pages_per_chunk: int = 8) -> tuple[i
 
 def parse_json_response(raw: str) -> dict | None:
     cleaned = re.sub(r"<think>.*?</think>", "", str(raw or ""), flags=re.DOTALL | re.IGNORECASE).strip()
+    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned, flags=re.IGNORECASE).strip()
     m = re.search(r"\{.*\}", cleaned, re.DOTALL)
-    if not m:
+    if m:
+        try:
+            return json.loads(m.group(0))
+        except json.JSONDecodeError:
+            pass
+    # Salvage complete item objects from truncated {"artigos": [{...}, {...}, ... responses
+    m_arr = re.search(r'"artigos"\s*:\s*\[', cleaned)
+    if not m_arr:
         return None
-    try:
-        return json.loads(m.group(0))
-    except json.JSONDecodeError:
-        return None
+    decoder = json.JSONDecoder()
+    pos = m_arr.end()
+    n = len(cleaned)
+    salvaged: list[dict] = []
+    while pos < n:
+        while pos < n and cleaned[pos] in " \t\r\n,":
+            pos += 1
+        if pos >= n or cleaned[pos] != "{":
+            break
+        try:
+            obj, end_pos = decoder.raw_decode(cleaned, pos)
+            if isinstance(obj, dict):
+                salvaged.append(obj)
+            pos = end_pos
+        except json.JSONDecodeError:
+            break
+    if salvaged:
+        log.info("JSON truncado recuperado parcialmente (%d artigos válidos).", len(salvaged))
+        return {"artigos": salvaged}
+    return None
 
 
 def _build_extraction_prompt(chain_label: str, page_start: int, page_end: int) -> str:
@@ -1742,7 +1802,11 @@ def _call_gemini_extract(
             resp = client.models.generate_content(
                 model=model_name,
                 contents=contents,
-                config=types.GenerateContentConfig(temperature=0.1),
+                config=types.GenerateContentConfig(
+                    temperature=0.1,
+                    max_output_tokens=16384,
+                    response_mime_type="application/json",
+                ),
             )
             parsed = parse_json_response((resp.text or "").strip())
             if isinstance(parsed, dict) and isinstance(parsed.get("artigos"), list):
