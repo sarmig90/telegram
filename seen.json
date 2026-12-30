@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291621",
-    "descontosAinanas/185020",
     "descontosAinanas/185021",
     "descontosAinanas/185022",
     "bilbiamtengarsada/291622",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185751",
     "chollometro/91316",
     "descontosAinanas/185753",
-    "descontosAinanas/185754"
+    "descontosAinanas/185754",
+    "descontosAinanas/185755",
+    "chollometro/91317"
   ],
   "alerted_items": {
     "asin:B0CSFPV11H": {
@@ -4143,6 +4143,10 @@
     "asin:B0FFMSVRLK": {
       "ts": 1798665678,
       "price": 22.2
+    },
+    "asin:B0DSFLNNTM": {
+      "ts": 1798665943,
+      "price": 6.02
     }
   },
   "evaluated_fingerprints": [
@@ -11481,6 +11485,21 @@
       "ts": 1798665678.5303142,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185754"
+    },
+    {
+      "tokens": [
+        "pulseira",
+        "suonie",
+        "inicial",
+        "mulher",
+        "or"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 6.02,
+      "ts": 1798665943.7927508,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185755"
     }
   ],
   "pending_verify": {},
@@ -11660,7 +11679,8 @@
       1798659658.666464,
       1798660276.195443,
       1798661570.218671,
-      1798662057.925566
+      1798662057.925566,
+      1798665945.2028875
     ]
   },
   "exhausted_models": {
@@ -14685,7 +14705,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 598
+      "2026-12-30": 600
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14767,20 +14787,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FC7V761X": [
-      {
-        "ts": 1798320091,
-        "p": 56.88,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B07QJCSH82": [
-      {
-        "ts": 1798320102,
-        "p": 20.21,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0GPRN62TC": [
       {
         "ts": 1798320112,
@@ -25800,24 +25806,18 @@
         "p": 22.2,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DSFLNNTM": [
+      {
+        "ts": 1798665943,
+        "p": 6.02,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798659914,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292714",
-      "produto": "PUMA Phase Hooded Backpack (Mochila)",
-      "promo": 17.69,
-      "market": 26.95,
-      "disc": 34,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o preço seja competitivo, não atinge o limiar de 'imperdível' por não ser um mínimo histórico absoluto, dado que existem retalhistas com preços similare…",
-      "url": "https://www.amazon.es/dp/B0FC6X71D1"
-    },
     {
       "ts": 1798660038,
       "channel": "Dezcontos.pt",
@@ -25999,6 +25999,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "A marca Mishansha é uma marca genérica de marketplace sem presença em retalhistas independentes em Portugal. Na ausência de histórico de preços ou concorrência…",
       "url": "https://www.amazon.es/dp/B0FFMSVRLK"
+    },
+    {
+      "ts": 1798665989,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185755",
+      "produto": "Pulseira Suonie com inicial (1 unidade)",
+      "promo": 6.02,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Marca genérica de dropshipping sem histórico de preços nem retalhistas independentes que validem o desconto face ao PVPR da Amazon.",
+      "url": "https://www.amazon.es/dp/B0DSFLNNTM"
     }
   ],
   "stage1_usage": {
@@ -26313,7 +26326,8 @@
       1798662381.9537346,
       1798664749.883941,
       1798665654.5409374,
-      1798665678.5302682
+      1798665678.5302682,
+      1798665943.7927122
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26507,8 +26521,8 @@
         "super_published": 11
       },
       "2026-12-30": {
-        "seen": 200,
-        "evaluated": 95,
+        "seen": 201,
+        "evaluated": 96,
         "published": 22,
         "super_published": 12
       }
@@ -26594,7 +26608,7 @@
         "super_published": 2
       },
       "2026-12-30": {
-        "seen": 33,
+        "seen": 34,
         "evaluated": 8,
         "published": 4,
         "super_published": 4
@@ -27095,17 +27109,17 @@
       }
     },
     "2026-12-30": {
-      "e1_candidates": 207,
-      "e2_audited": 207,
+      "e1_candidates": 208,
+      "e2_audited": 208,
       "e2_approved": 141,
-      "e2_rejected": 65,
-      "e2_batches": 142,
-      "e2_batches_vision": 88,
+      "e2_rejected": 66,
+      "e2_batches": 143,
+      "e2_batches_vision": 89,
       "rej_low_disc": 107,
-      "rej_no_sources": 90,
+      "rej_no_sources": 91,
       "rej_low_qual": 8,
       "rej_dup": 119,
-      "rej_local": 28,
+      "rej_local": 29,
       "amz_eu_checked": 54,
       "amz_eu_cheaper": 2,
       "amz_eu_rescued": 1,
