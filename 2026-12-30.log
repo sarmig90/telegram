@@ -1698,3 +1698,30 @@
 09:06:36 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 09:06:38 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Hugo Boss The Scent Magnetic Eau de Parfum 50 ml — Não foram encontradas fontes independentes com o mesmo volume (50 ml); assim não se pode validar o desconto nem o preço habitual.
 09:06:44 | INFO | [Chollometro] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (8/95 hoje)): Under Armour Undeniable 5.0 Small 23 L (-55% / 22.03 EUR)
+
+===== RUN 2026-12-30 09:07:01 WET (#52717614618) =====
+09:07:01 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:07:02 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292509 (ASIN=B0B21RZQPY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:07:06 | INFO | Pesquisa web [tinysearch] 'CRAYOLA Pokémon Maleta de desenho preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [104 hoje, 13193 mês]
+09:07:07 | WARNING | API Gemini indisponível (503 em 0.9s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+09:07:16 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (12.2 EUR vs mediana 27.44 EUR, -56%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:07:17 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292510 (ASIN=B001JMTPMM, modelo=gemini-3.5-flash-lite)...
+09:07:21 | INFO | Pesquisa web [tinysearch] 'Calgon Powerball Pastilhas anticalcário para máquina de lavar roupa 15 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [105 hoje, 13194 mês]
+09:07:32 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Calgon Powerball Pastilhas Anticalcário Máquina de Lavar Roupa, 15 unidades — O preço promocional de 5,66 € representa um desconto de 19% face ao preço de mercado de referência de 6,99 €, não atingindo o patamar mínimo de 35% exigido para ser considerado imperdível. [Bloqueado Python: teto média 90d 6.94 EUR (lojas 6.99 EUR) -> -18%]
+09:07:33 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292511 (ASIN=B0D7HRP5QW, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:07:54 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+09:07:54 | INFO | Pesquisa web [tinysearch] 'Calvin Klein Soutien push-up com decote profundo para mulher preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [106 hoje, 13195 mês]
+09:07:55 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:07:55 | INFO | Pesquisa web [exa] 'Calvin Klein Soutien push-up com decote profundo para mulher preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [22/45 hoje, 966 mês]
+09:08:03 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (19.62 EUR vs mediana 48.7 EUR, -60%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:08:03 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:08:03 | INFO | [PortugalGeek] Sem novas publicações.
+09:08:03 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:08:03 | INFO | [Descontos AINANAS] Sem novas publicações.
+09:08:04 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:08:04 | INFO | [Chollometro] Sem novas publicações.
+09:08:05 | INFO | Pesquisa reviews [tinysearch] 'Crayola, Maleta de Artista Pokémon com review pros cons problemas' -> 9 resultado(s) [107 hoje, 13196 mês]
+09:08:06 | INFO | Pesquisa reviews [tinysearch] 'Calvin Klein Soutien Push-up Decotado Perfectly Fit review pros cons problemas' -> 10 resultado(s) [108 hoje, 13197 mês]
+09:08:06 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:08:37 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (2/16 hoje)): Crayola Maleta de Artista Pokémon com 45 peças (Ref. 04-2931) (-56% / 15.24 EUR)
+09:08:46 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (2/16 hoje)): Calvin Klein Soutien Push-up Decotado Perfectly Fit (1 unidade) (-60% / 29.08 EUR)
