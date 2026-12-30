@@ -1219,21 +1219,49 @@ def prune_search_provider_errors(
         ts = to_float(info.get("ts"), 0.0)
         reason = str(info.get("reason") or "").strip()[:60]
         if ts >= cutoff and reason:
-            cleaned[p] = {"ts": int(ts), "reason": reason}
+            entry: dict = {"ts": int(ts), "reason": reason}
+            if bool(info.get("blocked")):
+                entry["blocked"] = True
+            cleaned[p] = entry
     return cleaned
 
 
-def record_search_provider_error(state: dict | None, provider: str, reason: str) -> None:
+def record_search_provider_error(
+    state: dict | None,
+    provider: str,
+    reason: str,
+    blocked: bool = False,
+) -> None:
     if not isinstance(state, dict) or not provider or not reason:
         return
     errs = state.setdefault("search_provider_errors", {})
     if not isinstance(errs, dict):
         errs = {}
         state["search_provider_errors"] = errs
-    errs[str(provider).strip().lower()] = {
+    entry: dict = {
         "ts": int(time.time()),
         "reason": str(reason).strip()[:60],
     }
+    if blocked:
+        entry["blocked"] = True
+    errs[str(provider).strip().lower()] = entry
+
+
+def is_search_provider_blocked(
+    state: dict | None,
+    provider: str,
+    day_start_ts: float | None = None,
+) -> bool:
+    if not isinstance(state, dict) or not provider:
+        return False
+    errs = state.get("search_provider_errors")
+    if not isinstance(errs, dict):
+        return False
+    info = errs.get(str(provider).strip().lower())
+    if not isinstance(info, dict) or not bool(info.get("blocked")):
+        return False
+    cutoff = day_start_ts if day_start_ts is not None else get_utc_day_start_ts()
+    return to_float(info.get("ts"), 0.0) >= cutoff
 
 
 def clear_search_provider_error(state: dict | None, provider: str) -> None:
@@ -4068,7 +4096,7 @@ def fetch_tinyfetch_prices(
                 "TinyFetch indisponível/sem saldo (%d) — desativado nesta execução.",
                 resp.status_code,
             )
-            record_search_provider_error(state, "tinyfetch", f"erro {resp.status_code}")
+            record_search_provider_error(state, "tinyfetch", f"erro {resp.status_code}", blocked=True)
             tf_state["disabled"] = True
             return {}
         if resp.status_code == 429:
@@ -4085,7 +4113,7 @@ def fetch_tinyfetch_prices(
                 "TinyFetch atingiu limite 429 (%s).",
                 "quota diária" if is_daily else "limite por minuto",
             )
-            record_search_provider_error(state, "tinyfetch", "quota 429" if is_daily else "limite 429")
+            record_search_provider_error(state, "tinyfetch", "quota 429" if is_daily else "limite 429", blocked=is_daily)
             if is_daily:
                 tf_state["disabled"] = True
             return {}
@@ -4379,13 +4407,13 @@ def check_amazon_eu_cheaper(
         )
         if resp.status_code in (401, 402, 403, 404):
             log.warning("TinyFetch (Amazon EU) indisponível (%d) — desativado nesta execução.", resp.status_code)
-            record_search_provider_error(state, "tinyfetch", f"erro {resp.status_code}")
+            record_search_provider_error(state, "tinyfetch", f"erro {resp.status_code}", blocked=True)
             tf_state["disabled"] = True
             return None
         if resp.status_code == 429:
             body_low = resp.text.lower()
             is_daily = any(tok in body_low for tok in ("free_allowance_exhausted", "daily_limit_exceeded", "insufficient_credits"))
-            record_search_provider_error(state, "tinyfetch", "quota 429" if is_daily else "limite 429")
+            record_search_provider_error(state, "tinyfetch", "quota 429" if is_daily else "limite 429", blocked=is_daily)
             if is_daily:
                 tf_state["disabled"] = True
             return None
@@ -4699,7 +4727,7 @@ def search_tinysearch(
                 "TinySearch indisponível/sem saldo (%d) — a avançar na cadeia de pesquisa.",
                 resp.status_code,
             )
-            record_search_provider_error(state, "tinysearch", f"erro {resp.status_code}")
+            record_search_provider_error(state, "tinysearch", f"erro {resp.status_code}", blocked=True)
             return [], True, True
         if resp.status_code == 429:
             body_low = resp.text.lower()
@@ -4715,7 +4743,7 @@ def search_tinysearch(
                 "TinySearch atingiu limite 429 (%s) — a avançar na cadeia de pesquisa.",
                 "quota diária" if is_daily else "limite por minuto",
             )
-            record_search_provider_error(state, "tinysearch", "quota 429" if is_daily else "limite 429")
+            record_search_provider_error(state, "tinysearch", "quota 429" if is_daily else "limite 429", blocked=is_daily)
             return [], is_daily, True
         if resp.status_code in (500, 502, 503, 504):
             log.warning(
@@ -4766,7 +4794,7 @@ def search_tavily(
                 "Tavily indisponível/limite atingido (%d) — a avançar na cadeia de pesquisa.",
                 resp.status_code,
             )
-            record_search_provider_error(state, "tavily", f"erro {resp.status_code}")
+            record_search_provider_error(state, "tavily", f"erro {resp.status_code}", blocked=(resp.status_code in (401, 402, 403, 432, 433)))
             return [], True, True
         resp.raise_for_status()
         data = resp.json()
@@ -4829,7 +4857,7 @@ def search_exa(
                 "Exa indisponível/limite atingido (%d) — a avançar na cadeia de pesquisa.",
                 resp.status_code,
             )
-            record_search_provider_error(state, "exa", f"erro {resp.status_code}")
+            record_search_provider_error(state, "exa", f"erro {resp.status_code}", blocked=(resp.status_code in (401, 402, 403)))
             return [], True, True
         resp.raise_for_status()
         data = resp.json()
@@ -4903,25 +4931,42 @@ def search_serpapi_shopping(
         resp = http.get("https://serpapi.com/search.json", params=params, timeout=20)
         if resp.status_code in (401, 403, 429):
             log.warning(
-                "SerpApi indisponível/limite atingido (%d) — desativado nesta execução.",
+                "SerpApi indisponível/limite atingido (%d) — em pausa até às 00:00 UTC.",
                 resp.status_code,
             )
-            record_search_provider_error(state, "google_shopping", f"erro {resp.status_code}")
+            record_search_provider_error(
+                state,
+                "google_shopping",
+                f"erro {resp.status_code}",
+                blocked=True,
+            )
             return [], True, True, False
         resp.raise_for_status()
         data = resp.json()
-        if data.get("error"):
-            err_txt = str(data.get("error"))
-            disable = any(
-                tok in err_txt.lower()
-                for tok in ("out of searches", "invalid api key", "quota", "limit", "account")
-            )
-            log.warning("SerpApi devolveu erro (%s).", err_txt[:160])
-            record_search_provider_error(state, "google_shopping", err_txt[:40])
-            return [], disable, True, False
-
         meta = data.get("search_metadata") or {}
         was_cached = bool(meta.get("cached"))
+        if data.get("error"):
+            err_txt = str(data.get("error"))
+            err_low = err_txt.lower()
+            if "hasn't returned any results" in err_low or "no results" in err_low:
+                clear_search_provider_error(state, "google_shopping")
+                return [], False, False, was_cached
+            disable = any(
+                tok in err_low
+                for tok in ("out of searches", "invalid api key", "quota", "limit", "account")
+            )
+            log.warning(
+                "SerpApi devolveu erro (%s)%s.",
+                err_txt[:160],
+                " — em pausa até às 00:00 UTC" if disable else "",
+            )
+            record_search_provider_error(
+                state,
+                "google_shopping",
+                "quota esgotada" if "out of searches" in err_low else err_txt[:40],
+                blocked=disable,
+            )
+            return [], disable, True, False
         raw_items = data.get("shopping_results") or []
         enriched: list[dict] = []
         seen_stores: set[str] = set()
@@ -6293,7 +6338,7 @@ def run_web_search(
                 count_relevant_independent_domains(enriched, base_query, exclude_comparators=excl_comp),
             )
 
-    serp_state = provider_state.setdefault("serpapi", {"disabled": not bool(SERPAPI_API_KEY)})
+    serp_state = provider_state.setdefault("serpapi", {"disabled": (not bool(SERPAPI_API_KEY)) or is_search_provider_blocked(state, "google_shopping")})
     if allow_serpapi and min(stop_indep_cnt, rel_indep_cnt) < target_indep and primary_query and not serp_state.get("disabled"):
         serp_cap = int((cfg or {}).get("serpapi_daily_cap", 8))
         utc_day_start = get_utc_day_start_ts()
@@ -7953,19 +7998,20 @@ def _call_openai_compat_verifier_text(
     else:
         base_payload = text_base_payload
 
-    payload = dict(base_payload)
-    payload["response_format"] = {"type": "json_object"}
+    extra_opts: dict = {"response_format": {"type": "json_object"}}
     raw_low = raw_model.lower()
     if prov in ("groq", "sambanova") and "gpt-oss" in raw_low and thinking_level.lower() in ("low", "medium", "high"):
-        payload["reasoning_effort"] = thinking_level.lower()
+        extra_opts["reasoning_effort"] = thinking_level.lower()
     elif prov == "openrouter" and thinking_level.lower() in ("low", "medium", "high"):
-        payload["reasoning"] = {"effort": thinking_level.lower()}
+        extra_opts["reasoning"] = {"effort": thinking_level.lower()}
     elif prov == "nvidia":
         if any(tok in raw_low for tok in ("kimi-k3", "inkling-2")):
             effort = thinking_level.lower() if thinking_level.lower() in ("low", "medium", "high") else "low"
-            payload["reasoning_effort"] = effort
+            extra_opts["reasoning_effort"] = effort
         elif not bool((cfg or {}).get("nvidia_enable_thinking", False)):
-            payload["chat_template_kwargs"] = {"enable_thinking": False}
+            extra_opts["chat_template_kwargs"] = {"enable_thinking": False}
+
+    payload = {**base_payload, **extra_opts}
 
     endpoint = meta["endpoint"]
 
@@ -8045,6 +8091,17 @@ def _call_openai_compat_verifier_text(
                         resp_text[:160],
                     )
                     used_vision = False
+                    retry_payload = (
+                        {**text_base_payload, **extra_opts}
+                        if status_code != 400
+                        else dict(text_base_payload)
+                    )
+                    if (
+                        prov == "nvidia"
+                        and "chat_template_kwargs" in extra_opts
+                        and "chat_template_kwargs" not in retry_payload
+                    ):
+                        retry_payload["chat_template_kwargs"] = extra_opts["chat_template_kwargs"]
                 else:
                     log.warning(
                         "%s devolveu 400 em %s (%s) — a repetir sem response_format/reasoning_effort.",
@@ -8052,11 +8109,12 @@ def _call_openai_compat_verifier_text(
                         raw_model,
                         resp_text[:160],
                     )
+                    retry_payload = text_base_payload
                 status_code, resp_headers, resp_text = _post_json_with_wall_timeout(
                     http,
                     endpoint,
                     headers=headers,
-                    payload=text_base_payload,
+                    payload=retry_payload,
                     total_timeout_s=retry_to,
                 )
 
@@ -8072,11 +8130,13 @@ def _call_openai_compat_verifier_text(
         if status_code == 402:
             detail = _compact_api_error_detail(resp_text)
             log.warning(
-                "%s devolveu 402 (sem saldo/créditos) em %s — a saltar no pool. Detalhe API: %s",
+                "%s devolveu 402 (sem saldo/créditos) em %s — a pausar hoje e saltar no pool. Detalhe API: %s",
                 prov_label,
                 raw_model,
                 detail,
             )
+            if state is not None:
+                record_model_quota_block(state, verifier_model, "daily", detail=detail)
             return "", f"Sem saldo {prov_label} 402 ({verifier_model})", "bad_model"
         if status_code in (400, 404):
             log.warning(
@@ -9565,7 +9625,10 @@ def format_status_telegram_html(
         elif cap > 0 and t_cnt >= cap:
             status_tag = " ⛔ teto"
         elif prov in prov_errors:
-            status_tag = f" ⚠️ {esc(prov_errors[prov]['reason'])}"
+            if prov_errors[prov].get("blocked"):
+                status_tag = f" ⛔ {esc(prov_errors[prov]['reason'])} (pausa hoje)"
+            else:
+                status_tag = f" ⚠️ {esc(prov_errors[prov]['reason'])}"
 
         lines.append(f"• <code>{esc(prov)}</code>: {today_str} hoje | {m_cnt} mês{status_tag}")
 
@@ -11750,7 +11813,7 @@ def search_vinted_manual_alternatives(
         )
         if resp.status_code in (401, 402, 403):
             log.warning("Apify Vinted indisponível/sem saldo (%d) — desativado nesta execução.", resp.status_code)
-            record_search_provider_error(state, "vinted", f"erro {resp.status_code}")
+            record_search_provider_error(state, "vinted", f"erro {resp.status_code}", blocked=True)
             v_state["disabled"] = True
             return [], False
         if resp.status_code == 429:
@@ -13225,6 +13288,24 @@ def _run_main(
             log.info("EXA_API_KEY não configurada — provider 'exa' ignorado.")
         if provider_state["serpapi"]["disabled"]:
             log.info("SERPAPI_API_KEY não configurada — reforço Google Shopping desativado.")
+        for ps_key, err_key in (
+            ("tinysearch", "tinysearch"),
+            ("tinyfetch", "tinyfetch"),
+            ("tavily", "tavily"),
+            ("exa", "exa"),
+            ("serpapi", "google_shopping"),
+            ("vinted", "vinted"),
+        ):
+            if not provider_state[ps_key]["disabled"] and is_search_provider_blocked(
+                state, err_key, day_start_ts=utc_day_start
+            ):
+                provider_state[ps_key]["disabled"] = True
+                b_reason = str((state.get("search_provider_errors") or {}).get(err_key, {}).get("reason") or "limite")
+                log.info(
+                    "Provider '%s' em pausa até às 00:00 UTC (%s) — a saltar nesta execução.",
+                    err_key,
+                    b_reason,
+                )
         all_verifiers = priority_verifiers + standard_verifiers + fallback_verifiers
         for ext_p, ext_meta in EXTERNAL_LLM_PROVIDERS.items():
             if any(get_external_llm_provider(m) == ext_p for m in all_verifiers) and not get_external_llm_api_key(ext_p):
