@@ -5241,3 +5241,55 @@
 20:03:07 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Used 771, Requested 900. Please try again in 40.26s. Need more tokens…
 20:03:07 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
 20:03:27 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): L'Or Espresso Ristretto, Pack de 120 cápsulas compatíveis Nespresso (3x 40 un.) — O desconto real face à mediana dos dois retalhistas independentes é de 41,2% (≥35%), mas apenas existem 2 fontes e a Ibercoffee já pratica 3,59€/un. (vs. 4,99€ riscado), o que sugere que o preço habitual real pode ser mais baixo do que a mediana indica. A média 90 dias (46,77€) também não é verificável de forma independente. Com confiança baixa e apenas 2 fontes limitadas, não cumpre os critérios para aprovação com confiança alta.
+
+===== RUN 2026-12-30 20:05:39 WET (#52829830967) =====
+20:05:39 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+20:05:40 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:05:41 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292723 (ASIN=B0CNHB1275, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:06:05 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+20:06:05 | INFO | Pesquisa web [tinysearch] 'Energizer Bluetooth 5.2 Auriculares sem fios com microfone controlos táteis preço Portugal Espanha' -> 4 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [568 hoje, 13657 mês]
+20:06:05 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+20:06:09 | INFO | Pesquisa web [ddgs] 'Energizer Bluetooth 5.2 Auriculares sem fios com microfone controlos táteis preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [57 hoje, 2003 mês]
+20:06:12 | INFO | Pesquisa web [ddgs] 'Energizer Bluetooth 5.2 Auriculares sem preço' -> 5 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [58 hoje, 2004 mês]
+20:06:12 | INFO | Google Shopping [serpapi] no teto diário (8/7) — a saltar reforço.
+20:06:18 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0CNHB1275 camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [569 hoje, 13658 mês]
+20:06:21 | INFO | Pesquisa histórico Amazon [ddgs] 'B0CNHB1275 camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [59 hoje, 2005 mês]
+20:06:23 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.02 EUR vs mediana 19.11 EUR, -21%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:06:24 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292724 (ASIN=B0FSKWG9D8, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:06:27 | INFO | Pesquisa web [tinysearch] 'WMF Lono Silk Jarro elétrico em aço inoxidável de 1 preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [570 hoje, 13659 mês]
+20:06:38 | INFO | Amazon EU [B0FSKWG9D8]: 3/3 lidas (ok=2, captcha=0, indisp=0, nao_fba=0) -> nenhuma mais barata que 78.55 € [302/900 hoje, 6725 mês]
+20:06:38 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): WMF Lono Silk Jarro elétrico 1,6 L — O preço de 78,55€ representa um desconto real de 38% face ao preço de mercado habitual de 126€, posicionando-se abaixo do valor praticado no site oficial da marca. [Bloqueado Python: teto média 90d 96.56 EUR (lojas 106.00 EUR) -> -19%]
+20:06:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292725 (ASIN=B0D6ZJ4YGN, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:06:42 | INFO | Pesquisa web [tinysearch] 'Dove Men+Care Cool Fresh Gel de banho hidratante 3 em preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [571 hoje, 13660 mês]
+20:06:49 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (14.28 EUR vs mediana 23.37 EUR, -39%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:06:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292726 (ASIN=B0G27HB88Q, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:07:04 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [305/900 hoje, 6728 mês]
+20:07:04 | INFO | Pesquisa web [tinysearch] 'Reebok Viva Speed Sapatilhas de corrida para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [572 hoje, 13661 mês]
+20:07:11 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (24.39 EUR vs mediana 44.99 EUR, -46%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:07:12 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:07:12 | INFO | [PortugalGeek] Sem novas publicações.
+20:07:12 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:07:12 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:07:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:07:12 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91314
+20:07:14 | INFO | Reforço 2.ª auditoria [tinysearch] 'Energizer Bluetooth 5.2 Auriculares sem fios preço Portugal Espanha' -> 3 resultado(s) (2 com preço, 2 indep., 0 hist.) [573 hoje, 13662 mês]
+20:07:16 | INFO | Pesquisa reviews [tinysearch] 'Energizer Bluetooth 5.2 Auriculares sem fios review pros cons problemas' -> 10 resultado(s) [574 hoje, 13663 mês]
+20:07:17 | INFO | Pesquisa reviews [tinysearch] 'Dove Men+Care Cool Fresh review pros cons problemas' -> 10 resultado(s) [575 hoje, 13664 mês]
+20:07:17 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:07:17 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:07:17 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:07:17 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:07:17 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+20:07:18 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+20:07:18 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+20:07:18 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+20:07:20 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Energizer Bluetooth 5.2 Auriculares sem fios (1 unidade) — Rejeitado por falta de evidência de preço de mercado independente para o modelo específico (as pesquisas retornaram marcas diferentes ou genéricos). Sem referência externa, não é possível validar o desconto real nem a relação qualidade/preço de forma segura.
+20:07:20 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Dove Men+Care Cool Fresh, Pack 6 x 250 ml (1,5L total) — Rejeitado por falta de evidência de preço de mercado para a variante exata (pack de 6x250ml). As fontes encontradas referem-se a embalagens de 400ml ou unidades avulsas, impossibilitando a normalização e validação do desconto real face à mediana de mercado.
+20:07:21 | INFO | Pesquisa reviews [tinysearch] 'Reebok Viva Speed, 1 par review pros cons problemas' -> 10 resultado(s) [576 hoje, 13665 mês]
+20:07:21 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:07:21 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:07:21 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:07:21 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:07:21 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+20:07:21 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+20:07:23 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Reebok Viva Speed, 1 par — O preço promocional de 24,39€ representa um desconto real de 32% face à mediana de mercado de 36,00€. Embora não atinja o limiar de 35%, o valor absoluto é excecionalmente baixo para uma sapatilha de corrida de marca reconhecida, justificando a aprovação como oportunidade de compra sólida. [Bloqueado Python (2.ª auditoria): mediana real 22.20 EUR -> +10%]
