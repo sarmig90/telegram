@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184799",
     "chollometro/91136",
     "descontosAinanas/184800",
     "chollometro/91137",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185552",
     "descontosAinanas/185553",
     "descontosAinanas/185554",
-    "descontosAinanas/185555"
+    "descontosAinanas/185555",
+    "descontosAinanas/185556"
   ],
   "alerted_items": {
     "asin:B0FBWV9MS4": {
@@ -4198,6 +4198,10 @@
     "asin:B0FVML37KT": {
       "ts": 1798594562,
       "price": 20.33
+    },
+    "asin:B0H41GH2SV": {
+      "ts": 1798595152,
+      "price": 7.62
     }
   },
   "evaluated_fingerprints": [
@@ -11978,6 +11982,21 @@
       "ts": 1798594562.047483,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185555"
+    },
+    {
+      "tokens": [
+        "pack",
+        "slips",
+        "basicos",
+        "springfield",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.62,
+      "ts": 1798595152.8894823,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185556"
     }
   ],
   "pending_verify": {},
@@ -14731,7 +14750,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 36
+      "2026-12-30": 37
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25832,24 +25851,18 @@
         "p": 20.33,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0H41GH2SV": [
+      {
+        "ts": 1798595152,
+        "p": 7.62,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798587666,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292467",
-      "produto": "Dove Advanced Care Pepino, 6 unidades de 200ml (3 packs de 2)",
-      "promo": 13.78,
-      "market": 20.1,
-      "disc": 31,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço unitário de 2,30€ é significativamente inferior à média de mercado encontrada (aprox. 3,35€/unidade), representando uma poupança real de 33% face ao pr…",
-      "url": "https://www.amazon.es/dp/B0CZ3ZMXZF"
-    },
     {
       "ts": 1798587803,
       "channel": "Dezcontos.pt",
@@ -26031,6 +26044,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O desconto real face ao preço de mercado atual na Amazon é de 38%, cumprindo o critério de imperdível. A confiança é baixa por falta de fontes externas indepen…",
       "url": "https://www.amazon.es/dp/B0FVML37KT"
+    },
+    {
+      "ts": 1798595152,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185556",
+      "produto": "Springfield, Pack de 2 slips básicos de algodão",
+      "promo": 7.62,
+      "market": 8.99,
+      "disc": 15,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 7,62€ é inferior ao preço de venda habitual de 8,99€ praticado pela própria marca, representando uma poupança real de 15%. [Bloqueado Py…",
+      "url": "https://www.amazon.es/dp/B0H41GH2SV"
     }
   ],
   "stage1_usage": {
@@ -26425,7 +26451,8 @@
       1798591401.0370355,
       1798593060.5839646,
       1798593354.441602,
-      1798594562.0474386
+      1798594562.0474386,
+      1798595152.8894455
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26618,8 +26645,8 @@
         "super_published": 11
       },
       "2026-12-30": {
-        "seen": 5,
-        "evaluated": 4
+        "seen": 6,
+        "evaluated": 5
       }
     },
     "chollometro": {
@@ -27204,7 +27231,7 @@
       "e2_rejected": 4,
       "e2_batches": 9,
       "e2_batches_vision": 6,
-      "rej_low_disc": 6,
+      "rej_low_disc": 7,
       "rej_no_sources": 3,
       "rej_dup": 2,
       "amz_eu_checked": 2,
