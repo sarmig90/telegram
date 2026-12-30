@@ -5986,3 +5986,26 @@
 22:45:54 | INFO | [Descontos AINANAS] Sem novas publicações.
 22:45:54 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 22:45:54 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-30 22:50:46 WET (#52856494619) =====
+22:50:46 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+22:50:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:50:48 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0H44PLCP3): bilbiamtengarsada/292750
+22:50:48 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:50:48 | INFO | [PortugalGeek] Sem novas publicações.
+22:50:48 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:50:48 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185773 (ASIN=B0BZSHQVCS, modelo=gemini-3.1-flash-lite)...
+22:50:50 | INFO | Pesquisa web [tinysearch] 'Escova redonda Olivia Garden Expert Blowout Speed com corpo extra preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [645 hoje, 13734 mês]
+22:50:52 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (17.18 EUR vs mediana 23.95 EUR, -28%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+22:50:53 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:50:53 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91320
+22:50:54 | INFO | Pesquisa reviews [tinysearch] 'Escova redonda Olivia Garden Expert Blowout Speed review pros cons problemas' -> 10 resultado(s) [646 hoje, 13735 mês]
+22:50:54 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:50:54 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:50:54 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:50:54 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:50:54 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+22:50:54 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+22:50:54 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+22:50:54 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+22:50:56 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Escova redonda Olivia Garden Expert Blowout Speed (1 unidade) — O preço promocional de 17,18€ representa um desconto real de ~34% face à mediana de mercado independente (25,93€), validado por 4 fontes externas fiáveis. A marca Olivia Garden é reconhecida na categoria, tornando a oferta sólida apesar da ausência de histórico de mínimo histórico comprovado. [Bloqueado Python (2.ª auditoria): mediana real 25.85 EUR -> -34%]
