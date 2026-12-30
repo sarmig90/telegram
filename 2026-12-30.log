@@ -1073,3 +1073,40 @@
 06:40:49 | INFO | [Descontos AINANAS] Sem novas publicações.
 06:40:49 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 06:40:49 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-30 06:45:50 WET (#52697237827) =====
+06:45:50 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+06:45:50 | INFO | [Dezcontos.pt] Sem novas publicações.
+06:45:51 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+06:45:51 | INFO | [PortugalGeek] Sem novas publicações.
+06:45:51 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+06:45:51 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185559 (ASIN=B08JHT8F27, modelo=gemini-3.1-flash-lite)...
+06:45:56 | INFO | Pesquisa web [tinysearch] 'Máscara de coloração temporária Revlon Professional Nutri Color Filters com preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [40 hoje, 13129 mês]
+06:45:59 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (6.18 EUR vs mediana 13.71 EUR, -55%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+06:45:59 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185560 (ASIN=B0DZXPGYK2, modelo=gemini-3.1-flash-lite)...
+06:46:22 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+06:46:22 | INFO | Pesquisa web [tinysearch] 'Projetor 4K Anker Nebula X1 Pro com triplo laser 3500 preço Portugal Espanha' -> 5 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [41 hoje, 13130 mês]
+06:46:22 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+06:46:22 | INFO | Pesquisa web [exa] 'Projetor 4K Anker Nebula X1 Pro com triplo laser 3500 preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [8/45 hoje, 952 mês]
+06:46:30 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Anker Nebula X1 Pro 4K (1 unidade) — Embora o desconto seja superior a 35%, o preço final de 1927,34€ excede o limite de 1500€ definido para a classificação de 'imperdível'. Trata-se de um desconto agressivo face ao mercado, mas o produto mantém um custo elevado. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+06:46:31 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185561 (ASIN=B000GISTZ4, modelo=gemini-3.1-flash-lite)...
+06:46:35 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://peixeverde.pt/Produto/gold-standard-100-whey-sem-sabor-900gr-optimum-nutrition -> https://peixeverde.pt/Produto/gold-standard-100-whey-sem-sabor-900gr-optimum-nutrition
+06:46:49 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [17/900 hoje, 6440 mês]
+06:46:49 | INFO | Pesquisa web [tinysearch] 'Proteína whey Optimum Nutrition Gold Standard Whey 900g com 24g preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [42 hoje, 13131 mês]
+06:46:54 | INFO | Pesquisa web [tinysearch] 'Proteína whey Optimum Nutrition Gold Standard Whey preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [43 hoje, 13132 mês]
+06:47:13 | INFO | Amazon EU [B000GISTZ4]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 54.99 € [20/900 hoje, 6443 mês]
+06:47:13 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | alta): Optimum Nutrition Gold Standard 100% Whey, 900g — O preço promocional de 54,99€ representa um desconto de apenas 8% face ao preço de mercado mais competitivo encontrado (59,90€), não atingindo o limiar de imperdível. [Bloqueado Python: mediana real 82.44 EUR -> -33%]
+06:47:13 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185562 (ASIN=-, modelo=gemini-3.1-flash-lite)...
+06:47:17 | INFO | Pesquisa web [tinysearch] 'Proteína whey Prozis Ultimate Series 1814g com proteína whey isolada preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [44 hoje, 13133 mês]
+06:48:07 | WARNING | Modelo gemini-3.1-flash-lite indisponível (504 após 45.1s) na Etapa 1 — failover imediato no pool.
+06:48:23 | WARNING | Modelo gemma-4-31b-it indisponível (503 após 15.9s) na Etapa 1 — failover imediato no pool.
+06:48:24 | WARNING | API Gemini indisponível (503 em 0.6s) em gemma-4-26b-a4b-it. Nova tentativa em 8s...
+06:48:33 | WARNING | Modelo gemma-4-26b-a4b-it indisponível (503 após 0.8s) na Etapa 1 — failover imediato no pool.
+06:48:33 | WARNING | Todos os modelos da Etapa 1 esgotados ou indisponíveis nesta execução — progresso guardado; restantes posts ficam para a próxima execução.
+06:48:34 | INFO | Pesquisa reviews [tinysearch] 'Revlon Professional Nutri Color Filters review pros cons problemas' -> 10 resultado(s) [45 hoje, 13134 mês]
+06:48:34 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+06:48:34 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+06:48:34 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+06:48:34 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+06:48:34 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+06:49:32 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Revlon Professional Nutri Color Filters, 100ml — O desconto real de 27% face à mediana (8,48€) não atinge os 35% exigidos, existindo inclusive retalhista a vender a 5,00€.
