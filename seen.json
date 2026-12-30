@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184836",
     "descontosAinanas/184837",
     "descontosAinanas/184838",
     "descontosAinanas/184839",
@@ -2005,7 +2004,8 @@
     "chollometro/91289",
     "bilbiamtengarsada/292509",
     "bilbiamtengarsada/292510",
-    "bilbiamtengarsada/292511"
+    "bilbiamtengarsada/292511",
+    "bilbiamtengarsada/292512"
   ],
   "alerted_items": {
     "asin:B0G7L11LTB": {
@@ -4190,6 +4190,10 @@
     "asin:B0D7HRP5QW": {
       "ts": 1798621683,
       "price": 19.62
+    },
+    "asin:B084LCBGHR": {
+      "ts": 1798621883,
+      "price": 1.27
     }
   },
   "evaluated_fingerprints": [
@@ -12073,6 +12077,25 @@
       "ts": 1798621683.1716285,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292511"
+    },
+    {
+      "tokens": [
+        "ruffles",
+        "jamon",
+        "batatas",
+        "fritas",
+        "sabor",
+        "presunto",
+        "150"
+      ],
+      "codes": [
+        "150"
+      ],
+      "strong_codes": [],
+      "price": 1.27,
+      "ts": 1798621883.8731475,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292512"
     }
   ],
   "pending_verify": {},
@@ -14791,7 +14814,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 108
+      "2026-12-30": 109
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14855,7 +14878,7 @@
       "2026-12-27": 365,
       "2026-12-28": 490,
       "2026-12-29": 471,
-      "2026-12-30": 66
+      "2026-12-30": 69
     },
     "vinted": {
       "2026-12-13": 6,
@@ -14873,27 +14896,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FDGZR4LK": [
-      {
-        "ts": 1798227649,
-        "p": 49.74,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0GHFFRWVJ": [
-      {
-        "ts": 1798227683,
-        "p": 9.09,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0FH2L2XM9": [
-      {
-        "ts": 1798232513,
-        "p": 42.9,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0FXXRMYL7": [
       {
         "ts": 1798232527,
@@ -25928,24 +25930,18 @@
         "p": 19.62,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B084LCBGHR": [
+      {
+        "ts": 1798621883,
+        "p": 1.27,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798619819,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292492",
-      "produto": "by Amazon Crema Café em Grão Torra Natural Intensidade 4, 1 kg",
-      "promo": 11.0,
-      "market": 15.21,
-      "disc": 28,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Trata-se de uma marca branca/própria da Amazon (by Amazon), pelo que não existem retalhistas independentes para comparação direta exigida pelo protocolo. A ofe…",
-      "url": "https://www.amazon.es/dp/B0F1NDZ96T"
-    },
     {
       "ts": 1798619958,
       "channel": "Descontos AINANAS",
@@ -26127,6 +26123,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 5,66 € representa um desconto de 19% face ao preço de mercado de referência de 6,99 €, não atingindo o patamar mínimo de 35% exigido par…",
       "url": "https://www.amazon.es/dp/B001JMTPMM"
+    },
+    {
+      "ts": 1798621883,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292512",
+      "produto": "Ruffles Batatas Fritas Sabor Presunto, 150 g",
+      "promo": 1.27,
+      "market": 1.69,
+      "disc": 25,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 1,27€ na Amazon apresenta um desconto de cerca de 25% face ao preço praticado no retalho nacional (1,69€ no Continente), não atingindo o…",
+      "url": "https://www.amazon.es/dp/B084LCBGHR"
     }
   ],
   "stage1_usage": {
@@ -26154,7 +26163,8 @@
       1798621459.1698642,
       1798621636.8535562,
       1798621652.9012692,
-      1798621683.1715863
+      1798621683.1715863,
+      1798621883.8731067
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -26257,8 +26267,8 @@
         "super_published": 52
       },
       "2026-12-30": {
-        "seen": 35,
-        "evaluated": 34,
+        "seen": 36,
+        "evaluated": 35,
         "published": 15,
         "super_published": 10
       }
@@ -26943,7 +26953,7 @@
       "e2_batches": 25,
       "e2_batches_vision": 18,
       "rej_low_disc": 20,
-      "rej_no_sources": 15,
+      "rej_no_sources": 16,
       "rej_low_qual": 3,
       "rej_dup": 16,
       "rej_local": 4,
