@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184796",
     "descontosAinanas/184797",
     "descontosAinanas/184798",
     "descontosAinanas/184799",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/292488",
     "bilbiamtengarsada/292489",
     "bilbiamtengarsada/292490",
-    "descontosAinanas/185552"
+    "descontosAinanas/185552",
+    "descontosAinanas/185553"
   ],
   "alerted_items": {
     "asin:B0FBWV9MS4": {
@@ -4186,6 +4186,10 @@
     "asin:B0HF1Q1ZHN": {
       "ts": 1798591401,
       "price": 8.12
+    },
+    "asin:B00A4ECY3I": {
+      "ts": 1798593060,
+      "price": 8.53
     }
   },
   "evaluated_fingerprints": [
@@ -11918,6 +11922,25 @@
       "ts": 1798591401.0370858,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185552"
+    },
+    {
+      "tokens": [
+        "leite",
+        "magro",
+        "uht",
+        "central",
+        "lechera",
+        "asturiana",
+        "pack",
+        "garrafas",
+        "5l"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 8.53,
+      "ts": 1798593060.5840037,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185553"
     }
   ],
   "pending_verify": {},
@@ -14670,7 +14693,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 31
+      "2026-12-30": 32
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25771,24 +25794,18 @@
         "p": 8.12,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B00A4ECY3I": [
+      {
+        "ts": 1798593060,
+        "p": 8.53,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798586594,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292462",
-      "produto": "Max Factor Lipfinity Velvet Matte, 3,5 ml",
-      "promo": 5.32,
-      "market": 8.08,
-      "disc": 34,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O desconto real de 34% face à mediana de mercado (8,08€) é significativo, mas fica ligeiramente abaixo do limiar de 35% exigido para a classificação de imperdí…",
-      "url": "https://www.amazon.es/dp/B07GS3RX3W"
-    },
     {
       "ts": 1798586748,
       "channel": "Dezcontos.pt",
@@ -25970,6 +25987,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço promocional de 8,12€ é superior ao preço de mercado de produtos equivalentes encontrados (7,99€ e 4,30€), tornando a alegação de 64% de desconto falsa.",
       "url": "https://www.amazon.es/dp/B0HF1Q1ZHN"
+    },
+    {
+      "ts": 1798593060,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185553",
+      "produto": "Leite magro UHT Central Lechera Asturiana, pack de 6 garrafas de 1,5L (9L total)",
+      "promo": 8.53,
+      "market": 11.0,
+      "disc": 22,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço promocional de 8,53€ é competitivo face ao mercado, representando um desconto real de 22% sobre a média dos retalhistas encontrados, mas não atinge o l…",
+      "url": "https://www.amazon.es/dp/B00A4ECY3I"
     }
   ],
   "stage1_usage": {
@@ -26361,7 +26391,8 @@
       1798591023.7666523,
       1798591301.4798546,
       1798591379.0691044,
-      1798591401.0370355
+      1798591401.0370355,
+      1798593060.5839646
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26554,8 +26585,8 @@
         "super_published": 11
       },
       "2026-12-30": {
-        "seen": 2,
-        "evaluated": 1
+        "seen": 3,
+        "evaluated": 2
       }
     },
     "chollometro": {
@@ -27140,7 +27171,7 @@
       "e2_rejected": 3,
       "e2_batches": 8,
       "e2_batches_vision": 5,
-      "rej_low_disc": 4,
+      "rej_low_disc": 5,
       "rej_no_sources": 2,
       "rej_dup": 2,
       "amz_eu_checked": 2,
