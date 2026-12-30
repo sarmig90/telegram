@@ -4523,3 +4523,41 @@
 18:05:39 | INFO | [Descontos AINANAS] Sem novas publicações.
 18:05:39 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:05:40 | INFO | [Chollometro] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/292654): chollometro/91310
+
+===== RUN 2026-12-30 18:10:45 WET (#52810034695) =====
+18:10:45 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+18:10:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:10:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292687 (ASIN=B0FPXCXS3B, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:10:50 | INFO | Pesquisa web [tinysearch] 'LEGO Disney 43288 Vaso de flores da Sally Conjunto de preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [470 hoje, 13559 mês]
+18:10:55 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (30.73 EUR vs mediana 49.99 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:10:55 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292688 (ASIN=B0CKWS4BHP, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+18:10:58 | INFO | Pesquisa web [tinysearch] 'SCCVEE Carregador de parede rápido de 40 W com 4 preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [471 hoje, 13560 mês]
+18:11:05 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): SCCVEE Carregador de parede rápido de 40 W com 4 portas USB-C — O produto não possui retalhistas independentes ou histórico de preços verificável na evidência para além do valor apresentado no post, pelo que a confiança é baixa.
+18:11:05 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:11:05 | INFO | [PortugalGeek] Sem novas publicações.
+18:11:06 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:11:06 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185714 (ASIN=B0D8WM5MQ1, modelo=gemini-3.5-flash-lite)...
+18:11:09 | INFO | Pesquisa web [tinysearch] 'Calças G-Star Kate Boyfriend para mulher preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [472 hoje, 13561 mês]
+18:11:16 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (38.63 EUR vs mediana 113.47 EUR, -66%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:11:17 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185715 (ASIN=B09ZQF5GZW, modelo=gemini-3.5-flash-lite)...
+18:11:30 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [259/900 hoje, 6682 mês]
+18:11:30 | INFO | Pesquisa web [tinysearch] 'Coluna Bluetooth RIENOK de 30W impermeável IPX7 com som stereo preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [473 hoje, 13562 mês]
+18:11:30 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+18:11:34 | INFO | Pesquisa web [ddgs] 'Coluna Bluetooth RIENOK de 30W impermeável IPX7 com som stereo preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [44 hoje, 1990 mês]
+18:11:37 | WARNING | Erro na pesquisa ddgs (Coluna Bluetooth RIENOK de 30W preço): No results found.
+18:11:39 | INFO | Pesquisa histórico Amazon [tinysearch] 'B09ZQF5GZW camelcamelcamel keepa savemoney historico precio amazon.es' -> 5 resultados (0 histórico, 0 retalhistas) [474 hoje, 13563 mês]
+18:11:42 | WARNING | Erro na pesquisa ddgs (B09ZQF5GZW camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+18:11:54 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Coluna Bluetooth RIENOK 30W IPX7 — A oferta apresenta um preço promocional de 26,15€ face a um valor base de 40,65€, mas não existem retalhistas independentes suficientes na evidência para validar o preço de mercado.
+18:11:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:11:55 | INFO | [Chollometro] Sem novas publicações.
+18:11:56 | INFO | Pesquisa reviews [tinysearch] 'LEGO Disney Vaso de flores da Sally 43288 review pros cons problemas' -> 10 resultado(s) [475 hoje, 13564 mês]
+18:11:57 | INFO | Pesquisa reviews [tinysearch] 'G-Star Raw, Calças Kate Boyfriend para mulher review pros cons problemas' -> 10 resultado(s) [476 hoje, 13565 mês]
+18:11:57 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:11:57 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:11:57 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:11:57 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:11:57 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+18:13:12 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+18:13:12 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+18:13:20 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (33/95 hoje)): LEGO Disney, Vaso de flores da Sally 43288, 346 peças (-39% / 19.26 EUR)
+18:13:27 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (33/95 hoje)): G-Star Raw, Calças Kate Boyfriend, 1 unidade (-66% / 74.84 EUR)
