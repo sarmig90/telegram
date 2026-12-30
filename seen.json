@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184798",
     "descontosAinanas/184799",
     "chollometro/91136",
     "descontosAinanas/184800",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/292490",
     "descontosAinanas/185552",
     "descontosAinanas/185553",
-    "descontosAinanas/185554"
+    "descontosAinanas/185554",
+    "descontosAinanas/185555"
   ],
   "alerted_items": {
     "asin:B0FBWV9MS4": {
@@ -4194,6 +4194,10 @@
     "asin:B0GF9T53T1": {
       "ts": 1798593354,
       "price": 45.74
+    },
+    "asin:B0FVML37KT": {
+      "ts": 1798594562,
+      "price": 20.33
     }
   },
   "evaluated_fingerprints": [
@@ -11959,6 +11963,21 @@
       "ts": 1798593354.4416444,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185554"
+    },
+    {
+      "tokens": [
+        "calcoes",
+        "banho",
+        "g-star",
+        "dirik",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 20.33,
+      "ts": 1798594562.047483,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185555"
     }
   ],
   "pending_verify": {},
@@ -14689,7 +14708,7 @@
       "2026-12-27": 45,
       "2026-12-28": 45,
       "2026-12-29": 45,
-      "2026-12-30": 4
+      "2026-12-30": 6
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -14712,7 +14731,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 34
+      "2026-12-30": 36
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14776,7 +14795,7 @@
       "2026-12-27": 365,
       "2026-12-28": 490,
       "2026-12-29": 471,
-      "2026-12-30": 14
+      "2026-12-30": 15
     },
     "vinted": {
       "2026-12-13": 6,
@@ -25813,24 +25832,18 @@
         "p": 45.74,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FVML37KT": [
+      {
+        "ts": 1798594562,
+        "p": 20.33,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798587174,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292465",
-      "produto": "Bandai Namco, Process of Elimination Deluxe Edition para Nintendo Switch",
-      "promo": 29.46,
-      "market": 43.06,
-      "disc": 32,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço promocional de 29,46€ representa um desconto de cerca de 31,6% face à média de 90 dias. A confiança é baixa por falta de fontes externas independentes…",
-      "url": "https://www.amazon.es/dp/B0BGPGZCPD"
-    },
     {
       "ts": 1798587666,
       "channel": "Dezcontos.pt",
@@ -26012,6 +26025,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real de 34% face à mediana de mercado (69€) é sólido, mas não atinge o limiar de 35% exigido para a classificação de imperdível.",
       "url": "https://www.amazon.es/dp/B0GF9T53T1"
+    },
+    {
+      "ts": 1798594562,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185555",
+      "produto": "G-Star Dirik Graphic Swimshort (1 unidade)",
+      "promo": 20.33,
+      "market": 32.96,
+      "disc": 38,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O desconto real face ao preço de mercado atual na Amazon é de 38%, cumprindo o critério de imperdível. A confiança é baixa por falta de fontes externas indepen…",
+      "url": "https://www.amazon.es/dp/B0FVML37KT"
     }
   ],
   "stage1_usage": {
@@ -26405,14 +26431,15 @@
       1798591379.0691044,
       1798591401.0370355,
       1798593060.5839646,
-      1798593354.441602
+      1798593354.441602,
+      1798594562.0474386
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798591271,
+      "ts": 1798594547,
       "reason": "erro 432"
     }
   },
@@ -26598,8 +26625,8 @@
         "super_published": 11
       },
       "2026-12-30": {
-        "seen": 4,
-        "evaluated": 3
+        "seen": 5,
+        "evaluated": 4
       }
     },
     "chollometro": {
@@ -27185,7 +27212,7 @@
       "e2_batches": 9,
       "e2_batches_vision": 6,
       "rej_low_disc": 6,
-      "rej_no_sources": 2,
+      "rej_no_sources": 3,
       "rej_dup": 2,
       "amz_eu_checked": 2,
       "model_errors": {
