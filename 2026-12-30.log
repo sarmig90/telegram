@@ -5316,3 +5316,37 @@
 20:12:50 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 20:13:46 | INFO | Amazon EU [B0G2BZ5JN9]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=1) -> nenhuma mais barata que 61.00 € [308/900 hoje, 6731 mês]
 20:13:49 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (67/190 hoje)): Reebok Floatzig Double, 1 par (-35% / 33.0 EUR)
+
+===== RUN 2026-12-30 20:15:51 WET (#52831581866) =====
+20:15:51 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+20:15:52 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:15:53 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292729 (ASIN=B0FBFYQZ7Q, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:15:53 | INFO | Pesquisa web [tinysearch] 'Reebok Engine LT Sapatilhas casuais para homem preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [580 hoje, 13669 mês]
+20:15:54 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.1-flash-lite | alta): Reebok Engine LT, 1 par — O preço de 36,59€ é inferior ao praticado no retalho especializado (45,00€), representando uma oportunidade de compra vantajosa para este modelo. [Bloqueado Python: mediana real 45.00 EUR -> -19%]
+20:15:55 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292730 (ASIN=B0GTMP6CLR, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:16:03 | INFO | Pesquisa web [tinysearch] 'Sage Nespresso Creatista Pro Máquina de café de cápsulas com preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [581 hoje, 13670 mês]
+20:16:11 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (484.18 EUR vs mediana 653.35 EUR, -26%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:16:11 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/292715): bilbiamtengarsada/292731
+20:16:11 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292732 (ASIN=B0FSST1L6X, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+20:16:28 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [310/900 hoje, 6733 mês]
+20:16:28 | INFO | Pesquisa web [tinysearch] 'adidas Disney Mickey Mouse Grand Court Kids Sapatilhas para crianças preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [582 hoje, 13671 mês]
+20:16:35 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (21.29 EUR vs mediana 34.08 EUR, -38%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+20:16:36 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:16:36 | INFO | [PortugalGeek] Sem novas publicações.
+20:16:36 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:16:36 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:16:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:16:36 | INFO | [Chollometro] Sem novas publicações.
+20:16:37 | INFO | Pesquisa reviews [tinysearch] 'Sage Nespresso Creatista Pro (BNE900 review pros cons problemas' -> 10 resultado(s) [583 hoje, 13672 mês]
+20:16:39 | INFO | Pesquisa reviews [tinysearch] 'Adidas Disney Mickey Mouse Grand Court Kids (1 review pros cons problemas' -> 8 resultado(s) [584 hoje, 13673 mês]
+20:16:39 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:16:39 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:16:39 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:16:39 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:16:39 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+20:17:54 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+20:17:54 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+20:17:54 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+20:18:00 | INFO | Amazon EU [B0GTMP6CLR]: 3/3 lidas (ok=0, captcha=0, indisp=3, nao_fba=0) -> nenhuma mais barata que 484.18 € [313/900 hoje, 6736 mês]
+20:18:01 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (7/95 hoje)): Sage Nespresso Creatista Pro (BNE900) 1 unidade (-26% / 169.17 EUR)
+20:18:03 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (7/95 hoje)): Adidas Disney Mickey Mouse Grand Court Kids 1 par (-38% / 12.79 EUR)
