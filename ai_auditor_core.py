@@ -791,7 +791,7 @@ _VINTED_BRAND_BLOCKS: dict[str, str] = {
 - Lista negra: camisas Calvin Klein Slim Fit e peças com logótipos gigantes.""",
 }
 
-_VINTED_STAGE2_ADVERSARIAL_BLOCK = """MODO FASE 2 — JUIZ SÉNIOR ("ADVOGADO DO DIABO", IMAGENS EM ALTA RESOLUÇÃO 1280px)
+_VINTED_STAGE2_ADVERSARIAL_BLOCK = """MODO FASE 2 — JUIZ SÉNIOR ("ADVOGADO DO DIABO", IMAGENS EM ALTA RESOLUÇÃO)
 - Recebeste um anúncio PRÉ-APROVADO pela triagem (Fase 1). A tua missão é TENTAR REFUTAR essa aprovação com máximo ceticismo visual.
 - Reinspeciona ao detalhe em alta resolução:
   1. Fita métrica: o tecido termina mesmo no valor reportado pela Fase 1 ou o número lido estava no fundo/em diagonal/cortado? Se o bordo real for < 69 cm (comprimento) ou < 53 cm (peito) ou < 31 cm (coxa), REJEITA.

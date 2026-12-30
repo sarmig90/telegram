@@ -99,6 +99,65 @@ FILTERS_FILE = Path(os.getenv("FILTERS_FILE") or "filters.json")
 FEEDBACK_FILE = Path(os.getenv("FEEDBACK_FILE") or "vinted_deals_feedback.json")
 SHARED_AI_CONFIG = load_shared_ai_config(FILTERS_FILE)
 
+# Configuração IA dedicada ao Radar Vinted (desacoplada de filters.json, que fica exclusivo do monitor.py)
+VINTED_STAGE1_GEMINI_PRIORITY: tuple[str, ...] = (
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite-preview",
+)
+VINTED_STAGE2_PRIORITY_VERIFIERS: tuple[str, ...] = (
+    "gemini-3.8-flash",
+    "gemini-4-hydrogen",
+    "gemini-3.6-flash",
+    "gemini-helium",
+)
+VINTED_STAGE2_VERIFIER_MODELS: tuple[str, ...] = (
+    "requesty:google/gemma-4-31b-it",
+)
+VINTED_STAGE2_FALLBACK_VERIFIERS: tuple[str, ...] = (
+    "gemini-3.1-flash-lite",
+    "openrouter:openrouter/free",
+)
+VINTED_EXTERNAL_VISION_MODELS: tuple[str, ...] = (
+    "requesty:google/gemma-4-31b-it",
+)
+VINTED_STAGE2_GEMINI_TIMEOUT = max(15, int(os.getenv("VINTED_STAGE2_GEMINI_TIMEOUT") or "65"))
+VINTED_REQUESTY_TIMEOUT = max(15, int(os.getenv("VINTED_REQUESTY_TIMEOUT") or "70"))
+VINTED_OPENROUTER_TIMEOUT = max(15, int(os.getenv("VINTED_OPENROUTER_TIMEOUT") or "45"))
+VINTED_VERIFIER_THINKING_LEVEL = (os.getenv("VINTED_VERIFIER_THINKING_LEVEL") or "LOW").strip().upper()
+
+
+def build_vinted_ai_config() -> dict[str, Any]:
+    """Constrói a configuração de visão dedicada ao Radar Vinted, independente de filters.json."""
+    env_models_raw = (os.getenv("VINTED_STAGE2_MODELS") or "").strip()
+    if env_models_raw:
+        priority = [m.strip() for m in env_models_raw.split(",") if m.strip()]
+        verifiers: list[str] = []
+        fallbacks: list[str] = []
+    else:
+        priority = list(VINTED_STAGE2_PRIORITY_VERIFIERS)
+        verifiers = list(VINTED_STAGE2_VERIFIER_MODELS)
+        fallbacks = list(VINTED_STAGE2_FALLBACK_VERIFIERS)
+    return {
+        "stage1_models": list(VINTED_STAGE1_GEMINI_PRIORITY),
+        "priority_verifiers": priority,
+        "verifier_models": verifiers,
+        "fallback_verifiers": fallbacks,
+        "external_vision_enabled": True,
+        "external_vision_models": list(VINTED_EXTERNAL_VISION_MODELS),
+        "verifier_thinking_level": VINTED_VERIFIER_THINKING_LEVEL,
+        "nvidia_enable_thinking": False,
+        "gemini_timeout_seconds": VINTED_STAGE2_GEMINI_TIMEOUT,
+        "requesty_timeout_seconds": VINTED_REQUESTY_TIMEOUT,
+        "openrouter_timeout_seconds": VINTED_OPENROUTER_TIMEOUT,
+        "sambanova_timeout_seconds": 45,
+        "nvidia_timeout_seconds": 45,
+        "raw": {},
+    }
+
+
+VINTED_AI_CONFIG = build_vinted_ai_config()
+
 ESTIMATED_SHIPPING_EUR = float(os.getenv("ESTIMATED_SHIPPING_EUR") or "3.50")
 MIN_DISCOUNT_PCT = float(os.getenv("MIN_DISCOUNT_PCT") or "0.35")
 MIN_AI_SCORE = int(os.getenv("MIN_AI_SCORE") or "7")
@@ -120,8 +179,8 @@ AUDIT_IMAGE_MAX_DIM = int(os.getenv("AUDIT_IMAGE_MAX_DIM") or "768")
 AUDIT_IMAGE_QUALITY = int(os.getenv("AUDIT_IMAGE_QUALITY") or "80")
 STAGE2_VERIFIER_ENABLED = (os.getenv("STAGE2_VERIFIER_ENABLED") or "true").lower() == "true"
 MAX_STAGE2_VERIFICATIONS_PER_RUN = max(0, int(os.getenv("MAX_STAGE2_VERIFICATIONS_PER_RUN") or "4"))
-STAGE2_IMAGE_MAX_DIM = int(os.getenv("STAGE2_IMAGE_MAX_DIM") or "1280")
-STAGE2_IMAGE_QUALITY = int(os.getenv("STAGE2_IMAGE_QUALITY") or "88")
+STAGE2_IMAGE_MAX_DIM = int(os.getenv("STAGE2_IMAGE_MAX_DIM") or "1024")
+STAGE2_IMAGE_QUALITY = int(os.getenv("STAGE2_IMAGE_QUALITY") or "85")
 USE_MODULAR_PROMPTS = (os.getenv("USE_MODULAR_PROMPTS") or "true").lower() == "true"
 AI_TEMPERATURE = max(0.1, min(0.2, float(os.getenv("AI_TEMPERATURE") or "0.15")))
 ENRICH_ITEM_DETAILS = (os.getenv("ENRICH_ITEM_DETAILS") or "true").lower() == "true"
@@ -129,7 +188,7 @@ ENRICH_ITEM_VIA_PROXY = (os.getenv("ENRICH_ITEM_VIA_PROXY") or "false").lower() 
 AI_PACE_SECONDS = float(os.getenv("AI_PACE_SECONDS") or "2.5")
 GEMINI_DEMOTE_AFTER_5XX = max(1, int(os.getenv("GEMINI_DEMOTE_AFTER_5XX") or "2"))
 GEMINI_REQUEST_TIMEOUT = max(10, int(os.getenv("GEMINI_REQUEST_TIMEOUT") or "50"))
-GEMINI_POOL_SIZE = max(1, int(os.getenv("GEMINI_POOL_SIZE") or "6"))
+GEMINI_POOL_SIZE = max(1, int(os.getenv("GEMINI_POOL_SIZE") or "4"))
 GEMINI_BLOCKED_MODELS = frozenset({"gemini-2.5-flash-lite"})
 RE_ALERT_PRICE_DROP_RATIO = 0.15
 MAX_SEEN_ENTRIES = max(3000, int(os.getenv("MAX_SEEN_ENTRIES") or "10000"))
@@ -3874,7 +3933,7 @@ def build_stage2_highres_photos(
     raw_cache_by_url: dict[str, bytes] | None = None,
     fallback_photos: list[bytes] | None = None,
 ) -> list[bytes]:
-    """Re-codifica em alta resolução (1280px q=88) a partir dos bytes originais já em memória (0 pedidos HTTP extra)."""
+    """Re-codifica em alta resolução (STAGE2_IMAGE_MAX_DIM) a partir dos bytes originais já em memória (0 pedidos HTTP extra)."""
     if raw_cache_by_url:
         raw_urls = item.get("photo_urls") or ([item["cover_url"]] if item.get("cover_url") else [])
         urls = select_audit_photo_urls(raw_urls, max_photos=MAX_AUDIT_PHOTOS)
@@ -3952,18 +4011,22 @@ def discover_gemini_models() -> list[str]:
             for b in ("tts", "image", "audio", "embedding", "veo", "aqa", "omni", "robotics", "latest", "exp", "thinking")
         ):
             continue
-        if ("gemini" in low and "flash" in low) or ("gemma-4" in low):
+        # Fase 1 isolada nos modelos flash-lite para não queimar a quota 429 dos verificadores da Fase 2
+        if "gemini" in low and "flash-lite" in low:
             candidates.append(name)
 
-    def score(n: str) -> tuple[int, int, str]:
-        low = n.lower()
-        is_lite = 2 if "flash-lite" in low else (1 if "flash" in low else 0)
-        is_stable = 0 if "preview" in low else 1
-        return (is_lite, is_stable, n)
+    priority_index = {m.lower(): idx for idx, m in enumerate(VINTED_STAGE1_GEMINI_PRIORITY)}
 
-    candidates.sort(key=score, reverse=True)
-    _GEMINI_MODELS_CACHE = candidates[:GEMINI_POOL_SIZE] or ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash"]
-    log.info("Pool Gemini selecionado: %s", _GEMINI_MODELS_CACHE)
+    def sort_key(n: str) -> tuple[int, int, int, str]:
+        low = n.lower()
+        if low in priority_index:
+            return (0, priority_index[low], 0, low)
+        is_preview = 1 if "preview" in low else 0
+        return (1, is_preview, 0, low)
+
+    candidates.sort(key=sort_key)
+    _GEMINI_MODELS_CACHE = candidates[:GEMINI_POOL_SIZE] or list(VINTED_STAGE1_GEMINI_PRIORITY)
+    log.info("Pool Gemini Fase 1 (flash-lite) selecionado: %s", _GEMINI_MODELS_CACHE)
     return _GEMINI_MODELS_CACHE
 
 
@@ -4177,7 +4240,7 @@ def call_requesty_vision(user_prompt: str, photos_bytes: list[bytes], system_pro
         raise RuntimeError("Requesty esgotada/indisponível nesta execução.")
 
     model = AI_REQUESTY_MODEL or "google/gemma-4-31b-it"
-    timeout = int(SHARED_AI_CONFIG.get("requesty_timeout_seconds") or 50)
+    timeout = int(VINTED_AI_CONFIG.get("requesty_timeout_seconds") or VINTED_REQUESTY_TIMEOUT)
     selected_photos = _pick_head_tail_bytes(photos_bytes, min(MAX_AUDIT_PHOTOS, 5))
     attempts = [selected_photos]
     if len(selected_photos) > 1:
@@ -5199,7 +5262,7 @@ def _get_shared_ai_client() -> MultiProviderAIClient:
     global _SHARED_AI_CLIENT
     if _SHARED_AI_CLIENT is None:
         _SHARED_AI_CLIENT = MultiProviderAIClient(
-            config=SHARED_AI_CONFIG,
+            config=VINTED_AI_CONFIG,
             api_keys={
                 "gemini": GEMINI_API_KEY,
                 "groq": GROQ_API_KEY,
@@ -5259,7 +5322,7 @@ def build_stage2_adversarial_prompt(
     }
     return (
         f"{base}\n\n"
-        "=== PRÉ-APROVAÇÃO DA FASE 1 (TENTA REFUTAR EM ALTA RESOLUÇÃO 1280px) ===\n"
+        f"=== PRÉ-APROVAÇÃO DA FASE 1 (TENTA REFUTAR EM ALTA RESOLUÇÃO {STAGE2_IMAGE_MAX_DIM}px) ===\n"
         f"{json.dumps(s1_summary, ensure_ascii=False)}\n\n"
         "Reinspeciona cuidadosamente as fotos em alta resolução (fita métrica no bordo físico do tecido, "
         "etiqueta interior literal, marcadores de coleção antiga e desgaste em tecido escuro) e devolve o JSON final."
@@ -5278,7 +5341,7 @@ def run_stage2_verification(
     size: str,
     photos_total: int,
 ) -> dict[str, Any] | None:
-    """Executa a Fase 2 (Juiz Sénior / Advogado do Diabo) com modelos de `filters.json` e fotos a 1280px."""
+    """Executa a Fase 2 (Juiz Sénior / Advogado do Diabo) com configuração de visão dedicada (VINTED_AI_CONFIG)."""
     if not stage2_photos:
         return None
     client = _get_shared_ai_client()
@@ -5289,7 +5352,7 @@ def run_stage2_verification(
     cat = str(stage1_audit.get("category") or _infer_item_type(item))
     sys_prompt = build_vinted_system_prompt(brand=brand, title=title, category=cat, stage=2)
     user_prompt = build_stage2_adversarial_prompt(watch, item, stage1_audit, len(stage2_photos))
-    thinking_lvl = SHARED_AI_CONFIG.get("verifier_thinking_level") or None
+    thinking_lvl = VINTED_AI_CONFIG.get("verifier_thinking_level") or None
 
     parsed, model_label, n_sent = client.invoke_json_pool(
         model_specs=verifier_pool,

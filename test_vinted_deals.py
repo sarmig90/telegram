@@ -855,7 +855,7 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
         )
         self.assertEqual(len(hi_list), 1)
         with Image.open(io.BytesIO(hi_list[0])) as im_s2:
-            self.assertEqual(max(im_s2.size), 1280)
+            self.assertEqual(max(im_s2.size), vd.STAGE2_IMAGE_MAX_DIM)
 
     def test_step1_and_2_two_stage_funnel_adversarial_rejection_confirmation_and_fallback(self):
         import json
@@ -935,11 +935,13 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
     def test_step2_shared_core_filters_json_vision_pool_and_modular_prompts(self):
         import ai_auditor_core as core
 
-        cfg = core.load_shared_ai_config("filters.json")
+        cfg = vd.build_vinted_ai_config()
+        self.assertEqual(cfg["stage1_models"][0], "gemini-3.1-flash-lite")
         self.assertIn("gemini-3.5-flash-lite", cfg["stage1_models"])
-        self.assertIn("gemini-3.8-flash", cfg["verifier_models"])
-        self.assertEqual(cfg["gemini_timeout_seconds"], 50)
-        self.assertEqual(cfg["requesty_timeout_seconds"], 50)
+        self.assertIn("gemini-3.8-flash", cfg["priority_verifiers"])
+        self.assertEqual(cfg["gemini_timeout_seconds"], 65)
+        self.assertEqual(cfg["requesty_timeout_seconds"], 70)
+        self.assertEqual(cfg["openrouter_timeout_seconds"], 45)
         self.assertEqual(cfg["external_vision_models"], ["requesty:google/gemma-4-31b-it"])
 
         client = core.MultiProviderAIClient(
@@ -981,7 +983,7 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
         p_deals = core.build_deal_monitor_system_prompt(
             channel_name="Chollometro",
             category_hint="Eletrónica",
-            filters_cfg=cfg["raw"],
+            filters_cfg={"channels": [{"name": "Chollometro", "exclude_keywords": ["usado"]}]},
             stage=2,
         )
         self.assertIn("Chollometro", p_deals)
@@ -1547,8 +1549,8 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
                     handler.close()
                 vd.VINTED_LOGS_DIR = old_dir
 
-        # 2. Ordem de verificadores em filters.json promove gemini-3.8-flash e gemini-4-hydrogen à frente de gemini-helium
-        cfg = core.load_shared_ai_config("filters.json")
+        # 2. Ordem de verificadores dedicada (VINTED_AI_CONFIG) promove gemini-3.8-flash e gemini-4-hydrogen à frente de gemini-helium
+        cfg = vd.build_vinted_ai_config()
         self.assertEqual(cfg["openrouter_timeout_seconds"], 45)
         client = core.MultiProviderAIClient(
             config=cfg,
@@ -2274,7 +2276,7 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
         self.assertTrue(core.is_vision_capable_model("requesty:google/gemma-4-31b-it"))
 
         # 2. Sem REQUESTY_API_KEY, o modelo fica fora do pool sem erro
-        cfg = core.load_shared_ai_config("filters.json")
+        cfg = vd.build_vinted_ai_config()
         with mock.patch.dict(os.environ, {"REQUESTY_API_KEY": ""}, clear=False):
             c_nokey = core.MultiProviderAIClient(config=cfg, api_keys={"gemini": "gk", "openrouter": "ok"})
             self.assertNotIn("requesty:google/gemma-4-31b-it", c_nokey.build_verifier_pool(require_vision=True))
@@ -2503,6 +2505,69 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
         self.assertFalse(is_rep_other)
         is_rep_same_desc, _ = vd.is_recent_repost(seen, item_gen2_repost, 15.0, include_description=True)
         self.assertTrue(is_rep_same_desc)
+
+    def test_vinted_decoupled_stage1_lite_isolation_and_stage2_vision_config(self):
+        from unittest import mock
+        import ai_auditor_core as core
+
+        # 1. Stage 1 discovery: promove 3.1-flash-lite sobre 3.5-flash-lite e isola Fase 1 nos flash-lite
+        #    (impede transbordo para 3.8-flash / 3.7-flash / 3.6-flash / gemma-4 que pertencem à Fase 2)
+        fake_models_resp = mock.MagicMock()
+        fake_models_resp.raise_for_status.return_value = None
+        fake_models_resp.json.return_value = {
+            "models": [
+                {"name": "models/gemini-3.5-flash-lite", "supportedGenerationMethods": ["generateContent"]},
+                {"name": "models/gemini-3.1-flash-lite-preview", "supportedGenerationMethods": ["generateContent"]},
+                {"name": "models/gemini-3.1-flash-lite", "supportedGenerationMethods": ["generateContent"]},
+                {"name": "models/gemini-2.5-flash-lite", "supportedGenerationMethods": ["generateContent"]},
+                {"name": "models/gemini-3.8-flash", "supportedGenerationMethods": ["generateContent"]},
+                {"name": "models/gemini-3.7-flash", "supportedGenerationMethods": ["generateContent"]},
+                {"name": "models/gemini-3.6-flash", "supportedGenerationMethods": ["generateContent"]},
+                {"name": "models/gemma-4-31b-it", "supportedGenerationMethods": ["generateContent"]},
+            ]
+        }
+        with mock.patch.object(vd, "_GEMINI_MODELS_CACHE", None),              mock.patch.object(vd, "AI_GEMINI_MODEL", ""),              mock.patch.object(vd.requests, "get", return_value=fake_models_resp):
+            s1_pool = vd.discover_gemini_models()
+
+        self.assertEqual(
+            s1_pool,
+            ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite-preview"],
+        )
+        for forbidden in ("gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-2.5-flash-lite", "gemma-4-31b-it"):
+            self.assertNotIn(forbidden, s1_pool)
+
+        # 2. Stage 2 dedicado (VINTED_AI_CONFIG) independente de filters.json, com timeouts 65s/70s e 1024px
+        self.assertEqual(vd.STAGE2_IMAGE_MAX_DIM, 1024)
+        self.assertEqual(vd.STAGE2_IMAGE_QUALITY, 85)
+        cfg = vd.build_vinted_ai_config()
+        self.assertEqual(cfg["gemini_timeout_seconds"], 65)
+        self.assertEqual(cfg["requesty_timeout_seconds"], 70)
+        self.assertEqual(cfg["openrouter_timeout_seconds"], 45)
+
+        client = core.MultiProviderAIClient(
+            config=cfg,
+            api_keys={
+                "gemini": "gk",
+                "requesty": "rk",
+                "openrouter": "ok",
+                "nvidia": "nk",
+                "sambanova": "sk",
+                "groq": "grk",
+            },
+        )
+        s2_pool = client.build_verifier_pool(require_vision=True)
+        self.assertEqual(
+            s2_pool,
+            [
+                "gemini-3.8-flash",
+                "gemini-4-hydrogen",
+                "gemini-3.6-flash",
+                "gemini-helium",
+                "requesty:google/gemma-4-31b-it",
+                "gemini-3.1-flash-lite",
+                "openrouter:openrouter/free",
+            ],
+        )
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
