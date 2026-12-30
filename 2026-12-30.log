@@ -3272,3 +3272,30 @@
 14:02:07 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0GGBBHKG1): descontosAinanas/185662
 14:02:08 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:02:08 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-30 14:06:00 WET (#52766076265) =====
+14:06:00 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:06:01 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292614 (ASIN=B0FPXG718F, modelo=gemini-3.5-flash-lite)...
+14:06:24 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+14:06:24 | INFO | Pesquisa web [tinysearch] 'LEGO Disney Pixar Rancho Equestre do Blaze 43304 Conjunto de preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [317 hoje, 13406 mês]
+14:06:26 | INFO | Pesquisa web [tinysearch] 'LEGO Disney Pixar Rancho Equestre do Blaze 43304 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [318 hoje, 13407 mês]
+14:06:29 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (30.73 EUR vs mediana 49.99 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:06:29 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:06:29 | INFO | [PortugalGeek] Sem novas publicações.
+14:06:30 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:06:30 | INFO | [Descontos AINANAS] Sem novas publicações.
+14:06:30 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:06:31 | INFO | [Chollometro] A avaliar chollometro/91300 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+14:06:33 | INFO | Pesquisa web [tinysearch] 'Echo Dot Kids preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [319 hoje, 13408 mês]
+14:06:47 | INFO | [Chollometro] Candidato aprovado no crivo Python (54.99 EUR vs mediana 74.18 EUR, -26%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:06:48 | INFO | Pesquisa reviews [tinysearch] 'LEGO Disney Pixar Rancho Equestre do Blaze 43304 review pros cons problemas' -> 10 resultado(s) [320 hoje, 13409 mês]
+14:06:49 | INFO | Pesquisa reviews [tinysearch] 'Amazon Echo Dot Kids 5.ª Geração 13W (Design review pros cons problemas' -> 7 resultado(s) [321 hoje, 13410 mês]
+14:06:49 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:06:49 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:06:49 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:06:49 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:06:49 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+14:08:04 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+14:08:04 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+14:08:10 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (16/95 hoje)): LEGO Disney Pixar Rancho Equestre do Blaze 43304 (1 unidade) (-39% / 19.26 EUR)
+14:08:10 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (baixa): Amazon Echo Dot Kids 5.ª Geração 13W (Design Polvo Azul) (1 unidade) — Preço habitual médio 87,93 €; promoção 54,99 € gera poupança de 32,94 € (≈37 %). [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
