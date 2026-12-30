@@ -4992,3 +4992,32 @@
 19:28:05 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 19:28:07 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Sapatilhas Puma ST Miler (1 par) — O preço promocional de 32,53€ está abaixo da mediana de mercado (41,95€) e próximo do mínimo encontrado na loja oficial (32,95€). O desconto real face à mediana é de ~22%, mas o preço é competitivo e a marca é reconhecida, justificando a aprovação como boa compra. [Bloqueado Python (2.ª auditoria): mediana real 46.80 EUR -> -30%]
 19:28:10 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (2/95 hoje)): Fato de banho Speedo Eco Endurance+ Medalist para mulher (1 unidade) (-37% / 11.07 EUR)
+
+===== RUN 2026-12-30 19:30:59 WET (#52823992158) =====
+19:30:59 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+19:31:00 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:31:01 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292707 (ASIN=B0H9SLZ1SC, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:31:04 | INFO | Pesquisa web [tinysearch] 'Cecotec New Era Frigideira de 20 cm preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [535 hoje, 13624 mês]
+19:31:04 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:31:08 | INFO | Pesquisa web [ddgs] 'Cecotec New Era Frigideira de 20 cm preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [53 hoje, 1999 mês]
+19:31:10 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.14 EUR vs mediana 32.9 EUR, -54%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:31:11 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292708 (ASIN=B0DJW57167, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+19:31:17 | INFO | Pesquisa web [tinysearch] 'Cellularline Elite 20000 Carregador portátil de 20 000 mAh com preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [536 hoje, 13625 mês]
+19:31:24 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (20.33 EUR vs mediana 47.49 EUR, -57%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+19:31:25 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:31:25 | INFO | [PortugalGeek] Sem novas publicações.
+19:31:25 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:31:25 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:31:26 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:31:26 | INFO | [Chollometro] Sem novas publicações.
+19:31:28 | INFO | Pesquisa reviews [tinysearch] 'Cecotec New Era+ Frigideira de 20 cm (Ferro review pros cons problemas' -> 10 resultado(s) [537 hoje, 13626 mês]
+19:31:29 | INFO | Pesquisa reviews [tinysearch] 'Cellularline Elite 20000 mAh review pros cons problemas' -> 10 resultado(s) [538 hoje, 13627 mês]
+19:31:29 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:31:29 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:31:29 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:31:29 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:31:29 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+19:32:44 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+19:32:44 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+19:32:48 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (41/95 hoje)): Cecotec New Era+ Frigideira de 20 cm, 1 unidade (-54% / 17.76 EUR)
+19:32:52 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (41/95 hoje)): Cellularline Elite 20000 mAh Powerbank, 1 unidade (-57% / 27.16 EUR)
