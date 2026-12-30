@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184897",
-    "descontosAinanas/184898",
     "descontosAinanas/184899",
     "descontosAinanas/184900",
     "descontosAinanas/184901",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/292585",
     "descontosAinanas/185634",
     "descontosAinanas/185635",
-    "descontosAinanas/185636"
+    "descontosAinanas/185636",
+    "bilbiamtengarsada/292586",
+    "descontosAinanas/185637"
   ],
   "alerted_items": {
     "asin:B0F43W974Z": {
@@ -4191,6 +4191,14 @@
     "asin:B00XJE09CI": {
       "ts": 1798632140,
       "price": 18.68
+    },
+    "asin:B0C6F9ZY7D": {
+      "ts": 1798632656,
+      "price": 25.49
+    },
+    "asin:B07YLFRHNV": {
+      "ts": 1798632680,
+      "price": 9.25
     }
   },
   "evaluated_fingerprints": [
@@ -12119,6 +12127,46 @@
       "ts": 1798632140.7171497,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185636"
+    },
+    {
+      "tokens": [
+        "dkny",
+        "be",
+        "delicious",
+        "pure",
+        "new",
+        "york",
+        "eau",
+        "parfum",
+        "floral",
+        "longa",
+        "duracao"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 25.49,
+      "ts": 1798632656.8133137,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292586"
+    },
+    {
+      "tokens": [
+        "rodo",
+        "duche",
+        "joseph",
+        "easystore",
+        "compacto",
+        "gancho",
+        "pendurar",
+        "lamina",
+        "flexivel"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 9.25,
+      "ts": 1798632680.9599342,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185637"
     }
   ],
   "pending_verify": {},
@@ -12214,7 +12262,8 @@
       1798631219.6695628,
       1798631515.9200883,
       1798631751.4415095,
-      1798632142.576525
+      1798632142.576525,
+      1798632682.4088755
     ]
   },
   "exhausted_models": {
@@ -14931,7 +14980,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 257
+      "2026-12-30": 261
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -26017,37 +26066,25 @@
         "p": 18.68,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0C6F9ZY7D": [
+      {
+        "ts": 1798632656,
+        "p": 25.49,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B07YLFRHNV": [
+      {
+        "ts": 1798632680,
+        "p": 9.25,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798630269,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292574",
-      "produto": "Bosch Smart Home Termóstato de Radiador II M, 1 unidade",
-      "promo": 51.83,
-      "market": 70.55,
-      "disc": 27,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 51,83€ fica abaixo da média recente de 70,55€, mas existem ofertas significativamente mais baixas no mercado (como 29,28€ na MediaMarkt)…",
-      "url": "https://www.amazon.es/dp/B0DHGR23CN"
-    },
-    {
-      "ts": 1798630300,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185623",
-      "produto": "Funto Kit de aguarelas de viagem com 24 cores, caderno, pincel com depósito, copo dobráve…",
-      "promo": 26.41,
-      "market": 36.58,
-      "disc": 28,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional é de 26,41€ face ao habitual de 36,58€ (28% de desconto). A confiança é baixa por falta de preços de referência independentes suficientes n…",
-      "url": "https://www.amazon.es/dp/B0F6XWC88H"
-    },
     {
       "ts": 1798630547,
       "channel": "Dezcontos.pt",
@@ -26216,6 +26253,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional com Subscreva e Poupe fica a 18,68€, situando-se muito próximo do valor praticado no site oficial da marca (16,79€ a 20,89€), pelo que o de…",
       "url": "https://www.amazon.es/dp/B00XJE09CI"
+    },
+    {
+      "ts": 1798632656,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292586",
+      "produto": "DKNY Be Delicious 100% Pure New York Eau de Parfum, 50 ml",
+      "promo": 25.49,
+      "market": 28.0,
+      "disc": 9,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta o perfume a 25,49 €, mas apenas existe uma fonte de mercado independente validada (28,04 €), resultando num desconto real insuficiente de 9%…",
+      "url": "https://www.amazon.es/dp/B0C6F9ZY7D"
+    },
+    {
+      "ts": 1798632737,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185637",
+      "produto": "Joseph Joseph Rodo de Duche EasyStore Compacto 25cm, 1 unidade",
+      "promo": 9.25,
+      "market": 13.1,
+      "disc": 29,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real face à mediana de mercado é de 29%, mas a oferta não é imperdível dado que o produto foi encontrado na Worten por 5.00€.",
+      "url": "https://www.amazon.es/dp/B07YLFRHNV"
     }
   ],
   "stage1_usage": {
@@ -26337,7 +26400,9 @@
       1798632100.0904875,
       1798632113.1880198,
       1798632126.2283654,
-      1798632140.7171154
+      1798632140.7171154,
+      1798632656.8132708,
+      1798632680.9598897
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -26440,8 +26505,8 @@
         "super_published": 52
       },
       "2026-12-30": {
-        "seen": 109,
-        "evaluated": 104,
+        "seen": 110,
+        "evaluated": 105,
         "published": 47,
         "super_published": 25
       }
@@ -26531,8 +26596,8 @@
         "super_published": 11
       },
       "2026-12-30": {
-        "seen": 84,
-        "evaluated": 47,
+        "seen": 85,
+        "evaluated": 48,
         "published": 9,
         "super_published": 5
       }
@@ -27119,14 +27184,14 @@
       }
     },
     "2026-12-30": {
-      "e1_candidates": 85,
-      "e2_audited": 85,
+      "e1_candidates": 86,
+      "e2_audited": 86,
       "e2_approved": 60,
-      "e2_rejected": 25,
-      "e2_batches": 60,
-      "e2_batches_vision": 48,
-      "rej_low_disc": 52,
-      "rej_no_sources": 39,
+      "e2_rejected": 26,
+      "e2_batches": 61,
+      "e2_batches_vision": 49,
+      "rej_low_disc": 53,
+      "rej_no_sources": 40,
       "rej_low_qual": 4,
       "rej_dup": 42,
       "rej_local": 11,
