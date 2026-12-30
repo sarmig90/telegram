@@ -4428,3 +4428,27 @@
 17:41:36 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
 17:42:50 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): SUNHUKUS Protetores auditivos para cães, 2 unidades — Ausência de retalhistas independentes para o modelo exato e reviews negativas sobre a eficácia e bem-estar do animal. [Bloqueado Python: relação qualidade/preço baixa — Marca genérica; reviews indicam que o produto pode causar stress ao animal, comprometendo a sua utilidade.]
 17:42:50 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Flamingo Arranhador quadrado Densi com pista de bolas, 76,5 cm — Não foram encontrados preços de retalhistas independentes para o modelo exato (76,5cm com bolas), impossibilitando a validação do desconto real.
+
+===== RUN 2026-12-30 17:45:46 WET (#52805628249) =====
+17:45:46 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+17:45:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:45:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292682 (ASIN=B0CST33C5W, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:45:50 | INFO | Pesquisa web [tinysearch] 'LIEBESKIND Chudy Hobo Mala de ombro estilo hobo para mulher preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [463 hoje, 13552 mês]
+17:45:57 | INFO | Amazon EU [B0CST33C5W]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 145.00 € [249/900 hoje, 6672 mês]
+17:45:57 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Liebeskind Chudy Hobo M olive — O preço promocional de 145,00 EUR fica abaixo do mercado de referência (179,56 EUR), mas o desconto real de 19% não atinge o limiar mínimo de 35% necessário para ser considerado imperdível.
+17:45:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292683 (ASIN=B0GNNKQDZ7, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:46:01 | INFO | Pesquisa web [tinysearch] 'Relaxdays Baloiço Ninho Baloiço redondo infantil ajustável para exterior 80 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [464 hoje, 13553 mês]
+17:46:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (19.79 EUR vs mediana 34.93 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:46:09 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:46:09 | INFO | [PortugalGeek] Sem novas publicações.
+17:46:09 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:46:09 | INFO | [Descontos AINANAS] Sem novas publicações.
+17:46:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:46:09 | INFO | [Chollometro] Sem novas publicações.
+17:46:10 | INFO | Pesquisa reviews [tinysearch] 'Relaxdays Baloiço Ninho 80 cm (10026651 review pros cons problemas' -> 10 resultado(s) [465 hoje, 13554 mês]
+17:46:10 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+17:46:10 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:46:10 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:46:10 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:46:10 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+17:47:05 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (55/190 hoje)): Relaxdays Baloiço Ninho 80 cm, 1 unidade (-43% / 15.14 EUR)
