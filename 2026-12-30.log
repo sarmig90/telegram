@@ -3881,3 +3881,34 @@
 16:21:04 | INFO | [Descontos AINANAS] Sem novas publicações.
 16:21:05 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 16:21:05 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-30 16:25:41 WET (#52791277567) =====
+16:25:41 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+16:25:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:25:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292635 (ASIN=B0FXSJJ7KC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:25:44 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://littlecloud.pt/products/conjunto-de-brincar-com-cesto-de-legumes-em-madeira -> https://littlecloud.pt/products/conjunto-de-brincar-com-cesto-de-legumes-em-madeira
+16:25:46 | INFO | Pesquisa web [tinysearch] 'Woet Brinquedo educativo de madeira com 25 peças para contar preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [388 hoje, 13477 mês]
+16:25:47 | INFO | Pesquisa web [tinysearch] 'Woet Brinquedo educativo de madeira com para contar preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [389 hoje, 13478 mês]
+16:25:50 | WARNING | API Gemini indisponível (503 em 2.4s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+16:26:00 | WARNING | Modelo gemini-3.5-flash-lite indisponível (503 após 1.9s) na Etapa 1 — failover imediato no pool.
+16:26:02 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (10.61 EUR vs mediana 17.96 EUR, -41%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+16:26:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292636 (ASIN=B0GJZC1M2J, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+16:26:06 | INFO | Pesquisa web [tinysearch] 'Bo-Camp Swift Conjunto de 2 panelas em aço inoxidável compatível preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [390 hoje, 13479 mês]
+16:26:14 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (37.01 EUR vs mediana 57.45 EUR, -36%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+16:26:14 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:26:14 | INFO | [PortugalGeek] Sem novas publicações.
+16:26:15 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+16:26:15 | INFO | [Descontos AINANAS] Sem novas publicações.
+16:26:15 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:26:15 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91307
+16:26:16 | INFO | Pesquisa reviews [tinysearch] 'Woet Brinquedo educativo de madeira review pros cons problemas' -> 10 resultado(s) [391 hoje, 13480 mês]
+16:26:17 | INFO | Pesquisa reviews [tinysearch] 'Bo-Camp Swift, conjunto de 2 panelas em aço review pros cons problemas' -> 10 resultado(s) [392 hoje, 13481 mês]
+16:26:17 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+16:26:17 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+16:26:17 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:26:17 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:26:17 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+16:27:33 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+16:27:33 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+16:27:35 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Woet Brinquedo educativo de madeira (25 peças) — Não foram encontradas fontes independentes com o mesmo produto; sem preço de mercado habitual não se pode confirmar o desconto.
+16:27:37 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (25/95 hoje)): Bo‑Camp Swift, conjunto de 2 panelas em aço inoxidável (-33% / 17.94 EUR)
