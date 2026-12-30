@@ -1946,3 +1946,32 @@
 09:46:28 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
 09:47:11 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Puma Meias/Perneiras desportivas de futebol (B08VD6ZNHQ) — A imagem mostra perneiras/meias sem pé Puma, mas a evidência externa refere apenas packs de meias invisíveis, quarter ou sneaker, sem histórico Amazon que valide o preço de referência.
 09:47:11 | INFO | [Chollometro] Ignorado antes do Telegram (duplicado de chave asin:B00XAFFABQ): Nivea Men Sensitive bálsamo after shave 100 ml (Pack de 3 unidades)
+
+===== RUN 2026-12-30 09:50:50 WET (#52724848280) =====
+09:50:50 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:50:51 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292531 (ASIN=B0BHL9N7VB, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:50:58 | INFO | Pesquisa web [tinysearch] 'AKSPORT Tapete insuflável de ginástica com 300 x 100 x preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [138 hoje, 13227 mês]
+09:51:00 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (92.2 EUR vs mediana 137.47 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:51:01 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292532 (ASIN=B017ZOYIRE, modelo=gemini-3.5-flash-lite)...
+09:51:03 | INFO | Pesquisa web [tinysearch] 'Suchard Torrão de chocolate de leite com arroz tufado 230 preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [139 hoje, 13228 mês]
+09:51:10 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Suchard, Torrão de chocolate de leite com arroz tufado, Pack 3x 230 g — O pack de 3 unidades fica a 11,16€ (3,72€ cada), representando um desconto real de cerca de 21% face à mediana de mercado (13,22€), não atingindo o patamar de imperdível. [Bloqueado Python: mediana real 13.21 EUR -> -16%]
+09:51:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292533 (ASIN=B0F5HF2495, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:51:21 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [89/900 hoje, 6512 mês]
+09:51:21 | INFO | Pesquisa web [tinysearch] 'Townssilk Touca de dormir em seda de amoreira 22 momme preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [140 hoje, 13229 mês]
+09:51:21 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:51:22 | INFO | Pesquisa web [exa] 'Townssilk Touca de dormir em seda de amoreira 22 momme preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [32/45 hoje, 976 mês]
+09:51:29 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (19.69 EUR vs mediana 30.49 EUR, -35%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:51:30 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:51:30 | INFO | [PortugalGeek] Sem novas publicações.
+09:51:30 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+09:51:31 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0BG4X9Z5F): descontosAinanas/185597
+09:51:31 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185598 (ASIN=B0FDH23Z2K, modelo=gemini-3.5-flash-lite)...
+09:51:32 | INFO | Pesquisa web [tinysearch] 'Fato de banho Tommy Hilfiger para mulher preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [141 hoje, 13230 mês]
+09:51:40 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Tommy Hilfiger Fato de banho para mulher B0FDH23Z2K — Apesar do desconto anunciado de 82%, a oferta não possui pelo menos 2 preços em retalhistas independentes na evidência para validação robusta.
+09:51:40 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:51:40 | INFO | [Chollometro] Sem novas publicações.
+09:51:41 | INFO | Pesquisa reviews [tinysearch] 'AKSPORT Tapete insuflável de ginástica com bomba review pros cons problemas' -> 2 resultado(s) [142 hoje, 13231 mês]
+09:51:42 | INFO | Pesquisa reviews [tinysearch] 'Townssilk Touca de dormir em seda de amoreira review pros cons problemas' -> 8 resultado(s) [143 hoje, 13232 mês]
+09:51:42 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:52:15 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): AKSPORT Tapete insuflável de ginástica com bomba 300 x 100 x 10 cm — Não existem preços de retalhistas independentes para o mesmo produto/modelo AKSPORT 300x100x10 cm nem gráfico de histórico Amazon que comprove a média de 152,47€.
+09:52:19 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (6/16 hoje)): Townssilk Touca de dormir em seda de amoreira 100%, 22 momme, para cabelo comprido e encaracolado (1 unidade) (-53% / 22.31 EUR)
