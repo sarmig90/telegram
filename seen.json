@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/184935",
     "descontosAinanas/184936",
     "descontosAinanas/184937",
     "descontosAinanas/184938",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185672",
     "descontosAinanas/185673",
     "descontosAinanas/185674",
-    "chollometro/91302"
+    "chollometro/91302",
+    "bilbiamtengarsada/292629"
   ],
   "alerted_items": {
     "asin:B0FBY6MSLM": {
@@ -4175,6 +4175,10 @@
     "asin:B0GQMN226C": {
       "ts": 1798641937,
       "price": 37.1
+    },
+    "asin:B09ZVPP3DN": {
+      "ts": 1798642080,
+      "price": 24.96
     }
   },
   "evaluated_fingerprints": [
@@ -11867,6 +11871,24 @@
       "ts": 1798641937.3043597,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185674"
+    },
+    {
+      "tokens": [
+        "bonka",
+        "cafe",
+        "colombia",
+        "torrado",
+        "grao",
+        "500"
+      ],
+      "codes": [
+        "500"
+      ],
+      "strong_codes": [],
+      "price": 24.96,
+      "ts": 1798642080.6353018,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292629"
     }
   ],
   "pending_verify": {},
@@ -14864,7 +14886,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 360
+      "2026-12-30": 361
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14946,34 +14968,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0HBWF7JBY": [
-      {
-        "ts": 1798285571,
-        "p": 761.38,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B07MV3FBWV": [
-      {
-        "ts": 1798285598,
-        "p": 7.11,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0064OFW22": [
-      {
-        "ts": 1798285853,
-        "p": 14.91,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B007RY73WU": [
-      {
-        "ts": 1798285872,
-        "p": 13.68,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B09CLJ7C46": [
       {
         "ts": 1798285886,
@@ -25973,24 +25967,18 @@
         "p": 37.1,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09ZVPP3DN": [
+      {
+        "ts": 1798642080,
+        "p": 24.96,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798639327,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185661",
-      "produto": "Winning Moves Top Trumps Match Stitch",
-      "promo": 11.03,
-      "market": 13.41,
-      "disc": 18,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O desconto anunciado é de 18%, mas não existem fontes de retalhistas independentes suficientes na evidência de pesquisa para confirmar o preço de mercado de fo…",
-      "url": "https://www.amazon.es/dp/B0FC6SXF36"
-    },
     {
       "ts": 1798639690,
       "channel": "Chollometro",
@@ -26172,6 +26160,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço habitual médio 162,5 €, promoção 101,65 € → poupança de 60,85 € (38 %). Desconto real superior a 35 %. [Bloqueado Python (2.ª auditoria): teto média 90d…",
       "url": "https://www.amazon.es/dp/B07H7QZVSP"
+    },
+    {
+      "ts": 1798642080,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292629",
+      "produto": "Nestlé Bonka Café Colômbia Grão 500g x 3",
+      "promo": 24.96,
+      "market": 20.94,
+      "disc": -19,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 24,96 EUR para o pack de 3 unidades é superior ao preço de mercado encontrado de 20,94 EUR (3x 6,98 EUR), não configurando um desconto r…",
+      "url": "https://www.amazon.es/dp/B09ZVPP3DN"
     }
   ],
   "stage1_usage": {
@@ -26354,7 +26355,8 @@
       1798641864.6728413,
       1798641885.64197,
       1798641901.9558358,
-      1798641937.304316
+      1798641937.304316,
+      1798642080.6352415
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -26457,8 +26459,8 @@
         "super_published": 52
       },
       "2026-12-30": {
-        "seen": 152,
-        "evaluated": 145,
+        "seen": 153,
+        "evaluated": 146,
         "published": 67,
         "super_published": 35
       }
@@ -27143,7 +27145,7 @@
       "e2_batches": 86,
       "e2_batches_vision": 64,
       "rej_low_disc": 71,
-      "rej_no_sources": 55,
+      "rej_no_sources": 56,
       "rej_low_qual": 4,
       "rej_dup": 61,
       "rej_local": 16,
