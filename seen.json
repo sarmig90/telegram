@@ -6,11 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291469",
-    "bilbiamtengarsada/291470",
-    "bilbiamtengarsada/291471",
-    "bilbiamtengarsada/291472",
-    "bilbiamtengarsada/291473",
     "bilbiamtengarsada/291474",
     "descontosAinanas/184882",
     "bilbiamtengarsada/291475",
@@ -2005,7 +2000,12 @@
     "bilbiamtengarsada/292568",
     "bilbiamtengarsada/292569",
     "descontosAinanas/185619",
-    "bilbiamtengarsada/292570"
+    "bilbiamtengarsada/292570",
+    "bilbiamtengarsada/292571",
+    "bilbiamtengarsada/292572",
+    "descontosAinanas/185620",
+    "descontosAinanas/185621",
+    "descontosAinanas/185622"
   ],
   "alerted_items": {
     "asin:B0F3PBLH6G": {
@@ -4240,6 +4240,18 @@
     "asin:B0GG75NYJL": {
       "ts": 1798629380,
       "price": 16.0
+    },
+    "asin:B0FP2PM873": {
+      "ts": 1798629666,
+      "price": 30.49
+    },
+    "asin:B0D83W38F6": {
+      "ts": 1798629677,
+      "price": 12.75
+    },
+    "asin:B0882C9B7F": {
+      "ts": 1798629705,
+      "price": 12.64
     }
   },
   "evaluated_fingerprints": [
@@ -12246,6 +12258,66 @@
       "ts": 1798629380.4739416,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292570"
+    },
+    {
+      "tokens": [
+        "rowenta",
+        "pure",
+        "pop",
+        "vaporizador",
+        "roupa",
+        "viagem",
+        "1300"
+      ],
+      "codes": [
+        "1300"
+      ],
+      "strong_codes": [
+        "1300"
+      ],
+      "price": 30.49,
+      "ts": 1798629666.2429225,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292571"
+    },
+    {
+      "tokens": [
+        "head",
+        "shoulders",
+        "citrus",
+        "fresh",
+        "champo",
+        "anticaspa",
+        "cabelo",
+        "oleoso",
+        "aroma",
+        "citrico"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.75,
+      "ts": 1798629677.1946077,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292572"
+    },
+    {
+      "tokens": [
+        "racao",
+        "seca",
+        "gatos",
+        "venandi",
+        "animal",
+        "frango",
+        "cereais",
+        "carne",
+        "fresca"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.64,
+      "ts": 1798629705.7794776,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185622"
     }
   ],
   "pending_verify": {},
@@ -12287,7 +12359,8 @@
       1798625280.8227167,
       1798625291.111934,
       1798628077.780844,
-      1798629291.183299
+      1798629291.183299,
+      1798629707.9431067
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [],
@@ -12349,6 +12422,11 @@
     },
     "gemini-3.6-flash": {
       "ts": 1798628234,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.8-flash": {
+      "ts": 1798629707,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -15153,7 +15231,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 222
+      "2026-12-30": 226
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -15197,7 +15275,7 @@
       "2026-12-27": 117,
       "2026-12-28": 87,
       "2026-12-29": 80,
-      "2026-12-30": 14
+      "2026-12-30": 16
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -15235,13 +15313,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FN8CMBTD": [
-      {
-        "ts": 1798266970,
-        "p": 81.29,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B09GRZF6VP": [
       {
         "ts": 1798127159,
@@ -26261,50 +26332,32 @@
         "p": 16.0,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FP2PM873": [
+      {
+        "ts": 1798629666,
+        "p": 30.49,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0D83W38F6": [
+      {
+        "ts": 1798629677,
+        "p": 12.75,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0882C9B7F": [
+      {
+        "ts": 1798629705,
+        "p": 12.64,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798625474,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292544",
-      "produto": "EUCOCO Camião de brinquedo amarelo para crianças com pista e acessórios",
-      "promo": 15.99,
-      "market": 29.99,
-      "disc": 47,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Marca genérica/white-label exclusiva de marketplace sem retalhistas independentes para validação de preço de mercado.",
-      "url": "https://www.amazon.es/dp/B0GHNDR3Y9"
-    },
-    {
-      "ts": 1798625564,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292546",
-      "produto": "Slivamo S12 Aspirador vertical sem fios 550 W",
-      "promo": 79.28,
-      "market": 152.46,
-      "disc": 48,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O aspirador apresenta um desconto real de 48% face ao preço habitual de mercado de 152,46 €, descendo para 79,28 € com o cupão aplicado. [Bloqueado Python: Ama…",
-      "url": "https://www.amazon.es/dp/B0HGR7VTK6"
-    },
-    {
-      "ts": 1798626322,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185604",
-      "produto": "Logitech MX Keys Mini Teclado Compacto Bluetooth (1 unidade)",
-      "promo": 71.15,
-      "market": 101.64,
-      "disc": 30,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 71,15€ compara com uma mediana de mercado de 108,64€ entre retalhistas independentes, representando um desconto real de 35% num teclado…",
-      "url": "https://www.amazon.es/dp/B07W5JKWTF"
-    },
     {
       "ts": 1798626322,
       "channel": "Descontos AINANAS",
@@ -26460,6 +26513,45 @@
       "stage": "2.ª auditoria",
       "reason": "Os preços de 33,56 € e 33,95 € em retalhistas independentes dão uma mediana de 33,76 €, resultando numa poupança de 21,96 € (≈65 %). [Bloqueado Python (2.ª aud…",
       "url": "https://www.amazon.es/dp/B0GX99SN3T"
+    },
+    {
+      "ts": 1798629666,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292571",
+      "produto": "Rowenta Pure Pop DR2026D1 Vaporizador de roupa de viagem 1300 W",
+      "promo": 30.49,
+      "market": 34.99,
+      "disc": 13,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O vaporizador Rowenta Pure Pop encontra-se a 30,49 €, abaixo do preço de mercado habitual de 34,99 €, mas o desconto real de 13% não atinge o limiar mínimo de…",
+      "url": "https://www.amazon.es/dp/B0FP2PM873"
+    },
+    {
+      "ts": 1798629705,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185622",
+      "produto": "Ração seca para gatos Venandi Animal Frango 1,5 kg",
+      "promo": 12.64,
+      "market": 21.48,
+      "disc": 41,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do desconto anunciado de 41% face ao preço base da Amazon, a confiança é baixa devido à ausência de preços de referência em retalhistas independentes ex…",
+      "url": "https://www.amazon.es/dp/B0882C9B7F"
+    },
+    {
+      "ts": 1798629709,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292572",
+      "produto": "Head & Shoulders Citrus Fresh Champô Anticaspa 2 x 800 ml",
+      "promo": 12.75,
+      "market": 15.89,
+      "disc": 20,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "A oferta promocional de 12,75 € para 2 × 800 ml corresponde a 58 % de desconto face ao preço habitual encontrado em ohfeliz.pt (30,58 €). O desconto supera 35…",
+      "url": "https://www.amazon.es/dp/B0D83W38F6"
     }
   ],
   "stage1_usage": {
@@ -26557,7 +26649,10 @@
       1798629215.0672343,
       1798629224.9947026,
       1798629241.6977587,
-      1798629380.4739017
+      1798629380.4739017,
+      1798629666.2428768,
+      1798629677.194557,
+      1798629705.7794316
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -26565,7 +26660,7 @@
   },
   "search_provider_errors": {
     "tavily": {
-      "ts": 1798629371,
+      "ts": 1798629685,
       "reason": "erro 432"
     }
   },
@@ -26660,8 +26755,8 @@
         "super_published": 52
       },
       "2026-12-30": {
-        "seen": 94,
-        "evaluated": 90,
+        "seen": 96,
+        "evaluated": 92,
         "published": 41,
         "super_published": 23
       }
@@ -26751,8 +26846,8 @@
         "super_published": 11
       },
       "2026-12-30": {
-        "seen": 67,
-        "evaluated": 37,
+        "seen": 70,
+        "evaluated": 38,
         "published": 9,
         "super_published": 5
       }
@@ -27339,16 +27434,16 @@
       }
     },
     "2026-12-30": {
-      "e1_candidates": 77,
-      "e2_audited": 77,
+      "e1_candidates": 78,
+      "e2_audited": 78,
       "e2_approved": 54,
-      "e2_rejected": 23,
-      "e2_batches": 52,
+      "e2_rejected": 24,
+      "e2_batches": 53,
       "e2_batches_vision": 41,
-      "rej_low_disc": 37,
-      "rej_no_sources": 37,
+      "rej_low_disc": 39,
+      "rej_no_sources": 38,
       "rej_low_qual": 3,
-      "rej_dup": 35,
+      "rej_dup": 37,
       "rej_local": 8,
       "amz_eu_checked": 16,
       "amz_eu_cheaper": 1,
@@ -27357,7 +27452,7 @@
           "to": 8
         },
         "requesty:google/gemma-4-31b-it": {
-          "429": 3,
+          "429": 4,
           "to": 6
         },
         "gemini-3.1-flash-lite": {
@@ -27378,7 +27473,8 @@
           "5xx": 14
         },
         "gemini-3.8-flash": {
-          "5xx": 17
+          "5xx": 17,
+          "429": 1
         },
         "gemini-3.6-flash": {
           "429": 1,
