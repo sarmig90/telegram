@@ -166,3 +166,56 @@
 2026-12-30 09:24:35 [INFO]   [Detalhe #11355491381] fotos: 3/3 selecionadas | descrição: 395 chars | medidas: L 45 cm / C 68 cm
 2026-12-30 09:24:35 [INFO]   [SKIP pós-detalhe] #11355491381 (Camisa Sacoor Brothers riscas verde): medida nativa de largura/peito fora do intervalo (45 cm; alvo 53–58 cm)
 2026-12-30 09:24:35 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 6 auditados por IA | 0 aprovados | 0 enviado(s) (dry_run=False).
+2026-12-30 09:47:26 [INFO] ========== RUN 2026-12-30 09:47:26 (WET) ==========
+2026-12-30 09:47:26 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Auditorias IA: até 4/marca (fila global 18) | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-30 09:47:26 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-30 09:47:27 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 09:47:27 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-30 09:47:28 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 09:47:28 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-30 09:47:29 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 09:47:29 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-30 09:47:30 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 09:47:30 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-30 09:47:31 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 09:47:31 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-30 09:47:32 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 09:47:32 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-30 09:47:33 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 09:47:33 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-30 09:47:34 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 09:47:34 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-30 09:47:34 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 09:47:35 [INFO]   [Detalhe #11368405100] fotos: 10/10 selecionadas | descrição: 357 chars
+2026-12-30 09:47:38 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-30 09:47:41 [INFO]   [IA gemini+visão · 10/10 fotos] [lacoste_homem_L] #11368405100 'Pull Lacoste Bleu Noir Blanc Taille L Ho' (18.00 € | -62%) -> approved=False score=5 [P:55 C:70 cm] [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=23.10 €)] | Pull Lacoste em tamanho FR 5 (L) com boas medidas e estado limpo, mas falta a foto da etiqueta de composição legível.
+2026-12-30 09:47:41 [INFO]   [Detalhe #11368540426] fotos: 2/2 selecionadas | descrição: 10 chars
+2026-12-30 09:47:42 [INFO]   [SKIP pré-IA] #11368540426 (Donkergroene Polo Ralph Lauren trui): cobertura fotográfica insuficiente (2 fotos)
+2026-12-30 09:47:42 [INFO]   [Detalhe #11368482171] fotos: 5/5 selecionadas | descrição: 244 chars
+2026-12-30 09:48:36 [WARNING] Modelo verificador gemini-helium falhou: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45)
+2026-12-30 09:49:21 [WARNING] Modelo verificador gemini-4-hydrogen falhou: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45)
+2026-12-30 09:49:25 [WARNING] Modelo verificador gemini-3.8-flash falhou: HTTP 503
+2026-12-30 09:50:10 [WARNING] Modelo verificador gemini-3.6-flash falhou: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45)
+2026-12-30 09:51:06 [INFO]   [IA requesty:google/gemma-4-31b-it+visão · 5/5 fotos] [ralph_lauren_homem_L] #11368482171 'Sweatshirt Chaps Ralph Lauren col rayé L' (12.00 € | -73%) -> approved=True score=7 | Peça limpa, com tamanho L correto e etiqueta de composição legível, validando a qualidade do material.
+2026-12-30 09:51:07 [INFO]   [Detalhe #11368467779] fotos: 7/7 selecionadas | descrição: 98 chars
+2026-12-30 09:51:13 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-30 09:51:15 [INFO]   [IA gemini+visão · 7/7 fotos] [tommy_hilfiger_homem_L] #11368467779 'Hoodie Tommy Hilfiger 05ZZ47' (13.00 € | -66%) -> approved=False score=3 [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; defeito visível, desgaste ou desbotamento; coleção antiga/vintage] | Peça rejeitada por ser um artigo de 'Sleepwear' (roupa de dormir) e apresentar sinais de desgaste/desbotamento, além de não cumprir os requisitos de integridade fotográfica (falta foto das costas).
+2026-12-30 09:51:15 [INFO]   [Detalhe #11368410637] fotos: 3/3 selecionadas | descrição: 16 chars
+2026-12-30 09:51:21 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-30 09:51:21 [WARNING] Gemini (gemini-3.5-flash-lite) despromovido para o fim da fila nesta execução (2 falhas HTTP 503).
+2026-12-30 09:51:23 [INFO]   [IA gemini+visão · 3/3 fotos] [uniqlo_homem_L] #11368410637 'Short Uniqlo jeans' (12.00 € | -63%) -> approved=False score=5 [GATE: contradição IA: peça identificada como desportiva/polar (Calções); Calças Uniqlo etiquetadas por letra com intervalo de cintura (risco elevado de modelo Ankle/curto ~100 cm) sem outseam >= 104 cm comprovado] | Calções Uniqlo em bom estado, com composição confirmada e dentro do teto de preço. Trata-se de um modelo 'Easy Pants' por letra, que requer verificação de comprimento.
+2026-12-30 09:51:24 [INFO]   [Detalhe #11368386943] fotos: 10/19 selecionadas (5 primeiras + 5 últimas/etiquetas/fita métrica) | descrição: 75 chars
+2026-12-30 09:51:32 [INFO]   [IA gemini+visão · 10/19 fotos] [ralph_lauren_homem_L] #11368386943 'Jeans Ralph Lauren' (12.95 € | -71%) -> approved=False score=1 [Ext:104 Cint:44 cm] [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=17.80 €); defeito visível, desgaste ou desbotamento; cintura de calças <= W33 (31; aceite apenas W34–W36)] | Calças rejeitadas devido à ausência de etiqueta de composição legível (obrigatória para calças) e presença de desbotamento visível na ganga preta.
+2026-12-30 09:51:33 [INFO]   [Detalhe #11368476701] fotos: 10/10 selecionadas | descrição: 168 chars | medidas: L 48 cm / C 70 cm
+2026-12-30 09:51:33 [INFO]   [SKIP pós-detalhe] #11368476701 (Pull Tommy Hilfiger Homme Col Rond ): medida nativa de largura/peito fora do intervalo (48 cm; alvo 53–58 cm)
+2026-12-30 09:51:33 [INFO]   [Detalhe #11368465171] fotos: 3/3 selecionadas | descrição: 85 chars
+2026-12-30 09:51:39 [INFO]   [IA gemini+visão · 3/3 fotos] [tommy_hilfiger_homem_L] #11368465171 'Tommy Hilfiger cashmere blend sweater' (15.00 € | -62%) -> approved=False score=1 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €); coleção antiga/vintage] | Peça rejeitada por pertencer a uma coleção antiga, identificada pela etiqueta de marketing 'Pima Cotton Cashmere' na gola.
+2026-12-30 09:51:39 [INFO]   [Detalhe #11368457603] fotos: 5/5 selecionadas | descrição: 561 chars | medidas: L 57 cm / C 70 cm
+2026-12-30 09:51:39 [INFO]   [SKIP pós-detalhe] #11368457603 (Felpa Bomber Polo Ralph Lauren Uomo): pré-filtro ruído (\bvintage\b)
+2026-12-30 09:51:40 [INFO]   [Detalhe #11368237368] fotos: 9/9 selecionadas | descrição: 288 chars | medidas: L 43 cm / C 58 cm
+2026-12-30 09:51:40 [INFO]   [SKIP pós-detalhe] #11368237368 (Maglione Ralph Lauren): tamanho ambíguo (S/M, M/L, L/XL ou XL/XXL)
+2026-12-30 09:51:40 [INFO]   [Detalhe #11368401289] fotos: 5/5 selecionadas | descrição: 13 chars
+2026-12-30 09:52:23 [INFO]   [IA gemini+visão · 5/5 fotos] [tommy_hilfiger_homem_L] #11368401289 'Chemise Tommy Hilfiger' (15.00 € | -62%) -> approved=False score=5 [GATE: coleção antiga/vintage] | Camisa Tommy Jeans em bom estado, com composição confirmada. O corte Slim Fit é adequado ao perfil, mas requer verificação de medidas.
+2026-12-30 09:52:24 [INFO]   [Detalhe #11368380116] fotos: 3/3 selecionadas | descrição: 28 chars
+2026-12-30 09:52:29 [INFO]   [IA gemini+visão · 3/3 fotos] [tommy_hilfiger_homem_L] #11368380116 'Vest Tommy Hilfiger maat L' (15.00 € | -62%) -> approved=False score=5 [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €)] | Peça aprovada condicionalmente. O estado visual é bom, mas a falta de foto das costas e da etiqueta de composição impede uma nota superior.
+2026-12-30 09:52:30 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 8 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
