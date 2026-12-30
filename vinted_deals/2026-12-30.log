@@ -1103,3 +1103,66 @@
 2026-12-30 16:19:09 [INFO]   [Detalhe #11373002862] fotos: 4/4 selecionadas | descrição: 92 chars
 2026-12-30 16:19:17 [INFO]   [IA gemini+visão · 4/4 fotos] [tommy_hilfiger_homem_L] #11373002862 'Peignoir éponge Tommy Hilfiger' (15.00 € | -62%) -> approved=False score=5 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €)] | Peça rejeitada por falta de etiqueta de composição legível, obrigatória para peças acima de 15,00 €.
 2026-12-30 16:19:19 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 10 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
+2026-12-30 16:47:31 [INFO] ========== RUN 2026-12-30 16:47:31 (WET) ==========
+2026-12-30 16:47:31 [INFO] Modo: auto | Marcas/corrida (fallback): 2 | Auditorias IA: até 4/marca (fila global 18) | Proxies gratuitos: ZenRows, ScrapingAnt, Scrape.do (teto/dia: 10, hoje: 0) | Tokens Apify: 1 (teto/dia: 4, hoje: 0) | Cursor: 7/9
+2026-12-30 16:47:31 [INFO] A pesquisar [7/9]: Lacoste — Geral (Homem · L / T5)
+2026-12-30 16:47:34 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 16:47:34 [INFO] A pesquisar [8/9]: Massimo Dutti — Geral (Homem · L)
+2026-12-30 16:47:35 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 16:47:35 [INFO] A pesquisar [9/9]: Mike Davis — Geral (Homem · L)
+2026-12-30 16:47:36 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 16:47:36 [INFO] A pesquisar [1/9]: Ralph Lauren — Geral (Homem · L)
+2026-12-30 16:47:37 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 16:47:37 [INFO] A pesquisar [2/9]: Gant — Geral (Homem · L)
+2026-12-30 16:47:38 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 16:47:38 [INFO] A pesquisar [3/9]: Tommy Hilfiger — Geral (Homem · L)
+2026-12-30 16:47:39 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 16:47:39 [INFO] A pesquisar [4/9]: Uniqlo — Malhas / Casacos / Geral (Homem · L)
+2026-12-30 16:47:40 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 16:47:40 [INFO] A pesquisar [5/9]: Lion of Porches — Geral (Homem · L)
+2026-12-30 16:47:41 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 16:47:41 [INFO] A pesquisar [6/9]: Sacoor Brothers — Geral (Homem · L)
+2026-12-30 16:47:42 [INFO]   [Direto $0 · HTML] 48 anúncios recolhidos gratuitamente.
+2026-12-30 16:47:43 [INFO]   [Detalhe #11373756584] fotos: 3/3 selecionadas | descrição: 86 chars
+2026-12-30 16:47:44 [INFO] Pool Gemini selecionado: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash']
+2026-12-30 16:47:46 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-30 16:47:52 [INFO]   [IA gemini+visão · 3/3 fotos] [lacoste_homem_L] #11373756584 'Lacoste Cardigan - Navy' (12.00 € | -72%) -> approved=False score=5 [GATE: etiqueta de tamanho não visível nas fotos] | Cardigan Lacoste em excelente estado, 100% algodão. A peça cumpre todos os requisitos de integridade e composição.
+2026-12-30 16:47:53 [INFO]   [Detalhe #11373629492] fotos: 9/9 selecionadas | descrição: 814 chars
+2026-12-30 16:47:53 [INFO]   [SKIP pós-detalhe] #11373629492 (Pull Massimo Dutti,): palavra excluída (femme)
+2026-12-30 16:47:54 [INFO]   [Detalhe #11373787150] fotos: 10/10 selecionadas | descrição: 48 chars
+2026-12-30 16:48:03 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-30 16:48:03 [WARNING] Gemini (gemini-3.5-flash-lite) despromovido para o fim da fila nesta execução (2 falhas HTTP 503).
+2026-12-30 16:48:17 [WARNING] Modelo verificador gemini-helium falhou: HTTP 503
+2026-12-30 16:49:02 [WARNING] Modelo verificador gemini-4-hydrogen falhou: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=45)
+2026-12-30 16:49:03 [WARNING] Modelo verificador gemini-3.8-flash falhou: HTTP 429
+2026-12-30 16:49:03 [WARNING] Modelo verificador gemini-3.6-flash falhou: HTTP 429
+2026-12-30 16:50:15 [INFO]   [IA requesty:google/gemma-4-31b-it+visão · 5/10 fotos] [massimo_dutti_homem_L] #11373787150 'Camisola da Massimo Dutti' (15.00 € | -64%) -> approved=True score=7 | Peça de homem Massimo Dutti tamanho L, com composição confirmada e sem defeitos visíveis.
+2026-12-30 16:50:17 [INFO]   [Detalhe #11373753194] fotos: 4/4 selecionadas | descrição: 508 chars
+2026-12-30 16:50:17 [INFO]   [SKIP pós-detalhe] #11373753194 (Ralph Lauren rouge, logo brodé - Ma): pré-filtro ruído (\bvintage\b)
+2026-12-30 16:50:18 [INFO]   [Detalhe #11373322873] fotos: 9/9 selecionadas | descrição: 79 chars
+2026-12-30 16:50:26 [INFO]   [IA gemini+visão · 9/9 fotos] [gant_homem_L] #11373322873 'Jeans in velluto Gant👖' (12.90 € | -68%) -> approved=False score=4 [Ext:107 Cint:43 cm] [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=17.75 €)] | Rejeitado por falta de fotografia completa da peça (frente e costas) e ausência de etiqueta de composição legível, obrigatória para calças.
+2026-12-30 16:50:26 [INFO]   [Detalhe #11373706539] fotos: 2/2 selecionadas | descrição: 427 chars
+2026-12-30 16:50:26 [INFO]   [SKIP pré-IA] #11373706539 (Pull côtelé Tommy Hilfiger): cobertura fotográfica insuficiente (2 fotos)
+2026-12-30 16:50:27 [INFO]   [Detalhe #11373627124] fotos: 8/8 selecionadas | descrição: 189 chars
+2026-12-30 16:50:36 [INFO]   [IA gemini+visão · 8/8 fotos] [tommy_hilfiger_homem_L] #11373627124 'Pull Tommy Hilfiger bleu marine col cami' (14.50 € | -63%) -> approved=False score=5 [P:58 C:65 cm] [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.43 €); comprimento fora do intervalo (65 cm; alvo 69–80 cm)] | Peça em bom estado, mas o comprimento de 65 cm é inferior ao mínimo de 69 cm exigido para o perfil, indicando possível encolhimento.
+2026-12-30 16:50:37 [INFO]   [Detalhe #11373697269] fotos: 3/3 selecionadas | descrição: 65 chars
+2026-12-30 16:50:43 [INFO]   [IA gemini+visão · 3/3 fotos] [uniqlo_homem_L] #11373697269 'Pantalon UNIQLO noir' (12.00 € | -63%) -> approved=False score=5 [GATE: Calças Uniqlo etiquetadas por letra com intervalo de cintura (risco elevado de modelo Ankle/curto ~100 cm) sem outseam >= 104 cm comprovado] | Calças Uniqlo em bom estado, com composição adequada. Sendo um modelo de cintura por letra, o risco de serem curtas é elevado.
+2026-12-30 16:50:44 [INFO]   [Detalhe #11373600236] fotos: 4/4 selecionadas | descrição: 230 chars
+2026-12-30 16:50:44 [INFO]   [SKIP pós-detalhe] #11373600236 (Jersey Massimo Dutti gris pico code): pré-filtro ruído (\bvintage\b)
+2026-12-30 16:50:45 [INFO]   [Detalhe #11373716713] fotos: 5/5 selecionadas | descrição: 63 chars
+2026-12-30 16:50:51 [WARNING] Gemini (gemini-3.1-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-30 16:50:53 [INFO]   [IA gemini+visão · 5/5 fotos] [tommy_hilfiger_homem_L] #11373716713 'Tommy Hilfiger sweater' (15.00 € | -62%) -> approved=False score=1 [GATE: Sem etiqueta interior de composição legível acima de 15,00 € à porta (preco_a_porta=19.95 €); defeito visível, desgaste ou desbotamento] | Peça rejeitada devido à presença de manchas declaradas pelo vendedor, o que viola a regra de integridade do vestuário.
+2026-12-30 16:50:54 [INFO]   [Detalhe #11373542052] fotos: 3/3 selecionadas | descrição: 14 chars
+2026-12-30 16:51:47 [WARNING] Gemini (gemini-3.1-flash-lite) falhou por rede/timeout: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=50)
+2026-12-30 16:51:47 [WARNING] Gemini (gemini-3.1-flash-lite) despromovido para o fim da fila nesta execução (2 falhas rede/timeout).
+2026-12-30 16:51:53 [WARNING] Gemini (gemini-3.1-flash-lite-preview) falhou: HTTP 503 (Service Unavailable)
+2026-12-30 16:51:53 [WARNING] Gemini (gemini-3.8-flash) em 429 — retirado da rotação nesta execução.
+2026-12-30 16:51:54 [WARNING] Gemini (gemini-3.7-flash) em 429 — retirado da rotação nesta execução.
+2026-12-30 16:51:54 [WARNING] Gemini (gemini-3.6-flash) em 429 — retirado da rotação nesta execução.
+2026-12-30 16:52:01 [INFO]   [IA gemini+visão · 3/3 fotos] [uniqlo_homem_L] #11373542052 'Cardigan zippé Uniqlo C L' (15.00 € | -56%) -> approved=False score=4 [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; parte de cima maioritariamente sintética (74%)] | Cardigan Uniqlo L em bom estado aparente, mas a elevada percentagem de sintéticos (74%) e a ausência de foto das costas impedem a aprovação.
+2026-12-30 16:52:02 [INFO]   [Detalhe #11373775926] fotos: 10/10 selecionadas | descrição: 96 chars
+2026-12-30 16:52:12 [WARNING] Gemini (gemini-3.5-flash-lite) falhou: HTTP 503 (Service Unavailable)
+2026-12-30 16:52:15 [INFO]   [IA gemini+visão · 10/10 fotos] [tommy_hilfiger_homem_L] #11373775926 'Tommy Hilfiger camisa hombre talla L' (15.95 € | -60%) -> approved=False score=5 [P:56 C:69 cm] [GATE: coleção antiga/vintage; colarinho na etiqueta fora de L (40; aceite apenas 41–42); padrão proibido/datado] | Camisa em excelente estado, com composição 100% algodão confirmada. No entanto, o padrão vichy/gingham é um padrão proibido pelas regras de auditoria.
+2026-12-30 16:52:16 [INFO]   [Detalhe #11373549837] fotos: 5/5 selecionadas | descrição: 4 chars
+2026-12-30 16:52:23 [INFO]   [IA gemini+visão · 5/5 fotos] [tommy_hilfiger_homem_L] #11373549837 'Pull tommy Hilfiger col camionneur half ' (16.00 € | -60%) -> approved=False score=3 [GATE: Falta fotografia completa da frente/costas ou peça dobrada/amarrotada/cortada; defeito visível, desgaste ou desbotamento; coleção antiga/vintage] | Peça rejeitada devido a sinais evidentes de desgaste (borboto excessivo) e por pertencer a uma coleção antiga identificada pela tipologia da etiqueta.
+2026-12-30 16:52:25 [INFO] Ciclo concluído: 9/9 pesquisas | 432 artigos lidos | 9 auditados por IA | 1 aprovados | 1 enviado(s) (dry_run=False).
