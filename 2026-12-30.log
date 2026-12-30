@@ -1920,3 +1920,29 @@
 09:42:23 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
 09:42:23 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
 09:42:43 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.8-flash (1/16 hoje)): Vero Moda VMZAMIRA Calças pretas de cintura média para mulher (1 unidade, tamanho 32/L) (-71% / 28.36 EUR)
+
+===== RUN 2026-12-30 09:45:49 WET (#52724051233) =====
+09:45:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:45:49 | INFO | [Dezcontos.pt] Sem novas publicações.
+09:45:50 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:45:50 | INFO | [PortugalGeek] Sem novas publicações.
+09:45:50 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+09:45:50 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185595 (ASIN=B08VD6ZNHQ, modelo=gemini-3.5-flash-lite)...
+09:45:54 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [87/900 hoje, 6510 mês]
+09:45:54 | INFO | Pesquisa web [tinysearch] 'Meias desportivas Puma para homem preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [134 hoje, 13223 mês]
+09:45:54 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+09:45:54 | INFO | Pesquisa web [exa] 'Meias desportivas Puma para homem preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 3/2 lojas indep. relevantes) [31/45 hoje, 975 mês]
+09:45:58 | WARNING | API Gemini indisponível (503 em 2.7s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+09:46:10 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (5.59 EUR vs mediana 9.99 EUR, -44%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:46:10 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0BYZ8R27T): descontosAinanas/185596
+09:46:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:46:11 | INFO | [Chollometro] Cooldown alerta levantado por baixa de preço (asin:B00XAFFABQ: 8.20 -> 3.33 EUR): chollometro/91291
+09:46:11 | INFO | [Chollometro] Cooldown avaliação levantado por baixa de preço (asin:B00XAFFABQ: 8.20 -> 3.33 EUR): chollometro/91291
+09:46:11 | INFO | [Chollometro] A avaliar chollometro/91291 (ASIN=B00XAFFABQ, modelo=gemini-3.5-flash-lite)...
+09:46:18 | INFO | Pesquisa web [tinysearch] 'Nivea Men Sensitive bálsamo after shave 100 ml preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [135 hoje, 13224 mês]
+09:46:26 | INFO | [Chollometro] Candidato aprovado no crivo Python (3.33 EUR vs mediana 5.95 EUR, -44%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:46:26 | INFO | Pesquisa reviews [tinysearch] 'Puma Meias Desportivas para Homem (Modelo review pros cons problemas' -> 10 resultado(s) [136 hoje, 13225 mês]
+09:46:28 | INFO | Pesquisa reviews [tinysearch] 'Nivea Men Sensitive bálsamo after shave review pros cons problemas' -> 10 resultado(s) [137 hoje, 13226 mês]
+09:46:28 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:47:11 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Puma Meias/Perneiras desportivas de futebol (B08VD6ZNHQ) — A imagem mostra perneiras/meias sem pé Puma, mas a evidência externa refere apenas packs de meias invisíveis, quarter ou sneaker, sem histórico Amazon que valide o preço de referência.
+09:47:11 | INFO | [Chollometro] Ignorado antes do Telegram (duplicado de chave asin:B00XAFFABQ): Nivea Men Sensitive bálsamo after shave 100 ml (Pack de 3 unidades)
