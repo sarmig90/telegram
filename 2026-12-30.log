@@ -163,3 +163,38 @@
 00:32:04 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
 00:33:17 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Original Kaiser, conjunto de 3 formas (redonda 26cm, Bundt 22cm, retangular 30cm) — A evidência de pesquisa apresenta apenas preços de formas individuais e não do conjunto específico, impossibilitando a validação da mediana de mercado.
 00:33:21 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (4/190 hoje)): Karl Lagerfeld Classic Eau de Toilette, 100 ml (-38% / 8.62 EUR)
+
+===== RUN 2026-12-30 00:36:00 WET (#52647066726) =====
+00:36:00 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:36:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292488 (ASIN=B0DLQY5WMD, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:36:06 | INFO | Pesquisa web [tinysearch] 'Columbia Sequoia Grove Full Zip Fleece Casaco de forro polar preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [19 hoje, 13108 mês]
+00:36:10 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (29.52 EUR vs mediana 39.48 EUR, -25%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:36:10 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292489 (ASIN=B0DYCWTP6H, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:36:33 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+00:36:33 | INFO | Pesquisa web [tinysearch] 'GIANAC Pack de 2 cabos USB-C para USB-C de carregamento preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [20 hoje, 13109 mês]
+00:36:55 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+00:36:55 | INFO | Pesquisa web [tinysearch] 'GIANAC de 2 cabos USB-C para USB-C de preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [21 hoje, 13110 mês]
+00:36:55 | WARNING | Tavily indisponível/limite atingido (432) — a avançar na cadeia de pesquisa.
+00:36:55 | INFO | Pesquisa web [exa] 'GIANAC Pack de 2 cabos USB-C para USB-C de carregamento preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [1/45 hoje, 945 mês]
+00:37:03 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.41 EUR vs mediana 8.99 EUR, -40%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:37:04 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:37:04 | INFO | [PortugalGeek] Sem novas publicações.
+00:37:04 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:37:04 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:37:05 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:37:05 | INFO | [Chollometro] Sem novas publicações.
+00:37:06 | INFO | Pesquisa reviews [tinysearch] 'Columbia Sequoia Grove Full Zip Fleece review pros cons problemas' -> 10 resultado(s) [22 hoje, 13111 mês]
+00:37:07 | INFO | Pesquisa reviews [tinysearch] 'GIANAC Pack de 2 cabos USB-C para USB-C review pros cons problemas' -> 9 resultado(s) [23 hoje, 13112 mês]
+00:37:07 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:37:07 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:37:07 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:37:07 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:37:07 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b (2 imagem(ns))...
+00:37:08 | WARNING | NVIDIA NIM rejeitou pedido multimodal (503) em nvidia/nemotron-3.5-super-vl-120b-a12b ({"error":{"message":"content safety screening is temporarily unavailable"}}) — a repetir apenas em texto.
+00:37:53 | WARNING | Timeout/erro em NVIDIA NIM (nvidia/nemotron-3.5-super-vl-120b-a12b: The read operation timed out) — failover imediato.
+00:37:53 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+00:37:53 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+00:37:53 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+00:37:55 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Columbia Sequoia Grove Full Zip Fleece, 1 unidade — Preço habitual médio 39,48 €, promoção 29,52 € → poupança 9,96 € (25%).
+00:37:55 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (3 lojas indep., -40%): GIANAC Pack de 2 cabos USB‑C 100 W (2 m), 1 unidade
+00:37:58 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (3/95 hoje)): GIANAC Pack de 2 cabos USB‑C 100 W (2 m), 1 unidade (-40% / 3.58 EUR)
