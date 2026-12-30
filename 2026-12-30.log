@@ -3343,3 +3343,33 @@
 14:18:17 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 14:18:19 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): LEGO, Star Wars Capacete de Jango Fett 75408, 1 unidade — Preço habitual verificado entre 49‑65 €, mediana 61,90 €. Promo de 47,99 € representa poupança de 13,91 € (≈23 %).
 14:18:22 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (17/95 hoje)): Vero Moda, Cardigan de botões Novah, 1 unidade (-24% / 7.28 EUR)
+
+===== RUN 2026-12-30 14:20:49 WET (#52768724243) =====
+14:20:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:20:49 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292618 (ASIN=B0GFVZZ8PH, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:20:53 | INFO | Pesquisa web [tinysearch] 'VTech Patrulha Pata Everest Relógio educativo interativo para crianças preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [328 hoje, 13417 mês]
+14:21:10 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (14.93 EUR vs mediana 22.24 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:21:11 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292619 (ASIN=B01NAET89S, modelo=gemini-3.5-flash-lite)...
+14:21:15 | INFO | Pesquisa web [tinysearch] 'LEGO Botanicals Ramo de Rosas Cor-de-Rosa 10374 Set de construção preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [329 hoje, 13418 mês]
+14:21:32 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (35.99 EUR vs mediana 59.95 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:21:32 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:21:32 | INFO | [PortugalGeek] Sem novas publicações.
+14:21:32 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:21:33 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185664 (ASIN=B0047BIWSK, modelo=gemini-3.5-flash-lite)...
+14:21:37 | INFO | Pesquisa web [tinysearch] 'Prensa de café AeroPress Original 3 em 1 compacta e preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [330 hoje, 13419 mês]
+14:21:43 | WARNING | API Gemini indisponível (503 em 0.9s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+14:21:57 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): AeroPress Prensa de café Original 3 em 1 — O preço promocional de 35,37€ na Amazon.es fica abaixo da mediana de mercado de 40,00€, representando um desconto real de cerca de 12%, insuficiente para o estatuto de imperdível. [Bloqueado Python: mediana real 39.95 EUR -> -11%]
+14:21:58 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0C6861N7W): descontosAinanas/185665
+14:21:58 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:21:58 | INFO | [Chollometro] Sem novas publicações.
+14:22:01 | INFO | Pesquisa reviews [tinysearch] 'VTech Patrulha Pata Everest | Relógio educativo interativo review pros cons problemas' -> 4 resultado(s) [331 hoje, 13420 mês]
+14:22:02 | INFO | Pesquisa reviews [tinysearch] 'LEGO Botanicals Ramo de Rosas Cor-de-Rosa 10374 review pros cons problemas' -> 10 resultado(s) [332 hoje, 13421 mês]
+14:22:02 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:22:02 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:22:02 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:22:02 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:22:02 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+14:22:02 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+14:22:02 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+14:22:08 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (18/95 hoje)): VTech Patrulha Pata Everest, Relógio educativo interativo, 1 unidade (-34% / 7.56 EUR)
+14:22:13 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (18/95 hoje)): LEGO Botanicals Ramo de Rosas Cor‑de‑Rosa 10374, 789 peças, 1 unidade (-40% / 23.96 EUR)
