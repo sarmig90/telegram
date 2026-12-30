@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185019",
-    "bilbiamtengarsada/291620",
     "bilbiamtengarsada/291621",
     "descontosAinanas/185020",
     "descontosAinanas/185021",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185749",
     "descontosAinanas/185750",
     "descontosAinanas/185751",
-    "chollometro/91316"
+    "chollometro/91316",
+    "descontosAinanas/185753",
+    "descontosAinanas/185754"
   ],
   "alerted_items": {
     "asin:B0CSFPV11H": {
@@ -4135,6 +4135,14 @@
     "asin:B0789TSNV5": {
       "ts": 1798664749,
       "price": 15.99
+    },
+    "asin:B0D9GZTN53": {
+      "ts": 1798665654,
+      "price": 15.24
+    },
+    "asin:B0FFMSVRLK": {
+      "ts": 1798665678,
+      "price": 22.2
     }
   },
   "evaluated_fingerprints": [
@@ -11443,6 +11451,36 @@
       "ts": 1798664749.883987,
       "channel": "Chollometro",
       "post_id": "chollometro/91316"
+    },
+    {
+      "tokens": [
+        "pack",
+        "pares",
+        "meias",
+        "ski",
+        "niorasen",
+        "unissexo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 15.24,
+      "ts": 1798665654.540993,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185753"
+    },
+    {
+      "tokens": [
+        "botas",
+        "inverno",
+        "mishansha",
+        "crianca"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 22.2,
+      "ts": 1798665678.5303142,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185754"
     }
   ],
   "pending_verify": {},
@@ -14647,7 +14685,7 @@
       "2026-12-27": 554,
       "2026-12-28": 775,
       "2026-12-29": 662,
-      "2026-12-30": 595
+      "2026-12-30": 598
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14691,7 +14729,7 @@
       "2026-12-27": 117,
       "2026-12-28": 87,
       "2026-12-29": 80,
-      "2026-12-30": 59
+      "2026-12-30": 62
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -25748,37 +25786,25 @@
         "p": 15.99,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0D9GZTN53": [
+      {
+        "ts": 1798665654,
+        "p": 15.24,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0FFMSVRLK": [
+      {
+        "ts": 1798665678,
+        "p": 22.2,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798658775,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185743",
-      "produto": "Utopia Bedding Jogo de lençóis 3 peças (lençol de cima, ajustável e fronha)",
-      "promo": 15.44,
-      "market": 35.51,
-      "disc": 57,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "A marca Utopia Bedding é uma marca própria da Amazon, não existindo retalhistas independentes para comparação de preços. A confiança é baixa por falta de fonte…",
-      "url": "https://www.amazon.es/dp/B075JK3298"
-    },
-    {
-      "ts": 1798658887,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185744",
-      "produto": "Sapatilhas Puma ST Miler (1 par)",
-      "promo": 32.53,
-      "market": 46.8,
-      "disc": 30,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 32,53€ está abaixo da mediana de mercado (41,95€) e próximo do mínimo encontrado na loja oficial (32,95€). O desconto real face à median…",
-      "url": "https://www.amazon.es/dp/B0FTPVVVW1"
-    },
     {
       "ts": 1798659914,
       "channel": "Dezcontos.pt",
@@ -25947,6 +25973,32 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "O preço promocional de 15,99€ não representa um desconto significativo, sendo superior ao valor praticado na Game.es (13,13€) e apenas ligeiramente abaixo da m…",
       "url": "https://www.amazon.es/dp/B0789TSNV5"
+    },
+    {
+      "ts": 1798665654,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185753",
+      "produto": "Niorasen, Pack de 2 pares de meias de ski unissexo",
+      "promo": 15.24,
+      "market": 19.43,
+      "disc": 22,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "A marca Niorasen é genérica e não possui presença comercial em retalhistas independentes, sendo comparada com produtos similares de mercado. O desconto real fa…",
+      "url": "https://www.amazon.es/dp/B0D9GZTN53"
+    },
+    {
+      "ts": 1798665678,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185754",
+      "produto": "Botas de inverno para criança Mishansha (1 par)",
+      "promo": 22.2,
+      "market": 45.73,
+      "disc": 51,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "A marca Mishansha é uma marca genérica de marketplace sem presença em retalhistas independentes em Portugal. Na ausência de histórico de preços ou concorrência…",
+      "url": "https://www.amazon.es/dp/B0FFMSVRLK"
     }
   ],
   "stage1_usage": {
@@ -26259,7 +26311,9 @@
       1798662356.633708,
       1798662367.2308466,
       1798662381.9537346,
-      1798664749.883941
+      1798664749.883941,
+      1798665654.5409374,
+      1798665678.5302682
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26453,8 +26507,8 @@
         "super_published": 11
       },
       "2026-12-30": {
-        "seen": 198,
-        "evaluated": 93,
+        "seen": 200,
+        "evaluated": 95,
         "published": 22,
         "super_published": 12
       }
@@ -27048,7 +27102,7 @@
       "e2_batches": 142,
       "e2_batches_vision": 88,
       "rej_low_disc": 107,
-      "rej_no_sources": 88,
+      "rej_no_sources": 90,
       "rej_low_qual": 8,
       "rej_dup": 119,
       "rej_local": 28,
