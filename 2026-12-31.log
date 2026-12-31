@@ -3477,3 +3477,28 @@
 15:05:40 | INFO | [Descontos AINANAS] Sem novas publicações.
 15:05:41 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 15:05:41 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 15:08:42 WET (#52987712360) =====
+15:08:42 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+15:08:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:08:44 | INFO | [Dezcontos.pt] Sem novas publicações.
+15:08:44 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:08:44 | INFO | [PortugalGeek] Sem novas publicações.
+15:08:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+15:08:45 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185899 (ASIN=B0GZZM4CXF, modelo=gemini-3.5-flash-lite)...
+15:08:47 | INFO | Pesquisa web [tinysearch] 'Robot aspirador Roborock Qrevo 2 Pro com sucção de 25 preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [311 hoje, 14067 mês]
+15:08:53 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (303.94 EUR vs mediana 422.86 EUR, -28%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:08:53 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185900 (ASIN=B0F6PCMWNT, modelo=gemini-3.5-flash-lite)...
+15:08:57 | INFO | Pesquisa web [tinysearch] 'Casaco acolchoado com capuz Tommy Hilfiger para criança preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [312 hoje, 14068 mês]
+15:09:04 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Casaco acolchoado com capuz Tommy Hilfiger para criança (1 unidade) — A oferta apresenta um desconto de apenas 10% face ao preço anterior, não atingindo os critérios de imperdibilidade e carecendo de fontes de mercado independentes suficientes.
+15:09:05 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:09:05 | INFO | [Chollometro] Sem novas publicações.
+15:09:06 | INFO | Pesquisa reviews [tinysearch] 'Roborock Qrevo 2 Pro review pros cons problemas' -> 10 resultado(s) [313 hoje, 14069 mês]
+15:09:06 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+15:09:06 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+15:09:06 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+15:09:06 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:09:06 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+15:09:06 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+15:09:06 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+15:09:08 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Roborock Qrevo 2 Pro, 1 unidade — A oferta indica €303,94, enquanto duas lojas independentes vendem o mesmo modelo a €299; a suposta poupança é negativa (-€4,94), logo o desconto real é -2% e a compra não é vantajosa. [Bloqueado Python: relação qualidade/preço baixa — Roborock é marca reconhecida, mas o preço promocional está acima do preço habitual de €299, tornando a oferta desfavorável.]
