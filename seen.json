@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185082",
-    "descontosAinanas/185083",
     "bilbiamtengarsada/291678",
     "descontosAinanas/185084",
     "descontosAinanas/185085",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/292797",
     "bilbiamtengarsada/292798",
     "bilbiamtengarsada/292799",
-    "bilbiamtengarsada/292800"
+    "bilbiamtengarsada/292800",
+    "bilbiamtengarsada/292801",
+    "bilbiamtengarsada/292802"
   ],
   "alerted_items": {
     "asin:B0CQZBW646": {
@@ -4229,6 +4229,14 @@
     "asin:B09MS4DD2J": {
       "ts": 1798706780,
       "price": 3.37
+    },
+    "asin:B0CCP713Y7": {
+      "ts": 1798706866,
+      "price": 355.78
+    },
+    "asin:B0FN4DR4VK": {
+      "ts": 1798706884,
+      "price": 37.36
     }
   },
   "evaluated_fingerprints": [
@@ -11749,6 +11757,45 @@
       "ts": 1798706780.3029046,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292798"
+    },
+    {
+      "tokens": [
+        "krups",
+        "sensation",
+        "c50",
+        "maquina",
+        "cafe",
+        "superautomatica",
+        "bebidas",
+        "bocal",
+        "vapor"
+      ],
+      "codes": [
+        "c50"
+      ],
+      "strong_codes": [],
+      "price": 355.78,
+      "ts": 1798706866.4833806,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292801"
+    },
+    {
+      "tokens": [
+        "reemix",
+        "maquina",
+        "cafe",
+        "expresso",
+        "manual",
+        "bar",
+        "vaporizador",
+        "leite"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 37.36,
+      "ts": 1798706884.6195421,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292802"
     }
   ],
   "pending_verify": {},
@@ -14906,7 +14953,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 83
+      "2026-12-31": 85
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14973,7 +15020,7 @@
       "2026-12-28": 490,
       "2026-12-29": 471,
       "2026-12-30": 346,
-      "2026-12-31": 31
+      "2026-12-31": 34
     },
     "vinted": {
       "2026-12-13": 6,
@@ -14991,20 +15038,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0D4MFVZJJ": [
-      {
-        "ts": 1798364788,
-        "p": 17.95,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0FBFRSZ6N": [
-      {
-        "ts": 1798364809,
-        "p": 7.47,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FDFRJQ2Z": [
       {
         "ts": 1798149396,
@@ -18528,6 +18561,11 @@
     "asin:B0CCP713Y7": [
       {
         "ts": 1798465945,
+        "p": 355.78,
+        "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1798706866,
         "p": 355.78,
         "ch": "Dezcontos.pt"
       }
@@ -26029,37 +26067,18 @@
         "p": 3.37,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FN4DR4VK": [
+      {
+        "ts": 1798706884,
+        "p": 37.36,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798700753,
-      "channel": "Chollometro",
-      "post_id": "chollometro/91321",
-      "produto": "Simba Toys Peluche Minnie Mouse 25 cm (Ref: 6315870227)",
-      "promo": 12.99,
-      "market": 18.42,
-      "disc": 29,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O preço de 12,99€ representa um desconto real de cerca de 30% face à média dos retalhistas independentes (aprox. 18,50€), não atingindo o limiar de 35% para se…",
-      "url": "https://www.amazon.es/dp/B08ZCYRZLR"
-    },
-    {
-      "ts": 1798703157,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185805",
-      "produto": "Joseph Joseph DrawerStore Organizador de facas de 2 níveis",
-      "promo": 17.08,
-      "market": 19.99,
-      "disc": 15,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "O desconto real face ao retalhista mais barato encontrado (18,99€) é de apenas 10%, não atingindo o limiar de 20% necessário para ser considerado uma oportunid…",
-      "url": "https://www.amazon.es/dp/B0F84GNKP7"
-    },
     {
       "ts": 1798704082,
       "channel": "Descontos AINANAS",
@@ -26228,6 +26247,32 @@
       "stage": "2.ª auditoria",
       "reason": "Preço habitual median 5,99 € (5,99 € em duas lojas). Promo 3,37 € representa 44 % de desconto, valor de compra medio. [Bloqueado Python (2.ª auditoria): teto m…",
       "url": "https://www.amazon.es/dp/B09MS4DD2J"
+    },
+    {
+      "ts": 1798706871,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292801",
+      "produto": "KRUPS Máquina de café superautomática Sensation C50 EA9108",
+      "promo": 355.78,
+      "market": 373.03,
+      "disc": 5,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 355,78€ é ligeiramente inferior à média de mercado de retalhistas independentes (aprox. 373€), representando um desconto real de cerca d…",
+      "url": "https://www.amazon.es/dp/B0CCP713Y7"
+    },
+    {
+      "ts": 1798706884,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292802",
+      "produto": "Reemix | Máquina de café expresso manual de 6 bar com vaporizador de leite e jarro de vid…",
+      "promo": 37.36,
+      "market": 50.81,
+      "disc": 26,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de a imagem indicar um preço anterior de 50,81 € e um preço promocional de 37,36 €, a falta de retalhistas independentes ou histórico verificado na evid…",
+      "url": "https://www.amazon.es/dp/B0FN4DR4VK"
     }
   ],
   "stage1_usage": {
@@ -26253,7 +26298,9 @@
       1798706485.8397803,
       1798706515.9138136,
       1798706768.9707925,
-      1798706780.3028693
+      1798706780.3028693,
+      1798706866.4833412,
+      1798706884.6194994
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -26363,8 +26410,8 @@
         "super_published": 57
       },
       "2026-12-31": {
-        "seen": 40,
-        "evaluated": 36,
+        "seen": 42,
+        "evaluated": 38,
         "published": 14,
         "super_published": 6
       }
@@ -27120,12 +27167,12 @@
       "e2_rejected": 11,
       "e2_batches": 20,
       "e2_batches_vision": 6,
-      "rej_low_disc": 19,
-      "rej_no_sources": 9,
+      "rej_low_disc": 20,
+      "rej_no_sources": 10,
       "rej_low_qual": 1,
       "rej_dup": 29,
       "rej_local": 4,
-      "amz_eu_checked": 3,
+      "amz_eu_checked": 4,
       "amz_eu_cheaper": 1,
       "ss_private_sent": 1,
       "model_errors": {
