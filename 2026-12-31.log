@@ -4827,3 +4827,41 @@
 20:55:40 | INFO | [Descontos AINANAS] Sem novas publicações.
 20:55:40 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 20:55:40 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 21:01:04 WET (#53037594252) =====
+21:01:04 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+21:01:05 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:01:05 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:01:05 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:01:05 | INFO | [PortugalGeek] Sem novas publicações.
+21:01:06 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:01:06 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185947 (ASIN=B0HDT4M29J, modelo=gemini-3.5-flash-lite)...
+21:01:11 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [217/900 hoje, 6986 mês]
+21:01:11 | INFO | Pesquisa web [tinysearch] 'Garrafa de água Stanley 1913 Flip Straw de 0 7L preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [415 hoje, 14171 mês]
+21:01:13 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (32.02 EUR vs mediana 42.5 EUR, -25%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:01:13 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185948 (ASIN=B0BQCT5HZ1, modelo=gemini-3.5-flash-lite)...
+21:01:15 | INFO | Pesquisa web [tinysearch] 'Pomada para cabelo American Crew Heavy Hold com fixação superior preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [416 hoje, 14172 mês]
+21:01:23 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Pomada para cabelo American Crew Heavy Hold 85g — O preço promocional de 8,31 € fica abaixo da média de mercado para o boião de 85g, representando um desconto real de 44% face ao retalhista mais económico verificado. [Bloqueado Python: teto média 90d 9.82 EUR (lojas 14.75 EUR) -> -15%]
+21:01:23 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185949 (ASIN=B0FX8R42BC, modelo=gemini-3.5-flash-lite)...
+21:01:24 | INFO | Pesquisa web [tinysearch] 'Sapatilhas desportivas ARRIGO BELLO para homem preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [417 hoje, 14173 mês]
+21:01:24 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:01:40 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [219/900 hoje, 6988 mês]
+21:01:40 | INFO | Pesquisa web [ddgs] 'Sapatilhas desportivas ARRIGO BELLO para homem preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [38 hoje, 2057 mês]
+21:01:43 | WARNING | Erro na pesquisa ddgs (Sapatilhas desportivas ARRIGO BELLO para preço): No results found.
+21:01:46 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0FX8R42BC camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [418 hoje, 14174 mês]
+21:01:50 | WARNING | Erro na pesquisa ddgs (B0FX8R42BC camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+21:01:57 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Sapatilhas desportivas ARRIGO BELLO para homem, 1 unidade — A oferta apresenta um desconto de 52% na Amazon.es, mas a ausência de preços de mercado independentes suficientes na evidência impede a validação rigorosa do preço habitual.
+21:01:57 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185950 (ASIN=B0DBT8LR89, modelo=gemini-3.5-flash-lite)...
+21:02:00 | INFO | Pesquisa web [tinysearch] 'Conjunto de 2 saleiros e pimenteiros WallEgo de vidro recarregáveis preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [419 hoje, 14175 mês]
+21:02:03 | INFO | Pesquisa web [ddgs] 'Conjunto de 2 saleiros e pimenteiros WallEgo de vidro recarregáveis preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [39 hoje, 2058 mês]
+21:02:06 | WARNING | Erro na pesquisa ddgs (Conjunto de 2 saleiros e preço): No results found.
+21:02:13 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): WallEgo Conjunto de 2 saleiros e pimenteiros de vidro 120 ml — Apesar de o desconto anunciado ser de 31%, a ausência de pelo menos 2 preços externos válidos na evidência para o mesmo modelo obriga a uma classificação de confiança baixa.
+21:02:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:02:14 | INFO | [Chollometro] Sem novas publicações.
+21:02:16 | INFO | Pesquisa reviews [tinysearch] 'Garrafa de água Stanley 1913 Flip Straw 0.7L review pros cons problemas' -> 10 resultado(s) [420 hoje, 14176 mês]
+21:02:16 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:02:16 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:02:16 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:02:16 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:02:16 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+21:03:20 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Stanley 1913 Flip Straw 0.7L — Desconto real de 25% face à mediana de mercado (42,50€). Não atinge os 35% exigidos nem possui histórico de mínimo comprovado para a via dos 20%.
