@@ -4489,3 +4489,32 @@
 19:05:36 | INFO | [Descontos AINANAS] Sem novas publicações.
 19:05:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 19:05:36 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 19:10:44 WET (#53022978412) =====
+19:10:44 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+19:10:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:10:45 | INFO | [Dezcontos.pt] Sem novas publicações.
+19:10:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:10:45 | INFO | [PortugalGeek] Sem novas publicações.
+19:10:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:10:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185938 (ASIN=B0CVS767MB, modelo=gemini-3.5-flash-lite)...
+19:10:48 | INFO | Pesquisa web [tinysearch] 'Jeans Tommy Jeans Sophie para mulher corte skinny preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [400 hoje, 14156 mês]
+19:10:51 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (51.9 EUR vs mediana 99.9 EUR, -48%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:10:51 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185939 (ASIN=B0G1V2SRD3, modelo=gemini-3.5-flash-lite)...
+19:11:02 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [214/900 hoje, 6983 mês]
+19:11:02 | INFO | Pesquisa web [tinysearch] 'Pista Hot Wheels City Croc Pizza Attack com carro à preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [401 hoje, 14157 mês]
+19:11:10 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (17.27 EUR vs mediana 29.62 EUR, -42%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:11:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:11:11 | INFO | [Chollometro] Sem novas publicações.
+19:11:14 | INFO | Pesquisa reviews [tinysearch] 'Tommy Jeans Jeans Sophie para mulher, corte skinny review pros cons problemas' -> 6 resultado(s) [402 hoje, 14158 mês]
+19:11:16 | INFO | Pesquisa reviews [tinysearch] 'Hot Wheels City Pista Croc Pizza Attack com review pros cons problemas' -> 9 resultado(s) [403 hoje, 14159 mês]
+19:11:16 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:11:16 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:11:16 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:11:16 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:11:16 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+19:12:31 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+19:12:31 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+19:12:31 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:12:34 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Tommy Jeans Sophie para mulher, corte skinny (1 unidade) — O preço promocional de 51,90€ representa um desconto real de apenas 31% face à mediana de mercado de 74,95€, não atingindo o limiar de 35% exigido para aprovação como imperdível.
+19:12:36 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (14/95 hoje)): Hot Wheels City Pista Croc Pizza Attack com carro 1:64 (Ref: JHL93) (-41% / 11.98 EUR)
