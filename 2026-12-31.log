@@ -2918,3 +2918,26 @@
 13:11:10 | INFO | [Descontos AINANAS] Sem novas publicações.
 13:11:10 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 13:11:10 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 13:12:21 WET (#52970769660) =====
+13:12:21 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+13:12:22 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:12:22 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292875 (ASIN=B08R9NZ65K, modelo=gemini-3.5-flash-lite)...
+13:12:25 | INFO | Pesquisa web [tinysearch] 'AXE Dark Temptation Pack de 6 desodorizantes 150 ml cada preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [249 hoje, 14005 mês]
+13:12:28 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.76 EUR vs mediana 16.5 EUR, -41%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:12:29 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:12:29 | INFO | [PortugalGeek] Sem novas publicações.
+13:12:29 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:12:29 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:12:29 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:12:29 | INFO | [Chollometro] Sem novas publicações.
+13:12:30 | INFO | Pesquisa reviews [tinysearch] 'AXE Desodorizante Dark Temptation review pros cons problemas' -> 10 resultado(s) [250 hoje, 14006 mês]
+13:12:30 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:12:30 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:12:30 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:12:30 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+13:13:14 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+13:13:14 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+13:13:15 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+13:13:15 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+13:13:18 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (25/95 hoje)): AXE Dark Temptation, Pack de 6 x 150 ml (-43% / 7.44 EUR)
