@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291743",
     "bilbiamtengarsada/291744",
     "bilbiamtengarsada/291745",
     "bilbiamtengarsada/291746",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/292865",
     "bilbiamtengarsada/292866",
     "bilbiamtengarsada/292867",
-    "bilbiamtengarsada/292868"
+    "bilbiamtengarsada/292868",
+    "bilbiamtengarsada/292869"
   ],
   "alerted_items": {
     "asin:B00C77H1EW": {
@@ -2602,10 +2602,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B077T51N9R": {
-      "ts": 1798634150,
-      "price": 145.15
-    },
     "asin:B00C77H1EW": {
       "ts": 1798634453,
       "price": 5.26
@@ -4081,26 +4077,13 @@
     },
     "asin:B0DSL9L1ZS": {
       "ts": 1798720553
+    },
+    "asin:B0C2D1NSNZ": {
+      "ts": 1798720857,
+      "price": 15.94
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "bosch",
-        "universalchainpole",
-        "18",
-        "serra",
-        "telescopica",
-        "bateria",
-        "baterias"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 145.15,
-      "ts": 1798634150.0833454,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292592"
-    },
     {
       "tokens": [
         "reig",
@@ -11099,6 +11082,24 @@
       "ts": 1798720553.5775154,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292868"
+    },
+    {
+      "tokens": [
+        "zanetti",
+        "frigideira",
+        "antiaderente",
+        "aluminio",
+        "fundido",
+        "camadas",
+        "26",
+        "cm"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 15.94,
+      "ts": 1798720857.5807552,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292869"
     }
   ],
   "pending_verify": {},
@@ -14165,7 +14166,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 236
+      "2026-12-31": 237
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25269,24 +25270,18 @@
         "p": 424.9,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0C2D1NSNZ": [
+      {
+        "ts": 1798720857,
+        "p": 15.94,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798716940,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292853",
-      "produto": "NOISY MAY Nmrollo Casaco de manga comprida para mulher",
-      "promo": 28.45,
-      "market": 50.81,
-      "disc": 44,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o preço promocional parecer atrativo face ao valor habitual indicado na imagem, não existem pelo menos duas fontes independentes na evidência web par…",
-      "url": "https://www.amazon.es/dp/B095KDDG9Q"
-    },
     {
       "ts": 1798717563,
       "channel": "Dezcontos.pt",
@@ -25468,6 +25463,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "",
       "url": "https://www.amazon.es/dp/B0DSL9L1ZS"
+    },
+    {
+      "ts": 1798720857,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292869",
+      "produto": "Zanetti Frigideira antiaderente de alumínio fundido com 5 camadas, 26 x 26 cm",
+      "promo": 15.94,
+      "market": 25.6,
+      "disc": 38,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A frigideira de alumínio fundido Zanetti 26x26 cm atinge um mínimo histórico de 15,94€, representando um desconto real de 38% face à média recente de 25,60€. […",
+      "url": "https://www.amazon.es/dp/B0C2D1NSNZ"
     }
   ],
   "stage1_usage": {
@@ -25582,7 +25590,8 @@
       1798719674.5591772,
       1798720265.4277804,
       1798720291.936449,
-      1798720553.5774925
+      1798720553.5774925,
+      1798720857.5807097
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25692,8 +25701,8 @@
         "super_published": 57
       },
       "2026-12-31": {
-        "seen": 108,
-        "evaluated": 96,
+        "seen": 109,
+        "evaluated": 97,
         "published": 39,
         "super_published": 20
       }
@@ -26450,7 +26459,7 @@
       "e2_batches": 59,
       "e2_batches_vision": 36,
       "rej_low_disc": 43,
-      "rej_no_sources": 33,
+      "rej_no_sources": 34,
       "rej_low_qual": 3,
       "rej_dup": 76,
       "rej_local": 14,
