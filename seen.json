@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/91182",
     "bilbiamtengarsada/291665",
     "bilbiamtengarsada/291666",
     "bilbiamtengarsada/291667",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185804",
     "descontosAinanas/185805",
     "descontosAinanas/185806",
-    "chollometro/91323"
+    "chollometro/91323",
+    "descontosAinanas/185807"
   ],
   "alerted_items": {
     "asin:B0BCPWJ43P": {
@@ -4144,6 +4144,10 @@
     "asin:B0GKGJK2N8": {
       "ts": 1798704082,
       "price": 10.81
+    },
+    "asin:B09DDBZMWH": {
+      "ts": 1798704658,
+      "price": 3.92
     }
   },
   "evaluated_fingerprints": [
@@ -11439,6 +11443,24 @@
       "ts": 1798704082.3335025,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185806"
+    },
+    {
+      "tokens": [
+        "jogo",
+        "dados",
+        "peppa",
+        "pig",
+        "ravensburger",
+        "jogadores",
+        "regras",
+        "simples"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 3.92,
+      "ts": 1798704658.1947994,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185807"
     }
   ],
   "pending_verify": {},
@@ -14426,7 +14448,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 45
+      "2026-12-31": 46
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25530,24 +25552,18 @@
         "p": 10.81,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09DDBZMWH": [
+      {
+        "ts": 1798704658,
+        "p": 3.92,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798676490,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292768",
-      "produto": "MAS CARNEY Auriculares intra-auriculares com fios e microfone, 1 unidade",
-      "promo": 6.4,
-      "market": 9.14,
-      "disc": 30,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço habitual mediano 8,99 €; promoção de 6,40 € gera poupança de 2,59 € (≈29 %). Desconto insuficiente para classificar como imperdível.",
-      "url": "https://www.amazon.es/dp/B0GTWPMQW8"
-    },
     {
       "ts": 1798676781,
       "channel": "Dezcontos.pt",
@@ -25729,11 +25745,25 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 10,81€ é ligeiramente inferior à mediana de mercado (cerca de 12,34€), representando apenas 12% de desconto real face aos retalhistas ha…",
       "url": "https://www.amazon.es/dp/B0GKGJK2N8"
+    },
+    {
+      "ts": 1798704658,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185807",
+      "produto": "Ravensburger Jogo de dados Peppa Pig (Bunte Ballone)",
+      "promo": 3.92,
+      "market": 8.12,
+      "disc": 52,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do desconto anunciado de 52% face ao preço anterior na Amazon, a oferta não pode ser validada com confiança por falta de concorrentes independentes sufi…",
+      "url": "https://www.amazon.es/dp/B09DDBZMWH"
     }
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
-      1798704082.3334615
+      1798704082.3334615,
+      1798704658.1947584
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25940,8 +25970,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 30,
-        "evaluated": 8,
+        "seen": 31,
+        "evaluated": 9,
         "published": 3,
         "super_published": 1
       }
@@ -26600,7 +26630,7 @@
       "e2_rejected": 8,
       "e2_batches": 13,
       "rej_low_disc": 11,
-      "rej_no_sources": 6,
+      "rej_no_sources": 7,
       "rej_dup": 23,
       "rej_local": 3,
       "amz_eu_checked": 1,
