@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185053",
-    "descontosAinanas/185054",
-    "descontosAinanas/185055",
-    "descontosAinanas/185056",
     "descontosAinanas/185057",
     "bilbiamtengarsada/291663",
     "descontosAinanas/185058",
@@ -2005,17 +2001,13 @@
     "descontosAinanas/185783",
     "descontosAinanas/185784",
     "descontosAinanas/185785",
-    "descontosAinanas/185786"
+    "descontosAinanas/185786",
+    "descontosAinanas/185787",
+    "descontosAinanas/185788",
+    "descontosAinanas/185789",
+    "descontosAinanas/185790"
   ],
   "alerted_items": {
-    "asin:B00XAFFABQ": {
-      "ts": 1798613863,
-      "price": 8.2
-    },
-    "asin:B0DZPG4F62": {
-      "ts": 1798613860,
-      "price": 6.99
-    },
     "asin:B092ZDVNBN": {
       "ts": 1798614825,
       "price": 71.14
@@ -2625,14 +2617,6 @@
     "asin:B00XAFFABQ": {
       "ts": 1798623986,
       "price": 3.33
-    },
-    "asin:B0DZPG4F62": {
-      "ts": 1798613771,
-      "price": 6.99
-    },
-    "asin:B0DTTTWYQT": {
-      "ts": 1798614080,
-      "price": 181.83
     },
     "asin:B0FJM24KXM": {
       "ts": 1798614109,
@@ -4187,70 +4171,6 @@
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "base",
-        "serum",
-        "kiko",
-        "milano",
-        "skin",
-        "lover",
-        "intense",
-        "acido",
-        "hialuronico",
-        "niacinamida",
-        "desfrutares"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 6.99,
-      "ts": 1798613771.9549134,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185568"
-    },
-    {
-      "tokens": [
-        "balsamo",
-        "pos-barba",
-        "nivea",
-        "men",
-        "sensitive",
-        "alcool",
-        "acalma",
-        "pele",
-        "sensivel",
-        "leve"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 8.2,
-      "ts": 1798613786.0159867,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185574"
-    },
-    {
-      "tokens": [
-        "escolha",
-        "top",
-        "air",
-        "fryer",
-        "cosori",
-        "dual",
-        "blaze",
-        "twinfry",
-        "10l",
-        "duas",
-        "zonas"
-      ],
-      "codes": [
-        "10l"
-      ],
-      "strong_codes": [],
-      "price": 181.83,
-      "ts": 1798614080.2220309,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185575"
-    },
     {
       "tokens": [
         "aparador",
@@ -11697,48 +11617,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "kiko",
-        "milano",
-        "skin",
-        "lover",
-        "intensive",
-        "serum",
-        "foundation",
-        "28ml"
-      ],
-      "codes": [
-        "28ml"
-      ],
-      "strong_codes": [],
-      "price": 6.99,
-      "ts": 1798613860.8064737,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185568",
-      "produto": "KIKO Milano Skin Lover Intensive Serum Foundation, 28ml"
-    },
-    {
-      "tokens": [
-        "nivea",
-        "men",
-        "sensitive",
-        "balsamo",
-        "after",
-        "shave",
-        "100ml",
-        "pack"
-      ],
-      "codes": [
-        "100ml"
-      ],
-      "strong_codes": [],
-      "price": 8.2,
-      "ts": 1798613863.229481,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185574",
-      "produto": "Nivea Men Sensitive Bálsamo After Shave, 100ml (Pack 3 unidades)"
-    },
     {
       "tokens": [
         "dremel",
@@ -26602,7 +26480,7 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 11,
+        "seen": 15,
         "evaluated": 5,
         "published": 3,
         "super_published": 1
@@ -27259,13 +27137,14 @@
       "e2_batches": 12,
       "rej_low_disc": 8,
       "rej_no_sources": 6,
-      "rej_dup": 8,
+      "rej_dup": 11,
       "amz_eu_checked": 1,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
           "429": 11
         }
-      }
+      },
+      "rej_local": 1
     }
   }
 }
