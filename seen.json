@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291648",
     "descontosAinanas/185043",
     "bilbiamtengarsada/291649",
     "bilbiamtengarsada/291650",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/292761",
     "descontosAinanas/185775",
     "bilbiamtengarsada/292762",
-    "bilbiamtengarsada/292763"
+    "bilbiamtengarsada/292763",
+    "bilbiamtengarsada/292764"
   ],
   "alerted_items": {
     "asin:B00XAFFABQ": {
@@ -2629,10 +2629,6 @@
     "asin:B00XAFFABQ": {
       "ts": 1798623986,
       "price": 3.33
-    },
-    "asin:B0HBCNNJLN": {
-      "ts": 1798589155,
-      "price": 15.97
     },
     "asin:B0CQ7X6QV1": {
       "ts": 1798589450
@@ -4201,49 +4197,12 @@
     "asin:B0H8BM3745": {
       "ts": 1798675572,
       "price": 179.61
+    },
+    "asin:B07C2NJ2BJ": {
+      "ts": 1798675846
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "nivea",
-        "men",
-        "sensitive",
-        "balsamo",
-        "after",
-        "shave",
-        "pele",
-        "sensivel",
-        "alcool",
-        "100",
-        "ml"
-      ],
-      "codes": [
-        "100"
-      ],
-      "strong_codes": [],
-      "price": 9.36,
-      "ts": 1798589142.2373283,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292477"
-    },
-    {
-      "tokens": [
-        "mentos",
-        "incredible",
-        "chew",
-        "cola",
-        "rebucados",
-        "mastigaveis",
-        "20"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 15.97,
-      "ts": 1798589155.9767604,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292478"
-    },
     {
       "tokens": [
         "bolle",
@@ -11839,28 +11798,6 @@
   "alerted_fingerprints": [
     {
       "tokens": [
-        "nivea",
-        "men",
-        "sensitive",
-        "balsamo",
-        "after",
-        "shave",
-        "100",
-        "ml",
-        "pack"
-      ],
-      "codes": [
-        "100"
-      ],
-      "strong_codes": [],
-      "price": 9.36,
-      "ts": 1798589210.6202965,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292477",
-      "produto": "NIVEA MEN Sensitive Bálsamo After Shave 100 ml (Pack de 3 unidades)"
-    },
-    {
-      "tokens": [
         "bolle",
         "eco",
         "avio",
@@ -14985,20 +14922,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GTRKPYN2": [
-      {
-        "ts": 1798328469,
-        "p": 28.72,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B07SVH7D2T": [
-      {
-        "ts": 1798328777,
-        "p": 31.59,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0GHNBN4C4": [
       {
         "ts": 1798328798,
@@ -26679,7 +26602,7 @@
         "super_published": 57
       },
       "2026-12-31": {
-        "seen": 3,
+        "seen": 4,
         "evaluated": 3,
         "published": 1
       }
@@ -27422,19 +27345,19 @@
       }
     },
     "2026-12-31": {
-      "rej_low_disc": 2,
-      "rej_dup": 1,
       "e1_candidates": 2,
+      "e2_audited": 2,
+      "e2_approved": 1,
+      "e2_rejected": 1,
+      "e2_batches": 1,
+      "rej_low_disc": 2,
+      "rej_dup": 2,
+      "amz_eu_checked": 1,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
           "429": 1
         }
-      },
-      "e2_batches": 1,
-      "e2_audited": 2,
-      "e2_rejected": 1,
-      "e2_approved": 1,
-      "amz_eu_checked": 1
+      }
     }
   }
 }
