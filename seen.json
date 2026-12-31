@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291750",
-    "bilbiamtengarsada/291751",
     "bilbiamtengarsada/291752",
     "bilbiamtengarsada/291753",
     "descontosAinanas/185151",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/292871",
     "descontosAinanas/185883",
     "bilbiamtengarsada/292872",
-    "bilbiamtengarsada/292873"
+    "bilbiamtengarsada/292873",
+    "descontosAinanas/185884",
+    "chollometro/91335"
   ],
   "alerted_items": {
     "url:vantagens.deco.proteste.pt/mg-2026/home": {
@@ -4081,6 +4081,9 @@
     "asin:B0FSSDNZCS": {
       "ts": 1798722094,
       "price": 2.12
+    },
+    "url:s.ort.pt/list/w/afQObYYA5CVOhmbItvz763Vw": {
+      "ts": 1798722358
     }
   },
   "evaluated_fingerprints": [
@@ -11079,6 +11082,26 @@
       "ts": 1798722094.756383,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292873"
+    },
+    {
+      "tokens": [
+        "ultima",
+        "lista",
+        "destaques",
+        "2026",
+        "chegou",
+        "carregada",
+        "best",
+        "sellers"
+      ],
+      "codes": [
+        "2026"
+      ],
+      "strong_codes": [],
+      "price": null,
+      "ts": 1798722358.8741941,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185884"
     }
   ],
   "pending_verify": {},
@@ -14168,7 +14191,7 @@
       "2026-12-28": 45,
       "2026-12-29": 45,
       "2026-12-30": 45,
-      "2026-12-31": 31
+      "2026-12-31": 32
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -14192,7 +14215,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 245
+      "2026-12-31": 247
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14259,7 +14282,7 @@
       "2026-12-28": 490,
       "2026-12-29": 471,
       "2026-12-30": 346,
-      "2026-12-31": 119
+      "2026-12-31": 124
     },
     "vinted": {
       "2026-12-13": 6,
@@ -14277,20 +14300,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0BQ3YH3XV": [
-      {
-        "ts": 1798373150,
-        "p": 7.11,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B09JZFWJ3H": [
-      {
-        "ts": 1798373169,
-        "p": 26.38,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0872TT9DD": [
       {
         "ts": 1798373201,
@@ -25316,19 +25325,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1798717563,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292856",
-      "produto": "Hunter Divo Arnês anti-puxões para cão, azul-claro e cinzento, ajustável de 34 a 47 cm",
-      "promo": 16.72,
-      "market": 19.54,
-      "disc": 14,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 16,72€ na Amazon.es fica muito abaixo dos valores praticados em retalhistas especializados em Portugal (mínimo de 44,59€), traduzindo-se…",
-      "url": "https://www.amazon.es/dp/B084BTY56Q"
-    },
-    {
       "ts": 1798717861,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292857",
@@ -25509,6 +25505,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A frigideira de alumínio fundido Zanetti 26x26 cm atinge um mínimo histórico de 15,94€, representando um desconto real de 38% face à média recente de 25,60€. […",
       "url": "https://www.amazon.es/dp/B0C2D1NSNZ"
+    },
+    {
+      "ts": 1798722358,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185884",
+      "produto": "Lista de destaques e ofertas múltiplas de fim de ano",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A publicação é um agregador de dezenas de promoções genéricas ('lista de destaques') sem especificar um produto ou preço único auditável.",
+      "url": "https://s.ort.pt/list/w/afQObYYA5CVOhmbItvz763Vw"
     }
   ],
   "stage1_usage": {
@@ -25628,7 +25637,8 @@
       1798721475.0655062,
       1798721745.712022,
       1798722083.991954,
-      1798722094.756338
+      1798722094.756338,
+      1798722358.874156
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25835,8 +25845,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 106,
-        "evaluated": 38,
+        "seen": 107,
+        "evaluated": 39,
         "published": 16,
         "super_published": 3
       }
@@ -25928,7 +25938,7 @@
         "super_published": 4
       },
       "2026-12-31": {
-        "seen": 14,
+        "seen": 15,
         "evaluated": 2
       }
     },
@@ -26496,10 +26506,10 @@
       "e2_batches": 62,
       "e2_batches_vision": 37,
       "rej_low_disc": 43,
-      "rej_no_sources": 34,
+      "rej_no_sources": 35,
       "rej_low_qual": 3,
       "rej_dup": 78,
-      "rej_local": 14,
+      "rej_local": 15,
       "amz_eu_checked": 20,
       "amz_eu_cheaper": 1,
       "ss_private_sent": 2,
