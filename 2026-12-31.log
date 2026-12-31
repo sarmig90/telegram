@@ -3014,3 +3014,41 @@
 13:26:41 | INFO | Amazon EU [B0FPXFT73X]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 53.99 € [131/900 hoje, 6900 mês]
 13:26:43 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (9/16 hoje)): LEGO Editions McLaren Mastercard F1 Team Capacete de Lando Norris 43023 (-40% / 36.0 EUR)
 13:26:43 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Namouk Guirlanda luminosa de Halloween com 20 LED, temporizador e pilhas — Produto genérico sem comparadores independentes diretos válidos para a mesma marca/modelo e com alternativas semelhantes em mercado físico por valores inferiores. [Bloqueado Python: relação qualidade/preço baixa — Guirlanda luminosa genérica de Halloween sem historial de marca nem diferencial de mercado.]
+
+===== RUN 2026-12-31 13:31:00 WET (#52973477166) =====
+13:31:00 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+13:31:01 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:31:02 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292882 (ASIN=B0HG1L8QHH, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:31:05 | INFO | Pesquisa web [tinysearch] 'KIKO Milano Twist N Twinkle Holiday Hit The Sparkle Conjunto preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [260 hoje, 14016 mês]
+13:31:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.69 EUR vs mediana 19.23 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:31:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292883 (ASIN=B0F3XNHMRZ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:31:11 | INFO | Pesquisa web [tinysearch] 'Corsair Frame 5000D RS Caixa modular de torre média para preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [261 hoje, 14017 mês]
+13:31:18 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (77.97 EUR vs mediana 157.46 EUR, -50%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:31:18 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292884 (ASIN=B0GWVGP76L, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:31:21 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger American Icon Micro Tote Croc Mala tote verde preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [262 hoje, 14018 mês]
+13:31:28 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (123.86 EUR vs mediana 196.4 EUR, -37%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:31:29 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:31:29 | INFO | [PortugalGeek] Sem novas publicações.
+13:31:29 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:31:29 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:31:29 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:31:29 | INFO | [Chollometro] Sem novas publicações.
+13:31:30 | INFO | Pesquisa reviews [tinysearch] 'KIKO Milano Twist N Twinkle Holiday Hit The review pros cons problemas' -> 10 resultado(s) [263 hoje, 14019 mês]
+13:31:32 | INFO | Pesquisa reviews [tinysearch] 'Corsair Frame 5000D RS ARGB Branca review pros cons problemas' -> 10 resultado(s) [264 hoje, 14020 mês]
+13:31:32 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:31:32 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:31:32 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:31:32 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+13:31:32 | WARNING | Quota diária (RPD) esgotada em gemini-3.6-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+13:31:32 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+13:31:32 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+13:31:32 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+13:31:35 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): KIKO Milano Twist N Twinkle Holiday Hit The Sparkle, conjunto 1 unidade — Preço habitual médio 16,99 €, promoção 11,69 € → poupança de 5,30 € (31 %). Desconto inferior a 35 % e sem prova de preço mínimo histórico.
+13:31:51 | INFO | Amazon EU [B0F3XNHMRZ]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 77.97 € [134/900 hoje, 6903 mês]
+13:31:56 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (26/95 hoje)): Corsair Frame 5000D RS ARGB Branca, 1 unidade (-50% / 79.47 EUR)
+13:31:57 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger The American Icon Croco Leather Micro review pros cons problemas' -> 10 resultado(s) [265 hoje, 14021 mês]
+13:31:57 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:31:57 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:31:57 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:31:57 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+13:31:59 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Tommy Hilfiger The American Icon Croco Leather Micro Tote Bag Verde, 1 unidade — O preço promocional de 123,86 € é superior ao preço mais baixo encontrado (50 € em Elcorteingles) e à mediana de 79,98 €, indicando que não há desconto real. [Bloqueado Python: relação qualidade/preço baixa — A Tommy Hilfiger Micro Tote é moda, mas o preço promocional está acima do preço de mercado em Portugal.]
