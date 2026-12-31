@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/91207",
-    "bilbiamtengarsada/291839",
     "bilbiamtengarsada/291840",
     "bilbiamtengarsada/291841",
     "bilbiamtengarsada/291842",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185952",
     "descontosAinanas/185953",
     "descontosAinanas/185954",
-    "descontosAinanas/185955"
+    "descontosAinanas/185955",
+    "descontosAinanas/185956",
+    "descontosAinanas/185957"
   ],
   "alerted_items": {
     "asin:B074JFWBVZ": {
@@ -3621,6 +3621,10 @@
     "asin:B077TQQZYG": {
       "ts": 1798751750,
       "price": 5.61
+    },
+    "asin:B0CT8Z56LX": {
+      "ts": 1798751990,
+      "price": 33.05
     }
   },
   "evaluated_fingerprints": [
@@ -9285,6 +9289,29 @@
       "ts": 1798751750.0785275,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185955"
+    },
+    {
+      "tokens": [
+        "almofada",
+        "termica",
+        "eletrica",
+        "ufesa",
+        "flexy",
+        "heat",
+        "100w",
+        "niveis",
+        "temperatura",
+        "temporizador",
+        "desligamento"
+      ],
+      "codes": [
+        "100w"
+      ],
+      "strong_codes": [],
+      "price": 33.05,
+      "ts": 1798751990.3202705,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185957"
     }
   ],
   "pending_verify": {},
@@ -11659,7 +11686,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 428
+      "2026-12-31": 429
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11705,7 +11732,7 @@
       "2026-12-28": 87,
       "2026-12-29": 80,
       "2026-12-30": 73,
-      "2026-12-31": 40
+      "2026-12-31": 41
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -11726,7 +11753,7 @@
       "2026-12-28": 490,
       "2026-12-29": 471,
       "2026-12-30": 346,
-      "2026-12-31": 222
+      "2026-12-31": 225
     },
     "vinted": {
       "2026-12-13": 6,
@@ -11744,13 +11771,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GKGRD2RQ": [
-      {
-        "ts": 1798400763,
-        "p": 8.49,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FDQQM4VL": [
       {
         "ts": 1798400779,
@@ -22785,24 +22805,18 @@
         "p": 5.61,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0CT8Z56LX": [
+      {
+        "ts": 1798751990,
+        "p": 33.05,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798743694,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306757",
-      "produto": "Mensagem festiva de Ano Novo 2027 do PortugalGeek",
-      "promo": 0.0,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A publicação trata-se apenas de uma mensagem festiva de cumprimentos e boas entradas para o ano de 2027, não contendo qualquer oferta comercial ou produto em p…",
-      "url": "https://t.me/portugalgeek/306757"
-    },
     {
       "ts": 1798744354,
       "channel": "Descontos AINANAS",
@@ -22984,6 +22998,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar de o desconto anunciado ser de 32% face ao preço anterior de 8,27€, não existem preços suficientes de retalhistas independentes na evidência para confir…",
       "url": "https://www.amazon.es/dp/B077TQQZYG"
+    },
+    {
+      "ts": 1798751990,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185957",
+      "produto": "Ufesa Flexy Heat N Almofada Térmica Elétrica 100W 38x27cm",
+      "promo": 33.05,
+      "market": 38.95,
+      "disc": 15,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 33,05€ fica abaixo dos 39,99€ praticados no site oficial, mas o desconto real face ao mercado ronda apenas os 13%, ficando longe do pata…",
+      "url": "https://www.amazon.es/dp/B0CT8Z56LX"
     }
   ],
   "stage1_usage": {
@@ -23207,7 +23234,8 @@
       1798751460.4749906,
       1798751484.3210063,
       1798751494.1650822,
-      1798751750.0784903
+      1798751750.0784903,
+      1798751990.3202202
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23414,8 +23442,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 178,
-        "evaluated": 88,
+        "seen": 180,
+        "evaluated": 89,
         "published": 30,
         "super_published": 11
       }
@@ -24080,10 +24108,10 @@
       "e2_rejected": 57,
       "e2_batches": 107,
       "e2_batches_vision": 46,
-      "rej_low_disc": 74,
+      "rej_low_disc": 75,
       "rej_no_sources": 69,
       "rej_low_qual": 8,
-      "rej_dup": 106,
+      "rej_dup": 107,
       "rej_local": 25,
       "amz_eu_checked": 37,
       "amz_eu_cheaper": 1,
