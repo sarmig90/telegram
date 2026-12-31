@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185048",
-    "bilbiamtengarsada/291657",
     "bilbiamtengarsada/291658",
     "bilbiamtengarsada/291659",
     "descontosAinanas/185049",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/292775",
     "bilbiamtengarsada/292776",
     "bilbiamtengarsada/292777",
-    "bilbiamtengarsada/292778"
+    "bilbiamtengarsada/292778",
+    "bilbiamtengarsada/292779",
+    "descontosAinanas/185776"
   ],
   "alerted_items": {
     "asin:B00XAFFABQ": {
@@ -4204,6 +4204,10 @@
     "asin:B0GHSJK7WZ": {
       "ts": 1798677964,
       "price": 28.13
+    },
+    "asin:B0FC7NDLPX": {
+      "ts": 1798678251,
+      "price": 16.25
     }
   },
   "evaluated_fingerprints": [
@@ -11744,6 +11748,24 @@
       "ts": 1798677964.3995771,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292778"
+    },
+    {
+      "tokens": [
+        "columbia",
+        "csc",
+        "basic",
+        "tee",
+        "t-shirt",
+        "manga",
+        "curta",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.25,
+      "ts": 1798678251.297294,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292779"
     }
   ],
   "pending_verify": {},
@@ -14829,7 +14851,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 30
+      "2026-12-31": 31
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14914,13 +14936,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0D6YPK36H": [
-      {
-        "ts": 1798353084,
-        "p": 50.72,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0GXKRP7FM": [
       {
         "ts": 1798355454,
@@ -25935,24 +25950,18 @@
         "p": 28.13,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FC7NDLPX": [
+      {
+        "ts": 1798678251,
+        "p": 16.25,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798673475,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292754",
-      "produto": "Demegimi T-shirt de manga comprida com decote abotoado (1 unidade)",
-      "promo": 6.41,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Rejeitado por falta de fontes independentes válidas para o mesmo modelo Demegimi; as evidências de mercado referem-se a marcas diferentes (Zara, Bershka), impo…",
-      "url": "https://www.amazon.es/dp/B0H2F3C5QF"
-    },
     {
       "ts": 1798674108,
       "channel": "Dezcontos.pt",
@@ -26134,6 +26143,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço habitual médio 64.47 EUR (mediana de 74.99 e 53.94). Promoção 28.13 EUR representa 56 % de desconto, superior a 35 %, sem histórico de preço mínimo, mas…",
       "url": "https://www.amazon.es/dp/B0GHSJK7WZ"
+    },
+    {
+      "ts": 1798678251,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292779",
+      "produto": "Columbia CSC Basic Tee, T-shirt de manga curta para homem (1 unidade)",
+      "promo": 16.25,
+      "market": 17.97,
+      "disc": 10,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "Embora o desconto real face ao mercado atual seja de cerca de 10%, o preço de 16,25€ situa-se abaixo do valor praticado pelos retalhistas especializados, sendo…",
+      "url": "https://www.amazon.es/dp/B0FC7NDLPX"
     }
   ],
   "stage1_usage": {
@@ -26505,7 +26527,8 @@
       1798677367.8975945,
       1798677377.0284677,
       1798677692.0173023,
-      1798677964.3995373
+      1798677964.3995373,
+      1798678251.2972534
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26614,8 +26637,8 @@
         "super_published": 57
       },
       "2026-12-31": {
-        "seen": 18,
-        "evaluated": 16,
+        "seen": 19,
+        "evaluated": 17,
         "published": 5,
         "super_published": 2
       }
@@ -26711,7 +26734,7 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 1
+        "seen": 2
       }
     },
     "chollometro": {
@@ -27363,9 +27386,9 @@
       "e2_approved": 5,
       "e2_rejected": 7,
       "e2_batches": 8,
-      "rej_low_disc": 7,
+      "rej_low_disc": 8,
       "rej_no_sources": 4,
-      "rej_dup": 3,
+      "rej_dup": 4,
       "amz_eu_checked": 1,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
