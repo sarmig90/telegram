@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291702",
-    "bilbiamtengarsada/291703",
-    "bilbiamtengarsada/291704",
     "bilbiamtengarsada/291705",
     "bilbiamtengarsada/291706",
     "bilbiamtengarsada/291707",
@@ -2005,13 +2002,12 @@
     "descontosAinanas/185860",
     "descontosAinanas/185861",
     "bilbiamtengarsada/292849",
-    "descontosAinanas/185862"
+    "descontosAinanas/185862",
+    "bilbiamtengarsada/292850",
+    "bilbiamtengarsada/292851",
+    "descontosAinanas/185863"
   ],
   "alerted_items": {
-    "asin:B0GG75NYJL": {
-      "ts": 1798629387,
-      "price": 16.0
-    },
     "asin:B0087NAWYQ": {
       "ts": 1798630030,
       "price": 100.09
@@ -2611,13 +2607,13 @@
     "asin:B0DJCFGTJH": {
       "ts": 1798715842,
       "price": 22.82
+    },
+    "asin:B0F3HZ9ZVG": {
+      "ts": 1798716151,
+      "price": 11.08
     }
   },
   "evaluated_items": {
-    "asin:B0GG75NYJL": {
-      "ts": 1798629380,
-      "price": 16.0
-    },
     "asin:B0FP2PM873": {
       "ts": 1798629666,
       "price": 30.49
@@ -4127,28 +4123,17 @@
     "asin:B0DJCFGTJH": {
       "ts": 1798715753,
       "price": 22.82
+    },
+    "asin:B0F3HZ9ZVG": {
+      "ts": 1798716065,
+      "price": 11.08
+    },
+    "asin:B0B5FGHMH2": {
+      "ts": 1798716074,
+      "price": 121.93
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "vtech",
-        "bluey",
-        "game",
-        "go",
-        "consola",
-        "portatil",
-        "jogos",
-        "criancas",
-        "partir"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 16.0,
-      "ts": 1798629380.4739416,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292570"
-    },
     {
       "tokens": [
         "rowenta",
@@ -11342,6 +11327,46 @@
       "ts": 1798715753.9183488,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292849"
+    },
+    {
+      "tokens": [
+        "ibergrif",
+        "m20284",
+        "pistola",
+        "rega",
+        "mangueira",
+        "padroes",
+        "bocal",
+        "latao"
+      ],
+      "codes": [
+        "m20284"
+      ],
+      "strong_codes": [
+        "m20284"
+      ],
+      "price": 11.08,
+      "ts": 1798716065.5479937,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292850"
+    },
+    {
+      "tokens": [
+        "oral-b",
+        "io",
+        "6n",
+        "escova",
+        "dentes",
+        "eletrica",
+        "cabecas",
+        "cor-de-rosa"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 121.93,
+      "ts": 1798716074.9876473,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292851"
     }
   ],
   "pending_verify": {},
@@ -11376,7 +11401,8 @@
       1798710017.298568,
       1798711128.4233813,
       1798711151.561979,
-      1798712591.2542453
+      1798712591.2542453,
+      1798716123.3146813
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -11428,25 +11454,14 @@
     "mistral:mistral-small-latest": [],
     "requesty:google/gemma-4-31b-it": []
   },
-  "exhausted_models": {},
+  "exhausted_models": {
+    "gemini-helium": {
+      "ts": 1798716078,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    }
+  },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "vtech",
-        "bluey",
-        "game",
-        "go",
-        "consola",
-        "portatil"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 16.0,
-      "ts": 1798629387.5909204,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292570",
-      "produto": "VTech Bluey Game & Go Consola Portátil"
-    },
     {
       "tokens": [
         "sena",
@@ -14379,6 +14394,29 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292849",
       "produto": "PUMA Smash 3.0 L Sapatilhas casuais para homem (1 unidade)"
+    },
+    {
+      "tokens": [
+        "ibergrif",
+        "m20284",
+        "pistola",
+        "rega",
+        "mangueira",
+        "padroes",
+        "bocal",
+        "latao"
+      ],
+      "codes": [
+        "m20284"
+      ],
+      "strong_codes": [
+        "m20284"
+      ],
+      "price": 11.08,
+      "ts": 1798716151.3274379,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292850",
+      "produto": "Ibergrif M20284 Pistola de rega para mangueira com 4 padrões e bocal em latão (1 unidade)"
     }
   ],
   "tg_update_offset": 162590796,
@@ -14435,7 +14473,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 195
+      "2026-12-31": 199
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14520,13 +14558,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B08CLH6Q5J": [
-      {
-        "ts": 1798369361,
-        "p": 22.82,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0CG5VB4NK": [
       {
         "ts": 1798369560,
@@ -25546,24 +25577,25 @@
         "p": 22.82,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0F3HZ9ZVG": [
+      {
+        "ts": 1798716065,
+        "p": 11.08,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0B5FGHMH2": [
+      {
+        "ts": 1798716074,
+        "p": 121.93,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798711317,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185836",
-      "produto": "Jack & Jones Boxer para homem, Pack de 7 unidades",
-      "promo": 26.22,
-      "market": 50.81,
-      "disc": 48,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado de 48% face ao preço base da Amazon, a ausência de preços concorrentes válidos na evidência web impede a atribuição de confiança a…",
-      "url": "https://www.amazon.es/dp/B07T5SJMZ4"
-    },
     {
       "ts": 1798711394,
       "channel": "Descontos AINANAS",
@@ -25745,6 +25777,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 19,19 € apresenta um desconto real de 20% face ao valor de mercado verificado na Indiva (23,99 €), ficando ligeiramente abaixo dos 26,42…",
       "url": "https://www.amazon.es/dp/B07C15FFV5"
+    },
+    {
+      "ts": 1798716151,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292851",
+      "produto": "Oral-B iO 6N Escova de dentes elétrica com 2 cabeças, cor-de-rosa",
+      "promo": 121.93,
+      "market": 144.75,
+      "disc": 16,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O valor de 203,26 € corresponde a PVPR inflacionado e a única referência retalhista independente (144,75 €) confere apenas cerca de 16% de desconto real.",
+      "url": "https://www.amazon.es/dp/B0B5FGHMH2"
     }
   ],
   "stage1_usage": {
@@ -25833,7 +25878,9 @@
       1798715146.5052953,
       1798715193.4584315,
       1798715473.8850853,
-      1798715753.9183133
+      1798715753.9183133,
+      1798716065.5479321,
+      1798716074.9875896
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25943,9 +25990,9 @@
         "super_published": 57
       },
       "2026-12-31": {
-        "seen": 89,
-        "evaluated": 80,
-        "published": 36,
+        "seen": 91,
+        "evaluated": 82,
+        "published": 37,
         "super_published": 19
       }
     },
@@ -26040,7 +26087,7 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 85,
+        "seen": 86,
         "evaluated": 29,
         "published": 11,
         "super_published": 3
@@ -26694,16 +26741,16 @@
       }
     },
     "2026-12-31": {
-      "e1_candidates": 73,
-      "e2_audited": 73,
-      "e2_approved": 47,
-      "e2_rejected": 24,
-      "e2_batches": 49,
-      "e2_batches_vision": 31,
+      "e1_candidates": 75,
+      "e2_audited": 75,
+      "e2_approved": 48,
+      "e2_rejected": 25,
+      "e2_batches": 50,
+      "e2_batches_vision": 32,
       "rej_low_disc": 36,
-      "rej_no_sources": 23,
+      "rej_no_sources": 24,
       "rej_low_qual": 2,
-      "rej_dup": 64,
+      "rej_dup": 65,
       "rej_local": 9,
       "amz_eu_checked": 16,
       "amz_eu_cheaper": 1,
@@ -26714,10 +26761,11 @@
         },
         "gemini-helium": {
           "5xx": 19,
-          "to": 1
+          "to": 1,
+          "429": 1
         },
         "gemini-4-hydrogen": {
-          "5xx": 13,
+          "5xx": 14,
           "to": 1
         },
         "gemini-3.8-flash": {
