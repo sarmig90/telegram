@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291661",
     "descontosAinanas/185051",
     "bilbiamtengarsada/291662",
     "descontosAinanas/185052",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185778",
     "descontosAinanas/185779",
     "descontosAinanas/185780",
-    "descontosAinanas/185782"
+    "descontosAinanas/185782",
+    "descontosAinanas/185783"
   ],
   "alerted_items": {
     "asin:B00XAFFABQ": {
@@ -4204,6 +4204,10 @@
     "asin:B0FHL12F97": {
       "ts": 1798683062,
       "price": 18.89
+    },
+    "asin:B0HTSLZ463": {
+      "ts": 1798699578,
+      "price": 412.38
     }
   },
   "evaluated_fingerprints": [
@@ -11740,6 +11744,23 @@
       "ts": 1798683062.5497878,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185780"
+    },
+    {
+      "tokens": [
+        "nao",
+        "fiques",
+        "as",
+        "escuras",
+        "2027"
+      ],
+      "codes": [
+        "2027"
+      ],
+      "strong_codes": [],
+      "price": 412.38,
+      "ts": 1798699578.1886933,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185783"
     }
   ],
   "pending_verify": {},
@@ -14828,7 +14849,7 @@
       "2026-12-28": 45,
       "2026-12-29": 45,
       "2026-12-30": 45,
-      "2026-12-31": 7
+      "2026-12-31": 8
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -14852,7 +14873,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 37
+      "2026-12-31": 38
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14919,7 +14940,7 @@
       "2026-12-28": 490,
       "2026-12-29": 471,
       "2026-12-30": 346,
-      "2026-12-31": 13
+      "2026-12-31": 15
     },
     "vinted": {
       "2026-12-13": 6,
@@ -25951,24 +25972,18 @@
         "p": 18.89,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0HTSLZ463": [
+      {
+        "ts": 1798699578,
+        "p": 412.38,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798674108,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292757",
-      "produto": "Geox J55LBE Sapatilhas casuais para criança (1 par)",
-      "promo": 33.53,
-      "market": 52.0,
-      "disc": 36,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço de 33,53€ representa um desconto de 35% face ao preço de mercado encontrado na Zacaris (52,00€) e de 42% face à média de 90 dias (57,93€). Cumpre o cri…",
-      "url": "https://www.amazon.es/dp/B0D6NMRCVH"
-    },
     {
       "ts": 1798674660,
       "channel": "Dezcontos.pt",
@@ -26150,6 +26165,19 @@
       "stage": "2.ª auditoria",
       "reason": "A mediana dos preços de retalhistas independentes é 6,50 €, logo o desconto real é de 9 % (0,59 €), muito abaixo do mínimo de 35 % exigido para ser considerado…",
       "url": "https://www.amazon.es/dp/B0191THL52"
+    },
+    {
+      "ts": 1798699578,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185783",
+      "produto": "Estação de energia portátil AFERIY 800W (512Wh) com painel solar 100W",
+      "promo": 412.38,
+      "market": 549.0,
+      "disc": 25,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "A ausência de fontes externas independentes impede a validação do preço de mercado habitual, resultando numa confiança baixa. O desconto anunciado de 25% não c…",
+      "url": "https://www.amazon.es/dp/B0HTSLZ463"
     }
   ],
   "stage1_usage": {
@@ -26525,7 +26553,8 @@
       1798678251.2972534,
       1798679459.3024333,
       1798682480.6752229,
-      1798683062.5497472
+      1798683062.5497472,
+      1798699578.188638
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26731,8 +26760,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 7,
-        "evaluated": 3,
+        "seen": 8,
+        "evaluated": 4,
         "published": 2,
         "super_published": 1
       }
@@ -27387,7 +27416,7 @@
       "e2_rejected": 8,
       "e2_batches": 11,
       "rej_low_disc": 8,
-      "rej_no_sources": 5,
+      "rej_no_sources": 6,
       "rej_dup": 6,
       "amz_eu_checked": 1,
       "model_errors": {
