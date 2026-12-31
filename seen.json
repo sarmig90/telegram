@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185139",
-    "chollometro/91195",
     "descontosAinanas/185140",
     "descontosAinanas/185141",
     "descontosAinanas/185142",
@@ -2005,7 +2003,9 @@
     "bilbiamtengarsada/292836",
     "bilbiamtengarsada/292837",
     "bilbiamtengarsada/292838",
-    "descontosAinanas/185852"
+    "descontosAinanas/185852",
+    "bilbiamtengarsada/292839",
+    "bilbiamtengarsada/292840"
   ],
   "alerted_items": {
     "asin:B0F4KG6L8X": {
@@ -4141,6 +4141,13 @@
     "asin:B0007OECIA": {
       "ts": 1798713407,
       "price": 4.7
+    },
+    "asin:B0CFW1CWHW": {
+      "ts": 1798713660
+    },
+    "asin:B08DVBQPP4": {
+      "ts": 1798713672,
+      "price": 6.05
     }
   },
   "evaluated_fingerprints": [
@@ -11381,6 +11388,50 @@
       "ts": 1798713407.0083694,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292838"
+    },
+    {
+      "tokens": [
+        "lego",
+        "creator",
+        "camara",
+        "retro",
+        "31147",
+        "conjunto",
+        "construcao",
+        "fotografica"
+      ],
+      "codes": [
+        "31147"
+      ],
+      "strong_codes": [
+        "31147"
+      ],
+      "price": null,
+      "ts": 1798713660.4922707,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292839"
+    },
+    {
+      "tokens": [
+        "moses",
+        "40236",
+        "lanterna",
+        "projetora",
+        "dinossauros",
+        "criancas",
+        "24",
+        "imagens"
+      ],
+      "codes": [
+        "40236"
+      ],
+      "strong_codes": [
+        "40236"
+      ],
+      "price": 6.05,
+      "ts": 1798713672.2629807,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292840"
     }
   ],
   "pending_verify": {},
@@ -11453,7 +11504,8 @@
       1798705613.2243767,
       1798706519.8079605,
       1798707355.2470236,
-      1798708932.7534418
+      1798708932.7534418,
+      1798713675.9685519
     ],
     "sambanova:gemma-4-31B-it": [],
     "sambanova:gpt-oss-120b": [],
@@ -14495,7 +14547,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 171
+      "2026-12-31": 174
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14580,13 +14632,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0G671HMMC": [
-      {
-        "ts": 1798368692,
-        "p": 36.58,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0F8QFPDY8": [
       {
         "ts": 1798368707,
@@ -25606,37 +25651,18 @@
         "p": 4.7,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B08DVBQPP4": [
+      {
+        "ts": 1798713672,
+        "p": 6.05,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798709291,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292818",
-      "produto": "Michael Kors Large Hobo Shoulder Mala de ombro grande estilo hobo",
-      "promo": 207.32,
-      "market": 358.38,
-      "disc": 42,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Não existem fontes independentes com o modelo exato para corroborar o preço de mercado, impossibilitando a validação factual da oferta.",
-      "url": "https://www.amazon.es/dp/B0FCJXHFZY"
-    },
-    {
-      "ts": 1798709486,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292820",
-      "produto": "Bosch Conjunto de 8 chaves de fendas para bricolage (Pack de 8 un.)",
-      "promo": 19.41,
-      "market": 24.9,
-      "disc": 22,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O conjunto de chaves Bosch encontra-se a 19,41€ na Amazon, face a preços de mercado habituais a rondar os 23,99€ a 24,90€, traduzindo-se num desconto real de c…",
-      "url": "https://www.amazon.es/dp/B0BX9DNN6K"
-    },
     {
       "ts": 1798709581,
       "channel": "Dezcontos.pt",
@@ -25805,6 +25831,32 @@
       "stage": "2.ª auditoria",
       "reason": "Rejeitado por falta de retalhistas independentes para o modelo exato XVAWO e ausência de histórico de preço Amazon verificado na evidência.",
       "url": "https://www.amazon.es/dp/B0FK4YH11B"
+    },
+    {
+      "ts": 1798713660,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292839",
+      "produto": "Produto não identificado",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "",
+      "url": "https://www.amazon.es/dp/B0CFW1CWHW"
+    },
+    {
+      "ts": 1798713681,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292840",
+      "produto": "Moses 40236 | Lanterna projetora de dinossauros com 24 imagens (1 unidade)",
+      "promo": 6.05,
+      "market": 7.84,
+      "disc": 23,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Não existem retalhistas independentes válidos na evidência para o modelo exato Moses 40236, apenas produtos equivalentes de outras marcas (EKids, Science4you).…",
+      "url": "https://www.amazon.es/dp/B08DVBQPP4"
     }
   ],
   "stage1_usage": {
@@ -25879,7 +25931,9 @@
       1798713191.9222002,
       1798713296.0213134,
       1798713311.8324857,
-      1798713407.0083272
+      1798713407.0083272,
+      1798713660.49222,
+      1798713672.2629366
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25989,8 +26043,8 @@
         "super_published": 57
       },
       "2026-12-31": {
-        "seen": 78,
-        "evaluated": 70,
+        "seen": 80,
+        "evaluated": 72,
         "published": 30,
         "super_published": 16
       }
@@ -26740,14 +26794,14 @@
       }
     },
     "2026-12-31": {
-      "e1_candidates": 64,
-      "e2_audited": 64,
+      "e1_candidates": 65,
+      "e2_audited": 65,
       "e2_approved": 39,
-      "e2_rejected": 23,
-      "e2_batches": 42,
-      "e2_batches_vision": 24,
+      "e2_rejected": 24,
+      "e2_batches": 43,
+      "e2_batches_vision": 25,
       "rej_low_disc": 33,
-      "rej_no_sources": 20,
+      "rej_no_sources": 22,
       "rej_low_qual": 2,
       "rej_dup": 57,
       "rej_local": 8,
