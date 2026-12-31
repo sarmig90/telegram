@@ -1829,3 +1829,29 @@
 09:24:24 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 09:24:27 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): HOMCOM Aquecedor Cerâmico de Parede PTC 1000W/2000W com oscilação (1 unidade) — O preço promocional de 39,74€ representa um desconto real de ~27% face à mediana de mercado (54,50€). Embora o desconto seja inferior a 35%, a poupança absoluta é significativa e a marca é sólida, justificando a aprovação como boa oferta. [Bloqueado Python (2.ª auditoria): mediana real 59.25 EUR -> -33%]
 09:24:27 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Vitakraft Liquid Snack Salmão com Ómega 3, Pack de 6 saquetas de 15g (90g) — O preço final de 1,60€ (com subscrição) está abaixo do mínimo histórico de 0,94€? Não, está acima, mas é significativamente abaixo da mediana de mercado (2,29€), representando um desconto real de ~30%. A marca é de alta qualidade e o preço é muito competitivo. [Bloqueado Python (2.ª auditoria): teto média 90d 0.94 EUR (lojas 2.35 EUR) -> +70%]
+
+===== RUN 2026-12-31 09:25:35 WET (#52939332554) =====
+09:25:35 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+09:25:36 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:25:37 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292817 (ASIN=B0GPRW1KV7, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:25:41 | INFO | Pesquisa web [tinysearch] 'Calvin Klein CK25532S Óculos de sol para homem com armação preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [114 hoje, 13870 mês]
+09:25:44 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (59.81 EUR vs mediana 100.29 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:25:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292818 (ASIN=B0FCJXHFZY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:25:47 | INFO | Pesquisa web [tinysearch] 'Michael Kors Large Hobo Shoulder Mala de ombro grande estilo preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [115 hoje, 13871 mês]
+09:25:55 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (207.32 EUR vs mediana 358.38 EUR, -42%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+09:25:55 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:25:55 | INFO | [PortugalGeek] Sem novas publicações.
+09:25:56 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+09:25:56 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FT4QC2BH): descontosAinanas/185818
+09:25:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:25:56 | INFO | [Chollometro] Sem novas publicações.
+09:25:57 | INFO | Pesquisa reviews [tinysearch] 'Calvin Klein CK25532S Óculos de sol para homem review pros cons problemas' -> 10 resultado(s) [116 hoje, 13872 mês]
+09:25:58 | INFO | Pesquisa reviews [tinysearch] 'Michael Kors Large Hobo Shoulder Mala de ombro review pros cons problemas' -> 10 resultado(s) [117 hoje, 13873 mês]
+09:25:58 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:26:43 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+09:26:43 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:27:27 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+09:27:27 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:28:07 | INFO | Amazon EU [B0GPRW1KV7]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 59.81 € [51/900 hoje, 6820 mês]
+09:28:11 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.8-flash (5/16 hoje)): Calvin Klein CK25532S Óculos de sol para homem (1 unidade) (-40% / 40.48 EUR)
+09:28:11 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Michael Kors Large Hobo Shoulder Mala de ombro grande estilo hobo — Não existem fontes independentes com o modelo exato para corroborar o preço de mercado, impossibilitando a validação factual da oferta.
