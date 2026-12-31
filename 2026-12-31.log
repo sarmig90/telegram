@@ -1924,3 +1924,28 @@
 09:35:52 | INFO | [Descontos AINANAS] Sem novas publicações.
 09:35:52 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 09:35:52 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 09:38:07 WET (#52941092252) =====
+09:38:07 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+09:38:08 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:38:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292826 (ASIN=B0DZNS8XM3, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:38:33 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [59/900 hoje, 6828 mês]
+09:38:33 | INFO | Pesquisa web [tinysearch] 'Cudy M3600 BE3600 Sistema Mesh Wi-Fi 7 com 3 portas preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [128 hoje, 13884 mês]
+09:38:38 | INFO | Amazon EU [B0DZNS8XM3]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 98.52 € [62/900 hoje, 6831 mês]
+09:38:38 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Cudy M3600 BE3600 Sistema Mesh Wi-Fi 7, Pack de 2 — O preço promocional de 98,52€ para o pack de 2 unidades fica significativamente abaixo do mercado para esta configuração, representando um desconto real de 48% face ao valor de referência de 187,96€. [Bloqueado Python: teto média 90d 121.88 EUR (lojas 129.29 EUR) -> -19%]
+09:38:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292827 (ASIN=B0HD6K19QS, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:38:39 | INFO | Pesquisa web [tinysearch] 'VersLife C8PRO Aspirador vertical com fio 30 kPa 600 W preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [129 hoje, 13885 mês]
+09:38:46 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (36.74 EUR vs mediana 59.0 EUR, -38%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:38:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:38:46 | INFO | [PortugalGeek] Sem novas publicações.
+09:38:47 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+09:38:47 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B08GY6GRZX): descontosAinanas/185828
+09:38:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:38:47 | INFO | [Chollometro] Sem novas publicações.
+09:38:48 | INFO | Pesquisa reviews [tinysearch] 'VersLife C8PRO Aspirador vertical com fio, 30 kPa, review pros cons problemas' -> 10 resultado(s) [130 hoje, 13886 mês]
+09:38:48 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:39:32 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+09:39:32 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:40:17 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+09:40:17 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:40:28 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): VersLife C8PRO Aspirador vertical com fio, 30 kPa, 600 W, 1 unidade — Não foram encontrados retalhistas independentes ou histórico verificado para o modelo exato C8PRO na evidência de pesquisa, tratando-se de produto de marca genérica sem base comparativa sólida.
