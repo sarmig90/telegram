@@ -4583,3 +4583,25 @@
 19:23:20 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
 19:23:20 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 19:23:21 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Tristar Fogão Elétrico KP-6185 1000W 15 cm — O preço promocional de 8,20€ é inferior ao preço de mercado mais baixo encontrado (9,38€), representando um desconto real de apenas ~12,6%, abaixo do limiar de 35% para ser considerado imperdível sem histórico comprovado.
+
+===== RUN 2026-12-31 19:25:32 WET (#53025024653) =====
+19:25:32 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+19:25:33 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:25:33 | INFO | [Dezcontos.pt] Sem novas publicações.
+19:25:33 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:25:33 | INFO | [PortugalGeek] Sem novas publicações.
+19:25:34 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:25:34 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185944 (ASIN=B0FPM97P13, modelo=gemini-3.5-flash-lite)...
+19:25:58 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+19:25:58 | INFO | Pesquisa web [tinysearch] 'Kit de robótica solar OMWay 12 em 1 com 190 preço Portugal Espanha' -> 5 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [411 hoje, 14167 mês]
+19:25:58 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+19:26:01 | WARNING | Erro na pesquisa ddgs (Kit de robótica solar OMWay 12 em 1 com 190 preço Portugal Espanha): No results found.
+19:26:05 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0FPM97P13 camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [412 hoje, 14168 mês]
+19:26:08 | WARNING | Erro na pesquisa ddgs (B0FPM97P13 camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+19:26:10 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): OMWay Kit de robótica solar 12 em 1 com 190 peças — O desconto anunciado é de 28% face ao preço anterior da Amazon, mas a falta de pelo menos duas fontes independentes de retalho na evidência impede a classificação como imperdível.
+19:26:10 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FJ5YS5ZS): descontosAinanas/185945
+19:26:10 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0H4MCXYNM): descontosAinanas/185946
+19:26:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:26:11 | INFO | [Chollometro] A avaliar chollometro/91349 (ASIN=B07PZSJDBK, modelo=gemini-3.5-flash-lite)...
+19:26:17 | INFO | Pesquisa web [tinysearch] 'Vaso cervecero Stanley Adventure 0 47L preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [413 hoje, 14169 mês]
+19:26:24 | INFO | [Chollometro] Rejeitado (gemini-3.5-flash-lite | alta): Stanley Adventure Beer Pint 0,47L — O preço promocional de 16,80 € representa um desconto de 33% face ao preço de mercado de 24,95 €, ficando muito próximo do valor praticado noutros retalhistas e não atingindo o limiar de 35% para ser considerado imperdível. [Bloqueado Python: mediana real 21.02 EUR -> -20%]
