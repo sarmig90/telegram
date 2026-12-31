@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185197",
     "chollometro/91207",
     "bilbiamtengarsada/291839",
     "bilbiamtengarsada/291840",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185951",
     "descontosAinanas/185952",
     "descontosAinanas/185953",
-    "descontosAinanas/185954"
+    "descontosAinanas/185954",
+    "descontosAinanas/185955"
   ],
   "alerted_items": {
     "asin:B074JFWBVZ": {
@@ -3617,6 +3617,10 @@
     "asin:B0DTQC86WC": {
       "ts": 1798751494,
       "price": 21.34
+    },
+    "asin:B077TQQZYG": {
+      "ts": 1798751750,
+      "price": 5.61
     }
   },
   "evaluated_fingerprints": [
@@ -9262,6 +9266,25 @@
       "ts": 1798751494.1651185,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185953"
+    },
+    {
+      "tokens": [
+        "puzzle",
+        "moldura",
+        "ravensburger",
+        "um",
+        "dia",
+        "porto",
+        "24",
+        "pecas",
+        "jogo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 5.61,
+      "ts": 1798751750.0785275,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185955"
     }
   ],
   "pending_verify": {},
@@ -11636,7 +11659,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 427
+      "2026-12-31": 428
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11721,27 +11744,6 @@
     }
   },
   "channel_price_history": {
-    "url:chollometro.com/ofertas/harry-potter-guantes-mitones-removibles-mitones-de-pantalla-tactil-licencia-oficial-casa-hufflepuff-amarillo-y-negro-2132910": [
-      {
-        "ts": 1798399569,
-        "p": 12.32,
-        "ch": "Chollometro"
-      }
-    ],
-    "asin:B0HBQ28VLZ": [
-      {
-        "ts": 1798400153,
-        "p": 22.2,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0DPXVJGNW": [
-      {
-        "ts": 1798400466,
-        "p": 105.02,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0GKGRD2RQ": [
       {
         "ts": 1798400763,
@@ -22776,24 +22778,18 @@
         "p": 21.34,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B077TQQZYG": [
+      {
+        "ts": 1798751750,
+        "p": 5.61,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798742752,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185933",
-      "produto": "Meatmeet Termómetro de cozinha digital S1, 1 unidade",
-      "promo": 18.29,
-      "market": 20.66,
-      "disc": 11,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 18,29€ fica acima do registo mais baixo encontrado de 16,05€ e apresenta um desconto real insuficiente face ao valor habitual de mercado.",
-      "url": "https://www.amazon.es/dp/B0FWK3SGDQ"
-    },
     {
       "ts": 1798743694,
       "channel": "PortugalGeek",
@@ -22975,6 +22971,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real face à mediana de retalhistas PT (29,99€) é de apenas 28,8%, abaixo do limiar de 35%. Sem histórico de preço Amazon nem mínimo anterior comprov…",
       "url": "https://www.amazon.es/dp/B0DTQC86WC"
+    },
+    {
+      "ts": 1798751750,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185955",
+      "produto": "Ravensburger Puzzle de moldura Um Dia no Porto 24 peças",
+      "promo": 5.61,
+      "market": 8.27,
+      "disc": 32,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o desconto anunciado ser de 32% face ao preço anterior de 8,27€, não existem preços suficientes de retalhistas independentes na evidência para confir…",
+      "url": "https://www.amazon.es/dp/B077TQQZYG"
     }
   ],
   "stage1_usage": {
@@ -23197,7 +23206,8 @@
       1798750933.801573,
       1798751460.4749906,
       1798751484.3210063,
-      1798751494.1650822
+      1798751494.1650822,
+      1798751750.0784903
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23404,8 +23414,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 177,
-        "evaluated": 87,
+        "seen": 178,
+        "evaluated": 88,
         "published": 30,
         "super_published": 11
       }
@@ -24071,7 +24081,7 @@
       "e2_batches": 107,
       "e2_batches_vision": 46,
       "rej_low_disc": 74,
-      "rej_no_sources": 68,
+      "rej_no_sources": 69,
       "rej_low_qual": 8,
       "rej_dup": 106,
       "rej_local": 25,
