@@ -2479,3 +2479,28 @@
 11:26:57 | WARNING | Timeout/erro em gemini-4-hydrogen (The read operation timed out) — failover imediato.
 11:26:57 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
 11:27:07 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-3.8-flash (11/16 hoje)): Hasbro Star Wars The Mandalorian and Grogu - Peluche Animatrónico Interativo 25cm (G3088) (-40% / 20.05 EUR)
+
+===== RUN 2026-12-31 11:30:59 WET (#52956743930) =====
+11:30:59 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+11:31:00 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:31:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292852 (ASIN=B0HBXZWFMV, modelo=gemini-3.5-flash-lite)...
+11:31:05 | INFO | Pesquisa web [tinysearch] 'NIVEA Face Creme de limpeza facial iluminador com vitamina C preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [203 hoje, 13959 mês]
+11:31:10 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (8.27 EUR vs mediana 11.38 EUR, -27%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:31:10 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:31:10 | INFO | [PortugalGeek] Sem novas publicações.
+11:31:11 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:31:11 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FWKTXCD5): descontosAinanas/185866
+11:31:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:31:11 | INFO | [Chollometro] Sem novas publicações.
+11:31:12 | INFO | Pesquisa reviews [tinysearch] 'Nivea Face+ Gel-creme facial iluminador com vitamina C review pros cons problemas' -> 10 resultado(s) [204 hoje, 13960 mês]
+11:31:12 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:31:12 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:31:12 | WARNING | Quota diária (RPD) esgotada em gemini-4-hydrogen — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+11:31:12 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:31:56 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+11:31:56 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:32:41 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+11:32:41 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+11:32:41 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+11:32:41 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+11:32:42 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): NIVEA Face+ Gel-creme facial iluminador com vitamina C 100 ml (Pack de 2 unidades) — Preço habitual 2×5,99 €=11,98 €, promo 8,27 € → poupança 3,71 € (31 %). Apesar do desconto ser significativo, não atinge 35 % nem há histórico comprovado, por isso não é considerado imperdível.
