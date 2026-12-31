@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185066",
-    "descontosAinanas/185067",
     "descontosAinanas/185068",
     "chollometro/91181",
     "descontosAinanas/185069",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185798",
     "descontosAinanas/185800",
     "descontosAinanas/185801",
-    "chollometro/91322"
+    "chollometro/91322",
+    "descontosAinanas/185802",
+    "descontosAinanas/185803"
   ],
   "alerted_items": {
     "url:chollometro.com/ofertas/maletin-del-artista-pokemon-de-crayola-con-115-piezas-2136075": {
@@ -2599,6 +2599,10 @@
     "asin:B0FPXH19C6": {
       "ts": 1798699858,
       "price": 36.95
+    },
+    "asin:B0G16Q26WY": {
+      "ts": 1798702552,
+      "price": 35.48
     }
   },
   "evaluated_items": {
@@ -4140,6 +4144,10 @@
     "asin:B08ZCYRZLR": {
       "ts": 1798700753,
       "price": 12.99
+    },
+    "asin:B0G16Q26WY": {
+      "ts": 1798702547,
+      "price": 35.48
     }
   },
   "evaluated_fingerprints": [
@@ -11411,6 +11419,26 @@
       "ts": 1798700753.9005592,
       "channel": "Chollometro",
       "post_id": "chollometro/91321"
+    },
+    {
+      "tokens": [
+        "secador",
+        "cabelo",
+        "braun",
+        "iontec",
+        "2200w",
+        "temperaturas",
+        "velocidades",
+        "ar"
+      ],
+      "codes": [
+        "2200w"
+      ],
+      "strong_codes": [],
+      "price": 35.48,
+      "ts": 1798702547.0156553,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185802"
     }
   ],
   "pending_verify": {},
@@ -11452,7 +11480,8 @@
       1798679461.1629658,
       1798682482.970109,
       1798683064.0571227,
-      1798699854.1894505
+      1798699854.1894505,
+      1798702550.167733
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [],
@@ -14392,6 +14421,25 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185784",
       "produto": "LEGO Technic Fast and Furious Mitsubishi Eclipse (42229), 827 peças"
+    },
+    {
+      "tokens": [
+        "braun",
+        "hd226",
+        "secador",
+        "cabelo"
+      ],
+      "codes": [
+        "hd226"
+      ],
+      "strong_codes": [
+        "hd226"
+      ],
+      "price": 35.48,
+      "ts": 1798702552.9800153,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185802",
+      "produto": "Braun HD226 Secador de cabelo, 1 unidade"
     }
   ],
   "tg_update_offset": 162590796,
@@ -14447,7 +14495,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 41
+      "2026-12-31": 43
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25551,6 +25599,13 @@
         "p": 12.99,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B0G16Q26WY": [
+      {
+        "ts": 1798702547,
+        "p": 35.48,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -26128,7 +26183,8 @@
       1798683062.5497472,
       1798699578.188638,
       1798699851.7069876,
-      1798700753.9005187
+      1798700753.9005187,
+      1798702547.0156174
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26334,8 +26390,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 25,
-        "evaluated": 5,
+        "seen": 27,
+        "evaluated": 6,
         "published": 3,
         "super_published": 1
       }
@@ -26988,21 +27044,22 @@
       }
     },
     "2026-12-31": {
-      "e1_candidates": 16,
-      "e2_audited": 16,
+      "e1_candidates": 17,
+      "e2_audited": 17,
       "e2_approved": 8,
       "e2_rejected": 8,
-      "e2_batches": 12,
+      "e2_batches": 13,
       "rej_low_disc": 9,
       "rej_no_sources": 6,
-      "rej_dup": 21,
+      "rej_dup": 22,
       "rej_local": 2,
       "amz_eu_checked": 1,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
-          "429": 11
+          "429": 12
         }
-      }
+      },
+      "ss_private_sent": 1
     }
   }
 }
