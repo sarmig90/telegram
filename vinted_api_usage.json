@@ -1103,38 +1103,38 @@
       "apify_cu_start": 0.0,
       "scripts": {
         "vinted_deals": {
-          "runs": 14,
-          "direct_ok": 126,
+          "runs": 15,
+          "direct_ok": 135,
           "direct_fail": 0,
-          "direct_items": 6048,
+          "direct_items": 6480,
           "proxy_ok": 0,
           "proxy_fail": 0,
           "proxy_items": 0,
           "apify_calls": 0,
           "apify_items": 0,
-          "ai_calls": 141,
-          "ai_429": 1
+          "ai_calls": 160,
+          "ai_429": 2
         }
       },
       "providers": {
         "gemini": {
-          "calls": 141,
-          "ok": 124,
+          "calls": 158,
+          "ok": 133,
           "err_429": 1,
-          "err_other": 16,
-          "tokens": 1313349,
+          "err_other": 24,
+          "tokens": 1393975,
           "models": {
             "gemini-3.1-flash-lite": {
-              "calls": 119,
+              "calls": 123,
               "ok": 110,
               "err_429": 0,
               "tokens": 1151568
             },
             "gemini-3.5-flash-lite": {
-              "calls": 10,
-              "ok": 9,
+              "calls": 19,
+              "ok": 16,
               "err_429": 0,
-              "tokens": 99830
+              "tokens": 162367
             },
             "gemini-3.8-flash": {
               "calls": 5,
@@ -1155,10 +1155,40 @@
               "tokens": 24879
             },
             "gemini-3.1-flash-lite-preview": {
+              "calls": 5,
+              "ok": 2,
+              "err_429": 0,
+              "tokens": 18089
+            }
+          }
+        },
+        "requesty": {
+          "calls": 1,
+          "ok": 0,
+          "err_429": 1,
+          "err_other": 0,
+          "tokens": 0,
+          "models": {
+            "google/gemma-4-31b-it": {
               "calls": 1,
               "ok": 0,
-              "err_429": 0,
+              "err_429": 1,
               "tokens": 0
+            }
+          }
+        },
+        "openrouter": {
+          "calls": 1,
+          "ok": 1,
+          "err_429": 0,
+          "err_other": 0,
+          "tokens": 9136,
+          "models": {
+            "openrouter/free": {
+              "calls": 1,
+              "ok": 1,
+              "err_429": 0,
+              "tokens": 9136
             }
           }
         }
