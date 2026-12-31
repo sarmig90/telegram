@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291727",
-    "bilbiamtengarsada/291728",
-    "bilbiamtengarsada/291729",
     "bilbiamtengarsada/291730",
     "bilbiamtengarsada/291731",
     "bilbiamtengarsada/291732",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/185873",
     "descontosAinanas/185874",
     "bilbiamtengarsada/292860",
-    "chollometro/91332"
+    "chollometro/91332",
+    "bilbiamtengarsada/292861",
+    "descontosAinanas/185875",
+    "descontosAinanas/185876"
   ],
   "alerted_items": {
     "asin:B0FR9B3Q5R": {
@@ -4083,6 +4083,14 @@
     "asin:B0FDWQ9TYC": {
       "ts": 1798718742,
       "price": 15.17
+    },
+    "asin:B0H9SSY74L": {
+      "ts": 1798719047,
+      "price": 23.28
+    },
+    "asin:B0FM46BRB2": {
+      "ts": 1798719067,
+      "price": 33.02
     }
   },
   "evaluated_fingerprints": [
@@ -11095,6 +11103,48 @@
       "ts": 1798718742.4633996,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292860"
+    },
+    {
+      "tokens": [
+        "cecotec",
+        "nature",
+        "duo",
+        "conjunto",
+        "tabuas",
+        "corte",
+        "madeira",
+        "45",
+        "30"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 23.28,
+      "ts": 1798719047.5993166,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292861"
+    },
+    {
+      "tokens": [
+        "auriculares",
+        "ugreen",
+        "clipbuds",
+        "pro",
+        "cancelamento",
+        "ruido",
+        "adaptativo",
+        "audio",
+        "hi-res",
+        "bluetooth",
+        "6.0"
+      ],
+      "codes": [
+        "6.0"
+      ],
+      "strong_codes": [],
+      "price": 33.02,
+      "ts": 1798719067.9045742,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185876"
     }
   ],
   "pending_verify": {},
@@ -11158,7 +11208,8 @@
       1798709577.585169,
       1798709583.621003,
       1798716761.4881546,
-      1798718789.5754514
+      1798718789.5754514,
+      1798719115.1668093
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -11196,6 +11247,11 @@
     },
     "gemini-4-hydrogen": {
       "ts": 1798716672,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.8-flash": {
+      "ts": 1798719070,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -14143,7 +14199,7 @@
       "2026-12-28": 45,
       "2026-12-29": 45,
       "2026-12-30": 45,
-      "2026-12-31": 28
+      "2026-12-31": 30
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -14167,7 +14223,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 220
+      "2026-12-31": 224
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14213,7 +14269,7 @@
       "2026-12-28": 87,
       "2026-12-29": 80,
       "2026-12-30": 73,
-      "2026-12-31": 13
+      "2026-12-31": 15
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -14234,7 +14290,7 @@
       "2026-12-28": 490,
       "2026-12-29": 471,
       "2026-12-30": 346,
-      "2026-12-31": 106
+      "2026-12-31": 109
     },
     "vinted": {
       "2026-12-13": 6,
@@ -14252,13 +14308,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0H71WQRK8": [
-      {
-        "ts": 1798370799,
-        "p": 21.3,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0FBW9Q8HZ": [
       {
         "ts": 1798122672,
@@ -25283,37 +25332,25 @@
         "p": 15.17,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0H9SSY74L": [
+      {
+        "ts": 1798719047,
+        "p": 23.28,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0FM46BRB2": [
+      {
+        "ts": 1798719067,
+        "p": 33.02,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798714551,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185857",
-      "produto": "Razer Reclusa X Mini 65% Teclado mecânico",
-      "promo": 50.61,
-      "market": 71.15,
-      "disc": 29,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O teclado apresenta um desconto real de 31% face à mediana de mercado (72,95€), ficando abaixo dos preços habituais registados em Portugal. [Bloqueado Python:…",
-      "url": "https://www.amazon.es/dp/B0HCYBHRZ5"
-    },
-    {
-      "ts": 1798714912,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185859",
-      "produto": "LEGO Speed Champions McLaren W1 (77257, 287 peças)",
-      "promo": 20.32,
-      "market": 24.89,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 20,32€ na Amazon.es é competitivo face à mediana de mercado (cerca de 24,89€), mas o desconto real ronda os 18%, ficando abaixo do limia…",
-      "url": "https://www.amazon.es/dp/B0FPXDQM2S"
-    },
     {
       "ts": 1798715146,
       "channel": "Dezcontos.pt",
@@ -25482,6 +25519,32 @@
       "stage": "2.ª auditoria",
       "reason": "Nenhuma fonte independente encontrou o mesmo modelo LeLePet; apenas preços de outros produtos foram encontrados, logo não se pode confirmar o desconto real nem…",
       "url": "https://www.amazon.es/dp/B0FDWQ9TYC"
+    },
+    {
+      "ts": 1798719067,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185876",
+      "produto": "UGREEN ClipBuds Pro Auriculares Inalambricos",
+      "promo": 33.02,
+      "market": 49.99,
+      "disc": 34,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 33,02€ representa um desconto de 34% face ao valor habitual de mercado de 49,99€, aproximando-se do mínimo histórico verificado. [Bloque…",
+      "url": "https://www.amazon.es/dp/B0FM46BRB2"
+    },
+    {
+      "ts": 1798719116,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292861",
+      "produto": "Cecotec Nature Duo, conjunto de 2 tábuas de corte de madeira de acácia, 45x30 cm e 30x20…",
+      "promo": 23.28,
+      "market": 22.17,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 23,28 € está 29 % abaixo do preço habitual encontrado em cecotec.es (32,90 €); não atinge o limiar de 35 % nem tem histórico de preço mí…",
+      "url": "https://www.amazon.es/dp/B0H9SSY74L"
     }
   ],
   "stage1_usage": {
@@ -25586,7 +25649,9 @@
       1798718161.6947558,
       1798718485.946664,
       1798718498.1944225,
-      1798718742.4633574
+      1798718742.4633574,
+      1798719047.5992706,
+      1798719067.904531
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25696,8 +25761,8 @@
         "super_published": 57
       },
       "2026-12-31": {
-        "seen": 100,
-        "evaluated": 90,
+        "seen": 101,
+        "evaluated": 91,
         "published": 38,
         "super_published": 20
       }
@@ -25793,8 +25858,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 97,
-        "evaluated": 34,
+        "seen": 99,
+        "evaluated": 35,
         "published": 14,
         "super_published": 3
       }
@@ -26447,23 +26512,23 @@
       }
     },
     "2026-12-31": {
-      "e1_candidates": 82,
-      "e2_audited": 82,
+      "e1_candidates": 83,
+      "e2_audited": 83,
       "e2_approved": 52,
-      "e2_rejected": 28,
-      "e2_batches": 56,
+      "e2_rejected": 29,
+      "e2_batches": 57,
       "e2_batches_vision": 36,
       "rej_low_disc": 40,
-      "rej_no_sources": 29,
+      "rej_no_sources": 31,
       "rej_low_qual": 3,
-      "rej_dup": 72,
+      "rej_dup": 73,
       "rej_local": 11,
       "amz_eu_checked": 17,
       "amz_eu_cheaper": 1,
       "ss_private_sent": 2,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
-          "429": 17
+          "429": 18
         },
         "gemini-helium": {
           "429": 1,
@@ -26476,10 +26541,11 @@
           "to": 2
         },
         "gemini-3.8-flash": {
-          "5xx": 10
+          "5xx": 10,
+          "429": 1
         },
         "gemini-3.6-flash": {
-          "5xx": 5
+          "5xx": 6
         },
         "groq:openai/gpt-oss-120b": {
           "429": 1
