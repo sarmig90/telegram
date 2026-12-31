@@ -2985,3 +2985,32 @@
 13:20:56 | INFO | [Descontos AINANAS] Sem novas publicações.
 13:20:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 13:20:56 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 13:25:36 WET (#52972716105) =====
+13:25:36 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+13:25:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:25:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292880 (ASIN=B0FPXFT73X, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:25:41 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.pequenosegraudos.com/produtos/lego-editions-43023-capacete-mclaren-mastercard-lando-norris -> https://www.pequenosegraudos.com?route=product/product&product_id=20466
+13:25:41 | INFO | Pesquisa web [tinysearch] 'LEGO Editions McLaren Mastercard F1 Team 43023 Capacete de Lando preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [256 hoje, 14012 mês]
+13:25:45 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (53.99 EUR vs mediana 89.99 EUR, -40%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:25:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292881 (ASIN=B0D2NHJBN4, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:25:48 | INFO | Pesquisa web [tinysearch] 'Namouk Guirlanda luminosa de Halloween com 20 LED temporizador e preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [257 hoje, 14013 mês]
+13:25:48 | INFO | Pesquisa web [exa] 'Namouk Guirlanda luminosa de Halloween com 20 LED temporizador e preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 1/2 lojas indep. relevantes) [36/45 hoje, 1025 mês]
+13:25:52 | WARNING | Erro na pesquisa ddgs (Namouk Guirlanda luminosa de Halloween com 20 LED temporizador e preço Portugal Espanha): No results found.
+13:25:53 | INFO | Pesquisa Google Shopping [serpapi] 'Namouk Guirlanda luminosa de Halloween com 20 LED temporizador e' -> 1 loja(s) (1 independentes, 7/7 hoje, 167 mês)
+13:26:00 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.78 EUR vs mediana 10.16 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:26:00 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:26:00 | INFO | [PortugalGeek] Sem novas publicações.
+13:26:01 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:26:01 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:26:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:26:01 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91336
+13:26:02 | INFO | Pesquisa reviews [tinysearch] 'LEGO Editions McLaren Mastercard F1 Team Capacete de review pros cons problemas' -> 10 resultado(s) [258 hoje, 14014 mês]
+13:26:03 | INFO | Pesquisa reviews [tinysearch] 'Namouk Guirlanda luminosa de Halloween com 20 LED, review pros cons problemas' -> 10 resultado(s) [259 hoje, 14015 mês]
+13:26:03 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:26:03 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:26:03 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:26:03 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+13:26:41 | INFO | Amazon EU [B0FPXFT73X]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 53.99 € [131/900 hoje, 6900 mês]
+13:26:43 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (9/16 hoje)): LEGO Editions McLaren Mastercard F1 Team Capacete de Lando Norris 43023 (-40% / 36.0 EUR)
+13:26:43 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Namouk Guirlanda luminosa de Halloween com 20 LED, temporizador e pilhas — Produto genérico sem comparadores independentes diretos válidos para a mesma marca/modelo e com alternativas semelhantes em mercado físico por valores inferiores. [Bloqueado Python: relação qualidade/preço baixa — Guirlanda luminosa genérica de Halloween sem historial de marca nem diferencial de mercado.]
