@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291863",
     "bilbiamtengarsada/291864",
     "descontosAinanas/185202",
     "descontosAinanas/185203",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185982",
     "descontosAinanas/185983",
     "chollometro/91351",
-    "descontosAinanas/185984"
+    "descontosAinanas/185984",
+    "descontosAinanas/185985"
   ],
   "alerted_items": {
     "asin:B0G215JQVK": {
@@ -3561,6 +3561,10 @@
     "asin:B0GZQWJNZ1": {
       "ts": 1798756802,
       "price": 10.06
+    },
+    "asin:B0GHP6PMXN": {
+      "ts": 1798758665,
+      "price": 54.99
     }
   },
   "evaluated_fingerprints": [
@@ -8952,6 +8956,21 @@
       "ts": 1798756802.1218076,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185983"
+    },
+    {
+      "tokens": [
+        "camisa",
+        "desigual",
+        "mulher",
+        "colecao",
+        "outono-inverno"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 54.99,
+      "ts": 1798758665.8349912,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185985"
     }
   ],
   "pending_verify": {},
@@ -11295,7 +11314,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 463
+      "2026-12-31": 464
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11341,7 +11360,7 @@
       "2026-12-28": 87,
       "2026-12-29": 80,
       "2026-12-30": 73,
-      "2026-12-31": 45
+      "2026-12-31": 47
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -11362,7 +11381,7 @@
       "2026-12-28": 490,
       "2026-12-29": 471,
       "2026-12-30": 346,
-      "2026-12-31": 237
+      "2026-12-31": 239
     },
     "vinted": {
       "2026-12-13": 6,
@@ -22414,24 +22433,18 @@
         "p": 10.06,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0GHP6PMXN": [
+      {
+        "ts": 1798758665,
+        "p": 54.99,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798751750,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185955",
-      "produto": "Ravensburger Puzzle de moldura Um Dia no Porto 24 peças",
-      "promo": 5.61,
-      "market": 8.27,
-      "disc": 32,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o desconto anunciado ser de 32% face ao preço anterior de 8,27€, não existem preços suficientes de retalhistas independentes na evidência para confir…",
-      "url": "https://www.amazon.es/dp/B077TQQZYG"
-    },
     {
       "ts": 1798751990,
       "channel": "Descontos AINANAS",
@@ -22613,6 +22626,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real face à mediana de mercado (8.18€) é de 29%, não atingindo os 35% exigidos. Existe inclusive retalhista a vender a 5.50€.",
       "url": "https://www.amazon.es/dp/B0F7RWG7SH"
+    },
+    {
+      "ts": 1798758665,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185985",
+      "produto": "Desigual Camisa de mulher, coleção Outono-Inverno",
+      "promo": 54.99,
+      "market": 69.95,
+      "disc": 21,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apenas foi encontrada uma fonte independente válida (Desigual.com a 69,95€), pelo que a confiança é baixa e o desconto real face ao mercado é de cerca de 21%,…",
+      "url": "https://www.amazon.es/dp/B0GHP6PMXN"
     }
   ],
   "stage1_usage": {
@@ -22858,7 +22884,8 @@
       1798755349.659997,
       1798755655.5009904,
       1798755948.792828,
-      1798756802.1217663
+      1798756802.1217663,
+      1798758665.8349473
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23065,8 +23092,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 207,
-        "evaluated": 110,
+        "seen": 208,
+        "evaluated": 111,
         "published": 35,
         "super_published": 13
       }
@@ -23732,7 +23759,7 @@
       "e2_batches": 116,
       "e2_batches_vision": 55,
       "rej_low_disc": 82,
-      "rej_no_sources": 75,
+      "rej_no_sources": 76,
       "rej_low_qual": 8,
       "rej_dup": 113,
       "rej_local": 26,
