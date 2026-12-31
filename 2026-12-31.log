@@ -144,3 +144,30 @@
 00:26:37 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
 00:26:37 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 00:26:39 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Logitech H151 Auscultadores com microfone, 1 unidade — Preço habitual 19,95 €, promo 13,67 €, poupança 6,28 € (31 %). Sem histórico de preço, desconto <35 %.
+
+===== RUN 2026-12-31 00:31:00 WET (#52870963791) =====
+00:31:00 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+00:31:02 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:31:02 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292772 (ASIN=B0CG9TFYQV, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:31:06 | INFO | Pesquisa web [tinysearch] 'StarTech Cadeado de segurança para portátil com cabo de 2 preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [17 hoje, 13773 mês]
+00:31:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (19.9 EUR vs mediana 46.9 EUR, -58%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:31:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292773 (ASIN=B0HBBTD12J, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:31:17 | INFO | Pesquisa web [tinysearch] 'Nilox Hub USB-C 6 em 1 Estação de ancoragem compacta preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [18 hoje, 13774 mês]
+00:31:24 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (13.73 EUR vs mediana 24.58 EUR, -44%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:31:25 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:31:25 | INFO | [PortugalGeek] Sem novas publicações.
+00:31:25 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:31:25 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:31:26 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:31:26 | INFO | [Chollometro] Sem novas publicações.
+00:31:27 | INFO | Pesquisa reviews [tinysearch] 'StarTech Cadeado de segurança para portátil com cabo review pros cons problemas' -> 10 resultado(s) [19 hoje, 13775 mês]
+00:31:28 | INFO | Pesquisa reviews [tinysearch] 'Nilox Hub USB-C 6 em 1 (NXDSUSBC06 review pros cons problemas' -> 10 resultado(s) [20 hoje, 13776 mês]
+00:31:28 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:31:28 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:31:28 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:31:28 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:31:28 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+00:31:29 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+00:31:29 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+00:31:31 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): StarTech Cadeado de segurança para portátil com cabo de 2m — Preço habitual médio 27,95 €; promoção 19,90 € gera poupança de 8,05 € (≈29 %). Desconto <35 % e sem histórico de preço mínimo, logo não é imperdível.
+00:31:36 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (5/95 hoje)): Nilox Hub USB-C 6 em 1 (NXDSUSBC06) (-44% / 10.85 EUR)
