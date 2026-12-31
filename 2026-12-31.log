@@ -3268,3 +3268,33 @@
 14:15:47 | INFO | [Descontos AINANAS] Sem novas publicações.
 14:15:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:15:47 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 14:20:45 WET (#52980663624) =====
+14:20:45 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+14:20:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:20:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292899 (ASIN=B07D5S3XJ5, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:21:10 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+14:21:10 | INFO | Pesquisa web [tinysearch] 'Airfix A04202V Modelo do navio HMS Ark Royal à escala preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [291 hoje, 14047 mês]
+14:21:10 | INFO | Pesquisa web [exa] 'Airfix A04202V Modelo do navio HMS Ark Royal à escala preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [45/45 hoje, 1034 mês]
+14:21:12 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (8.46 EUR vs mediana 18.41 EUR, -54%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:21:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292900 (ASIN=B0DBZ6WVZ2, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:21:17 | INFO | Pesquisa web [tinysearch] 'Dawnrole Top desportivo de alças para mulher ginásio ioga e preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [292 hoje, 14048 mês]
+14:21:24 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (10.74 EUR vs mediana 19.62 EUR, -45%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:21:25 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:21:25 | INFO | [PortugalGeek] Sem novas publicações.
+14:21:25 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:21:25 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FC7NDLPX): descontosAinanas/185888
+14:21:26 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:21:26 | INFO | [Chollometro] Sem novas publicações.
+14:21:30 | INFO | Pesquisa reviews [tinysearch] 'Airfix, Modelo do navio HMS Ark Royal à review pros cons problemas' -> 10 resultado(s) [293 hoje, 14049 mês]
+14:21:32 | INFO | Pesquisa reviews [tinysearch] 'Dawnrole Top desportivo de alças para mulher review pros cons problemas' -> 10 resultado(s) [294 hoje, 14050 mês]
+14:21:32 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:21:32 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:21:32 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:21:32 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:21:32 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+14:21:32 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+14:21:32 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+14:21:35 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://www.super-hobby.pt/products/HMS-Ark-Royal-28189679.html -> https://www.super-hobby.pt/products/HMS-Ark-Royal-28189679.html
+14:21:36 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (33/95 hoje)): Airfix, Modelo do navio HMS Ark Royal à escala 1:600 (A04202V), 1 unidade (-54% / 9.95 EUR)
+14:21:37 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (33/95 hoje)): Dawnrole Top desportivo de alças para mulher, 1 unidade (-54% / 12.55 EUR)
