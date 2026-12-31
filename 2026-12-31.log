@@ -3736,3 +3736,26 @@
 16:20:46 | INFO | [Descontos AINANAS] Sem novas publicações.
 16:20:46 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 16:20:46 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 16:25:42 WET (#52999207921) =====
+16:25:42 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+16:25:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:25:43 | INFO | [Dezcontos.pt] Sem novas publicações.
+16:25:44 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:25:44 | INFO | [PortugalGeek] Sem novas publicações.
+16:25:44 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+16:25:44 | INFO | [Descontos AINANAS] Sem novas publicações.
+16:25:44 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:25:45 | INFO | [Chollometro] A avaliar chollometro/91342 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+16:25:49 | INFO | Pesquisa web [tinysearch] 'Google Pixel 11 Pro XL 512GB preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [328 hoje, 14084 mês]
+16:25:52 | INFO | [Chollometro] Candidato aprovado no crivo Python (999.9 EUR vs mediana 1294.9 EUR, -23%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:25:53 | INFO | Pesquisa reviews [tinysearch] 'Google Pixel 11 Pro XL 512GB review pros cons problemas' -> 10 resultado(s) [329 hoje, 14085 mês]
+16:25:53 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+16:25:53 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+16:25:53 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:25:53 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:25:53 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+16:25:54 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+16:25:54 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+16:25:54 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+16:25:56 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (alta): Google Pixel 11 Pro XL 512GB (1 unidade) — O preço de 999.90€ está abaixo do preço mais baixo encontrado em retalhistas independentes (1000.74€ na idealo.es) e representa um desconto real de ~25% face à mediana de mercado (1329.90€). A oferta é válida e o produto é de alta qualidade, justificando a aprovação apesar do desconto percentual ser inferior a 35%. [Bloqueado Python (2.ª auditoria): mediana real 1194.90 EUR -> -16%]
