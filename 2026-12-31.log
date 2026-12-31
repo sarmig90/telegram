@@ -2641,3 +2641,38 @@
 12:06:29 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
 12:06:29 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 12:06:30 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): LeLePet, Casaco de inverno reversível e quente para cão, verde (1 unidade) — Nenhuma fonte independente encontrou o mesmo modelo LeLePet; apenas preços de outros produtos foram encontrados, logo não se pode confirmar o desconto real nem a relação qualidade/preço.
+
+===== RUN 2026-12-31 12:10:17 WET (#52962074576) =====
+12:10:17 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+12:10:18 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:10:19 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292861 (ASIN=B0H9SSY74L, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:10:42 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+12:10:42 | INFO | Pesquisa web [tinysearch] 'Cecotec Nature Duo Conjunto de 2 tábuas de corte em preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [221 hoje, 13977 mês]
+12:10:43 | INFO | Pesquisa web [tinysearch] 'Cecotec Nature Duo Conjunto de 2 tábuas de preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [222 hoje, 13978 mês]
+12:10:44 | INFO | Pesquisa web [exa] 'Cecotec Nature Duo Conjunto de 2 tábuas de corte em preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [29/45 hoje, 1018 mês]
+12:10:47 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (23.28 EUR vs mediana 32.9 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:10:48 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:10:48 | INFO | [PortugalGeek] Sem novas publicações.
+12:10:48 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:10:48 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0F3HZ9ZVG): descontosAinanas/185875
+12:10:49 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185876 (ASIN=B0FM46BRB2, modelo=gemini-3.5-flash-lite)...
+12:10:52 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [107/900 hoje, 6876 mês]
+12:10:52 | INFO | Pesquisa web [tinysearch] 'Auriculares UGREEN ClipBuds Pro com cancelamento de ruído adaptativo áudio preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [223 hoje, 13979 mês]
+12:10:52 | INFO | Pesquisa web [exa] 'Auriculares UGREEN ClipBuds Pro com cancelamento de ruído adaptativo áudio preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [30/45 hoje, 1019 mês]
+12:10:55 | INFO | Pesquisa web [ddgs] 'Auriculares UGREEN ClipBuds Pro com cancelamento de ruído adaptativo áudio preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [14 hoje, 2033 mês]
+12:11:00 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [109/900 hoje, 6878 mês]
+12:11:00 | INFO | Pesquisa web [ddgs] 'Auriculares UGREEN ClipBuds Pro com preço' -> 4 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [15 hoje, 2034 mês]
+12:11:07 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): UGREEN ClipBuds Pro Auriculares Inalambricos — O preço promocional de 33,02€ representa um desconto de 34% face ao valor habitual de mercado de 49,99€, aproximando-se do mínimo histórico verificado. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+12:11:08 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:11:08 | INFO | [Chollometro] Sem novas publicações.
+12:11:10 | INFO | Pesquisa reviews [tinysearch] 'Cecotec Nature Duo | Conjunto de 2 tábuas review pros cons problemas' -> 4 resultado(s) [224 hoje, 13980 mês]
+12:11:10 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:11:10 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:11:10 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:11:10 | WARNING | Quota diária (RPD) esgotada em gemini-3.8-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+12:11:10 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:11:54 | WARNING | Modelo gemini-3.6-flash indisponível (504) — failover imediato (sem descontar quota local).
+12:11:54 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+12:11:55 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+12:11:55 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+12:11:56 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Cecotec Nature Duo, conjunto de 2 tábuas de corte de madeira de acácia, 45x30 cm e 30x20 cm — O preço promocional de 23,28 € está 29 % abaixo do preço habitual encontrado em cecotec.es (32,90 €); não atinge o limiar de 35 % nem tem histórico de preço mínimo comprovado, pelo que não pode ser considerado imperdível.
