@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185049",
     "descontosAinanas/185050",
     "bilbiamtengarsada/291660",
     "bilbiamtengarsada/291661",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/292779",
     "descontosAinanas/185776",
     "descontosAinanas/185777",
-    "descontosAinanas/185778"
+    "descontosAinanas/185778",
+    "descontosAinanas/185779"
   ],
   "alerted_items": {
     "asin:B00XAFFABQ": {
@@ -2611,6 +2611,10 @@
     "asin:B08MXSBRSB": {
       "ts": 1798677385,
       "price": 24.7
+    },
+    "asin:B0D8VWNLMN": {
+      "ts": 1798682487,
+      "price": 19.15
     }
   },
   "evaluated_items": {
@@ -4196,6 +4200,10 @@
     "asin:B0191THL52": {
       "ts": 1798679459,
       "price": 5.91
+    },
+    "asin:B0D8VWNLMN": {
+      "ts": 1798682480,
+      "price": 19.15
     }
   },
   "evaluated_fingerprints": [
@@ -11711,6 +11719,25 @@
       "ts": 1798679459.3024778,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185777"
+    },
+    {
+      "tokens": [
+        "difusor",
+        "oleos",
+        "essenciais",
+        "ieeilulu",
+        "efeito",
+        "chama",
+        "detecao",
+        "som",
+        "cores"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 19.15,
+      "ts": 1798682480.6752696,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185779"
     }
   ],
   "pending_verify": {},
@@ -11749,7 +11776,8 @@
       1798677380.885733,
       1798677386.7644944,
       1798677967.0320656,
-      1798679461.1629658
+      1798679461.1629658,
+      1798682482.970109
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [],
@@ -14742,6 +14770,23 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292774",
       "produto": "WaterWipes Sensitive+, 12x60 (720 toalhitas)"
+    },
+    {
+      "tokens": [
+        "ieeilulu",
+        "difusor",
+        "oleos",
+        "essenciais",
+        "efeito",
+        "chama"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 19.15,
+      "ts": 1798682487.8551838,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185779",
+      "produto": "IEEILULU Difusor de óleos essenciais com efeito de chama, 1 unidade"
     }
   ],
   "tg_update_offset": 162590796,
@@ -14797,7 +14842,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 33
+      "2026-12-31": 35
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25896,6 +25941,13 @@
         "p": 5.91,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0D8VWNLMN": [
+      {
+        "ts": 1798682480,
+        "p": 19.15,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -26468,7 +26520,8 @@
       1798677692.0173023,
       1798677964.3995373,
       1798678251.2972534,
-      1798679459.3024333
+      1798679459.3024333,
+      1798682480.6752229
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26674,8 +26727,10 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 4,
-        "evaluated": 1
+        "seen": 5,
+        "evaluated": 2,
+        "published": 1,
+        "super_published": 1
       }
     },
     "chollometro": {
@@ -27322,18 +27377,18 @@
       }
     },
     "2026-12-31": {
-      "e1_candidates": 13,
-      "e2_audited": 13,
-      "e2_approved": 5,
+      "e1_candidates": 14,
+      "e2_audited": 14,
+      "e2_approved": 6,
       "e2_rejected": 8,
-      "e2_batches": 9,
+      "e2_batches": 10,
       "rej_low_disc": 8,
       "rej_no_sources": 5,
       "rej_dup": 5,
       "amz_eu_checked": 1,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
-          "429": 8
+          "429": 9
         }
       }
     }
