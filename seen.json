@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291696",
-    "bilbiamtengarsada/291697",
-    "bilbiamtengarsada/291698",
-    "bilbiamtengarsada/291699",
     "bilbiamtengarsada/291700",
     "bilbiamtengarsada/291701",
     "bilbiamtengarsada/291702",
@@ -2005,7 +2001,11 @@
     "descontosAinanas/185858",
     "descontosAinanas/185859",
     "bilbiamtengarsada/292845",
-    "bilbiamtengarsada/292846"
+    "bilbiamtengarsada/292846",
+    "bilbiamtengarsada/292847",
+    "bilbiamtengarsada/292848",
+    "descontosAinanas/185860",
+    "descontosAinanas/185861"
   ],
   "alerted_items": {
     "asin:B07S7MYDGC": {
@@ -2611,13 +2611,13 @@
     "asin:B08DPPY1SC": {
       "ts": 1798714993,
       "price": 60.98
+    },
+    "asin:B0DLX3CBYP": {
+      "ts": 1798715528,
+      "price": 30.49
     }
   },
   "evaluated_items": {
-    "asin:B07S7MYDGC": {
-      "ts": 1798629060,
-      "price": 6.9
-    },
     "asin:B01KLSXBJ2": {
       "ts": 1798629071,
       "price": 41.9
@@ -4136,29 +4136,16 @@
     "asin:B07C15FFV5": {
       "ts": 1798715193,
       "price": 19.19
+    },
+    "asin:B0H4MCXYNM": {
+      "ts": 1798715465
+    },
+    "asin:B0DLX3CBYP": {
+      "ts": 1798715473,
+      "price": 30.49
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "johnson's",
-        "baby",
-        "brilho",
-        "forca",
-        "champo",
-        "infantil",
-        "500",
-        "ml"
-      ],
-      "codes": [
-        "500"
-      ],
-      "strong_codes": [],
-      "price": 6.9,
-      "ts": 1798629060.605044,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292565"
-    },
     {
       "tokens": [
         "lavazza",
@@ -11412,6 +11399,23 @@
       "ts": 1798715193.4584744,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292846"
+    },
+    {
+      "tokens": [
+        "under",
+        "armour",
+        "challenger",
+        "calcas",
+        "fato",
+        "treino",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 30.49,
+      "ts": 1798715473.885122,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292848"
     }
   ],
   "pending_verify": {},
@@ -11431,7 +11435,8 @@
       1798713260.5979931,
       1798713360.7407963,
       1798713454.6516855,
-      1798714960.6929312
+      1798714960.6929312,
+      1798715521.062893
     ],
     "gemini-3.5-flash-lite": [],
     "gemini-3-flash-preview": [],
@@ -14450,6 +14455,24 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292844",
       "produto": "Philips Avent SCF293/00 Esterilizador e secador elétrico (6 biberões)"
+    },
+    {
+      "tokens": [
+        "under",
+        "armour",
+        "calcas",
+        "fato",
+        "treino",
+        "challenger",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 30.49,
+      "ts": 1798715528.0858567,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292848",
+      "produto": "Under Armour Calças de fato de treino Challenger para homem (1 unidade)"
     }
   ],
   "tg_update_offset": 162590796,
@@ -14506,7 +14529,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 191
+      "2026-12-31": 193
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14591,20 +14614,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FH12S99Y": [
-      {
-        "ts": 1798369311,
-        "p": 38.36,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B07LBDMFZ9": [
-      {
-        "ts": 1798369322,
-        "p": 19.57,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0GWMB4MD1": [
       {
         "ts": 1798369335,
@@ -25624,6 +25633,13 @@
         "p": 19.19,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DLX3CBYP": [
+      {
+        "ts": 1798715473,
+        "p": 30.49,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -25909,7 +25925,8 @@
       1798714898.193037,
       1798714912.301495,
       1798715146.5052953,
-      1798715193.4584315
+      1798715193.4584315,
+      1798715473.8850853
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -26019,9 +26036,9 @@
         "super_published": 57
       },
       "2026-12-31": {
-        "seen": 86,
-        "evaluated": 78,
-        "published": 34,
+        "seen": 88,
+        "evaluated": 79,
+        "published": 35,
         "super_published": 18
       }
     },
@@ -26116,7 +26133,7 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 82,
+        "seen": 84,
         "evaluated": 29,
         "published": 11,
         "super_published": 3
@@ -26770,16 +26787,16 @@
       }
     },
     "2026-12-31": {
-      "e1_candidates": 71,
-      "e2_audited": 71,
-      "e2_approved": 45,
+      "e1_candidates": 72,
+      "e2_audited": 72,
+      "e2_approved": 46,
       "e2_rejected": 24,
-      "e2_batches": 47,
-      "e2_batches_vision": 29,
+      "e2_batches": 48,
+      "e2_batches_vision": 30,
       "rej_low_disc": 36,
       "rej_no_sources": 23,
       "rej_low_qual": 2,
-      "rej_dup": 60,
+      "rej_dup": 63,
       "rej_local": 9,
       "amz_eu_checked": 16,
       "amz_eu_cheaper": 1,
@@ -26789,7 +26806,7 @@
           "429": 15
         },
         "gemini-helium": {
-          "5xx": 17,
+          "5xx": 18,
           "to": 1
         },
         "gemini-4-hydrogen": {
