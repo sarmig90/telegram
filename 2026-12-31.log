@@ -1591,3 +1591,36 @@
 08:41:59 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
 08:42:07 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Philips OneBlade Original 360 QP440/60 - Pack de 4 lâminas de substituição — Embora o produto seja excelente, o desconto real face à mediana de mercado (36,49 €) é de apenas 8%, existindo preços idênticos ou inferiores noutras lojas (33,99 € no KuantoKusta e 31,95 € no Idealo).
 08:42:08 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (2/16 hoje)): Mr. Wonderful Set de 4 Esferográficas néon que mudam de cor (-52% / 3.64 EUR)
+
+===== RUN 2026-12-31 08:45:59 WET (#52933811893) =====
+08:45:59 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+08:46:01 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:46:02 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292797 (ASIN=B08998KT95, modelo=gemini-3.5-flash-lite)...
+08:46:05 | INFO | Pesquisa web [tinysearch] 'Alpro Barista Bebida de aveia para café pack de 8 preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [80 hoje, 13836 mês]
+08:46:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.56 EUR vs mediana 17.65 EUR, -35%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:46:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292798 (ASIN=B09MS4DD2J, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:46:13 | INFO | Pesquisa web [tinysearch] 'NICI Glubschis Glowy Nalla Porta-chaves de peluche em forma de preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [81 hoje, 13837 mês]
+08:46:20 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (3.37 EUR vs mediana 5.0 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:46:21 | INFO | [Dezcontos.pt] Ignorado (cooldown alerta asin:B08MXSBRSB): bilbiamtengarsada/292799
+08:46:21 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0CG9TFYQV): bilbiamtengarsada/292800
+08:46:22 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:46:22 | INFO | [PortugalGeek] Sem novas publicações.
+08:46:22 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:46:22 | INFO | [Descontos AINANAS] Sem novas publicações.
+08:46:23 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:46:23 | INFO | [Chollometro] Sem novas publicações.
+08:46:24 | INFO | Pesquisa reviews [tinysearch] 'Alpro Barista Bebida de aveia para café review pros cons problemas' -> 10 resultado(s) [82 hoje, 13838 mês]
+08:46:25 | INFO | Pesquisa reviews [tinysearch] 'NICI Glubschis Glowy Nalla, Porta-chaves de peluche em review pros cons problemas' -> 10 resultado(s) [83 hoje, 13839 mês]
+08:46:25 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:46:27 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+08:46:27 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:46:35 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+08:46:35 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+08:46:41 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:46:41 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+08:47:10 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:47:10 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+08:47:10 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+08:47:10 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+08:47:17 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (14/95 hoje)): Alpro Barista Bebida de aveia para café, pack de 8 x 1 L (-35% / 6.09 EUR)
+08:47:17 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): NICI Glubschis Glowy Nalla, Porta-chaves de peluche em forma de ovelha, 9 cm — Preço habitual median 5,99 € (5,99 € em duas lojas). Promo 3,37 € representa 44 % de desconto, valor de compra medio. [Bloqueado Python (2.ª auditoria): teto média 90d 5.00 EUR (lojas 5.99 EUR) -> -33%]
