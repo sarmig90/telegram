@@ -2617,3 +2617,27 @@
 12:01:38 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0G3XG568H): descontosAinanas/185874
 12:01:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:01:38 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 12:05:34 WET (#52961434135) =====
+12:05:34 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+12:05:35 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:05:35 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292860 (ASIN=B0FDWQ9TYC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+12:05:39 | INFO | Pesquisa web [tinysearch] 'LeLePet Casaco de inverno reversível e quente para cão verde preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [219 hoje, 13975 mês]
+12:05:42 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.17 EUR vs mediana 38.85 EUR, -61%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:05:42 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:05:42 | INFO | [PortugalGeek] Sem novas publicações.
+12:05:43 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:05:43 | INFO | [Descontos AINANAS] Sem novas publicações.
+12:05:43 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:05:43 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91332
+12:05:44 | INFO | Pesquisa reviews [tinysearch] 'LeLePet | Casaco de inverno reversível e quente review pros cons problemas' -> 1 resultado(s) [220 hoje, 13976 mês]
+12:05:44 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:05:44 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:05:44 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:06:28 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+12:06:28 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:06:29 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:06:29 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+12:06:29 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+12:06:29 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+12:06:30 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): LeLePet, Casaco de inverno reversível e quente para cão, verde (1 unidade) — Nenhuma fonte independente encontrou o mesmo modelo LeLePet; apenas preços de outros produtos foram encontrados, logo não se pode confirmar o desconto real nem a relação qualidade/preço.
