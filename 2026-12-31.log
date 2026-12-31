@@ -56,3 +56,26 @@
 00:10:47 | INFO | [Descontos AINANAS] Sem novas publicações.
 00:10:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 00:10:47 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 00:15:48 WET (#52868831613) =====
+00:15:48 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+00:15:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:15:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292765 (ASIN=B08L5PSNVN, modelo=gemini-3.1-flash-lite)...
+00:15:56 | INFO | Pesquisa web [tinysearch] 'NIVEA Creme de Dia Nutritivo Creme facial hidratante para pele preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [7 hoje, 13763 mês]
+00:15:59 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (3.76 EUR vs mediana 5.95 EUR, -37%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:15:59 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Descontos AINANAS / descontosAinanas/185603): bilbiamtengarsada/292766
+00:15:59 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:15:59 | INFO | [PortugalGeek] Sem novas publicações.
+00:16:00 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:16:00 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:16:00 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:16:00 | INFO | [Chollometro] Sem novas publicações.
+00:16:01 | INFO | Pesquisa reviews [tinysearch] 'NIVEA Creme de Dia Nutritivo FPS30 review pros cons problemas' -> 10 resultado(s) [8 hoje, 13764 mês]
+00:16:01 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:16:01 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:16:01 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:16:01 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:16:01 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+00:16:02 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+00:16:02 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+00:16:07 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (2/95 hoje)): NIVEA Creme de Dia Nutritivo FPS30, 50 ml (-40% / 2.54 EUR)
