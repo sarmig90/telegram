@@ -3094,3 +3094,25 @@
 13:41:23 | INFO | [Descontos AINANAS] Sem novas publicações.
 13:41:23 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 13:41:23 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 13:45:48 WET (#52975597763) =====
+13:45:48 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+13:45:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:45:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292888 (ASIN=B0FW47QMKD, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:45:53 | INFO | Pesquisa web [tinysearch] 'adidas Running Essential Climacool 6 Panel Boné de basebol unissexo preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [271 hoje, 14027 mês]
+13:45:55 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (12.19 EUR vs mediana 20.0 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:45:55 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:45:55 | INFO | [PortugalGeek] Sem novas publicações.
+13:45:56 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:45:56 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:45:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:45:56 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91337
+13:45:57 | INFO | Pesquisa reviews [tinysearch] 'adidas Running Essential Climacool 6 Panel | Boné review pros cons problemas' -> 10 resultado(s) [272 hoje, 14028 mês]
+13:45:57 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:45:57 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:45:57 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:45:57 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:45:57 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+13:45:58 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+13:45:58 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+13:45:59 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): adidas Running Essential Climacool 6 Panel, 1 unidade — A mediana dos preços independentes (19.0 EUR) comparada ao preço promocional de 12.19 EUR resulta numa poupança de 6.81 EUR (≈36 %). O desconto supera 35 % e o produto tem boa reputação, tornando a oferta imperdível. [Bloqueado Python (2.ª auditoria): mediana real 18.00 EUR -> -32%]
