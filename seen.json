@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185169",
-    "descontosAinanas/185170",
-    "descontosAinanas/185171",
-    "descontosAinanas/185172",
     "descontosAinanas/185173",
     "descontosAinanas/185174",
     "descontosAinanas/185175",
@@ -2005,7 +2001,11 @@
     "descontosAinanas/185901",
     "descontosAinanas/185902",
     "descontosAinanas/185903",
-    "descontosAinanas/185904"
+    "descontosAinanas/185904",
+    "descontosAinanas/185905",
+    "descontosAinanas/185906",
+    "descontosAinanas/185907",
+    "chollometro/91340"
   ],
   "alerted_items": {
     "asin:B0GJZC1M2J": {
@@ -2562,10 +2562,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0FB3XFSTF": {
-      "ts": 1798644062,
-      "price": 16.25
-    },
     "url:s.ort.pt/list/w/NZplH892IC8vqdAadKGO5Cgg": {
       "ts": 1798647056
     },
@@ -3961,29 +3957,21 @@
     "asin:B0F8JGN71N": {
       "ts": 1798730456,
       "price": 8.19
+    },
+    "asin:B081K96KN6": {
+      "ts": 1798730760,
+      "price": 11.04
+    },
+    "asin:B083J63BXH": {
+      "ts": 1798730771,
+      "price": 8.68
+    },
+    "url:chollometro.com/ofertas/placa-base-asus-tuf-gaming-b760m-plus-ii-lga1700-ddr5-7800-mts-pcie-50-3x-m2-lan-25g-2137805": {
+      "ts": 1798730773,
+      "price": 86.27
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "aparador",
-        "relva",
-        "fios",
-        "outigo",
-        "dobravel",
-        "regulavel",
-        "baterias",
-        "21v"
-      ],
-      "codes": [
-        "21v"
-      ],
-      "strong_codes": [],
-      "price": 16.25,
-      "ts": 1798644062.5819073,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185694"
-    },
     {
       "tokens": [
         "59",
@@ -10592,6 +10580,41 @@
       "ts": 1798730456.7073376,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185903"
+    },
+    {
+      "tokens": [
+        "leggings",
+        "boca",
+        "sino",
+        "only",
+        "kogpaige",
+        "crianca"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 11.04,
+      "ts": 1798730760.13188,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185905"
+    },
+    {
+      "tokens": [
+        "pack",
+        "fronhas",
+        "utopia",
+        "bedding",
+        "fecho",
+        "tipo",
+        "envelope",
+        "certificacao",
+        "oeko-tex"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 8.68,
+      "ts": 1798730771.7116375,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185906"
     }
   ],
   "pending_verify": {},
@@ -10682,7 +10705,8 @@
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
-      1798709064.6989703
+      1798709064.6989703,
+      1798730774.399992
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -10728,6 +10752,11 @@
       "ts": 1798723892,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "groq:openai/gpt-oss-120b": {
+      "ts": 1798730774,
+      "kind": "tpd",
+      "detail": "Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per…"
     }
   },
   "alerted_fingerprints": [
@@ -13514,7 +13543,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 317
+      "2026-12-31": 321
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13599,13 +13628,6 @@
     }
   },
   "channel_price_history": {
-    "url:chollometro.com/ofertas/6-pares-2-packs-de-3-de-calcetines-adidas-3-stripes-linear-half-crew-cushioned-talla-43-45-2132606": [
-      {
-        "ts": 1798383794,
-        "p": 6.44,
-        "ch": "Chollometro"
-      }
-    ],
     "asin:B0G69HFPV3": [
       {
         "ts": 1798384259,
@@ -18680,6 +18702,11 @@
         "ts": 1798543649,
         "p": 9.14,
         "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1798730771,
+        "p": 8.68,
+        "ch": "Descontos AINANAS"
       }
     ],
     "asin:B0FGDQF882": [
@@ -24635,37 +24662,18 @@
         "p": 8.19,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B081K96KN6": [
+      {
+        "ts": 1798730760,
+        "p": 11.04,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798725733,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292893",
-      "produto": "Utopia Bedding Conjunto de 4 fronhas cinzentas, 50 x 75 cm",
-      "promo": 8.68,
-      "market": 12.04,
-      "disc": 28,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 8,68 EUR apresenta um desconto de 28% face à alternativa mais cara encontrada no mercado (12,04 EUR), ficando ligeiramente abaixo da méd…",
-      "url": "https://www.amazon.es/dp/B083J68CFF"
-    },
-    {
-      "ts": 1798726260,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292894",
-      "produto": "Vegavero Lecitina de Girassol Bio Óleo 1800 mg, 120 cápsulas",
-      "promo": 17.8,
-      "market": 26.9,
-      "disc": 34,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 17,80 € com subscrição representa um desconto de 22% face ao preço habitual na Amazon.fr (22,90 €) e cerca de 34% face ao site oficial,…",
-      "url": "https://www.amazon.es/dp/B09C6FG128"
-    },
     {
       "ts": 1798726269,
       "channel": "Dezcontos.pt",
@@ -24834,6 +24842,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 19,50€ fica ligeiramente abaixo da mediana de mercado (~20,44€), traduzindo-se num desconto real inferior a 10% face ao valor habitual v…",
       "url": "https://www.amazon.es/dp/B0919TV6CC"
+    },
+    {
+      "ts": 1798730760,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185905",
+      "produto": "ONLY Leggings à boca de sino KOGPAIGE para criança (1 unidade)",
+      "promo": 11.04,
+      "market": 15.99,
+      "disc": 31,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 11,04€ na Amazon.es apresenta um desconto real de 35% face ao preço de mercado habitual de referência (16,99€). [Bloqueado Python: media…",
+      "url": "https://www.amazon.es/dp/B081K96KN6"
+    },
+    {
+      "ts": 1798730775,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185906",
+      "produto": "Utopia Bedding Pack de 4 fronhas (40x80cm ou 60x60cm) com fecho envelope",
+      "promo": 8.68,
+      "market": 8.99,
+      "disc": 3,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 8,68€ é ligeiramente superior ao mínimo encontrado em comparadores independentes (8,11€ na idealo.es), resultando num desconto real de a…",
+      "url": "https://www.amazon.es/dp/B083J63BXH"
     }
   ],
   "stage1_usage": {
@@ -24995,7 +25029,9 @@
       1798729744.4597514,
       1798730147.802661,
       1798730159.9797308,
-      1798730456.7072937
+      1798730456.7072937,
+      1798730760.1318393,
+      1798730771.7115986
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25202,8 +25238,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 127,
-        "evaluated": 50,
+        "seen": 130,
+        "evaluated": 52,
         "published": 19,
         "super_published": 5
       }
@@ -25295,7 +25331,7 @@
         "super_published": 4
       },
       "2026-12-31": {
-        "seen": 19,
+        "seen": 20,
         "evaluated": 3,
         "published": 1
       }
@@ -25857,23 +25893,23 @@
       }
     },
     "2026-12-31": {
-      "e1_candidates": 113,
-      "e2_audited": 113,
+      "e1_candidates": 114,
+      "e2_audited": 114,
       "e2_approved": 71,
-      "e2_rejected": 40,
-      "e2_batches": 79,
+      "e2_rejected": 41,
+      "e2_batches": 80,
       "e2_batches_vision": 38,
-      "rej_low_disc": 56,
-      "rej_no_sources": 46,
+      "rej_low_disc": 57,
+      "rej_no_sources": 47,
       "rej_low_qual": 8,
-      "rej_dup": 89,
+      "rej_dup": 91,
       "rej_local": 18,
       "amz_eu_checked": 25,
       "amz_eu_cheaper": 1,
       "ss_private_sent": 2,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
-          "429": 36
+          "429": 37
         },
         "gemini-helium": {
           "429": 1,
@@ -25894,7 +25930,7 @@
           "5xx": 11
         },
         "groq:openai/gpt-oss-120b": {
-          "429": 1
+          "429": 2
         }
       }
     }
