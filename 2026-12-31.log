@@ -2106,3 +2106,33 @@
 10:15:48 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0DJW57167): descontosAinanas/185847
 10:15:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 10:15:48 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 10:20:45 WET (#52947036739) =====
+10:20:45 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+10:20:46 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:20:47 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292829 (ASIN=B082JBZ7TC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:20:50 | INFO | Pesquisa web [tinysearch] 'Levi's L-Pack Standard Issue Mochila casual unissexo preta preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [149 hoje, 13905 mês]
+10:20:52 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (19.48 EUR vs mediana 30.39 EUR, -36%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:20:53 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:20:53 | INFO | [PortugalGeek] Sem novas publicações.
+10:20:53 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:20:53 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185848 (ASIN=B07FTRYVT5, modelo=gemini-3.5-flash-lite)...
+10:20:55 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://iservices.pt/produto/1547-dji-neo-fly-more-combo -> https://iservices.pt/produto/1547-dji-neo-fly-more-combo
+10:21:15 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+10:21:15 | INFO | Pesquisa web [tinysearch] 'Pack de 3 drones DJI Neo com câmara 4K UHD preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [150 hoje, 13906 mês]
+10:21:17 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.dji.com/pt/neo-2 -> https://www.dji.com/pt/neo-2
+10:21:17 | INFO | Pesquisa web [tinysearch] 'de 3 drones DJI Neo com câmara 4K preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [151 hoje, 13907 mês]
+10:21:28 | INFO | Amazon EU [B07FTRYVT5]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 240.41 € [77/900 hoje, 6846 mês]
+10:21:28 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): DJI Neo Pack com câmara 4K UHD, comando RC-N3 e 3 baterias — O preço promocional de 240,41€ fica abaixo dos 358,99€ praticados pela Worten e iServices, traduzindo-se num desconto real de 33%. [Bloqueado Python: mediana real 359.00 EUR -> -33%]
+10:21:28 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185849 (ASIN=B0DQVMLX6B, modelo=gemini-3.5-flash-lite)...
+10:21:32 | INFO | Pesquisa web [tinysearch] 'Set de dinossauros PLAYMOBIL Dinos com Spinosaurus articulado veículo com preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [152 hoje, 13908 mês]
+10:21:40 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Playmobil Dinos - Ataque do Spinosaurio (Ref. 71820) — O conjunto Playmobil 71820 está disponível na Amazon.es por 38,56€ face ao preço habitual de referência de 59,99€ no Continente Online, traduzindo-se num desconto real de 36%. [Bloqueado Python: mediana real 47.49 EUR -> -19%]
+10:21:41 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:21:41 | INFO | [Chollometro] Sem novas publicações.
+10:21:41 | INFO | Pesquisa reviews [tinysearch] 'Levi's, Mochila casual L-Pack Standard Issue unissexo review pros cons problemas' -> 8 resultado(s) [153 hoje, 13909 mês]
+10:21:41 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+10:22:26 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+10:22:26 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:23:11 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+10:23:11 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+10:23:37 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.8-flash (9/16 hoje)): Levi's, Mochila casual L-Pack Standard Issue unissexo, 1 unidade (-36% / 10.91 EUR)
