@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185178",
     "descontosAinanas/185179",
     "chollometro/91201",
     "chollometro/91202",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185909",
     "descontosAinanas/185910",
     "descontosAinanas/185911",
-    "chollometro/91341"
+    "chollometro/91341",
+    "chollometro/91342"
   ],
   "alerted_items": {
     "asin:B0GJZC1M2J": {
@@ -3982,6 +3982,10 @@
     "asin:B008AUY602": {
       "ts": 1798732257,
       "price": 106.22
+    },
+    "url:chollometro.com/ofertas/google-pixel-11-pro-xl-512gb-2138027": {
+      "ts": 1798734352,
+      "price": 999.9
     }
   },
   "evaluated_fingerprints": [
@@ -10699,6 +10703,24 @@
       "ts": 1798732257.8186698,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185911"
+    },
+    {
+      "tokens": [
+        "google",
+        "pixel",
+        "11",
+        "pro",
+        "xl",
+        "512gb"
+      ],
+      "codes": [
+        "512gb"
+      ],
+      "strong_codes": [],
+      "price": 999.9,
+      "ts": 1798734352.0560882,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91342"
     }
   ],
   "pending_verify": {},
@@ -10791,7 +10813,8 @@
     "groq:qwen/qwen3.8-27b": [
       1798709064.6989703,
       1798730774.399992,
-      1798732259.514555
+      1798732259.514555,
+      1798734354.0402343
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -13628,7 +13651,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 327
+      "2026-12-31": 329
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -24747,24 +24770,18 @@
         "p": 106.22,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "url:chollometro.com/ofertas/google-pixel-11-pro-xl-512gb-2138027": [
+      {
+        "ts": 1798734352,
+        "p": 999.9,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798727485,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292902",
-      "produto": "Maggi Airfryer Fajitas, Pack de 27 x 27 g",
-      "promo": 9.21,
-      "market": 1.99,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "A oferta indica 9,21 €, mas o único retalhista independente encontrado (piccantino.pt) vende o mesmo pack a 1,99 €, resultando num preço promocional 7,22 € aci…",
-      "url": "https://www.amazon.es/dp/B0FBWHNYP6"
-    },
     {
       "ts": 1798727747,
       "channel": "Dezcontos.pt",
@@ -24946,6 +24963,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço promocional de 106,22€ está abaixo da mediana de mercado (132,23€) e representa uma poupança real face ao preço habitual em Portugal. A marca Brabantia…",
       "url": "https://www.amazon.es/dp/B008AUY602"
+    },
+    {
+      "ts": 1798734356,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91342",
+      "produto": "Google Pixel 11 Pro XL 512GB (1 unidade)",
+      "promo": 999.9,
+      "market": 1194.9,
+      "disc": 16,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço de 999.90€ está abaixo do preço mais baixo encontrado em retalhistas independentes (1000.74€ na idealo.es) e representa um desconto real de ~25% face à…",
+      "url": "https://www.chollometro.com/ofertas/google-pixel-11-pro-xl-512gb-2138027?utm_source=telegram&utm_medium=social&utm_content=chollometro"
     }
   ],
   "stage1_usage": {
@@ -25113,7 +25143,8 @@
       1798731067.4579759,
       1798731664.4616222,
       1798731957.8130484,
-      1798732257.8186333
+      1798732257.8186333,
+      1798734352.056049
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25413,8 +25444,8 @@
         "super_published": 4
       },
       "2026-12-31": {
-        "seen": 21,
-        "evaluated": 3,
+        "seen": 22,
+        "evaluated": 4,
         "published": 1
       }
     },
@@ -25975,13 +26006,13 @@
       }
     },
     "2026-12-31": {
-      "e1_candidates": 115,
-      "e2_audited": 115,
+      "e1_candidates": 116,
+      "e2_audited": 116,
       "e2_approved": 71,
-      "e2_rejected": 42,
-      "e2_batches": 81,
+      "e2_rejected": 43,
+      "e2_batches": 82,
       "e2_batches_vision": 38,
-      "rej_low_disc": 60,
+      "rej_low_disc": 61,
       "rej_no_sources": 48,
       "rej_low_qual": 8,
       "rej_dup": 91,
@@ -25991,7 +26022,7 @@
       "ss_private_sent": 2,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
-          "429": 38
+          "429": 39
         },
         "gemini-helium": {
           "429": 1,
