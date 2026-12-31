@@ -3814,3 +3814,31 @@
 16:47:57 | INFO | [Descontos AINANAS] Sem novas publicações.
 16:47:58 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 16:47:58 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 16:50:48 WET (#53002940276) =====
+16:50:48 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+16:50:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:50:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292905 (ASIN=B0GNYRHRJ7, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:51:15 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+16:51:15 | INFO | Pesquisa web [tinysearch] 'LIVOO DOC339 Aparelho de fondue elétrico XXL de 2 5 preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [330 hoje, 14086 mês]
+16:51:15 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+16:51:18 | INFO | Pesquisa web [ddgs] 'LIVOO DOC339 Aparelho de fondue elétrico XXL de 2 5 preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [21 hoje, 2040 mês]
+16:51:42 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+16:51:42 | INFO | Pesquisa web [ddgs] 'LIVOO DOC339 Aparelho de fondue preço' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [22 hoje, 2041 mês]
+16:51:45 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (30.5 EUR vs mediana 61.95 EUR, -51%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:51:46 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:51:46 | INFO | [PortugalGeek] Sem novas publicações.
+16:51:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+16:51:46 | INFO | [Descontos AINANAS] Sem novas publicações.
+16:51:46 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:51:46 | INFO | [Chollometro] Sem novas publicações.
+16:51:48 | INFO | Pesquisa reviews [tinysearch] 'Livoo DOC339 Aparelho de fondue elétrico XXL 2 review pros cons problemas' -> 1 resultado(s) [331 hoje, 14087 mês]
+16:51:48 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+16:51:48 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+16:51:48 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:51:48 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:51:48 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+16:51:48 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+16:51:48 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+16:51:48 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+16:51:52 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (5/95 hoje)): Livoo DOC339 Aparelho de fondue elétrico XXL 2,5 L 1200 W (-53% / 34.4 EUR)
