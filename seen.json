@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185176",
     "descontosAinanas/185177",
     "descontosAinanas/185178",
     "descontosAinanas/185179",
@@ -2005,7 +2004,8 @@
     "chollometro/91340",
     "descontosAinanas/185908",
     "descontosAinanas/185909",
-    "descontosAinanas/185910"
+    "descontosAinanas/185910",
+    "descontosAinanas/185911"
   ],
   "alerted_items": {
     "asin:B0GJZC1M2J": {
@@ -3981,6 +3981,10 @@
     "asin:B0DV9T8Y2D": {
       "ts": 1798731957,
       "price": 494.02
+    },
+    "asin:B008AUY602": {
+      "ts": 1798732257,
+      "price": 106.22
     }
   },
   "evaluated_fingerprints": [
@@ -10694,6 +10698,25 @@
       "ts": 1798731957.8130822,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185910"
+    },
+    {
+      "tokens": [
+        "estendal",
+        "jardim",
+        "brabantia",
+        "lift-o-matic",
+        "50",
+        "corda",
+        "suporte",
+        "45",
+        "mm"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 106.22,
+      "ts": 1798732257.8186698,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185911"
     }
   ],
   "pending_verify": {},
@@ -10785,7 +10808,8 @@
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
       1798709064.6989703,
-      1798730774.399992
+      1798730774.399992,
+      1798732259.514555
     ],
     "groq:openai/gpt-oss-20b": [],
     "nvidia:nvidia/nemotron-3-ultra-550b-a55b": [],
@@ -13622,7 +13646,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 325
+      "2026-12-31": 327
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13707,13 +13731,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DQQFJC9W": [
-      {
-        "ts": 1798384323,
-        "p": 5.35,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0CFL5D6BH": [
       {
         "ts": 1798384341,
@@ -24748,24 +24765,18 @@
         "p": 494.02,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B008AUY602": [
+      {
+        "ts": 1798732257,
+        "p": 106.22,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798727191,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185889",
-      "produto": "Braun Silk-épil 7 (Pack com depiladora, cabeça larga, pente aparador e mini máquina de ba…",
-      "promo": 91.48,
-      "market": 86.41,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço habitual mediano 87,90 €, promoção 91,48 € → sem poupança (preço superior ao de mercado). [Bloqueado Python: relação qualidade/preço baixa — Braun Silk‑é…",
-      "url": "https://www.amazon.es/dp/B0FZW81W7X"
-    },
     {
       "ts": 1798727485,
       "channel": "Dezcontos.pt",
@@ -24947,6 +24958,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 494,02€ fica abaixo dos 599,20€ praticados pela Samsung e MEO, representando um desconto real de 18%. [Bloqueado Python: mediana real 59…",
       "url": "https://www.amazon.es/dp/B0DV9T8Y2D"
+    },
+    {
+      "ts": 1798732262,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185911",
+      "produto": "Estendal de jardim Brabantia Lift-O-Matic 50 m",
+      "promo": 106.22,
+      "market": 132.23,
+      "disc": 20,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 106,22€ está abaixo da mediana de mercado (132,23€) e representa uma poupança real face ao preço habitual em Portugal. A marca Brabantia…",
+      "url": "https://www.amazon.es/dp/B008AUY602"
     }
   ],
   "stage1_usage": {
@@ -25113,7 +25137,8 @@
       1798730771.7115986,
       1798731067.4579759,
       1798731664.4616222,
-      1798731957.8130484
+      1798731957.8130484,
+      1798732257.8186333
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25320,8 +25345,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 133,
-        "evaluated": 55,
+        "seen": 134,
+        "evaluated": 56,
         "published": 19,
         "super_published": 5
       }
@@ -25975,13 +26000,13 @@
       }
     },
     "2026-12-31": {
-      "e1_candidates": 114,
-      "e2_audited": 114,
+      "e1_candidates": 115,
+      "e2_audited": 115,
       "e2_approved": 71,
-      "e2_rejected": 41,
-      "e2_batches": 80,
+      "e2_rejected": 42,
+      "e2_batches": 81,
       "e2_batches_vision": 38,
-      "rej_low_disc": 59,
+      "rej_low_disc": 60,
       "rej_no_sources": 48,
       "rej_low_qual": 8,
       "rej_dup": 91,
@@ -25991,7 +26016,7 @@
       "ss_private_sent": 2,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
-          "429": 37
+          "429": 38
         },
         "gemini-helium": {
           "429": 1,
