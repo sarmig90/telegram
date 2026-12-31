@@ -1641,3 +1641,27 @@
 08:48:05 | INFO | [Descontos AINANAS] Sem novas publicações.
 08:48:05 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:48:05 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 08:51:03 WET (#52934479274) =====
+08:51:03 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+08:51:04 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:51:05 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292803 (ASIN=B0FX5JP7BB, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:51:10 | INFO | Pesquisa web [tinysearch] 'HFHOME Meias térmicas aquecidas elétricas unissexo preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [86 hoje, 13842 mês]
+08:51:14 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (41.61 EUR vs mediana 60.48 EUR, -31%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:51:15 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292804 (ASIN=B0FWBCLPJK, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:51:20 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://buscapromo.pt/produto/coodoo-aqua-gelz-set-brinquedo-de-gel-de-agua-magico-3d-diy-conjunto-magic-gel-kit-com-12-cores-e-12-moldes-presente-de-brinquedo -> https://buscapromo.pt/produto/coodoo-aqua-gelz-set-brinquedo-de-gel-de-agua-magico-3d-diy-conjunto-magic-gel-kit-com-12-cores-e-12-moldes-presente-de-brinquedo
+08:51:22 | INFO | Pesquisa web [tinysearch] 'Coodoo Aqua Gelz Set Conjunto criativo de gel de água preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [87 hoje, 13843 mês]
+08:51:31 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Coodoo Aqua Gelz Set | Conjunto criativo de gel de água 3D com 12 cores e 12 moldes — O preço promocional de 19,18 € fica abaixo da referência de mercado e da média recente (25,40 €), mas o desconto real de 31% não atinge o limiar de 35% necessário para o estatuto de imperdível.
+08:51:31 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:51:31 | INFO | [PortugalGeek] Sem novas publicações.
+08:51:32 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:51:32 | INFO | [Descontos AINANAS] Sem novas publicações.
+08:51:32 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:51:32 | INFO | [Chollometro] Sem novas publicações.
+08:51:33 | INFO | Pesquisa reviews [tinysearch] 'HFHOME Meias térmicas aquecidas elétricas unissexo com baterias review pros cons problemas' -> 10 resultado(s) [88 hoje, 13844 mês]
+08:51:33 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:52:16 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+08:52:16 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:52:19 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
+08:52:19 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+08:52:33 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): HFHOME Meias térmicas aquecidas elétricas unissexo com baterias e controlo por app — Não existem fontes independentes para validar o preço de mercado desta marca genérica, e a redução face aos 60,48€ habituais da Amazon não atinge o limiar mínimo de 35% sem mínimo histórico comprovado.
