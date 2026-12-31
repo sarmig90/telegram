@@ -3116,3 +3116,27 @@
 13:45:58 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
 13:45:58 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 13:45:59 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): adidas Running Essential Climacool 6 Panel, 1 unidade — A mediana dos preços independentes (19.0 EUR) comparada ao preço promocional de 12.19 EUR resulta numa poupança de 6.81 EUR (≈36 %). O desconto supera 35 % e o produto tem boa reputação, tornando a oferta imperdível. [Bloqueado Python (2.ª auditoria): mediana real 18.00 EUR -> -32%]
+
+===== RUN 2026-12-31 13:50:48 WET (#52976299147) =====
+13:50:48 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+13:50:49 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:50:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292889 (ASIN=B0G4WG9C6N, modelo=gemini-3.5-flash-lite)...
+13:50:59 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [138/900 hoje, 6907 mês]
+13:50:59 | INFO | Pesquisa web [tinysearch] 'Ivormentico C10 EVO Aspirador vertical sem fios de 600 W preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [273 hoje, 14029 mês]
+13:50:59 | INFO | Pesquisa web [exa] 'Ivormentico C10 EVO Aspirador vertical sem fios de 600 W preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [39/45 hoje, 1028 mês]
+13:51:02 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (78.63 EUR vs mediana 125.9 EUR, -38%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:51:02 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:51:02 | INFO | [PortugalGeek] Sem novas publicações.
+13:51:02 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:51:02 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:51:03 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:51:03 | INFO | [Chollometro] Sem novas publicações.
+13:51:04 | INFO | Pesquisa reviews [tinysearch] 'Ivormentico Aspirador vertical sem fios C10 EVO 600W review pros cons problemas' -> 8 resultado(s) [274 hoje, 14030 mês]
+13:51:04 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:51:04 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:51:04 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:51:04 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:51:04 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+13:51:04 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+13:51:04 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+13:51:06 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Ivormentico C10 EVO Aspirador vertical sem fios 600W — Preço habitual médio 100,9 €, promoção 78,63 € → poupança 22,27 € (22 %). Sem histórico de preço e desconto <35 %, por isso não é imperdível.
