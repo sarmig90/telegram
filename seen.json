@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291767",
-    "descontosAinanas/185152",
     "descontosAinanas/185153",
     "descontosAinanas/185154",
     "chollometro/91199",
@@ -2005,13 +2003,11 @@
     "bilbiamtengarsada/292884",
     "bilbiamtengarsada/292885",
     "bilbiamtengarsada/292886",
-    "bilbiamtengarsada/292887"
+    "bilbiamtengarsada/292887",
+    "bilbiamtengarsada/292888",
+    "chollometro/91337"
   ],
   "alerted_items": {
-    "asin:B0C2GZDKC5": {
-      "ts": 1798638149,
-      "price": 12.59
-    },
     "asin:B0GL1XJB65": {
       "ts": 1798638422,
       "price": 19.93
@@ -2602,10 +2598,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0C2GZDKC5": {
-      "ts": 1798638063,
-      "price": 12.59
-    },
     "asin:B0GL1XJB65": {
       "ts": 1798638368,
       "price": 19.93
@@ -4080,26 +4072,13 @@
     "asin:B0F4SXL42F": {
       "ts": 1798724482,
       "price": 15.17
+    },
+    "asin:B0FW47QMKD": {
+      "ts": 1798724755,
+      "price": 12.19
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "arencia",
-        "holy",
-        "hyssop",
-        "serum",
-        "facial",
-        "30",
-        "ml"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 12.59,
-      "ts": 1798638063.673755,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292609"
-    },
     {
       "tokens": [
         "stanley",
@@ -11124,6 +11103,24 @@
       "ts": 1798724482.76502,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292887"
+    },
+    {
+      "tokens": [
+        "adidas",
+        "running",
+        "essential",
+        "climacool",
+        "panel",
+        "bone",
+        "basebol",
+        "unissexo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.19,
+      "ts": 1798724755.658411,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292888"
     }
   ],
   "pending_verify": {},
@@ -11198,7 +11195,8 @@
       1798722795.204411,
       1798723892.6752748,
       1798723917.6617694,
-      1798724141.616633
+      1798724141.616633,
+      1798724758.2220988
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -11251,23 +11249,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "arencia",
-        "holy",
-        "hyssop",
-        "serum",
-        "30",
-        "ml"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 12.59,
-      "ts": 1798638149.6170352,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292609",
-      "produto": "Arencia Holy Hyssop Serum, 30 ml"
-    },
     {
       "tokens": [
         "stanley",
@@ -14221,7 +14202,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 270
+      "2026-12-31": 272
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14306,20 +14287,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FQCK3ZM8": [
-      {
-        "ts": 1798379182,
-        "p": 7.71,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0B9S5HZ26": [
-      {
-        "ts": 1798379212,
-        "p": 23.45,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0DN2RTJW4": [
       {
         "ts": 1798379226,
@@ -25344,24 +25311,18 @@
         "p": 15.17,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FW47QMKD": [
+      {
+        "ts": 1798724755,
+        "p": 12.19,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798719399,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292862",
-      "produto": "Bosch UniversalImpact 800, berbequim percutor de 800 W, 1 unidade",
-      "promo": 71.03,
-      "market": 97.28,
-      "disc": 27,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "A mediana dos preços de retalhistas independentes é 102,66 €, resultando numa poupança de 31,63 € (≈32 %) face ao preço promocional de 71,03 €.",
-      "url": "https://www.amazon.es/dp/B06XR5FVW3"
-    },
     {
       "ts": 1798720279,
       "channel": "Dezcontos.pt",
@@ -25543,6 +25504,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 15,17 € é superior ao praticado por alternativas equivalentes no mercado português, que variam entre 5,09 € e 13,99 € para 270 sacos, nã…",
       "url": "https://www.amazon.es/dp/B0F4SXL42F"
+    },
+    {
+      "ts": 1798724759,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292888",
+      "produto": "adidas Running Essential Climacool 6 Panel, 1 unidade",
+      "promo": 12.19,
+      "market": 18.0,
+      "disc": 32,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "A mediana dos preços independentes (19.0 EUR) comparada ao preço promocional de 12.19 EUR resulta numa poupança de 6.81 EUR (≈36 %). O desconto supera 35 % e o…",
+      "url": "https://www.amazon.es/dp/B0FW47QMKD"
     }
   ],
   "stage1_usage": {
@@ -25676,7 +25650,8 @@
       1798723888.5551646,
       1798724138.993255,
       1798724462.156214,
-      1798724482.7649727
+      1798724482.7649727,
+      1798724755.658369
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25786,8 +25761,8 @@
         "super_published": 57
       },
       "2026-12-31": {
-        "seen": 127,
-        "evaluated": 114,
+        "seen": 128,
+        "evaluated": 115,
         "published": 47,
         "super_published": 27
       }
@@ -25976,7 +25951,7 @@
         "super_published": 4
       },
       "2026-12-31": {
-        "seen": 16,
+        "seen": 17,
         "evaluated": 2
       }
     },
@@ -26537,23 +26512,23 @@
       }
     },
     "2026-12-31": {
-      "e1_candidates": 98,
-      "e2_audited": 98,
+      "e1_candidates": 99,
+      "e2_audited": 99,
       "e2_approved": 63,
-      "e2_rejected": 33,
-      "e2_batches": 67,
+      "e2_rejected": 34,
+      "e2_batches": 68,
       "e2_batches_vision": 38,
-      "rej_low_disc": 48,
+      "rej_low_disc": 49,
       "rej_no_sources": 37,
       "rej_low_qual": 5,
       "rej_dup": 79,
-      "rej_local": 16,
+      "rej_local": 17,
       "amz_eu_checked": 23,
       "amz_eu_cheaper": 1,
       "ss_private_sent": 2,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
-          "429": 25
+          "429": 26
         },
         "gemini-helium": {
           "429": 1,
