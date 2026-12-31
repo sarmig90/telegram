@@ -3529,3 +3529,26 @@
 15:15:59 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Jarra térmica Emsa Motiva Quick-Press 1 Litro — O preço promocional de 19,50€ fica ligeiramente abaixo da mediana de mercado (~20,44€), traduzindo-se num desconto real inferior a 10% face ao valor habitual verificado noutras lojas. [Bloqueado Python: mediana real 20.43 EUR -> -5%]
 15:16:00 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 15:16:00 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 15:20:41 WET (#52989530668) =====
+15:20:41 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+15:20:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:20:42 | INFO | [Dezcontos.pt] Sem novas publicações.
+15:20:42 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:20:42 | INFO | [PortugalGeek] Sem novas publicações.
+15:20:43 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+15:20:43 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185903 (ASIN=B0F8JGN71N, modelo=gemini-3.5-flash-lite)...
+15:20:50 | INFO | TinyFetch: 3/3 URL(s) lidos -> 1 preço(s) extraído(s) [151/900 hoje, 6920 mês]
+15:20:50 | INFO | Pesquisa web [tinysearch] 'Sérum spray para caracóis Garnier Fructis Método Caracóis pack de preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [316 hoje, 14072 mês]
+15:20:56 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (8.19 EUR vs mediana 13.48 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:20:56 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0G36SMCCK): descontosAinanas/185904
+15:20:57 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:20:57 | INFO | [Chollometro] Sem novas publicações.
+15:20:58 | INFO | Pesquisa reviews [tinysearch] 'Garnier Fructis Sérum Spray Método Caracóis review pros cons problemas' -> 10 resultado(s) [317 hoje, 14073 mês]
+15:20:58 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+15:20:58 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+15:20:58 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:20:58 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+15:20:58 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+15:20:58 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+15:21:01 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (40/95 hoje)): Garnier Fructis Sérum Spray Método Caracóis 150ml, Pack de 2 (-35% / 4.45 EUR)
