@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291831",
-    "bilbiamtengarsada/291832",
-    "bilbiamtengarsada/291833",
     "descontosAinanas/185182",
     "bilbiamtengarsada/291834",
     "bilbiamtengarsada/291835",
@@ -2005,13 +2002,12 @@
     "descontosAinanas/185930",
     "chollometro/91347",
     "descontosAinanas/185931",
-    "descontosAinanas/185932"
+    "descontosAinanas/185932",
+    "descontosAinanas/185933",
+    "descontosAinanas/185934",
+    "chollometro/91348"
   ],
   "alerted_items": {
-    "asin:B07SD3W9SN": {
-      "ts": 1798656162,
-      "price": 30.43
-    },
     "asin:B0DWDK2V4R": {
       "ts": 1798656437,
       "price": 41.98
@@ -2530,10 +2526,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B01BGTV6CY": {
-      "ts": 1798656078,
-      "price": 43.2
-    },
     "asin:B0DWDK2V4R": {
       "ts": 1798656362,
       "price": 41.98
@@ -3841,25 +3833,13 @@
     "asin:B0FJM42WGY": {
       "ts": 1798741899,
       "price": 71.15
+    },
+    "asin:B0FWK3SGDQ": {
+      "ts": 1798742752,
+      "price": 18.29
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "jeans",
-        "g-star",
-        "midge",
-        "saddle",
-        "straight",
-        "mulher"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 43.2,
-      "ts": 1798656078.390687,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185726"
-    },
     {
       "tokens": [
         "lego",
@@ -10040,6 +10020,23 @@
       "ts": 1798741899.7193613,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185932"
+    },
+    {
+      "tokens": [
+        "termometro",
+        "cozinha",
+        "digital",
+        "meatmeet",
+        "leitura",
+        "5s",
+        "precisao"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 18.29,
+      "ts": 1798742752.0618556,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185933"
     }
   ],
   "pending_verify": {},
@@ -10207,20 +10204,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "adidas",
-        "strutter",
-        "par"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 30.43,
-      "ts": 1798656162.7008271,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292695",
-      "produto": "Adidas Strutter, 1 par"
-    },
     {
       "tokens": [
         "lego",
@@ -12840,7 +12823,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 390
+      "2026-12-31": 391
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -23964,24 +23947,18 @@
         "p": 71.15,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FWK3SGDQ": [
+      {
+        "ts": 1798742752,
+        "p": 18.29,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798736771,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292915",
-      "produto": "G-Star RAW G-STAR 3301 Skinny Calças de ganga para mulher (1 unidade)",
-      "promo": 40.76,
-      "market": 49.98,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 40.76 EUR é inferior à mediana de mercado (49.975 EUR), representando um desconto real de ~18%. Embora o desconto face à mediana seja in…",
-      "url": "https://www.amazon.es/dp/B0CVL1V9WM"
-    },
     {
       "ts": 1798737096,
       "channel": "Dezcontos.pt",
@@ -24163,6 +24140,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 71,15€ fica abaixo dos valores praticados no mercado nacional (81,32€ a 82,99€), representando um bom desconto para este conjunto topo d…",
       "url": "https://www.amazon.es/dp/B0FJM42WGY"
+    },
+    {
+      "ts": 1798742752,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185933",
+      "produto": "Meatmeet Termómetro de cozinha digital S1, 1 unidade",
+      "promo": 18.29,
+      "market": 20.66,
+      "disc": 11,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 18,29€ fica acima do registo mais baixo encontrado de 16,05€ e apresenta um desconto real insuficiente face ao valor habitual de mercado.",
+      "url": "https://www.amazon.es/dp/B0FWK3SGDQ"
     }
   ],
   "stage1_usage": {
@@ -24365,7 +24355,8 @@
       1798741256.2173817,
       1798741551.7780204,
       1798741884.531753,
-      1798741899.719319
+      1798741899.719319,
+      1798742752.0618055
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -24572,8 +24563,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 155,
-        "evaluated": 70,
+        "seen": 157,
+        "evaluated": 71,
         "published": 25,
         "super_published": 7
       }
@@ -24665,7 +24656,7 @@
         "super_published": 4
       },
       "2026-12-31": {
-        "seen": 27,
+        "seen": 28,
         "evaluated": 5,
         "published": 2,
         "super_published": 1
@@ -25235,10 +25226,10 @@
       "e2_batches": 99,
       "e2_batches_vision": 44,
       "rej_low_disc": 69,
-      "rej_no_sources": 58,
+      "rej_no_sources": 59,
       "rej_low_qual": 8,
-      "rej_dup": 101,
-      "rej_local": 24,
+      "rej_dup": 102,
+      "rej_local": 25,
       "amz_eu_checked": 36,
       "amz_eu_cheaper": 1,
       "ss_private_sent": 2,
