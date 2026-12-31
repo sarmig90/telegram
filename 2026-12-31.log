@@ -3636,3 +3636,26 @@
 15:46:01 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Máquina de lavar e secar roupa Samsung 11kg/6kg WD11DG5B15BEEP — O preço promocional de 494,02€ fica abaixo dos 599,20€ praticados pela Samsung e MEO, representando um desconto real de 18%. [Bloqueado Python: mediana real 599.20 EUR -> -18%]
 15:46:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 15:46:01 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 15:50:44 WET (#52993998111) =====
+15:50:44 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+15:50:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:50:45 | INFO | [Dezcontos.pt] Sem novas publicações.
+15:50:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:50:45 | INFO | [PortugalGeek] Sem novas publicações.
+15:50:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+15:50:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185911 (ASIN=B008AUY602, modelo=gemini-3.5-flash-lite)...
+15:50:55 | INFO | Pesquisa web [tinysearch] 'Estendal de jardim Brabantia Lift-O-Matic com 50 m de corda preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [326 hoje, 14082 mês]
+15:50:57 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (106.22 EUR vs mediana 151.62 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:50:58 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:50:58 | INFO | [Chollometro] Sem novas publicações.
+15:50:59 | INFO | Pesquisa reviews [tinysearch] 'Estendal de jardim Brabantia Lift-O-Matic 50 m review pros cons problemas' -> 10 resultado(s) [327 hoje, 14083 mês]
+15:50:59 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+15:50:59 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+15:50:59 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+15:50:59 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:50:59 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+15:50:59 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+15:50:59 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+15:50:59 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+15:51:02 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Estendal de jardim Brabantia Lift-O-Matic 50 m — O preço promocional de 106,22€ está abaixo da mediana de mercado (132,23€) e representa uma poupança real face ao preço habitual em Portugal. A marca Brabantia oferece alta qualidade e durabilidade, tornando esta uma compra sólida apesar do desconto percentual moderado face ao preço mais baixo encontrado. [Bloqueado Python (2.ª auditoria): mediana real 132.23 EUR -> -20%]
