@@ -4876,3 +4876,51 @@
 21:05:36 | INFO | [Descontos AINANAS] Sem novas publicações.
 21:05:37 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:05:37 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 21:10:51 WET (#53038868095) =====
+21:10:51 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+21:10:52 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:10:52 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:10:53 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:10:53 | INFO | [PortugalGeek] Sem novas publicações.
+21:10:53 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:10:54 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185951 (ASIN=B09XBNBMV9, modelo=gemini-3.5-flash-lite)...
+21:10:55 | INFO | Pesquisa web [tinysearch] 'Óculos de sol polarizados Hawkers ONE para homem e mulher preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [421 hoje, 14177 mês]
+21:11:00 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (15.24 EUR vs mediana 40.92 EUR, -63%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:11:00 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185952 (ASIN=B08SW67GXF, modelo=gemini-3.5-flash-lite)...
+21:11:08 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [221/900 hoje, 6990 mês]
+21:11:08 | INFO | Pesquisa web [tinysearch] 'Sapatilhas descalças SAGUARO para homem e mulher preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [422 hoje, 14178 mês]
+21:11:08 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:11:11 | INFO | Pesquisa web [ddgs] 'Sapatilhas descalças SAGUARO para homem e mulher preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 0/2 lojas indep. relevantes) [40 hoje, 2059 mês]
+21:11:14 | WARNING | Erro na pesquisa ddgs (Sapatilhas descalças SAGUARO para homem preço): No results found.
+21:11:24 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (23.52 EUR vs mediana 43.7 EUR, -46%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:11:24 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185953 (ASIN=B0DTQC86WC, modelo=gemini-3.5-flash-lite)...
+21:11:26 | INFO | Pesquisa web [tinysearch] 'Mala de beleza Janod Unicornio com 10 acessórios de imitação preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [423 hoje, 14179 mês]
+21:11:34 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (21.34 EUR vs mediana 29.99 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:11:34 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GT9G27JY): descontosAinanas/185954
+21:11:35 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:11:35 | INFO | [Chollometro] Sem novas publicações.
+21:11:36 | INFO | Pesquisa reviews [tinysearch] 'Óculos de sol polarizados Hawkers ONE para homem review pros cons problemas' -> 10 resultado(s) [424 hoje, 14180 mês]
+21:11:39 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [222/900 hoje, 6991 mês]
+21:11:39 | INFO | Reforço 2.ª auditoria [tinysearch] 'Sapatilhas descalças SAGUARO para homem e mulher 1 par preço Portugal Espanha' -> 1 resultado(s) (0 com preço, 0 indep., 0 hist.) [425 hoje, 14181 mês]
+21:11:41 | INFO | Pesquisa reviews [tinysearch] 'Sapatilhas descalças SAGUARO para homem e mulher (1 review pros cons problemas' -> 10 resultado(s) [426 hoje, 14182 mês]
+21:11:41 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:11:41 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:11:41 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:11:41 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:11:41 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+21:12:56 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+21:12:56 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+21:12:56 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+21:13:06 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (17/95 hoje)): Óculos de sol polarizados Hawkers ONE para homem e mulher (1 unidade) (-62% / 24.75 EUR)
+21:13:06 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Sapatilhas descalças SAGUARO para homem e mulher (1 par) — Embora o desconto percentual seja alto, o preço promocional (23,52€) é inferior ao mínimo encontrado em retalhistas independentes (34,00€), sugerindo possível erro de preço ou variante específica não confirmada; falta histórico de preço para validar a autenticidade do desconto face ao PVPR de 43,70€.
+21:13:07 | INFO | Pesquisa reviews [tinysearch] 'Janod Mala de Maquilhagem Unicórnio J06465 com 10 review pros cons problemas' -> 10 resultado(s) [427 hoje, 14183 mês]
+21:13:07 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:13:07 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:13:07 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:13:07 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:13:07 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+21:13:07 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+21:13:07 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1665. The request's expected output tokens exceed the enforc…
+21:13:07 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+21:13:14 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Janod Mala de Maquilhagem Unicórnio J06465 com 10 acessórios — O desconto real face à mediana de retalhistas PT (29,99€) é de apenas 28,8%, abaixo do limiar de 35%. Sem histórico de preço Amazon nem mínimo anterior comprovado, não há via de aprovação. O preço promocional de 21,34€ é razoável mas o desconto não é suficientemente forte para recomendar como imperdível.
