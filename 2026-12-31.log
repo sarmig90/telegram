@@ -2377,3 +2377,23 @@
 11:06:34 | INFO | [Descontos AINANAS] Sem novas publicações.
 11:06:34 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:06:34 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 11:11:03 WET (#52953956245) =====
+11:11:03 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+11:11:05 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:11:05 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/292627): bilbiamtengarsada/292847
+11:11:05 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292848 (ASIN=B0DLX3CBYP, modelo=gemini-3.5-flash-lite)...
+11:11:08 | INFO | Pesquisa web [tinysearch] 'Under Armour Challenger Calças de fato de treino para homem preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [192 hoje, 13948 mês]
+11:11:13 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (30.49 EUR vs mediana 47.96 EUR, -36%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:11:14 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:11:14 | INFO | [PortugalGeek] Sem novas publicações.
+11:11:14 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:11:14 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0BX9DNN6K): descontosAinanas/185860
+11:11:14 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0FJM24KXM): descontosAinanas/185861
+11:11:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:11:14 | INFO | [Chollometro] Sem novas publicações.
+11:11:16 | INFO | Pesquisa reviews [tinysearch] 'Under Armour Calças de fato de treino Challenger review pros cons problemas' -> 10 resultado(s) [193 hoje, 13949 mês]
+11:11:16 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+11:12:01 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+11:12:01 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:12:08 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (10/16 hoje)): Under Armour Calças de fato de treino Challenger para homem (1 unidade) (-36% / 17.47 EUR)
