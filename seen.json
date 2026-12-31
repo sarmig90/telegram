@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291658",
     "bilbiamtengarsada/291659",
     "descontosAinanas/185049",
     "descontosAinanas/185050",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/292777",
     "bilbiamtengarsada/292778",
     "bilbiamtengarsada/292779",
-    "descontosAinanas/185776"
+    "descontosAinanas/185776",
+    "descontosAinanas/185777"
   ],
   "alerted_items": {
     "asin:B00XAFFABQ": {
@@ -4208,6 +4208,10 @@
     "asin:B0FC7NDLPX": {
       "ts": 1798678251,
       "price": 16.25
+    },
+    "asin:B0191THL52": {
+      "ts": 1798679459,
+      "price": 5.91
     }
   },
   "evaluated_fingerprints": [
@@ -11766,6 +11770,26 @@
       "ts": 1798678251.297294,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292779"
+    },
+    {
+      "tokens": [
+        "cartolina",
+        "apli",
+        "170g/m2",
+        "pack",
+        "50",
+        "folhas"
+      ],
+      "codes": [
+        "170g/m2"
+      ],
+      "strong_codes": [
+        "170g/m2"
+      ],
+      "price": 5.91,
+      "ts": 1798679459.3024778,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185777"
     }
   ],
   "pending_verify": {},
@@ -11803,7 +11827,8 @@
       1798677089.4836206,
       1798677380.885733,
       1798677386.7644944,
-      1798677967.0320656
+      1798677967.0320656,
+      1798679461.1629658
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [],
@@ -14851,7 +14876,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 31
+      "2026-12-31": 33
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25950,24 +25975,18 @@
         "p": 16.25,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0191THL52": [
+      {
+        "ts": 1798679459,
+        "p": 5.91,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798674108,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292756",
-      "produto": "L'Oréal Paris Accord Parfait Base de maquilhagem em pó hidratante (1 unidade)",
-      "promo": 6.7,
-      "market": 9.44,
-      "disc": 29,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 6,70€ representa um desconto de ~29% face ao preço mínimo de mercado (9,44€) e ~33% face à média de 90 dias (10,04€). Embora o desconto…",
-      "url": "https://www.amazon.es/dp/B012F4Y356"
-    },
     {
       "ts": 1798674108,
       "channel": "Dezcontos.pt",
@@ -26149,6 +26168,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "Embora o desconto real face ao mercado atual seja de cerca de 10%, o preço de 16,25€ situa-se abaixo do valor praticado pelos retalhistas especializados, sendo…",
       "url": "https://www.amazon.es/dp/B0FC7NDLPX"
+    },
+    {
+      "ts": 1798679462,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185777",
+      "produto": "APLI Cartolina A4 170g/m², pack de 50 folhas",
+      "promo": 5.91,
+      "market": 7.25,
+      "disc": 18,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "A mediana dos preços de retalhistas independentes é 6,50 €, logo o desconto real é de 9 % (0,59 €), muito abaixo do mínimo de 35 % exigido para ser considerado…",
+      "url": "https://www.amazon.es/dp/B0191THL52"
     }
   ],
   "stage1_usage": {
@@ -26521,7 +26553,8 @@
       1798677377.0284677,
       1798677692.0173023,
       1798677964.3995373,
-      1798678251.2972534
+      1798678251.2972534,
+      1798679459.3024333
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26727,7 +26760,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 2
+        "seen": 3,
+        "evaluated": 1
       }
     },
     "chollometro": {
@@ -27374,18 +27408,18 @@
       }
     },
     "2026-12-31": {
-      "e1_candidates": 12,
-      "e2_audited": 12,
+      "e1_candidates": 13,
+      "e2_audited": 13,
       "e2_approved": 5,
-      "e2_rejected": 7,
-      "e2_batches": 8,
+      "e2_rejected": 8,
+      "e2_batches": 9,
       "rej_low_disc": 8,
-      "rej_no_sources": 4,
+      "rej_no_sources": 5,
       "rej_dup": 4,
       "amz_eu_checked": 1,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
-          "429": 7
+          "429": 8
         }
       }
     }
