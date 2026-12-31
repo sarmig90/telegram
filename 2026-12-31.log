@@ -2329,3 +2329,31 @@
 10:55:51 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Razer Reclusa X Mini 65% Teclado mecânico — O teclado apresenta um desconto real de 31% face à mediana de mercado (72,95€), ficando abaixo dos preços habituais registados em Portugal. [Bloqueado Python: teto média 90d 71.15 EUR (lojas 72.94 EUR) -> -29%]
 10:55:51 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 10:55:51 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 11:01:14 WET (#52952595338) =====
+11:01:14 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+11:01:15 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:01:16 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292843 (ASIN=B0DYFMMVNW, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:01:21 | INFO | Pesquisa web [tinysearch] 'PLAYMOBIL Animals Friends 71852 Conjunto de casa de animais com preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [184 hoje, 13940 mês]
+11:01:23 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (57.58 EUR vs mediana 119.99 EUR, -52%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:01:24 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292844 (ASIN=B08DPPY1SC, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:01:31 | INFO | Pesquisa web [tinysearch] 'Philips Avent SCF293/00 Esterilizador e secador elétrico para até 6 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [185 hoje, 13941 mês]
+11:01:38 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (60.98 EUR vs mediana 104.79 EUR, -42%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:01:38 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:01:38 | INFO | [PortugalGeek] Sem novas publicações.
+11:01:38 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:01:39 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B082PBLSPT): descontosAinanas/185858
+11:01:39 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185859 (ASIN=B0FPXDQM2S, modelo=gemini-3.5-flash-lite)...
+11:01:41 | INFO | Pesquisa web [tinysearch] 'Carro de corrida LEGO Speed Champions McLaren W1 com 287 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [186 hoje, 13942 mês]
+11:01:52 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): LEGO Speed Champions McLaren W1 (77257, 287 peças) — O preço promocional de 20,32€ na Amazon.es é competitivo face à mediana de mercado (cerca de 24,89€), mas o desconto real ronda os 18%, ficando abaixo do limiar de 35% necessário para ser considerado imperdível.
+11:01:52 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:01:52 | INFO | [Chollometro] Sem novas publicações.
+11:01:53 | INFO | Pesquisa reviews [tinysearch] 'PLAYMOBIL Animals & Friends Mansão de Animais 71852 review pros cons problemas' -> 10 resultado(s) [187 hoje, 13943 mês]
+11:01:55 | INFO | Pesquisa reviews [tinysearch] 'Philips Avent SCF293/00 Esterilizador e secador elétrico review pros cons problemas' -> 10 resultado(s) [188 hoje, 13944 mês]
+11:01:55 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+11:02:40 | WARNING | Timeout/erro em gemini-helium (The read operation timed out) — failover imediato.
+11:02:40 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:03:00 | INFO | Amazon EU [B0DYFMMVNW]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 57.58 € [92/900 hoje, 6861 mês]
+11:03:04 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (9/16 hoje)): PLAYMOBIL Animals & Friends Mansão de Animais 71852 (162 pcs) (-52% / 62.41 EUR)
+11:03:08 | INFO | Amazon EU [B08DPPY1SC]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 60.98 € [95/900 hoje, 6864 mês]
+11:03:13 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (9/16 hoje)): Philips Avent SCF293/00 Esterilizador e secador elétrico (6 biberões) (-42% / 43.81 EUR)
