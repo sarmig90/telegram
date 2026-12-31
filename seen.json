@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291708",
-    "bilbiamtengarsada/291709",
     "bilbiamtengarsada/291710",
     "chollometro/91197",
     "bilbiamtengarsada/291711",
@@ -2005,13 +2003,11 @@
     "descontosAinanas/185863",
     "chollometro/91330",
     "descontosAinanas/185864",
-    "descontosAinanas/185865"
+    "descontosAinanas/185865",
+    "bilbiamtengarsada/292852",
+    "descontosAinanas/185866"
   ],
   "alerted_items": {
-    "asin:B0087NAWYQ": {
-      "ts": 1798630030,
-      "price": 100.09
-    },
     "asin:B0F8VTMFSJ": {
       "ts": 1798630347,
       "price": 6.26
@@ -2618,10 +2614,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0087NAWYQ": {
-      "ts": 1798629957,
-      "price": 100.09
-    },
     "asin:B0DHGR23CN": {
       "ts": 1798630266,
       "price": 51.83
@@ -4131,29 +4123,13 @@
     "asin:B0FDFJC9PB": {
       "ts": 1798716369,
       "price": 29.94
+    },
+    "asin:B0HBXZWFMV": {
+      "ts": 1798716670,
+      "price": 8.27
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "sena",
-        "smh10-10",
-        "auricular",
-        "bluetooth",
-        "intercomunicador",
-        "motociclo"
-      ],
-      "codes": [
-        "smh10-10"
-      ],
-      "strong_codes": [
-        "smh10-10"
-      ],
-      "price": 100.09,
-      "ts": 1798629957.3569636,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292573"
-    },
     {
       "tokens": [
         "bosch",
@@ -11346,6 +11322,27 @@
       "ts": 1798716369.9483182,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185864"
+    },
+    {
+      "tokens": [
+        "nivea",
+        "face",
+        "creme",
+        "limpeza",
+        "facial",
+        "iluminador",
+        "vitamina",
+        "100",
+        "ml"
+      ],
+      "codes": [
+        "100"
+      ],
+      "strong_codes": [],
+      "price": 8.27,
+      "ts": 1798716670.5999005,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292852"
     }
   ],
   "pending_verify": {},
@@ -11404,7 +11401,8 @@
       1798706830.941402,
       1798709052.6368058,
       1798709577.585169,
-      1798709583.621003
+      1798709583.621003,
+      1798716761.4881546
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -11439,30 +11437,14 @@
       "ts": 1798716078,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-4-hydrogen": {
+      "ts": 1798716672,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "sena",
-        "smh10-10",
-        "auricular",
-        "bluetooth",
-        "intercomunicador",
-        "motociclo"
-      ],
-      "codes": [
-        "smh10-10"
-      ],
-      "strong_codes": [
-        "smh10-10"
-      ],
-      "price": 100.09,
-      "ts": 1798630030.0783947,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292573",
-      "produto": "Sena SMH10-10 Auricular Bluetooth e intercomunicador para motociclo, 1 unidade"
-    },
     {
       "tokens": [
         "educa",
@@ -14479,7 +14461,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 202
+      "2026-12-31": 204
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14564,13 +14546,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GLRM6KZG": [
-      {
-        "ts": 1798369911,
-        "p": 91.48,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0107S4IHK": [
       {
         "ts": 1798369948,
@@ -25590,24 +25565,18 @@
         "p": 29.94,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0HBXZWFMV": [
+      {
+        "ts": 1798716670,
+        "p": 8.27,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798711394,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185838",
-      "produto": "Jogo Bluey's Happy Snaps Edição Deluxe (Nintendo Switch)",
-      "promo": 18.19,
-      "market": 20.0,
-      "disc": 9,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Face à mediana de mercado de 20,00 € em 3 retalhistas independentes, o preço promocional de 18,19 € representa apenas 9% de desconto real, muito abaixo do crit…",
-      "url": "https://www.amazon.es/dp/B0GVF9MJ25"
-    },
     {
       "ts": 1798712488,
       "channel": "Descontos AINANAS",
@@ -25789,6 +25758,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 32,99€ fica consideravelmente abaixo da mediana de mercado e do PVP habitual de 54,95€, garantindo um desconto real de 40% face ao valor…",
       "url": "https://www.amazon.es/dp/B0D6NNCGT9"
+    },
+    {
+      "ts": 1798716762,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292852",
+      "produto": "NIVEA Face+ Gel-creme facial iluminador com vitamina C 100 ml (Pack de 2 unidades)",
+      "promo": 8.27,
+      "market": 5.99,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Preço habitual 2×5,99 €=11,98 €, promo 8,27 € → poupança 3,71 € (31 %). Apesar do desconto ser significativo, não atinge 35 % nem há histórico comprovado, por…",
+      "url": "https://www.amazon.es/dp/B0HBXZWFMV"
     }
   ],
   "stage1_usage": {
@@ -25881,7 +25863,8 @@
       1798716065.5479321,
       1798716074.9875896,
       1798716309.917971,
-      1798716369.9482782
+      1798716369.9482782,
+      1798716670.59986
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25991,8 +25974,8 @@
         "super_published": 57
       },
       "2026-12-31": {
-        "seen": 91,
-        "evaluated": 82,
+        "seen": 92,
+        "evaluated": 83,
         "published": 37,
         "super_published": 19
       }
@@ -26088,7 +26071,7 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 88,
+        "seen": 89,
         "evaluated": 30,
         "published": 12,
         "super_published": 3
@@ -26742,23 +26725,23 @@
       }
     },
     "2026-12-31": {
-      "e1_candidates": 76,
-      "e2_audited": 76,
+      "e1_candidates": 77,
+      "e2_audited": 77,
       "e2_approved": 49,
-      "e2_rejected": 25,
-      "e2_batches": 51,
+      "e2_rejected": 26,
+      "e2_batches": 52,
       "e2_batches_vision": 33,
       "rej_low_disc": 37,
-      "rej_no_sources": 24,
+      "rej_no_sources": 25,
       "rej_low_qual": 2,
-      "rej_dup": 66,
+      "rej_dup": 67,
       "rej_local": 9,
       "amz_eu_checked": 16,
       "amz_eu_cheaper": 1,
       "ss_private_sent": 2,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
-          "429": 15
+          "429": 16
         },
         "gemini-helium": {
           "429": 1,
@@ -26767,13 +26750,14 @@
         },
         "gemini-4-hydrogen": {
           "5xx": 14,
-          "to": 2
+          "to": 2,
+          "429": 1
         },
         "gemini-3.8-flash": {
-          "5xx": 7
+          "5xx": 8
         },
         "gemini-3.6-flash": {
-          "5xx": 3
+          "5xx": 4
         },
         "groq:openai/gpt-oss-120b": {
           "429": 1
