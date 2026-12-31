@@ -6,12 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185057",
-    "bilbiamtengarsada/291663",
-    "descontosAinanas/185058",
-    "descontosAinanas/185059",
-    "bilbiamtengarsada/291664",
-    "descontosAinanas/185060",
     "descontosAinanas/185061",
     "descontosAinanas/185062",
     "chollometro/91180",
@@ -2005,7 +1999,13 @@
     "descontosAinanas/185787",
     "descontosAinanas/185788",
     "descontosAinanas/185789",
-    "descontosAinanas/185790"
+    "descontosAinanas/185790",
+    "descontosAinanas/185791",
+    "descontosAinanas/185792",
+    "descontosAinanas/185793",
+    "descontosAinanas/185794",
+    "descontosAinanas/185795",
+    "chollometro/91321"
   ],
   "alerted_items": {
     "asin:B092ZDVNBN": {
@@ -2617,14 +2617,6 @@
     "asin:B00XAFFABQ": {
       "ts": 1798623986,
       "price": 3.33
-    },
-    "asin:B0FJM24KXM": {
-      "ts": 1798614109,
-      "price": 45.73
-    },
-    "asin:B0HJWTP1JK": {
-      "ts": 1798614139,
-      "price": 274.36
     },
     "asin:B09PFYS1ZZ": {
       "ts": 1798614347,
@@ -4168,52 +4160,13 @@
     "asin:B0FPXH19C6": {
       "ts": 1798699851,
       "price": 36.95
+    },
+    "asin:B08ZCYRZLR": {
+      "ts": 1798700753,
+      "price": 12.99
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "aparador",
-        "multifuncoes",
-        "philips",
-        "serie",
-        "5000",
-        "11"
-      ],
-      "codes": [
-        "5000"
-      ],
-      "strong_codes": [
-        "5000"
-      ],
-      "price": 45.73,
-      "ts": 1798614109.5436573,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185577"
-    },
-    {
-      "tokens": [
-        "smartphone",
-        "poco",
-        "x8",
-        "6gb+128gb",
-        "ecra",
-        "amoled",
-        "83",
-        "5k",
-        "bateria"
-      ],
-      "codes": [
-        "6gb+128gb"
-      ],
-      "strong_codes": [
-        "6gb+128gb"
-      ],
-      "price": 274.36,
-      "ts": 1798614139.0687897,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185578"
-    },
     {
       "tokens": [
         "qualidade",
@@ -11521,6 +11474,24 @@
       "ts": 1798699851.7070436,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185784"
+    },
+    {
+      "tokens": [
+        "peluche",
+        "disney",
+        "minnie",
+        "mouse",
+        "25",
+        "cm",
+        "simba",
+        "toys"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.99,
+      "ts": 1798700753.9005592,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91321"
     }
   ],
   "pending_verify": {},
@@ -14594,7 +14565,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 40
+      "2026-12-31": 41
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25698,24 +25669,18 @@
         "p": 412.38,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B08ZCYRZLR": [
+      {
+        "ts": 1798700753,
+        "p": 12.99,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798674660,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292759",
-      "produto": "Tonka Steel Classics Grua de construção",
-      "promo": 65.74,
-      "market": 91.48,
-      "disc": 28,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "A confiança é baixa por falta de retalhistas independentes com o mesmo modelo exato para comparação direta. O desconto calculado baseia-se no preço de referênc…",
-      "url": "https://www.amazon.es/dp/B08VJL1M64"
-    },
     {
       "ts": 1798675284,
       "channel": "Dezcontos.pt",
@@ -25897,6 +25862,19 @@
       "stage": "Etapa 1 (gemini-3.1-flash-lite)",
       "reason": "A ausência de fontes externas independentes impede a validação do preço de mercado habitual, resultando numa confiança baixa. O desconto anunciado de 25% não c…",
       "url": "https://www.amazon.es/dp/B0HTSLZ463"
+    },
+    {
+      "ts": 1798700753,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91321",
+      "produto": "Simba Toys Peluche Minnie Mouse 25 cm (Ref: 6315870227)",
+      "promo": 12.99,
+      "market": 18.42,
+      "disc": 29,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
+      "reason": "O preço de 12,99€ representa um desconto real de cerca de 30% face à média dos retalhistas independentes (aprox. 18,50€), não atingindo o limiar de 35% para se…",
+      "url": "https://www.amazon.es/dp/B08ZCYRZLR"
     }
   ],
   "stage1_usage": {
@@ -26274,7 +26252,8 @@
       1798682480.6752229,
       1798683062.5497472,
       1798699578.188638,
-      1798699851.7069876
+      1798699851.7069876,
+      1798700753.9005187
     ],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -26480,7 +26459,7 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 15,
+        "seen": 20,
         "evaluated": 5,
         "published": 3,
         "super_published": 1
@@ -26571,6 +26550,10 @@
         "evaluated": 10,
         "published": 6,
         "super_published": 4
+      },
+      "2026-12-31": {
+        "seen": 1,
+        "evaluated": 1
       }
     },
     "portugalgeek": {
@@ -27135,16 +27118,16 @@
       "e2_approved": 8,
       "e2_rejected": 8,
       "e2_batches": 12,
-      "rej_low_disc": 8,
+      "rej_low_disc": 9,
       "rej_no_sources": 6,
-      "rej_dup": 11,
+      "rej_dup": 16,
+      "rej_local": 1,
       "amz_eu_checked": 1,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
           "429": 11
         }
-      },
-      "rej_local": 1
+      }
     }
   }
 }
