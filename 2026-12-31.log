@@ -3552,3 +3552,32 @@
 15:20:58 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
 15:20:58 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 15:21:01 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (40/95 hoje)): Garnier Fructis Sérum Spray Método Caracóis 150ml, Pack de 2 (-35% / 4.45 EUR)
+
+===== RUN 2026-12-31 15:25:51 WET (#52990267191) =====
+15:25:51 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+15:25:52 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+15:25:52 | INFO | [Dezcontos.pt] Sem novas publicações.
+15:25:52 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+15:25:52 | INFO | [PortugalGeek] Sem novas publicações.
+15:25:52 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+15:25:53 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185905 (ASIN=B081K96KN6, modelo=gemini-3.5-flash-lite)...
+15:25:55 | INFO | Pesquisa web [tinysearch] 'Leggings à boca de sino ONLY KOGPAIGE para criança preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [318 hoje, 14074 mês]
+15:26:00 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): ONLY Leggings à boca de sino KOGPAIGE para criança (1 unidade) — O preço promocional de 11,04€ na Amazon.es apresenta um desconto real de 35% face ao preço de mercado habitual de referência (16,99€). [Bloqueado Python: mediana real 15.99 EUR -> -31%]
+15:26:00 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185906 (ASIN=B083J63BXH, modelo=gemini-3.5-flash-lite)...
+15:26:01 | INFO | Pesquisa web [tinysearch] 'Pack de 4 fronhas Utopia Bedding com fecho tipo envelope preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [319 hoje, 14075 mês]
+15:26:04 | INFO | Pesquisa web [tinysearch] 'de 4 fronhas Utopia Bedding com fecho tipo preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 3/2 lojas indep. relevantes) [320 hoje, 14076 mês]
+15:26:11 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (8.68 EUR vs mediana 15.75 EUR, -45%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+15:26:11 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FN4DR4VK): descontosAinanas/185907
+15:26:12 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+15:26:13 | INFO | [Chollometro] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/292863): chollometro/91340
+15:26:14 | INFO | Pesquisa reviews [tinysearch] 'Pack de 4 fronhas Utopia Bedding com fecho review pros cons problemas' -> 10 resultado(s) [321 hoje, 14077 mês]
+15:26:14 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+15:26:14 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+15:26:14 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+15:26:14 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+15:26:14 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+15:26:14 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+15:26:14 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+15:26:14 | WARNING | Quota diária (TPD) esgotada em Groq (openai/gpt-oss-120b) — failover imediato. Detalhe API: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199273, Requested 3218. Please try again in 17m56.112s. Need more toke…
+15:26:14 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+15:26:15 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Utopia Bedding Pack de 4 fronhas (40x80cm ou 60x60cm) com fecho envelope — O preço promocional de 8,68€ é ligeiramente superior ao mínimo encontrado em comparadores independentes (8,11€ na idealo.es), resultando num desconto real de apenas 3% face ao mercado. A 'média de 90 dias' de 15,75€ parece inflacionada ou referir-se a variantes diferentes, mas o preço de mercado real é estável em torno dos 8-9€. Não é uma oportunidade de compra significativa face ao preço de mercado corrente. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
