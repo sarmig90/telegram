@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291810",
     "bilbiamtengarsada/291811",
     "bilbiamtengarsada/291812",
     "bilbiamtengarsada/291813",
@@ -2005,17 +2004,10 @@
     "descontosAinanas/185914",
     "chollometro/91344",
     "descontosAinanas/185915",
-    "descontosAinanas/185916"
+    "descontosAinanas/185916",
+    "bilbiamtengarsada/292926"
   ],
   "alerted_items": {
-    "asin:B0DV6F5ZY2": {
-      "ts": 1798651967,
-      "price": 13.07
-    },
-    "asin:B0CFVZG5TR": {
-      "ts": 1798651970,
-      "price": 39.0
-    },
     "asin:B0FZXNC16D": {
       "ts": 1798652285,
       "price": 63.01
@@ -3917,6 +3909,9 @@
     "asin:B0FRXK5NRY": {
       "ts": 1798738301,
       "price": 37.72
+    },
+    "url:dezcontos.pt/promocoes/top-vendas": {
+      "ts": 1798738565
     }
   },
   "evaluated_fingerprints": [
@@ -10346,6 +10341,25 @@
       "ts": 1798738301.2696831,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185916"
+    },
+    {
+      "tokens": [
+        "nem",
+        "ultimo",
+        "dia",
+        "ano",
+        "abrandamos",
+        "aqui",
+        "ficam",
+        "as",
+        "melhores"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": null,
+      "ts": 1798738565.69493,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292926"
     }
   ],
   "pending_verify": {},
@@ -10506,45 +10520,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "collistar",
-        "infinito",
-        "mascara",
-        "pestanas",
-        "castanha",
-        "ml"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 13.07,
-      "ts": 1798651967.513414,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292676",
-      "produto": "Collistar Infinito Máscara de pestanas castanha, 7,5 ml"
-    },
-    {
-      "tokens": [
-        "lego",
-        "disney",
-        "stitch",
-        "43249",
-        "figura",
-        "construcao",
-        "articulada"
-      ],
-      "codes": [
-        "43249"
-      ],
-      "strong_codes": [
-        "43249"
-      ],
-      "price": 39.0,
-      "ts": 1798651970.103593,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292677",
-      "produto": "LEGO Disney Stitch 43249 Figura de construção articulada"
-    },
     {
       "tokens": [
         "brooks",
@@ -13244,7 +13219,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 371
+      "2026-12-31": 372
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13311,7 +13286,7 @@
       "2026-12-28": 490,
       "2026-12-29": 471,
       "2026-12-30": 346,
-      "2026-12-31": 188
+      "2026-12-31": 189
     },
     "vinted": {
       "2026-12-13": 6,
@@ -24369,19 +24344,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1798731961,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185910",
-      "produto": "Máquina de lavar e secar roupa Samsung 11kg/6kg WD11DG5B15BEEP",
-      "promo": 494.02,
-      "market": 599.2,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 494,02€ fica abaixo dos 599,20€ praticados pela Samsung e MEO, representando um desconto real de 18%. [Bloqueado Python: mediana real 59…",
-      "url": "https://www.amazon.es/dp/B0DV9T8Y2D"
-    },
-    {
       "ts": 1798732262,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185911",
@@ -24562,6 +24524,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O produto apresenta um desconto inferior a 20% face ao preço normal encontrado na Amazon, sem histórico de preços verificado em fontes externas independentes.",
       "url": "https://www.amazon.es/dp/B0FRXK5NRY"
+    },
+    {
+      "ts": 1798738565,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292926",
+      "produto": "Múltiplos produtos (post agregador de topo de vendas do canal Dezcontos.pt)",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A publicação fornecida é uma página de listagem genérica com vários produtos em destaque e não uma oferta específica de um único artigo, impossibilitando a val…",
+      "url": "https://www.dezcontos.pt/promocoes/top-vendas#resultados"
     }
   ],
   "stage1_usage": {
@@ -24752,7 +24727,8 @@
       1798737680.6360333,
       1798737969.1547306,
       1798737981.372905,
-      1798738301.269643
+      1798738301.269643,
+      1798738565.6948946
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -24862,8 +24838,8 @@
         "super_published": 57
       },
       "2026-12-31": {
-        "seen": 165,
-        "evaluated": 148,
+        "seen": 166,
+        "evaluated": 149,
         "published": 60,
         "super_published": 37
       }
@@ -25621,7 +25597,7 @@
       "e2_batches": 93,
       "e2_batches_vision": 38,
       "rej_low_disc": 66,
-      "rej_no_sources": 55,
+      "rej_no_sources": 56,
       "rej_low_qual": 8,
       "rej_dup": 95,
       "rej_local": 21,
