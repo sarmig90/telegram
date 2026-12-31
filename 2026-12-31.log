@@ -1287,3 +1287,26 @@
 07:31:02 | INFO | [Descontos AINANAS] Sem novas publicações.
 07:31:03 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 07:31:03 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 07:35:37 WET (#52924547923) =====
+07:35:37 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+07:35:38 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+07:35:38 | INFO | [Dezcontos.pt] Sem novas publicações.
+07:35:39 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+07:35:39 | INFO | [PortugalGeek] Sem novas publicações.
+07:35:39 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+07:35:39 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185802 (ASIN=B0G16Q26WY, modelo=gemini-3.1-flash-lite)...
+07:35:43 | INFO | Pesquisa web [tinysearch] 'Secador de cabelo Braun IONTEC de 2200W com 3 temperaturas preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [42 hoje, 13798 mês]
+07:35:47 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (35.48 EUR vs mediana 65.16 EUR, -46%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+07:35:47 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0G2BZ5JN9): descontosAinanas/185803
+07:35:47 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+07:35:47 | INFO | [Chollometro] Sem novas publicações.
+07:35:49 | INFO | Pesquisa reviews [tinysearch] 'Secador de cabelo Braun IONTEC HD226 (2200W review pros cons problemas' -> 10 resultado(s) [43 hoje, 13799 mês]
+07:35:49 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+07:35:49 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+07:35:49 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+07:35:49 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+07:35:49 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+07:35:50 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+07:35:50 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+07:35:52 | INFO | [Descontos AINANAS] ALERTA 1 FONTE enviado no privado (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (13/95 hoje)): Braun HD226 Secador de cabelo, 1 unidade (-54% / 41.42 EUR)
