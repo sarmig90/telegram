@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291667",
-    "bilbiamtengarsada/291668",
     "descontosAinanas/185071",
     "chollometro/91183",
     "descontosAinanas/185072",
@@ -2005,7 +2003,9 @@
     "chollometro/91323",
     "descontosAinanas/185807",
     "descontosAinanas/185808",
-    "descontosAinanas/185809"
+    "descontosAinanas/185809",
+    "descontosAinanas/185810",
+    "descontosAinanas/185811"
   ],
   "alerted_items": {
     "asin:B0BCPWJ43P": {
@@ -4152,6 +4152,10 @@
     "asin:B0HJZXTZQV": {
       "ts": 1798704960,
       "price": 27.88
+    },
+    "asin:B004R9PRTY": {
+      "ts": 1798705255,
+      "price": 13.31
     }
   },
   "evaluated_fingerprints": [
@@ -11465,6 +11469,25 @@
       "ts": 1798704658.1947994,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185807"
+    },
+    {
+      "tokens": [
+        "ralador",
+        "cozinha",
+        "wmf",
+        "profi",
+        "plus",
+        "resistente",
+        "ferrugem",
+        "apto",
+        "maquina"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 13.31,
+      "ts": 1798705255.1264029,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185810"
     }
   ],
   "pending_verify": {},
@@ -14452,7 +14475,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 46
+      "2026-12-31": 47
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -25556,24 +25579,18 @@
         "p": 3.92,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B004R9PRTY": [
+      {
+        "ts": 1798705255,
+        "p": 13.31,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798676781,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292770",
-      "produto": "Hoopond Rato gaming com fios e estrutura alveolar, 1 unidade",
-      "promo": 18.6,
-      "market": 14.57,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.1-flash-lite)",
-      "reason": "Embora o preço seja inferior à média de 90 dias indicada, existem alternativas no mercado português (KIBO e Worten) com preços inferiores ou muito próximos, nã…",
-      "url": "https://www.amazon.es/dp/B0BPBQ96DJ"
-    },
     {
       "ts": 1798676795,
       "channel": "Dezcontos.pt",
@@ -25755,12 +25772,26 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto anunciado de 52% face ao preço anterior na Amazon, a oferta não pode ser validada com confiança por falta de concorrentes independentes sufi…",
       "url": "https://www.amazon.es/dp/B09DDBZMWH"
+    },
+    {
+      "ts": 1798705255,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185810",
+      "produto": "WMF Ralador Profi Plus",
+      "promo": 13.31,
+      "market": 15.75,
+      "disc": 15,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O produto encontra-se a 13,31€ na Amazon, apresentando um desconto real de 51% face à mediana de mercado de 31,60€. [Bloqueado Python: teto média 90d 15.75 EUR…",
+      "url": "https://www.amazon.es/dp/B004R9PRTY"
     }
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
       1798704082.3334615,
-      1798704658.1947584
+      1798704658.1947584,
+      1798705255.1263642
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25967,8 +25998,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 33,
-        "evaluated": 9,
+        "seen": 35,
+        "evaluated": 10,
         "published": 3,
         "super_published": 1
       }
@@ -26626,9 +26657,9 @@
       "e2_approved": 8,
       "e2_rejected": 8,
       "e2_batches": 13,
-      "rej_low_disc": 11,
+      "rej_low_disc": 12,
       "rej_no_sources": 7,
-      "rej_dup": 25,
+      "rej_dup": 26,
       "rej_local": 3,
       "amz_eu_checked": 1,
       "ss_private_sent": 1,
