@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185175",
     "descontosAinanas/185176",
     "descontosAinanas/185177",
     "descontosAinanas/185178",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185907",
     "chollometro/91340",
     "descontosAinanas/185908",
-    "descontosAinanas/185909"
+    "descontosAinanas/185909",
+    "descontosAinanas/185910"
   ],
   "alerted_items": {
     "asin:B0GJZC1M2J": {
@@ -3977,6 +3977,10 @@
     "asin:B00D6Z6SDY": {
       "ts": 1798731664,
       "price": 18.8
+    },
+    "asin:B0DV9T8Y2D": {
+      "ts": 1798731957,
+      "price": 494.02
     }
   },
   "evaluated_fingerprints": [
@@ -10666,6 +10670,30 @@
       "ts": 1798731664.4616642,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185909"
+    },
+    {
+      "tokens": [
+        "maquina",
+        "lavar",
+        "secar",
+        "roupa",
+        "samsung",
+        "11kg/6kg",
+        "ai",
+        "ecobubble",
+        "airwash",
+        "vapor"
+      ],
+      "codes": [
+        "11kg/6kg"
+      ],
+      "strong_codes": [
+        "11kg/6kg"
+      ],
+      "price": 494.02,
+      "ts": 1798731957.8130822,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185910"
     }
   ],
   "pending_verify": {},
@@ -13594,7 +13622,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 324
+      "2026-12-31": 325
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13661,7 +13689,7 @@
       "2026-12-28": 490,
       "2026-12-29": 471,
       "2026-12-30": 346,
-      "2026-12-31": 154
+      "2026-12-31": 157
     },
     "vinted": {
       "2026-12-13": 6,
@@ -13679,13 +13707,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GWMG1R31": [
-      {
-        "ts": 1798384301,
-        "p": 64.06,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0DQQFJC9W": [
       {
         "ts": 1798384323,
@@ -24720,24 +24741,18 @@
         "p": 18.8,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DV9T8Y2D": [
+      {
+        "ts": 1798731957,
+        "p": 494.02,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798726487,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292897",
-      "produto": "Stoeury Pack de 10 pares de meias desportivas curtas de algodão para homem (Tamanho 35-38)",
-      "promo": 9.99,
-      "market": 0.0,
-      "disc": 33,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Preço promocional 9,99 € comparado com a média de 90 dias de 14,99 €; desconto real 33 % sem histórico mínimo comprovado e sem fontes independentes suficientes.",
-      "url": "https://www.amazon.es/dp/B0DMZLBT7N"
-    },
     {
       "ts": 1798727191,
       "channel": "Descontos AINANAS",
@@ -24919,6 +24934,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto atrativo face ao retalho verificado, a oferta não atinge o limiar de confiança alta por existir apenas uma fonte de mercado independente na…",
       "url": "https://www.amazon.es/dp/B00D6Z6SDY"
+    },
+    {
+      "ts": 1798731961,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185910",
+      "produto": "Máquina de lavar e secar roupa Samsung 11kg/6kg WD11DG5B15BEEP",
+      "promo": 494.02,
+      "market": 599.2,
+      "disc": 18,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 494,02€ fica abaixo dos 599,20€ praticados pela Samsung e MEO, representando um desconto real de 18%. [Bloqueado Python: mediana real 59…",
+      "url": "https://www.amazon.es/dp/B0DV9T8Y2D"
     }
   ],
   "stage1_usage": {
@@ -25084,7 +25112,8 @@
       1798730760.1318393,
       1798730771.7115986,
       1798731067.4579759,
-      1798731664.4616222
+      1798731664.4616222,
+      1798731957.8130484
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25291,8 +25320,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 132,
-        "evaluated": 54,
+        "seen": 133,
+        "evaluated": 55,
         "published": 19,
         "super_published": 5
       }
@@ -25952,12 +25981,12 @@
       "e2_rejected": 41,
       "e2_batches": 80,
       "e2_batches_vision": 38,
-      "rej_low_disc": 58,
+      "rej_low_disc": 59,
       "rej_no_sources": 48,
       "rej_low_qual": 8,
       "rej_dup": 91,
       "rej_local": 18,
-      "amz_eu_checked": 26,
+      "amz_eu_checked": 27,
       "amz_eu_cheaper": 1,
       "ss_private_sent": 2,
       "model_errors": {
