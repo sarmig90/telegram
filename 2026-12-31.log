@@ -2859,3 +2859,31 @@
 12:56:32 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
 12:56:32 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 12:56:36 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (23/95 hoje)): Huggies Extra Care, 3x 160 unidades (total 480 fraldas) (-79% / 85.3 EUR)
+
+===== RUN 2026-12-31 13:01:13 WET (#52969193377) =====
+13:01:13 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+13:01:14 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:01:15 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292872 (ASIN=B0G59NZYD3, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:01:19 | INFO | Pesquisa web [tinysearch] 'NYX Professional Makeup Lip Lingerie XXL 25 Candela Babe Pack preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [242 hoje, 13998 mês]
+13:01:23 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (11.95 EUR vs mediana 20.85 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:01:24 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292873 (ASIN=B0FSSDNZCS, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:01:28 | INFO | Pesquisa web [tinysearch] 'Vaseline Aloe Soothe Loção corporal hidratante com aloé vera 400 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [243 hoje, 13999 mês]
+13:01:34 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (2.12 EUR vs mediana 3.99 EUR, -47%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:01:35 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:01:35 | INFO | [PortugalGeek] Sem novas publicações.
+13:01:35 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:01:35 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:01:35 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:01:35 | INFO | [Chollometro] Sem novas publicações.
+13:01:37 | INFO | Pesquisa reviews [tinysearch] 'NYX Professional Makeup Lip Lingerie XXL 25 Candela review pros cons problemas' -> 10 resultado(s) [244 hoje, 14000 mês]
+13:01:38 | INFO | Pesquisa reviews [tinysearch] 'Vaseline Aloe Soothe Loção corporal hidratante review pros cons problemas' -> 10 resultado(s) [245 hoje, 14001 mês]
+13:01:38 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:01:38 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:01:38 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:01:38 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+13:01:39 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+13:01:39 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+13:01:39 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+13:01:39 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+13:01:50 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (24/95 hoje)): NYX Professional Makeup Lip Lingerie XXL 25 Candela Babe - Pack de 2 unidades (-43% / 8.9 EUR)
+13:01:54 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (24/95 hoje)): Vaseline Aloe Soothe Loção corporal hidratante 400 ml (-48% / 1.94 EUR)
