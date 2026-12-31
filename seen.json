@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291864",
     "descontosAinanas/185202",
     "descontosAinanas/185203",
     "bilbiamtengarsada/291865",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185983",
     "chollometro/91351",
     "descontosAinanas/185984",
-    "descontosAinanas/185985"
+    "descontosAinanas/185985",
+    "descontosAinanas/185986"
   ],
   "alerted_items": {
     "asin:B0G215JQVK": {
@@ -3561,6 +3561,10 @@
     "asin:B0GHP6PMXN": {
       "ts": 1798758665,
       "price": 54.99
+    },
+    "asin:B01GTZD3FI": {
+      "ts": 1798759250,
+      "price": 17.47
     }
   },
   "evaluated_fingerprints": [
@@ -8949,6 +8953,25 @@
       "ts": 1798758665.8349912,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185985"
+    },
+    {
+      "tokens": [
+        "pack",
+        "24",
+        "barras",
+        "cereais",
+        "corny",
+        "big",
+        "chocolate",
+        "banana",
+        "acucares"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 17.47,
+      "ts": 1798759250.6173704,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185986"
     }
   ],
   "pending_verify": {},
@@ -11292,7 +11315,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 464
+      "2026-12-31": 465
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -22411,24 +22434,18 @@
         "p": 54.99,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B01GTZD3FI": [
+      {
+        "ts": 1798759250,
+        "p": 17.47,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798751990,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185957",
-      "produto": "Ufesa Flexy Heat N Almofada Térmica Elétrica 100W 38x27cm",
-      "promo": 33.05,
-      "market": 38.95,
-      "disc": 15,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 33,05€ fica abaixo dos 39,99€ praticados no site oficial, mas o desconto real face ao mercado ronda apenas os 13%, ficando longe do pata…",
-      "url": "https://www.amazon.es/dp/B0CT8Z56LX"
-    },
     {
       "ts": 1798752341,
       "channel": "Descontos AINANAS",
@@ -22610,6 +22627,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apenas foi encontrada uma fonte independente válida (Desigual.com a 69,95€), pelo que a confiança é baixa e o desconto real face ao mercado é de cerca de 21%,…",
       "url": "https://www.amazon.es/dp/B0GHP6PMXN"
+    },
+    {
+      "ts": 1798759250,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185986",
+      "produto": "Pack de 24 barras de cereais Corny Big Chocolate e Banana 50g",
+      "promo": 17.47,
+      "market": 17.7,
+      "disc": 1,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 17,47€ fica ligeiramente acima do valor mais baixo encontrado no mercado (15,85€), representando um desconto real de apenas 11% face à a…",
+      "url": "https://www.amazon.es/dp/B01GTZD3FI"
     }
   ],
   "stage1_usage": {
@@ -22856,7 +22886,8 @@
       1798755655.5009904,
       1798755948.792828,
       1798756802.1217663,
-      1798758665.8349473
+      1798758665.8349473,
+      1798759250.6173284
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23063,8 +23094,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 208,
-        "evaluated": 111,
+        "seen": 209,
+        "evaluated": 112,
         "published": 35,
         "super_published": 13
       }
@@ -23729,7 +23760,7 @@
       "e2_rejected": 59,
       "e2_batches": 116,
       "e2_batches_vision": 55,
-      "rej_low_disc": 82,
+      "rej_low_disc": 83,
       "rej_no_sources": 76,
       "rej_low_qual": 8,
       "rej_dup": 113,
