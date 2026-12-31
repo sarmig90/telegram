@@ -2518,3 +2518,42 @@
 11:35:41 | INFO | [Descontos AINANAS] Sem novas publicações.
 11:35:41 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:35:41 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 11:45:44 WET (#52958751840) =====
+11:45:44 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+11:45:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:45:46 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B095KDDG9Q): bilbiamtengarsada/292854
+11:45:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292855 (ASIN=B0007OZ1LM, modelo=gemini-3.5-flash-lite)...
+11:45:50 | INFO | Pesquisa web [tinysearch] 'Crayola Jumbo Ceras de colorir grossas 24 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [206 hoje, 13962 mês]
+11:45:52 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (3.67 EUR vs mediana 5.99 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:45:53 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292856 (ASIN=B084BTY56Q, modelo=gemini-3.5-flash-lite)...
+11:45:56 | INFO | Pesquisa web [tinysearch] 'HUNTER Divo Arnês anti-puxões para cão azul-claro e cinzento ajustável preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [207 hoje, 13963 mês]
+11:46:03 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Hunter Divo Arnês anti-puxões para cão, azul-claro e cinzento, ajustável de 34 a 47 cm — O preço promocional de 16,72€ na Amazon.es fica muito abaixo dos valores praticados em retalhistas especializados em Portugal (mínimo de 44,59€), traduzindo-se num desconto real superior a 60%. [Bloqueado Python: teto média 90d 19.54 EUR (lojas 48.69 EUR) -> -14%]
+11:46:03 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:46:03 | INFO | [PortugalGeek] Sem novas publicações.
+11:46:03 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:46:04 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0CKWS4BHP): descontosAinanas/185867
+11:46:04 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185868 (ASIN=B083F9BPLY, modelo=gemini-3.5-flash-lite)...
+11:46:07 | INFO | Pesquisa web [tinysearch] 'Cinto Levi's Athena para mulher preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [208 hoje, 13964 mês]
+11:46:14 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (14.87 EUR vs mediana 25.92 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:46:14 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185869 (ASIN=B0DSWKPKMQ, modelo=gemini-3.5-flash-lite)...
+11:46:16 | INFO | Pesquisa web [tinysearch] 'Camisa Oxford Calvin Klein Classic para homem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [209 hoje, 13965 mês]
+11:46:22 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (43.41 EUR vs mediana 89.94 EUR, -52%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:46:22 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B08DPPY1SC): descontosAinanas/185870
+11:46:23 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:46:23 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91331
+11:46:24 | INFO | Pesquisa reviews [tinysearch] 'Crayola MiniKids Jumbo Ceras de colorir grossas review pros cons problemas' -> 10 resultado(s) [210 hoje, 13966 mês]
+11:46:25 | INFO | Pesquisa reviews [tinysearch] 'Levi's Cinto de mulher Athena review pros cons problemas' -> 10 resultado(s) [211 hoje, 13967 mês]
+11:46:25 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:46:25 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:46:25 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:46:38 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:46:38 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:46:46 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (6/16 hoje)): Crayola MiniKids Jumbo Ceras de colorir grossas, 24 unidades (-37% / 2.14 EUR)
+11:46:49 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (6/16 hoje)): Levi's Cinto de mulher Athena (-38% / 9.03 EUR)
+11:46:51 | INFO | Pesquisa reviews [tinysearch] 'Calvin Klein Camisa Oxford Classic Homem review pros cons problemas' -> 10 resultado(s) [212 hoje, 13968 mês]
+11:46:51 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:46:51 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:46:51 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:47:06 | INFO | Amazon EU [B0DSWKPKMQ]: 3/3 lidas (ok=0, captcha=0, indisp=1, nao_fba=2) -> nenhuma mais barata que 43.41 € [102/900 hoje, 6871 mês]
+11:47:09 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-3.6-flash (7/16 hoje)): Calvin Klein Camisa Oxford Classic Homem (1 unidade) (-42% / 31.58 EUR)
