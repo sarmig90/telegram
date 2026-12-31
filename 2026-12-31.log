@@ -171,3 +171,41 @@
 00:31:29 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 00:31:31 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): StarTech Cadeado de segurança para portátil com cabo de 2m — Preço habitual médio 27,95 €; promoção 19,90 € gera poupança de 8,05 € (≈29 %). Desconto <35 % e sem histórico de preço mínimo, logo não é imperdível.
 00:31:36 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (5/95 hoje)): Nilox Hub USB-C 6 em 1 (NXDSUSBC06) (-44% / 10.85 EUR)
+
+===== RUN 2026-12-31 00:35:36 WET (#52871628894) =====
+00:35:36 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+00:35:38 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:35:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292774 (ASIN=B08MXSBRSB, modelo=gemini-3.1-flash-lite)...
+00:35:42 | INFO | Pesquisa web [tinysearch] 'WaterWipes Sensitive 720 toalhitas húmidas para recém-nascidos e bebés em preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [21 hoje, 13777 mês]
+00:35:44 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (24.7 EUR vs mediana 36.78 EUR, -33%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:35:44 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292775 (ASIN=B07XVQVYPT, modelo=gemini-3.1-flash-lite)...
+00:36:00 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [10/900 hoje, 6779 mês]
+00:36:00 | INFO | Pesquisa web [tinysearch] 'The G-Lab K-Stand Radon Suporte gaming para auscultadores com iluminação preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [22 hoje, 13778 mês]
+00:36:07 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (18.91 EUR vs mediana 29.47 EUR, -36%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:36:08 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292776 (ASIN=B0F5B924W7, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:36:10 | INFO | Pesquisa web [tinysearch] 'adidas Thin Light Sportswear Pack de 3 pares de meias preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [23 hoje, 13779 mês]
+00:36:17 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.11 EUR vs mediana 10.0 EUR, -29%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:36:17 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:36:17 | INFO | [PortugalGeek] Sem novas publicações.
+00:36:17 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:36:17 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:36:18 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:36:18 | INFO | [Chollometro] Sem novas publicações.
+00:36:19 | INFO | Pesquisa reviews [tinysearch] 'WaterWipes Sensitive+ (Pack 12x60, total 720 toalhitas review pros cons problemas' -> 9 resultado(s) [24 hoje, 13780 mês]
+00:36:20 | INFO | Pesquisa reviews [tinysearch] 'The G-Lab K-Stand Radon review pros cons problemas' -> 9 resultado(s) [25 hoje, 13781 mês]
+00:36:20 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:36:20 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:36:20 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:36:20 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:36:20 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+00:36:20 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+00:36:20 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+00:36:25 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (6/95 hoje)): WaterWipes Sensitive+, 12x60 (720 toalhitas) (-33% / 12.08 EUR)
+00:36:25 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): G‑Lab K‑Stand Radon, suporte para auscultadores, 1 unidade — Preço habitual mediano 35.99 EUR; promoção 18.91 EUR corresponde a 48 % de desconto, gerando poupança de 17.08 EUR. [Bloqueado Python (2.ª auditoria): mediana real 18.91 EUR -> -0%]
+00:36:26 | INFO | Pesquisa reviews [tinysearch] 'adidas Thin & Light Sportswear review pros cons problemas' -> 9 resultado(s) [26 hoje, 13782 mês]
+00:36:26 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:36:26 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:36:26 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:36:26 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:36:26 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+00:36:28 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): adidas Thin & Light Sportswear, Pack de 3 pares — A média dos preços independentes (10,18 €) comparada ao preço promocional (7,11 €) gera poupança de 3,07 € (30 %). O desconto real está abaixo de 35 % e não há histórico de preço mínimo comprovado, pelo que a oferta não é considerada imperdível.
