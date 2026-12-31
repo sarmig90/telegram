@@ -1163,3 +1163,27 @@
 06:46:18 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.1-flash-lite | baixa): Estação de energia portátil AFERIY 800W (512Wh) com painel solar 100W — A ausência de fontes externas independentes impede a validação do preço de mercado habitual, resultando numa confiança baixa. O desconto anunciado de 25% não cumpre os critérios de imperdibilidade definidos.
 06:46:18 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 06:46:18 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 06:50:44 WET (#52918782085) =====
+06:50:44 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+06:50:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+06:50:45 | INFO | [Dezcontos.pt] Sem novas publicações.
+06:50:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+06:50:45 | INFO | [PortugalGeek] Sem novas publicações.
+06:50:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+06:50:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185784 (ASIN=B0FPXH19C6, modelo=gemini-3.1-flash-lite)...
+06:50:49 | INFO | Pesquisa web [tinysearch] 'Carro LEGO Technic Mitsubishi Eclipse Fast Furious preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [39 hoje, 13795 mês]
+06:50:51 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (36.95 EUR vs mediana 64.99 EUR, -43%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+06:50:51 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0GJ6LRC9F): descontosAinanas/185785
+06:50:52 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B093Q5XY66): descontosAinanas/185786
+06:50:52 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+06:50:52 | INFO | [Chollometro] Sem novas publicações.
+06:50:53 | INFO | Pesquisa reviews [tinysearch] 'LEGO Technic Fast and Furious Mitsubishi Eclipse (42229 review pros cons problemas' -> 10 resultado(s) [40 hoje, 13796 mês]
+06:50:53 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+06:50:53 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+06:50:53 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+06:50:53 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+06:50:53 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+06:50:54 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+06:50:54 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+06:50:58 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (12/95 hoje)): LEGO Technic Fast and Furious Mitsubishi Eclipse (42229), 827 peças (-43% / 28.04 EUR)
