@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291817",
     "bilbiamtengarsada/291818",
     "bilbiamtengarsada/291819",
     "bilbiamtengarsada/291820",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185918",
     "descontosAinanas/185919",
     "chollometro/91345",
-    "descontosAinanas/185920"
+    "descontosAinanas/185920",
+    "descontosAinanas/185921"
   ],
   "alerted_items": {
     "asin:B0771ND3VV": {
@@ -3908,6 +3908,10 @@
     "asin:B0FWKSGWSD": {
       "ts": 1798739455,
       "price": 15.48
+    },
+    "asin:B0DT4RW7TJ": {
+      "ts": 1798739744,
+      "price": 76.19
     }
   },
   "evaluated_fingerprints": [
@@ -10314,6 +10318,22 @@
       "ts": 1798739455.553177,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185920"
+    },
+    {
+      "tokens": [
+        "sapatilhas",
+        "tommy",
+        "jeans",
+        "greenwich",
+        "new",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 76.19,
+      "ts": 1798739744.064708,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185921"
     }
   ],
   "pending_verify": {},
@@ -13202,7 +13222,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 381
+      "2026-12-31": 382
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13269,7 +13289,7 @@
       "2026-12-28": 490,
       "2026-12-29": 471,
       "2026-12-30": 346,
-      "2026-12-31": 194
+      "2026-12-31": 197
     },
     "vinted": {
       "2026-12-13": 6,
@@ -13287,13 +13307,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0FRGKQ62N": [
-      {
-        "ts": 1798393593,
-        "p": 50.82,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B00FFY6MAS": [
       {
         "ts": 1798393866,
@@ -24328,24 +24341,18 @@
         "p": 15.48,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DT4RW7TJ": [
+      {
+        "ts": 1798739744,
+        "p": 76.19,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798732262,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185911",
-      "produto": "Estendal de jardim Brabantia Lift-O-Matic 50 m",
-      "promo": 106.22,
-      "market": 132.23,
-      "disc": 20,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O preço promocional de 106,22€ está abaixo da mediana de mercado (132,23€) e representa uma poupança real face ao preço habitual em Portugal. A marca Brabantia…",
-      "url": "https://www.amazon.es/dp/B008AUY602"
-    },
     {
       "ts": 1798734356,
       "channel": "Chollometro",
@@ -24527,6 +24534,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A publicação fornecida é uma página de listagem genérica com vários produtos em destaque e não uma oferta específica de um único artigo, impossibilitando a val…",
       "url": "https://www.dezcontos.pt/promocoes/top-vendas#resultados"
+    },
+    {
+      "ts": 1798739757,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185921",
+      "produto": "Tommy Jeans Sapatilhas The Greenwich New para homem",
+      "promo": 76.19,
+      "market": 69.97,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 76,19€ na Amazon.es não constitui um negócio imperdível, pois encontra-se acima de valores praticados por outros retalhistas no mercado…",
+      "url": "https://www.amazon.es/dp/B0DT4RW7TJ"
     }
   ],
   "stage1_usage": {
@@ -24722,7 +24742,8 @@
       1798738858.1556659,
       1798739176.8411567,
       1798739188.74533,
-      1798739455.5531385
+      1798739455.5531385,
+      1798739744.0646672
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -24929,8 +24950,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 143,
-        "evaluated": 63,
+        "seen": 144,
+        "evaluated": 64,
         "published": 23,
         "super_published": 7
       }
@@ -25591,12 +25612,12 @@
       "e2_rejected": 50,
       "e2_batches": 97,
       "e2_batches_vision": 42,
-      "rej_low_disc": 66,
+      "rej_low_disc": 67,
       "rej_no_sources": 56,
       "rej_low_qual": 8,
       "rej_dup": 96,
       "rej_local": 22,
-      "amz_eu_checked": 34,
+      "amz_eu_checked": 35,
       "amz_eu_cheaper": 1,
       "ss_private_sent": 2,
       "model_errors": {
