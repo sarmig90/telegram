@@ -4540,3 +4540,46 @@
 19:15:52 | INFO | [Descontos AINANAS] Sem novas publicações.
 19:15:52 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 19:15:52 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 19:20:46 WET (#53024355064) =====
+19:20:46 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+19:20:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:20:47 | INFO | [Dezcontos.pt] Sem novas publicações.
+19:20:47 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:20:47 | INFO | [PortugalGeek] Sem novas publicações.
+19:20:47 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:20:48 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185941 (ASIN=B0DN28YNL3, modelo=gemini-3.5-flash-lite)...
+19:21:11 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+19:21:11 | INFO | Pesquisa web [tinysearch] 'Caixa registadora de aprendizagem Fisher-Price com 20 peças mais de preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [404 hoje, 14160 mês]
+19:21:14 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://continente.pt/produto/fisher-price---telemovel-8721864.html -> https://www.continente.pt/
+19:21:27 | INFO | TinyFetch: 2/3 URL(s) lidos -> 1 preço(s) extraído(s) [216/900 hoje, 6985 mês]
+19:21:27 | INFO | Pesquisa web [tinysearch] 'registadora de aprendizagem Fisher-Price com mais preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [405 hoje, 14161 mês]
+19:21:32 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (26.42 EUR vs mediana 40.27 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:21:32 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185942 (ASIN=B08P3CH7P8, modelo=gemini-3.5-flash-lite)...
+19:21:38 | INFO | Pesquisa web [tinysearch] 'Tinta para sobrancelhas Rimmel London Wonder Last Brow Tint tom preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [406 hoje, 14162 mês]
+19:21:45 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (5.31 EUR vs mediana 9.59 EUR, -45%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:21:45 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185943 (ASIN=B007WBXVTM, modelo=gemini-3.5-flash-lite)...
+19:21:48 | INFO | Pesquisa web [tinysearch] 'Fogão elétrico Tristar de 1000W com placa de 15 cm preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [407 hoje, 14163 mês]
+19:21:57 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (8.2 EUR vs mediana 16.77 EUR, -51%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:21:58 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:21:58 | INFO | [Chollometro] Sem novas publicações.
+19:21:59 | INFO | Pesquisa reviews [tinysearch] 'Fisher-Price Caixa registadora de aprendizagem com review pros cons problemas' -> 10 resultado(s) [408 hoje, 14164 mês]
+19:22:01 | INFO | Pesquisa reviews [tinysearch] 'Rimmel London Wonder Last Brow Tint, tom 4 review pros cons problemas' -> 10 resultado(s) [409 hoje, 14165 mês]
+19:22:01 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:22:01 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:22:01 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:22:01 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:22:01 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+19:23:16 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+19:23:16 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+19:23:16 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:23:19 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Fisher-Price Caixa registadora de aprendizagem com 20 peças (B0DN28YNL3) — O preço promocional de 26,42 € representa um desconto real de ~34% face à mediana de mercado (39,05 €), validado por fontes independentes (Worten, Komparoo). A marca Fisher-Price oferece boa relação qualidade/preço nesta categoria. [Bloqueado Python (2.ª auditoria): mediana real 39.05 EUR -> -32%]
+19:23:19 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Rimmel London Wonder Last Brow Tint, tom 4 (unidade de 4.5 ml) — O preço de 5,31 € está abaixo do preço mais baixo encontrado em retalho independente (Druni, 5,50 €), confirmando um desconto real de 54% face ao preço habitual de 11,50 €. A oferta é válida e a marca tem boa reputação. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
+19:23:20 | INFO | Pesquisa reviews [tinysearch] 'Tristar Fogão Elétrico KP-6185 1000W 15 cm review pros cons problemas' -> 8 resultado(s) [410 hoje, 14166 mês]
+19:23:20 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:23:20 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:23:20 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:23:20 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:23:20 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+19:23:20 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+19:23:21 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Tristar Fogão Elétrico KP-6185 1000W 15 cm — O preço promocional de 8,20€ é inferior ao preço de mercado mais baixo encontrado (9,38€), representando um desconto real de apenas ~12,6%, abaixo do limiar de 35% para ser considerado imperdível sem histórico comprovado.
