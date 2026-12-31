@@ -79,3 +79,32 @@
 00:16:02 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
 00:16:02 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 00:16:07 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (2/95 hoje)): NIVEA Creme de Dia Nutritivo FPS30, 50 ml (-40% / 2.54 EUR)
+
+===== RUN 2026-12-31 00:20:49 WET (#52869523702) =====
+00:20:49 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+00:20:50 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+00:20:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292767 (ASIN=B0G6KDLWKQ, modelo=gemini-3.1-flash-lite)...
+00:20:56 | INFO | Pesquisa web [tinysearch] 'Garnier Vitamina C Fresh Bright Creme hidratante facial antimanchas 85 preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [9 hoje, 13765 mês]
+00:20:59 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (3.92 EUR vs mediana 6.09 EUR, -36%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:20:59 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292768 (ASIN=B0GTWPMQW8, modelo=gemini-3.1-flash-lite, sinal_forte=sim)...
+00:21:14 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [8/900 hoje, 6777 mês]
+00:21:14 | INFO | Pesquisa web [tinysearch] 'MAS CARNEY Auriculares intra-auriculares com fios e microfone 3 tamanhos preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [10 hoje, 13766 mês]
+00:21:14 | INFO | Pesquisa web [exa] 'MAS CARNEY Auriculares intra-auriculares com fios e microfone 3 tamanhos preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [3/45 hoje, 992 mês]
+00:21:21 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (6.4 EUR vs mediana 9.14 EUR, -30%, gemini-3.1-flash-lite) -> fila 2.ª auditoria.
+00:21:22 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+00:21:22 | INFO | [PortugalGeek] Sem novas publicações.
+00:21:22 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+00:21:22 | INFO | [Descontos AINANAS] Sem novas publicações.
+00:21:22 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+00:21:22 | INFO | [Chollometro] Sem novas publicações.
+00:21:23 | INFO | Pesquisa reviews [tinysearch] 'Garnier Vitamina C Fresh & Bright Creme hidratante review pros cons problemas' -> 10 resultado(s) [11 hoje, 13767 mês]
+00:21:24 | INFO | Pesquisa reviews [tinysearch] 'MAS CARNEY Auriculares intra-auriculares com fios e microfone review pros cons problemas' -> 10 resultado(s) [12 hoje, 13768 mês]
+00:21:24 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+00:21:24 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+00:21:24 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+00:21:24 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+00:21:24 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+00:21:25 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+00:21:25 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+00:21:30 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.1-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (3/95 hoje)): Garnier Vitamina C Fresh & Bright Creme hidratante facial antimanchas, 85 ml (-35% / 2.07 EUR)
+00:21:30 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): MAS CARNEY Auriculares intra-auriculares com fios e microfone, 1 unidade — Preço habitual mediano 8,99 €; promoção de 6,40 € gera poupança de 2,59 € (≈29 %). Desconto insuficiente para classificar como imperdível.
