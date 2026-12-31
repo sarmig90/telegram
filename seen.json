@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185174",
     "descontosAinanas/185175",
     "descontosAinanas/185176",
     "descontosAinanas/185177",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185906",
     "descontosAinanas/185907",
     "chollometro/91340",
-    "descontosAinanas/185908"
+    "descontosAinanas/185908",
+    "descontosAinanas/185909"
   ],
   "alerted_items": {
     "asin:B0GJZC1M2J": {
@@ -3973,6 +3973,10 @@
     "asin:B0GMGT447Q": {
       "ts": 1798731067,
       "price": 508.25
+    },
+    "asin:B00D6Z6SDY": {
+      "ts": 1798731664,
+      "price": 18.8
     }
   },
   "evaluated_fingerprints": [
@@ -10642,6 +10646,26 @@
       "ts": 1798731067.4580145,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185908"
+    },
+    {
+      "tokens": [
+        "bola",
+        "futebol",
+        "nerf",
+        "hasbro",
+        "uiva",
+        "enquanto",
+        "voa",
+        "desafiares",
+        "tua",
+        "pontaria"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 18.8,
+      "ts": 1798731664.4616642,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185909"
     }
   ],
   "pending_verify": {},
@@ -13570,7 +13594,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 322
+      "2026-12-31": 324
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -24689,24 +24713,18 @@
         "p": 508.25,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B00D6Z6SDY": [
+      {
+        "ts": 1798731664,
+        "p": 18.8,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798726483,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292898",
-      "produto": "Beberolen Conjunto de Chá | Brinquedo de madeira",
-      "promo": 14.67,
-      "market": 20.32,
-      "disc": 28,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de indiciar um desconto de 28% face à média recente mostrada, a falta de dados suficientes de retalhistas independentes na evidência impede uma validaçã…",
-      "url": "https://www.amazon.es/dp/B0CSMMLKP5"
-    },
     {
       "ts": 1798726487,
       "channel": "Dezcontos.pt",
@@ -24888,6 +24906,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 508,25 € fica abaixo do valor praticado pelos retalhistas concorrentes (549,99 €) e representa um desconto de 43% face ao preço oficial…",
       "url": "https://www.amazon.es/dp/B0GMGT447Q"
+    },
+    {
+      "ts": 1798731664,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185909",
+      "produto": "Hasbro Nerf Sports Vortex Aero Howler (1 unidade)",
+      "promo": 18.8,
+      "market": 32.99,
+      "disc": 43,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do desconto atrativo face ao retalho verificado, a oferta não atinge o limiar de confiança alta por existir apenas uma fonte de mercado independente na…",
+      "url": "https://www.amazon.es/dp/B00D6Z6SDY"
     }
   ],
   "stage1_usage": {
@@ -25052,7 +25083,8 @@
       1798730456.7072937,
       1798730760.1318393,
       1798730771.7115986,
-      1798731067.4579759
+      1798731067.4579759,
+      1798731664.4616222
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25259,8 +25291,8 @@
         "super_published": 12
       },
       "2026-12-31": {
-        "seen": 131,
-        "evaluated": 53,
+        "seen": 132,
+        "evaluated": 54,
         "published": 19,
         "super_published": 5
       }
@@ -25921,7 +25953,7 @@
       "e2_batches": 80,
       "e2_batches_vision": 38,
       "rej_low_disc": 58,
-      "rej_no_sources": 47,
+      "rej_no_sources": 48,
       "rej_low_qual": 8,
       "rej_dup": 91,
       "rej_local": 18,
