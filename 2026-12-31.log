@@ -5113,3 +5113,39 @@
 21:58:54 | INFO | [Descontos AINANAS] Sem novas publicações.
 21:58:54 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:58:54 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 22:01:08 WET (#53045162516) =====
+22:01:08 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+22:01:09 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:01:09 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:01:09 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:01:09 | INFO | [PortugalGeek] Sem novas publicações.
+22:01:10 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:01:10 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185973 (ASIN=B0973CFL22, modelo=gemini-3.5-flash-lite)...
+22:01:13 | INFO | Pesquisa web [tinysearch] 'Sapatilhas Skechers Hillcrest para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [445 hoje, 14201 mês]
+22:01:16 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (41.63 EUR vs mediana 79.97 EUR, -48%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+22:01:16 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185974 (ASIN=B0F6YG5P11, modelo=gemini-3.5-flash-lite)...
+22:01:22 | INFO | Pesquisa web [tinysearch] 'Máquina de barbear Braun Series 5 com 3 lâminas flexíveis preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [446 hoje, 14202 mês]
+22:01:29 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (76.23 EUR vs mediana 103.67 EUR, -26%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+22:01:29 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185975 (ASIN=B0DBQPVBGL, modelo=gemini-3.5-flash-lite)...
+22:01:32 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://m.shein.com/za/10pcs-Vertical-Shoe-Rack-Storage-Organizer-Space-Saving-Closet-Shoe-Storage-Rack-Shoe-Cabinet-Organizer-Adjustable-Shoe-Slot-Rack-Suitable-For-Sneakers-High-Heels-Flats-And-Slippers-Stackable-Home-Entryway-Closet-Storage-Solution-p-559237477.html?language=pt -> https://m.shein.com/za/risk/challenge?captcha_type=903&redirection=https%3A%2F%2Fm.shein.com%2Fza%2F10pcs-Vertical-Shoe-Rack-Storage-Organizer-Space-Saving-Closet-Shoe-Storage-Rack-Shoe-Cabinet-Organizer-Adjustable-Shoe-Slot-Rack-Suitable-For-Sneakers-High-Heels-Flats-And-Slippers-Stackable-Home-Entryway-Closet-Storage-Solution-p-559237477.html%3Flanguage%3Dpt&risk-id=E4987301814919060738
+22:01:52 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+22:01:52 | INFO | Pesquisa web [tinysearch] 'Estante para sapatos HOOBRO com 10 níveis capacidade para 10 preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [447 hoje, 14203 mês]
+22:01:52 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+22:01:55 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://www.hoobrofurniture.com/es/product/bf172xj01/ -> https://www.hoobrofurniture.com/es/product/bf172xj01/
+22:01:55 | INFO | Pesquisa web [ddgs] 'Estante para sapatos HOOBRO com 10 níveis capacidade para 10 preço Portugal Espanha' -> 3 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [43 hoje, 2062 mês]
+22:01:59 | WARNING | Erro na pesquisa ddgs (Estante para sapatos HOOBRO com preço): No results found.
+22:02:07 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): HOOBRO Estante para sapatos com 10 níveis — A oferta apresenta um preço promocional de 39,00€ face aos 60,98€ originais (36% de desconto), mas não existem pelo menos 2 retalhistas independentes na evidência para validar o preço de mercado, resultando numa confiança baixa.
+22:02:07 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:02:07 | INFO | [Chollometro] Sem novas publicações.
+22:02:08 | INFO | Pesquisa reviews [tinysearch] 'Sapatilhas Skechers Hillcrest para homem (Ref. 237265 review pros cons problemas' -> 10 resultado(s) [448 hoje, 14204 mês]
+22:02:09 | INFO | Pesquisa reviews [tinysearch] 'Braun Máquina de Barbear Series 5 review pros cons problemas' -> 10 resultado(s) [449 hoje, 14205 mês]
+22:02:09 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:02:09 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:02:09 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:02:09 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:02:09 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+22:03:44 | WARNING | Erro temporário na comparação Amazon EU [B0973CFL22] (The read operation timed out).
+22:03:45 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://www.skechers.pt/homem/calcado/sapatilhas/sapatilhas-casuais/hillcrest/237265.html -> https://www.skechers.pt/homem/calcado/sapatilhas/sapatilhas-casuais/hillcrest/237265.html
+22:03:46 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (12/190 hoje)): Sapatilhas Skechers Hillcrest para homem (Ref. 237265), 1 par (-48% / 38.34 EUR)
+22:03:46 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Braun Máquina de Barbear Series 5, 1 unidade — Desconto de 21% face à mediana; o preço é competitivo mas quase idêntico ao valor mais baixo de mercado (76.90€).
