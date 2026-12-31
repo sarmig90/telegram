@@ -4966,3 +4966,36 @@
 21:20:42 | INFO | [Descontos AINANAS] Sem novas publicações.
 21:20:43 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 21:20:43 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 21:25:33 WET (#53040802351) =====
+21:25:33 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+21:25:34 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:25:34 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:25:34 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:25:34 | INFO | [PortugalGeek] Sem novas publicações.
+21:25:34 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:25:35 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185958 (ASIN=B0DWNBC6VT, modelo=gemini-3.5-flash-lite)...
+21:25:37 | INFO | Pesquisa web [tinysearch] 'Café solúvel Nescafé KitKat Mocha cremoso e indulgente com sabor preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [430 hoje, 14186 mês]
+21:25:41 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Nescafé Solúvel KitKat Mocha 7 saquetas (147g) — O preço promocional de 3,52€ na Amazon.es representa um desconto real de cerca de 18% face aos principais retalhistas nacionais, não atingindo o patamar de imperdível. [Bloqueado Python: mediana real 4.29 EUR -> -18%]
+21:25:41 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FP2DZ9Z9): descontosAinanas/185959
+21:25:41 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185960 (ASIN=B0CB6NGRGS, modelo=gemini-3.5-flash-lite)...
+21:25:46 | INFO | TinyFetch: 1/3 URL(s) lidos -> 0 preço(s) extraído(s) [226/900 hoje, 6995 mês]
+21:25:46 | INFO | Pesquisa web [tinysearch] 'Boneca sereia Barbie com cabelo rosa e lilás top inspirado preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [431 hoje, 14187 mês]
+21:25:46 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+21:25:49 | INFO | Pesquisa web [ddgs] 'Boneca sereia Barbie com cabelo rosa e lilás top inspirado preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [42 hoje, 2061 mês]
+21:25:51 | WARNING | Erro na pesquisa ddgs (Boneca sereia Barbie com cabelo preço): No results found.
+21:25:55 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0CB6NGRGS camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [432 hoje, 14188 mês]
+21:25:57 | WARNING | Erro na pesquisa ddgs (B0CB6NGRGS camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+21:26:04 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Barbie Boneca Sereia Cabelo Rosa/Lilás (Ref. B0CB6NGRGS) — Apesar de o desconto aparente face ao preço riscado ser de 41%, a falta de pelo menos duas fontes independentes externas na evidência impede a validação rigorosa da confiança.
+21:26:05 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185961 (ASIN=B01BF91II2, modelo=gemini-3.5-flash-lite)...
+21:26:09 | INFO | Pesquisa web [tinysearch] 'Camisola térmica de manga comprida Abanderado Termaltech para homem preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [433 hoje, 14189 mês]
+21:26:16 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (10.56 EUR vs mediana 32.9 EUR, -68%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:26:17 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:26:17 | INFO | [Chollometro] Sem novas publicações.
+21:26:18 | INFO | Pesquisa reviews [tinysearch] 'Abanderado Camisola térmica de manga comprida Termaltech para review pros cons problemas' -> 8 resultado(s) [434 hoje, 14190 mês]
+21:26:18 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:26:18 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:26:18 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:26:18 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:26:18 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+21:27:04 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (9/190 hoje)): Abanderado, Camisola térmica de manga comprida Termaltech para homem, 1 unidade (-68% / 22.34 EUR)
