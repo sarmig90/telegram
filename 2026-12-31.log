@@ -3365,3 +3365,42 @@
 14:35:48 | INFO | [Descontos AINANAS] Sem novas publicações.
 14:35:48 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:35:48 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2026-12-31 14:40:41 WET (#52983605567) =====
+14:40:41 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+14:40:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:40:43 | INFO | [Dezcontos.pt] Sem novas publicações.
+14:40:43 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:40:43 | INFO | [PortugalGeek] Sem novas publicações.
+14:40:43 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:40:44 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185893 (ASIN=B0DZDX22Y7, modelo=gemini-3.5-flash-lite)...
+14:40:48 | INFO | Pesquisa web [tinysearch] 'Jogo de cartas UNO Zero com lata decorativa para 2 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [302 hoje, 14058 mês]
+14:40:51 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (8.75 EUR vs mediana 14.97 EUR, -42%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:40:51 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185894 (ASIN=B0DLBGPXD1, modelo=gemini-3.5-flash-lite)...
+14:40:54 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://skisport.pt/salomon-ultra-flow-2-calado-de-trail-homem-pretoverde-claro -> https://skisport.pt/salomon-ultra-flow-2-calado-de-trail-homem-pretoverde-claro
+14:40:55 | INFO | Pesquisa web [tinysearch] 'Sapatilhas de trail running Salomon Ultra Flow V2 para homem preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [303 hoje, 14059 mês]
+14:41:05 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (82.33 EUR vs mediana 109.99 EUR, -25%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:41:05 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185895 (ASIN=B0F2N1LLN2, modelo=gemini-3.5-flash-lite)...
+14:41:18 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [142/900 hoje, 6911 mês]
+14:41:18 | INFO | Pesquisa web [tinysearch] 'Lápis de sobrancelhas KIKO Milano Kind By Kiko com escova preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 1/2 lojas indep. relevantes) [304 hoje, 14060 mês]
+14:41:18 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:41:20 | INFO | Pesquisa web [ddgs] 'Lápis de sobrancelhas KIKO Milano Kind By Kiko com escova preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [19 hoje, 2038 mês]
+14:41:24 | INFO | Pesquisa web [ddgs] 'Lápis de sobrancelhas KIKO Milano preço' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [20 hoje, 2039 mês]
+14:41:30 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Lápis de Sobrancelhas KIKO Milano Kind By Kiko Defining Eyebrow Pencil, 1 unidade — O preço promocional de 6,08 € na Amazon (com Subscreva e Poupe) apenas iguala o valor praticado habitualmente no site oficial da marca (6,29 €), resultando num desconto real insignificante de cerca de 3% face ao mercado. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+14:41:31 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:41:31 | INFO | [Chollometro] Sem novas publicações.
+14:41:32 | INFO | Pesquisa reviews [tinysearch] 'Sapatilhas de trail running Salomon Ultra Flow 2 review pros cons problemas' -> 10 resultado(s) [305 hoje, 14061 mês]
+14:41:32 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:41:32 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:41:32 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:41:32 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:41:32 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+14:41:33 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+14:41:33 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+14:41:34 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Salomon Ultra Flow 2, 1 par — Preço habitual médio 109,99 €, promoção 82,33 €, poupança 27,66 € (25 %).
+14:41:34 | INFO | Pesquisa reviews [tinysearch] 'Mattel Games, Jogo de Cartas UNO Zero com review pros cons problemas' -> 10 resultado(s) [306 hoje, 14062 mês]
+14:41:34 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:41:34 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:41:34 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:41:34 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+14:41:38 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (37/95 hoje)): Mattel Games, Jogo de Cartas UNO Zero com lata decorativa, 1 unidade (-42% / 6.22 EUR)
