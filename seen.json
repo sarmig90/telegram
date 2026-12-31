@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291684",
     "bilbiamtengarsada/291685",
     "bilbiamtengarsada/291686",
     "descontosAinanas/185090",
@@ -2005,7 +2004,8 @@
     "chollometro/91325",
     "bilbiamtengarsada/292811",
     "descontosAinanas/185814",
-    "descontosAinanas/185815"
+    "descontosAinanas/185815",
+    "bilbiamtengarsada/292812"
   ],
   "alerted_items": {
     "asin:B0DMVJNNG3": {
@@ -2629,10 +2629,6 @@
     "asin:B00XAFFABQ": {
       "ts": 1798623986,
       "price": 3.33
-    },
-    "asin:B084LCBGHR": {
-      "ts": 1798621883,
-      "price": 1.27
     },
     "asin:B09CZ4RM5P": {
       "ts": 1798622159,
@@ -4208,28 +4204,13 @@
     "asin:B0DWSZST44": {
       "ts": 1798708262,
       "price": 6.09
+    },
+    "asin:B0HCBLPD25": {
+      "ts": 1798708581,
+      "price": 5.13
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "ruffles",
-        "jamon",
-        "batatas",
-        "fritas",
-        "sabor",
-        "presunto",
-        "150"
-      ],
-      "codes": [
-        "150"
-      ],
-      "strong_codes": [],
-      "price": 1.27,
-      "ts": 1798621883.8731475,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292512"
-    },
     {
       "tokens": [
         "nescafe",
@@ -11647,6 +11628,27 @@
       "ts": 1798708262.1805015,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185814"
+    },
+    {
+      "tokens": [
+        "zaknszan",
+        "derma",
+        "roller",
+        "mm",
+        "rolo",
+        "microagulhas",
+        "540",
+        "agulhas",
+        "titanio"
+      ],
+      "codes": [
+        "540"
+      ],
+      "strong_codes": [],
+      "price": 5.13,
+      "ts": 1798708581.213967,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292812"
     }
   ],
   "pending_verify": {},
@@ -14743,7 +14745,7 @@
       "2026-12-28": 45,
       "2026-12-29": 45,
       "2026-12-30": 45,
-      "2026-12-31": 18
+      "2026-12-31": 19
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -14767,7 +14769,7 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 100
+      "2026-12-31": 101
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -14852,13 +14854,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0CN6P3KT3": [
-      {
-        "ts": 1798365439,
-        "p": 6.26,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B08L4DZBQX": [
       {
         "ts": 1798365473,
@@ -25878,24 +25873,18 @@
         "p": 6.09,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0HCBLPD25": [
+      {
+        "ts": 1798708581,
+        "p": 5.13,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798705627,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292782",
-      "produto": "Baopinlady, Pack de 2 bandas rotulianas ajustáveis (Preto)",
-      "promo": 12.2,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Marca genérica sem preços de referência em retalhistas independentes e com preço riscado de 29,00 € provavelmente inflacionado, existindo alternativas equivale…",
-      "url": "https://www.amazon.es/dp/B0HMRML99B"
-    },
     {
       "ts": 1798705870,
       "channel": "Dezcontos.pt",
@@ -26077,6 +26066,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 6,09€ fica significativamente abaixo da mediana de mercado e representa um desconto real de 44% face aos retalhistas independentes. [Blo…",
       "url": "https://www.amazon.es/dp/B0DWSZST44"
+    },
+    {
+      "ts": 1798708581,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292812",
+      "produto": "Zaknszan Derma Roller 1 mm com 540 agulhas de titânio (1 unidade)",
+      "promo": 5.13,
+      "market": 7.11,
+      "disc": 28,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O produto encontra-se a 5,13 € na Amazon face a um preço de mercado habitual de 9,20 € na Worten, representando um desconto real de 44% face ao concorrente mai…",
+      "url": "https://www.amazon.es/dp/B0HCBLPD25"
     }
   ],
   "stage1_usage": {
@@ -26113,7 +26115,8 @@
       1798707730.630865,
       1798707755.1594076,
       1798707767.1300044,
-      1798708262.1804624
+      1798708262.1804624,
+      1798708581.2139251
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -26223,8 +26226,8 @@
         "super_published": 57
       },
       "2026-12-31": {
-        "seen": 51,
-        "evaluated": 46,
+        "seen": 52,
+        "evaluated": 47,
         "published": 19,
         "super_published": 9
       }
@@ -26980,7 +26983,7 @@
       "e2_rejected": 12,
       "e2_batches": 24,
       "e2_batches_vision": 10,
-      "rej_low_disc": 22,
+      "rej_low_disc": 23,
       "rej_no_sources": 12,
       "rej_low_qual": 1,
       "rej_dup": 32,
