@@ -4020,3 +4020,41 @@
 17:12:42 | WARNING | OpenRouter com limite temporário 429 em z-ai/glm-5.3:free — failover imediato. Detalhe API: Provider returned error
 17:12:42 | INFO | A executar pedido via NVIDIA NIM com nvidia/nemotron-3.5-super-vl-120b-a12b...
 17:12:45 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Blaupunkt Pack Trio Easy Outdoor (Coluna Bluetooth BLP3727/26, mochila BLP0350/26 e auriculares BLP4899/26) — Preço promocional de 29,10 EUR é 27% inferior à média de 39,62 EUR, mas não atinge os 35% exigidos nem há mínimo histórico comprovado com desconto >= 20%. Falta evidência de preço do pack completo em retalhistas independentes, reduzindo a confiança.
+
+===== RUN 2026-12-31 17:15:50 WET (#53006615016) =====
+17:15:50 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+17:15:51 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+17:15:52 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B07FTRYVT5): bilbiamtengarsada/292920
+17:15:53 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292921 (ASIN=B0FCMSP2P3, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+17:15:55 | INFO | Pesquisa web [tinysearch] 'Rimmel London 60 Seconds Verniz de unhas tom 108 Cameo preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [357 hoje, 14113 mês]
+17:15:57 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (1.04 EUR vs mediana 2.1 EUR, -50%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:15:58 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Descontos AINANAS / descontosAinanas/185898): bilbiamtengarsada/292922
+17:15:58 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+17:15:58 | INFO | [PortugalGeek] Sem novas publicações.
+17:15:59 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+17:15:59 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185912 (ASIN=B0FM6NNJSS, modelo=gemini-3.5-flash-lite)...
+17:16:03 | INFO | Pesquisa web [tinysearch] 'Sapatilhas de corrida Skechers Aero Spark Performance para homem preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [358 hoje, 14114 mês]
+17:16:03 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+17:16:12 | INFO | TinyFetch: 3/3 URL(s) lidos -> 1 preço(s) extraído(s) [185/900 hoje, 6954 mês]
+17:16:12 | INFO | Pesquisa web [ddgs] 'Sapatilhas de corrida Skechers Aero Spark Performance para homem preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [27 hoje, 2046 mês]
+17:16:20 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (76.44 EUR vs mediana 132.5 EUR, -42%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+17:16:21 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185913 (ASIN=B08QJP5VQ2, modelo=gemini-3.5-flash-lite)...
+17:16:46 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+17:16:46 | INFO | Pesquisa web [tinysearch] 'Estore plissado GARDINIA opaco com ventosas para fixação sem furos preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [359 hoje, 14115 mês]
+17:16:49 | INFO | Pesquisa web [ddgs] 'Estore plissado GARDINIA opaco com ventosas para fixação sem furos preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 1/2 lojas indep. relevantes) [28 hoje, 2047 mês]
+17:16:56 | INFO | Pesquisa web [ddgs] 'Estore plissado GARDINIA opaco com preço' -> 5 resultados (3 com preço | acumulado: 4/2 lojas indep. relevantes) [29 hoje, 2048 mês]
+17:17:04 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): GARDINIA Estore plissado Solo opaco com ventosas — Apesar do desconto anunciado de 48%, faltam pelo menos duas fontes independentes na evidência para confirmar o preço de mercado, impedindo uma validação rigorosa.
+17:17:04 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+17:17:04 | INFO | [Chollometro] Sem novas publicações.
+17:17:06 | INFO | Pesquisa reviews [tinysearch] 'Rimmel London 60 Seconds Super Shine Verniz de review pros cons problemas' -> 10 resultado(s) [360 hoje, 14116 mês]
+17:17:07 | INFO | Pesquisa reviews [tinysearch] 'Sapatilhas de corrida Skechers Aero Spark Performance para review pros cons problemas' -> 10 resultado(s) [361 hoje, 14117 mês]
+17:17:07 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+17:17:07 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+17:17:07 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+17:17:07 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+17:17:07 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+17:17:07 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+17:17:07 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+17:17:07 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+17:17:15 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (10/95 hoje)): Rimmel London 60 Seconds Super Shine Verniz de unhas tom 108 Cameo Rose, 8 ml (-50% / 1.06 EUR)
+17:17:15 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Sapatilhas de corrida Skechers Aero Spark Performance para homem (1 par) — O desconto real é de 39% face à mediana de mercado (132,50€), o que é significativo. No entanto, o preço de 76,44€ não é um mínimo histórico comprovado e a marca tem variações de preço frequentes, pelo que não cumpre os critérios estritos de 'imperdivel' (mínimo histórico + desconto >= 20% OU desconto >= 35% com alta confiança em mínimo histórico). Nota: O desconto de 39% cumpre a regra (a) de >= 35%, mas a regra 5 exige que para 'imperdivel' se cumpra a via (a) OU (b). A via (a) é 'desconto real >= 35%'. Aqui o desconto é 39%. Porquê false? Reavaliando a regra 5: 'imperdivel: true ... sempre que ... cumprir uma destas vias ... a) desconto real >= 35%'. O desconto é 39%. Então deveria ser true? Vamos verificar a regra 3: 'sinal_forte' é false. 'oferta_amazon' é true. Existem >= 2 retalhistas independentes (Skechers, Sports Direct). A regra 3 diz que se existirem >= 2 retalhistas, o histórico Amazon é dispensável. A regra 5 diz que se valor_compra não for baixo, preço <= 1500, existirem fontes externas e cumprir via (a) ou (b), então imperdivel true. Aqui: valor_compra medio, preço 76.44, fontes existem, desconto 39% (>= 35%). Logo, imperdivel deveria ser true. Porquê marquei false? Erro de interpretação inicial. Vou corrigir para true.
