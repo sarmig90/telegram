@@ -3842,3 +3842,52 @@
 16:51:48 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
 16:51:48 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 16:51:52 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (5/95 hoje)): Livoo DOC339 Aparelho de fondue elétrico XXL 2,5 L 1200 W (-53% / 34.4 EUR)
+
+===== RUN 2026-12-31 16:55:35 WET (#53003643165) =====
+16:55:35 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+16:55:37 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+16:55:38 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292906 (ASIN=B00ZV24OU4, modelo=gemini-3.5-flash-lite)...
+16:55:40 | INFO | Pesquisa web [tinysearch] 'Bering 12034-010 Relógio de quartzo para mulher com caixa de preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [332 hoje, 14088 mês]
+16:55:43 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (61.13 EUR vs mediana 151.46 EUR, -60%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:55:43 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292907 (ASIN=B08GQ12Z3G, modelo=gemini-3.5-flash-lite)...
+16:55:44 | INFO | Pesquisa web [tinysearch] 'Ralph Lauren Eau de toilette para homem 100 ml preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [333 hoje, 14089 mês]
+16:55:51 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (41.12 EUR vs mediana 56.16 EUR, -27%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:55:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292908 (ASIN=B0CKWJZ8LX, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+16:55:54 | INFO | Pesquisa web [tinysearch] 'New Balance 237 Sapatilhas casuais para mulher preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [334 hoje, 14090 mês]
+16:56:02 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (50.82 EUR vs mediana 71.16 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+16:56:02 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292909 (ASIN=B0GGST2VCK, modelo=gemini-3.5-flash-lite)...
+16:56:08 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [160/900 hoje, 6929 mês]
+16:56:08 | INFO | Pesquisa web [tinysearch] 'LEGO Pokémon Arcanine 72160 Conjunto de construção de Arcanine preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [335 hoje, 14091 mês]
+16:56:17 | INFO | Amazon EU [B0GGST2VCK]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 71.14 € [163/900 hoje, 6932 mês]
+16:56:17 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): LEGO Pokémon Arcanine 72160 (1190 peças) — O conjunto LEGO Pokémon Arcanine 72160 está disponível na Amazon por 71,14 €, apresentando um desconto de cerca de 29% face ao preço de mercado habitual de 99,99 € praticado em retalhistas nacionais. [Bloqueado Python: mediana real 99.99 EUR -> -29%]
+16:56:18 | INFO | [Dezcontos.pt] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/292789): bilbiamtengarsada/292910
+16:56:19 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+16:56:19 | INFO | [PortugalGeek] Sem novas publicações.
+16:56:19 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+16:56:19 | INFO | [Descontos AINANAS] Sem novas publicações.
+16:56:19 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+16:56:19 | INFO | [Chollometro] Sem novas publicações.
+16:56:22 | INFO | Pesquisa reviews [tinysearch] 'Relógio de quartzo para mulher Bering Classic 12034-010 review pros cons problemas' -> 4 resultado(s) [336 hoje, 14092 mês]
+16:56:23 | INFO | Pesquisa reviews [tinysearch] 'Ralph Lauren Polo Sport Eau de Toilette para review pros cons problemas' -> 10 resultado(s) [337 hoje, 14093 mês]
+16:56:23 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+16:56:23 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+16:56:23 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:56:23 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:56:23 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+16:56:24 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+16:56:24 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+16:56:24 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+16:56:36 | INFO | Amazon EU [B00ZV24OU4]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 61.13 € [166/900 hoje, 6935 mês]
+16:56:37 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (6/95 hoje)): Relógio de quartzo para mulher Bering Classic 12034-010 (34 mm) (-60% / 90.33 EUR)
+16:56:37 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Ralph Lauren Polo Sport Eau de Toilette para homem, 100 ml — A mediana de mercado é 52,00 € (Notino), resultando num desconto real de ~21%. Embora o Druni ofereça um preço inferior (33,27 €), a oferta da Amazon está abaixo da média de 90 dias (65,76 €) e dentro da faixa de preços competitivos para esta fragrância, validando a oportunidade. [Bloqueado Python (2.ª auditoria): mediana real 52.00 EUR -> -21%]
+16:56:39 | INFO | Pesquisa reviews [tinysearch] 'New Balance 237 Sapatilhas casuais para mulher (1 review pros cons problemas' -> 7 resultado(s) [338 hoje, 14094 mês]
+16:56:39 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+16:56:39 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+16:56:39 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+16:56:39 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+16:56:39 | INFO | Pool: groq:openai/gpt-oss-120b esgotado hoje (TPD) — a avançar.
+16:56:39 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+16:56:39 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Used 671, Requested 912. Please try again in 34.98s. Need more tokens…
+16:56:39 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+16:57:18 | INFO | Amazon EU [B0CKWJZ8LX]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 50.82 € [169/900 hoje, 6938 mês]
+16:57:20 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (1/200 hoje)): New Balance 237 Sapatilhas casuais para mulher (1 par) (-29% / 20.34 EUR)
