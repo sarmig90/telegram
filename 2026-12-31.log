@@ -1665,3 +1665,21 @@
 08:52:19 | WARNING | Modelo gemini-4-hydrogen indisponível (503) — failover imediato (sem descontar quota local).
 08:52:19 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
 08:52:33 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): HFHOME Meias térmicas aquecidas elétricas unissexo com baterias e controlo por app — Não existem fontes independentes para validar o preço de mercado desta marca genérica, e a redução face aos 60,48€ habituais da Amazon não atinge o limiar mínimo de 35% sem mínimo histórico comprovado.
+
+===== RUN 2026-12-31 08:55:40 WET (#52935126467) =====
+08:55:40 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+08:55:41 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:55:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292805 (ASIN=B0FWLGL1TQ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+08:55:48 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [35/900 hoje, 6804 mês]
+08:55:48 | INFO | Pesquisa web [tinysearch] 'Pepe Jeans Michael Polo vermelho para homem preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [89 hoje, 13845 mês]
+08:55:48 | INFO | Pesquisa web [exa] 'Pepe Jeans Michael Polo vermelho para homem preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 6/2 lojas indep. relevantes) [16/45 hoje, 1005 mês]
+08:55:52 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (18.71 EUR vs mediana 51.14 EUR, -63%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:55:52 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:55:52 | INFO | [PortugalGeek] Sem novas publicações.
+08:55:53 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:55:53 | INFO | [Descontos AINANAS] Sem novas publicações.
+08:55:53 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:55:53 | INFO | [Chollometro] Sem novas publicações.
+08:55:55 | INFO | Pesquisa reviews [tinysearch] 'Pepe Jeans Polo Michael vermelho para homem review pros cons problemas' -> 10 resultado(s) [90 hoje, 13846 mês]
+08:55:55 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:56:11 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (3/16 hoje)): Pepe Jeans Michael Polo vermelho para homem (1 unidade) (-37% / 10.79 EUR)
