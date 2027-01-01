@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291872",
     "bilbiamtengarsada/291873",
     "bilbiamtengarsada/291874",
     "descontosAinanas/185204",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185991",
     "descontosAinanas/185992",
     "descontosAinanas/185993",
-    "chollometro/91352"
+    "chollometro/91352",
+    "descontosAinanas/185994"
   ],
   "alerted_items": {
     "asin:B0G16Q26WY": {
@@ -2391,16 +2391,16 @@
     "asin:B07283YK9D": {
       "ts": 1798786601,
       "price": 9.14
+    },
+    "asin:B091FBR74M": {
+      "ts": 1798787530,
+      "price": 7.12
     }
   },
   "evaluated_items": {
     "asin:B08L5PSNVN": {
       "ts": 1798717874,
       "price": 4.22
-    },
-    "asin:B08ZCYRZLR": {
-      "ts": 1798700753,
-      "price": 12.99
     },
     "asin:B0G16Q26WY": {
       "ts": 1798702547,
@@ -3431,27 +3431,13 @@
     "asin:B07283YK9D": {
       "ts": 1798786543,
       "price": 9.14
+    },
+    "asin:B091FBR74M": {
+      "ts": 1798787474,
+      "price": 7.12
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "peluche",
-        "disney",
-        "minnie",
-        "mouse",
-        "25",
-        "cm",
-        "simba",
-        "toys"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 12.99,
-      "ts": 1798700753.9005592,
-      "channel": "Chollometro",
-      "post_id": "chollometro/91321"
-    },
     {
       "tokens": [
         "secador",
@@ -8424,6 +8410,20 @@
       "ts": 1798786543.4328675,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185992"
+    },
+    {
+      "tokens": [
+        "t-shirt",
+        "corrida",
+        "joma",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.12,
+      "ts": 1798787474.5714102,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185994"
     }
   ],
   "pending_verify": {},
@@ -8497,7 +8497,8 @@
     "mistral:mistral-small-latest": [],
     "requesty:google/gemma-4-31b-it": [
       1798785768.4409554,
-      1798786544.840553
+      1798786544.840553,
+      1798787476.0738819
     ]
   },
   "exhausted_models": {
@@ -10445,6 +10446,21 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185992",
       "produto": "American Crew All-In-One Face Balm SPF 15, 170ml"
+    },
+    {
+      "tokens": [
+        "t-shirt",
+        "corrida",
+        "joma",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.12,
+      "ts": 1798787530.1974983,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185994",
+      "produto": "T-shirt de corrida Joma para homem (1 unidade)"
     }
   ],
   "tg_update_offset": 162590796,
@@ -10473,7 +10489,7 @@
       "2026-12-29": 45,
       "2026-12-30": 45,
       "2026-12-31": 45,
-      "2027-01-01": 2
+      "2027-01-01": 3
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -10498,7 +10514,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 9
+      "2027-01-01": 11
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21619,6 +21635,13 @@
         "p": 9.14,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B091FBR74M": [
+      {
+        "ts": 1798787474,
+        "p": 7.12,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -22071,7 +22094,8 @@
       1798768248.1770895,
       1798785075.2568822,
       1798785766.395003,
-      1798786543.4328253
+      1798786543.4328253,
+      1798787474.571364
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22288,9 +22312,9 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 7,
-        "evaluated": 5,
-        "published": 2,
+        "seen": 8,
+        "evaluated": 6,
+        "published": 3,
         "super_published": 1
       }
     },
@@ -23003,16 +23027,16 @@
       }
     },
     "2027-01-01": {
-      "e1_candidates": 2,
-      "e2_audited": 2,
-      "e2_approved": 2,
-      "e2_batches": 2,
-      "e2_batches_vision": 2,
+      "e1_candidates": 3,
+      "e2_audited": 3,
+      "e2_approved": 3,
+      "e2_batches": 3,
+      "e2_batches_vision": 3,
       "rej_low_disc": 2,
       "rej_no_sources": 2,
       "rej_dup": 2,
-      "amz_eu_checked": 1,
-      "rej_local": 1
+      "rej_local": 1,
+      "amz_eu_checked": 1
     }
   }
 }
