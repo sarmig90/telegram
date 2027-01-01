@@ -5752,3 +5752,33 @@
 22:16:37 | INFO | [QueresPoupar] Sem novas publicações.
 22:16:37 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
 22:16:37 | INFO | [O Segredo da Poupança] Sem novas publicações.
+
+===== RUN 2027-01-01 22:20:43 WET (#53208497713) =====
+22:20:43 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+22:20:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:20:44 | INFO | [Dezcontos.pt] Sem novas publicações.
+22:20:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:20:45 | INFO | [PortugalGeek] Sem novas publicações.
+22:20:46 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:20:46 | INFO | [Descontos AINANAS] Ignorado (marca exclusiva Amazon sem sinal forte): descontosAinanas/186173
+22:20:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186174 (ASIN=B09MQXVC5Z, modelo=gemini-3.5-flash-lite)...
+22:20:48 | INFO | Pesquisa web [tinysearch] 'Garrafa de água SIGG Traveller MyPlanet de 600ml à prova preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [568 hoje, 568 mês]
+22:20:51 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (8.08 EUR vs mediana 12.31 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+22:20:51 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186175 (ASIN=B077SSZY6F, modelo=gemini-3.5-flash-lite)...
+22:20:55 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://eu.puma.com/pt/pt/pd/camisola-de-guarda-redes-liga-para-crianca/703443.html -> https://eu.puma.com/pt/pt/pd/camisola-de-guarda-redes-liga-para-crianca/703443.html
+22:20:56 | INFO | Pesquisa web [tinysearch] 'Camisola de manga comprida Puma para criança preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [569 hoje, 569 mês]
+22:21:03 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Camisola de manga comprida Puma para criança — Apesar de o desconto anunciado ser de 47% face ao preço de referência, a oferta não possui o mínimo de 2 retalhistas independentes válidos na evidência de pesquisa para validação rigorosa.
+22:21:03 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0DGH2CDK4): descontosAinanas/186176
+22:21:04 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:21:04 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91384
+22:21:04 | INFO | [QueresPoupar] Encontradas 20 publicações na pré-visualização.
+22:21:04 | INFO | [QueresPoupar] Sem novas publicações.
+22:21:05 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
+22:21:05 | INFO | [O Segredo da Poupança] Sem novas publicações.
+22:21:06 | INFO | Pesquisa reviews [tinysearch] 'SIGG Garrafa de água Traveller MyPlanet review pros cons problemas' -> 10 resultado(s) [570 hoje, 570 mês]
+22:21:06 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:21:06 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:21:06 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:21:06 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:21:06 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+22:21:56 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): SIGG Garrafa de água Traveller MyPlanet 600ml — Desconto real de 55% face à mediana de mercado (17.97€). Marca de alta qualidade com preço significativamente abaixo do mercado. [Bloqueado Python (2.ª auditoria): teto média 90d 12.31 EUR (lojas 17.97 EUR) -> -34%]
