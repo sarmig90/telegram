@@ -2473,3 +2473,31 @@
 12:02:34 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
 12:02:34 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 12:03:28 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (10/190 hoje)): Secador de Cabelo Braun HD 2.1 2100W Branco, 1 unidade (-38% / 14.2 EUR)
+
+===== RUN 2027-01-01 12:05:37 WET (#53135962756) =====
+12:05:37 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+12:05:39 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:05:39 | INFO | [Dezcontos.pt] Sem novas publicações.
+12:05:39 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:05:39 | INFO | [PortugalGeek] Sem novas publicações.
+12:05:39 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:05:40 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186054 (ASIN=B0C815WY3Z, modelo=gemini-3.5-flash-lite)...
+12:05:49 | INFO | TinyFetch: 3/3 URL(s) lidos -> 1 preço(s) extraído(s) [100/900 hoje, 100 mês]
+12:05:49 | INFO | Pesquisa web [tinysearch] 'Se tens OneBlade e se não tens preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [196 hoje, 196 mês]
+12:05:49 | INFO | Pesquisa web [exa] 'Se tens OneBlade e se não tens preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 0/2 lojas indep. relevantes) [33/45 hoje, 33 mês]
+12:05:52 | WARNING | Erro na pesquisa ddgs (Se tens OneBlade e se não tens preço Portugal Espanha): No results found.
+12:05:55 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Philips OneBlade, Pack de 4 Lâminas 360 — O pack de 4 lâminas OneBlade 360 a 33,53€ representa um desconto real de 52% face ao preço de mercado de referência de 70,60€ nas lojas independentes. [Bloqueado Python: teto média 90d 48.78 EUR (lojas 70.58 EUR) -> -31%]
+12:05:55 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186055 (ASIN=B0G4NBBZLG, modelo=gemini-3.5-flash-lite)...
+12:06:18 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+12:06:18 | INFO | Pesquisa web [tinysearch] 'Robot aspirador Roborock Saros 20 com sucção de 36.000Pa preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [197 hoje, 197 mês]
+12:06:18 | INFO | Pesquisa web [exa] 'Robot aspirador Roborock Saros 20 com sucção de 36.000Pa preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 5/2 lojas indep. relevantes) [34/45 hoje, 34 mês]
+12:06:26 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (812.21 EUR vs mediana 1059.74 EUR, -23%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:06:27 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:06:27 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91363
+12:06:29 | INFO | Pesquisa reviews [tinysearch] 'Robot aspirador Roborock Saros 20 Sonic review pros cons problemas' -> 10 resultado(s) [198 hoje, 198 mês]
+12:06:29 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:06:29 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:06:29 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:06:44 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:06:44 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:07:15 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Robot aspirador Roborock Saros 20 Sonic — Apesar do produto ser excelente, o preço anunciado de 812,21€ não constitui desconto real, uma vez que o mesmo modelo se encontra disponível por 799,00€ na PcComponentes e na loja oficial da marca.
