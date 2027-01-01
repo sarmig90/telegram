@@ -1443,3 +1443,22 @@
 09:22:39 | WARNING | Timeout/erro em gemini-4-hydrogen (The read operation timed out) — failover imediato.
 09:22:39 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
 09:22:44 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): T-shirt New Era NFL San Francisco 49ers Regular Fit (1 unidade) — O preço de 10,06€ face à média recente de 15,25€ representa um desconto real de 34%, ficando ligeiramente abaixo do limiar de 35% sem mínimo histórico comprovado.
+
+===== RUN 2027-01-01 09:25:33 WET (#53119051483) =====
+09:25:33 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+09:25:34 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:25:34 | INFO | [Dezcontos.pt] Sem novas publicações.
+09:25:34 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:25:34 | INFO | [PortugalGeek] Sem novas publicações.
+09:25:34 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:25:35 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186006 (ASIN=B08G9B1JQ3, modelo=gemini-3.5-flash-lite)...
+09:25:57 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [13/900 hoje, 13 mês]
+09:25:57 | INFO | Pesquisa web [tinysearch] 'Massajador facial de microcorrentes FOREO BEAR com 5 intensidades pulsação preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [30 hoje, 30 mês]
+09:26:01 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (131.54 EUR vs mediana 181.8 EUR, -28%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:26:01 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:26:01 | INFO | [Chollometro] Sem novas publicações.
+09:26:02 | INFO | Pesquisa reviews [tinysearch] 'FOREO BEAR Dispositivo facial de microcorrentes F9502 review pros cons problemas' -> 9 resultado(s) [31 hoje, 31 mês]
+09:26:02 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:26:47 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+09:26:47 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:27:13 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): FOREO BEAR Dispositivo facial de microcorrentes F9502 (1 unidade) — Apenas foi encontrado 1 retalhista independente válido para o mesmo modelo (lojashampoo.pt a 232,05 EUR; Druni refere-se ao Bear 2), sem histórico de preço Amazon na evidência para confirmar o desconto.
