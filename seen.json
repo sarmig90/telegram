@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291883",
-    "bilbiamtengarsada/291884",
     "bilbiamtengarsada/291885",
     "bilbiamtengarsada/291886",
     "descontosAinanas/185211",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/186007",
     "descontosAinanas/186008",
     "chollometro/91357",
-    "descontosAinanas/186009"
+    "descontosAinanas/186009",
+    "descontosAinanas/186010",
+    "descontosAinanas/186011"
   ],
   "alerted_items": {
     "asin:B0CPTBBR13": {
@@ -2335,6 +2335,10 @@
     "asin:B01NBBYRD0": {
       "ts": 1798795894,
       "price": 4.57
+    },
+    "asin:B07P768QLW": {
+      "ts": 1798797415,
+      "price": 22.39
     }
   },
   "evaluated_items": {
@@ -3217,6 +3221,14 @@
     "asin:B0DCB7L3BX": {
       "ts": 1798797050,
       "price": 16.17
+    },
+    "asin:B07P768QLW": {
+      "ts": 1798797346,
+      "price": 22.39
+    },
+    "asin:B01MTO9VPP": {
+      "ts": 1798797359,
+      "price": 4.06
     }
   },
   "evaluated_fingerprints": [
@@ -7467,6 +7479,45 @@
       "ts": 1798797050.976285,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186009"
+    },
+    {
+      "tokens": [
+        "carro",
+        "telecomandado",
+        "carrera",
+        "mario",
+        "kart",
+        "mach",
+        "luigi",
+        "controlo",
+        "total",
+        "figura",
+        "dinamica"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 22.39,
+      "ts": 1798797346.8515353,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186010"
+    },
+    {
+      "tokens": [
+        "pinca",
+        "pastelaria",
+        "ibili",
+        "anilhas",
+        "17",
+        "cm",
+        "altura",
+        "acabamento"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 4.06,
+      "ts": 1798797359.3864775,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186011"
     }
   ],
   "pending_verify": {},
@@ -7477,7 +7528,8 @@
     ],
     "gemini-4-hydrogen": [
       1798793205.2608857,
-      1798795607.3158538
+      1798795607.3158538,
+      1798797405.5246034
     ],
     "gemini-3.5-flash-lite": [],
     "gemini-3-flash-preview": [],
@@ -9170,6 +9222,27 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186007",
       "produto": "Tesa Cinta Americana 50m x 50mm (1 rolo)"
+    },
+    {
+      "tokens": [
+        "carrera",
+        "rc",
+        "carro",
+        "telecomandado",
+        "mario",
+        "kart",
+        "mach",
+        "luigi",
+        "escala",
+        "18"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 22.39,
+      "ts": 1798797415.5734823,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186010",
+      "produto": "Carrera RC Carro Telecomandado Mario Kart Mach 8 Luigi (Escala 1:18)"
     }
   ],
   "tg_update_offset": 162590796,
@@ -9223,7 +9296,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 36
+      "2027-01-01": 39
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -9310,13 +9383,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0C7CYDN2N": [
-      {
-        "ts": 1798404427,
-        "p": 539.76,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FH4MZ5G9": [
       {
         "ts": 1798404940,
@@ -20356,24 +20422,25 @@
         "p": 16.17,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B07P768QLW": [
+      {
+        "ts": 1798797346,
+        "p": 22.39,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B01MTO9VPP": [
+      {
+        "ts": 1798797359,
+        "p": 4.06,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798755418,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185979",
-      "produto": "Pranarôm Aromalgic Cepharom Roll-on Bio 5ml",
-      "promo": 5.78,
-      "market": 8.18,
-      "disc": 29,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "O desconto real face à mediana de mercado (8.18€) é de 29%, não atingindo os 35% exigidos. Existe inclusive retalhista a vender a 5.50€.",
-      "url": "https://www.amazon.es/dp/B0F7RWG7SH"
-    },
     {
       "ts": 1798758665,
       "channel": "Descontos AINANAS",
@@ -20555,6 +20622,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O produto encontra-se a 16,17€ na Amazon, abaixo dos 21.95€ praticados no El Corte Inglés, traduzindo-se num desconto real de cerca de 26%. [Bloqueado Python:…",
       "url": "https://www.amazon.es/dp/B0DCB7L3BX"
+    },
+    {
+      "ts": 1798797359,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186011",
+      "produto": "Pinça de pastelaria Ibili com anilhas 17 cm (1 unidade)",
+      "promo": 4.06,
+      "market": 4.6,
+      "disc": 12,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 4,06 € fica ligeiramente abaixo dos 4,60 € praticados na Pollux, mas o desconto real face ao mercado é de apenas 12%, ficando abaixo dos…",
+      "url": "https://www.amazon.es/dp/B01MTO9VPP"
     }
   ],
   "stage1_usage": {
@@ -20569,7 +20649,9 @@
       1798795561.0160954,
       1798795869.6951926,
       1798796447.2023618,
-      1798797050.9762485
+      1798797050.9762485,
+      1798797346.8514996,
+      1798797359.3864408
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -20786,8 +20868,8 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 23,
-        "evaluated": 20,
+        "seen": 25,
+        "evaluated": 22,
         "published": 8,
         "super_published": 4
       }
@@ -21501,24 +21583,25 @@
       }
     },
     "2027-01-01": {
-      "e1_candidates": 12,
-      "e2_audited": 12,
+      "e1_candidates": 13,
+      "e2_audited": 13,
       "e2_approved": 8,
       "e2_rejected": 3,
-      "e2_batches": 12,
-      "e2_batches_vision": 11,
+      "e2_batches": 13,
+      "e2_batches_vision": 12,
       "rej_low_disc": 4,
-      "rej_no_sources": 8,
+      "rej_no_sources": 9,
       "rej_dup": 4,
       "rej_local": 5,
       "amz_eu_checked": 1,
-      "ss_private_sent": 1,
+      "ss_private_sent": 2,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
           "429": 1
         },
         "gemini-helium": {
-          "5xx": 5
+          "5xx": 5,
+          "to": 1
         },
         "gemini-4-hydrogen": {
           "5xx": 2,
