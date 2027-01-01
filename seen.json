@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185261",
-    "descontosAinanas/185262",
-    "chollometro/91219",
     "bilbiamtengarsada/291931",
     "bilbiamtengarsada/291932",
     "descontosAinanas/185263",
@@ -2005,7 +2002,10 @@
     "bilbiamtengarsada/292995",
     "descontosAinanas/186040",
     "descontosAinanas/186041",
-    "descontosAinanas/186042"
+    "descontosAinanas/186042",
+    "descontosAinanas/186043",
+    "descontosAinanas/186044",
+    "descontosAinanas/186045"
   ],
   "alerted_items": {
     "asin:B0007OZ1LM": {
@@ -2385,10 +2385,6 @@
     "asin:B08L5PSNVN": {
       "ts": 1798717874,
       "price": 4.22
-    },
-    "asin:B095KDDG9Q": {
-      "ts": 1798716940,
-      "price": 28.45
     },
     "asin:B0007OZ1LM": {
       "ts": 1798717552,
@@ -3454,26 +3450,17 @@
     "asin:B0F195K6TW": {
       "ts": 1798803164,
       "price": 26.06
+    },
+    "asin:B0C6TP1GLP": {
+      "ts": 1798803650,
+      "price": 11.68
+    },
+    "asin:B0B9SZCNZS": {
+      "ts": 1798803660,
+      "price": 40.65
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "noisy",
-        "may",
-        "nmrollo",
-        "casaco",
-        "manga",
-        "comprida",
-        "mulher"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 28.45,
-      "ts": 1798716940.7678814,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292853"
-    },
     {
       "tokens": [
         "crayola",
@@ -8660,6 +8647,49 @@
       "ts": 1798803164.267603,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186042"
+    },
+    {
+      "tokens": [
+        "garrafa",
+        "termica",
+        "quokka",
+        "solid",
+        "630ml",
+        "isolamento",
+        "vacuo",
+        "mantem",
+        "bebidas",
+        "quentes",
+        "12h"
+      ],
+      "codes": [
+        "630ml",
+        "12h"
+      ],
+      "strong_codes": [],
+      "price": 11.68,
+      "ts": 1798803650.05001,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186044"
+    },
+    {
+      "tokens": [
+        "aquecedor",
+        "pes",
+        "daga",
+        "confort",
+        "tecnologia",
+        "intellisense",
+        "temperaturas",
+        "aquecimento",
+        "minutos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 40.65,
+      "ts": 1798803660.2318356,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186045"
     }
   ],
   "pending_verify": {},
@@ -8670,7 +8700,8 @@
       1798801178.0214393,
       1798801213.3127854,
       1798802950.7616258,
-      1798802983.9504132
+      1798802983.9504132,
+      1798803671.0903745
     ],
     "gemini-4-hydrogen": [
       1798793205.2608857,
@@ -10671,7 +10702,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 179
+      "2027-01-01": 182
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21768,37 +21799,25 @@
         "p": 26.06,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0C6TP1GLP": [
+      {
+        "ts": 1798803650,
+        "p": 11.68,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0B9SZCNZS": [
+      {
+        "ts": 1798803660,
+        "p": 40.65,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798802459,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186033",
-      "produto": "L'Oréal Men Expert Hydra Energetic Creme Hidratante Antifadiga 50ml",
-      "promo": 4.82,
-      "market": 7.06,
-      "disc": 32,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço habitual médio 11,36 €, promo 4,82 € → poupança de 6,54 € (57 %). [Bloqueado Python (2.ª auditoria): teto média 90d 7.06 EUR (lojas 11.36 EUR) -> -32%]",
-      "url": "https://www.amazon.es/dp/B00STBW4R4"
-    },
-    {
-      "ts": 1798802491,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292979",
-      "produto": "TAGVO Pack de 3 pares de luvas de malha de inverno para menina",
-      "promo": 8.68,
-      "market": 14.22,
-      "disc": 39,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado de 39% face ao preço habitual de referência, a ausência de histórico verificado ou concorrentes independentes impede uma validação…",
-      "url": "https://www.amazon.es/dp/B0FT2GDXQY"
-    },
     {
       "ts": 1798802502,
       "channel": "Dezcontos.pt",
@@ -21967,6 +21986,32 @@
       "stage": "2.ª auditoria",
       "reason": "O preço de 58,03 € face à média habitual de 90 dias de 86,79 € representa um desconto de 33%, ficando aquém do limiar de 35% para ser imperdível, existindo ain…",
       "url": "https://www.amazon.es/dp/B0DGLN5J2H"
+    },
+    {
+      "ts": 1798803660,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186045",
+      "produto": "Aquecedor de pés Daga Confort com tecnologia Intellisense (1 unidade)",
+      "promo": 40.65,
+      "market": 56.22,
+      "disc": 28,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 40,65€ na Amazon.es é significativamente inferior ao valor praticado no retalho independente (56,22€), representando uma poupança atrati…",
+      "url": "https://www.amazon.es/dp/B0B9SZCNZS"
+    },
+    {
+      "ts": 1798803684,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186044",
+      "produto": "Garrafa térmica Quokka Solid 630ml",
+      "promo": 11.68,
+      "market": 16.8,
+      "disc": 30,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço promocional de 11,68€ oferece um bom valor numa garrafa térmica de qualidade, mas o desconto real de 30% face à mediana de mercado (16,80€) não atinge…",
+      "url": "https://www.amazon.es/dp/B0C6TP1GLP"
     }
   ],
   "stage1_usage": {
@@ -22070,7 +22115,9 @@
       1798803108.307741,
       1798803120.2434816,
       1798803138.679842,
-      1798803164.2675664
+      1798803164.2675664,
+      1798803650.049937,
+      1798803660.2317939
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22289,8 +22336,8 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 56,
-        "evaluated": 47,
+        "seen": 59,
+        "evaluated": 49,
         "published": 17,
         "super_published": 8
       }
@@ -23008,16 +23055,16 @@
       }
     },
     "2027-01-01": {
-      "e1_candidates": 63,
-      "e2_audited": 63,
+      "e1_candidates": 64,
+      "e2_audited": 64,
       "e2_approved": 40,
-      "e2_rejected": 21,
-      "e2_batches": 43,
-      "e2_batches_vision": 29,
-      "rej_low_disc": 35,
-      "rej_no_sources": 32,
+      "e2_rejected": 22,
+      "e2_batches": 44,
+      "e2_batches_vision": 30,
+      "rej_low_disc": 36,
+      "rej_no_sources": 33,
       "rej_low_qual": 1,
-      "rej_dup": 17,
+      "rej_dup": 18,
       "rej_local": 8,
       "amz_eu_checked": 12,
       "ss_private_sent": 2,
@@ -23037,7 +23084,7 @@
           "to": 1
         },
         "gemini-3.8-flash": {
-          "5xx": 10
+          "5xx": 11
         },
         "gemini-3.6-flash": {
           "5xx": 7
