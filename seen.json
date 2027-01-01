@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291944",
     "descontosAinanas/185269",
     "bilbiamtengarsada/291945",
     "bilbiamtengarsada/291946",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/186060",
     "descontosAinanas/186061",
     "descontosAinanas/186062",
-    "descontosAinanas/186063"
+    "descontosAinanas/186063",
+    "descontosAinanas/186064"
   ],
   "alerted_items": {
     "asin:B0D2R6M7YN": {
@@ -3438,6 +3438,10 @@
     "asin:B092ZDVNBN": {
       "ts": 1798805632,
       "price": 71.14
+    },
+    "asin:B09FL24X75": {
+      "ts": 1798806667,
+      "price": 111.81
     }
   },
   "evaluated_fingerprints": [
@@ -8642,6 +8646,31 @@
       "ts": 1798805632.634897,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186060"
+    },
+    {
+      "tokens": [
+        "tablet",
+        "teclast",
+        "p30t",
+        "10",
+        "polegadas",
+        "ecra",
+        "120hz",
+        "128gb",
+        "armazenamento"
+      ],
+      "codes": [
+        "p30t",
+        "120hz",
+        "128gb"
+      ],
+      "strong_codes": [
+        "p30t"
+      ],
+      "price": 111.81,
+      "ts": 1798806667.0150828,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186064"
     }
   ],
   "pending_verify": {},
@@ -10639,7 +10668,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 205
+      "2027-01-01": 206
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10709,7 +10738,7 @@
       "2026-12-29": 471,
       "2026-12-30": 346,
       "2026-12-31": 239,
-      "2027-01-01": 110
+      "2027-01-01": 113
     },
     "vinted": {
       "2026-12-13": 6,
@@ -21731,24 +21760,18 @@
         "p": 264.19,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09FL24X75": [
+      {
+        "ts": 1798806667,
+        "p": 111.81,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798803181,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292994",
-      "produto": "usmile P10S Escova de dentes elétrica sónica com 3 modos e 2 cabeças",
-      "promo": 26.15,
-      "market": 50.81,
-      "disc": 49,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Apesar da média de 90 dias registada em imagem, não existem fontes independentes fiáveis que comprovem o preço de mercado deste modelo específico.",
-      "url": "https://www.amazon.es/dp/B0GS8WYWLD"
-    },
     {
       "ts": 1798803187,
       "channel": "Dezcontos.pt",
@@ -21930,6 +21953,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 264,19 € é ligeiramente inferior à Gigastore (266,76 €) e ao KuantoKusta (294,89 €), representando um desconto real de apenas 10% face a…",
       "url": "https://www.amazon.es/dp/B0G269WF6V"
+    },
+    {
+      "ts": 1798806672,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186064",
+      "produto": "Tablet TECLAST P30T 10.1\" 4GB/128GB",
+      "promo": 111.81,
+      "market": 120.97,
+      "disc": 8,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 111,81€ fica abaixo da média de mercado para o modelo, mas o desconto real face aos retalhistas independentes situa-se nos 12%, não atin…",
+      "url": "https://www.amazon.es/dp/B09FL24X75"
     }
   ],
   "stage1_usage": {
@@ -22050,7 +22086,8 @@
       1798805421.86467,
       1798805495.1834404,
       1798805507.1324553,
-      1798805632.6348555
+      1798805632.6348555,
+      1798806667.015047
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22269,8 +22306,8 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 77,
-        "evaluated": 63,
+        "seen": 78,
+        "evaluated": 64,
         "published": 21,
         "super_published": 8
       }
@@ -22995,12 +23032,12 @@
       "e2_rejected": 24,
       "e2_batches": 50,
       "e2_batches_vision": 36,
-      "rej_low_disc": 41,
+      "rej_low_disc": 42,
       "rej_no_sources": 39,
       "rej_low_qual": 1,
       "rej_dup": 22,
       "rej_local": 9,
-      "amz_eu_checked": 16,
+      "amz_eu_checked": 17,
       "amz_eu_cheaper": 1,
       "ss_private_sent": 2,
       "model_errors": {
