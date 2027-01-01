@@ -2160,3 +2160,85 @@
 11:21:00 | WARNING | Groq com limite temporário 429 em openai/gpt-oss-120b — failover imediato. Detalhe API: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4149, Requested 4145. Please try again in 2.205s. Need more tokens? U…
 11:21:00 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
 11:21:04 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (2/95 hoje)): Pilhas alcalinas AA Duracell Optimum, pack de 4 (-37% / 2.07 EUR)
+
+===== RUN 2027-01-01 11:21:23 WET (#53131195437) =====
+11:21:23 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+11:21:24 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:21:25 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292979 (ASIN=B0FT2GDXQY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:21:29 | INFO | Pesquisa web [tinysearch] 'TAGVO Pack de 3 pares de luvas de malha de preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [145 hoje, 145 mês]
+11:21:31 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): TAGVO Pack de 3 pares de luvas de malha de inverno para menina — Apesar do desconto anunciado de 39% face ao preço habitual de referência, a ausência de histórico verificado ou concorrentes independentes impede uma validação rigorosa.
+11:21:32 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292980 (ASIN=B006G0EX1U, modelo=gemini-3.5-flash-lite)...
+11:21:34 | INFO | Pesquisa web [tinysearch] 'Schwiizer Schüümli Mild Café em grão torrado suave 1 kg preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [146 hoje, 146 mês]
+11:21:42 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Schwiizer Schüümli Crema Mild Café em grão, 1 kg — O preço promocional de 16,32 € para 1 kg apresenta um desconto real de 26% face ao valor habitual de mercado, ficando ligeiramente acima do mínimo encontrado (15,10 €). [Bloqueado Python: mediana real 19.99 EUR -> -18%]
+11:21:42 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B08G9B1JQ3): bilbiamtengarsada/292981
+11:21:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292982 (ASIN=B0FVXMGMN3, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:22:04 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+11:22:04 | INFO | Pesquisa web [tinysearch] 'GENIMO Tapete lavável antiderrapante para quarto 120 x 170 cm preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [147 hoje, 147 mês]
+11:22:04 | INFO | Pesquisa web [exa] 'GENIMO Tapete lavável antiderrapante para quarto 120 x 170 cm preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 1/2 lojas indep. relevantes) [27/45 hoje, 27 mês]
+11:22:07 | WARNING | Erro na pesquisa ddgs (GENIMO Tapete lavável antiderrapante para quarto 120 x 170 cm preço Portugal Espanha): No results found.
+11:22:09 | INFO | Pesquisa Google Shopping [serpapi] 'GENIMO Tapete lavável antiderrapante para quarto 120 x 170 cm' -> 10 loja(s) (9 independentes, 2/7 hoje, 2 mês)
+11:22:17 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (24.28 EUR vs mediana 43.7 EUR, -44%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:22:18 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292983 (ASIN=B0CZ8CN81G, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:22:22 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: http://g-hair.com/Anoutway-Mini-Bomba-El-ctrica-Para-Bicicleta-Con-Man-metro-j-576317 -> http://g-hair.com/Anoutway-Mini-Bomba-El-ctrica-Para-Bicicleta-Con-Man-metro-j-576317
+11:22:42 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+11:22:42 | INFO | Pesquisa web [tinysearch] 'Anoutway Mini elétrica para bicicleta com manómetro digital preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [148 hoje, 148 mês]
+11:22:42 | INFO | Pesquisa web [exa] 'Anoutway Mini elétrica para bicicleta com manómetro digital preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [28/45 hoje, 28 mês]
+11:22:53 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (34.76 EUR vs mediana 51.19 EUR, -32%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:22:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292984 (ASIN=B0G5Q7B666, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:22:57 | INFO | Pesquisa web [tinysearch] 'Revell 03745 Lockheed L.1049G Super Constellation Lufthansa Kit de modelismo preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [149 hoje, 149 mês]
+11:23:04 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (14.1 EUR vs mediana 24.65 EUR, -43%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:23:04 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292985 (ASIN=B0CFW274ZS, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:23:06 | INFO | Pesquisa web [tinysearch] 'LEGO Icons McLaren MP4/4 e Ayrton Senna 10330 Carro de preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [150 hoje, 150 mês]
+11:23:14 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (48.0 EUR vs mediana 67.99 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:23:14 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292986 (ASIN=B081VBWCFP, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:23:18 | INFO | Pesquisa web [tinysearch] 'Maybelline New York Instant Anti-Age Eraser Iluminador facial multiusos rosa preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [151 hoje, 151 mês]
+11:23:27 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.1 EUR vs mediana 9.61 EUR, -26%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:23:28 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:23:28 | INFO | [PortugalGeek] Sem novas publicações.
+11:23:28 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:23:28 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186036 (ASIN=B0HGR3XQV6, modelo=gemini-3.5-flash-lite)...
+11:23:33 | INFO | TinyFetch: 3/3 URL(s) lidos -> 2 preço(s) extraído(s) [72/900 hoje, 72 mês]
+11:23:33 | INFO | Pesquisa web [tinysearch] 'Máscara peel-off noturna com PDRN cafeína e colagénio que hidrata preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [152 hoje, 152 mês]
+11:23:42 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (9.65 EUR vs mediana 22.67 EUR, -57%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:23:42 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186037 (ASIN=B012F4Y356, modelo=gemini-3.5-flash-lite)...
+11:23:48 | INFO | Pesquisa web [tinysearch] 'Base em pó L Oréal Paris Accord Parfait hidratante com preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [153 hoje, 153 mês]
+11:23:55 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (6.03 EUR vs mediana 11.84 EUR, -49%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:23:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:23:56 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91361
+11:23:57 | INFO | Pesquisa reviews [tinysearch] 'GENIMO Tapete lavável antiderrapante para quarto, 120 x review pros cons problemas' -> 9 resultado(s) [154 hoje, 154 mês]
+11:23:58 | INFO | Pesquisa reviews [tinysearch] 'Anoutway Mini bomba elétrica para bicicleta com manómetro review pros cons problemas' -> 10 resultado(s) [155 hoje, 155 mês]
+11:23:58 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:23:58 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:23:58 | WARNING | Quota diária (RPD) esgotada em gemini-4-hydrogen — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+11:23:58 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:24:02 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:24:02 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:24:04 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:24:04 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+11:25:20 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+11:25:20 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+11:25:24 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (8/95 hoje)): GENIMO Tapete lavável antiderrapante para quarto, 120 x 170 cm, preto (-44% / 19.42 EUR)
+11:25:24 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (4 lojas indep., -35%): Anoutway Mini bomba elétrica para bicicleta com manómetro digital AT1 (1 unidade)
+11:25:26 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (8/95 hoje)): Anoutway Mini bomba elétrica para bicicleta com manómetro digital AT1 (1 unidade) (-35% / 18.83 EUR)
+11:25:27 | INFO | Pesquisa reviews [tinysearch] 'Revell 03745 Lockheed L.1049G Super Constellation Lufthansa 1:144 review pros cons problemas' -> 10 resultado(s) [156 hoje, 156 mês]
+11:25:28 | INFO | Pesquisa reviews [tinysearch] 'LEGO Icons McLaren MP4/4 e Ayrton Senna 10330 review pros cons problemas' -> 10 resultado(s) [157 hoje, 157 mês]
+11:25:28 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:25:28 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+11:25:28 | WARNING | Groq com limite temporário 429 em openai/gpt-oss-120b — failover imediato. Detalhe API: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5089, Requested 6748. Please try again in 28.7775s. Need more tokens?…
+11:25:28 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+11:25:36 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (3/95 hoje)): Revell 03745 Lockheed L.1049G Super Constellation Lufthansa 1:144 (-43% / 10.55 EUR)
+11:25:38 | INFO | Amazon EU [B0CFW274ZS]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 48.00 € [75/900 hoje, 75 mês]
+11:25:42 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (3/95 hoje)): LEGO Icons McLaren MP4/4 e Ayrton Senna 10330 (-35% / 25.99 EUR)
+11:25:43 | INFO | Pesquisa reviews [tinysearch] 'Maybelline New York Instant Anti-Age Eraser Corretor de review pros cons problemas' -> 10 resultado(s) [158 hoje, 158 mês]
+11:25:44 | INFO | Pesquisa reviews [tinysearch] 'Medicube PDRN Pink Caffeine Night Wrapping Mask review pros cons problemas' -> 10 resultado(s) [159 hoje, 159 mês]
+11:25:44 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:25:44 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+11:25:44 | WARNING | Groq com limite temporário 429 em qwen/qwen3.8-27b — failover imediato. Detalhe API: Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1006. The request's expected output tokens exceed the enforc…
+11:25:44 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+11:26:04 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Maybelline New York Instant Anti-Age Eraser Corretor de Cor Rosa 6,8 ml — Mediana dos retalhistas independentes válidos: 8,91 €. Desconto real face à mediana: 20,3%. O preço de 12,18 € usado como referência na imagem não é confirmado por nenhum retalhista independente (o mais alto encontrado é 10,11 € em variante diferente), pelo que a alegação de mínimo histórico e o desconto de 42% são inflacionados. Com desconto real de ~20% e sem comprovação de mínimo histórico, não cumpre os critérios de aprovação.
+11:26:08 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (2/200 hoje)): Medicube PDRN Pink Caffeine Night Wrapping Mask 75 ml (-56% / 12.04 EUR)
+11:26:09 | INFO | Pesquisa reviews [tinysearch] 'L’Oréal Paris Accord Parfait Base de Maquilhagem em review pros cons problemas' -> 10 resultado(s) [160 hoje, 160 mês]
+11:26:09 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:26:09 | INFO | A executar pedido via NVIDIA NIM com qwen/qwen4-35b-a3b...
+11:26:14 | INFO | [Descontos AINANAS] Contradição recuperada na 2.ª auditoria (2 lojas indep., -49%): L'Oréal Paris Accord Parfait Base de Maquilhagem em Pó Hidratante (1 unidade)
+11:26:16 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por nvidia:qwen/qwen4-35b-a3b (3/200 hoje)): L'Oréal Paris Accord Parfait Base de Maquilhagem em Pó Hidratante (1 unidade) (-49% / 5.81 EUR)
