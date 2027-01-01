@@ -1538,3 +1538,24 @@
 09:50:50 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Brabantia Capa para tábua de engomar New Dawn, tamanho D — O produto encontra-se a 16,17€ na Amazon, abaixo dos 21.95€ praticados no El Corte Inglés, traduzindo-se num desconto real de cerca de 26%. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
 09:50:51 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 09:50:51 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2027-01-01 09:55:34 WET (#53122192579) =====
+09:55:34 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+09:55:35 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:55:35 | INFO | [Dezcontos.pt] Sem novas publicações.
+09:55:36 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:55:36 | INFO | [PortugalGeek] Sem novas publicações.
+09:55:36 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:55:36 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186010 (ASIN=B07P768QLW, modelo=gemini-3.5-flash-lite)...
+09:55:41 | INFO | Pesquisa web [tinysearch] 'Carro telecomandado Carrera Mario Kart Mach 8 Luigi com controlo preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [37 hoje, 37 mês]
+09:55:46 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (22.39 EUR vs mediana 48.75 EUR, -54%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:55:47 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186011 (ASIN=B01MTO9VPP, modelo=gemini-3.5-flash-lite)...
+09:55:50 | INFO | Pesquisa web [tinysearch] 'Pinça de pastelaria Ibilí com anilhas com 17 cm de preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [38 hoje, 38 mês]
+09:55:59 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Pinça de pastelaria Ibili com anilhas 17 cm (1 unidade) — O preço promocional de 4,06 € fica ligeiramente abaixo dos 4,60 € praticados na Pollux, mas o desconto real face ao mercado é de apenas 12%, ficando abaixo dos 35% exigidos. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+09:55:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:55:59 | INFO | [Chollometro] Sem novas publicações.
+09:56:00 | INFO | Pesquisa reviews [tinysearch] 'Carrera RC Carro Telecomandado Mario Kart Mach 8 review pros cons problemas' -> 10 resultado(s) [39 hoje, 39 mês]
+09:56:00 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:56:45 | WARNING | Timeout/erro em gemini-helium (The read operation timed out) — failover imediato.
+09:56:45 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:56:55 | INFO | [Descontos AINANAS] ALERTA 1 FONTE enviado no privado (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (3/16 hoje)): Carrera RC Carro Telecomandado Mario Kart Mach 8 Luigi (Escala 1:18) (-63% / 38.55 EUR)
