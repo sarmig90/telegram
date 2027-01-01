@@ -137,6 +137,7 @@ SHORTENER_DOMAINS = (
     "dezcontos.pt",
     "descontosainanas.",
     "boacena.pt",
+    "querespoupar.com",
     "sh.ort.pt",
     "link.amazon",
     "amzlinks.",
@@ -428,6 +429,8 @@ DEAL_AGGREGATOR_STORE_WORDS = (
     "descontosainanas",
     "ainanas",
     "boacena",
+    "querespoupar",
+    "queres poupar",
     "promofans",
     "poupadinhos",
     "cupoestafixe",
@@ -512,6 +515,8 @@ SHOPPING_EXCLUDED_STORES = (
     "descontosainanas",
     "ainanas",
     "boacena",
+    "querespoupar",
+    "queres poupar",
     "cupoestafixe",
     "cupoes",
     "cupon",
@@ -541,6 +546,7 @@ NON_RETAILER_DOMAINS = (
     "portugalgeek.",
     "descontosainanas.",
     "boacena.pt",
+    "querespoupar.com",
     "promofans.",
     "poupadinhos.",
     "cupoestafixe.com",
@@ -641,6 +647,7 @@ SKIP_PRICE_DOMAINS = (
     "t.me",
     "dezcontos.pt",
     "portugalgeek.",
+    "querespoupar.com",
     "rocketreach.",
     "yelp.",
     "pitchbook.",
@@ -668,6 +675,7 @@ TINYSEARCH_AGGREGATOR_DOMAINS = (
     "portugalgeek.pt",
     "descontosainanas.pt",
     "boacena.pt",
+    "querespoupar.com",
     "cupoestafixe.com",
     "promofans.pt",
     "poupadinhos.com",
@@ -715,6 +723,7 @@ TINYFETCH_SKIP_DOMAINS = (
     "portugalgeek.",
     "descontosainanas.",
     "boacena.pt",
+    "querespoupar.com",
     "aliexpress.",
     "temu.",
     "shein.",
@@ -3277,7 +3286,7 @@ def pick_manual_deal_url(urls: list[str]) -> str:
     ]
     if not non_tg:
         return ""
-    ignore_home = ("dezcontos.pt", "portugalgeek.pt", "ainanas.", "boacena.pt", "chollometro.com", "s.chollo.to")
+    ignore_home = ("dezcontos.pt", "portugalgeek.pt", "ainanas.", "boacena.pt", "querespoupar.com", "chollometro.com", "s.chollo.to")
     preferred = next(
         (
             u
