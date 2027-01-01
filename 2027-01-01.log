@@ -2290,3 +2290,51 @@
 11:29:43 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
 11:29:43 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 11:29:53 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Caneca de cerâmica Super Mario Stor 325ml — Apesar do bom desconto face ao valor de tabela, o produto encontra-se disponível na Worten por 5,00€, tornando a oferta da Amazon (6,05€) pouco apelativa e com desconto real de 33% face à mediana de mercado (8,99€).
+
+===== RUN 2027-01-01 11:30:57 WET (#53132291070) =====
+11:30:57 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+11:30:58 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:30:59 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292992 (ASIN=B0HBX91GYB, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:31:02 | INFO | Pesquisa web [tinysearch] 'Logitech G G923 Volante gaming com pedais para PC preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [170 hoje, 170 mês]
+11:31:04 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (182.96 EUR vs mediana 273.32 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:31:05 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292993 (ASIN=B0FCG5DQ9J, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:31:11 | INFO | Pesquisa web [tinysearch] 'Samsung Galaxy Watch8 44 mm Relógio inteligente Bluetooth com monitorização preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [171 hoje, 171 mês]
+11:31:20 | INFO | Amazon EU [B0FCG5DQ9J]: 2/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 222.62 € [82/900 hoje, 82 mês]
+11:31:20 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Samsung Galaxy Watch8 44 mm BT — O preço promocional de 222,62 EUR fica ligeiramente abaixo da referência mais barata no mercado nacional (239,99 EUR na MEO), mas o desconto real é de apenas 7%, não atingindo os critérios de imperdibilidade. [Bloqueado Python: mediana real 246.99 EUR -> -10%]
+11:31:20 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292994 (ASIN=B0GS8WYWLD, modelo=gemini-3.5-flash-lite)...
+11:31:41 | INFO | TinyFetch: 3/3 URL(s) lidos -> 1 preço(s) extraído(s) [85/900 hoje, 85 mês]
+11:31:41 | INFO | Pesquisa web [tinysearch] 'usmile P10S Escova de dentes elétrica sónica com 3 modos preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [172 hoje, 172 mês]
+11:31:48 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (26.15 EUR vs mediana 40.25 EUR, -35%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:31:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292995 (ASIN=B0DGLN5J2H, modelo=gemini-3.5-flash-lite)...
+11:31:53 | INFO | Pesquisa web [tinysearch] 'Ufesa Eden 600 Aspirador de estofos e alcatifas com água preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [173 hoje, 173 mês]
+11:32:00 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (58.03 EUR vs mediana 86.79 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:32:00 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:32:00 | INFO | [PortugalGeek] Sem novas publicações.
+11:32:01 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:32:01 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0BXDCCD1S): descontosAinanas/186040
+11:32:01 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186041 (ASIN=B0FPFLJ4NX, modelo=gemini-3.5-flash-lite)...
+11:32:02 | INFO | Pesquisa web [tinysearch] 'Figuras de animais marinhos HYAKIDS pack de 12 com criaturas preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [174 hoje, 174 mês]
+11:32:06 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [87/900 hoje, 87 mês]
+11:32:06 | INFO | Pesquisa web [tinysearch] 'Figuras de animais marinhos HYAKIDS de 12 com preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [175 hoje, 175 mês]
+11:32:06 | INFO | Pesquisa web [exa] 'Figuras de animais marinhos HYAKIDS pack de 12 com criaturas preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 1/2 lojas indep. relevantes) [30/45 hoje, 30 mês]
+11:32:10 | INFO | Pesquisa web [ddgs] 'Figuras de animais marinhos HYAKIDS pack de 12 com criaturas preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [7 hoje, 7 mês]
+11:32:18 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): HYAKIDS Figuras de animais marinhos, pack de 12 criaturas — Apenas foi encontrada uma fonte externa de preço na evidência (Amazon.it a 16,28€), o que impede a validação rigorosa com duas fontes independentes exigida para confiança alta.
+11:32:18 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186042 (ASIN=B0F195K6TW, modelo=gemini-3.5-flash-lite)...
+11:32:36 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [90/900 hoje, 90 mês]
+11:32:36 | INFO | Pesquisa web [tinysearch] 'Caixa registadora de madeira Maysida com calculadora scanner com luz preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [176 hoje, 176 mês]
+11:32:44 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Maysida Caixa registadora de madeira com acessórios — Apesar de o desconto anunciado ser de 36%, a oferta carece de fontes externas suficientes na evidência para confirmar o preço de mercado de forma rigorosa.
+11:32:44 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:32:44 | INFO | [Chollometro] Sem novas publicações.
+11:32:46 | INFO | Pesquisa reviews [tinysearch] 'Logitech G G923 Volante gaming com pedais para review pros cons problemas' -> 10 resultado(s) [177 hoje, 177 mês]
+11:32:47 | INFO | Pesquisa reviews [tinysearch] 'usmile P10S Escova de dentes elétrica sónica com review pros cons problemas' -> 8 resultado(s) [178 hoje, 178 mês]
+11:32:47 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:32:47 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:32:47 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:32:59 | INFO | Amazon EU [B0HBX91GYB]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 182.96 € [93/900 hoje, 93 mês]
+11:33:01 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.8-flash (3/16 hoje)): Logitech G G923 Volante gaming com pedais para PC e Consola (-36% / 101.66 EUR)
+11:33:01 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): usmile P10S Escova de dentes elétrica sónica com 3 modos e 2 cabeças — Apesar da média de 90 dias registada em imagem, não existem fontes independentes fiáveis que comprovem o preço de mercado deste modelo específico.
+11:33:02 | INFO | Pesquisa reviews [tinysearch] 'Ufesa Eden 600 Aspirador de estofos e alcatifas review pros cons problemas' -> 9 resultado(s) [179 hoje, 179 mês]
+11:33:02 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:33:02 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:33:02 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:33:07 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Ufesa Eden 600 Aspirador de estofos e alcatifas com água, 600 W — O preço de 58,03 € face à média habitual de 90 dias de 86,79 € representa um desconto de 33%, ficando aquém do limiar de 35% para ser imperdível, existindo ainda oferta semelhante no KuantoKusta a 57,85 €.
