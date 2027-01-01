@@ -4222,3 +4222,32 @@
 18:41:28 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Bburago Porsche Taycan Turbo S à escala 1:24 (1 unidade) — O preço promocional de 17,27€ representa um desconto real de cerca de 18% face ao valor praticado no mercado (20,95€), ficando abaixo do limiar de 35% necessário para ser considerado imperdível.
 18:41:29 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 18:41:29 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2027-01-01 18:45:43 WET (#53182740586) =====
+18:45:43 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+18:45:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+18:45:45 | INFO | [Dezcontos.pt] Sem novas publicações.
+18:45:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+18:45:45 | INFO | [PortugalGeek] Sem novas publicações.
+18:45:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+18:45:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186116 (ASIN=B0G4B61RW1, modelo=gemini-3.5-flash-lite)...
+18:45:49 | INFO | Pesquisa web [tinysearch] 'Sapatilhas Skechers GO Run Elevate 2.0 para menina preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [371 hoje, 371 mês]
+18:45:53 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (31.82 EUR vs mediana 44.98 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:45:53 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186117 (ASIN=B0GV2TDL6T, modelo=gemini-3.5-flash-lite)...
+18:45:57 | INFO | Pesquisa web [tinysearch] 'Pack de 5 cuecas sem costuras LOFIR para mulher preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [372 hoje, 372 mês]
+18:46:07 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Pack de 5 cuecas sem costuras LOFIR para mulher — Trata-se de uma marca própria da Amazon sem presença comercial suficiente em retalhistas independentes na evidência fornecida, impedindo uma validação rigorosa de mercado.
+18:46:08 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+18:46:09 | INFO | [Chollometro] A avaliar chollometro/91376 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+18:46:13 | INFO | Pesquisa web [tinysearch] 'Echo Dot 5.a gen bombilla WiZ de regalo preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 4/2 lojas indep. relevantes) [373 hoje, 373 mês]
+18:46:23 | INFO | [Chollometro] Candidato aprovado no crivo Python (29.99 EUR vs mediana 50.95 EUR, -41%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+18:46:24 | INFO | Pesquisa reviews [tinysearch] 'Sapatilhas Skechers GO Run Elevate 2.0 para menina review pros cons problemas' -> 10 resultado(s) [374 hoje, 374 mês]
+18:46:25 | INFO | Pesquisa reviews [tinysearch] 'Amazon Echo Dot (5.ª gen.) + lâmpada WiZ review pros cons problemas' -> 10 resultado(s) [375 hoje, 375 mês]
+18:46:25 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+18:46:25 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+18:46:25 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+18:46:25 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+18:46:25 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+18:47:40 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+18:47:40 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+18:47:44 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (25/95 hoje)): Skechers GO Run Elevate 2.0, 1 unidade (-29% / 13.16 EUR)
+18:47:44 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (alta): Amazon Echo Dot (5.ª gen.) + lâmpada WiZ, 1 unidade — Preço habitual médio de 40 € (baseado em retalhistas independentes) versus 29,99 € promocional, desconto real de 25 % e histórico de preço comprovado, tornando a oferta imperdível. [Bloqueado Python (2.ª auditoria): mediana real 34.99 EUR -> -14%]
