@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291866",
-    "bilbiamtengarsada/291867",
     "bilbiamtengarsada/291868",
     "bilbiamtengarsada/291869",
     "bilbiamtengarsada/291870",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/185986",
     "bilbiamtengarsada/292928",
     "descontosAinanas/185987",
-    "descontosAinanas/185988"
+    "descontosAinanas/185988",
+    "descontosAinanas/185989",
+    "descontosAinanas/185990"
   ],
   "alerted_items": {
     "asin:B0FPXH19C6": {
@@ -3423,6 +3423,10 @@
     "asin:B0FCG9DLF7": {
       "ts": 1798768248,
       "price": 101.65
+    },
+    "asin:B0FHD9X5T2": {
+      "ts": 1798785075,
+      "price": 24.13
     }
   },
   "evaluated_fingerprints": [
@@ -8391,6 +8395,28 @@
       "ts": 1798768248.1771312,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185988"
+    },
+    {
+      "tokens": [
+        "bateria",
+        "externa",
+        "magnetica",
+        "magsafe",
+        "lisen",
+        "5000mah",
+        "ultrafina",
+        "carregamento",
+        "rapido",
+        "iphone"
+      ],
+      "codes": [
+        "5000mah"
+      ],
+      "strong_codes": [],
+      "price": 24.13,
+      "ts": 1798785075.2569244,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185989"
     }
   ],
   "pending_verify": {},
@@ -10450,7 +10476,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 3
+      "2027-01-01": 5
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10519,7 +10545,7 @@
       "2026-12-29": 471,
       "2026-12-30": 346,
       "2026-12-31": 239,
-      "2027-01-01": 3
+      "2027-01-01": 6
     },
     "vinted": {
       "2026-12-13": 6,
@@ -21571,24 +21597,18 @@
         "p": 101.65,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FHD9X5T2": [
+      {
+        "ts": 1798785075,
+        "p": 24.13,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798752684,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185964",
-      "produto": "Jack & Jones Calças de ganga Jjoriginal para homem",
-      "promo": 41.98,
-      "market": 81.31,
-      "disc": 48,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto aparente de 48%, mas não existem preços suficientes de retalhistas independentes na evidência para confirmar o valor de mercado.",
-      "url": "https://www.amazon.es/dp/B08JM73WPR"
-    },
     {
       "ts": 1798752696,
       "channel": "Descontos AINANAS",
@@ -21770,6 +21790,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 101,65€ é superior ao praticado por retalhistas oficiais e independentes, como a Ufesa.es (100,99€) e a Chipman (99,90€), não representa…",
       "url": "https://www.amazon.es/dp/B0FCG9DLF7"
+    },
+    {
+      "ts": 1798785075,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185989",
+      "produto": "LISEN Bateria externa magnética MagSafe 5000mAh",
+      "promo": 24.13,
+      "market": 30.49,
+      "disc": 21,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 24,13 € fica abaixo da mediana de mercado de 37,45 €, representando um desconto real de cerca de 31% face ao valor mais baixo encontrado…",
+      "url": "https://www.amazon.es/dp/B0FHD9X5T2"
     }
   ],
   "stage1_usage": {
@@ -22020,7 +22053,8 @@
       1798759250.6173284,
       1798767347.5588844,
       1798767654.3695168,
-      1798768248.1770895
+      1798768248.1770895,
+      1798785075.2568822
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22237,8 +22271,8 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 2,
-        "evaluated": 2
+        "seen": 4,
+        "evaluated": 3
       }
     },
     "chollometro": {
@@ -22947,9 +22981,10 @@
       }
     },
     "2027-01-01": {
-      "rej_low_disc": 1,
+      "rej_low_disc": 2,
       "rej_no_sources": 2,
-      "amz_eu_checked": 1
+      "amz_eu_checked": 1,
+      "rej_dup": 1
     }
   }
 }
