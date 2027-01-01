@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292024",
     "descontosAinanas/185288",
     "descontosAinanas/185289",
     "descontosAinanas/185290",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/186095",
     "chollometro/91370",
     "chollometro/91371",
-    "chollometro/91372"
+    "chollometro/91372",
+    "portugalgeek/306760"
   ],
   "alerted_items": {
     "asin:B0GNYRHRJ7": {
@@ -3573,6 +3573,10 @@
     "asin:B01NCZJSP4": {
       "ts": 1798818353,
       "price": 14.22
+    },
+    "url:portugalgeek.com/dpUWAB": {
+      "ts": 1798822255,
+      "price": 334.45
     }
   },
   "evaluated_fingerprints": [
@@ -9253,6 +9257,31 @@
       "ts": 1798818353.2399077,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186095"
+    },
+    {
+      "tokens": [
+        "motorola",
+        "edge",
+        "70",
+        "fusion",
+        "pantone",
+        "silhouette",
+        "grey",
+        "8gb",
+        "256gb",
+        "ecra",
+        "super",
+        "hd"
+      ],
+      "codes": [
+        "8gb",
+        "256gb"
+      ],
+      "strong_codes": [],
+      "price": 334.45,
+      "ts": 1798822255.1436825,
+      "channel": "PortugalGeek",
+      "post_id": "portugalgeek/306760"
     }
   ],
   "pending_verify": {},
@@ -11497,7 +11526,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 348
+      "2027-01-01": 349
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -22585,24 +22614,18 @@
         "p": 14.22,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "url:portugalgeek.com/dpUWAB": [
+      {
+        "ts": 1798822255,
+        "p": 334.45,
+        "ch": "PortugalGeek"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798812920,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186070",
-      "produto": "Camper, Botins Brutus Twins, 1 unidade",
-      "promo": 47.98,
-      "market": 67.99,
-      "disc": 29,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Preço habitual mais baixo encontrado é 42 €; a oferta a 47,98 € está acima desse valor, resultando em -14 % de desconto e valor de compra baixo. [Bloqueado Pyt…",
-      "url": "https://www.amazon.es/dp/B0GFGMCNHX"
-    },
     {
       "ts": 1798813267,
       "channel": "Descontos AINANAS",
@@ -22784,6 +22807,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O puzzle Educa Amesterdão de 2000 peças está a 14,22€ na Amazon, abaixo dos preços praticados em retalhistas nacionais como Puzzles.pt (20,00€) e Juguetilandia…",
       "url": "https://www.amazon.es/dp/B01NCZJSP4"
+    },
+    {
+      "ts": 1798822255,
+      "channel": "PortugalGeek",
+      "post_id": "portugalgeek/306760",
+      "produto": "Motorola Edge 70 Fusion Pantone Silhouette Grey 8GB 256GB",
+      "promo": 334.45,
+      "market": 349.0,
+      "disc": 4,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 334,45€ está muito próximo do preço habitual praticado noutras lojas (cerca de 349€), resultando num desconto real reduzido de apenas 4%.",
+      "url": "https://portugalgeek.com/dpUWAB"
     }
   ],
   "stage1_usage": {
@@ -22985,7 +23021,8 @@
       1798817140.8938744,
       1798817155.537779,
       1798817167.3381617,
-      1798818353.2398646
+      1798818353.2398646,
+      1798822255.1436446
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23373,8 +23410,8 @@
         "evaluated": 1
       },
       "2027-01-01": {
-        "seen": 2,
-        "evaluated": 2
+        "seen": 3,
+        "evaluated": 3
       }
     }
   },
@@ -23931,7 +23968,7 @@
       "e2_rejected": 45,
       "e2_batches": 82,
       "e2_batches_vision": 51,
-      "rej_low_disc": 62,
+      "rej_low_disc": 63,
       "rej_no_sources": 67,
       "rej_low_qual": 4,
       "rej_dup": 40,
