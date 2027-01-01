@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292145",
     "bilbiamtengarsada/292146",
     "bilbiamtengarsada/292147",
     "bilbiamtengarsada/292148",
@@ -2007,7 +2006,8 @@
     "bilbiamtengarsada/293141",
     "bilbiamtengarsada/293142",
     "querespoupar/367",
-    "querespoupar/368"
+    "querespoupar/368",
+    "querespoupar/369"
   ],
   "alerted_items": {
     "asin:B0CPW8DCBQ": {
@@ -3925,6 +3925,10 @@
     "asin:B0CZPM5HSZ": {
       "ts": 1798845410,
       "price": 110.8
+    },
+    "asin:B0GJ625SPD": {
+      "ts": 1798846277,
+      "price": 12.29
     }
   },
   "evaluated_fingerprints": [
@@ -10929,6 +10933,20 @@
       "ts": 1798845410.140175,
       "channel": "QueresPoupar",
       "post_id": "querespoupar/368"
+    },
+    {
+      "tokens": [
+        "levi's",
+        "camisola",
+        "graphic",
+        "crewneck"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.29,
+      "ts": 1798846277.2290187,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/369"
     }
   ],
   "pending_verify": {},
@@ -13586,7 +13604,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 591
+      "2027-01-01": 592
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -24774,24 +24792,18 @@
         "p": 110.8,
         "ch": "QueresPoupar"
       }
+    ],
+    "asin:B0GJ625SPD": [
+      {
+        "ts": 1798846277,
+        "p": 12.29,
+        "ch": "QueresPoupar"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798840942,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186168",
-      "produto": "Película adesiva para móveis d-c-fix Nogal Medio",
-      "promo": 28.51,
-      "market": 37.97,
-      "disc": 25,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto de 25% face ao preço base anunciado, mas não existem retalhistas independentes suficientes na evidência web para confirmar o pre…",
-      "url": "https://www.amazon.es/dp/B0088MUTXK"
-    },
     {
       "ts": 1798841023,
       "channel": "Dezcontos.pt",
@@ -24973,6 +24985,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real é de 33% face à mediana de mercado, mas a oferta não é imperdível pois existe retalhista independente (wuau.pt) com preço inferior (100.64€).",
       "url": "https://www.amazon.es/dp/B0CZPM5HSZ"
+    },
+    {
+      "ts": 1798846277,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/369",
+      "produto": "Levi's T-shirt Graphic Crewneck 1 unidade",
+      "promo": 12.29,
+      "market": 30.49,
+      "disc": 60,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar do desconto anunciado de 60%, a oferta não dispõe de pelo menos dois preços em retalhistas independentes na evidência web para confirmar o valor de merc…",
+      "url": "https://www.amazon.es/dp/B0GJ625SPD"
     }
   ],
   "stage1_usage": {
@@ -25322,7 +25347,8 @@
       1798844488.0632198,
       1798844511.665228,
       1798844529.7590811,
-      1798845410.1401324
+      1798845410.1401324,
+      1798846277.228984
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25718,8 +25744,8 @@
     },
     "querespoupar": {
       "2027-01-01": {
-        "seen": 16,
-        "evaluated": 13,
+        "seen": 17,
+        "evaluated": 14,
         "published": 9,
         "super_published": 7
       }
@@ -26279,7 +26305,7 @@
       "e2_batches": 139,
       "e2_batches_vision": 78,
       "rej_low_disc": 112,
-      "rej_no_sources": 113,
+      "rej_no_sources": 114,
       "rej_low_qual": 7,
       "rej_dup": 95,
       "rej_local": 28,
