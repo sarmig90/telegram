@@ -1993,3 +1993,33 @@
 11:02:48 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
 11:02:48 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 11:02:52 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (5/95 hoje)): Levi's 311 Seamed Camp Denim para mulher, 1 unidade (-81% / 68.88 EUR)
+
+===== RUN 2027-01-01 11:03:07 WET (#53129071062) =====
+11:03:07 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+11:03:08 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:03:09 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292963 (ASIN=B0D1G28XR5, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:03:18 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [63/900 hoje, 63 mês]
+11:03:18 | INFO | Pesquisa web [tinysearch] 'Sheko Colagénio Hidrolisado Suplemento em pó bovino tipos I II preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [118 hoje, 118 mês]
+11:03:18 | INFO | Pesquisa web [exa] 'Sheko Colagénio Hidrolisado Suplemento em pó bovino tipos I II preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [20/45 hoje, 20 mês]
+11:03:21 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Sheko Colagénio Hidrolisado Pó Bovino Tipos I, II e III, 450 g — O produto apresenta-se a 14,37€ com cupão e subscreva e poupe, face ao preço regular de mercado de 21,61€ na Amazon.es, traduzindo-se num desconto real de cerca de 34%. [Bloqueado Python: Amazon é a única fonte sem histórico de preço verificado (CamelCamelCamel/Keepa/Savemoney)]
+11:03:22 | INFO | [Dezcontos.pt] Ignorado (cooldown alerta asin:B0CBNR2ML6): bilbiamtengarsada/292964
+11:03:22 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292965 (ASIN=B07FF8XJWT, modelo=gemini-3.5-flash-lite)...
+11:03:29 | INFO | Pesquisa web [tinysearch] 'PlayStation Hits The Last of Us Remastered Jogo para PS4 preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [119 hoje, 119 mês]
+11:03:36 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.14 EUR vs mediana 19.99 EUR, -54%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:03:36 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0GDWTYQ12): bilbiamtengarsada/292966
+11:03:37 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292967 (ASIN=B0B7GDZ362, modelo=gemini-3.5-flash-lite)...
+11:03:43 | INFO | Pesquisa web [tinysearch] 'Trapa Torrão de chocolate de leite crocante sem glúten e preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [120 hoje, 120 mês]
+11:03:43 | INFO | Pesquisa web [exa] 'Trapa Torrão de chocolate de leite crocante sem glúten e preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 7/2 lojas indep. relevantes) [21/45 hoje, 21 mês]
+11:03:50 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Trapa Torrão de chocolate de leite crocante 140 g — O preço promocional de 1,55 € é superior ao preço praticado em lojas oficiais e retalhistas independentes (desde 1,39 €), não constituindo qualquer desconto real. [Bloqueado Python: mediana real 1.39 EUR -> +12%]
+11:03:50 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:03:50 | INFO | [PortugalGeek] Sem novas publicações.
+11:03:51 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:03:51 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DNTC5TZ6): descontosAinanas/186030
+11:03:51 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:03:52 | INFO | [Chollometro] Ignorado (cooldown alerta asin:B07P768QLW): chollometro/91360
+11:03:53 | INFO | Pesquisa reviews [tinysearch] 'Sony PlayStation Hits The Last of Us Remastered review pros cons problemas' -> 10 resultado(s) [121 hoje, 121 mês]
+11:03:53 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:03:53 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+11:04:37 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+11:04:37 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:05:10 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-3.8-flash (2/16 hoje)): Sony PlayStation Hits The Last of Us Remastered para PS4 (1 unidade) (-54% / 10.85 EUR)
