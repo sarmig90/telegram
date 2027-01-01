@@ -3248,3 +3248,36 @@
 14:07:52 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 14:07:52 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 14:07:56 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (21/95 hoje)): Bulk Leite de aveia, 1 kg (-60% / 6.01 EUR)
+
+===== RUN 2027-01-01 14:09:24 WET (#53149647789) =====
+14:09:24 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+14:09:25 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:09:26 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293047 (ASIN=B0D35MQ16X, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+14:09:29 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [165/900 hoje, 165 mês]
+14:09:29 | INFO | Pesquisa web [tinysearch] 'Bissell CrossWave OmniFind 4006N Aspirador de mão sem fios cinzento preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [303 hoje, 303 mês]
+14:09:29 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+14:09:32 | INFO | Pesquisa web [ddgs] 'Bissell CrossWave OmniFind 4006N Aspirador de mão sem fios cinzento preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [20 hoje, 20 mês]
+14:09:35 | WARNING | Erro na pesquisa ddgs (Bissell CrossWave OmniFind 4006N Aspirador preço): No results found.
+14:09:36 | INFO | Pesquisa Google Shopping [serpapi] 'Bissell CrossWave OmniFind 4006N Aspirador de mão sem fios cinzento' -> 4 loja(s) (4 independentes, 7/7 hoje, 7 mês)
+14:09:39 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (141.59 EUR vs mediana 207.51 EUR, -32%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:09:39 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293048 (ASIN=B08V595JV1, modelo=gemini-3.5-flash-lite)...
+14:10:03 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+14:10:03 | INFO | Pesquisa web [tinysearch] 'Gre HPM40 Mini de calor para piscinas desmontáveis até 40 preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [304 hoje, 304 mês]
+14:10:32 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+14:10:32 | INFO | Pesquisa web [ddgs] 'Gre HPM40 Mini de calor para piscinas desmontáveis até 40 preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [21 hoje, 21 mês]
+14:10:42 | INFO | Amazon EU [B08V595JV1]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 652.60 € [168/900 hoje, 168 mês]
+14:10:42 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Bomba de Calor Gre HPM40 para piscinas até 40 m³ — O preço promocional de 652,60 € fica ligeiramente abaixo dos concorrentes de mercado (média de 696,80 €), traduzindo-se num desconto real de cerca de 6%, insuficiente para ser considerado imperdível. [Bloqueado Python: mediana real 696.80 EUR -> -6%]
+14:10:42 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:10:42 | INFO | [PortugalGeek] Sem novas publicações.
+14:10:43 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:10:43 | INFO | [Descontos AINANAS] Sem novas publicações.
+14:10:43 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:10:43 | INFO | [Chollometro] Sem novas publicações.
+14:10:45 | INFO | Pesquisa reviews [tinysearch] 'Bissell CrossWave OmniFind 4006N | Aspirador de mão review pros cons problemas' -> 10 resultado(s) [305 hoje, 305 mês]
+14:10:45 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:10:45 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:10:45 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:10:45 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:10:45 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+14:11:50 | INFO | Amazon EU [B0D35MQ16X]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 141.59 € [171/900 hoje, 171 mês]
+14:11:52 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (19/190 hoje)): Bissell CrossWave OmniFind 4006N, 1 unidade (-46% / 119.93 EUR)
