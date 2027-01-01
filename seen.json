@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291865",
     "bilbiamtengarsada/291866",
     "bilbiamtengarsada/291867",
     "bilbiamtengarsada/291868",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185985",
     "descontosAinanas/185986",
     "bilbiamtengarsada/292928",
-    "descontosAinanas/185987"
+    "descontosAinanas/185987",
+    "descontosAinanas/185988"
   ],
   "alerted_items": {
     "asin:B0D8VWNLMN": {
@@ -3435,6 +3435,10 @@
     "asin:B0CYPKRH4D": {
       "ts": 1798767654,
       "price": 10.61
+    },
+    "asin:B0FCG9DLF7": {
+      "ts": 1798768248,
+      "price": 101.65
     }
   },
   "evaluated_fingerprints": [
@@ -8418,6 +8422,29 @@
       "ts": 1798767654.3695602,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185987"
+    },
+    {
+      "tokens": [
+        "cafeteira",
+        "espresso",
+        "ufesa",
+        "arona",
+        "painel",
+        "tatil",
+        "cores",
+        "1350w",
+        "20",
+        "bares",
+        "prepara"
+      ],
+      "codes": [
+        "1350w"
+      ],
+      "strong_codes": [],
+      "price": 101.65,
+      "ts": 1798768248.1771312,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185988"
     }
   ],
   "pending_verify": {},
@@ -10517,7 +10544,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 2
+      "2027-01-01": 3
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10585,7 +10612,8 @@
       "2026-12-28": 490,
       "2026-12-29": 471,
       "2026-12-30": 346,
-      "2026-12-31": 239
+      "2026-12-31": 239,
+      "2027-01-01": 3
     },
     "vinted": {
       "2026-12-13": 6,
@@ -21637,24 +21665,18 @@
         "p": 10.61,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FCG9DLF7": [
+      {
+        "ts": 1798768248,
+        "p": 101.65,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798752665,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185962",
-      "produto": "Guijiyi Pack de 2 lanternas de campismo",
-      "promo": 19.76,
-      "market": 26.42,
-      "disc": 25,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto de 25% face ao preço anterior na Amazon, mas a ausência de retalhistas independentes na evidência impede a validação rigorosa da…",
-      "url": "https://www.amazon.es/dp/B0BXLYZZHM"
-    },
     {
       "ts": 1798752684,
       "channel": "Descontos AINANAS",
@@ -21836,6 +21858,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O produto apresenta apenas uma fonte de preço independente validada na evidência (12,29€), resultando num desconto real inferior a 35% face ao mercado.",
       "url": "https://www.amazon.es/dp/B0CYPKRH4D"
+    },
+    {
+      "ts": 1798768254,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185988",
+      "produto": "Cafeteira espresso Ufesa Arona 1350W 20 bares (1 unidade)",
+      "promo": 101.65,
+      "market": 100.44,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 101,65€ é superior ao praticado por retalhistas oficiais e independentes, como a Ufesa.es (100,99€) e a Chipman (99,90€), não representa…",
+      "url": "https://www.amazon.es/dp/B0FCG9DLF7"
     }
   ],
   "stage1_usage": {
@@ -22085,7 +22120,8 @@
       1798758665.8349473,
       1798759250.6173284,
       1798767347.5588844,
-      1798767654.3695168
+      1798767654.3695168,
+      1798768248.1770895
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22302,8 +22338,8 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 1,
-        "evaluated": 1
+        "seen": 2,
+        "evaluated": 2
       }
     },
     "chollometro": {
@@ -23012,7 +23048,9 @@
       }
     },
     "2027-01-01": {
-      "rej_no_sources": 2
+      "rej_no_sources": 2,
+      "amz_eu_checked": 1,
+      "rej_low_disc": 1
     }
   }
 }
