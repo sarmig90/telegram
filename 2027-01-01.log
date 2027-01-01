@@ -2755,3 +2755,47 @@
 13:07:10 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 13:07:10 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 13:08:06 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (12/190 hoje)): PUMA Softride Enzo 6 Sapatilhas de corrida para homem (1 par) (-42% / 23.62 EUR)
+
+===== RUN 2027-01-01 13:10:46 WET (#53143109227) =====
+13:10:46 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+13:10:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:10:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293003 (ASIN=B0DNT5HBHB, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:10:53 | INFO | Pesquisa web [tinysearch] 'Maybelline New York Grippy Serum Primer Pré-base facial em sérum preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [223 hoje, 223 mês]
+13:10:56 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.37 EUR vs mediana 13.25 EUR, -44%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:10:56 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293004 (ASIN=B0H3C6YVG6, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:11:00 | INFO | Pesquisa web [tinysearch] 'NIVEA SUN Q10 Creme solar facial antienvelhecimento SPF50 pack de preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [224 hoje, 224 mês]
+13:11:08 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (13.9 EUR vs mediana 23.98 EUR, -42%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:11:08 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293005 (ASIN=B0FJYZCSNF, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:11:11 | INFO | Pesquisa web [tinysearch] 'Cuisinart Chef s Classic Bateria de cozinha de 11 peças preço Portugal Espanha' -> 5 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [225 hoje, 225 mês]
+13:11:19 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (111.72 EUR vs mediana 222.09 EUR, -50%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:11:19 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293006 (ASIN=B0BJ33N6BY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:11:27 | INFO | TinyFetch: 3/3 URL(s) lidos -> 1 preço(s) extraído(s) [124/900 hoje, 124 mês]
+13:11:27 | INFO | Pesquisa web [tinysearch] 'NIVEA Cellular Expert Filler Creme de dia antirrugas FP30 com preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [226 hoje, 226 mês]
+13:11:35 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (10.91 EUR vs mediana 16.25 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:11:35 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:11:35 | INFO | [PortugalGeek] Sem novas publicações.
+13:11:36 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:11:36 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:11:36 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:11:36 | INFO | [Chollometro] Sem novas publicações.
+13:11:38 | INFO | Pesquisa reviews [tinysearch] 'Maybelline New York Grippy Serum Primer review pros cons problemas' -> 10 resultado(s) [227 hoje, 227 mês]
+13:11:39 | INFO | Pesquisa reviews [tinysearch] 'NIVEA SUN Q10 Creme solar facial antienvelhecimento SPF50+ review pros cons problemas' -> 10 resultado(s) [228 hoje, 228 mês]
+13:11:39 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:11:39 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:11:39 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+13:11:39 | WARNING | Quota diária (RPD) esgotada em gemini-3.8-flash — failover imediato e pausa até às 08:00. Detalhe API: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor…
+13:11:39 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:11:39 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+13:12:55 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+13:12:55 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+13:12:59 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (10/95 hoje)): Maybelline New York Grippy Serum Primer, 30 ml (-38% / 4.57 EUR)
+13:13:03 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (10/95 hoje)): NIVEA SUN Q10 Creme solar facial antienvelhecimento SPF50+, pack de 2, 2 x 40 ml (-41% / 9.6 EUR)
+13:13:05 | INFO | Pesquisa reviews [tinysearch] 'Cuisinart Chef’s Classic | Bateria de cozinha de review pros cons problemas' -> 10 resultado(s) [229 hoje, 229 mês]
+13:13:08 | INFO | Pesquisa reviews [tinysearch] 'NIVEA Cellular Expert Filler Creme de dia antirrugas review pros cons problemas' -> 10 resultado(s) [230 hoje, 230 mês]
+13:13:08 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:13:08 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:13:08 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:13:08 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+13:13:16 | INFO | Amazon EU [B0FJYZCSNF]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 111.72 € [127/900 hoje, 127 mês]
+13:13:18 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (11/95 hoje)): Cuisinart Chef’s Classic, bateria de cozinha 11 peças (-50% / 110.37 EUR)
+13:13:18 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): NIVEA Cellular Expert Filler, creme de dia anti‑rugas FP30 50 ml — Preço habitual médio 23,99 €, promoção 10,91 € → poupança de 13,08 € (≈55 %). Desconto real >35 % apesar da condição de subscrição. [Bloqueado Python (2.ª auditoria): teto média 90d 16.25 EUR (lojas 22.89 EUR) -> -33%]
