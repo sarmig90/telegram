@@ -138,6 +138,7 @@ SHORTENER_DOMAINS = (
     "descontosainanas.",
     "boacena.pt",
     "querespoupar.com",
+    "osegredodapoupanca.",
     "sh.ort.pt",
     "link.amazon",
     "amzlinks.",
@@ -431,6 +432,9 @@ DEAL_AGGREGATOR_STORE_WORDS = (
     "boacena",
     "querespoupar",
     "queres poupar",
+    "osegredodapoupanca",
+    "o segredo da poupanca",
+    "segredo da poupanca",
     "promofans",
     "poupadinhos",
     "cupoestafixe",
@@ -517,6 +521,9 @@ SHOPPING_EXCLUDED_STORES = (
     "boacena",
     "querespoupar",
     "queres poupar",
+    "osegredodapoupanca",
+    "o segredo da poupanca",
+    "segredo da poupanca",
     "cupoestafixe",
     "cupoes",
     "cupon",
@@ -547,6 +554,7 @@ NON_RETAILER_DOMAINS = (
     "descontosainanas.",
     "boacena.pt",
     "querespoupar.com",
+    "osegredodapoupanca.",
     "promofans.",
     "poupadinhos.",
     "cupoestafixe.com",
@@ -648,6 +656,7 @@ SKIP_PRICE_DOMAINS = (
     "dezcontos.pt",
     "portugalgeek.",
     "querespoupar.com",
+    "osegredodapoupanca.",
     "rocketreach.",
     "yelp.",
     "pitchbook.",
@@ -676,6 +685,8 @@ TINYSEARCH_AGGREGATOR_DOMAINS = (
     "descontosainanas.pt",
     "boacena.pt",
     "querespoupar.com",
+    "osegredodapoupanca.pt",
+    "osegredodapoupanca.com",
     "cupoestafixe.com",
     "promofans.pt",
     "poupadinhos.com",
@@ -724,6 +735,7 @@ TINYFETCH_SKIP_DOMAINS = (
     "descontosainanas.",
     "boacena.pt",
     "querespoupar.com",
+    "osegredodapoupanca.",
     "aliexpress.",
     "temu.",
     "shein.",
@@ -3286,7 +3298,7 @@ def pick_manual_deal_url(urls: list[str]) -> str:
     ]
     if not non_tg:
         return ""
-    ignore_home = ("dezcontos.pt", "portugalgeek.pt", "ainanas.", "boacena.pt", "querespoupar.com", "chollometro.com", "s.chollo.to")
+    ignore_home = ("dezcontos.pt", "portugalgeek.pt", "ainanas.", "boacena.pt", "querespoupar.com", "osegredodapoupanca.", "chollometro.com", "s.chollo.to")
     preferred = next(
         (
             u
