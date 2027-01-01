@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185202",
     "descontosAinanas/185203",
     "bilbiamtengarsada/291865",
     "bilbiamtengarsada/291866",
@@ -2005,7 +2004,8 @@
     "chollometro/91351",
     "descontosAinanas/185984",
     "descontosAinanas/185985",
-    "descontosAinanas/185986"
+    "descontosAinanas/185986",
+    "bilbiamtengarsada/292928"
   ],
   "alerted_items": {
     "asin:B0D8VWNLMN": {
@@ -8370,6 +8370,28 @@
       "ts": 1798759250.6173704,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185986"
+    },
+    {
+      "tokens": [
+        "bom",
+        "ano",
+        "malta",
+        "muita",
+        "saude",
+        "2027",
+        "continuem",
+        "apanhar",
+        "grandes",
+        "promocoes"
+      ],
+      "codes": [
+        "2027"
+      ],
+      "strong_codes": [],
+      "price": null,
+      "ts": 1798767347.5589182,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292928"
     }
   ],
   "pending_verify": {},
@@ -10443,7 +10465,8 @@
       "2026-12-28": 45,
       "2026-12-29": 45,
       "2026-12-30": 45,
-      "2026-12-31": 45
+      "2026-12-31": 45,
+      "2027-01-01": 1
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -10467,7 +10490,8 @@
       "2026-12-28": 775,
       "2026-12-29": 662,
       "2026-12-30": 667,
-      "2026-12-31": 465
+      "2026-12-31": 465,
+      "2027-01-01": 1
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10513,7 +10537,8 @@
       "2026-12-28": 87,
       "2026-12-29": 80,
       "2026-12-30": 73,
-      "2026-12-31": 47
+      "2026-12-31": 47,
+      "2027-01-01": 1
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -21592,19 +21617,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1798752341,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185958",
-      "produto": "Nescafé Solúvel KitKat Mocha 7 saquetas (147g)",
-      "promo": 3.52,
-      "market": 4.29,
-      "disc": 18,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 3,52€ na Amazon.es representa um desconto real de cerca de 18% face aos principais retalhistas nacionais, não atingindo o patamar de imp…",
-      "url": "https://www.amazon.es/dp/B0DWNBC6VT"
-    },
-    {
       "ts": 1798752364,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185960",
@@ -21785,6 +21797,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 17,47€ fica ligeiramente acima do valor mais baixo encontrado no mercado (15,85€), representando um desconto real de apenas 11% face à a…",
       "url": "https://www.amazon.es/dp/B01GTZD3FI"
+    },
+    {
+      "ts": 1798767347,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/292928",
+      "produto": "Saudação de Ano Novo (Sem produto físico associado)",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A publicação trata-se apenas de uma mensagem festiva de Bom Ano Novo para o canal, não existindo qualquer produto, oferta comercial ou transação de preços asso…",
+      "url": "https://t.me/bilbiamtengarsada/292928"
     }
   ],
   "stage1_usage": {
@@ -22032,13 +22057,20 @@
       1798755948.792828,
       1798756802.1217663,
       1798758665.8349473,
-      1798759250.6173284
+      1798759250.6173284,
+      1798767347.5588844
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
   },
-  "search_provider_errors": {},
+  "search_provider_errors": {
+    "tavily": {
+      "ts": 1798767342,
+      "reason": "erro 432",
+      "blocked": true
+    }
+  },
   "channel_activity": {
     "bilbiamtengarsada": {
       "2026-12-14": {
@@ -22140,6 +22172,10 @@
         "evaluated": 149,
         "published": 60,
         "super_published": 37
+      },
+      "2027-01-01": {
+        "seen": 1,
+        "evaluated": 1
       }
     },
     "descontosainanas": {
@@ -22943,6 +22979,9 @@
           "429": 1
         }
       }
+    },
+    "2027-01-01": {
+      "rej_no_sources": 1
     }
   }
 }
