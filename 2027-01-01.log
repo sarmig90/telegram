@@ -5880,3 +5880,39 @@
 22:41:25 | INFO | [QueresPoupar] Sem novas publicações.
 22:41:28 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
 22:41:28 | INFO | [O Segredo da Poupança] Sem novas publicações.
+
+===== RUN 2027-01-01 22:45:44 WET (#53211415024) =====
+22:45:44 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+22:45:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+22:45:46 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293138 (ASIN=B0G35MH8W4, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+22:46:06 | INFO | TinyFetch: 2/2 URL(s) lidos -> 0 preço(s) extraído(s) [311/900 hoje, 311 mês]
+22:46:06 | INFO | Pesquisa web [tinysearch] 'Champion Alpha MAX Sapatilhas de cano baixo para homem preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [579 hoje, 579 mês]
+22:46:06 | INFO | Pesquisa [exa] no teto diário (45/45) — a avançar na cadeia.
+22:46:08 | INFO | Pesquisa web [ddgs] 'Champion Alpha MAX Sapatilhas de cano baixo para homem preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [58 hoje, 58 mês]
+22:46:12 | WARNING | Erro na pesquisa ddgs (Champion Alpha MAX Sapatilhas de preço): No results found.
+22:46:12 | INFO | Google Shopping [serpapi] no teto diário (7/7) — a saltar reforço.
+22:46:17 | INFO | Pesquisa histórico Amazon [tinysearch] 'B0G35MH8W4 camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [580 hoje, 580 mês]
+22:46:20 | WARNING | Erro na pesquisa ddgs (B0G35MH8W4 camelcamelcamel keepa savemoney historico precio amazon.es): No results found.
+22:46:25 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (18.91 EUR vs mediana 44.9 EUR, -58%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+22:46:25 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0GN8S4899): bilbiamtengarsada/293139
+22:46:25 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293140 (ASIN=B08MXSBRSB, modelo=gemini-3.5-flash-lite)...
+22:46:29 | INFO | Pesquisa web [tinysearch] 'WaterWipes Sensitive 720 toalhitas húmidas para recém-nascidos e bebés em preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [581 hoje, 581 mês]
+22:46:38 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): WaterWipes Sensitive+, 12 embalagens x 60 toalhitas (720 unidades) — O preço promocional de 25,50€ fica abaixo da média de mercado de 35,69€ (desconto real de 29%), mas não atinge o limiar de 35% necessário para o estatuto de imperdível.
+22:46:39 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+22:46:39 | INFO | [PortugalGeek] Sem novas publicações.
+22:46:39 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+22:46:39 | INFO | [Descontos AINANAS] Sem novas publicações.
+22:46:40 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+22:46:40 | INFO | [Chollometro] Sem novas publicações.
+22:46:40 | INFO | [QueresPoupar] Encontradas 20 publicações na pré-visualização.
+22:46:40 | INFO | [QueresPoupar] Ignorado (já avaliado asin:B08P4YPB8Q): querespoupar/366
+22:46:40 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
+22:46:40 | INFO | [O Segredo da Poupança] Sem novas publicações.
+22:46:43 | INFO | Reforço 2.ª auditoria [tinysearch] 'Champion Alpha MAX Sapatilhas para homem preço Portugal Espanha' -> 5 resultado(s) (3 com preço, 3 indep., 0 hist.) [582 hoje, 582 mês]
+22:46:44 | INFO | Pesquisa reviews [tinysearch] 'Champion Alpha MAX Sapatilhas para homem review pros cons problemas' -> 10 resultado(s) [583 hoje, 583 mês]
+22:46:44 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+22:46:44 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+22:46:44 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+22:46:44 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+22:46:44 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+22:47:37 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (51/190 hoje)): Champion Alpha MAX Sapatilhas para homem, 1 par (-51% / 19.44 EUR)
