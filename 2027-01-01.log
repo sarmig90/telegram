@@ -5511,3 +5511,34 @@
 21:40:50 | INFO | [QueresPoupar] Sem novas publicações.
 21:40:50 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
 21:40:50 | INFO | [O Segredo da Poupança] Sem novas publicações.
+
+===== RUN 2027-01-01 21:45:43 WET (#53204358317) =====
+21:45:43 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+21:45:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+21:45:44 | INFO | [Dezcontos.pt] Sem novas publicações.
+21:45:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+21:45:45 | INFO | [PortugalGeek] Sem novas publicações.
+21:45:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+21:45:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186158 (ASIN=B082PJY9XS, modelo=gemini-3.5-flash-lite)...
+21:45:49 | INFO | Pesquisa web [tinysearch] 'Casaco de treino Hummel Authentic para homem preço Portugal Espanha' -> 3 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [540 hoje, 540 mês]
+21:45:52 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (25.91 EUR vs mediana 42.42 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+21:45:52 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186159 (ASIN=B0GGYG4RZ7, modelo=gemini-3.5-flash-lite)...
+21:46:10 | INFO | TinyFetch: 2/2 URL(s) lidos -> 2 preço(s) extraído(s) [293/900 hoje, 293 mês]
+21:46:10 | INFO | Pesquisa web [tinysearch] 'Bateria externa Baseus de 20 000mAh e 100W com dois preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [541 hoje, 541 mês]
+21:46:22 | INFO | Amazon EU [B0GGYG4RZ7]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 43.70 € [296/900 hoje, 296 mês]
+21:46:22 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Baseus Bateria externa EnerFill FC41 / Blade 20 000mAh 100W — O preço promocional de 43,70€ fica muito próximo do valor praticado por outros retalhistas (cerca de 46,74€), resultando num desconto real inferior a 35%. [Bloqueado Python: mediana real 46.82 EUR -> -7%]
+21:46:22 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+21:46:22 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91383
+21:46:23 | INFO | [QueresPoupar] Encontradas 20 publicações na pré-visualização.
+21:46:23 | INFO | [QueresPoupar] A avaliar querespoupar/362 (ASIN=B0GYSCC56H, modelo=gemini-3.5-flash-lite)...
+21:46:30 | INFO | Pesquisa web [tinysearch] 'Nature Diet Proteína de cânhamo orgânica em pó 250 g preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [542 hoje, 542 mês]
+21:46:38 | INFO | [QueresPoupar] Rejeitado (gemini-3.5-flash-lite | baixa): Nature Diet Proteína de cânhamo orgânica em pó 250 g — A oferta apresenta um desconto de 30% face ao preço anterior na Amazon, mas não existem retalhistas independentes suficientes na evidência para validar o preço de mercado.
+21:46:38 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
+21:46:38 | INFO | [O Segredo da Poupança] Sem novas publicações.
+21:46:39 | INFO | Pesquisa reviews [tinysearch] 'Hummel Casaco de treino Authentic para homem review pros cons problemas' -> 9 resultado(s) [543 hoje, 543 mês]
+21:46:39 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+21:46:39 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+21:46:39 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+21:46:39 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+21:46:39 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+21:47:29 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Hummel, Casaco de treino Authentic para homem, 1 unidade — O desconto anunciado é artificial; o preço de mercado real (mediana 26,44€) torna a oferta irrelevante, existindo inclusive opção mais barata na Decathlon (24,95€).
