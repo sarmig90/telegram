@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "descontosAinanas/185203",
     "bilbiamtengarsada/291865",
     "bilbiamtengarsada/291866",
     "bilbiamtengarsada/291867",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185984",
     "descontosAinanas/185985",
     "descontosAinanas/185986",
-    "bilbiamtengarsada/292928"
+    "bilbiamtengarsada/292928",
+    "descontosAinanas/185987"
   ],
   "alerted_items": {
     "asin:B0D8VWNLMN": {
@@ -3431,6 +3431,10 @@
     "asin:B01GTZD3FI": {
       "ts": 1798759250,
       "price": 17.47
+    },
+    "asin:B0CYPKRH4D": {
+      "ts": 1798767654,
+      "price": 10.61
     }
   },
   "evaluated_fingerprints": [
@@ -8392,6 +8396,28 @@
       "ts": 1798767347.5589182,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/292928"
+    },
+    {
+      "tokens": [
+        "spray",
+        "magnesio",
+        "puro",
+        "60ml",
+        "origem",
+        "natural",
+        "formulado",
+        "apoiar",
+        "recuperacao",
+        "muscular"
+      ],
+      "codes": [
+        "60ml"
+      ],
+      "strong_codes": [],
+      "price": 10.61,
+      "ts": 1798767654.3695602,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185987"
     }
   ],
   "pending_verify": {},
@@ -10491,7 +10517,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 1
+      "2027-01-01": 2
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21611,24 +21637,18 @@
         "p": 17.47,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0CYPKRH4D": [
+      {
+        "ts": 1798767654,
+        "p": 10.61,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798752364,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185960",
-      "produto": "Barbie Boneca Sereia Cabelo Rosa/Lilás (Ref. B0CB6NGRGS)",
-      "promo": 8.94,
-      "market": 15.24,
-      "disc": 41,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o desconto aparente face ao preço riscado ser de 41%, a falta de pelo menos duas fontes independentes externas na evidência impede a validação rigoro…",
-      "url": "https://www.amazon.es/dp/B0CB6NGRGS"
-    },
     {
       "ts": 1798752665,
       "channel": "Descontos AINANAS",
@@ -21810,6 +21830,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A publicação trata-se apenas de uma mensagem festiva de Bom Ano Novo para o canal, não existindo qualquer produto, oferta comercial ou transação de preços asso…",
       "url": "https://t.me/bilbiamtengarsada/292928"
+    },
+    {
+      "ts": 1798767654,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185987",
+      "produto": "Aliver Pure Magnesium Oil Spray 60ml",
+      "promo": 10.61,
+      "market": 12.29,
+      "disc": 14,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O produto apresenta apenas uma fonte de preço independente validada na evidência (12,29€), resultando num desconto real inferior a 35% face ao mercado.",
+      "url": "https://www.amazon.es/dp/B0CYPKRH4D"
     }
   ],
   "stage1_usage": {
@@ -22058,7 +22091,8 @@
       1798756802.1217663,
       1798758665.8349473,
       1798759250.6173284,
-      1798767347.5588844
+      1798767347.5588844,
+      1798767654.3695168
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22273,6 +22307,10 @@
         "evaluated": 112,
         "published": 35,
         "super_published": 13
+      },
+      "2027-01-01": {
+        "seen": 1,
+        "evaluated": 1
       }
     },
     "chollometro": {
@@ -22981,7 +23019,7 @@
       }
     },
     "2027-01-01": {
-      "rej_no_sources": 1
+      "rej_no_sources": 2
     }
   }
 }
