@@ -193,6 +193,18 @@ GEMINI_BLOCKED_MODELS = frozenset({"gemini-2.5-flash-lite"})
 RE_ALERT_PRICE_DROP_RATIO = 0.15
 MAX_SEEN_ENTRIES = max(3000, int(os.getenv("MAX_SEEN_ENTRIES") or "10000"))
 REPOST_DEDUP_DAYS = max(0, int(os.getenv("REPOST_DEDUP_DAYS") or "7"))
+DEFAULT_ALLOWED_SELLER_COUNTRIES: tuple[str, ...] = ("PT", "ES", "FR", "IT", "BE", "NL", "LU")
+_allowed_countries_env = (os.getenv("ALLOWED_SELLER_COUNTRIES") or "").strip()
+if _allowed_countries_env.lower() in ("*", "all", "none", "off"):
+    ALLOWED_SELLER_COUNTRIES: frozenset[str] = frozenset()
+elif _allowed_countries_env:
+    ALLOWED_SELLER_COUNTRIES = frozenset(
+        tok.strip().upper()
+        for tok in re.split(r"[,;\s]+", _allowed_countries_env)
+        if tok.strip()
+    )
+else:
+    ALLOWED_SELLER_COUNTRIES = frozenset(DEFAULT_ALLOWED_SELLER_COUNTRIES)
 QUOTA_SUMMARY_UTC_HOUR = int(os.getenv("QUOTA_SUMMARY_UTC_HOUR") or "22")
 
 DRY_RUN = (os.getenv("DRY_RUN") or "false").lower() == "true"
@@ -1673,6 +1685,7 @@ def normalize_raw_vinted_items(raw_items: list[dict[str, Any]]) -> list[dict[str
         if raw_url.startswith("/"):
             raw_url = f"https://www.vinted.pt{raw_url}"
         meas_label, meas_w, meas_l = extract_measurements_from_raw_item(r)
+        seller_cc, seller_country_lbl = extract_seller_country_from_raw_item(r)
         normalized.append(
             {
                 "vinted_id": vid,
@@ -1681,6 +1694,8 @@ def normalize_raw_vinted_items(raw_items: list[dict[str, Any]]) -> list[dict[str
                 "brand": pick_text_field(r, "brand_title", "brand", "brandName", "brand_name"),
                 "size": pick_text_field(r, "size_title", "size", "sizeName", "size_name"),
                 "condition": raw_cond,
+                "seller_country_code": seller_cc,
+                "seller_country": seller_country_lbl,
                 "measurements": meas_label,
                 "measurement_width_cm": meas_w,
                 "measurement_length_cm": meas_l,
@@ -3207,6 +3222,346 @@ def check_native_measurements_violation(
     return None
 
 
+_ISO_COUNTRY_ALIASES: dict[str, str] = {
+    "pt": "PT",
+    "es": "ES",
+    "fr": "FR",
+    "it": "IT",
+    "be": "BE",
+    "nl": "NL",
+    "lu": "LU",
+    "ie": "IE",
+    "de": "DE",
+    "at": "AT",
+    "gb": "GB",
+    "uk": "GB",
+    "pl": "PL",
+    "cz": "CZ",
+    "sk": "SK",
+    "lt": "LT",
+    "ro": "RO",
+    "hu": "HU",
+    "hr": "HR",
+    "dk": "DK",
+    "se": "SE",
+    "fi": "FI",
+    "gr": "GR",
+    "us": "US",
+    "ch": "CH",
+    "no": "NO",
+    "bg": "BG",
+    "si": "SI",
+    "ee": "EE",
+    "lv": "LV",
+    "cy": "CY",
+    "mt": "MT",
+}
+
+_COUNTRY_NAME_TO_ISO: dict[str, str] = {
+    # Rota ligada a Portugal
+    "portugal": "PT",
+    "espanha": "ES",
+    "espana": "ES",
+    "spain": "ES",
+    "espagne": "ES",
+    "spagna": "ES",
+    "spanje": "ES",
+    "spanien": "ES",
+    "franca": "FR",
+    "france": "FR",
+    "francia": "FR",
+    "frankrijk": "FR",
+    "frankreich": "FR",
+    "italia": "IT",
+    "italy": "IT",
+    "italie": "IT",
+    "italien": "IT",
+    "belgica": "BE",
+    "belgium": "BE",
+    "belgique": "BE",
+    "belgio": "BE",
+    "belgie": "BE",
+    "belgien": "BE",
+    "paises baixos": "NL",
+    "paises bajos": "NL",
+    "pays bas": "NL",
+    "paesi bassi": "NL",
+    "netherlands": "NL",
+    "the netherlands": "NL",
+    "holanda": "NL",
+    "holland": "NL",
+    "nederland": "NL",
+    "niederlande": "NL",
+    "luxemburgo": "LU",
+    "luxembourg": "LU",
+    "lussemburgo": "LU",
+    "luxemburg": "LU",
+    # Países europeus / internacionais fora da rota de Portugal
+    "irlanda": "IE",
+    "ireland": "IE",
+    "irlande": "IE",
+    "irland": "IE",
+    "ierland": "IE",
+    "republic of ireland": "IE",
+    "republica da irlanda": "IE",
+    "alemanha": "DE",
+    "alemania": "DE",
+    "germany": "DE",
+    "allemagne": "DE",
+    "germania": "DE",
+    "duitsland": "DE",
+    "deutschland": "DE",
+    "austria": "AT",
+    "autriche": "AT",
+    "oostenrijk": "AT",
+    "osterreich": "AT",
+    "oesterreich": "AT",
+    "reino unido": "GB",
+    "united kingdom": "GB",
+    "royaume uni": "GB",
+    "regno unito": "GB",
+    "verenigd koninkrijk": "GB",
+    "vereinigtes konigreich": "GB",
+    "great britain": "GB",
+    "gra bretanha": "GB",
+    "england": "GB",
+    "inglaterra": "GB",
+    "scotland": "GB",
+    "escocia": "GB",
+    "wales": "GB",
+    "northern ireland": "GB",
+    "irlanda do norte": "GB",
+    "polonia": "PL",
+    "poland": "PL",
+    "pologne": "PL",
+    "polen": "PL",
+    "polska": "PL",
+    "republica checa": "CZ",
+    "chequia": "CZ",
+    "czechia": "CZ",
+    "czech republic": "CZ",
+    "republique tcheque": "CZ",
+    "tschechien": "CZ",
+    "tsjechie": "CZ",
+    "eslovaquia": "SK",
+    "slovakia": "SK",
+    "slovaquie": "SK",
+    "slowakei": "SK",
+    "slowakije": "SK",
+    "lituania": "LT",
+    "lithuania": "LT",
+    "lituanie": "LT",
+    "litauen": "LT",
+    "litouwen": "LT",
+    "romenia": "RO",
+    "rumania": "RO",
+    "romania": "RO",
+    "roumanie": "RO",
+    "rumanien": "RO",
+    "roemenie": "RO",
+    "hungria": "HU",
+    "hungary": "HU",
+    "hongrie": "HU",
+    "ungheria": "HU",
+    "ungarn": "HU",
+    "hongarije": "HU",
+    "croacia": "HR",
+    "croatia": "HR",
+    "croatie": "HR",
+    "croazia": "HR",
+    "kroatien": "HR",
+    "kroatie": "HR",
+    "dinamarca": "DK",
+    "denmark": "DK",
+    "danemark": "DK",
+    "danimarca": "DK",
+    "denemarken": "DK",
+    "danmark": "DK",
+    "suecia": "SE",
+    "sweden": "SE",
+    "suede": "SE",
+    "svezia": "SE",
+    "schweden": "SE",
+    "zweden": "SE",
+    "sverige": "SE",
+    "finlandia": "FI",
+    "finland": "FI",
+    "finlande": "FI",
+    "finnland": "FI",
+    "suomi": "FI",
+    "grecia": "GR",
+    "greece": "GR",
+    "grece": "GR",
+    "griechenland": "GR",
+    "griekenland": "GR",
+    "estados unidos": "US",
+    "united states": "US",
+    "etats unis": "US",
+    "stati uniti": "US",
+    "usa": "US",
+    "suica": "CH",
+    "suiza": "CH",
+    "switzerland": "CH",
+    "suisse": "CH",
+    "svizzera": "CH",
+    "schweiz": "CH",
+    "zwitserland": "CH",
+    "noruega": "NO",
+    "norway": "NO",
+    "norvege": "NO",
+    "norwegen": "NO",
+    "noorwegen": "NO",
+    "bulgaria": "BG",
+    "bulgarie": "BG",
+    "bulgarien": "BG",
+    "bulgarije": "BG",
+    "eslovenia": "SI",
+    "slovenia": "SI",
+    "slovenie": "SI",
+    "slowenien": "SI",
+    "estonia": "EE",
+    "estonie": "EE",
+    "estland": "EE",
+    "letonia": "LV",
+    "latvia": "LV",
+    "lettonie": "LV",
+    "lettland": "LV",
+    "letland": "LV",
+    "chipre": "CY",
+    "cyprus": "CY",
+    "chypre": "CY",
+    "zypern": "CY",
+    "malta": "MT",
+    "malte": "MT",
+}
+
+
+def _strip_accents_spaces(text: str) -> str:
+    nfd = unicodedata.normalize("NFKD", html.unescape(str(text or "")))
+    plain = "".join(ch for ch in nfd if not unicodedata.combining(ch)).lower()
+    return re.sub(r"[^a-z]+", " ", plain).strip()
+
+
+def normalize_seller_country_code(raw: str, *, allow_bare_iso: bool = True) -> str | None:
+    """
+    Normaliza um código ISO ou texto de localização de vendedor (ex.: 'IE', 'Irlanda',
+    'Irlanda, Mullingar, WH', 'Países Baixos, Amsterdam-West') para código ISO-2 ('IE', 'NL', etc.).
+    Devolve None quando não reconhece um país com segurança (fallback seguro).
+    """
+    s = html.unescape(str(raw or "")).strip()
+    if not s:
+        return None
+    full_norm = _strip_accents_spaces(s)
+    if not full_norm:
+        return None
+    if allow_bare_iso and full_norm in _ISO_COUNTRY_ALIASES:
+        return _ISO_COUNTRY_ALIASES[full_norm]
+    if full_norm in _COUNTRY_NAME_TO_ISO:
+        return _COUNTRY_NAME_TO_ISO[full_norm]
+
+    # Segmentos separados por vírgula / barra / ponto médio (ex.: 'Irlanda, Mullingar, WH')
+    parts = [p.strip() for p in re.split(r"[,|·•/]+", s) if p.strip()]
+    if len(parts) > 1:
+        for part in parts:
+            pn = _strip_accents_spaces(part)
+            if pn in _COUNTRY_NAME_TO_ISO:
+                return _COUNTRY_NAME_TO_ISO[pn]
+    return None
+
+
+def extract_seller_country_from_raw_item(raw: dict[str, Any]) -> tuple[str, str]:
+    """
+    Extrai `(country_code, country_label)` a partir de um dicionário de anúncio ou vendedor
+    (API Vinted, __NEXT_DATA__, RSC ou Apify). Devolve `("", "")` se ausente.
+    """
+    if not isinstance(raw, dict):
+        return "", ""
+
+    sources: list[dict[str, Any]] = []
+    for nested_key in ("user", "seller", "owner"):
+        sub = raw.get(nested_key)
+        if isinstance(sub, dict):
+            sources.append(sub)
+    sources.append(raw)
+
+    iso_code = ""
+    label = ""
+    for src in sources:
+        if not iso_code:
+            for k in (
+                "country_iso_code",
+                "country_code",
+                "countryIsoCode",
+                "countryCode",
+                "seller_country_code",
+                "user_country_code",
+            ):
+                val = src.get(k)
+                if isinstance(val, str) and val.strip():
+                    cc = normalize_seller_country_code(val, allow_bare_iso=True)
+                    if cc:
+                        iso_code = cc
+                        break
+        if not label:
+            for k in (
+                "country_title_local",
+                "country_title",
+                "countryTitleLocal",
+                "countryTitle",
+                "country_name",
+                "countryName",
+                "seller_country",
+                "country",
+                "location",
+            ):
+                val = src.get(k)
+                if isinstance(val, dict):
+                    val = val.get("title_local") or val.get("title") or val.get("name") or val.get("iso_code") or ""
+                if isinstance(val, str) and val.strip():
+                    cc = normalize_seller_country_code(val, allow_bare_iso=(k in ("country", "seller_country")))
+                    if cc:
+                        label = val.strip()[:60]
+                        if not iso_code:
+                            iso_code = cc
+                        break
+        if iso_code and label:
+            break
+
+    if iso_code and not label:
+        label = iso_code
+    return iso_code, label
+
+
+def check_seller_country_violation(
+    seller_country: str = "",
+    seller_country_code: str = "",
+    allowed_countries: frozenset[str] | set[str] | None = None,
+) -> str | None:
+    """
+    Bloqueia a 0 € vendedores de países sem rota de envio ligada a Portugal.
+    Fallback seguro: se o país for desconhecido/ausente, devolve None (não bloqueia).
+    """
+    allowed = ALLOWED_SELLER_COUNTRIES if allowed_countries is None else frozenset(c.upper() for c in allowed_countries)
+    if not allowed:
+        return None
+
+    cc = normalize_seller_country_code(seller_country_code, allow_bare_iso=True)
+    if not cc:
+        cc = normalize_seller_country_code(seller_country, allow_bare_iso=True)
+    if not cc:
+        return None
+    if cc in allowed:
+        return None
+
+    lbl = (seller_country or "").strip()
+    if lbl and lbl.upper() != cc:
+        country_disp = f"{cc} — {lbl}"
+    else:
+        country_disp = cc
+    allowed_disp = ", ".join(sorted(allowed))
+    return f"país do vendedor fora da rota PT ({country_disp}; aceites: {allowed_disp})"
+
+
 def should_skip_before_ai(
     title: str,
     brand: str = "",
@@ -3218,6 +3573,8 @@ def should_skip_before_ai(
     measurements: str = "",
     measurement_width_cm: float | None = None,
     measurement_length_cm: float | None = None,
+    seller_country: str = "",
+    seller_country_code: str = "",
 ) -> str | None:
     """Pré-filtro determinístico antes de chamar a API do Gemini. Devolve motivo ou None."""
     title_l = (title or "").lower()
@@ -3233,6 +3590,13 @@ def should_skip_before_ai(
     resolved_door = door_price
     if resolved_door is None and listed_price is not None and listed_price > 0:
         resolved_door = calculate_landed_cost(float(listed_price))
+
+    country_err = check_seller_country_violation(
+        seller_country=seller_country,
+        seller_country_code=seller_country_code,
+    )
+    if country_err:
+        return country_err
 
     if photo_count is not None and photo_count <= 2:
         return f"cobertura fotográfica insuficiente ({photo_count} fotos)"
@@ -3377,6 +3741,8 @@ def passes_deterministic_filters(
         measurements=item.get("measurements") or "",
         measurement_width_cm=item.get("measurement_width_cm"),
         measurement_length_cm=item.get("measurement_length_cm"),
+        seller_country=item.get("seller_country") or "",
+        seller_country_code=item.get("seller_country_code") or "",
     )
     if skip_reason:
         return False, skip_reason
@@ -3506,6 +3872,8 @@ def parse_vinted_item_html(html_text: str, vinted_id: str = "") -> dict[str, Any
         "brand": "",
         "size": "",
         "condition": "",
+        "seller_country_code": "",
+        "seller_country": "",
         "measurements": "",
         "measurement_width_cm": None,
         "measurement_length_cm": None,
@@ -3538,6 +3906,11 @@ def parse_vinted_item_html(html_text: str, vinted_id: str = "") -> dict[str, Any
             result["measurement_length_cm"] = m_l
         if m_lbl and not result["measurements"]:
             result["measurements"] = m_lbl
+        s_cc, s_lbl = extract_seller_country_from_raw_item(obj)
+        if s_cc and not result["seller_country_code"]:
+            result["seller_country_code"] = s_cc
+        if s_lbl and not result["seller_country"]:
+            result["seller_country"] = s_lbl
 
     # 1. __NEXT_DATA__
     m_next = re.search(
@@ -3559,6 +3932,7 @@ def parse_vinted_item_html(html_text: str, vinted_id: str = "") -> dict[str, Any
         len(result["photo_urls"]) < 2
         or not result["description"]
         or not result["measurements"]
+        or not result["seller_country_code"]
     ):
         for m_push in re.finditer(
             r'self\.__next_f\.push\(\[\s*\d+\s*,\s*("(?:\\.|[^"\\])*")\s*\]\)',
@@ -3665,6 +4039,34 @@ def parse_vinted_item_html(html_text: str, vinted_id: str = "") -> dict[str, Any
                                         result["measurements"] = lbl
                             except Exception:
                                 pass
+            if not result["seller_country_code"] and (
+                '"user"' in chunk or '"seller"' in chunk or '"country_iso_code"' in chunk or '"country_title' in chunk
+            ):
+                # Extrai apenas do objeto do vendedor ("user"/"seller"/"owner"), ignorando config global do portal ("PT")
+                for m_usr in re.finditer(r'(?<![a-zA-Z0-9_])"(?:user|seller|owner)"\s*:\s*\{', chunk):
+                    usr_s = _extract_balanced_json_at(chunk, m_usr.end() - 1, "{", "}")
+                    if not usr_s or len(usr_s) > 12000:
+                        continue
+                    try:
+                        usr_obj = json.loads(usr_s)
+                    except Exception:
+                        continue
+                    if not isinstance(usr_obj, dict):
+                        continue
+                    has_seller_hint = any(
+                        k in usr_obj
+                        for k in (
+                            "login", "profile_url", "feedback_reputation", "item_count",
+                            "country_title_local", "country_title", "country_iso_code", "city",
+                        )
+                    )
+                    if not has_seller_hint:
+                        continue
+                    s_cc, s_lbl = extract_seller_country_from_raw_item(usr_obj)
+                    if s_cc:
+                        result["seller_country_code"] = s_cc
+                        result["seller_country"] = s_lbl or s_cc
+                        break
 
     # 3. JSON-LD (application/ld+json)
     if len(result["photo_urls"]) < 2 or not result["description"]:
@@ -3752,6 +4154,23 @@ def parse_vinted_item_html(html_text: str, vinted_id: str = "") -> dict[str, Any
             "", result["measurement_width_cm"], result["measurement_length_cm"]
         )
 
+    # 6. Fallback DOM para localização/país do vendedor (ex.: 'Irlanda, Mullingar, WH')
+    if not result["seller_country_code"]:
+        for loc_pat in (
+            r'data-testid=["\x27](?:item-user-location|user-location|item-details-location|details-list--location(?:-value)?)["\x27][^>]*>([\s\S]{1,300}?)</div>',
+            r'data-testid=["\x27](?:item-user-location|user-location)["\x27][^>]*>([^<]{2,100})</',
+        ):
+            m_loc = re.search(loc_pat, html_text, re.IGNORECASE)
+            if not m_loc:
+                continue
+            loc_txt = re.sub(r"<[^>]+>", " ", m_loc.group(1))
+            loc_txt = re.sub(r"\s+", " ", html.unescape(loc_txt)).strip()
+            s_cc = normalize_seller_country_code(loc_txt, allow_bare_iso=False)
+            if s_cc:
+                result["seller_country_code"] = s_cc
+                result["seller_country"] = loc_txt[:60]
+                break
+
     return result
 
 
@@ -3772,8 +4191,9 @@ def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
     )
     has_enough_photos = len(existing_urls) >= MAX_AUDIT_PHOTOS
     has_desc = bool((item.get("description") or "").strip())
+    has_country = bool((item.get("seller_country_code") or "").strip())
 
-    if not ENRICH_ITEM_DETAILS or not item.get("url") or (has_enough_photos and has_desc):
+    if not ENRICH_ITEM_DETAILS or not item.get("url") or (has_enough_photos and has_desc and has_country):
         selected = select_audit_photo_urls(existing_urls, max_photos=MAX_AUDIT_PHOTOS)
         item["photo_urls"] = selected
         item["all_photo_urls"] = select_alert_photo_urls(existing_urls, max_photos=MAX_ALERT_PHOTOS)
@@ -3839,6 +4259,10 @@ def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
             item["measurement_length_cm"] = details["measurement_length_cm"]
         if details.get("measurements") and not item.get("measurements"):
             item["measurements"] = details["measurements"]
+        if details.get("seller_country_code") and not item.get("seller_country_code"):
+            item["seller_country_code"] = details["seller_country_code"]
+        if details.get("seller_country") and not item.get("seller_country"):
+            item["seller_country"] = details["seller_country"]
 
     selected = select_audit_photo_urls(all_urls, max_photos=MAX_AUDIT_PHOTOS)
     item["photo_urls"] = selected
@@ -3857,14 +4281,16 @@ def enrich_item_details(item: dict[str, Any]) -> dict[str, Any]:
         sel_note = ""
 
     meas_log_bit = f" | medidas: {item['measurements']}" if item.get("measurements") else ""
+    country_log_bit = f" | país: {item['seller_country_code']}" if item.get("seller_country_code") else ""
     log.info(
-        "  [Detalhe #%s] fotos: %d/%d selecionadas%s | descrição: %d chars%s",
+        "  [Detalhe #%s] fotos: %d/%d selecionadas%s | descrição: %d chars%s%s",
         item.get("vinted_id"),
         len(selected),
         len(all_urls),
         sel_note,
         len(item.get("description") or ""),
         meas_log_bit,
+        country_log_bit,
     )
     return item
 
@@ -6000,6 +6426,8 @@ def main() -> None:
             measurements=item.get("measurements") or "",
             measurement_width_cm=item.get("measurement_width_cm"),
             measurement_length_cm=item.get("measurement_length_cm"),
+            seller_country=item.get("seller_country") or "",
+            seller_country_code=item.get("seller_country_code") or "",
         )
         if skip_pre_ai:
             log.info(
@@ -6027,6 +6455,8 @@ def main() -> None:
             measurements=item.get("measurements") or "",
             measurement_width_cm=item.get("measurement_width_cm"),
             measurement_length_cm=item.get("measurement_length_cm"),
+            seller_country=item.get("seller_country") or "",
+            seller_country_code=item.get("seller_country_code") or "",
         )
         if skip_after_dl:
             log.info(

@@ -2569,5 +2569,142 @@ class TestVintedDealsAuditHardening(unittest.TestCase):
             ],
         )
 
+    def test_seller_country_extraction_portugal_corridor_filter_and_safe_fallback(self):
+        import json
+
+        # 1. Rota padrão de Portugal configurada
+        self.assertEqual(vd.ALLOWED_SELLER_COUNTRIES, frozenset({"PT", "ES", "FR", "IT", "BE", "NL", "LU"}))
+
+        # 2. Normalização multilingue e formatos 'País, Cidade, Região'
+        for raw, expected in (
+            ("IE", "IE"),
+            ("Irlanda", "IE"),
+            ("Irlanda, Mullingar, WH", "IE"),
+            ("Ireland", "IE"),
+            ("Países Baixos, Amsterdam-West", "NL"),
+            ("Nederland", "NL"),
+            ("Deutschland, Berlin", "DE"),
+            ("United Kingdom", "GB"),
+            ("UK", "GB"),
+            ("Portugal, Guimarães", "PT"),
+            ("España, Madrid", "ES"),
+            ("France, Paris", "FR"),
+            ("Italia, Milano", "IT"),
+            ("België, Antwerpen", "BE"),
+            ("Luxembourg", "LU"),
+            ("Österreich", "AT"),
+            ("Polska", "PL"),
+            ("Mullingar, WH", None),  # Sem país explícito -> não adivinha
+            ("", None),
+        ):
+            self.assertEqual(vd.normalize_seller_country_code(raw), expected, f"raw={raw!r}")
+
+        # 3. Extração a partir de __NEXT_DATA__, RSC (ignorando config global 'PT' do portal) e DOM
+        padding = " " * 500
+        html_next_ie = (
+            f'<html><body>{padding}<script id="__NEXT_DATA__" type="application/json">'
+            + json.dumps({
+                "props": {
+                    "portal": {"country_code": "PT"},
+                    "item": {
+                        "id": "11383732233",
+                        "title": "Gant sweatshirt",
+                        "description": "Navy L",
+                        "user": {
+                            "login": "thomask709",
+                            "country_iso_code": "IE",
+                            "country_title_local": "Irlanda",
+                            "city": "Mullingar",
+                        },
+                        "photos": [{"url": "https://images1.vinted.net/t/a.jpg"}],
+                    },
+                }
+            })
+            + "</script></body></html>"
+        )
+        d_next = vd.parse_vinted_item_html(html_next_ie, vinted_id="11383732233")
+        self.assertEqual(d_next["seller_country_code"], "IE")
+        self.assertEqual(d_next["seller_country"], "Irlanda")
+
+        # RSC com portal/current_user em PT e seller em IE -> tem de extrair IE, nunca PT!
+        rsc_payload = json.dumps(
+            '{"portal":{"country_code":"PT"},"current_user":{"country_iso_code":"PT"},'
+            '"user":{"login":"thomask709","country_iso_code":"IE","country_title_local":"Irlanda","city":"Mullingar"}}'
+        )
+        html_rsc_ie = f"<html><body>{padding}<script>self.__next_f.push([1, {rsc_payload}])</script></body></html>"
+        d_rsc = vd.parse_vinted_item_html(html_rsc_ie, vinted_id="11383732233")
+        self.assertEqual(d_rsc["seller_country_code"], "IE")
+        self.assertEqual(d_rsc["seller_country"], "Irlanda")
+
+        html_dom_de = (
+            f'<html><body>{padding}'
+            '<div data-testid="item-user-location"><span>Alemanha, München</span></div>'
+            "</body></html>"
+        )
+        d_dom = vd.parse_vinted_item_html(html_dom_de, vinted_id="999")
+        self.assertEqual(d_dom["seller_country_code"], "DE")
+
+        # 4. Normalização de catálogo API/Apify com user.country_iso_code
+        norm_items = vd.normalize_raw_vinted_items([
+            {
+                "id": "11383732233",
+                "title": "Gant sweatshirt",
+                "brand_title": "Gant",
+                "size_title": "L",
+                "condition": "Muito bom",
+                "price": "17.00",
+                "url": "/items/11383732233",
+                "user": {"login": "thomask709", "country_iso_code": "IE", "country_title": "Ireland"},
+            }
+        ])
+        self.assertEqual(norm_items[0]["seller_country_code"], "IE")
+        self.assertEqual(norm_items[0]["seller_country"], "Ireland")
+
+        # 5. Bloqueio determinístico a 0 € para países fora da rota PT (IE, DE, GB, AT, PL)
+        watch_gant = {
+            "id": "gant",
+            "name": "Gant — Geral (Homem · L)",
+            "max_landed_price": 24.0,
+            "market_ref_price": 55.0,
+            "allowed_sizes": ["L"],
+            "min_condition": "Muito bom",
+        }
+        base_item = {
+            "vinted_id": "11383732233",
+            "title": "Gant sweatshirt",
+            "description": "Azul-marinho L",
+            "brand": "Gant",
+            "size": "L",
+            "condition": "Muito bom",
+            "price": 17.0,
+            "url": "https://www.vinted.pt/items/11383732233",
+        }
+        for bad_cc, bad_lbl in (("IE", "Irlanda"), ("DE", "Alemanha"), ("GB", "Reino Unido"), ("AT", "Áustria"), ("PL", "Polónia")):
+            ok, reason = vd.passes_deterministic_filters(
+                watch_gant,
+                dict(base_item, seller_country_code=bad_cc, seller_country=bad_lbl),
+            )
+            self.assertFalse(ok, f"Devia bloquear {bad_cc}")
+            self.assertIn("fora da rota PT", reason)
+            self.assertIn(bad_cc, reason)
+
+        # 6. Países permitidos (PT, ES, FR, IT, BE, NL, LU) e fallback seguro (país ausente/desconhecido) passam
+        for ok_cc, ok_lbl in (
+            ("PT", "Portugal"),
+            ("ES", "Espanha"),
+            ("FR", "França"),
+            ("IT", "Itália"),
+            ("BE", "Bélgica"),
+            ("NL", "Países Baixos"),
+            ("LU", "Luxemburgo"),
+            ("", ""),
+            ("", "Mullingar, WH"),
+        ):
+            ok, reason = vd.passes_deterministic_filters(
+                watch_gant,
+                dict(base_item, seller_country_code=ok_cc, seller_country=ok_lbl),
+            )
+            self.assertTrue(ok, f"Não devia bloquear {(ok_cc, ok_lbl)}: {reason}")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
