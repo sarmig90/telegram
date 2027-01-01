@@ -1141,62 +1141,77 @@
       "apify_cu_start": 0.0,
       "scripts": {
         "vinted_deals": {
-          "runs": 9,
-          "direct_ok": 81,
+          "runs": 10,
+          "direct_ok": 90,
           "direct_fail": 0,
-          "direct_items": 3888,
+          "direct_items": 4320,
           "proxy_ok": 0,
           "proxy_fail": 0,
           "proxy_items": 0,
           "apify_calls": 0,
           "apify_items": 0,
-          "ai_calls": 67,
-          "ai_429": 0
+          "ai_calls": 89,
+          "ai_429": 1
         }
       },
       "providers": {
         "gemini": {
-          "calls": 67,
-          "ok": 61,
-          "err_429": 0,
-          "err_other": 6,
-          "tokens": 691573,
+          "calls": 88,
+          "ok": 75,
+          "err_429": 1,
+          "err_other": 12,
+          "tokens": 851561,
           "models": {
             "gemini-3.1-flash-lite": {
-              "calls": 59,
-              "ok": 57,
+              "calls": 71,
+              "ok": 69,
               "err_429": 0,
-              "tokens": 640980
+              "tokens": 773545
             },
             "gemini-3.8-flash": {
-              "calls": 2,
+              "calls": 4,
               "ok": 0,
               "err_429": 0,
               "tokens": 0
             },
             "gemini-4-hydrogen": {
-              "calls": 2,
+              "calls": 4,
               "ok": 1,
               "err_429": 0,
               "tokens": 12494
             },
             "gemini-3.6-flash": {
-              "calls": 1,
-              "ok": 0,
-              "err_429": 0,
-              "tokens": 0
+              "calls": 4,
+              "ok": 1,
+              "err_429": 1,
+              "tokens": 15193
             },
             "gemini-helium": {
-              "calls": 1,
-              "ok": 1,
+              "calls": 3,
+              "ok": 2,
               "err_429": 0,
-              "tokens": 16392
+              "tokens": 28622
             },
             "gemini-3.5-flash-lite": {
               "calls": 2,
               "ok": 2,
               "err_429": 0,
               "tokens": 21707
+            }
+          }
+        },
+        "requesty": {
+          "calls": 1,
+          "ok": 1,
+          "err_429": 0,
+          "err_other": 0,
+          "tokens": 8393,
+          "models": {
+            "google/gemma-4-31b-it": {
+              "calls": 1,
+              "ok": 1,
+              "err_429": 0,
+              "tokens": 8393
             }
           }
         }
