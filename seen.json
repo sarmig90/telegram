@@ -8,8 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "descontosAinanas/185330",
-    "descontosAinanas/185331",
     "bilbiamtengarsada/292097",
     "bilbiamtengarsada/292098",
     "bilbiamtengarsada/292099",
@@ -2007,7 +2005,9 @@
     "bilbiamtengarsada/293107",
     "bilbiamtengarsada/293108",
     "bilbiamtengarsada/293109",
-    "bilbiamtengarsada/293110"
+    "bilbiamtengarsada/293110",
+    "bilbiamtengarsada/293111",
+    "bilbiamtengarsada/293112"
   ],
   "alerted_items": {
     "asin:B09XBNBMV9": {
@@ -3769,6 +3769,13 @@
     "asin:B0BNVKKF8B": {
       "ts": 1798834870,
       "price": 8.67
+    },
+    "asin:B0DZJ4GSY7": {
+      "ts": 1798835188
+    },
+    "asin:B0FHKZCW58": {
+      "ts": 1798835203,
+      "price": 19.3
     }
   },
   "evaluated_fingerprints": [
@@ -10312,6 +10319,50 @@
       "ts": 1798834870.7254608,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/293110"
+    },
+    {
+      "tokens": [
+        "ps",
+        "prouths",
+        "pack",
+        "12",
+        "pares",
+        "meias",
+        "curtas",
+        "algodao",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": null,
+      "ts": 1798835188.482489,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293111"
+    },
+    {
+      "tokens": [
+        "marvel",
+        "legends",
+        "series",
+        "x-23",
+        "figura",
+        "acao",
+        "colecionavel",
+        "15",
+        "cm",
+        "inspirada",
+        "filme"
+      ],
+      "codes": [
+        "x-23"
+      ],
+      "strong_codes": [
+        "x-23"
+      ],
+      "price": 19.3,
+      "ts": 1798835203.321124,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293112"
     }
   ],
   "pending_verify": {},
@@ -12616,7 +12667,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 498
+      "2027-01-01": 500
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -12686,7 +12737,7 @@
       "2026-12-29": 471,
       "2026-12-30": 346,
       "2026-12-31": 239,
-      "2027-01-01": 272
+      "2027-01-01": 274
     },
     "vinted": {
       "2026-12-13": 6,
@@ -12705,13 +12756,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GPCV8KXR": [
-      {
-        "ts": 1798464175,
-        "p": 8.89,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0GRJWF98R": [
       {
         "ts": 1798464358,
@@ -23791,37 +23835,18 @@
         "p": 8.67,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0FHKZCW58": [
+      {
+        "ts": 1798835203,
+        "p": 19.3,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798833415,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293090",
-      "produto": "Kensington Expert Mouse K72359WW Rato trackball sem fios (1 unidade)",
-      "promo": 74.82,
-      "market": 107.8,
-      "disc": 31,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Desconto real de 41% face à mediana de mercado (127,64€) num produto de referência técnica na sua categoria. [Bloqueado Python (2.ª auditoria): teto média 90d…",
-      "url": "https://www.amazon.es/dp/B01936N73I"
-    },
-    {
-      "ts": 1798833677,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293093",
-      "produto": "KAUGIC Escova elétrica sem fios para limpeza com 7 cabeças",
-      "promo": 27.44,
-      "market": 45.08,
-      "disc": 39,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A falta de fontes externas verificáveis impede confirmar o preço habitual de mercado, resultando em baixa confiança.",
-      "url": "https://www.amazon.es/dp/B0H2CT3QQ5"
-    },
     {
       "ts": 1798833742,
       "channel": "Chollometro",
@@ -23990,6 +24015,32 @@
       "stage": "2.ª auditoria",
       "reason": "Preço habitual médio 8,65 €, promo 8,39 € → poupança 0,26 € (3 %). Fontes independentes confirmam preço habitual.",
       "url": "https://www.amazon.es/dp/B0CNTP53XB"
+    },
+    {
+      "ts": 1798835188,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293111",
+      "produto": "PS PROUTHS Pack de 12 pares de meias curtas de algodão",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A evidência web não apresenta preços comparáveis de retalhistas independentes para o pack exato de 12 pares desta marca, impedindo o cálculo rigoroso do descon…",
+      "url": "https://www.amazon.es/dp/B0DZJ4GSY7"
+    },
+    {
+      "ts": 1798835203,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293112",
+      "produto": "Hasbro Marvel Legends Series X-23 (Deadpool & Wolverine), 15 cm",
+      "promo": 19.3,
+      "market": 22.23,
+      "disc": 13,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 19,30 € bate o mínimo de mercado encontrado (22,23 €) e fica consideravelmente abaixo da média recente de 30,49 €, configurando um excel…",
+      "url": "https://www.amazon.es/dp/B0FHKZCW58"
     }
   ],
   "stage1_usage": {
@@ -24284,7 +24335,9 @@
       1798834738.188,
       1798834751.3029017,
       1798834765.2928817,
-      1798834870.7254124
+      1798834870.7254124,
+      1798835188.482452,
+      1798835203.3210828
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -24400,8 +24453,8 @@
         "super_published": 37
       },
       "2027-01-01": {
-        "seen": 183,
-        "evaluated": 164,
+        "seen": 185,
+        "evaluated": 166,
         "published": 55,
         "super_published": 22
       }
@@ -25239,8 +25292,8 @@
       "e2_rejected": 67,
       "e2_batches": 115,
       "e2_batches_vision": 66,
-      "rej_low_disc": 100,
-      "rej_no_sources": 97,
+      "rej_low_disc": 101,
+      "rej_no_sources": 98,
       "rej_low_qual": 5,
       "rej_dup": 63,
       "rej_local": 23,
