@@ -6,10 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291953",
-    "bilbiamtengarsada/291954",
-    "descontosAinanas/185272",
-    "chollometro/91222",
     "bilbiamtengarsada/291955",
     "bilbiamtengarsada/291956",
     "bilbiamtengarsada/291957",
@@ -2005,7 +2001,11 @@
     "bilbiamtengarsada/292999",
     "bilbiamtengarsada/293000",
     "bilbiamtengarsada/293001",
-    "bilbiamtengarsada/293002"
+    "bilbiamtengarsada/293002",
+    "bilbiamtengarsada/293003",
+    "bilbiamtengarsada/293004",
+    "bilbiamtengarsada/293005",
+    "bilbiamtengarsada/293006"
   ],
   "alerted_items": {
     "asin:B08R9NZ65K": {
@@ -2367,12 +2367,21 @@
     "asin:B0FV8QZLV8": {
       "ts": 1798808886,
       "price": 32.83
+    },
+    "asin:B0DNT5HBHB": {
+      "ts": 1798809179,
+      "price": 7.37
+    },
+    "asin:B0H3C6YVG6": {
+      "ts": 1798809183,
+      "price": 13.9
+    },
+    "asin:B0FJYZCSNF": {
+      "ts": 1798809198,
+      "price": 111.72
     }
   },
   "evaluated_items": {
-    "url:s.ort.pt/list/w/afQObYYA5CVOhmbItvz763Vw": {
-      "ts": 1798722358
-    },
     "asin:B0FL2J1ZTQ": {
       "ts": 1798722669,
       "price": 7.33
@@ -3440,29 +3449,25 @@
     "asin:B0D885BFNH": {
       "ts": 1798808783,
       "price": 38.07
+    },
+    "asin:B0DNT5HBHB": {
+      "ts": 1798809056,
+      "price": 7.37
+    },
+    "asin:B0H3C6YVG6": {
+      "ts": 1798809068,
+      "price": 13.9
+    },
+    "asin:B0FJYZCSNF": {
+      "ts": 1798809079,
+      "price": 111.72
+    },
+    "asin:B0BJ33N6BY": {
+      "ts": 1798809095,
+      "price": 10.91
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "ultima",
-        "lista",
-        "destaques",
-        "2026",
-        "chegou",
-        "carregada",
-        "best",
-        "sellers"
-      ],
-      "codes": [
-        "2026"
-      ],
-      "strong_codes": [],
-      "price": null,
-      "ts": 1798722358.8741941,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185884"
-    },
     {
       "tokens": [
         "demegimi",
@@ -8717,6 +8722,97 @@
       "ts": 1798808783.2242289,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/293002"
+    },
+    {
+      "tokens": [
+        "maybelline",
+        "new",
+        "york",
+        "grippy",
+        "serum",
+        "primer",
+        "pre-base",
+        "facial",
+        "30",
+        "ml"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.37,
+      "ts": 1798809056.2514055,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293003"
+    },
+    {
+      "tokens": [
+        "nivea",
+        "sun",
+        "q10",
+        "creme",
+        "solar",
+        "facial",
+        "antienvelhecimento",
+        "spf50",
+        "pack",
+        "40"
+      ],
+      "codes": [
+        "q10",
+        "spf50"
+      ],
+      "strong_codes": [
+        "spf50"
+      ],
+      "price": 13.9,
+      "ts": 1798809068.4666102,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293004"
+    },
+    {
+      "tokens": [
+        "cuisinart",
+        "chef",
+        "classic",
+        "bateria",
+        "cozinha",
+        "11",
+        "pecas",
+        "aco",
+        "inoxidavel",
+        "compativel"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 111.72,
+      "ts": 1798809079.3276255,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293005"
+    },
+    {
+      "tokens": [
+        "nivea",
+        "cellular",
+        "expert",
+        "filler",
+        "creme",
+        "dia",
+        "antirrugas",
+        "fp30",
+        "acido",
+        "hialuronico",
+        "50",
+        "ml"
+      ],
+      "codes": [
+        "fp30"
+      ],
+      "strong_codes": [
+        "fp30"
+      ],
+      "price": 10.91,
+      "ts": 1798809095.2168405,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293006"
     }
   ],
   "pending_verify": {},
@@ -8759,7 +8855,9 @@
       1798802133.6807992,
       1798802452.2185829,
       1798802720.367109,
-      1798808634.6232774
+      1798808634.6232774,
+      1798809175.1707132,
+      1798809188.863592
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -8822,6 +8920,11 @@
     },
     "gemini-3.6-flash": {
       "ts": 1798805642,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.8-flash": {
+      "ts": 1798809099,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -10642,6 +10745,69 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/293001",
       "produto": "PUMA Softride Enzo 6 Sapatilhas de corrida para homem (1 par)"
+    },
+    {
+      "tokens": [
+        "maybelline",
+        "new",
+        "york",
+        "grippy",
+        "serum",
+        "primer",
+        "30",
+        "ml"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.37,
+      "ts": 1798809179.7142665,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293003",
+      "produto": "Maybelline New York Grippy Serum Primer, 30 ml"
+    },
+    {
+      "tokens": [
+        "nivea",
+        "sun",
+        "q10",
+        "creme",
+        "solar",
+        "facial",
+        "antienvelhecimento",
+        "spf50",
+        "pack",
+        "40"
+      ],
+      "codes": [
+        "q10",
+        "spf50"
+      ],
+      "strong_codes": [
+        "spf50"
+      ],
+      "price": 13.9,
+      "ts": 1798809183.7508075,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293004",
+      "produto": "NIVEA SUN Q10 Creme solar facial antienvelhecimento SPF50+, pack de 2, 2 x 40 ml"
+    },
+    {
+      "tokens": [
+        "cuisinart",
+        "chef",
+        "classic",
+        "bateria",
+        "cozinha",
+        "11",
+        "pecas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 111.72,
+      "ts": 1798809198.6531508,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293005",
+      "produto": "Cuisinart Chef’s Classic, bateria de cozinha 11 peças"
     }
   ],
   "tg_update_offset": 162590796,
@@ -10698,7 +10864,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 222
+      "2027-01-01": 230
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10768,7 +10934,7 @@
       "2026-12-29": 471,
       "2026-12-30": 346,
       "2026-12-31": 239,
-      "2027-01-01": 121
+      "2027-01-01": 127
     },
     "vinted": {
       "2026-12-13": 6,
@@ -10786,34 +10952,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B071HY18MN": [
-      {
-        "ts": 1798446138,
-        "p": 3.65,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B0FPRPYYKT": [
-      {
-        "ts": 1798446346,
-        "p": 30.49,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0DPH9HB9R": [
-      {
-        "ts": 1798446358,
-        "p": 30.44,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0GF9RF9T5": [
-      {
-        "ts": 1798446368,
-        "p": 25.71,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FVVYKQ43": [
       {
         "ts": 1798446687,
@@ -21823,24 +21961,39 @@
         "p": 38.07,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0DNT5HBHB": [
+      {
+        "ts": 1798809056,
+        "p": 7.37,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0H3C6YVG6": [
+      {
+        "ts": 1798809068,
+        "p": 13.9,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0FJYZCSNF": [
+      {
+        "ts": 1798809079,
+        "p": 111.72,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0BJ33N6BY": [
+      {
+        "ts": 1798809095,
+        "p": 10.91,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798804559,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186050",
-      "produto": "Tommy Jeans Saco tote grande Daily para mulher (Modelo TJW Ess Daily Tote)",
-      "promo": 51.83,
-      "market": 62.48,
-      "disc": 17,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 51,83 € fica abaixo dos valores praticados por retalhistas como a SportsDirect (65,00 €) e a Zalando (59,95 €), traduzindo-se numa poupa…",
-      "url": "https://www.amazon.es/dp/B0FVYD34QC"
-    },
     {
       "ts": 1798804875,
       "channel": "Descontos AINANAS",
@@ -22022,6 +22175,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 38,07€ representa um desconto de 24% face ao valor habitual de referência de 49,99€ nas lojas oficiais e retalhistas, ficando abaixo do…",
       "url": "https://www.amazon.es/dp/B0D885BFNH"
+    },
+    {
+      "ts": 1798809198,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293006",
+      "produto": "NIVEA Cellular Expert Filler, creme de dia anti‑rugas FP30 50 ml",
+      "promo": 10.91,
+      "market": 16.25,
+      "disc": 33,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "Preço habitual médio 23,99 €, promoção 10,91 € → poupança de 13,08 € (≈55 %). Desconto real >35 % apesar da condição de subscrição. [Bloqueado Python (2.ª audi…",
+      "url": "https://www.amazon.es/dp/B0BJ33N6BY"
     }
   ],
   "stage1_usage": {
@@ -22153,7 +22319,11 @@
       1798808744.9694393,
       1798808756.5902033,
       1798808768.4711607,
-      1798808783.224189
+      1798808783.224189,
+      1798809056.2513633,
+      1798809068.4665651,
+      1798809079.3275867,
+      1798809095.216802
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22269,10 +22439,10 @@
         "super_published": 37
       },
       "2027-01-01": {
-        "seen": 75,
-        "evaluated": 69,
-        "published": 25,
-        "super_published": 12
+        "seen": 79,
+        "evaluated": 73,
+        "published": 28,
+        "super_published": 13
       }
     },
     "descontosainanas": {
@@ -23093,24 +23263,24 @@
       }
     },
     "2027-01-01": {
-      "e1_candidates": 75,
-      "e2_audited": 75,
-      "e2_approved": 47,
-      "e2_rejected": 26,
-      "e2_batches": 53,
+      "e1_candidates": 79,
+      "e2_audited": 79,
+      "e2_approved": 50,
+      "e2_rejected": 27,
+      "e2_batches": 55,
       "e2_batches_vision": 37,
-      "rej_low_disc": 45,
+      "rej_low_disc": 46,
       "rej_no_sources": 43,
       "rej_low_qual": 1,
       "rej_dup": 23,
       "rej_local": 10,
-      "amz_eu_checked": 19,
+      "amz_eu_checked": 20,
       "amz_eu_cheaper": 1,
       "ss_private_sent": 2,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
           "429": 1,
-          "to": 6
+          "to": 7
         },
         "gemini-helium": {
           "429": 1,
@@ -23123,7 +23293,8 @@
           "to": 1
         },
         "gemini-3.8-flash": {
-          "5xx": 19
+          "5xx": 19,
+          "429": 1
         },
         "gemini-3.6-flash": {
           "429": 1,
