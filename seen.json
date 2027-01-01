@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292034",
     "bilbiamtengarsada/292035",
     "portugalgeek/306743",
     "chollometro/91231",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/186116",
     "descontosAinanas/186117",
     "chollometro/91376",
-    "portugalgeek/306742"
+    "portugalgeek/306742",
+    "descontosAinanas/186118"
   ],
   "alerted_items": {
     "asin:B0CW3K9H8D": {
@@ -3460,6 +3460,10 @@
     "url:portugalgeek.com/m18kCS": {
       "ts": 1798829341,
       "price": 24.12
+    },
+    "asin:B09WQWW94L": {
+      "ts": 1798829499,
+      "price": 24.62
     }
   },
   "evaluated_fingerprints": [
@@ -8792,6 +8796,28 @@
       "ts": 1798829341.5255127,
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/306742"
+    },
+    {
+      "tokens": [
+        "foguetao",
+        "motorizado",
+        "sainsmart",
+        "jr",
+        "paraquedas",
+        "voo",
+        "61m",
+        "recarregavel",
+        "40",
+        "minutos"
+      ],
+      "codes": [
+        "61m"
+      ],
+      "strong_codes": [],
+      "price": 24.62,
+      "ts": 1798829499.5878036,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186118"
     }
   ],
   "pending_verify": {},
@@ -10835,7 +10861,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 376
+      "2027-01-01": 377
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10883,7 +10909,7 @@
       "2026-12-29": 80,
       "2026-12-30": 73,
       "2026-12-31": 47,
-      "2027-01-01": 27
+      "2027-01-01": 29
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -21928,24 +21954,18 @@
         "p": 29.99,
         "ch": "Chollometro"
       }
+    ],
+    "asin:B09WQWW94L": [
+      {
+        "ts": 1798829499,
+        "p": 24.62,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798817140,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186091",
-      "produto": "Calças de fato de treino JustSun para homem (1 unidade)",
-      "promo": 19.25,
-      "market": 20.96,
-      "disc": 8,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A marca JustSun é de gama económica/genérica e existem alternativas equivalentes no mercado português mais baratas, como as da Action a 8,99€. O desconto anunc…",
-      "url": "https://www.amazon.es/dp/B09D8373WR"
-    },
     {
       "ts": 1798817155,
       "channel": "Descontos AINANAS",
@@ -22127,6 +22147,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O produto encontra-se a 24,12€ na Amazon.es, abaixo do preço habitual de mercado de 30,99€, representando um desconto real de 22% face à referência web. [Bloqu…",
       "url": "https://portugalgeek.com/m18kCS"
+    },
+    {
+      "ts": 1798829499,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186118",
+      "produto": "SainSmart Jr. Foguetão motorizado com paraquedas (1 unidade)",
+      "promo": 24.62,
+      "market": 35.57,
+      "disc": 31,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apenas foi encontrada uma fonte independente de mercado (Gilforce a 22,25€), o que impede a validação rigorosa com duas fontes distintas. O preço promocional d…",
+      "url": "https://www.amazon.es/dp/B09WQWW94L"
     }
   ],
   "stage1_usage": {
@@ -22347,7 +22380,8 @@
       1798829153.3748372,
       1798829167.926913,
       1798829183.0817478,
-      1798829341.5254695
+      1798829341.5254695,
+      1798829499.5877626
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22566,8 +22600,8 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 131,
-        "evaluated": 97,
+        "seen": 132,
+        "evaluated": 98,
         "published": 31,
         "super_published": 10
       }
@@ -23294,7 +23328,7 @@
       "e2_batches": 90,
       "e2_batches_vision": 58,
       "rej_low_disc": 70,
-      "rej_no_sources": 70,
+      "rej_no_sources": 71,
       "rej_low_qual": 5,
       "rej_dup": 47,
       "rej_local": 20,
