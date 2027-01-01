@@ -1417,3 +1417,29 @@
 09:15:51 | INFO | Pesquisa reviews [tinysearch] 'Mattel Games, Jogo de cartas UNO Show 'Em review pros cons problemas' -> 9 resultado(s) [26 hoje, 26 mês]
 09:15:51 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
 09:16:04 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (1/16 hoje)): Mattel Games UNO Show 'Em No Mercy (168 cartas) (-54% / 8.05 EUR)
+
+===== RUN 2027-01-01 09:20:40 WET (#53118547475) =====
+09:20:40 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+09:20:41 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:20:41 | INFO | [Dezcontos.pt] Sem novas publicações.
+09:20:42 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:20:42 | INFO | [PortugalGeek] Sem novas publicações.
+09:20:42 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:20:42 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186004 (ASIN=B0FHWKNQ81, modelo=gemini-3.5-flash-lite)...
+09:20:46 | INFO | Pesquisa web [tinysearch] 'Conjunto de 6 individuais de mesa KitchenBoss laváveis à mão preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [27 hoje, 27 mês]
+09:20:46 | INFO | Pesquisa web [exa] 'Conjunto de 6 individuais de mesa KitchenBoss laváveis à mão preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 0/2 lojas indep. relevantes) [6/45 hoje, 6 mês]
+09:20:50 | INFO | Pesquisa web [ddgs] 'Conjunto de 6 individuais de mesa KitchenBoss laváveis à mão preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 0/2 lojas indep. relevantes) [2 hoje, 2 mês]
+09:20:53 | WARNING | Erro na pesquisa ddgs (Conjunto de 6 individuais de preço): No results found.
+09:20:56 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): KitchenBoss Conjunto de 6 individuais de mesa e 6 bases para copos, 43x30 cm — Apesar do desconto anunciado de 38%, a oferta não dispõe de histórico de preço verificado nem de preços suficientes em retalhistas independentes para confirmar o valor de mercado com confiança.
+09:20:56 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186005 (ASIN=B0D425VD8F, modelo=gemini-3.5-flash-lite)...
+09:20:59 | INFO | Pesquisa web [tinysearch] 'T-shirt New Era NFL San Francisco 49ers com corte regular preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [28 hoje, 28 mês]
+09:21:09 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (10.06 EUR vs mediana 15.25 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:21:10 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:21:10 | INFO | [Chollometro] Sem novas publicações.
+09:21:11 | INFO | Pesquisa reviews [tinysearch] 'New Era T-shirt NFL San Francisco 49ers review pros cons problemas' -> 10 resultado(s) [29 hoje, 29 mês]
+09:21:11 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:21:54 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+09:21:54 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:22:39 | WARNING | Timeout/erro em gemini-4-hydrogen (The read operation timed out) — failover imediato.
+09:22:39 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:22:44 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): T-shirt New Era NFL San Francisco 49ers Regular Fit (1 unidade) — O preço de 10,06€ face à média recente de 15,25€ representa um desconto real de 34%, ficando ligeiramente abaixo do limiar de 35% sem mínimo histórico comprovado.
