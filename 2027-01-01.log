@@ -5075,3 +5075,35 @@
 20:26:45 | INFO | [QueresPoupar] Sem novas publicações.
 20:26:45 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
 20:26:45 | INFO | [O Segredo da Poupança] Sem novas publicações.
+
+===== RUN 2027-01-01 20:30:57 WET (#53195428314) =====
+20:30:57 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+20:30:59 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+20:31:00 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293113 (ASIN=B06XGWGGD8, modelo=gemini-3.5-flash-lite)...
+20:31:02 | INFO | Pesquisa web [tinysearch] 'Helly Hansen Dubliner Insulated Jacket Parque impermeável acolchoado para homem preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 2/2 lojas indep. relevantes) [501 hoje, 501 mês]
+20:31:04 | WARNING | API Gemini indisponível (503 em 1.2s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+20:31:14 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (78.23 EUR vs mediana 172.82 EUR, -55%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+20:31:14 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+20:31:14 | INFO | [PortugalGeek] Sem novas publicações.
+20:31:14 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+20:31:14 | INFO | [Descontos AINANAS] Sem novas publicações.
+20:31:15 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+20:31:15 | INFO | [Chollometro] Sem novas publicações.
+20:31:15 | INFO | [QueresPoupar] Encontradas 20 publicações na pré-visualização.
+20:31:15 | INFO | [QueresPoupar] A avaliar querespoupar/357 (ASIN=B00L38K1G6, modelo=gemini-3.5-flash-lite)...
+20:31:21 | INFO | Pesquisa web [tinysearch] 'Rimmel Wonderfull Argan Oil Máscara de pestanas preta preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [502 hoje, 502 mês]
+20:31:31 | INFO | [QueresPoupar] Candidato aprovado no crivo Python (4.77 EUR vs mediana 7.25 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+20:31:32 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
+20:31:32 | INFO | [O Segredo da Poupança] Sem novas publicações.
+20:31:32 | INFO | Pesquisa reviews [tinysearch] 'Helly Hansen Dubliner Insulated Jacket (Unidade review pros cons problemas' -> 10 resultado(s) [503 hoje, 503 mês]
+20:31:34 | INFO | Pesquisa reviews [tinysearch] 'Rimmel London Wonder'Full Máscara de Pestanas com Óleo review pros cons problemas' -> 10 resultado(s) [504 hoje, 504 mês]
+20:31:34 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+20:31:34 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+20:31:34 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+20:31:34 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+20:31:34 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+20:32:49 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+20:32:49 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+20:33:10 | INFO | Amazon EU [B06XGWGGD8]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 78.23 € [277/900 hoje, 277 mês]
+20:33:11 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (43/95 hoje)): Helly Hansen Dubliner Insulated Jacket, 1 unidade (-42% / 56.77 EUR)
+20:33:13 | INFO | [QueresPoupar] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (43/95 hoje)): Rimmel London Wonder'Full Máscara de Pestanas com Óleo de Argan Extreme Black, 1 unidade (-50% / 4.83 EUR)
