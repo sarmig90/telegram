@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291882",
     "bilbiamtengarsada/291883",
     "bilbiamtengarsada/291884",
     "bilbiamtengarsada/291885",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/186006",
     "descontosAinanas/186007",
     "descontosAinanas/186008",
-    "chollometro/91357"
+    "chollometro/91357",
+    "descontosAinanas/186009"
   ],
   "alerted_items": {
     "asin:B0CPTBBR13": {
@@ -3213,6 +3213,10 @@
     "asin:B0GDWTYQ12": {
       "ts": 1798796447,
       "price": 27.44
+    },
+    "asin:B0DCB7L3BX": {
+      "ts": 1798797050,
+      "price": 16.17
     }
   },
   "evaluated_fingerprints": [
@@ -7442,6 +7446,27 @@
       "ts": 1798796447.2024045,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186008"
+    },
+    {
+      "tokens": [
+        "capa",
+        "tabua",
+        "engomar",
+        "brabantia",
+        "new",
+        "dawn",
+        "tamanho",
+        "espuma",
+        "8mm"
+      ],
+      "codes": [
+        "8mm"
+      ],
+      "strong_codes": [],
+      "price": 16.17,
+      "ts": 1798797050.976285,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186009"
     }
   ],
   "pending_verify": {},
@@ -9198,7 +9223,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 35
+      "2027-01-01": 36
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20324,24 +20349,18 @@
         "p": 27.44,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DCB7L3BX": [
+      {
+        "ts": 1798797050,
+        "p": 16.17,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798755080,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185978",
-      "produto": "Charmofun Lagarto robótico com controlo remoto e escalada em paredes (1 unidade)",
-      "promo": 25.73,
-      "market": 27.29,
-      "disc": 6,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 25,73€ é praticamente idêntico ao praticado por retalhistas nacionais (ex: Worten a 25,71€), resultando num desconto real inferior a 6%…",
-      "url": "https://www.amazon.es/dp/B0HJH63BQ4"
-    },
     {
       "ts": 1798755418,
       "channel": "Descontos AINANAS",
@@ -20523,6 +20542,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apesar do desconto anunciado de 52% face ao preço base, a oferta carece de validação por retalhistas independentes na evidência fornecida, impedindo uma confir…",
       "url": "https://www.amazon.es/dp/B0GDWTYQ12"
+    },
+    {
+      "ts": 1798797050,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186009",
+      "produto": "Brabantia Capa para tábua de engomar New Dawn, tamanho D",
+      "promo": 16.17,
+      "market": 21.95,
+      "disc": 26,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O produto encontra-se a 16,17€ na Amazon, abaixo dos 21.95€ praticados no El Corte Inglés, traduzindo-se num desconto real de cerca de 26%. [Bloqueado Python:…",
+      "url": "https://www.amazon.es/dp/B0DCB7L3BX"
     }
   ],
   "stage1_usage": {
@@ -20536,7 +20568,8 @@
       1798795269.5273159,
       1798795561.0160954,
       1798795869.6951926,
-      1798796447.2023618
+      1798796447.2023618,
+      1798797050.9762485
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -20753,8 +20786,8 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 22,
-        "evaluated": 19,
+        "seen": 23,
+        "evaluated": 20,
         "published": 8,
         "super_published": 4
       }
@@ -21475,7 +21508,7 @@
       "e2_batches": 12,
       "e2_batches_vision": 11,
       "rej_low_disc": 4,
-      "rej_no_sources": 7,
+      "rej_no_sources": 8,
       "rej_dup": 4,
       "rej_local": 5,
       "amz_eu_checked": 1,
