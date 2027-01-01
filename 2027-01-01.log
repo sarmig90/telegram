@@ -1314,3 +1314,24 @@
 08:40:43 | INFO | [Descontos AINANAS] Sem novas publicações.
 08:40:43 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 08:40:43 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2027-01-01 08:45:39 WET (#53114935164) =====
+08:45:39 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+08:45:40 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:45:40 | INFO | [Dezcontos.pt] Sem novas publicações.
+08:45:40 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:45:40 | INFO | [PortugalGeek] Sem novas publicações.
+08:45:41 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+08:45:41 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186001 (ASIN=B073PBWJX7, modelo=gemini-3.5-flash-lite)...
+08:45:47 | INFO | Pesquisa web [tinysearch] 'Pack de 20 embalagens de bolachas Oreo Original com cacau preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [22 hoje, 22 mês]
+08:45:50 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Pack de 20 embalagens de bolachas Oreo Original 66g — Embora o desconto face à referência encontrada seja de 42%, existe apenas uma fonte independente válida na evidência para validação completa, impedindo a classificação como imperdível sob critérios rigorosos.
+08:45:50 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186002 (ASIN=B0815H5MVL, modelo=gemini-3.5-flash-lite)...
+08:45:52 | INFO | Pesquisa web [tinysearch] 'Chocolate em pó Paladin Chocolate Noir embalagem de 250g com preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [23 hoje, 23 mês]
+08:45:59 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (3.08 EUR vs mediana 4.29 EUR, -28%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:45:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:45:59 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91355
+08:46:00 | INFO | Pesquisa reviews [tinysearch] 'Paladin Chocolate em pó Noir review pros cons problemas' -> 8 resultado(s) [24 hoje, 24 mês]
+08:46:00 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:46:45 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+08:46:45 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:47:19 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Paladin Chocolate em pó Noir 250g — Apenas 1 retalhista independente válido encontrado (Eroski a 4,59 EUR) e sem histórico de preço Amazon na evidência; além disso, o desconto real de 33% fica abaixo do mínimo de 35%.
