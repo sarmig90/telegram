@@ -2672,3 +2672,55 @@
 12:55:55 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Frigorífico combinado Candy Fresco 300 409L CNCQ2T620AX — O preço promocional de 625,78€ está em linha com o mercado (encontrado a 624,90€ noutro retalhista), representando um desconto real de apenas 15% face ao preço de referência de 739,96€.
 12:55:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 12:55:56 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2027-01-01 13:01:06 WET (#53142026776) =====
+13:01:06 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+13:01:07 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:01:07 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292996 (ASIN=B0BYDYJ4N7, modelo=gemini-3.5-flash-lite)...
+13:01:13 | INFO | Pesquisa web [tinysearch] 'Lactovit ProLactic10 Gel de duche nutritivo para pele normal e preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [209 hoje, 209 mês]
+13:01:16 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.68 EUR vs mediana 7.29 EUR, -22%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:01:16 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292997 (ASIN=B0D1R7KM3H, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:01:19 | INFO | Pesquisa web [tinysearch] 'Revolution The True Icon Palette Paleta de sombras de olhos preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [210 hoje, 210 mês]
+13:01:25 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (5.69 EUR vs mediana 8.49 EUR, -33%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:01:25 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/292998 (ASIN=B0BRYFGYHZ, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:01:28 | INFO | Pesquisa web [tinysearch] 'Tommy Hilfiger Core Denton 1985 Calças chino de algodão para preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [211 hoje, 211 mês]
+13:01:36 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (52.04 EUR vs mediana 89.9 EUR, -42%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:01:37 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:01:37 | INFO | [PortugalGeek] A avaliar portugalgeek/306759 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+13:01:44 | INFO | TinyFetch: 1/1 URL(s) lidos -> 1 preço(s) extraído(s) [118/900 hoje, 118 mês]
+13:01:44 | INFO | Pesquisa web [tinysearch] 'Feliz 2027 O PortugalGeek deseja-vos um ano novo preço Portugal Espanha' -> 1 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [212 hoje, 212 mês]
+13:01:44 | INFO | Pesquisa web [exa] 'Feliz 2027 O PortugalGeek deseja-vos um ano novo preço Portugal Espanha' -> 0 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [36/45 hoje, 36 mês]
+13:02:10 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+13:02:10 | INFO | Pesquisa web [ddgs] 'Feliz 2027 O PortugalGeek deseja-vos um ano novo preço Portugal Espanha' -> 3 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [11 hoje, 11 mês]
+13:02:13 | WARNING | Erro na pesquisa ddgs (Feliz 2027 O PortugalGeek deseja-vos preço): No results found.
+13:02:21 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | baixa): N/A - Publicação genérica de saudação de Ano Novo — A publicação trata-se apenas de uma mensagem institucional de Feliz Ano Novo do canal, não contendo nenhum produto ou oferta comercial para auditar.
+13:02:21 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:02:21 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:02:22 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:02:22 | INFO | [Chollometro] A avaliar chollometro/91365 (ASIN=B09CZ5DR7C, modelo=gemini-3.5-flash-lite)...
+13:02:27 | INFO | Pesquisa web [tinysearch] 'Pack 3x300g café soluble descafeinado Nescafé Classic preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [213 hoje, 213 mês]
+13:02:34 | INFO | [Chollometro] Candidato aprovado no crivo Python (22.06 EUR vs mediana 37.94 EUR, -42%, gemini-3.5-flash-lite) [recuperado de contradição] -> fila 2.ª auditoria.
+13:02:35 | INFO | Pesquisa reviews [tinysearch] 'Lactovit Gel de Duche ProLactic10 Nutritivo review pros cons problemas' -> 7 resultado(s) [214 hoje, 214 mês]
+13:02:36 | INFO | Pesquisa reviews [tinysearch] 'Makeup Revolution, The True Icon Palette (Bronze review pros cons problemas' -> 10 resultado(s) [215 hoje, 215 mês]
+13:02:36 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:02:36 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:02:36 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+13:02:39 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+13:02:39 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:02:39 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+13:03:54 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+13:03:54 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+13:03:57 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Lactovit, Gel de Duche ProLactic10 Nutritivo, Pack de 3 x 750 ml — Preço habitual encontrado 8,25 € (Druni) e 8,97 € (Continente); promoção 5,68 € para 3 unidades, poupança 2,57 € (31 %).
+13:03:57 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Makeup Revolution, The True Icon Palette (Bronze), 1 unidade — Preços habituais 6,98 € (Primor) e 6,99 € (Druni) → mediana 8,49 €; promoção 5,69 €; poupança 2,80 € (33 %).
+13:03:58 | INFO | Pesquisa reviews [tinysearch] 'Tommy Hilfiger Core Denton 1985 Calças Chino de review pros cons problemas' -> 10 resultado(s) [216 hoje, 216 mês]
+13:03:59 | INFO | Pesquisa reviews [tinysearch] 'Nescafé Classic Café Solúvel Descafeinado review pros cons problemas' -> 10 resultado(s) [217 hoje, 217 mês]
+13:03:59 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:03:59 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:03:59 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:03:59 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+13:03:59 | WARNING | Groq com limite temporário 429 em openai/gpt-oss-120b — failover imediato. Detalhe API: Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ejepp4em7a70xx85p47j91` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4515, Requested 4006. Please try again in 3.9075s. Need more tokens?…
+13:03:59 | INFO | A executar pedido via Groq com qwen/qwen3.8-27b...
+13:04:09 | INFO | Amazon EU [B0BRYFGYHZ]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 52.04 € [121/900 hoje, 121 mês]
+13:04:14 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (4/95 hoje)): Tommy Hilfiger Core Denton 1985 Calças Chino de Algodão (1 unidade) (-25% / 16.96 EUR)
+13:04:14 | INFO | [Chollometro] Contradição recuperada na 2.ª auditoria (5 lojas indep., -42%): Nescafé Classic Café Solúvel Descafeinado Pack 3x300g
+13:04:15 | INFO | [Chollometro] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:qwen/qwen3.8-27b (4/95 hoje)): Nescafé Classic Café Solúvel Descafeinado Pack 3x300g (-42% / 15.88 EUR)
