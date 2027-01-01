@@ -2933,3 +2933,39 @@
 13:26:34 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 13:26:34 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 13:27:18 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): LOVEVOOK Mala tote preta para portátil de 15,6 polegadas, 1 unidade — Ausência de retalhistas independentes válidos para a marca LOVEVOOK; a evidência fornecida provém de agregadores de promoções ou de marcas distintas (Lois).
+
+===== RUN 2027-01-01 13:30:54 WET (#53145357823) =====
+13:30:54 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+13:30:55 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:30:55 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0FVYD34QC): bilbiamtengarsada/293020
+13:30:55 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293021 (ASIN=B0HJWWYMJT, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:31:19 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+13:31:19 | INFO | Pesquisa web [tinysearch] 'HUAWEI FreeBuds SE 5 MAX Auscultadores brancos com cancelamento de preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [254 hoje, 254 mês]
+13:31:30 | INFO | TinyFetch: 2/3 URL(s) lidos -> 0 preço(s) extraído(s) [144/900 hoje, 144 mês]
+13:31:30 | INFO | Pesquisa web [tinysearch] 'HUAWEI FreeBuds SE 5 MAX Auscultadores brancos com preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [255 hoje, 255 mês]
+13:31:34 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [145/900 hoje, 145 mês]
+13:31:34 | INFO | Pesquisa web [exa] 'HUAWEI FreeBuds SE 5 MAX Auscultadores brancos com cancelamento de preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [40/45 hoje, 40 mês]
+13:32:01 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+13:32:01 | INFO | Pesquisa web [ddgs] 'HUAWEI FreeBuds SE 5 MAX Auscultadores brancos com cancelamento de preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [12 hoje, 12 mês]
+13:32:06 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (49.0 EUR vs mediana 80.31 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:32:06 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293022 (ASIN=B0F89YV5LW, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+13:32:09 | INFO | Pesquisa web [tinysearch] 'SainSmart Jr Foguete com Paraquedas Brinquedo com alcance até 61 preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [256 hoje, 256 mês]
+13:32:09 | INFO | Pesquisa web [exa] 'SainSmart Jr Foguete com Paraquedas Brinquedo com alcance até 61 preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 0/2 lojas indep. relevantes) [41/45 hoje, 41 mês]
+13:32:12 | INFO | Pesquisa web [ddgs] 'SainSmart Jr Foguete com Paraquedas Brinquedo com alcance até 61 preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [13 hoje, 13 mês]
+13:32:15 | INFO | Pesquisa web [ddgs] 'SainSmart Jr Foguete com Paraquedas preço' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [14 hoje, 14 mês]
+13:32:16 | INFO | Pesquisa Google Shopping [serpapi] 'SainSmart Jr Foguete com Paraquedas Brinquedo com alcance até 61' -> 1 loja(s) (1 independentes, 3/7 hoje, 3 mês)
+13:32:24 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): SainSmart Jr. Foguete com Paraquedas (B09WQWW94L) — O preço promocional de 26,06€ fica acima do retalhista independente mais barato encontrado (22,25€), embora represente um desconto de 27% face à média habitual na Amazon. [Bloqueado Python: mediana real 22.25 EUR -> +17%]
+13:32:24 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:32:24 | INFO | [PortugalGeek] Sem novas publicações.
+13:32:24 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:32:24 | INFO | [Descontos AINANAS] Sem novas publicações.
+13:32:25 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:32:25 | INFO | [Chollometro] Sem novas publicações.
+13:32:27 | INFO | Pesquisa reviews [tinysearch] 'HUAWEI FreeBuds SE 5 MAX Auscultadores brancos review pros cons problemas' -> 10 resultado(s) [257 hoje, 257 mês]
+13:32:27 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:32:27 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:32:27 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:32:27 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:32:27 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+13:33:33 | INFO | Amazon EU [B0HJWWYMJT]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=2) -> nenhuma mais barata que 49.82 € [148/900 hoje, 148 mês]
+13:33:34 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (16/190 hoje)): HUAWEI FreeBuds SE 5 MAX, 1 unidade (-38% / 30.49 EUR)
