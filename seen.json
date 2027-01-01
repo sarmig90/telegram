@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291877",
     "bilbiamtengarsada/291878",
     "bilbiamtengarsada/291879",
     "bilbiamtengarsada/291880",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185996",
     "descontosAinanas/185997",
     "descontosAinanas/185998",
-    "chollometro/91354"
+    "chollometro/91354",
+    "descontosAinanas/185999"
   ],
   "alerted_items": {
     "asin:B07X63LCXL": {
@@ -2399,16 +2399,16 @@
     "asin:B000NVLE6U": {
       "ts": 1798789941,
       "price": 16.12
+    },
+    "asin:B0BQCSP7ND": {
+      "ts": 1798791504,
+      "price": 7.54
     }
   },
   "evaluated_items": {
     "asin:B08L5PSNVN": {
       "ts": 1798717874,
       "price": 4.22
-    },
-    "asin:B09DDBZMWH": {
-      "ts": 1798704658,
-      "price": 3.92
     },
     "asin:B0HJZXTZQV": {
       "ts": 1798704960,
@@ -3443,27 +3443,13 @@
     "asin:B0GJTLNJKY": {
       "ts": 1798789867,
       "price": 21.87
+    },
+    "asin:B0BQCSP7ND": {
+      "ts": 1798791355,
+      "price": 7.54
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "jogo",
-        "dados",
-        "peppa",
-        "pig",
-        "ravensburger",
-        "jogadores",
-        "regras",
-        "simples"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 3.92,
-      "ts": 1798704658.1947994,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185807"
-    },
     {
       "tokens": [
         "ralador",
@@ -8433,11 +8419,34 @@
       "ts": 1798789867.620733,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185998"
+    },
+    {
+      "tokens": [
+        "pomada",
+        "modeladora",
+        "american",
+        "crew",
+        "cream",
+        "pomade",
+        "fixacao",
+        "ligeira",
+        "pouco",
+        "brilho",
+        "hidratacao"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.54,
+      "ts": 1798791355.788019,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185999"
     }
   ],
   "pending_verify": {},
   "verifier_usage": {
-    "gemini-3.6-flash": [],
+    "gemini-3.6-flash": [
+      1798791486.9416268
+    ],
     "gemini-4-hydrogen": [],
     "gemini-3.5-flash-lite": [],
     "gemini-3-flash-preview": [],
@@ -10438,6 +10447,24 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185997",
       "produto": "Revell Maquete de avião Avro Lancaster Mk.I/III 1:72 (Ref. 04300), 1 unidade"
+    },
+    {
+      "tokens": [
+        "american",
+        "crew",
+        "cream",
+        "pomade",
+        "85g"
+      ],
+      "codes": [
+        "85g"
+      ],
+      "strong_codes": [],
+      "price": 7.54,
+      "ts": 1798791504.3118336,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/185999",
+      "produto": "American Crew Cream Pomade 85g"
     }
   ],
   "tg_update_offset": 162590796,
@@ -10491,7 +10518,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 17
+      "2027-01-01": 19
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21612,6 +21639,13 @@
         "p": 21.87,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0BQCSP7ND": [
+      {
+        "ts": 1798791355,
+        "p": 7.54,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -21814,7 +21848,9 @@
     }
   ],
   "stage1_usage": {
-    "gemini-3.5-flash-lite": [],
+    "gemini-3.5-flash-lite": [
+      1798791355.7879806
+    ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
     "gemma-4-26b-a4b-it": []
@@ -22030,9 +22066,9 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 12,
-        "evaluated": 9,
-        "published": 5,
+        "seen": 13,
+        "evaluated": 10,
+        "published": 6,
         "super_published": 2
       }
     },
@@ -22745,11 +22781,11 @@
       }
     },
     "2027-01-01": {
-      "e1_candidates": 5,
-      "e2_audited": 5,
-      "e2_approved": 5,
-      "e2_batches": 5,
-      "e2_batches_vision": 4,
+      "e1_candidates": 6,
+      "e2_audited": 6,
+      "e2_approved": 6,
+      "e2_batches": 6,
+      "e2_batches_vision": 5,
       "rej_low_disc": 2,
       "rej_no_sources": 3,
       "rej_dup": 4,
@@ -22758,6 +22794,15 @@
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
           "429": 1
+        },
+        "gemini-helium": {
+          "5xx": 1
+        },
+        "gemini-4-hydrogen": {
+          "5xx": 1
+        },
+        "gemini-3.8-flash": {
+          "5xx": 1
         }
       }
     }
