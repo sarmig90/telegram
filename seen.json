@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292132",
     "bilbiamtengarsada/292133",
     "bilbiamtengarsada/292134",
     "descontosAinanas/185367",
@@ -2007,13 +2006,10 @@
     "descontosAinanas/186177",
     "descontosAinanas/186178",
     "descontosAinanas/186179",
-    "descontosAinanas/186180"
+    "descontosAinanas/186180",
+    "querespoupar/365"
   ],
   "alerted_items": {
-    "asin:B0GDGQL4RC": {
-      "ts": 1798756016,
-      "price": 31.97
-    },
     "asin:B0GZQWJNZ1": {
       "ts": 1798756862,
       "price": 10.06
@@ -2496,10 +2492,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0GDGQL4RC": {
-      "ts": 1798755948,
-      "price": 31.97
-    },
     "asin:B0GZQWJNZ1": {
       "ts": 1798756802,
       "price": 10.06
@@ -3894,25 +3886,13 @@
     "asin:B0D8VJ766B": {
       "ts": 1798842364,
       "price": 30.06
+    },
+    "asin:B0FVXD4HNC": {
+      "ts": 1798842674,
+      "price": 51.45
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "mala",
-        "tiracolo",
-        "pepe",
-        "jeans",
-        "ines",
-        "mulher"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 31.97,
-      "ts": 1798755948.792868,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185982"
-    },
     {
       "tokens": [
         "boxer",
@@ -10786,6 +10766,21 @@
       "ts": 1798842364.362861,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186179"
+    },
+    {
+      "tokens": [
+        "tommy",
+        "hilfiger",
+        "camisola",
+        "malha",
+        "azul"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 51.45,
+      "ts": 1798842674.1306906,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/365"
     }
   ],
   "pending_verify": {},
@@ -10984,23 +10979,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "mala",
-        "tiracolo",
-        "pepe",
-        "jeans",
-        "ines",
-        "mulher"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 31.97,
-      "ts": 1798756016.1997056,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185982",
-      "produto": "Mala a tiracolo Pepe Jeans Ines para mulher, 1 unidade"
-    },
     {
       "tokens": [
         "abanderado",
@@ -13396,7 +13374,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 574
+      "2027-01-01": 575
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13485,20 +13463,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0H2FRCPSG": [
-      {
-        "ts": 1798469180,
-        "p": 30.0,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0794PBDRL": [
-      {
-        "ts": 1798469200,
-        "p": 133.05,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B08JLM827L": [
       {
         "ts": 1798469475,
@@ -24588,24 +24552,18 @@
         "p": 30.06,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0FVXD4HNC": [
+      {
+        "ts": 1798842674,
+        "p": 51.45,
+        "ch": "QueresPoupar"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798840314,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186161",
-      "produto": "Hot Wheels Monster Trucks Mutant Monster Takedown (Mutant Chaos) com camião Mutant Rhinom…",
-      "promo": 40.65,
-      "market": 54.99,
-      "disc": 26,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 40,65€ na Amazon.es é significativamente inferior ao praticado em retalhistas nacionais e espanhóis, cuja mediana se situa nos 54,99€, t…",
-      "url": "https://www.amazon.es/dp/B0GC47PVFF"
-    },
     {
       "ts": 1798840339,
       "channel": "Descontos AINANAS",
@@ -24787,6 +24745,19 @@
       "stage": "2.ª auditoria",
       "reason": "A evidência de pesquisa apresenta preços de figuras de coleção, que são produtos distintos da caneta/pena ofertada, impossibilitando a validação do desconto re…",
       "url": "https://www.amazon.es/dp/B07HM82PBZ"
+    },
+    {
+      "ts": 1798842674,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/365",
+      "produto": "Tommy Hilfiger, Camisola de malha (1 unidade)",
+      "promo": 51.45,
+      "market": 60.0,
+      "disc": 14,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um preço de 51,45 €, mas não existem fontes independentes suficientes na evidência para validar o desconto real anunciado de 61% face ao mer…",
+      "url": "https://www.amazon.es/dp/B0FVXD4HNC"
     }
   ],
   "stage1_usage": {
@@ -25126,7 +25097,8 @@
       1798842051.2235367,
       1798842063.6723518,
       1798842338.0800087,
-      1798842364.3628206
+      1798842364.3628206,
+      1798842674.1306398
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25522,8 +25494,8 @@
     },
     "querespoupar": {
       "2027-01-01": {
-        "seen": 12,
-        "evaluated": 10,
+        "seen": 13,
+        "evaluated": 11,
         "published": 8,
         "super_published": 7
       }
@@ -26083,7 +26055,7 @@
       "e2_batches": 134,
       "e2_batches_vision": 74,
       "rej_low_disc": 109,
-      "rej_no_sources": 110,
+      "rej_no_sources": 111,
       "rej_low_qual": 7,
       "rej_dup": 91,
       "rej_local": 28,
