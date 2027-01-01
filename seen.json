@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292014",
     "bilbiamtengarsada/292015",
     "bilbiamtengarsada/292016",
     "bilbiamtengarsada/292017",
@@ -2005,7 +2004,8 @@
     "bilbiamtengarsada/293059",
     "descontosAinanas/186084",
     "descontosAinanas/186085",
-    "descontosAinanas/186086"
+    "descontosAinanas/186086",
+    "descontosAinanas/186087"
   ],
   "alerted_items": {
     "asin:B0F8JGN71N": {
@@ -3601,6 +3601,10 @@
     "asin:B0DKFGG92S": {
       "ts": 1798815052,
       "price": 4.87
+    },
+    "asin:B0B6WRPZCM": {
+      "ts": 1798815679,
+      "price": 131.13
     }
   },
   "evaluated_fingerprints": [
@@ -9408,6 +9412,25 @@
       "ts": 1798815052.408501,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/293059"
+    },
+    {
+      "tokens": [
+        "smartwatch",
+        "fitbit",
+        "google",
+        "versa",
+        "gps",
+        "integrado",
+        "monitorizacao",
+        "frequencia",
+        "cardiaca"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 131.13,
+      "ts": 1798815679.8943207,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186087"
     }
   ],
   "pending_verify": {},
@@ -9526,7 +9549,8 @@
       1798814501.8020952,
       1798814578.5265162,
       1798814764.3954062,
-      1798815054.7800086
+      1798815054.7800086,
+      1798815681.9769447
     ]
   },
   "exhausted_models": {
@@ -11655,7 +11679,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 338
+      "2027-01-01": 340
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -22743,24 +22767,18 @@
         "p": 4.87,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0B6WRPZCM": [
+      {
+        "ts": 1798815679,
+        "p": 131.13,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798812317,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293040",
-      "produto": "GreenPan Valencia Pro Conjunto de tachos e frigideiras 16 peças, 1 conjunto",
-      "promo": 271.97,
-      "market": 250.81,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Preço habitual mediano de 250,81 € (6 fontes independentes) é inferior ao preço promocional de 271,97 €, resultando numa poupança negativa de -21,16 € (‑8 %).…",
-      "url": "https://www.amazon.es/dp/B08CL4FBX4"
-    },
     {
       "ts": 1798812319,
       "channel": "Descontos AINANAS",
@@ -22942,6 +22960,19 @@
       "stage": "2.ª auditoria",
       "reason": "Apesar do excelente valor de compra, a ausência de retalhistas independentes para o modelo exato ou histórico verificado na evidência impede a validação do des…",
       "url": "https://www.amazon.es/dp/B0DKFGG92S"
+    },
+    {
+      "ts": 1798815740,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186087",
+      "produto": "Fitbit Google Versa 4 Smartwatch, 1 unidade",
+      "promo": 131.13,
+      "market": 171.31,
+      "disc": 23,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "Desconto real de 23% face à mediana de mercado (171.31€), insuficiente para ser imperdível sem prova de mínimo histórico.",
+      "url": "https://www.amazon.es/dp/B0B6WRPZCM"
     }
   ],
   "stage1_usage": {
@@ -23136,7 +23167,8 @@
       1798814499.5808172,
       1798814751.516497,
       1798814762.9244068,
-      1798815052.4084547
+      1798815052.4084547,
+      1798815679.8942778
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23355,8 +23387,8 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 100,
-        "evaluated": 76,
+        "seen": 101,
+        "evaluated": 77,
         "published": 24,
         "super_published": 10
       }
@@ -24076,13 +24108,13 @@
       }
     },
     "2027-01-01": {
-      "e1_candidates": 117,
-      "e2_audited": 117,
+      "e1_candidates": 118,
+      "e2_audited": 118,
       "e2_approved": 70,
-      "e2_rejected": 44,
-      "e2_batches": 80,
-      "e2_batches_vision": 49,
-      "rej_low_disc": 60,
+      "e2_rejected": 45,
+      "e2_batches": 81,
+      "e2_batches_vision": 50,
+      "rej_low_disc": 61,
       "rej_no_sources": 63,
       "rej_low_qual": 4,
       "rej_dup": 38,
