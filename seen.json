@@ -7,8 +7,6 @@
     "querespoupar"
   ],
   "seen_ids": [
-    "chollometro/91235",
-    "bilbiamtengarsada/292075",
     "bilbiamtengarsada/292076",
     "bilbiamtengarsada/292077",
     "bilbiamtengarsada/292078",
@@ -2006,7 +2004,9 @@
     "bilbiamtengarsada/293079",
     "bilbiamtengarsada/293080",
     "bilbiamtengarsada/293081",
-    "descontosAinanas/186137"
+    "descontosAinanas/186137",
+    "bilbiamtengarsada/293082",
+    "bilbiamtengarsada/293083"
   ],
   "alerted_items": {
     "asin:B09XBNBMV9": {
@@ -2404,6 +2404,10 @@
     "asin:B0FCYJPWR9": {
       "ts": 1798832272,
       "price": 9.43
+    },
+    "asin:B0CZP4VWKT": {
+      "ts": 1798832562,
+      "price": 10.92
     }
   },
   "evaluated_items": {
@@ -3628,6 +3632,14 @@
     "url:prozis.com/2659R": {
       "ts": 1798832191,
       "price": 29.99
+    },
+    "asin:B0CZP4VWKT": {
+      "ts": 1798832453,
+      "price": 10.92
+    },
+    "asin:B07C8SR21K": {
+      "ts": 1798832471,
+      "price": 12.36
     }
   },
   "evaluated_fingerprints": [
@@ -9654,6 +9666,43 @@
       "ts": 1798832191.2921474,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186137"
+    },
+    {
+      "tokens": [
+        "adidas",
+        "essentials",
+        "linear",
+        "t-shirt",
+        "desportiva",
+        "jersey",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.92,
+      "ts": 1798832453.8765383,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293082"
+    },
+    {
+      "tokens": [
+        "nivea",
+        "dry",
+        "comfort",
+        "fresh",
+        "pack",
+        "desodorizantes",
+        "roll-on",
+        "antitranspirantes",
+        "protecao",
+        "72"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.36,
+      "ts": 1798832471.8653507,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293083"
     }
   ],
   "pending_verify": {},
@@ -9722,7 +9771,8 @@
       1798831351.950786,
       1798832142.322076,
       1798832146.3628848,
-      1798832268.0016649
+      1798832268.0016649,
+      1798832551.1608772
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -11732,6 +11782,22 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/293081",
       "produto": "Hasbro Nano‑mals Blubby, 1 unidade"
+    },
+    {
+      "tokens": [
+        "adidas",
+        "essentials",
+        "linear",
+        "single",
+        "jersey"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.92,
+      "ts": 1798832562.0879307,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293082",
+      "produto": "Adidas, Essentials Linear Single Jersey, 1 unidade"
     }
   ],
   "tg_update_offset": 162590797,
@@ -11793,7 +11859,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 448
+      "2027-01-01": 452
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -11882,27 +11948,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B09BKF1CXD": [
-      {
-        "ts": 1798460477,
-        "p": 10.36,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0CS9TNVQT": [
-      {
-        "ts": 1798460743,
-        "p": 44.83,
-        "ch": "Descontos AINANAS"
-      }
-    ],
-    "asin:B09QV55L2V": [
-      {
-        "ts": 1798460755,
-        "p": 31.8,
-        "ch": "Chollometro"
-      }
-    ],
     "asin:B07TRG2Y56": [
       {
         "ts": 1798461071,
@@ -22982,24 +23027,25 @@
         "p": 29.99,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0CZP4VWKT": [
+      {
+        "ts": 1798832453,
+        "p": 10.92,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B07C8SR21K": [
+      {
+        "ts": 1798832471,
+        "p": 12.36,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798830965,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293067",
-      "produto": "Samsung MUF-128DA Memória USB‑C 128 GB",
-      "promo": 23.37,
-      "market": 32.52,
-      "disc": 28,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço habitual médio 35,22 €, promoção 23,37 € → poupança de 11,85 € (≈34 %). Marca confiável e sem problemas conhecidos.",
-      "url": "https://www.amazon.es/dp/B09R2CQMJ1"
-    },
     {
       "ts": 1798831000,
       "channel": "Dezcontos.pt",
@@ -23181,6 +23227,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 29,99€ fica abaixo do preço habitual de mercado de 34,99€ verificado em múltiplas fontes para a embalagem de 907g. [Bloqueado Python: me…",
       "url": "https://prozis.com/2659R"
+    },
+    {
+      "ts": 1798832562,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293083",
+      "produto": "NIVEA, Desodorizante Roll‑on Dry Comfort Fresh, Pack de 6 x 50 ml",
+      "promo": 12.36,
+      "market": 17.04,
+      "disc": 27,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "Preço promocional 12,36 € (6 unidades) comparado com média de mercado 17,04 € → poupança 4,68 € (27 %). [Bloqueado Python (2.ª auditoria): mediana real 17.04 E…",
+      "url": "https://www.amazon.es/dp/B07C8SR21K"
     }
   ],
   "stage1_usage": {
@@ -23447,7 +23506,9 @@
       1798832065.2774708,
       1798832171.7139735,
       1798832180.794581,
-      1798832191.2921169
+      1798832191.2921169,
+      1798832453.8764944,
+      1798832471.8653042
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23563,9 +23624,9 @@
         "super_published": 37
       },
       "2027-01-01": {
-        "seen": 154,
-        "evaluated": 140,
-        "published": 50,
+        "seen": 156,
+        "evaluated": 142,
+        "published": 51,
         "super_published": 20
       }
     },
@@ -24394,13 +24455,13 @@
       }
     },
     "2027-01-01": {
-      "e1_candidates": 148,
-      "e2_audited": 148,
-      "e2_approved": 85,
-      "e2_rejected": 58,
-      "e2_batches": 104,
+      "e1_candidates": 150,
+      "e2_audited": 150,
+      "e2_approved": 86,
+      "e2_rejected": 59,
+      "e2_batches": 105,
       "e2_batches_vision": 62,
-      "rej_low_disc": 86,
+      "rej_low_disc": 87,
       "rej_no_sources": 91,
       "rej_low_qual": 5,
       "rej_dup": 57,
@@ -24411,7 +24472,7 @@
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
           "429": 1,
-          "to": 21,
+          "to": 22,
           "json": 1
         },
         "gemini-helium": {
