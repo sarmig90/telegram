@@ -108,6 +108,7 @@ SKIP_FLYER_SLUG_RE = re.compile(
     r"(?:magazine|revista|take[-_]?away|cabazes|receitas|sustentabilidade|regulamento|"
     r"catalogo[-_]?natal|carreiras|emprego|contactos?|sobre[-_]?nos|lojas?/?$|politica|"
     r"privacidade|cookies|termos|ajuda|faq|noticias|blog|imprensa|institucional|"
+    r"bem[-_]?vindo|login|registo|conta|carrinho|checkout|"
     r"[-_](?:mad|aco)[-_]|madeira|acores|azores)",
     re.IGNORECASE,
 )
@@ -146,7 +147,7 @@ VIEWER_EMBED_URL_RE = re.compile(
     re.IGNORECASE,
 )
 SAME_SITE_FLYER_PATH_RE = re.compile(
-    r"(?:/folhetos?/|/catalogos?/|/brochuras?/|/campanhas?/|/promocoes/folhet|/ofertas/folhet|/leaflet)",
+    r"(?:/folhetos?/|/catalogos?/|/brochuras?/|/campanhas?/folhet|/promocoes/folhet|/ofertas/folhet|/leaflet)",
     re.IGNORECASE,
 )
 ABS_IMG_URL_RE = re.compile(
@@ -249,10 +250,10 @@ def send_telegram(
     chat_id: str | int,
     button_url: str = "",
     button_label: str = "Abrir folheto",
-) -> None:
+) -> bool:
     if not TELEGRAM_BOT_TOKEN or not str(chat_id).strip():
         log.warning("TELEGRAM_BOT_TOKEN ou chat_id em falta — mensagem não enviada.")
-        return
+        return False
     api_base = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
     payload: dict = {
         "chat_id": str(chat_id),
@@ -269,9 +270,41 @@ def send_telegram(
     if rows:
         payload["reply_markup"] = {"inline_keyboard": rows}
 
-    resp = http.post(f"{api_base}/sendMessage", json=payload, timeout=20)
-    if resp.status_code != 200:
-        log.warning("Telegram sendMessage erro %d: %s", resp.status_code, resp.text[:200])
+    tg_headers = {"Connection": "close"}
+    last_err: str = ""
+    for attempt in range(3):
+        try:
+            resp = http.post(
+                f"{api_base}/sendMessage",
+                json=payload,
+                headers=tg_headers,
+                timeout=20,
+            )
+            if resp.status_code == 200:
+                return True
+            last_err = f"HTTP {resp.status_code}: {resp.text[:200]}"
+            if (resp.status_code == 429 or resp.status_code >= 500) and attempt < 2:
+                log.warning(
+                    "Telegram sendMessage devolveu %d na tentativa %d/3 — a repetir...",
+                    resp.status_code,
+                    attempt + 1,
+                )
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            log.warning("Telegram sendMessage erro %s", last_err)
+            return False
+        except Exception as exc:
+            last_err = str(exc)
+            if attempt < 2:
+                log.warning(
+                    "Erro de rede em Telegram sendMessage na tentativa %d/3 (%s) — a repetir...",
+                    attempt + 1,
+                    exc,
+                )
+                time.sleep(1.5 * (attempt + 1))
+                continue
+    log.warning("Falha ao enviar mensagem Telegram após 3 tentativas (execução continua): %s", last_err)
+    return False
 
 
 def is_static_asset_url(url: str) -> bool:
