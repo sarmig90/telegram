@@ -1100,3 +1100,27 @@
 07:30:59 | INFO | [Descontos AINANAS] Sem novas publicações.
 07:30:59 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 07:30:59 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2027-01-01 07:35:57 WET (#53107701340) =====
+07:35:57 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+07:35:58 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+07:35:58 | INFO | [Dezcontos.pt] Sem novas publicações.
+07:35:58 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+07:35:58 | INFO | [PortugalGeek] Sem novas publicações.
+07:35:59 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+07:35:59 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/185996 (ASIN=B00VIDZ72Y, modelo=gemini-3.5-flash-lite)...
+07:36:01 | INFO | Pesquisa web [tinysearch] 'Chá Oolong VAHDAM dos Himalaias pack de 30 saquetas piramidais preço Portugal Espanha' -> 1 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [12 hoje, 12 mês]
+07:36:04 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [7/900 hoje, 7 mês]
+07:36:04 | INFO | Pesquisa web [tinysearch] 'Chá Oolong VAHDAM dos Himalaias de saquetas piramidais preço Portugal Espanha' -> 4 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [13 hoje, 13 mês]
+07:36:04 | INFO | Pesquisa web [exa] 'Chá Oolong VAHDAM dos Himalaias pack de 30 saquetas piramidais preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [4/45 hoje, 4 mês]
+07:36:10 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (7.47 EUR vs mediana 15.39 EUR, -51%, gemini-3.5-flash-lite) [1 fonte -> privado/reforço] -> fila 2.ª auditoria.
+07:36:11 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+07:36:11 | INFO | [Chollometro] Sem novas publicações.
+07:36:12 | INFO | Pesquisa reviews [tinysearch] 'VAHDAM Chá Oolong de Alta Montanha review pros cons problemas' -> 10 resultado(s) [14 hoje, 14 mês]
+07:36:12 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+07:36:12 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+07:36:12 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+07:36:12 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+07:36:12 | WARNING | Requesty com limite temporário 429 em google/gemma-4-31b-it — failover imediato. Detalhe API: The provider is rate-limiting requests for this model. All fallbacks were exhausted, retry shortly or add more providers/models to your routing policy
+07:36:12 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+07:36:15 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (1/95 hoje)): VAHDAM Chá Oolong de Alta Montanha, Pack de 30 saquetas piramidais (60g) (-57% / 9.73 EUR)
