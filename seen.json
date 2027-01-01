@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "descontosAinanas/185367",
     "bilbiamtengarsada/292135",
     "bilbiamtengarsada/292136",
     "bilbiamtengarsada/292137",
@@ -2007,7 +2006,8 @@
     "descontosAinanas/186180",
     "querespoupar/365",
     "bilbiamtengarsada/293136",
-    "descontosAinanas/186181"
+    "descontosAinanas/186181",
+    "bilbiamtengarsada/293137"
   ],
   "alerted_items": {
     "asin:B0GZQWJNZ1": {
@@ -2496,10 +2496,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0GZQWJNZ1": {
-      "ts": 1798756802,
-      "price": 10.06
-    },
     "asin:B0GHP6PMXN": {
       "ts": 1798758665,
       "price": 54.99
@@ -3898,26 +3894,13 @@
     "asin:B0FPXH19C6": {
       "ts": 1798842939,
       "price": 36.0
+    },
+    "asin:B09NBGD53J": {
+      "ts": 1798843283,
+      "price": 11.28
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "boxer",
-        "longo",
-        "abanderado",
-        "cintura",
-        "extra",
-        "suave",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 10.06,
-      "ts": 1798756802.1218076,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185983"
-    },
     {
       "tokens": [
         "camisa",
@@ -10807,6 +10790,20 @@
       "ts": 1798842939.0200949,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/293136"
+    },
+    {
+      "tokens": [
+        "adiciona",
+        "levas",
+        "pares",
+        "gratis"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 11.28,
+      "ts": 1798843283.899819,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293137"
     }
   ],
   "pending_verify": {},
@@ -13423,7 +13420,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 577
+      "2027-01-01": 578
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13471,7 +13468,7 @@
       "2026-12-29": 80,
       "2026-12-30": 73,
       "2026-12-31": 47,
-      "2027-01-01": 55
+      "2027-01-01": 57
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -13493,7 +13490,7 @@
       "2026-12-29": 471,
       "2026-12-30": 346,
       "2026-12-31": 239,
-      "2027-01-01": 307
+      "2027-01-01": 309
     },
     "vinted": {
       "2026-12-13": 6,
@@ -24606,24 +24603,18 @@
         "p": 51.45,
         "ch": "QueresPoupar"
       }
+    ],
+    "asin:B09NBGD53J": [
+      {
+        "ts": 1798843283,
+        "p": 11.28,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798840339,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186162",
-      "produto": "TUBBZ Mini Destiny (1 unidade)",
-      "promo": 6.05,
-      "market": 8.99,
-      "disc": 33,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o preço promocional ser de 6,05€ face a um valor habitual de referência de 8,99€, a falta de retalhistas independentes suficientes na evidência imped…",
-      "url": "https://www.amazon.es/dp/B0DJR1VW6V"
-    },
     {
       "ts": 1798840423,
       "channel": "Dezcontos.pt",
@@ -24805,6 +24796,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um preço de 51,45 €, mas não existem fontes independentes suficientes na evidência para validar o desconto real anunciado de 61% face ao mer…",
       "url": "https://www.amazon.es/dp/B0FVXD4HNC"
+    },
+    {
+      "ts": 1798843283,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293137",
+      "produto": "TENQUAN | Pack de 4 pares de meias antiderrapantes para pilates (2 packs de 2)",
+      "promo": 11.28,
+      "market": 32.5,
+      "disc": 65,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O produto apresenta um desconto real de 65% face ao preço habitual de referência indicado, situando-se significativamente abaixo do mercado. [Bloqueado Python:…",
+      "url": "https://www.amazon.es/dp/B09NBGD53J"
     }
   ],
   "stage1_usage": {
@@ -25146,7 +25150,8 @@
       1798842338.0800087,
       1798842364.3628206,
       1798842674.1306398,
-      1798842939.0200589
+      1798842939.0200589,
+      1798843283.8997796
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25262,8 +25267,8 @@
         "super_published": 37
       },
       "2027-01-01": {
-        "seen": 209,
-        "evaluated": 187,
+        "seen": 210,
+        "evaluated": 188,
         "published": 67,
         "super_published": 28
       }
@@ -26103,7 +26108,7 @@
       "e2_batches": 135,
       "e2_batches_vision": 75,
       "rej_low_disc": 109,
-      "rej_no_sources": 111,
+      "rej_no_sources": 112,
       "rej_low_qual": 7,
       "rej_dup": 92,
       "rej_local": 28,
