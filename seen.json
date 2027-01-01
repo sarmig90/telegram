@@ -6,8 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/91212",
-    "bilbiamtengarsada/291887",
     "bilbiamtengarsada/291888",
     "descontosAinanas/185213",
     "descontosAinanas/185214",
@@ -2005,7 +2003,9 @@
     "descontosAinanas/186012",
     "descontosAinanas/186013",
     "portugalgeek/306758",
-    "chollometro/91358"
+    "chollometro/91358",
+    "descontosAinanas/186014",
+    "descontosAinanas/186015"
   ],
   "alerted_items": {
     "asin:B082JBZ7TC": {
@@ -2315,6 +2315,10 @@
     "asin:B07P768QLW": {
       "ts": 1798797415,
       "price": 22.39
+    },
+    "asin:B0C4PM82G5": {
+      "ts": 1798798301,
+      "price": 14.84
     }
   },
   "evaluated_items": {
@@ -3181,6 +3185,14 @@
     "url:prozis.com/1QRk7": {
       "ts": 1798797946,
       "price": 35.0
+    },
+    "asin:B0C4PM82G5": {
+      "ts": 1798798250,
+      "price": 14.84
+    },
+    "asin:B0H5X3KZ5Q": {
+      "ts": 1798798263,
+      "price": 31.5
     }
   },
   "evaluated_fingerprints": [
@@ -7337,6 +7349,44 @@
       "ts": 1798797946.3124523,
       "channel": "PortugalGeek",
       "post_id": "portugalgeek/306758"
+    },
+    {
+      "tokens": [
+        "camisola",
+        "futebol",
+        "puma",
+        "teamgoal",
+        "matchday",
+        "unissexo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.84,
+      "ts": 1798798250.6370523,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186014"
+    },
+    {
+      "tokens": [
+        "set",
+        "construcao",
+        "gotico",
+        "bazader",
+        "cruz",
+        "rosas",
+        "901",
+        "pecas",
+        "borboletas",
+        "botoes"
+      ],
+      "codes": [
+        "901"
+      ],
+      "strong_codes": [],
+      "price": 31.5,
+      "ts": 1798798263.3185167,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186015"
     }
   ],
   "pending_verify": {},
@@ -7376,7 +7426,8 @@
     "openrouter:openrouter/free": [],
     "gemini-helium": [
       1798794951.1501372,
-      1798795871.220875
+      1798795871.220875,
+      1798798267.0592537
     ],
     "sambanova:gemma-4-31B-it": [],
     "sambanova:gpt-oss-120b": [],
@@ -8949,6 +9000,23 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186010",
       "produto": "Carrera RC Carro Telecomandado Mario Kart Mach 8 Luigi (Escala 1:18)"
+    },
+    {
+      "tokens": [
+        "puma",
+        "camisola",
+        "futebol",
+        "teamgoal",
+        "matchday",
+        "unissexo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.84,
+      "ts": 1798798301.4594028,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186014",
+      "produto": "Puma Camisola de futebol teamGOAL Matchday unissexo"
     }
   ],
   "tg_update_offset": 162590796,
@@ -8977,7 +9045,7 @@
       "2026-12-29": 45,
       "2026-12-30": 45,
       "2026-12-31": 45,
-      "2027-01-01": 8
+      "2027-01-01": 9
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -9002,7 +9070,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 44
+      "2027-01-01": 48
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -20128,24 +20196,25 @@
         "p": 14.33,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0C4PM82G5": [
+      {
+        "ts": 1798798250,
+        "p": 14.84,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B0H5X3KZ5Q": [
+      {
+        "ts": 1798798263,
+        "p": 31.5,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798767654,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185987",
-      "produto": "Aliver Pure Magnesium Oil Spray 60ml",
-      "promo": 10.61,
-      "market": 12.29,
-      "disc": 14,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto apresenta apenas uma fonte de preço independente validada na evidência (12,29€), resultando num desconto real inferior a 35% face ao mercado.",
-      "url": "https://www.amazon.es/dp/B0CYPKRH4D"
-    },
     {
       "ts": 1798768254,
       "channel": "Descontos AINANAS",
@@ -20327,6 +20396,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Trata-se de uma campanha genérica de cupão de desconto e ofertas por patamares de valor na loja Prozis, impossibilitando a validação estrita de um produto únic…",
       "url": "https://prozis.com/1QRk7"
+    },
+    {
+      "ts": 1798798301,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186015",
+      "produto": "BAZADER Set de construção gótico cruz e rosas 901 peças",
+      "promo": 31.5,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Não há fontes independentes fiáveis para a variante exata de 901 peças desta marca genérica, pelo que não é possível validar o desconto real.",
+      "url": "https://www.amazon.es/dp/B0H5X3KZ5Q"
     }
   ],
   "stage1_usage": {
@@ -20346,7 +20428,9 @@
       1798797359.3864408,
       1798797677.7467206,
       1798797690.2650044,
-      1798797946.3124106
+      1798797946.3124106,
+      1798798250.6370106,
+      1798798263.3184729
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -20563,9 +20647,9 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 27,
-        "evaluated": 24,
-        "published": 8,
+        "seen": 29,
+        "evaluated": 26,
+        "published": 9,
         "super_published": 4
       }
     },
@@ -21282,14 +21366,14 @@
       }
     },
     "2027-01-01": {
-      "e1_candidates": 15,
-      "e2_audited": 15,
-      "e2_approved": 8,
-      "e2_rejected": 5,
-      "e2_batches": 14,
-      "e2_batches_vision": 13,
+      "e1_candidates": 17,
+      "e2_audited": 17,
+      "e2_approved": 9,
+      "e2_rejected": 6,
+      "e2_batches": 15,
+      "e2_batches_vision": 14,
       "rej_low_disc": 6,
-      "rej_no_sources": 10,
+      "rej_no_sources": 11,
       "rej_dup": 4,
       "rej_local": 6,
       "amz_eu_checked": 1,
