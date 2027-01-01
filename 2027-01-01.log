@@ -4679,3 +4679,33 @@
 19:35:46 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
 19:35:46 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 19:35:47 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Prozis, Leggings Peach Perfect FX, 1 unidade — Preço habitual encontrado em retalhistas independentes é ~20,99 €, promo 18 € representa 70 % de desconto, valor de compra alto. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
+
+===== RUN 2027-01-01 19:36:01 WET (#53188780999) =====
+19:36:01 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+19:36:02 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:36:02 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293079 (ASIN=B0C7RD53ZY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:36:09 | INFO | Pesquisa web [tinysearch] 'Philips Meson Plafon LED de teto integrado 5 W 900 preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [445 hoje, 445 mês]
+19:36:11 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Philips Meson | Plafon LED de teto integrado, 5 W, 900 lm, 4000 K (1 unidade) — O preço promocional de 11,78€ fica abaixo da média de 90 dias de 17,41€, representando um desconto real de 32% face ao valor habitual de mercado. [Bloqueado Python: mediana real 7.46 EUR -> +58%]
+19:36:11 | INFO | [Dezcontos.pt] Ignorado (cooldown alerta asin:B0FJYKXBMS): bilbiamtengarsada/293080
+19:36:11 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293081 (ASIN=B0FCYJPWR9, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:36:14 | INFO | Pesquisa web [tinysearch] 'NANO-MALS Blubby Mascote eletrónica sensorial em forma de narval preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [446 hoje, 446 mês]
+19:36:20 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (9.43 EUR vs mediana 13.47 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:36:21 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:36:21 | INFO | [PortugalGeek] Sem novas publicações.
+19:36:22 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:36:22 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186137 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+19:36:23 | INFO | Pesquisa web [tinysearch] 'Proteína Whey Prozis Real Whey embalagem de 907g para complementares preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 3/2 lojas indep. relevantes) [447 hoje, 447 mês]
+19:36:31 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | alta): Prozis 100% Real Whey Protein 907g — O preço promocional de 29,99€ fica abaixo do preço habitual de mercado de 34,99€ verificado em múltiplas fontes para a embalagem de 907g. [Bloqueado Python: mediana real 34.99 EUR -> -14%]
+19:36:31 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:36:31 | INFO | [Chollometro] Sem novas publicações.
+19:36:31 | INFO | [QueresPoupar] Encontradas 20 publicações na pré-visualização.
+19:36:31 | INFO | [QueresPoupar] Sem novas publicações.
+19:36:32 | INFO | Pesquisa reviews [tinysearch] 'Hasbro Nano-mals Blubby (Mascote eletrónica sensorial em forma review pros cons problemas' -> 10 resultado(s) [448 hoje, 448 mês]
+19:36:32 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:36:32 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:36:32 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:36:32 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:36:32 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+19:37:48 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+19:37:48 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+19:37:52 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (35/95 hoje)): Hasbro Nano‑mals Blubby, 1 unidade (-30% / 4.04 EUR)
