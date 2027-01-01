@@ -1789,3 +1789,25 @@
 10:36:23 | INFO | [Descontos AINANAS] Sem novas publicações.
 10:36:23 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 10:36:23 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2027-01-01 10:40:40 WET (#53126956073) =====
+10:40:40 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+10:40:40 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:40:40 | INFO | [Dezcontos.pt] Sem novas publicações.
+10:40:41 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:40:41 | INFO | [PortugalGeek] Sem novas publicações.
+10:40:41 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:40:41 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0DSL9L1ZS): descontosAinanas/186020
+10:40:41 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186021 (ASIN=B0F8J55C1N, modelo=gemini-3.5-flash-lite)...
+10:40:44 | INFO | Pesquisa web [tinysearch] 'Chinelos Crocs Mellow Recovery unissexo preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 3/2 lojas indep. relevantes) [75 hoje, 75 mês]
+10:40:46 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (20.32 EUR vs mediana 50.1 EUR, -59%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:40:47 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186022 (ASIN=B00X9WJBEC, modelo=gemini-3.5-flash-lite)...
+10:40:49 | INFO | Pesquisa web [tinysearch] 'Sérum capilar L Oréal Paris Elvive Óleo Extraordinário de Jojoba preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [76 hoje, 76 mês]
+10:40:56 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (6.09 EUR vs mediana 8.94 EUR, -32%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:40:56 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:40:56 | INFO | [Chollometro] Sem novas publicações.
+10:40:58 | INFO | Pesquisa reviews [tinysearch] 'Crocs Mellow Recovery Slide (Unissexo review pros cons problemas' -> 10 resultado(s) [77 hoje, 77 mês]
+10:40:59 | INFO | Pesquisa reviews [tinysearch] 'L’Oréal Paris Elvive Óleo Extraordinário de Jojoba review pros cons problemas' -> 10 resultado(s) [78 hoje, 78 mês]
+10:40:59 | INFO | A executar 2.ª auditoria em lote (2 item(ns), 2 imagem(ns)) com gemini-helium (thinking=LOW)...
+10:41:26 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por gemini-helium (6/16 hoje)): Crocs Mellow Recovery Slide (Unissexo) (-57% / 27.18 EUR)
+10:41:26 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): L’Oréal Paris Elvive Óleo Extraordinário de Jojoba 100ml — O desconto real é de 32% face à mediana independente de 8,94 EUR, ficando abaixo dos 35% exigidos sem comprovativo de mínimo histórico.
