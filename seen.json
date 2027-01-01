@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292144",
     "bilbiamtengarsada/292145",
     "bilbiamtengarsada/292146",
     "bilbiamtengarsada/292147",
@@ -2007,7 +2006,8 @@
     "descontosAinanas/186182",
     "bilbiamtengarsada/293141",
     "bilbiamtengarsada/293142",
-    "querespoupar/367"
+    "querespoupar/367",
+    "querespoupar/368"
   ],
   "alerted_items": {
     "asin:B0CPW8DCBQ": {
@@ -2504,10 +2504,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0GHP6PMXN": {
-      "ts": 1798758665,
-      "price": 54.99
-    },
     "asin:B01GTZD3FI": {
       "ts": 1798759250,
       "price": 17.47
@@ -3929,24 +3925,13 @@
     "asin:B0FVXXR2P8": {
       "ts": 1798844529,
       "price": 39.82
+    },
+    "asin:B0CZPM5HSZ": {
+      "ts": 1798845410,
+      "price": 110.8
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "camisa",
-        "desigual",
-        "mulher",
-        "colecao",
-        "outono-inverno"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 54.99,
-      "ts": 1798758665.8349912,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185985"
-    },
     {
       "tokens": [
         "pack",
@@ -10953,6 +10938,20 @@
       "ts": 1798844529.759123,
       "channel": "QueresPoupar",
       "post_id": "querespoupar/367"
+    },
+    {
+      "tokens": [
+        "beats",
+        "auscultadores",
+        "supra-auriculares",
+        "fios"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 110.8,
+      "ts": 1798845410.140175,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/368"
     }
   ],
   "pending_verify": {},
@@ -11129,7 +11128,8 @@
       1798842366.4569886,
       1798842941.827311,
       1798843604.5637107,
-      1798844531.3543975
+      1798844531.3543975,
+      1798845411.8398614
     ]
   },
   "exhausted_models": {
@@ -13609,7 +13609,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 589
+      "2027-01-01": 591
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13657,7 +13657,7 @@
       "2026-12-29": 80,
       "2026-12-30": 73,
       "2026-12-31": 47,
-      "2027-01-01": 58
+      "2027-01-01": 60
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -13679,7 +13679,7 @@
       "2026-12-29": 471,
       "2026-12-30": 346,
       "2026-12-31": 239,
-      "2027-01-01": 314
+      "2027-01-01": 316
     },
     "vinted": {
       "2026-12-13": 6,
@@ -24797,24 +24797,18 @@
         "p": 39.82,
         "ch": "QueresPoupar"
       }
+    ],
+    "asin:B0CZPM5HSZ": [
+      {
+        "ts": 1798845410,
+        "p": 110.8,
+        "ch": "QueresPoupar"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798840930,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186167",
-      "produto": "Calções/Calças Desigual para criança Otoño Invierno",
-      "promo": 37.28,
-      "market": 60.94,
-      "disc": 39,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar do desconto anunciado de 39%, não existem pelo menos duas fontes de retalhistas independentes na evidência web nem histórico verificado na Amazon para v…",
-      "url": "https://www.amazon.es/dp/B0GGT8M3TM"
-    },
     {
       "ts": 1798840942,
       "channel": "Descontos AINANAS",
@@ -24996,6 +24990,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Apenas existe uma fonte externa independente válida na evidência para o pack de 12 unidades (Worten a 35,99€), o que impede a validação rigorosa com o mínimo d…",
       "url": "https://www.amazon.es/dp/B09KY15HLG"
+    },
+    {
+      "ts": 1798845460,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/368",
+      "produto": "Beats Solo 4, Auscultadores supra-auriculares sem fios, 1 unidade",
+      "promo": 110.8,
+      "market": 165.29,
+      "disc": 33,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O desconto real é de 33% face à mediana de mercado, mas a oferta não é imperdível pois existe retalhista independente (wuau.pt) com preço inferior (100.64€).",
+      "url": "https://www.amazon.es/dp/B0CZPM5HSZ"
     }
   ],
   "stage1_usage": {
@@ -25344,7 +25351,8 @@
       1798843854.5839381,
       1798844488.0632198,
       1798844511.665228,
-      1798844529.7590811
+      1798844529.7590811,
+      1798845410.1401324
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25740,8 +25748,8 @@
     },
     "querespoupar": {
       "2027-01-01": {
-        "seen": 15,
-        "evaluated": 12,
+        "seen": 16,
+        "evaluated": 13,
         "published": 9,
         "super_published": 7
       }
@@ -26294,13 +26302,13 @@
       }
     },
     "2027-01-01": {
-      "e1_candidates": 197,
-      "e2_audited": 197,
+      "e1_candidates": 198,
+      "e2_audited": 198,
       "e2_approved": 117,
-      "e2_rejected": 74,
-      "e2_batches": 138,
-      "e2_batches_vision": 77,
-      "rej_low_disc": 111,
+      "e2_rejected": 75,
+      "e2_batches": 139,
+      "e2_batches_vision": 78,
+      "rej_low_disc": 112,
       "rej_no_sources": 113,
       "rej_low_qual": 7,
       "rej_dup": 95,
