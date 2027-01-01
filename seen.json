@@ -2008,10 +2008,6 @@
     "chollometro/91355"
   ],
   "alerted_items": {
-    "asin:B08998KT95": {
-      "ts": 1798706837,
-      "price": 11.56
-    },
     "asin:B0FWLGL1TQ": {
       "ts": 1798707371,
       "price": 18.71
@@ -2381,22 +2377,6 @@
     "asin:B08L5PSNVN": {
       "ts": 1798717874,
       "price": 4.22
-    },
-    "asin:B08998KT95": {
-      "ts": 1798706768,
-      "price": 11.56
-    },
-    "asin:B09MS4DD2J": {
-      "ts": 1798706780,
-      "price": 3.37
-    },
-    "asin:B0CCP713Y7": {
-      "ts": 1798706866,
-      "price": 355.78
-    },
-    "asin:B0FN4DR4VK": {
-      "ts": 1798706884,
-      "price": 37.36
     },
     "asin:B0FX5JP7BB": {
       "ts": 1798707074,
@@ -3358,80 +3338,6 @@
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "alpro",
-        "barista",
-        "bebida",
-        "aveia",
-        "cafe",
-        "pack"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 11.56,
-      "ts": 1798706768.970833,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292797"
-    },
-    {
-      "tokens": [
-        "nici",
-        "glubschis",
-        "glowy",
-        "nalla",
-        "porta-chaves",
-        "peluche",
-        "forma",
-        "ovelha",
-        "cm"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 3.37,
-      "ts": 1798706780.3029046,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292798"
-    },
-    {
-      "tokens": [
-        "krups",
-        "sensation",
-        "c50",
-        "maquina",
-        "cafe",
-        "superautomatica",
-        "bebidas",
-        "bocal",
-        "vapor"
-      ],
-      "codes": [
-        "c50"
-      ],
-      "strong_codes": [],
-      "price": 355.78,
-      "ts": 1798706866.4833806,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292801"
-    },
-    {
-      "tokens": [
-        "reemix",
-        "maquina",
-        "cafe",
-        "expresso",
-        "manual",
-        "bar",
-        "vaporizador",
-        "leite"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 37.36,
-      "ts": 1798706884.6195421,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292802"
-    },
     {
       "tokens": [
         "hfhome",
@@ -8116,23 +8022,6 @@
   "alerted_fingerprints": [
     {
       "tokens": [
-        "alpro",
-        "barista",
-        "bebida",
-        "aveia",
-        "cafe",
-        "pack"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 11.56,
-      "ts": 1798706837.0989656,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292797",
-      "produto": "Alpro Barista Bebida de aveia para café, pack de 8 x 1 L"
-    },
-    {
-      "tokens": [
         "pepe",
         "jeans",
         "michael",
@@ -10099,20 +9988,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DJPC2CHJ": [
-      {
-        "ts": 1798403442,
-        "p": 10.16,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0D6XGQPQS": [
-      {
-        "ts": 1798403464,
-        "p": 136.0,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0GB3JB4R9": [
       {
         "ts": 1798403479,
@@ -22288,6 +22163,7 @@
       "e1_candidates": 8,
       "e2_audited": 8,
       "e2_approved": 6,
+      "e2_rejected": 1,
       "e2_batches": 8,
       "e2_batches_vision": 7,
       "rej_low_disc": 3,
@@ -22309,8 +22185,7 @@
         "gemini-3.8-flash": {
           "5xx": 2
         }
-      },
-      "e2_rejected": 1
+      }
     }
   }
 }
