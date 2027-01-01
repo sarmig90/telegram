@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292021",
     "bilbiamtengarsada/292022",
     "descontosAinanas/185287",
     "bilbiamtengarsada/292023",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/186092",
     "descontosAinanas/186093",
     "chollometro/91369",
-    "descontosAinanas/186094"
+    "descontosAinanas/186094",
+    "descontosAinanas/186095"
   ],
   "alerted_items": {
     "asin:B0GNYRHRJ7": {
@@ -2422,10 +2422,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B00D6Z6SDY": {
-      "ts": 1798731664,
-      "price": 18.8
-    },
     "asin:B0DV9T8Y2D": {
       "ts": 1798731957,
       "price": 494.02
@@ -3585,29 +3581,13 @@
     "asin:B0F62YB2VY": {
       "ts": 1798817167,
       "price": 22.31
+    },
+    "asin:B01NCZJSP4": {
+      "ts": 1798818353,
+      "price": 14.22
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "bola",
-        "futebol",
-        "nerf",
-        "hasbro",
-        "uiva",
-        "enquanto",
-        "voa",
-        "desafiares",
-        "tua",
-        "pontaria"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 18.8,
-      "ts": 1798731664.4616642,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185909"
-    },
     {
       "tokens": [
         "maquina",
@@ -9321,6 +9301,31 @@
       "ts": 1798817167.338198,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186093"
+    },
+    {
+      "tokens": [
+        "puzzle",
+        "educa",
+        "amesterdao",
+        "2000",
+        "pecas",
+        "mede",
+        "96",
+        "68",
+        "cm",
+        "depois",
+        "montado"
+      ],
+      "codes": [
+        "2000"
+      ],
+      "strong_codes": [
+        "2000"
+      ],
+      "price": 14.22,
+      "ts": 1798818353.2399077,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186095"
     }
   ],
   "pending_verify": {},
@@ -11565,7 +11570,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 347
+      "2027-01-01": 348
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -22653,24 +22658,18 @@
         "p": 22.31,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B01NCZJSP4": [
+      {
+        "ts": 1798818353,
+        "p": 14.22,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798812911,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293051",
-      "produto": "Trulloyoo Bálsamo Labial Pack de 12 unidades, 5 g cada",
-      "promo": 6.74,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "A pesquisa só revelou preços de unidades individuais (≈0,99‑2,09 €) ou de packs diferentes; sem fonte válida para o pack de 12, não se pode validar o desconto.",
-      "url": "https://www.amazon.es/dp/B0GHMWPFVF"
-    },
     {
       "ts": 1798812920,
       "channel": "Descontos AINANAS",
@@ -22852,6 +22851,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um desconto de 29%, mas não existem pelo menos duas fontes externas independentes na evidência para validar o preço de mercado exato.",
       "url": "https://www.amazon.es/dp/B0CGLRR95S"
+    },
+    {
+      "ts": 1798818353,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186095",
+      "produto": "Educa Puzzle Amesterdão 2000 peças",
+      "promo": 14.22,
+      "market": 20.57,
+      "disc": 31,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O puzzle Educa Amesterdão de 2000 peças está a 14,22€ na Amazon, abaixo dos preços praticados em retalhistas nacionais como Puzzles.pt (20,00€) e Juguetilandia…",
+      "url": "https://www.amazon.es/dp/B01NCZJSP4"
     }
   ],
   "stage1_usage": {
@@ -23052,7 +23064,8 @@
       1798816565.1190012,
       1798817140.8938744,
       1798817155.537779,
-      1798817167.3381617
+      1798817167.3381617,
+      1798818353.2398646
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -23271,8 +23284,8 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 108,
-        "evaluated": 82,
+        "seen": 109,
+        "evaluated": 83,
         "published": 25,
         "super_published": 10
       }
@@ -23998,7 +24011,7 @@
       "e2_rejected": 45,
       "e2_batches": 82,
       "e2_batches_vision": 51,
-      "rej_low_disc": 61,
+      "rej_low_disc": 62,
       "rej_no_sources": 67,
       "rej_low_qual": 4,
       "rej_dup": 40,
