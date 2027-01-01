@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "descontosAinanas/185358",
     "descontosAinanas/185359",
     "descontosAinanas/185360",
     "descontosAinanas/185361",
@@ -2007,7 +2006,8 @@
     "descontosAinanas/186167",
     "descontosAinanas/186168",
     "descontosAinanas/186169",
-    "querespoupar/363"
+    "querespoupar/363",
+    "descontosAinanas/186170"
   ],
   "alerted_items": {
     "asin:B0C74HJXRR": {
@@ -3898,6 +3898,10 @@
     "asin:B0FDGJTDQJ": {
       "ts": 1798840943,
       "price": 35.02
+    },
+    "asin:B0G6DB88H8": {
+      "ts": 1798841450,
+      "price": 16.55
     }
   },
   "evaluated_fingerprints": [
@@ -10791,6 +10795,22 @@
       "ts": 1798840942.0272114,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186168"
+    },
+    {
+      "tokens": [
+        "pijama",
+        "verao",
+        "bresdk",
+        "homem",
+        "t-shirt",
+        "calcoes"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.55,
+      "ts": 1798841450.776418,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186170"
     }
   ],
   "pending_verify": {},
@@ -13436,7 +13456,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 565
+      "2027-01-01": 566
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -24614,24 +24634,18 @@
         "p": 28.51,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0G6DB88H8": [
+      {
+        "ts": 1798841450,
+        "p": 16.55,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798839453,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293127",
-      "produto": "GIMA 24561 | Leitor digital de testes de drogas em urina com ecrã tátil (1 un.)",
-      "promo": 473.13,
-      "market": 389.75,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O leitor GIMA 24561 está a 473,13 €, apresentando um desconto real superior a 25% face à média recente de 638,88 €. [Bloqueado Python: mediana real 389.75 EUR…",
-      "url": "https://www.amazon.es/dp/B0CDBWV6W1"
-    },
     {
       "ts": 1798839648,
       "channel": "Dezcontos.pt",
@@ -24813,6 +24827,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço médio de mercado 391,36 €, promoção 405,59 € → sem poupança (promoção mais cara que a média). [Bloqueado Python: relação qualidade/preço baixa — Roborock…",
       "url": "https://www.amazon.es/dp/B0DPHX5BX1"
+    },
+    {
+      "ts": 1798841450,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186170",
+      "produto": "Bresdk Pijama curto de verão para homem (T-shirt e calções)",
+      "promo": 16.55,
+      "market": 24.39,
+      "disc": 32,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um preço de 16,55€, mas existe apenas uma fonte externa independente válida registada na evidência (PromoFixe a 13,75€), impedindo a validaç…",
+      "url": "https://www.amazon.es/dp/B0G6DB88H8"
     }
   ],
   "stage1_usage": {
@@ -25146,7 +25173,8 @@
       1798840875.3597312,
       1798840887.511902,
       1798840930.2947452,
-      1798840942.027165
+      1798840942.027165,
+      1798841450.7763731
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25365,8 +25393,8 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 182,
-        "evaluated": 119,
+        "seen": 183,
+        "evaluated": 120,
         "published": 35,
         "super_published": 14
       }
@@ -26103,7 +26131,7 @@
       "e2_batches": 132,
       "e2_batches_vision": 72,
       "rej_low_disc": 108,
-      "rej_no_sources": 105,
+      "rej_no_sources": 106,
       "rej_low_qual": 7,
       "rej_dup": 86,
       "rej_local": 26,
