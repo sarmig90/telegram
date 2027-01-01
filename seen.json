@@ -8,11 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "chollometro/91242",
-    "bilbiamtengarsada/292130",
-    "descontosAinanas/185362",
-    "descontosAinanas/185363",
-    "descontosAinanas/185364",
     "descontosAinanas/185365",
     "chollometro/91243",
     "descontosAinanas/185366",
@@ -2007,7 +2002,12 @@
     "descontosAinanas/186170",
     "descontosAinanas/186171",
     "descontosAinanas/186172",
-    "querespoupar/364"
+    "querespoupar/364",
+    "descontosAinanas/186173",
+    "descontosAinanas/186174",
+    "descontosAinanas/186175",
+    "descontosAinanas/186176",
+    "chollometro/91384"
   ],
   "alerted_items": {
     "asin:B0D3T4DMM4": {
@@ -3886,6 +3886,14 @@
     "asin:B08Z45JHSS": {
       "ts": 1798841748,
       "price": 17.27
+    },
+    "asin:B09MQXVC5Z": {
+      "ts": 1798842051,
+      "price": 8.08
+    },
+    "asin:B077SSZY6F": {
+      "ts": 1798842063,
+      "price": 18.81
     }
   },
   "evaluated_fingerprints": [
@@ -10729,6 +10737,42 @@
       "ts": 1798841748.7698836,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186171"
+    },
+    {
+      "tokens": [
+        "garrafa",
+        "agua",
+        "sigg",
+        "traveller",
+        "myplanet",
+        "600ml",
+        "prova",
+        "fugas",
+        "adequada"
+      ],
+      "codes": [
+        "600ml"
+      ],
+      "strong_codes": [],
+      "price": 8.08,
+      "ts": 1798842051.223577,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186174"
+    },
+    {
+      "tokens": [
+        "camisola",
+        "manga",
+        "comprida",
+        "puma",
+        "crianca"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 18.81,
+      "ts": 1798842063.6723962,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186175"
     }
   ],
   "pending_verify": {},
@@ -10899,7 +10943,8 @@
       1798838481.8166492,
       1798839079.6479077,
       1798839359.3461735,
-      1798839999.9369674
+      1798839999.9369674,
+      1798842066.2163868
     ]
   },
   "exhausted_models": {
@@ -13358,7 +13403,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 567
+      "2027-01-01": 570
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -24536,37 +24581,25 @@
         "p": 17.27,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09MQXVC5Z": [
+      {
+        "ts": 1798842051,
+        "p": 8.08,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B077SSZY6F": [
+      {
+        "ts": 1798842063,
+        "p": 18.81,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798839982,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186159",
-      "produto": "Baseus Bateria externa EnerFill FC41 / Blade 20 000mAh 100W",
-      "promo": 43.7,
-      "market": 46.82,
-      "disc": 7,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 43,70€ fica muito próximo do valor praticado por outros retalhistas (cerca de 46,74€), resultando num desconto real inferior a 35%. [Blo…",
-      "url": "https://www.amazon.es/dp/B0GGYG4RZ7"
-    },
-    {
-      "ts": 1798839998,
-      "channel": "QueresPoupar",
-      "post_id": "querespoupar/362",
-      "produto": "Nature Diet Proteína de cânhamo orgânica em pó 250 g",
-      "promo": 7.07,
-      "market": 10.05,
-      "disc": 30,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um desconto de 30% face ao preço anterior na Amazon, mas não existem retalhistas independentes suficientes na evidência para validar o preço…",
-      "url": "https://www.amazon.es/dp/B0GYSCC56H"
-    },
     {
       "ts": 1798840049,
       "channel": "Descontos AINANAS",
@@ -24735,6 +24768,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O hoodie Joma encontra-se a 17,27€ na Amazon.es, apresentando um desconto real de cerca de 48% face ao preço de mercado de 32,95€ na Roscas.pt. [Bloqueado Pyth…",
       "url": "https://www.amazon.es/dp/B08Z45JHSS"
+    },
+    {
+      "ts": 1798842063,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186175",
+      "produto": "Camisola de manga comprida Puma para criança",
+      "promo": 18.81,
+      "market": 35.53,
+      "disc": 47,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "Apesar de o desconto anunciado ser de 47% face ao preço de referência, a oferta não possui o mínimo de 2 retalhistas independentes válidos na evidência de pesq…",
+      "url": "https://www.amazon.es/dp/B077SSZY6F"
+    },
+    {
+      "ts": 1798842116,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186174",
+      "produto": "SIGG Garrafa de água Traveller MyPlanet 600ml",
+      "promo": 8.08,
+      "market": 12.31,
+      "disc": 34,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "Desconto real de 55% face à mediana de mercado (17.97€). Marca de alta qualidade com preço significativamente abaixo do mercado. [Bloqueado Python (2.ª auditor…",
+      "url": "https://www.amazon.es/dp/B09MQXVC5Z"
     }
   ],
   "stage1_usage": {
@@ -25070,7 +25129,9 @@
       1798840930.2947452,
       1798840942.027165,
       1798841450.7763731,
-      1798841748.7698402
+      1798841748.7698402,
+      1798842051.2235367,
+      1798842063.6723518
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25289,8 +25350,8 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 185,
-        "evaluated": 121,
+        "seen": 189,
+        "evaluated": 123,
         "published": 35,
         "super_published": 14
       }
@@ -25388,7 +25449,7 @@
         "super_published": 1
       },
       "2027-01-01": {
-        "seen": 32,
+        "seen": 33,
         "evaluated": 6,
         "published": 2,
         "super_published": 1
@@ -26020,17 +26081,17 @@
       }
     },
     "2027-01-01": {
-      "e1_candidates": 191,
-      "e2_audited": 191,
+      "e1_candidates": 192,
+      "e2_audited": 192,
       "e2_approved": 113,
-      "e2_rejected": 72,
-      "e2_batches": 132,
-      "e2_batches_vision": 72,
-      "rej_low_disc": 108,
-      "rej_no_sources": 107,
+      "e2_rejected": 73,
+      "e2_batches": 133,
+      "e2_batches_vision": 73,
+      "rej_low_disc": 109,
+      "rej_no_sources": 108,
       "rej_low_qual": 7,
-      "rej_dup": 88,
-      "rej_local": 26,
+      "rej_dup": 89,
+      "rej_local": 28,
       "amz_eu_checked": 48,
       "amz_eu_cheaper": 1,
       "ss_private_sent": 6,
