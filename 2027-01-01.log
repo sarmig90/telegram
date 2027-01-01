@@ -2349,3 +2349,27 @@
 11:35:34 | INFO | [Descontos AINANAS] Sem novas publicações.
 11:35:34 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 11:35:34 | INFO | [Chollometro] Sem novas publicações.
+
+===== RUN 2027-01-01 11:40:39 WET (#53133340601) =====
+11:40:39 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+11:40:40 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:40:40 | INFO | [Dezcontos.pt] Sem novas publicações.
+11:40:40 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:40:40 | INFO | [PortugalGeek] Sem novas publicações.
+11:40:41 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:40:41 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0C5QXJQ5G): descontosAinanas/186043
+11:40:41 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186044 (ASIN=B0C6TP1GLP, modelo=gemini-3.5-flash-lite)...
+11:40:46 | INFO | Pesquisa web [tinysearch] 'Garrafa térmica Quokka Solid de 630ml com isolamento a vácuo preço Portugal Espanha' -> 5 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [180 hoje, 180 mês]
+11:40:50 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (11.68 EUR vs mediana 16.8 EUR, -30%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:40:50 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186045 (ASIN=B0B9SZCNZS, modelo=gemini-3.5-flash-lite)...
+11:40:51 | INFO | Pesquisa web [tinysearch] 'Aquecedor de pés DAGA Confort com tecnologia Intellisense 5 temperaturas preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [181 hoje, 181 mês]
+11:41:00 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Aquecedor de pés Daga Confort com tecnologia Intellisense (1 unidade) — O preço promocional de 40,65€ na Amazon.es é significativamente inferior ao valor praticado no retalho independente (56,22€), representando uma poupança atrativa num produto de marca reconhecida. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+11:41:00 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:41:00 | INFO | [Chollometro] Sem novas publicações.
+11:41:01 | INFO | Pesquisa reviews [tinysearch] 'Garrafa térmica Quokka Solid review pros cons problemas' -> 9 resultado(s) [182 hoje, 182 mês]
+11:41:01 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:41:01 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:41:01 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:41:11 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:41:11 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:41:24 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Garrafa térmica Quokka Solid 630ml — O preço promocional de 11,68€ oferece um bom valor numa garrafa térmica de qualidade, mas o desconto real de 30% face à mediana de mercado (16,80€) não atinge o limiar mínimo de 35% para classificação imperdível.
