@@ -3378,3 +3378,35 @@
 14:25:37 | INFO | [Descontos AINANAS] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/292972): descontosAinanas/186076
 14:25:38 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
 14:25:39 | INFO | [Chollometro] Ignorado (cooldown alerta asin:B0G5Q7B666): chollometro/91367
+
+===== RUN 2027-01-01 14:31:12 WET (#53152136268) =====
+14:31:12 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+14:31:12 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+14:31:13 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293052 (ASIN=B07YHSPRZX, modelo=gemini-3.5-flash-lite)...
+14:31:24 | INFO | TinyFetch: 3/3 URL(s) lidos -> 3 preço(s) extraído(s) [184/900 hoje, 184 mês]
+14:31:24 | INFO | Pesquisa web [tinysearch] 'Nestlé Lion Pack de 32 barritas de cereais com chocolate preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [319 hoje, 319 mês]
+14:31:28 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): Nestlé Lion Pack de 32 barritas de cereais (8 caixas de 4 barritas) — O pack de 32 barritas é proposto a 12,66€ face a uma média de 17,80€ visível na imagem, representando um desconto de cerca de 29%, mas a ausência de preços concorrentes independentes suficientes limita a confiança da auditoria.
+14:31:28 | INFO | [Dezcontos.pt] Ignorado (já avaliado url:dezcontos.pt/promocoes/top-vendas): bilbiamtengarsada/293053
+14:31:29 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+14:31:29 | INFO | [PortugalGeek] Sem novas publicações.
+14:31:29 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+14:31:29 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186077 (ASIN=B07C2NJ2BJ, modelo=gemini-3.5-flash-lite)...
+14:31:32 | INFO | Pesquisa web [tinysearch] 'Cápsulas de café ristretto L intensidade 11 pack de preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [320 hoje, 320 mês]
+14:31:42 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (9.69 EUR vs mediana 13.99 EUR, -31%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:31:42 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186078 (ASIN=B08HJ9S4ZG, modelo=gemini-3.5-flash-lite)...
+14:31:46 | INFO | Pesquisa web [tinysearch] 'Figura Funko Pop Minions Goomi com 9 5cm de altura preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [321 hoje, 321 mês]
+14:31:55 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (4.88 EUR vs mediana 15.29 EUR, -68%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+14:31:55 | INFO | [Descontos AINANAS] Ignorado (já avaliado asin:B0FDF6J7GZ): descontosAinanas/186079
+14:31:55 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+14:31:55 | INFO | [Chollometro] Sem novas publicações.
+14:31:57 | INFO | Pesquisa reviews [tinysearch] 'Cápsulas de café L'OR Espresso Ristretto Intensidade 11, review pros cons problemas' -> 10 resultado(s) [322 hoje, 322 mês]
+14:32:00 | INFO | Pesquisa reviews [tinysearch] 'Funko Pop! Movies Minions & Monsters - Goomi review pros cons problemas' -> 10 resultado(s) [323 hoje, 323 mês]
+14:32:00 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+14:32:00 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+14:32:00 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+14:32:00 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+14:32:00 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+14:33:15 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+14:33:15 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+14:33:19 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (24/95 hoje)): L'OR, Espresso Ristretto Intensidade 11, Maxi Pack 40 unidades (-31% / 4.3 EUR)
+14:33:21 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (24/95 hoje)): Funko Pop! Movies Minions & Monsters, Goomi, n.º 2048, 1 unidade (-68% / 10.41 EUR)
