@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "descontosAinanas/185336",
     "descontosAinanas/185337",
     "descontosAinanas/185338",
     "descontosAinanas/185339",
@@ -2007,7 +2006,8 @@
     "bilbiamtengarsada/293125",
     "querespoupar/361",
     "bilbiamtengarsada/293126",
-    "bilbiamtengarsada/293127"
+    "bilbiamtengarsada/293127",
+    "bilbiamtengarsada/293128"
   ],
   "alerted_items": {
     "asin:B003DVCY0C": {
@@ -3855,6 +3855,10 @@
     "asin:B0CDBWV6W1": {
       "ts": 1798839450,
       "price": 473.13
+    },
+    "asin:B000OZQAYG": {
+      "ts": 1798839648,
+      "price": 19.11
     }
   },
   "evaluated_fingerprints": [
@@ -10531,6 +10535,25 @@
       "ts": 1798839450.1500878,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/293127"
+    },
+    {
+      "tokens": [
+        "stabilo",
+        "pen",
+        "68",
+        "colorparade",
+        "conjunto",
+        "marcadores",
+        "ponta",
+        "robusta",
+        "desenho"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 19.11,
+      "ts": 1798839648.8580801,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293128"
     }
   ],
   "pending_verify": {},
@@ -13153,7 +13176,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 538
+      "2027-01-01": 539
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13242,13 +13265,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GG75RQKD": [
-      {
-        "ts": 1798467106,
-        "p": 24.39,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0DPNCNXCV": [
       {
         "ts": 1798467126,
@@ -24333,24 +24349,18 @@
         "p": 473.13,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B000OZQAYG": [
+      {
+        "ts": 1798839648,
+        "p": 19.11,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798833976,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293096",
-      "produto": "Ultenic U18 PowerPro Aspirador vertical sem fios",
-      "promo": 132.13,
-      "market": 159.99,
-      "disc": 17,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 132,13 € fica abaixo do valor praticado no site oficial (159,99 €), mas o desconto real de 17% não atinge os limiares exigidos para o es…",
-      "url": "https://www.amazon.es/dp/B0GVJFN1KZ"
-    },
     {
       "ts": 1798834006,
       "channel": "Dezcontos.pt",
@@ -24532,6 +24542,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O leitor GIMA 24561 está a 473,13 €, apresentando um desconto real superior a 25% face à média recente de 638,88 €. [Bloqueado Python: mediana real 389.75 EUR…",
       "url": "https://www.amazon.es/dp/B0CDBWV6W1"
+    },
+    {
+      "ts": 1798839648,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293128",
+      "produto": "STABILO Pen 68 ColorParade Conjunto de marcadores (Pack de 20 unidades)",
+      "promo": 19.11,
+      "market": 20.28,
+      "disc": 6,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 19,11€ apresenta um desconto real de apenas 6% face ao valor praticado no mercado (20,28€), não cumprindo os critérios mínimos de imperd…",
+      "url": "https://www.amazon.es/dp/B000OZQAYG"
     }
   ],
   "stage1_usage": {
@@ -24848,7 +24871,8 @@
       1798839067.3608847,
       1798839078.0539935,
       1798839356.2323542,
-      1798839450.1500447
+      1798839450.1500447,
+      1798839648.8580437
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -24964,8 +24988,8 @@
         "super_published": 37
       },
       "2027-01-01": {
-        "seen": 200,
-        "evaluated": 178,
+        "seen": 201,
+        "evaluated": 179,
         "published": 64,
         "super_published": 26
       }
@@ -25805,7 +25829,7 @@
       "e2_batches": 127,
       "e2_batches_vision": 71,
       "rej_low_disc": 102,
-      "rej_no_sources": 99,
+      "rej_no_sources": 100,
       "rej_low_qual": 5,
       "rej_dup": 81,
       "rej_local": 25,
