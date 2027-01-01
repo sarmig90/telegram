@@ -6,7 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/291878",
     "bilbiamtengarsada/291879",
     "bilbiamtengarsada/291880",
     "bilbiamtengarsada/291881",
@@ -2005,7 +2004,8 @@
     "descontosAinanas/185997",
     "descontosAinanas/185998",
     "chollometro/91354",
-    "descontosAinanas/185999"
+    "descontosAinanas/185999",
+    "descontosAinanas/186000"
   ],
   "alerted_items": {
     "asin:B07X63LCXL": {
@@ -2403,16 +2403,16 @@
     "asin:B0BQCSP7ND": {
       "ts": 1798791504,
       "price": 7.54
+    },
+    "asin:B07Q4FJ5P7": {
+      "ts": 1798792043,
+      "price": 44.16
     }
   },
   "evaluated_items": {
     "asin:B08L5PSNVN": {
       "ts": 1798717874,
       "price": 4.22
-    },
-    "asin:B004R9PRTY": {
-      "ts": 1798705255,
-      "price": 13.31
     },
     "asin:B08B5WL7VD": {
       "ts": 1798705547,
@@ -3443,28 +3443,13 @@
     "asin:B0BQCSP7ND": {
       "ts": 1798791355,
       "price": 7.54
+    },
+    "asin:B07Q4FJ5P7": {
+      "ts": 1798791940,
+      "price": 44.16
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "ralador",
-        "cozinha",
-        "wmf",
-        "profi",
-        "plus",
-        "resistente",
-        "ferrugem",
-        "apto",
-        "maquina"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 13.31,
-      "ts": 1798705255.1264029,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/185810"
-    },
     {
       "tokens": [
         "mancave",
@@ -8436,12 +8421,32 @@
       "ts": 1798791355.788019,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185999"
+    },
+    {
+      "tokens": [
+        "calcoes",
+        "star",
+        "3301",
+        "slim",
+        "homem"
+      ],
+      "codes": [
+        "3301"
+      ],
+      "strong_codes": [
+        "3301"
+      ],
+      "price": 44.16,
+      "ts": 1798791940.6531487,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186000"
     }
   ],
   "pending_verify": {},
   "verifier_usage": {
     "gemini-3.6-flash": [
-      1798791486.9416268
+      1798791486.9416268,
+      1798792033.520258
     ],
     "gemini-4-hydrogen": [],
     "gemini-3.5-flash-lite": [],
@@ -10461,6 +10466,27 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/185999",
       "produto": "American Crew Cream Pomade 85g"
+    },
+    {
+      "tokens": [
+        "g-star",
+        "raw",
+        "calcoes",
+        "3301",
+        "slim",
+        "homem"
+      ],
+      "codes": [
+        "3301"
+      ],
+      "strong_codes": [
+        "3301"
+      ],
+      "price": 44.16,
+      "ts": 1798792043.0031896,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186000",
+      "produto": "G-Star Raw, Calções de ganga 3301 Slim para homem"
     }
   ],
   "tg_update_offset": 162590796,
@@ -10514,7 +10540,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 19
+      "2027-01-01": 21
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -21635,6 +21661,13 @@
         "p": 7.54,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B07Q4FJ5P7": [
+      {
+        "ts": 1798791940,
+        "p": 44.16,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -21838,7 +21871,8 @@
   ],
   "stage1_usage": {
     "gemini-3.5-flash-lite": [
-      1798791355.7879806
+      1798791355.7879806,
+      1798791940.6531036
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22055,8 +22089,8 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 13,
-        "evaluated": 10,
+        "seen": 14,
+        "evaluated": 11,
         "published": 6,
         "super_published": 2
       }
@@ -22770,11 +22804,11 @@
       }
     },
     "2027-01-01": {
-      "e1_candidates": 6,
-      "e2_audited": 6,
+      "e1_candidates": 7,
+      "e2_audited": 7,
       "e2_approved": 6,
-      "e2_batches": 6,
-      "e2_batches_vision": 5,
+      "e2_batches": 7,
+      "e2_batches_vision": 6,
       "rej_low_disc": 2,
       "rej_no_sources": 3,
       "rej_dup": 4,
@@ -22785,15 +22819,16 @@
           "429": 1
         },
         "gemini-helium": {
-          "5xx": 1
+          "5xx": 2
         },
         "gemini-4-hydrogen": {
-          "5xx": 1
+          "5xx": 2
         },
         "gemini-3.8-flash": {
-          "5xx": 1
+          "5xx": 2
         }
-      }
+      },
+      "ss_private_sent": 1
     }
   }
 }
