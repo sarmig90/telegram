@@ -6,9 +6,6 @@
     "chollometro"
   ],
   "seen_ids": [
-    "chollometro/91229",
-    "chollometro/91230",
-    "descontosAinanas/185296",
     "descontosAinanas/185297",
     "bilbiamtengarsada/292032",
     "portugalgeek/306742",
@@ -2005,7 +2002,10 @@
     "descontosAinanas/186109",
     "descontosAinanas/186110",
     "descontosAinanas/186111",
-    "descontosAinanas/186112"
+    "descontosAinanas/186112",
+    "descontosAinanas/186113",
+    "descontosAinanas/186114",
+    "descontosAinanas/186115"
   ],
   "alerted_items": {
     "asin:B0CW3K9H8D": {
@@ -3436,6 +3436,14 @@
     "asin:B0G933G6WQ": {
       "ts": 1798827999,
       "price": 47.73
+    },
+    "asin:B09D84Y44J": {
+      "ts": 1798828866,
+      "price": 8.81
+    },
+    "asin:B08W276JJM": {
+      "ts": 1798828888,
+      "price": 17.27
     }
   },
   "evaluated_fingerprints": [
@@ -8674,6 +8682,44 @@
       "ts": 1798827999.0279558,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186111"
+    },
+    {
+      "tokens": [
+        "champo",
+        "revlon",
+        "professional",
+        "uniqone",
+        "10",
+        "hidrata",
+        "repara",
+        "cabelo",
+        "reduz"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 8.81,
+      "ts": 1798828866.7213564,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186114"
+    },
+    {
+      "tokens": [
+        "carro",
+        "desportivo",
+        "bburago",
+        "porsche",
+        "taycan",
+        "turbo",
+        "escala",
+        "24",
+        "portas"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 17.27,
+      "ts": 1798828888.4242115,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186115"
     }
   ],
   "pending_verify": {},
@@ -10698,7 +10744,7 @@
       "2026-12-29": 662,
       "2026-12-30": 667,
       "2026-12-31": 465,
-      "2027-01-01": 368
+      "2027-01-01": 370
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -10746,7 +10792,7 @@
       "2026-12-29": 80,
       "2026-12-30": 73,
       "2026-12-31": 47,
-      "2027-01-01": 25
+      "2027-01-01": 26
     },
     "tinyfetch": {
       "2026-12-13": 194,
@@ -10768,7 +10814,7 @@
       "2026-12-29": 471,
       "2026-12-30": 346,
       "2026-12-31": 239,
-      "2027-01-01": 211
+      "2027-01-01": 214
     },
     "vinted": {
       "2026-12-13": 6,
@@ -21786,37 +21832,25 @@
         "p": 47.73,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09D84Y44J": [
+      {
+        "ts": 1798828866,
+        "p": 8.81,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B08W276JJM": [
+      {
+        "ts": 1798828888,
+        "p": 17.27,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798814762,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186083",
-      "produto": "Satin Naturel Contorno de olhos Bio 30ml",
-      "promo": 9.14,
-      "market": 16.25,
-      "disc": 44,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um preço promocional de 9,14€ face ao valor de referência de 16,25€, mas a ausência de preços de mercado em pelo menos dois retalhistas inde…",
-      "url": "https://www.amazon.es/dp/B0BP2WCV7T"
-    },
-    {
-      "ts": 1798815098,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293059",
-      "produto": "INIU Carregador USB-C 30W de 2 portas, 1 unidade",
-      "promo": 4.87,
-      "market": 0.0,
-      "disc": 0,
-      "conf": "baixa",
-      "stage": "2.ª auditoria",
-      "reason": "Apesar do excelente valor de compra, a ausência de retalhistas independentes para o modelo exato ou histórico verificado na evidência impede a validação do des…",
-      "url": "https://www.amazon.es/dp/B0DKFGG92S"
-    },
     {
       "ts": 1798815740,
       "channel": "Descontos AINANAS",
@@ -21985,6 +22019,32 @@
       "stage": "2.ª auditoria",
       "reason": "Ausência de retalhistas independentes para validação do preço e reviews técnicas que reportam problemas de durabilidade e avarias precoces. [Bloqueado Python:…",
       "url": "https://www.amazon.es/dp/B08H8F74MW"
+    },
+    {
+      "ts": 1798828866,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186114",
+      "produto": "Champô Revlon Professional UniqOne 10 em 1 490ml",
+      "promo": 8.81,
+      "market": 12.5,
+      "disc": 30,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 8,81€ apresenta um desconto real de cerca de 29% face aos retalhistas habituais, ficando abaixo do limiar de 35% necessário para o estat…",
+      "url": "https://www.amazon.es/dp/B09D84Y44J"
+    },
+    {
+      "ts": 1798828888,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186115",
+      "produto": "Bburago Porsche Taycan Turbo S à escala 1:24 (1 unidade)",
+      "promo": 17.27,
+      "market": 20.95,
+      "disc": 18,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 17,27€ representa um desconto real de cerca de 18% face ao valor praticado no mercado (20,95€), ficando abaixo do limiar de 35% necessár…",
+      "url": "https://www.amazon.es/dp/B08W276JJM"
     }
   ],
   "stage1_usage": {
@@ -22199,7 +22259,9 @@
       1798827433.8004553,
       1798827652.5611203,
       1798827956.7729397,
-      1798827999.0279088
+      1798827999.0279088,
+      1798828866.721321,
+      1798828888.424172
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -22418,8 +22480,8 @@
         "super_published": 13
       },
       "2027-01-01": {
-        "seen": 126,
-        "evaluated": 93,
+        "seen": 129,
+        "evaluated": 95,
         "published": 30,
         "super_published": 10
       }
@@ -23145,10 +23207,10 @@
       "e2_rejected": 46,
       "e2_batches": 89,
       "e2_batches_vision": 58,
-      "rej_low_disc": 66,
+      "rej_low_disc": 68,
       "rej_no_sources": 69,
       "rej_low_qual": 5,
-      "rej_dup": 46,
+      "rej_dup": 47,
       "rej_local": 20,
       "amz_eu_checked": 34,
       "amz_eu_cheaper": 1,
