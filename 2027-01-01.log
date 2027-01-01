@@ -4738,3 +4738,41 @@
 19:42:31 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
 19:42:42 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (36/95 hoje)): Adidas, Essentials Linear Single Jersey, 1 unidade (-40% / 7.27 EUR)
 19:42:42 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): NIVEA, Desodorizante Roll‑on Dry Comfort Fresh, Pack de 6 x 50 ml — Preço promocional 12,36 € (6 unidades) comparado com média de mercado 17,04 € → poupança 4,68 € (27 %). [Bloqueado Python (2.ª auditoria): mediana real 17.04 EUR -> -27%]
+
+===== RUN 2027-01-01 19:45:43 WET (#53189991389) =====
+19:45:43 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+19:45:45 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:45:45 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0D2W7K5ST): bilbiamtengarsada/293084
+19:45:45 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293085 (ASIN=B083TMQSVK, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:45:49 | INFO | Pesquisa web [tinysearch] 'Disguise Pokémon Charmander Fato de fantasia para crianças com máscara preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [453 hoje, 453 mês]
+19:45:52 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (14.28 EUR vs mediana 19.25 EUR, -26%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:45:52 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293086 (ASIN=B0GHQMD7WY, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:45:57 | INFO | Pesquisa web [tinysearch] 'AMZCHEF Liquidificadora portátil Para batidos 600 ml com 6 lâminas preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [454 hoje, 454 mês]
+19:46:04 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (34.86 EUR vs mediana 50.81 EUR, -31%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:46:04 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B0HHFX5ZGK): bilbiamtengarsada/293087
+19:46:05 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:46:05 | INFO | [PortugalGeek] Sem novas publicações.
+19:46:06 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:46:06 | INFO | [Descontos AINANAS] Ignorado (cooldown alerta asin:B0CZP4VWKT): descontosAinanas/186138
+19:46:06 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:46:06 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91379
+19:46:07 | INFO | [QueresPoupar] Encontradas 20 publicações na pré-visualização.
+19:46:07 | INFO | [QueresPoupar] A avaliar querespoupar/354 (ASIN=B0GFWKSWNL, modelo=gemini-3.5-flash-lite)...
+19:46:13 | INFO | Pesquisa web [tinysearch] 'Tommy Jeans 90's Mom Calças de preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [455 hoje, 455 mês]
+19:46:20 | INFO | [QueresPoupar] Candidato aprovado no crivo Python (36.01 EUR vs mediana 99.95 EUR, -64%, gemini-3.5-flash-lite) [1 fonte -> privado/reforço] -> fila 2.ª auditoria.
+19:46:21 | INFO | Pesquisa reviews [tinysearch] 'Disguise Pokémon Charmander - Fato de fantasia infantil review pros cons problemas' -> 10 resultado(s) [456 hoje, 456 mês]
+19:46:22 | INFO | Pesquisa reviews [tinysearch] 'AMZCHEF Liquidificadora portátil review pros cons problemas' -> 10 resultado(s) [457 hoje, 457 mês]
+19:46:22 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:46:22 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:46:22 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:46:22 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:46:22 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+19:47:28 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (38/190 hoje)): Disguise Pokémon Charmander - Fato de fantasia infantil com máscara, 1 unidade (-26% / 4.97 EUR)
+19:47:28 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): AMZCHEF Liquidificadora portátil 600 ml com 6 lâminas, 1 unidade — Rejeitado por ausência de retalhistas independentes para o modelo exato (as evidências referem-se a liquidificadoras domésticas de 1.8L ou extratores de sumo).
+19:47:30 | INFO | Pesquisa reviews [tinysearch] 'Tommy Jeans 90's Mom – Calças de ganga review pros cons problemas' -> 10 resultado(s) [458 hoje, 458 mês]
+19:47:30 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:47:30 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:47:30 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:47:30 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+19:48:29 | INFO | Link de loja descartado antes do Telegram (404/soft-404/categoria): https://breuninger.com/es/en/b/tommy-jeans/mom-jeans-90s-mom-high-tapered/1003164324/p -> https://breuninger.com/es/en/b/tommy-jeans/mom-jeans-90s-mom-high-tapered/1003164324/p
+19:48:31 | INFO | [QueresPoupar] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (39/190 hoje)): Tommy Jeans 90's Mom – Calças de ganga (1 unidade) (-60% / 53.99 EUR)
