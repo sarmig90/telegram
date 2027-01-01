@@ -4549,3 +4549,36 @@
 19:16:58 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 19:17:59 | INFO | Amazon EU [B0F6DCSGYJ]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 64.97 € [237/900 hoje, 237 mês]
 19:18:01 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (37/190 hoje)): Swarovski Matrix, Pulseira de ténis com banho de ruténio negro, 1 unidade (-45% / 54.03 EUR)
+
+===== RUN 2027-01-01 19:20:41 WET (#53186985448) =====
+19:20:41 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+19:20:42 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+19:20:42 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293070 (ASIN=B0CLD6JFMV, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:20:49 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [240/900 hoje, 240 mês]
+19:20:49 | INFO | Pesquisa web [tinysearch] 'Garnier Cuidado Diário Pack de 2 géis de limpeza facial preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [425 hoje, 425 mês]
+19:20:51 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [241/900 hoje, 241 mês]
+19:20:51 | INFO | Pesquisa web [tinysearch] 'Garnier Cuidado Diário de 2 géis de limpeza preço Portugal Espanha' -> 2 resultados (1 com preço | acumulado: 2/2 lojas indep. relevantes) [426 hoje, 426 mês]
+19:20:54 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (7.79 EUR vs mediana 10.38 EUR, -25%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:20:54 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293071 (ASIN=B0BWHZTHKB, modelo=gemini-3.5-flash-lite)...
+19:20:56 | INFO | Pesquisa web [tinysearch] 'HYAKIDS Acessórios de cozinha de brincar para crianças preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [427 hoje, 427 mês]
+19:21:03 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): HYAKIDS Acessórios de cozinha de brincar para crianças — A oferta apresenta um preço promocional de 16,38 € face à média recente de 22,35 €, mas a ausência de preços de referência em pelo menos dois retalhistas independentes impede a confirmação de um desconto excecional genuíno.
+19:21:03 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293072 (ASIN=B0CK2GDJ92, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+19:21:05 | INFO | Pesquisa web [tinysearch] 'PLAYMOBIL myLife 71509 Casa em miniatura mobilada com jardim e preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [428 hoje, 428 mês]
+19:21:13 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (35.39 EUR vs mediana 56.83 EUR, -38%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+19:21:13 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+19:21:13 | INFO | [PortugalGeek] Sem novas publicações.
+19:21:14 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+19:21:14 | INFO | [Descontos AINANAS] Sem novas publicações.
+19:21:14 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+19:21:14 | INFO | [Chollometro] Sem novas publicações.
+19:21:15 | INFO | Pesquisa reviews [tinysearch] 'Garnier PureActive Gel Limpiador Purificante Suave review pros cons problemas' -> 10 resultado(s) [429 hoje, 429 mês]
+19:21:16 | INFO | Pesquisa reviews [tinysearch] 'Playmobil myLife 71509 Casa em miniatura com jardim review pros cons problemas' -> 9 resultado(s) [430 hoje, 430 mês]
+19:21:16 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+19:21:16 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+19:21:16 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+19:21:16 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+19:21:16 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+19:22:31 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+19:22:31 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+19:22:36 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (32/95 hoje)): Garnier PureActive Gel Limpiador Purificante Suave, Pack de 2 x 250 ml (-25% / 2.59 EUR)
+19:22:36 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): Playmobil myLife 71509 Casa em miniatura com jardim, 1 unidade — A mediana dos preços independentes é 40,65 €; o preço promocional de 35,39 € corresponde a apenas 13 % de desconto, inferior ao mínimo de 20 % exigido.
