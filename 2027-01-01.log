@@ -2373,3 +2373,32 @@
 11:41:11 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
 11:41:11 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 11:41:24 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (alta): Garrafa térmica Quokka Solid 630ml — O preço promocional de 11,68€ oferece um bom valor numa garrafa térmica de qualidade, mas o desconto real de 30% face à mediana de mercado (16,80€) não atinge o limiar mínimo de 35% para classificação imperdível.
+
+===== RUN 2027-01-01 11:45:42 WET (#53133869471) =====
+11:45:42 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+11:45:43 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:45:43 | INFO | [Dezcontos.pt] Sem novas publicações.
+11:45:43 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:45:43 | INFO | [PortugalGeek] Sem novas publicações.
+11:45:43 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:45:44 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186046 (ASIN=B0FCD1JTFJ, modelo=gemini-3.5-flash-lite)...
+11:45:46 | INFO | Pesquisa web [tinysearch] 'Pack de 2 tesouras de cozinha DRAGON RIOT afiadas e preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [183 hoje, 183 mês]
+11:45:48 | INFO | Pesquisa web [tinysearch] 'de 2 tesouras de cozinha DRAGON RIOT afiadas preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [184 hoje, 184 mês]
+11:45:48 | INFO | Pesquisa web [exa] 'Pack de 2 tesouras de cozinha DRAGON RIOT afiadas e preço Portugal Espanha' -> 5 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [31/45 hoje, 31 mês]
+11:45:53 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): DRAGON RIOT Pack de 2 Tesouras de Cozinha em Aço Inoxidável (Azuis) — O preço promocional de 16,55€ fica abaixo dos 19,30€ praticados no mercado nacional, representando um bom desconto para este pack de tesouras. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+11:45:54 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186047 (ASIN=B0869ZSMWN, modelo=gemini-3.5-flash-lite)...
+11:45:57 | INFO | Pesquisa web [tinysearch] 'Preservativos Durex Invisible Extra Fino pack de 10 com 54mm preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [185 hoje, 185 mês]
+11:46:06 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Preservativos Durex Invisible Extra Fino, Pack de 10 unidades — A oferta apresenta um preço promocional de 7,42€ face a valores de mercado superiores a 12€, mas a confiança é baixa devido à discrepância na quantidade de unidades entre a oferta (10 un.) e as fontes de referência encontradas (12 un.).
+11:46:06 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:46:07 | INFO | [Chollometro] A avaliar chollometro/91362 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+11:46:10 | INFO | Pesquisa web [tinysearch] 'Xiaomi 17 Ultra 16+512GB preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 6/2 lojas indep. relevantes) [186 hoje, 186 mês]
+11:46:17 | INFO | [Chollometro] Candidato aprovado no crivo Python (999.9 EUR vs mediana 1299.99 EUR, -23%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:46:18 | INFO | Pesquisa reviews [tinysearch] 'Xiaomi 17 Ultra 16+512GB review pros cons problemas' -> 10 resultado(s) [187 hoje, 187 mês]
+11:46:18 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:46:18 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:46:18 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+11:47:02 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+11:47:02 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+11:47:06 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+11:47:06 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+11:48:07 | INFO | [Chollometro] Rejeitado na 2.ª auditoria (alta): Xiaomi 17 Ultra 16GB+512GB — O desconto real é de apenas 13% face à mediana de mercado (1153.41€), não atingindo os 35% exigidos para ser imperdível.
