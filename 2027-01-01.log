@@ -2442,3 +2442,34 @@
 11:56:47 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
 11:56:47 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
 11:57:38 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (9/190 hoje)): Mattel Barbie Boneco Ken Fashionistas (Camisa às Riscas), 1 unidade (-49% / 7.35 EUR)
+
+===== RUN 2027-01-01 12:01:05 WET (#53135472835) =====
+12:01:05 | INFO | Provider 'tavily' em pausa até às 00:00 UTC (erro 432) — a saltar nesta execução.
+12:01:06 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+12:01:06 | INFO | [Dezcontos.pt] Sem novas publicações.
+12:01:06 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+12:01:06 | INFO | [PortugalGeek] Sem novas publicações.
+12:01:07 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+12:01:07 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186051 (ASIN=B0DK7TXTGY, modelo=gemini-3.5-flash-lite)...
+12:01:10 | INFO | Pesquisa web [tinysearch] 'Brilho labial NYX Professional Makeup Lip IV Hydra-Honey com cor preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [192 hoje, 192 mês]
+12:01:15 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): NYX Professional Makeup Lip IV Hydra-Honey (5 ml) — O preço promocional de 6,10 € representa um desconto de cerca de 34% face ao valor praticado na Primor (9,20 €), sendo uma excelente oportunidade para este brilho labial. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+12:01:16 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186052 (ASIN=B0DV9W5RV5, modelo=gemini-3.5-flash-lite)...
+12:01:17 | INFO | Pesquisa web [tinysearch] 'Secador de cabelo Braun HD2.1 leve 2100W com 3 temperaturas preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [193 hoje, 193 mês]
+12:01:25 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (23.66 EUR vs mediana 38.53 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+12:01:25 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186053 (ASIN=B01MR32LQT, modelo=gemini-3.5-flash-lite)...
+12:01:27 | INFO | Pesquisa web [tinysearch] 'Chinelos RockDove para homem com espuma viscoelástica preço Portugal Espanha' -> 3 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [194 hoje, 194 mês]
+12:01:27 | INFO | Pesquisa web [exa] 'Chinelos RockDove para homem com espuma viscoelástica preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 1/2 lojas indep. relevantes) [32/45 hoje, 32 mês]
+12:01:30 | INFO | Pesquisa web [ddgs] 'Chinelos RockDove para homem com espuma viscoelástica preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [8 hoje, 8 mês]
+12:01:33 | WARNING | Erro na pesquisa ddgs (Chinelos RockDove para homem com preço): No results found.
+12:01:42 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): Chinelos RockDove para homem com espuma viscoelástica (1 par) — O desconto real face ao mercado é de apenas 3% (18,66€ vs 19,30€), ficando muito longe dos critérios necessários para ser considerado imperdível.
+12:01:43 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+12:01:43 | INFO | [Chollometro] Sem novas publicações.
+12:01:45 | INFO | Pesquisa reviews [tinysearch] 'Secador de Cabelo Braun HD2.1 2100W Branco review pros cons problemas' -> 10 resultado(s) [195 hoje, 195 mês]
+12:01:45 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+12:01:45 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+12:01:45 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+12:02:29 | WARNING | Modelo gemini-3.8-flash indisponível (504) — failover imediato (sem descontar quota local).
+12:02:29 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+12:02:34 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+12:02:34 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+12:03:28 | INFO | [Descontos AINANAS] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por requesty:google/gemma-4-31b-it (10/190 hoje)): Secador de Cabelo Braun HD 2.1 2100W Branco, 1 unidade (-38% / 14.2 EUR)
