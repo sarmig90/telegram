@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292150",
     "bilbiamtengarsada/292151",
     "bilbiamtengarsada/292152",
     "bilbiamtengarsada/292153",
@@ -2007,7 +2006,8 @@
     "querespoupar/370",
     "querespoupar/371",
     "querespoupar/372",
-    "querespoupar/373"
+    "querespoupar/373",
+    "querespoupar/374"
   ],
   "alerted_items": {
     "asin:B0CPW8DCBQ": {
@@ -3949,6 +3949,10 @@
     "asin:B0F4NVJJW5": {
       "ts": 1798849858,
       "price": 37.64
+    },
+    "asin:B0CJ5GZQ3C": {
+      "ts": 1798850769,
+      "price": 6.79
     }
   },
   "evaluated_fingerprints": [
@@ -11015,6 +11019,21 @@
       "ts": 1798848977.0080748,
       "channel": "QueresPoupar",
       "post_id": "querespoupar/372"
+    },
+    {
+      "tokens": [
+        "maybelline",
+        "sky",
+        "high",
+        "rimel",
+        "bordeaux"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 6.79,
+      "ts": 1798850769.3153822,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/374"
     }
   ],
   "pending_verify": {},
@@ -11074,7 +11093,8 @@
     "sambanova:gpt-oss-120b": [],
     "mistral:mistral-small-latest": [],
     "requesty:google/gemma-4-31b-it": [
-      1798848091.5350213
+      1798848091.5350213,
+      1798850770.9597223
     ]
   },
   "exhausted_models": {
@@ -13567,7 +13587,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 3
+      "2027-01-02": 5
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13638,7 +13658,7 @@
       "2026-12-30": 346,
       "2026-12-31": 239,
       "2027-01-01": 316,
-      "2027-01-02": 6
+      "2027-01-02": 9
     },
     "vinted": {
       "2026-12-13": 6,
@@ -24759,24 +24779,18 @@
         "p": 236.62,
         "ch": "QueresPoupar"
       }
+    ],
+    "asin:B0CJ5GZQ3C": [
+      {
+        "ts": 1798850769,
+        "p": 6.79,
+        "ch": "QueresPoupar"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798841450,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186170",
-      "produto": "Bresdk Pijama curto de verão para homem (T-shirt e calções)",
-      "promo": 16.55,
-      "market": 24.39,
-      "disc": 32,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um preço de 16,55€, mas existe apenas uma fonte externa independente válida registada na evidência (PromoFixe a 13,75€), impedindo a validaç…",
-      "url": "https://www.amazon.es/dp/B0G6DB88H8"
-    },
     {
       "ts": 1798841748,
       "channel": "Descontos AINANAS",
@@ -24958,6 +24972,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 236,62 € fica acima do valor de relógios semelhantes no site oficial e apenas ligeiramente abaixo dos retalhistas, resultando num descon…",
       "url": "https://www.amazon.es/dp/B0DQPWGJ6S"
+    },
+    {
+      "ts": 1798850827,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/374",
+      "produto": "Maybelline New York Lash Sensational Sky High Máscara de Pestanas Burgundy Haze, 1 unidade",
+      "promo": 6.79,
+      "market": 10.38,
+      "disc": 35,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Desconto real de 34.6% face ao único retalhista independente validado. Confiança baixa devido à insuficiência de fontes externas e ausência de histórico de pre…",
+      "url": "https://www.amazon.es/dp/B0CJ5GZQ3C"
     }
   ],
   "stage1_usage": {
@@ -25311,7 +25338,8 @@
       1798846277.228984,
       1798847160.545935,
       1798848089.7267761,
-      1798848977.0080318
+      1798848977.0080318,
+      1798850769.3153427
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25707,8 +25735,8 @@
         "super_published": 7
       },
       "2027-01-02": {
-        "seen": 3,
-        "evaluated": 2
+        "seen": 4,
+        "evaluated": 3
       }
     }
   },
@@ -26306,14 +26334,15 @@
       }
     },
     "2027-01-02": {
-      "e1_candidates": 1,
-      "e2_audited": 1,
-      "e2_rejected": 1,
-      "e2_batches": 1,
-      "e2_batches_vision": 1,
+      "e1_candidates": 2,
+      "e2_audited": 2,
+      "e2_rejected": 2,
+      "e2_batches": 2,
+      "e2_batches_vision": 2,
       "rej_low_disc": 2,
       "rej_dup": 1,
-      "amz_eu_checked": 1
+      "amz_eu_checked": 1,
+      "rej_no_sources": 1
     }
   }
 }
