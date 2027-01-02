@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292151",
     "bilbiamtengarsada/292152",
     "bilbiamtengarsada/292153",
     "bilbiamtengarsada/292154",
@@ -2007,7 +2006,8 @@
     "querespoupar/371",
     "querespoupar/372",
     "querespoupar/373",
-    "querespoupar/374"
+    "querespoupar/374",
+    "descontosAinanas/186183"
   ],
   "alerted_items": {
     "asin:B0CPW8DCBQ": {
@@ -3953,6 +3953,10 @@
     "asin:B0CJ5GZQ3C": {
       "ts": 1798850769,
       "price": 6.79
+    },
+    "asin:B0D2P1ZVZ8": {
+      "ts": 1798852550,
+      "price": 12.75
     }
   },
   "evaluated_fingerprints": [
@@ -11034,6 +11038,26 @@
       "ts": 1798850769.3153822,
       "channel": "QueresPoupar",
       "post_id": "querespoupar/374"
+    },
+    {
+      "tokens": [
+        "serum",
+        "antirrugas",
+        "oreal",
+        "paris",
+        "age",
+        "perfect",
+        "le",
+        "duo",
+        "peptidos",
+        "colagenio"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.75,
+      "ts": 1798852550.7520654,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186183"
     }
   ],
   "pending_verify": {},
@@ -11094,7 +11118,8 @@
     "mistral:mistral-small-latest": [],
     "requesty:google/gemma-4-31b-it": [
       1798848091.5350213,
-      1798850770.9597223
+      1798850770.9597223,
+      1798852552.4981835
     ]
   },
   "exhausted_models": {
@@ -13587,7 +13612,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 5
+      "2027-01-02": 7
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -24779,24 +24804,18 @@
         "p": 6.79,
         "ch": "QueresPoupar"
       }
+    ],
+    "asin:B0D2P1ZVZ8": [
+      {
+        "ts": 1798852550,
+        "p": 12.75,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798841748,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186171",
-      "produto": "Hoodie Joma para mulher (Casaco com fecho e capuz)",
-      "promo": 17.27,
-      "market": 32.95,
-      "disc": 48,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O hoodie Joma encontra-se a 17,27€ na Amazon.es, apresentando um desconto real de cerca de 48% face ao preço de mercado de 32,95€ na Roscas.pt. [Bloqueado Pyth…",
-      "url": "https://www.amazon.es/dp/B08Z45JHSS"
-    },
     {
       "ts": 1798842063,
       "channel": "Descontos AINANAS",
@@ -24978,6 +24997,19 @@
       "stage": "2.ª auditoria",
       "reason": "Desconto real de 34.6% face ao único retalhista independente validado. Confiança baixa devido à insuficiência de fontes externas e ausência de histórico de pre…",
       "url": "https://www.amazon.es/dp/B0CJ5GZQ3C"
+    },
+    {
+      "ts": 1798852619,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186183",
+      "produto": "L'Oréal Paris Age Perfect Le Duo Sérum Antirrugas, 1 unidade",
+      "promo": 12.75,
+      "market": 14.72,
+      "disc": 13,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "O preço final de 12.75€ é superior ao encontrado na Druni (11.81€) e o desconto face à mediana de mercado (14.72€) é de apenas 13%, não atingindo os critérios…",
+      "url": "https://www.amazon.es/dp/B0D2P1ZVZ8"
     }
   ],
   "stage1_usage": {
@@ -25332,7 +25364,8 @@
       1798847160.545935,
       1798848089.7267761,
       1798848977.0080318,
-      1798850769.3153427
+      1798850769.3153427,
+      1798852550.7520301
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25549,6 +25582,10 @@
         "evaluated": 125,
         "published": 35,
         "super_published": 14
+      },
+      "2027-01-02": {
+        "seen": 1,
+        "evaluated": 1
       }
     },
     "chollometro": {
@@ -26327,12 +26364,12 @@
       }
     },
     "2027-01-02": {
-      "e1_candidates": 2,
-      "e2_audited": 2,
-      "e2_rejected": 2,
-      "e2_batches": 2,
-      "e2_batches_vision": 2,
-      "rej_low_disc": 2,
+      "e1_candidates": 3,
+      "e2_audited": 3,
+      "e2_rejected": 3,
+      "e2_batches": 3,
+      "e2_batches_vision": 3,
+      "rej_low_disc": 3,
       "rej_no_sources": 1,
       "rej_dup": 1,
       "amz_eu_checked": 1
