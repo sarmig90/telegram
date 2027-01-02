@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292223",
     "bilbiamtengarsada/292224",
     "bilbiamtengarsada/292225",
     "descontosAinanas/185425",
@@ -2007,7 +2006,8 @@
     "descontosAinanas/186219",
     "descontosAinanas/186220",
     "chollometro/91394",
-    "querespoupar/382"
+    "querespoupar/382",
+    "descontosAinanas/186221"
   ],
   "alerted_items": {
     "asin:B07P768QLW": {
@@ -4440,6 +4440,10 @@
     "asin:B0G2X4ZYC7": {
       "ts": 1798883170,
       "price": 126.0
+    },
+    "asin:B0DGLS69LC": {
+      "ts": 1798883456,
+      "price": 6.29
     }
   },
   "evaluated_fingerprints": [
@@ -13352,6 +13356,23 @@
       "ts": 1798883170.697995,
       "channel": "QueresPoupar",
       "post_id": "querespoupar/382"
+    },
+    {
+      "tokens": [
+        "pack",
+        "embalagens",
+        "noodles",
+        "konjac",
+        "bulk",
+        "glucomanano",
+        "menos"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 6.29,
+      "ts": 1798883456.6969085,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186221"
     }
   ],
   "pending_verify": {},
@@ -16266,7 +16287,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 175
+      "2027-01-02": 177
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16339,7 +16360,7 @@
       "2026-12-30": 346,
       "2026-12-31": 239,
       "2027-01-01": 316,
-      "2027-01-02": 69
+      "2027-01-02": 70
     },
     "vinted": {
       "2026-12-13": 6,
@@ -16361,27 +16382,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GGBVLL94": [
-      {
-        "ts": 1798489260,
-        "p": 33.63,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0GF3G5CNY": [
-      {
-        "ts": 1798489554,
-        "p": 18.7,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0FBGZHQZ2": [
-      {
-        "ts": 1798489569,
-        "p": 13.07,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0FDD5KV9H": [
       {
         "ts": 1798489579,
@@ -27421,24 +27421,18 @@
         "p": 126.0,
         "ch": "QueresPoupar"
       }
+    ],
+    "asin:B0DGLS69LC": [
+      {
+        "ts": 1798883456,
+        "p": 6.29,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798878023,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306841",
-      "produto": "Biorepair Escova de gengivas com cerdas super macias, pack de 12 unidades",
-      "promo": 24.85,
-      "market": 3.75,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço habitual médio 3,75 € por unidade (45 € por 12). Promoção 24,85 € representa 44 % de desconto, valor alto para marca reconhecida. [Bloqueado Python (2.ª…",
-      "url": "https://portugalgeek.com/9dvf2F"
-    },
     {
       "ts": 1798878062,
       "channel": "PortugalGeek",
@@ -27620,6 +27614,19 @@
       "stage": "2.ª auditoria",
       "reason": "Bom preço a 28,88 € face à mediana de 39,75 € (27% de desconto real), mas sem mínimo histórico comprovado não atinge o limiar de 35% para imperdível.",
       "url": "https://www.amazon.es/dp/B09TLRFV75"
+    },
+    {
+      "ts": 1798883456,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186221",
+      "produto": "Pack de 6 embalagens de noodles de konjac Bulk, 200g cada",
+      "promo": 6.29,
+      "market": 8.93,
+      "disc": 30,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de cerca de 30% face ao preço anterior na Amazon, mas a ausência de preços de referência em retalhistas independentes na evidênc…",
+      "url": "https://www.amazon.es/dp/B0DGLS69LC"
     }
   ],
   "stage1_usage": {
@@ -27671,7 +27678,8 @@
       1798882854.7624164,
       1798883151.6346412,
       1798883162.1589782,
-      1798883170.6979585
+      1798883170.6979585,
+      1798883456.6968706
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -27893,8 +27901,8 @@
         "super_published": 14
       },
       "2027-01-02": {
-        "seen": 34,
-        "evaluated": 23,
+        "seen": 35,
+        "evaluated": 24,
         "published": 6,
         "super_published": 2
       }
@@ -28695,7 +28703,7 @@
       "e2_batches": 37,
       "e2_batches_vision": 24,
       "rej_low_disc": 47,
-      "rej_no_sources": 41,
+      "rej_no_sources": 42,
       "rej_low_qual": 3,
       "rej_dup": 18,
       "rej_local": 8,
