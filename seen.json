@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292217",
     "bilbiamtengarsada/292218",
     "bilbiamtengarsada/292219",
     "descontosAinanas/185422",
@@ -2007,13 +2006,10 @@
     "descontosAinanas/186215",
     "querespoupar/379",
     "chollometro/91392",
-    "descontosAinanas/186216"
+    "descontosAinanas/186216",
+    "querespoupar/380"
   ],
   "alerted_items": {
-    "asin:B0CBNR2ML6": {
-      "ts": 1798794964,
-      "price": 6.94
-    },
     "asin:B01NBBYRD0": {
       "ts": 1798795894,
       "price": 4.57
@@ -2584,10 +2580,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0CBNR2ML6": {
-      "ts": 1798794949,
-      "price": 6.94
-    },
     "asin:B0FHWKNQ81": {
       "ts": 1798795256,
       "price": 13.81
@@ -4437,27 +4429,13 @@
     "asin:B086RF6YJQ": {
       "ts": 1798880471,
       "price": 89.05
+    },
+    "asin:B0DQPRXJVT": {
+      "ts": 1798881407,
+      "price": 141.3
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "jogo",
-        "cartas",
-        "uno",
-        "show",
-        "mercy",
-        "mattel",
-        "games",
-        "56"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 6.94,
-      "ts": 1798794949.878892,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186003"
-    },
     {
       "tokens": [
         "conjunto",
@@ -13369,6 +13347,23 @@
       "ts": 1798880471.4587724,
       "channel": "QueresPoupar",
       "post_id": "querespoupar/379"
+    },
+    {
+      "tokens": [
+        "fossil",
+        "new",
+        "machine",
+        "relogio",
+        "cronografo",
+        "44",
+        "mm"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 141.3,
+      "ts": 1798881407.6822894,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/380"
     }
   ],
   "pending_verify": {},
@@ -13412,7 +13407,8 @@
     "openrouter:openrouter/free": [],
     "gemini-helium": [
       1798876982.816301,
-      1798879058.0952454
+      1798879058.0952454,
+      1798881409.627056
     ],
     "sambanova:gemma-4-31B-it": [],
     "sambanova:gpt-oss-120b": [],
@@ -13440,26 +13436,6 @@
   },
   "exhausted_models": {},
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "mattel",
-        "games",
-        "uno",
-        "show",
-        "mercy",
-        "168",
-        "cartas"
-      ],
-      "codes": [
-        "168"
-      ],
-      "strong_codes": [],
-      "price": 6.94,
-      "ts": 1798794964.4714465,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186003",
-      "produto": "Mattel Games UNO Show 'Em No Mercy (168 cartas)"
-    },
     {
       "tokens": [
         "tesa",
@@ -16278,7 +16254,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 164
+      "2027-01-02": 166
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16351,7 +16327,7 @@
       "2026-12-30": 346,
       "2026-12-31": 239,
       "2027-01-01": 316,
-      "2027-01-02": 62
+      "2027-01-02": 63
     },
     "vinted": {
       "2026-12-13": 6,
@@ -16369,7 +16345,7 @@
       "2027-01-01": 1
     },
     "tavily": {
-      "2027-01-02": 21
+      "2027-01-02": 22
     }
   },
   "channel_price_history": {
@@ -27417,24 +27393,18 @@
         "p": 89.05,
         "ch": "QueresPoupar"
       }
+    ],
+    "asin:B0DQPRXJVT": [
+      {
+        "ts": 1798881407,
+        "p": 141.3,
+        "ch": "QueresPoupar"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798877738,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306844",
-      "produto": "Lifewit Organizador armário suspenso com 5 prateleiras, 102 cm, cinzento (Unidade)",
-      "promo": 14.45,
-      "market": 16.25,
-      "disc": 11,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 14,45€ representa um novo mínimo histórico face ao valor habitual de 16,99€, mas o desconto real é de apenas 15%, não atingindo o limiar…",
-      "url": "https://portugalgeek.com/GcpAII"
-    },
     {
       "ts": 1798877774,
       "channel": "PortugalGeek",
@@ -27616,6 +27586,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 89,05 € na Amazon.es bate o valor de referência oficial da marca (119,90 €) e alinha-se com os melhores preços praticados no mercado nac…",
       "url": "https://www.amazon.es/dp/B086RF6YJQ"
+    },
+    {
+      "ts": 1798881418,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/380",
+      "produto": "Fossil New Machine Cronógrafo 44 mm (FS6096)",
+      "promo": 141.3,
+      "market": 161.1,
+      "disc": 12,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "A oferta fica a 141,30 € (-12% face aos 161,10 € no idealo.es e -30% face ao preço anterior indicado sem histórico verificado), não atingindo o patamar de 35%.…",
+      "url": "https://www.amazon.es/dp/B0DQPRXJVT"
     }
   ],
   "stage1_usage": {
@@ -27661,7 +27644,8 @@
       1798879566.3291461,
       1798879582.056934,
       1798880161.7575843,
-      1798880471.4587307
+      1798880471.4587307,
+      1798881407.6822503
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -28075,8 +28059,8 @@
         "super_published": 7
       },
       "2027-01-02": {
-        "seen": 9,
-        "evaluated": 8,
+        "seen": 10,
+        "evaluated": 9,
         "published": 1
       }
     }
@@ -28675,15 +28659,15 @@
       }
     },
     "2027-01-02": {
-      "e1_candidates": 46,
-      "e2_audited": 46,
+      "e1_candidates": 47,
+      "e2_audited": 47,
       "e2_approved": 24,
-      "e2_rejected": 19,
-      "e2_batches": 33,
-      "e2_batches_vision": 20,
+      "e2_rejected": 20,
+      "e2_batches": 34,
+      "e2_batches_vision": 21,
       "rej_low_disc": 44,
       "rej_no_sources": 41,
-      "rej_low_qual": 2,
+      "rej_low_qual": 3,
       "rej_dup": 15,
       "rej_local": 7,
       "amz_eu_checked": 5,
