@@ -1,56 +1,5 @@
 {
   "days": {
-    "2026-12-19": {
-      "summary_sent": true,
-      "summary_sent_at": "2026-12-19T22:43:33.146729+00:00",
-      "apify_usd_start": 1.8359899245260256,
-      "apify_cu_start": 0.0,
-      "scripts": {
-        "vinted_deals": {
-          "runs": 6,
-          "direct_ok": 20,
-          "direct_fail": 0,
-          "direct_items": 300,
-          "proxy_ok": 2,
-          "proxy_fail": 0,
-          "proxy_items": 30,
-          "apify_calls": 0,
-          "apify_items": 0,
-          "ai_calls": 67,
-          "ai_429": 1
-        }
-      },
-      "providers": {
-        "gemini": {
-          "calls": 67,
-          "ok": 66,
-          "err_429": 1,
-          "err_other": 0,
-          "tokens": 254930,
-          "models": {
-            "gemini-3.5-flash-lite": {
-              "calls": 63,
-              "ok": 62,
-              "err_429": 1,
-              "tokens": 244108
-            },
-            "gemini-3.1-flash-lite": {
-              "calls": 4,
-              "ok": 4,
-              "err_429": 0,
-              "tokens": 10822
-            }
-          }
-        }
-      },
-      "scrapers": {
-        "zenrows": {
-          "ok": 2,
-          "fail": 0,
-          "items": 30
-        }
-      }
-    },
     "2026-12-20": {
       "summary_sent": true,
       "summary_sent_at": "2026-12-20T22:56:30.730967+00:00",
@@ -1212,6 +1161,45 @@
               "ok": 1,
               "err_429": 0,
               "tokens": 8393
+            }
+          }
+        }
+      },
+      "scrapers": {}
+    },
+    "2027-01-02": {
+      "summary_sent": false,
+      "summary_sent_at": null,
+      "apify_usd_start": 2.38098766231997,
+      "apify_cu_start": 0.0,
+      "scripts": {
+        "vinted_deals": {
+          "runs": 1,
+          "direct_ok": 9,
+          "direct_fail": 0,
+          "direct_items": 432,
+          "proxy_ok": 0,
+          "proxy_fail": 0,
+          "proxy_items": 0,
+          "apify_calls": 0,
+          "apify_items": 0,
+          "ai_calls": 11,
+          "ai_429": 0
+        }
+      },
+      "providers": {
+        "gemini": {
+          "calls": 11,
+          "ok": 11,
+          "err_429": 0,
+          "err_other": 0,
+          "tokens": 123600,
+          "models": {
+            "gemini-3.1-flash-lite": {
+              "calls": 11,
+              "ok": 11,
+              "err_429": 0,
+              "tokens": 123600
             }
           }
         }
