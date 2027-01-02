@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292160",
     "bilbiamtengarsada/292161",
     "bilbiamtengarsada/292162",
     "descontosAinanas/185368",
@@ -2007,7 +2006,8 @@
     "descontosAinanas/186188",
     "descontosAinanas/186189",
     "descontosAinanas/186190",
-    "descontosAinanas/186195"
+    "descontosAinanas/186195",
+    "descontosAinanas/186196"
   ],
   "alerted_items": {
     "asin:B0CPW8DCBQ": {
@@ -3977,6 +3977,10 @@
     "asin:B0FKGT1BXC": {
       "ts": 1798867236,
       "price": 354.77
+    },
+    "asin:B0DHNBDG25": {
+      "ts": 1798868142,
+      "price": 38.62
     }
   },
   "evaluated_fingerprints": [
@@ -11086,6 +11090,22 @@
       "ts": 1798867236.602689,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186195"
+    },
+    {
+      "tokens": [
+        "pack",
+        "calcas",
+        "fato",
+        "treino",
+        "crianca",
+        "adolescente"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 38.62,
+      "ts": 1798868142.3872662,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186196"
     }
   ],
   "pending_verify": {},
@@ -13705,7 +13725,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 14
+      "2027-01-02": 15
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -24897,24 +24917,18 @@
         "p": 354.77,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0DHNBDG25": [
+      {
+        "ts": 1798868142,
+        "p": 38.62,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798842116,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186174",
-      "produto": "SIGG Garrafa de água Traveller MyPlanet 600ml",
-      "promo": 8.08,
-      "market": 12.31,
-      "disc": 34,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Desconto real de 55% face à mediana de mercado (17.97€). Marca de alta qualidade com preço significativamente abaixo do mercado. [Bloqueado Python (2.ª auditor…",
-      "url": "https://www.amazon.es/dp/B09MQXVC5Z"
-    },
     {
       "ts": 1798842364,
       "channel": "Descontos AINANAS",
@@ -25096,6 +25110,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A oferta apresenta um preço promocional de 35,61€ face ao valor base de 49,68€, mas a falta de ≥ 2 retalhistas independentes válidos na evidência impede a vali…",
       "url": "https://sh.ort.pt/bgd/?p=2042971-CZ"
+    },
+    {
+      "ts": 1798868142,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186196",
+      "produto": "Pack de 3 calças de fato de treino para criança e adolescente",
+      "promo": 38.62,
+      "market": 50.81,
+      "disc": 24,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O pack de 3 calças desce para 38,62€ (12,87€ cada), apresentando um desconto de cerca de 24% face ao preço anterior de referência, mas sem histórico verificado…",
+      "url": "https://www.amazon.es/dp/B0DHNBDG25"
     }
   ],
   "stage1_usage": {
@@ -25455,7 +25482,8 @@
       1798855674.9619246,
       1798865762.0926967,
       1798866339.3991616,
-      1798867236.6026366
+      1798867236.6026366,
+      1798868142.387222
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25674,8 +25702,8 @@
         "super_published": 14
       },
       "2027-01-02": {
-        "seen": 9,
-        "evaluated": 5,
+        "seen": 10,
+        "evaluated": 6,
         "published": 2
       }
     },
@@ -26462,7 +26490,7 @@
       "e2_batches": 6,
       "e2_batches_vision": 6,
       "rej_low_disc": 3,
-      "rej_no_sources": 2,
+      "rej_no_sources": 3,
       "rej_dup": 4,
       "rej_local": 1,
       "amz_eu_checked": 2,
