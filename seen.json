@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292214",
     "descontosAinanas/185421",
     "bilbiamtengarsada/292215",
     "bilbiamtengarsada/292216",
@@ -2007,7 +2006,8 @@
     "descontosAinanas/186213",
     "chollometro/91391",
     "querespoupar/378",
-    "descontosAinanas/186214"
+    "descontosAinanas/186214",
+    "descontosAinanas/186215"
   ],
   "alerted_items": {
     "asin:B0CBNR2ML6": {
@@ -4429,6 +4429,10 @@
     "asin:B097WL6QWT": {
       "ts": 1798879582,
       "price": 12.39
+    },
+    "asin:B07PDMJ3PM": {
+      "ts": 1798880161,
+      "price": 17.27
     }
   },
   "evaluated_fingerprints": [
@@ -13329,6 +13333,22 @@
       "ts": 1798879582.0569794,
       "channel": "QueresPoupar",
       "post_id": "querespoupar/378"
+    },
+    {
+      "tokens": [
+        "vestido",
+        "praia",
+        "tipo",
+        "camisa",
+        "unibelle",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 17.27,
+      "ts": 1798880161.7576213,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186215"
     }
   ],
   "pending_verify": {},
@@ -16238,7 +16258,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 162
+      "2027-01-02": 163
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16311,7 +16331,7 @@
       "2026-12-30": 346,
       "2026-12-31": 239,
       "2027-01-01": 316,
-      "2027-01-02": 56
+      "2027-01-02": 59
     },
     "vinted": {
       "2026-12-13": 6,
@@ -16329,7 +16349,7 @@
       "2027-01-01": 1
     },
     "tavily": {
-      "2027-01-02": 20
+      "2027-01-02": 21
     }
   },
   "channel_price_history": {
@@ -27377,24 +27397,18 @@
         "p": 12.39,
         "ch": "QueresPoupar"
       }
+    ],
+    "asin:B07PDMJ3PM": [
+      {
+        "ts": 1798880161,
+        "p": 17.27,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798877657,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306839",
-      "produto": "Bosch Professional Conjunto de Chaves 1600A016BU, 10 Peças, 8-19 mm",
-      "promo": 72.83,
-      "market": 103.78,
-      "disc": 30,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um preço promocional de 72,83€ face ao valor de referência de 103,78€, mas não existem preços de retalhistas independentes suficientes na ev…",
-      "url": "https://portugalgeek.com/VFTewv"
-    },
     {
       "ts": 1798877668,
       "channel": "PortugalGeek",
@@ -27576,6 +27590,19 @@
       "stage": "2.ª auditoria",
       "reason": "Preço habitual médio 17.47 EUR (mediana de 14.95 e 19.99). Promoção a 12.39 EUR gera poupança de 5.08 EUR (≈29%). Desconto abaixo do limiar de 35% e sem histór…",
       "url": "https://www.amazon.es/dp/B097WL6QWT"
+    },
+    {
+      "ts": 1798880161,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186215",
+      "produto": "UNibelle Vestido de praia tipo camisa para mulher",
+      "promo": 17.27,
+      "market": 30.49,
+      "disc": 43,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A marca UNibelle é uma marca genérica de marketplace sem presença comercial verificada em retalhistas independentes externos na evidência, impedindo uma valida…",
+      "url": "https://www.amazon.es/dp/B07PDMJ3PM"
     }
   ],
   "stage1_usage": {
@@ -27619,7 +27646,8 @@
       1798879056.4465134,
       1798879551.827428,
       1798879566.3291461,
-      1798879582.056934
+      1798879582.056934,
+      1798880161.7575843
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -27838,8 +27866,8 @@
         "super_published": 14
       },
       "2027-01-02": {
-        "seen": 28,
-        "evaluated": 20,
+        "seen": 29,
+        "evaluated": 21,
         "published": 5,
         "super_published": 2
       }
@@ -28640,7 +28668,7 @@
       "e2_batches": 33,
       "e2_batches_vision": 20,
       "rej_low_disc": 43,
-      "rej_no_sources": 40,
+      "rej_no_sources": 41,
       "rej_low_qual": 2,
       "rej_dup": 15,
       "rej_local": 5,
