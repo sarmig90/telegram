@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292148",
     "bilbiamtengarsada/292149",
     "bilbiamtengarsada/292150",
     "bilbiamtengarsada/292151",
@@ -2007,7 +2006,8 @@
     "querespoupar/368",
     "querespoupar/369",
     "querespoupar/370",
-    "querespoupar/371"
+    "querespoupar/371",
+    "querespoupar/372"
   ],
   "alerted_items": {
     "asin:B0CPW8DCBQ": {
@@ -3941,6 +3941,10 @@
     "asin:B0F4NVMJDW": {
       "ts": 1798848089,
       "price": 37.64
+    },
+    "asin:B0DQPWGJ6S": {
+      "ts": 1798848977,
+      "price": 236.62
     }
   },
   "evaluated_fingerprints": [
@@ -10992,6 +10996,21 @@
       "ts": 1798848089.7268105,
       "channel": "QueresPoupar",
       "post_id": "querespoupar/371"
+    },
+    {
+      "tokens": [
+        "emporio",
+        "armani",
+        "relogio",
+        "homem",
+        "quartzo"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 236.62,
+      "ts": 1798848977.0080748,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/372"
     }
   ],
   "pending_verify": {},
@@ -13544,7 +13563,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 2
+      "2027-01-02": 3
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13614,7 +13633,8 @@
       "2026-12-29": 471,
       "2026-12-30": 346,
       "2026-12-31": 239,
-      "2027-01-01": 316
+      "2027-01-01": 316,
+      "2027-01-02": 6
     },
     "vinted": {
       "2026-12-13": 6,
@@ -13632,7 +13652,7 @@
       "2027-01-01": 1
     },
     "tavily": {
-      "2027-01-02": 1
+      "2027-01-02": 2
     }
   },
   "channel_price_history": {
@@ -24735,24 +24755,18 @@
         "p": 37.64,
         "ch": "QueresPoupar"
       }
+    ],
+    "asin:B0DQPWGJ6S": [
+      {
+        "ts": 1798848977,
+        "p": 236.62,
+        "ch": "QueresPoupar"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798841023,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293135",
-      "produto": "Roborock F25 Ace Combo Aspirador vertical 5 em 1, 1 unidade",
-      "promo": 405.59,
-      "market": 328.38,
-      "disc": 0,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço médio de mercado 391,36 €, promoção 405,59 € → sem poupança (promoção mais cara que a média). [Bloqueado Python: relação qualidade/preço baixa — Roborock…",
-      "url": "https://www.amazon.es/dp/B0DPHX5BX1"
-    },
     {
       "ts": 1798841450,
       "channel": "Descontos AINANAS",
@@ -24934,6 +24948,19 @@
       "stage": "2.ª auditoria",
       "reason": "O desconto real face à mediana de mercado (43.86€) é de apenas 14%, sendo que o modelo exato é encontrado noutras lojas por 33.21€.",
       "url": "https://www.amazon.es/dp/B0F4NVMJDW"
+    },
+    {
+      "ts": 1798848980,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/372",
+      "produto": "Emporio Armani – Relógio de homem (Modelo genérico de quartzo)",
+      "promo": 236.62,
+      "market": 229.0,
+      "disc": 0,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 236,62 € fica acima do valor de relógios semelhantes no site oficial e apenas ligeiramente abaixo dos retalhistas, resultando num descon…",
+      "url": "https://www.amazon.es/dp/B0DQPWGJ6S"
     }
   ],
   "stage1_usage": {
@@ -25286,7 +25313,8 @@
       1798845410.1401324,
       1798846277.228984,
       1798847160.545935,
-      1798848089.7267761
+      1798848089.7267761,
+      1798848977.0080318
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25682,8 +25710,8 @@
         "super_published": 7
       },
       "2027-01-02": {
-        "seen": 1,
-        "evaluated": 1
+        "seen": 2,
+        "evaluated": 2
       }
     }
   },
@@ -26286,7 +26314,8 @@
       "e2_rejected": 1,
       "e2_batches": 1,
       "e2_batches_vision": 1,
-      "rej_low_disc": 1
+      "rej_low_disc": 2,
+      "amz_eu_checked": 1
     }
   }
 }
