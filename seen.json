@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "descontosAinanas/185368",
     "descontosAinanas/185369",
     "descontosAinanas/185370",
     "descontosAinanas/185371",
@@ -2007,7 +2006,8 @@
     "descontosAinanas/186195",
     "descontosAinanas/186196",
     "descontosAinanas/186197",
-    "descontosAinanas/186198"
+    "descontosAinanas/186198",
+    "descontosAinanas/186199"
   ],
   "alerted_items": {
     "asin:B091FBR74M": {
@@ -3969,6 +3969,10 @@
     "asin:B0D2CRHJB5": {
       "ts": 1798872364,
       "price": 7.62
+    },
+    "asin:B09TW215N7": {
+      "ts": 1798873272,
+      "price": 19.3
     }
   },
   "evaluated_fingerprints": [
@@ -11074,6 +11078,28 @@
       "ts": 1798872364.7703824,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186198"
+    },
+    {
+      "tokens": [
+        "secador",
+        "rowenta",
+        "karl",
+        "lagerfeld",
+        "studio",
+        "dry",
+        "2100w",
+        "tecnologia",
+        "ionica",
+        "niveis"
+      ],
+      "codes": [
+        "2100w"
+      ],
+      "strong_codes": [],
+      "price": 19.3,
+      "ts": 1798873272.6929646,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186199"
     }
   ],
   "pending_verify": {},
@@ -13656,7 +13682,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 18
+      "2027-01-02": 19
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -24848,24 +24874,18 @@
         "p": 7.62,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B09TW215N7": [
+      {
+        "ts": 1798873272,
+        "p": 19.3,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798842674,
-      "channel": "QueresPoupar",
-      "post_id": "querespoupar/365",
-      "produto": "Tommy Hilfiger, Camisola de malha (1 unidade)",
-      "promo": 51.45,
-      "market": 60.0,
-      "disc": 14,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "A oferta apresenta um preço de 51,45 €, mas não existem fontes independentes suficientes na evidência para validar o desconto real anunciado de 61% face ao mer…",
-      "url": "https://www.amazon.es/dp/B0FVXD4HNC"
-    },
     {
       "ts": 1798843283,
       "channel": "Dezcontos.pt",
@@ -25047,6 +25067,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A marca AovYoo é de cariz genérico/marketplace sem presença comercial em retalhistas independentes na evidência, impedindo uma auditoria rigorosa de mercado.",
       "url": "https://www.amazon.es/dp/B0D2CRHJB5"
+    },
+    {
+      "ts": 1798873272,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186199",
+      "produto": "Rowenta x Karl Lagerfeld Studio Dry CV581LF0 (1 unidade)",
+      "promo": 19.3,
+      "market": 29.48,
+      "disc": 35,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O secador é encontrado em retalhistas independentes entre 29,48€ e 29,90€, situando-se a promoção da Amazon a 19,30€ abaixo do preço habitual de mercado. No en…",
+      "url": "https://www.amazon.es/dp/B09TW215N7"
     }
   ],
   "stage1_usage": {
@@ -25409,7 +25442,8 @@
       1798867236.6026366,
       1798868142.387222,
       1798872351.5895157,
-      1798872364.7703369
+      1798872364.7703369,
+      1798873272.6929314
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25628,8 +25662,8 @@
         "super_published": 14
       },
       "2027-01-02": {
-        "seen": 12,
-        "evaluated": 8,
+        "seen": 13,
+        "evaluated": 9,
         "published": 2
       }
     },
@@ -26415,7 +26449,7 @@
       "e2_rejected": 3,
       "e2_batches": 6,
       "e2_batches_vision": 6,
-      "rej_low_disc": 4,
+      "rej_low_disc": 5,
       "rej_no_sources": 4,
       "rej_dup": 4,
       "rej_local": 1,
