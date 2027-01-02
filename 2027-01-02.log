@@ -2530,3 +2530,33 @@
 09:50:57 | INFO | [QueresPoupar] Sem novas publicações.
 09:50:57 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
 09:50:57 | INFO | [O Segredo da Poupança] Sem novas publicações.
+
+===== RUN 2027-01-02 09:55:57 WET (#53281235640) =====
+09:55:57 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+09:55:58 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293144 (ASIN=B0GYF7BKVV, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:56:01 | INFO | Pesquisa web [tinysearch] 'adidas Linear S Duffel Saco de desporto preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [178 hoje, 772 mês]
+09:56:04 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): adidas Linear S Duffel | Saco de desporto (1 unidade) — O preço promocional de 19,82€ fica abaixo da média de mercado (aprox. 24,50€), representando um desconto real de 19%, insuficiente para o patamar de imperdível. [Bloqueado Python: mediana real 24.95 EUR -> -21%]
+09:56:04 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293145 (ASIN=B0FJPCHZ2T, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+09:56:08 | INFO | TinyFetch: 2/2 URL(s) lidos -> 1 preço(s) extraído(s) [72/900 hoje, 388 mês]
+09:56:08 | INFO | Pesquisa web [tinysearch] 'SKINITY SKIN CARE Dispositivo facial antirrugas com luz LED vermelha preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 1/2 lojas indep. relevantes) [179 hoje, 773 mês]
+09:56:10 | INFO | Pesquisa web [tavily] 'SKINITY SKIN CARE Dispositivo facial antirrugas com luz LED vermelha preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [24/32 hoje, 24 mês]
+09:56:18 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (10.44 EUR vs mediana 39.99 EUR, -74%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+09:56:19 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+09:56:19 | INFO | [PortugalGeek] Sem novas publicações.
+09:56:19 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+09:56:19 | INFO | [Descontos AINANAS] Sem novas publicações.
+09:56:20 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+09:56:20 | INFO | [Chollometro] Sem novas publicações.
+09:56:20 | INFO | [QueresPoupar] Encontradas 20 publicações na pré-visualização.
+09:56:20 | INFO | [QueresPoupar] Sem novas publicações.
+09:56:20 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
+09:56:20 | INFO | [O Segredo da Poupança] Sem novas publicações.
+09:56:22 | INFO | Pesquisa reviews [tinysearch] 'SKINITY SKIN CARE Dispositivo facial antirrugas com luz review pros cons problemas' -> 9 resultado(s) [180 hoje, 774 mês]
+09:56:22 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+09:56:25 | WARNING | Modelo gemini-helium indisponível (503) — failover imediato (sem descontar quota local).
+09:56:25 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+09:57:10 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+09:57:10 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+09:57:12 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+09:57:12 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+09:57:16 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): SKINITY SKIN CARE Dispositivo facial antirrugas com luz LED vermelha, 1 unidade — Marca genérica de fraca relevância sem retalhistas independentes para validação do preço de mercado ou histórico. Desconto rejeitado por falta de fontes comparáveis e baixo valor real. [Bloqueado Python: relação qualidade/preço baixa — Produto genérico de marca branca sem evidência de eficaz tecnologia de radiofrequência ou fototerapia.]
