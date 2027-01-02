@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "descontosAinanas/185473",
     "descontosAinanas/185474",
     "chollometro/91266",
     "chollometro/91267",
@@ -2007,7 +2006,8 @@
     "querespoupar/394",
     "bilbiamtengarsada/293229",
     "bilbiamtengarsada/293230",
-    "descontosAinanas/186266"
+    "descontosAinanas/186266",
+    "descontosAinanas/186267"
   ],
   "alerted_items": {
     "asin:B0BRYFGYHZ": {
@@ -4577,6 +4577,10 @@
     "asin:B0FVY91T1Q": {
       "ts": 1798894287,
       "price": 17.69
+    },
+    "asin:B0CZPGLXC7": {
+      "ts": 1798894544,
+      "price": 15.47
     }
   },
   "evaluated_fingerprints": [
@@ -13698,6 +13702,21 @@
       "ts": 1798894287.2023344,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186266"
+    },
+    {
+      "tokens": [
+        "calcoes",
+        "cargo",
+        "adidas",
+        "essentials",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 15.47,
+      "ts": 1798894544.6919975,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186267"
     }
   ],
   "pending_verify": {},
@@ -16965,7 +16984,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 370
+      "2027-01-02": 371
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17060,27 +17079,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DBLV1MTS": [
-      {
-        "ts": 1798539133,
-        "p": 20.32,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0G4WN9GD9": [
-      {
-        "ts": 1798539146,
-        "p": 12.85,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B000NIB81E": [
-      {
-        "ts": 1798539199,
-        "p": 63.21,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0DQWHV1GC": [
       {
         "ts": 1798539671,
@@ -28070,24 +28068,18 @@
         "p": 17.69,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0CZPGLXC7": [
+      {
+        "ts": 1798894544,
+        "p": 15.47,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798889756,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293214",
-      "produto": "Milka | Tablete de chocolate de leite, 125 g x 4",
-      "promo": 4.45,
-      "market": 5.56,
-      "disc": 20,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O pack de 4 tabletes custa 4,45€ na Amazon, enquanto no Continente o valor equivalente para 4 unidades é de 5,56€, representando um desconto de 20% que não ati…",
-      "url": "https://www.amazon.es/dp/B009NUG624"
-    },
     {
       "ts": 1798891011,
       "channel": "Descontos AINANAS",
@@ -28269,6 +28261,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O creme de 80ml apresenta-se a 17,69€ na Amazon.es face ao preço regular de referência de 30,00€ na Farmacia.pt, traduzindo-se num desconto real de 41%. [Bloqu…",
       "url": "https://www.amazon.es/dp/B0FVY91T1Q"
+    },
+    {
+      "ts": 1798894544,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186267",
+      "produto": "Calções cargo adidas Essentials para mulher (1 unidade)",
+      "promo": 15.47,
+      "market": 17.74,
+      "disc": 13,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 15,47 € na Amazon.es é o mais baixo encontrado no mercado, superando os valores de 17,50 € na Adidas e 17,99 € no El Corte Inglés. [Bloq…",
+      "url": "https://www.amazon.es/dp/B0CZPGLXC7"
     }
   ],
   "stage1_usage": {
@@ -28443,7 +28448,8 @@
       1798893987.4271116,
       1798894249.8055003,
       1798894271.9407945,
-      1798894287.2022946
+      1798894287.2022946,
+      1798894544.6919556
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -28668,8 +28674,8 @@
         "super_published": 14
       },
       "2027-01-02": {
-        "seen": 80,
-        "evaluated": 47,
+        "seen": 81,
+        "evaluated": 48,
         "published": 14,
         "super_published": 6
       }
@@ -29470,7 +29476,7 @@
       "e2_rejected": 33,
       "e2_batches": 77,
       "e2_batches_vision": 51,
-      "rej_low_disc": 86,
+      "rej_low_disc": 87,
       "rej_no_sources": 74,
       "rej_low_qual": 4,
       "rej_dup": 52,
