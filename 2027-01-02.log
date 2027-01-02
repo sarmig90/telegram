@@ -4076,3 +4076,30 @@
 13:40:40 | INFO | [QueresPoupar] Sem novas publicações.
 13:40:41 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
 13:40:41 | INFO | [O Segredo da Poupança] Sem novas publicações.
+
+===== RUN 2027-01-02 13:45:44 WET (#53305776317) =====
+13:45:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+13:45:44 | INFO | [Dezcontos.pt] Sem novas publicações.
+13:45:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+13:45:45 | INFO | [PortugalGeek] Sem novas publicações.
+13:45:45 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+13:45:45 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186269 (ASIN=B0FJM3MZ9T, modelo=gemini-3.5-flash-lite)...
+13:45:49 | INFO | Pesquisa web [tinysearch] 'Shaver Corporal Philips Series 3000 com proteção da pele impermeável preço Portugal Espanha' -> 6 resultados (2 com preço | acumulado: 2/2 lojas indep. relevantes) [377 hoje, 971 mês]
+13:45:53 | INFO | [Descontos AINANAS] Candidato aprovado no crivo Python (27.65 EUR vs mediana 40.65 EUR, -32%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+13:45:53 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+13:45:54 | INFO | [Chollometro] A avaliar chollometro/91406 (ASIN=B07FXRS4ZW, modelo=gemini-3.5-flash-lite)...
+13:45:58 | INFO | Pesquisa web [tinysearch] 'Barra LED Philips Hue Play preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 3/2 lojas indep. relevantes) [378 hoje, 972 mês]
+13:46:08 | WARNING | API Gemini indisponível (503 em 4.6s) em gemini-3.5-flash-lite. Nova tentativa em 8s...
+13:46:24 | INFO | Amazon EU [B07FXRS4ZW]: 3/3 lidas (ok=2, captcha=0, indisp=0, nao_fba=0) -> nenhuma mais barata que 60.97 € [207/900 hoje, 523 mês]
+13:46:24 | INFO | [Chollometro] Rejeitado (gemini-3.5-flash-lite | alta): Philips Hue Barra LED Play solo (1 unidade) — O preço promocional de 60.97€ representa um desconto real de cerca de 13% face ao preço oficial de referência em Portugal (69.95€), ficando aquém do limiar de 35% necessário para ser considerado imperdível. [Bloqueado Python: mediana real 82.75 EUR -> -26%]
+13:46:25 | INFO | [QueresPoupar] Encontradas 20 publicações na pré-visualização.
+13:46:25 | INFO | [QueresPoupar] Ignorado (duplicado entre canais — já avaliado em Dezcontos.pt / bilbiamtengarsada/293027): querespoupar/398
+13:46:25 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
+13:46:25 | INFO | [O Segredo da Poupança] Sem novas publicações.
+13:46:27 | INFO | Pesquisa reviews [tinysearch] 'Philips Body Groomer Series 3000 BG3480/15 Aparador Corporal review pros cons problemas' -> 10 resultado(s) [379 hoje, 973 mês]
+13:46:27 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+13:46:27 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+13:46:27 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+13:46:27 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+13:46:27 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+13:47:18 | INFO | [Descontos AINANAS] Rejeitado na 2.ª auditoria (baixa): Philips Body Groomer Series 3000 BG3480/15, 1 unidade — Desconto real de 36% validado face ao preço oficial da marca (42,99€), cumprindo o critério de imperdivel. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s) externa(s) válida(s) em precos_mercado_encontrados, mínimo 2]
