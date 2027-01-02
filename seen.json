@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "descontosAinanas/185474",
     "chollometro/91266",
     "chollometro/91267",
     "bilbiamtengarsada/292331",
@@ -2007,7 +2006,8 @@
     "bilbiamtengarsada/293229",
     "bilbiamtengarsada/293230",
     "descontosAinanas/186266",
-    "descontosAinanas/186267"
+    "descontosAinanas/186267",
+    "querespoupar/395"
   ],
   "alerted_items": {
     "asin:B0BRYFGYHZ": {
@@ -2636,10 +2636,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0G865Y85W": {
-      "ts": 1798808152,
-      "price": 625.78
-    },
     "asin:B0BYDYJ4N7": {
       "ts": 1798808476,
       "price": 5.68
@@ -4581,33 +4577,13 @@
     "asin:B0CZPGLXC7": {
       "ts": 1798894544,
       "price": 15.47
+    },
+    "asin:B0DPJ7MC5D": {
+      "ts": 1798894870,
+      "price": 12.19
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "frigorifico",
-        "combinado",
-        "candy",
-        "fresco",
-        "300",
-        "409l",
-        "total",
-        "frost",
-        "circle",
-        "zona",
-        "fresh"
-      ],
-      "codes": [
-        "300",
-        "409l"
-      ],
-      "strong_codes": [],
-      "price": 625.78,
-      "ts": 1798808152.1767278,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186066"
-    },
     {
       "tokens": [
         "lactovit",
@@ -13717,6 +13693,21 @@
       "ts": 1798894544.6919975,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186267"
+    },
+    {
+      "tokens": [
+        "playmobil",
+        "my",
+        "life",
+        "parque",
+        "caes"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 12.19,
+      "ts": 1798894870.4558995,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/395"
     }
   ],
   "pending_verify": {},
@@ -16984,7 +16975,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 371
+      "2027-01-02": 372
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17079,13 +17070,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DQWHV1GC": [
-      {
-        "ts": 1798539671,
-        "p": 100.64,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B087S12Q62": [
       {
         "ts": 1798539964,
@@ -28081,19 +28065,6 @@
   "watchlist": [],
   "recent_rejections": [
     {
-      "ts": 1798891011,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186251",
-      "produto": "Razer Seiren V3 Chroma, 1 unidade",
-      "promo": 93.38,
-      "market": 121.4,
-      "disc": 23,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Desconto real de 30,5% face à mediana de mercado. Não atinge o limiar de 35% nem existe prova de mínimo histórico para validar a via dos 20%.",
-      "url": "https://www.amazon.es/dp/B0GY1GLNDT"
-    },
-    {
       "ts": 1798892454,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186257",
@@ -28274,6 +28245,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 15,47 € na Amazon.es é o mais baixo encontrado no mercado, superando os valores de 17,50 € na Adidas e 17,99 € no El Corte Inglés. [Bloq…",
       "url": "https://www.amazon.es/dp/B0CZPGLXC7"
+    },
+    {
+      "ts": 1798894870,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/395",
+      "produto": "Produto não identificado",
+      "promo": 0.0,
+      "market": 0.0,
+      "disc": 0,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "",
+      "url": "https://www.amazon.es/dp/B0DPJ7MC5D"
     }
   ],
   "stage1_usage": {
@@ -28449,7 +28433,8 @@
       1798894249.8055003,
       1798894271.9407945,
       1798894287.2022946,
-      1798894544.6919556
+      1798894544.6919556,
+      1798894870.4558597
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -28869,8 +28854,8 @@
         "super_published": 7
       },
       "2027-01-02": {
-        "seen": 24,
-        "evaluated": 23,
+        "seen": 25,
+        "evaluated": 24,
         "published": 7,
         "super_published": 4
       }
@@ -29477,7 +29462,7 @@
       "e2_batches": 77,
       "e2_batches_vision": 51,
       "rej_low_disc": 87,
-      "rej_no_sources": 74,
+      "rej_no_sources": 75,
       "rej_low_qual": 4,
       "rej_dup": 52,
       "rej_local": 16,
