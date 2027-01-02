@@ -2254,3 +2254,37 @@
 08:40:46 | INFO | [QueresPoupar] Sem novas publicações.
 08:40:47 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
 08:40:47 | INFO | [O Segredo da Poupança] Sem novas publicações.
+
+===== RUN 2027-01-02 08:45:44 WET (#53274041201) =====
+08:45:44 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+08:45:44 | INFO | [Dezcontos.pt] Sem novas publicações.
+08:45:45 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+08:45:45 | INFO | [PortugalGeek] Sem novas publicações.
+08:45:45 | INFO | [Descontos AINANAS] Encontradas 19 publicações na pré-visualização.
+08:45:46 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186212 (ASIN=B0HDYLVK1N, modelo=gemini-3.5-flash-lite)...
+08:45:49 | INFO | Pesquisa web [tinysearch] 'Manta elétrica VIWAVE 180 130 cm com 6 níveis de preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [159 hoje, 753 mês]
+08:45:51 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): VIWAVE Manta elétrica 180 x 130 cm — Apenas foi encontrada uma fonte independente válida com preço de mercado (45,73 €), resultando num desconto real de cerca de 16% face aos 38,35 € anunciados, o que não atinge o limiar mínimo de 35% necessário para o estatuto de imperdível e carece de uma segunda fonte para confiança alta.
+08:45:52 | INFO | [Descontos AINANAS] A avaliar descontosAinanas/186213 (ASIN=B0DQTXPQRR, modelo=gemini-3.5-flash-lite)...
+08:45:55 | INFO | Pesquisa web [tinysearch] 'Pack de 2 microfones de lapela sem fios WARM BOX preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [160 hoje, 754 mês]
+08:46:06 | INFO | [Descontos AINANAS] Rejeitado (gemini-3.5-flash-lite | baixa): WARM BOX Pack de 2 microfones de lapela sem fios — O pack de 2 microfones WARM BOX está a 16,80€ na Amazon.es, face aos 22,69€ cobrados pela iMassa em Portugal, traduzindo-se num desconto real de cerca de 26%. [Bloqueado Python: apenas 1 fonte(s) externa(s) válida(s), mínimo 2]
+08:46:06 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+08:46:06 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91391
+08:46:07 | INFO | [QueresPoupar] Encontradas 20 publicações na pré-visualização.
+08:46:07 | INFO | [QueresPoupar] A avaliar querespoupar/378 (ASIN=B097WL6QWT, modelo=gemini-3.5-flash-lite)...
+08:46:11 | INFO | Pesquisa web [tinysearch] 'L'Oréal Accord Parfait Sérum com cor Light preço Portugal Espanha' -> 6 resultados (3 com preço | acumulado: 3/2 lojas indep. relevantes) [161 hoje, 755 mês]
+08:46:22 | INFO | [QueresPoupar] Candidato aprovado no crivo Python (12.39 EUR vs mediana 18.9 EUR, -34%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+08:46:22 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
+08:46:22 | INFO | [O Segredo da Poupança] Sem novas publicações.
+08:46:23 | INFO | Pesquisa reviews [tinysearch] 'L'Oréal Accord Parfait Sérum com cor Tom 2-3 review pros cons problemas' -> 10 resultado(s) [162 hoje, 756 mês]
+08:46:23 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+08:47:07 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+08:47:07 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+08:47:52 | WARNING | Modelo gemini-4-hydrogen indisponível (504) — failover imediato (sem descontar quota local).
+08:47:52 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.8-flash (thinking=LOW)...
+08:47:54 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:47:54 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
+08:47:56 | WARNING | Modelo gemini-3.6-flash indisponível (503) — failover imediato (sem descontar quota local).
+08:47:56 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (1 imagem(ns))...
+08:49:11 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+08:49:11 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+08:49:12 | INFO | [QueresPoupar] Rejeitado na 2.ª auditoria (baixa): L'Oréal Accord Parfait Sérum com cor Tom 2-3 Light 30 ml — Preço habitual médio 17.47 EUR (mediana de 14.95 e 19.99). Promoção a 12.39 EUR gera poupança de 5.08 EUR (≈29%). Desconto abaixo do limiar de 35% e sem histórico de descontos, logo não é imperdível.
