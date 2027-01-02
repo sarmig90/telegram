@@ -8,9 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292335",
-    "bilbiamtengarsada/292336",
-    "bilbiamtengarsada/292337",
     "bilbiamtengarsada/292338",
     "bilbiamtengarsada/292339",
     "bilbiamtengarsada/292340",
@@ -2007,7 +2004,10 @@
     "bilbiamtengarsada/293231",
     "querespoupar/396",
     "chollometro/91405",
-    "querespoupar/397"
+    "querespoupar/397",
+    "descontosAinanas/186269",
+    "chollometro/91406",
+    "querespoupar/398"
   ],
   "alerted_items": {
     "asin:B0GGT8L3Q1": {
@@ -2600,14 +2600,6 @@
     }
   },
   "evaluated_items": {
-    "asin:B0DJDHDZZG": {
-      "ts": 1798810870,
-      "price": 38.2
-    },
-    "asin:B09N2Z4KSR": {
-      "ts": 1798810881,
-      "price": 8.46
-    },
     "asin:B0DH595MYF": {
       "ts": 1798811149,
       "price": 8.43
@@ -4456,48 +4448,21 @@
     "asin:B07417JWRR": {
       "ts": 1798896668,
       "price": 10.61
+    },
+    "asin:B0FJM3MZ9T": {
+      "ts": 1798897553,
+      "price": 27.65
+    },
+    "asin:B07FXRS4ZW": {
+      "ts": 1798897579,
+      "price": 60.97
+    },
+    "asin:B0788C784T": {
+      "ts": 1798897585,
+      "price": 19.03
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "invicta",
-        "relogio",
-        "analogico",
-        "quartzo",
-        "mulher",
-        "bracelete",
-        "aco",
-        "inoxidavel",
-        "prateada"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 38.2,
-      "ts": 1798810870.8912258,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293023"
-    },
-    {
-      "tokens": [
-        "rimmel",
-        "london",
-        "lasting",
-        "finish",
-        "coverage",
-        "base",
-        "maquilhagem",
-        "po",
-        "12",
-        "10"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 8.46,
-      "ts": 1798810881.4612288,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293024"
-    },
     {
       "tokens": [
         "nivea",
@@ -13097,6 +13062,45 @@
       "ts": 1798896668.4716718,
       "channel": "QueresPoupar",
       "post_id": "querespoupar/397"
+    },
+    {
+      "tokens": [
+        "shaver",
+        "corporal",
+        "philips",
+        "series",
+        "3000",
+        "protecao",
+        "pele",
+        "impermeavel",
+        "autonomia",
+        "80"
+      ],
+      "codes": [
+        "3000"
+      ],
+      "strong_codes": [
+        "3000"
+      ],
+      "price": 27.65,
+      "ts": 1798897553.1013052,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186269"
+    },
+    {
+      "tokens": [
+        "barra",
+        "led",
+        "philips",
+        "hue",
+        "play"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 60.97,
+      "ts": 1798897579.2445862,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91406"
     }
   ],
   "pending_verify": {},
@@ -13211,7 +13215,8 @@
       1798892154.3383474,
       1798893164.3134272,
       1798893342.8273005,
-      1798894290.2384334
+      1798894290.2384334,
+      1798897587.312131
     ]
   },
   "exhausted_models": {
@@ -16193,7 +16198,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 376
+      "2027-01-02": 379
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16266,7 +16271,7 @@
       "2026-12-30": 346,
       "2026-12-31": 239,
       "2027-01-01": 316,
-      "2027-01-02": 204
+      "2027-01-02": 207
     },
     "vinted": {
       "2026-12-13": 6,
@@ -27277,37 +27282,25 @@
         "p": 10.61,
         "ch": "QueresPoupar"
       }
+    ],
+    "asin:B0FJM3MZ9T": [
+      {
+        "ts": 1798897553,
+        "p": 27.65,
+        "ch": "Descontos AINANAS"
+      }
+    ],
+    "asin:B07FXRS4ZW": [
+      {
+        "ts": 1798897579,
+        "p": 60.97,
+        "ch": "Chollometro"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798893067,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293219",
-      "produto": "Advance Veterinary Diets Gastroenteric Sensitive Gato Peru 7,5 kg",
-      "promo": 53.1,
-      "market": 71.52,
-      "disc": 26,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o preço promocional de 53,10 € apresentar um desconto de 26% face à referência visual de 71,52 €, a confiança é baixa por falta de fontes independent…",
-      "url": "https://www.amazon.es/dp/B0DJ1BK3NG"
-    },
-    {
-      "ts": 1798893089,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293220",
-      "produto": "Ninja CRISPi Fritadeira de ar portátil 4 em 1 com recipientes de 3,8 L e 1,4 L",
-      "promo": 120.97,
-      "market": 145.31,
-      "disc": 17,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 120,97 € é o mais baixo encontrado no mercado português, batendo os 123,33 € da Leroy Merlin e a mediana de mercado de 145,31 €. [Bloque…",
-      "url": "https://www.amazon.es/dp/B0F99K7DS9"
-    },
     {
       "ts": 1798893105,
       "channel": "Dezcontos.pt",
@@ -27476,6 +27469,32 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "Trata-se de uma recopilação genérica de moda masculina na Amazon sem um produto específico, impedindo a verificação de preços de mercado.",
       "url": "https://www.chollometro.com/ofertas/recopilacion-moda-hombre-amazon-2140040?utm_source=telegram&utm_medium=social&utm_content=chollometro"
+    },
+    {
+      "ts": 1798897584,
+      "channel": "Chollometro",
+      "post_id": "chollometro/91406",
+      "produto": "Philips Hue Barra LED Play solo (1 unidade)",
+      "promo": 60.97,
+      "market": 82.75,
+      "disc": 26,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 60.97€ representa um desconto real de cerca de 13% face ao preço oficial de referência em Portugal (69.95€), ficando aquém do limiar de…",
+      "url": "https://www.amazon.es/dp/B07FXRS4ZW"
+    },
+    {
+      "ts": 1798897638,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186269",
+      "produto": "Philips Body Groomer Series 3000 BG3480/15, 1 unidade",
+      "promo": 27.65,
+      "market": 42.99,
+      "disc": 36,
+      "conf": "baixa",
+      "stage": "2.ª auditoria",
+      "reason": "Desconto real de 36% validado face ao preço oficial da marca (42,99€), cumprindo o critério de imperdivel. [Bloqueado Python (2.ª auditoria): apenas 1 fonte(s)…",
+      "url": "https://www.amazon.es/dp/B0FJM3MZ9T"
     }
   ],
   "stage1_usage": {
@@ -27655,7 +27674,9 @@
       1798894870.4558597,
       1798895761.3429632,
       1798896349.6747932,
-      1798896668.4716296
+      1798896668.4716296,
+      1798897553.1012669,
+      1798897579.2445476
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -27880,8 +27901,8 @@
         "super_published": 14
       },
       "2027-01-02": {
-        "seen": 82,
-        "evaluated": 48,
+        "seen": 83,
+        "evaluated": 49,
         "published": 14,
         "super_published": 6
       }
@@ -27985,8 +28006,8 @@
         "super_published": 1
       },
       "2027-01-02": {
-        "seen": 20,
-        "evaluated": 5,
+        "seen": 21,
+        "evaluated": 6,
         "published": 3,
         "super_published": 2
       }
@@ -28075,7 +28096,7 @@
         "super_published": 7
       },
       "2027-01-02": {
-        "seen": 27,
+        "seen": 28,
         "evaluated": 25,
         "published": 8,
         "super_published": 4
@@ -28676,18 +28697,18 @@
       }
     },
     "2027-01-02": {
-      "e1_candidates": 114,
-      "e2_audited": 114,
+      "e1_candidates": 115,
+      "e2_audited": 115,
       "e2_approved": 77,
-      "e2_rejected": 33,
-      "e2_batches": 78,
-      "e2_batches_vision": 51,
-      "rej_low_disc": 88,
-      "rej_no_sources": 76,
+      "e2_rejected": 34,
+      "e2_batches": 79,
+      "e2_batches_vision": 52,
+      "rej_low_disc": 89,
+      "rej_no_sources": 77,
       "rej_low_qual": 4,
-      "rej_dup": 53,
+      "rej_dup": 54,
       "rej_local": 18,
-      "amz_eu_checked": 31,
+      "amz_eu_checked": 32,
       "ss_private_sent": 4,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
