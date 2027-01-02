@@ -8,8 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "descontosAinanas/185440",
-    "descontosAinanas/185441",
     "bilbiamtengarsada/292267",
     "chollometro/91259",
     "bilbiamtengarsada/292268",
@@ -2007,7 +2005,9 @@
     "descontosAinanas/186231",
     "bilbiamtengarsada/293175",
     "bilbiamtengarsada/293176",
-    "chollometro/91397"
+    "chollometro/91397",
+    "descontosAinanas/186232",
+    "querespoupar/386"
   ],
   "alerted_items": {
     "asin:B0GR9JWH4T": {
@@ -2621,6 +2621,10 @@
     "asin:B0FWL8H1Z9": {
       "ts": 1798886574,
       "price": 27.24
+    },
+    "asin:B0D3J6TYYC": {
+      "ts": 1798886893,
+      "price": 24.94
     }
   },
   "evaluated_items": {
@@ -4579,6 +4583,14 @@
     "asin:B0FWL8H1Z9": {
       "ts": 1798886391,
       "price": 27.24
+    },
+    "asin:B00J28D3DW": {
+      "ts": 1798886743,
+      "price": 5.07
+    },
+    "asin:B0D3J6TYYC": {
+      "ts": 1798886750,
+      "price": 24.94
     }
   },
   "evaluated_fingerprints": [
@@ -13866,6 +13878,21 @@
       "ts": 1798886391.3099742,
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/293176"
+    },
+    {
+      "tokens": [
+        "tommy",
+        "jeans",
+        "sophie",
+        "calcas",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 24.94,
+      "ts": 1798886750.2377567,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/386"
     }
   ],
   "pending_verify": {},
@@ -13954,7 +13981,8 @@
       1798877487.6012158,
       1798878229.2911794,
       1798878809.6513057,
-      1798885138.6332502
+      1798885138.6332502,
+      1798886842.9179642
     ]
   },
   "exhausted_models": {
@@ -16969,6 +16997,22 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/293176",
       "produto": "Pepe Jeans Calças de ganga Cash corte direito para homem"
+    },
+    {
+      "tokens": [
+        "tommy",
+        "jeans",
+        "sophie",
+        "calcas",
+        "mulher"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 24.94,
+      "ts": 1798886893.2601516,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/386",
+      "produto": "Tommy Jeans Sophie, Calças de ganga para mulher, 1 unidade"
     }
   ],
   "tg_update_offset": 162590798,
@@ -17027,7 +17071,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 252
+      "2027-01-02": 254
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -28151,6 +28195,13 @@
         "p": 27.24,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B0D3J6TYYC": [
+      {
+        "ts": 1798886750,
+        "p": 24.94,
+        "ch": "QueresPoupar"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -28451,7 +28502,8 @@
       1798886274.2821898,
       1798886282.903413,
       1798886381.0477061,
-      1798886391.309936
+      1798886391.309936,
+      1798886750.2377124
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -28676,7 +28728,7 @@
         "super_published": 14
       },
       "2027-01-02": {
-        "seen": 45,
+        "seen": 46,
         "evaluated": 31,
         "published": 8,
         "super_published": 2
@@ -28871,9 +28923,10 @@
         "super_published": 7
       },
       "2027-01-02": {
-        "seen": 15,
-        "evaluated": 14,
-        "published": 1
+        "seen": 16,
+        "evaluated": 15,
+        "published": 2,
+        "super_published": 1
       }
     }
   },
@@ -29471,16 +29524,16 @@
       }
     },
     "2027-01-02": {
-      "e1_candidates": 74,
-      "e2_audited": 74,
-      "e2_approved": 45,
+      "e1_candidates": 75,
+      "e2_audited": 75,
+      "e2_approved": 46,
       "e2_rejected": 26,
-      "e2_batches": 52,
-      "e2_batches_vision": 37,
+      "e2_batches": 53,
+      "e2_batches_vision": 38,
       "rej_low_disc": 61,
       "rej_no_sources": 57,
       "rej_low_qual": 4,
-      "rej_dup": 28,
+      "rej_dup": 29,
       "rej_local": 10,
       "amz_eu_checked": 14,
       "ss_private_sent": 3,
@@ -29499,13 +29552,13 @@
           "5xx": 8
         },
         "gemini-4-hydrogen": {
-          "5xx": 13
+          "5xx": 14
         },
         "gemini-3.8-flash": {
-          "5xx": 11
+          "5xx": 12
         },
         "gemini-3.6-flash": {
-          "5xx": 9
+          "5xx": 10
         }
       }
     }
