@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "chollometro/91262",
     "bilbiamtengarsada/292293",
     "bilbiamtengarsada/292294",
     "bilbiamtengarsada/292295",
@@ -2007,17 +2006,10 @@
     "descontosAinanas/186242",
     "descontosAinanas/186243",
     "bilbiamtengarsada/293200",
-    "querespoupar/388"
+    "querespoupar/388",
+    "bilbiamtengarsada/293201"
   ],
   "alerted_items": {
-    "asin:B0F6VJ71CG": {
-      "ts": 1798802146,
-      "price": 15.18
-    },
-    "asin:B0DR1N3Q8H": {
-      "ts": 1798802173,
-      "price": 44.83
-    },
     "asin:B0CP48P4ZP": {
       "ts": 1798802459,
       "price": 10.16
@@ -4590,6 +4582,10 @@
     "asin:B0FDL8P7K5": {
       "ts": 1798888568,
       "price": 14.34
+    },
+    "asin:B0GTQ2VFHV": {
+      "ts": 1798888610,
+      "price": 33.54
     }
   },
   "evaluated_fingerprints": [
@@ -13805,6 +13801,27 @@
       "ts": 1798888568.620752,
       "channel": "QueresPoupar",
       "post_id": "querespoupar/388"
+    },
+    {
+      "tokens": [
+        "finish",
+        "quantum",
+        "all",
+        "in",
+        "pastilhas",
+        "maquina",
+        "lavar",
+        "loica",
+        "240"
+      ],
+      "codes": [
+        "240"
+      ],
+      "strong_codes": [],
+      "price": 33.54,
+      "ts": 1798888610.7231343,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293201"
     }
   ],
   "pending_verify": {},
@@ -13929,42 +13946,6 @@
     }
   },
   "alerted_fingerprints": [
-    {
-      "tokens": [
-        "vero",
-        "moda",
-        "vmlea",
-        "cardigan",
-        "malha",
-        "as",
-        "riscas",
-        "mulher"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 15.18,
-      "ts": 1798802146.5359294,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292975",
-      "produto": "VERO MODA VMLEA Cárdigan de malha às riscas para mulher, 1 unidade"
-    },
-    {
-      "tokens": [
-        "lee",
-        "daren",
-        "regular",
-        "straight",
-        "calcas",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 44.83,
-      "ts": 1798802173.1297498,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292977",
-      "produto": "Lee Daren Regular Straight Calças de Ganga para Homem (1 unidade)"
-    },
     {
       "tokens": [
         "nerf",
@@ -17048,7 +17029,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 303
+      "2027-01-02": 304
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17143,20 +17124,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0DM2KM6T5": [
-      {
-        "ts": 1798533898,
-        "p": 40.26,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0FTYXBM2S": [
-      {
-        "ts": 1798533912,
-        "p": 13.3,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0F2F6YPCV": [
       {
         "ts": 1798533946,
@@ -28166,24 +28133,18 @@
         "p": 14.34,
         "ch": "QueresPoupar"
       }
+    ],
+    "asin:B0GTQ2VFHV": [
+      {
+        "ts": 1798888610,
+        "p": 33.54,
+        "ch": "Dezcontos.pt"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798887124,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293180",
-      "produto": "BDBKMG Aquecedor elétrico WD-228, 1 unidade",
-      "promo": 17.0,
-      "market": 20.32,
-      "disc": 16,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O aquecedor BDBKMG encontra-se a um preço promocional de 17,00€ na Amazon.es, abaixo do registo habitual de 20,32€ nas restantes plataformas, representando um…",
-      "url": "https://www.amazon.es/dp/B0HGX9T38C"
-    },
     {
       "ts": 1798887148,
       "channel": "Descontos AINANAS",
@@ -28365,6 +28326,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O tablet encontra-se a 456,42 € na Amazon, ficando abaixo dos retalhistas nacionais habituais (529,99 € na Worten e 569,00 € na PcComponentes), representando u…",
       "url": "https://www.amazon.es/dp/B0GVGPK7Q7"
+    },
+    {
+      "ts": 1798888610,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293201",
+      "produto": "Finish Quantum All in 1, Pack 240 unidades (3x 80 un.)",
+      "promo": 33.54,
+      "market": 39.97,
+      "disc": 16,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O pack de 240 pastilhas fica a 33,54€ (0,14€/un.), abaixo do preço de mercado nas grandes superfícies (cerca de 39,97€ para quantidade equivalente) e com um de…",
+      "url": "https://www.amazon.es/dp/B0GTQ2VFHV"
     }
   ],
   "stage1_usage": {
@@ -28498,7 +28472,8 @@
       1798888355.5781903,
       1798888377.685522,
       1798888538.21027,
-      1798888568.6207075
+      1798888568.6207075,
+      1798888610.7230961
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -28614,8 +28589,8 @@
         "super_published": 29
       },
       "2027-01-02": {
-        "seen": 58,
-        "evaluated": 47,
+        "seen": 59,
+        "evaluated": 48,
         "published": 22,
         "super_published": 13
       }
@@ -29525,7 +29500,7 @@
       "e2_rejected": 28,
       "e2_batches": 62,
       "e2_batches_vision": 43,
-      "rej_low_disc": 74,
+      "rej_low_disc": 75,
       "rej_no_sources": 60,
       "rej_low_qual": 4,
       "rej_dup": 35,
@@ -29534,8 +29509,8 @@
       "ss_private_sent": 3,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
-          "to": 11,
-          "429": 1
+          "429": 1,
+          "to": 11
         },
         "groq:openai/gpt-oss-120b": {
           "429": 3
@@ -29552,12 +29527,12 @@
           "5xx": 14
         },
         "gemini-3.8-flash": {
-          "5xx": 16,
-          "429": 1
+          "429": 1,
+          "5xx": 16
         },
         "gemini-3.6-flash": {
-          "5xx": 12,
-          "429": 1
+          "429": 1,
+          "5xx": 12
         }
       }
     }
