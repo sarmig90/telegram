@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292334",
     "bilbiamtengarsada/292335",
     "bilbiamtengarsada/292336",
     "bilbiamtengarsada/292337",
@@ -2007,7 +2006,8 @@
     "chollometro/91404",
     "bilbiamtengarsada/293231",
     "querespoupar/396",
-    "chollometro/91405"
+    "chollometro/91405",
+    "querespoupar/397"
   ],
   "alerted_items": {
     "asin:B0HJWWYMJT": {
@@ -2597,6 +2597,10 @@
     "asin:B0D17R7MWM": {
       "ts": 1798894363,
       "price": 6.7
+    },
+    "asin:B07417JWRR": {
+      "ts": 1798896748,
+      "price": 10.61
     }
   },
   "evaluated_items": {
@@ -4460,6 +4464,10 @@
     },
     "url:chollometro.com/ofertas/recopilacion-moda-hombre-amazon-2140040": {
       "ts": 1798896349
+    },
+    "asin:B07417JWRR": {
+      "ts": 1798896668,
+      "price": 10.61
     }
   },
   "evaluated_fingerprints": [
@@ -13119,6 +13127,24 @@
       "ts": 1798896349.6748345,
       "channel": "Chollometro",
       "post_id": "chollometro/91405"
+    },
+    {
+      "tokens": [
+        "christina",
+        "aguilera",
+        "definition",
+        "eau",
+        "parfum",
+        "feminina",
+        "50",
+        "ml"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.61,
+      "ts": 1798896668.4716718,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/397"
     }
   ],
   "pending_verify": {},
@@ -13168,7 +13194,8 @@
       1798890762.9268327,
       1798892882.8556056,
       1798893778.87404,
-      1798894065.8902783
+      1798894065.8902783,
+      1798896744.6708305
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -16152,6 +16179,25 @@
       "channel": "Dezcontos.pt",
       "post_id": "bilbiamtengarsada/293229",
       "produto": "Enervit Protein Snack, Coco e Chocolate Negro, Pack de 8 barras (27g cada)"
+    },
+    {
+      "tokens": [
+        "christina",
+        "aguilera",
+        "definition",
+        "eau",
+        "parfum",
+        "feminina",
+        "50",
+        "ml"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 10.61,
+      "ts": 1798896748.5029297,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/397",
+      "produto": "Christina Aguilera Definition Eau de Parfum feminina 50 ml"
     }
   ],
   "tg_update_offset": 162590798,
@@ -16210,7 +16256,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 374
+      "2027-01-02": 376
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27294,6 +27340,13 @@
         "p": 1.64,
         "ch": "Dezcontos.pt"
       }
+    ],
+    "asin:B07417JWRR": [
+      {
+        "ts": 1798896668,
+        "p": 10.61,
+        "ch": "QueresPoupar"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -27671,7 +27724,8 @@
       1798894544.6919556,
       1798894870.4558597,
       1798895761.3429632,
-      1798896349.6747932
+      1798896349.6747932,
+      1798896668.4716296
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -28091,9 +28145,9 @@
         "super_published": 7
       },
       "2027-01-02": {
-        "seen": 26,
-        "evaluated": 24,
-        "published": 7,
+        "seen": 27,
+        "evaluated": 25,
+        "published": 8,
         "super_published": 4
       }
     }
@@ -28692,11 +28746,11 @@
       }
     },
     "2027-01-02": {
-      "e1_candidates": 113,
-      "e2_audited": 113,
-      "e2_approved": 76,
+      "e1_candidates": 114,
+      "e2_audited": 114,
+      "e2_approved": 77,
       "e2_rejected": 33,
-      "e2_batches": 77,
+      "e2_batches": 78,
       "e2_batches_vision": 51,
       "rej_low_disc": 88,
       "rej_no_sources": 76,
@@ -28708,7 +28762,7 @@
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
           "429": 1,
-          "to": 17
+          "to": 18
         },
         "groq:openai/gpt-oss-120b": {
           "429": 4
