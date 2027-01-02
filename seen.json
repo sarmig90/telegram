@@ -8,8 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292291",
-    "bilbiamtengarsada/292292",
     "chollometro/91262",
     "bilbiamtengarsada/292293",
     "bilbiamtengarsada/292294",
@@ -2007,7 +2005,9 @@
     "bilbiamtengarsada/293198",
     "bilbiamtengarsada/293199",
     "descontosAinanas/186242",
-    "descontosAinanas/186243"
+    "descontosAinanas/186243",
+    "bilbiamtengarsada/293200",
+    "querespoupar/388"
   ],
   "alerted_items": {
     "asin:B0F6VJ71CG": {
@@ -2625,25 +2625,17 @@
     "asin:B0FWKQCT9V": {
       "ts": 1798888514,
       "price": 20.33
+    },
+    "asin:B07NJSHNF2": {
+      "ts": 1798888577,
+      "price": 14.86
+    },
+    "asin:B0FDL8P7K5": {
+      "ts": 1798888587,
+      "price": 14.34
     }
   },
   "evaluated_items": {
-    "asin:B0GZW3L47B": {
-      "ts": 1798801915,
-      "price": 9.64
-    },
-    "url:dezcontos.pt/oferta/microscopio-yidoroye-1200x-b0fkgnx98p": {
-      "ts": 1798801926,
-      "price": 33.74
-    },
-    "asin:B0F6VJ71CG": {
-      "ts": 1798801952,
-      "price": 15.18
-    },
-    "asin:B0DR1N3Q8H": {
-      "ts": 1798801963,
-      "price": 44.83
-    },
     "asin:B0CP48P4ZP": {
       "ts": 1798802219,
       "price": 10.16
@@ -4590,74 +4582,17 @@
     "asin:B0FWKQCT9V": {
       "ts": 1798888377,
       "price": 20.33
+    },
+    "asin:B07NJSHNF2": {
+      "ts": 1798888538,
+      "price": 14.86
+    },
+    "asin:B0FDL8P7K5": {
+      "ts": 1798888568,
+      "price": 14.34
     }
   },
   "evaluated_fingerprints": [
-    {
-      "tokens": [
-        "bresdk",
-        "jelly",
-        "soutien",
-        "aro",
-        "costuras",
-        "mulher"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 9.64,
-      "ts": 1798801915.3341665,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292973"
-    },
-    {
-      "tokens": [
-        "yidoroye",
-        "microscopio",
-        "digital",
-        "infantil",
-        "ecra",
-        "camara",
-        "ampliacao",
-        "1200x"
-      ],
-      "codes": [
-        "1200x"
-      ],
-      "strong_codes": [],
-      "price": 33.74,
-      "ts": 1798801926.1340504,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292974"
-    },
-    {
-      "tokens": [
-        "ha",
-        "modelos",
-        "promo"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 15.18,
-      "ts": 1798801952.197564,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292975"
-    },
-    {
-      "tokens": [
-        "lee",
-        "daren",
-        "calcas",
-        "corte",
-        "direito",
-        "homem"
-      ],
-      "codes": [],
-      "strong_codes": [],
-      "price": 44.83,
-      "ts": 1798801963.3903809,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/292977"
-    },
     {
       "tokens": [
         "nerf",
@@ -13838,6 +13773,38 @@
       "ts": 1798888377.6855586,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186242"
+    },
+    {
+      "tokens": [
+        "levi's",
+        "free",
+        "normal",
+        "buckle",
+        "cinto",
+        "castanho",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.86,
+      "ts": 1798888538.2103128,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293200"
+    },
+    {
+      "tokens": [
+        "tommy",
+        "hilfiger",
+        "t-shirt",
+        "cor-de-rosa",
+        "xl"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.34,
+      "ts": 1798888568.620752,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/388"
     }
   ],
   "pending_verify": {},
@@ -13880,7 +13847,8 @@
       1798886562.7746964,
       1798888291.0521755,
       1798888503.0025146,
-      1798888510.9204874
+      1798888510.9204874,
+      1798888571.834346
     ],
     "groq:llama-3.3-70b-versatile": [],
     "groq:qwen/qwen3.8-27b": [
@@ -13946,6 +13914,16 @@
     },
     "gemini-4-hydrogen": {
       "ts": 1798887171,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.8-flash": {
+      "ts": 1798888571,
+      "kind": "rpd",
+      "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
+    },
+    "gemini-3.6-flash": {
+      "ts": 1798888571,
       "kind": "rpd",
       "detail": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo…"
     }
@@ -16976,6 +16954,42 @@
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186242",
       "produto": "Jack & Jones Hoodie Relaxed Fit para homem, 1 unidade"
+    },
+    {
+      "tokens": [
+        "levi's",
+        "free",
+        "normal",
+        "buckle",
+        "cinto",
+        "castanho",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.86,
+      "ts": 1798888577.1530886,
+      "channel": "Dezcontos.pt",
+      "post_id": "bilbiamtengarsada/293200",
+      "produto": "Levi's Free Normal Buckle Cinto castanho para homem, 1 unidade"
+    },
+    {
+      "tokens": [
+        "tommy",
+        "hilfiger",
+        "t-shirt",
+        "core",
+        "essential",
+        "cor-de-rosa",
+        "xl"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 14.34,
+      "ts": 1798888587.974543,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/388",
+      "produto": "Tommy Hilfiger T-shirt Core Essential Cor-de-rosa, XL, 1 unidade"
     }
   ],
   "tg_update_offset": 162590798,
@@ -17008,7 +17022,7 @@
       "2026-12-30": 45,
       "2026-12-31": 45,
       "2027-01-01": 45,
-      "2027-01-02": 23
+      "2027-01-02": 24
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -17034,7 +17048,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 299
+      "2027-01-02": 303
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -17129,66 +17143,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B07DNZCTQH": [
-      {
-        "ts": 1798037831,
-        "p": 27.3,
-        "ch": "Descontos AINANAS"
-      },
-      {
-        "ts": 1798226504,
-        "p": 25.6,
-        "ch": "Dezcontos.pt"
-      },
-      {
-        "ts": 1798364495,
-        "p": 25.6,
-        "ch": "Descontos AINANAS"
-      },
-      {
-        "ts": 1798533669,
-        "p": 25.6,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0F8VZZSTN": [
-      {
-        "ts": 1798533699,
-        "p": 13.21,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B096FQL3J4": [
-      {
-        "ts": 1797951754,
-        "p": 20.32,
-        "ch": "Descontos AINANAS"
-      },
-      {
-        "ts": 1798201870,
-        "p": 20.32,
-        "ch": "Dezcontos.pt"
-      },
-      {
-        "ts": 1798533746,
-        "p": 14.97,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B09KY15HLG": [
-      {
-        "ts": 1798533761,
-        "p": 19.3,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0D1YFF493": [
-      {
-        "ts": 1798533780,
-        "p": 14.22,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B0DM2KM6T5": [
       {
         "ts": 1798533898,
@@ -28198,6 +28152,20 @@
         "p": 20.33,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B07NJSHNF2": [
+      {
+        "ts": 1798888538,
+        "p": 14.86,
+        "ch": "Dezcontos.pt"
+      }
+    ],
+    "asin:B0FDL8P7K5": [
+      {
+        "ts": 1798888568,
+        "p": 14.34,
+        "ch": "QueresPoupar"
+      }
     ]
   },
   "dynamic_excludes": [],
@@ -28528,7 +28496,9 @@
       1798888333.998209,
       1798888342.8394608,
       1798888355.5781903,
-      1798888377.685522
+      1798888377.685522,
+      1798888538.21027,
+      1798888568.6207075
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -28644,10 +28614,10 @@
         "super_published": 29
       },
       "2027-01-02": {
-        "seen": 57,
-        "evaluated": 46,
-        "published": 21,
-        "super_published": 12
+        "seen": 58,
+        "evaluated": 47,
+        "published": 22,
+        "super_published": 13
       }
     },
     "descontosainanas": {
@@ -28948,10 +28918,10 @@
         "super_published": 7
       },
       "2027-01-02": {
-        "seen": 17,
-        "evaluated": 16,
-        "published": 3,
-        "super_published": 1
+        "seen": 18,
+        "evaluated": 17,
+        "published": 4,
+        "super_published": 2
       }
     }
   },
@@ -29549,11 +29519,11 @@
       }
     },
     "2027-01-02": {
-      "e1_candidates": 90,
-      "e2_audited": 90,
-      "e2_approved": 59,
+      "e1_candidates": 92,
+      "e2_audited": 92,
+      "e2_approved": 61,
       "e2_rejected": 28,
-      "e2_batches": 61,
+      "e2_batches": 62,
       "e2_batches_vision": 43,
       "rej_low_disc": 74,
       "rej_no_sources": 60,
@@ -29564,7 +29534,8 @@
       "ss_private_sent": 3,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
-          "to": 11
+          "to": 11,
+          "429": 1
         },
         "groq:openai/gpt-oss-120b": {
           "429": 3
@@ -29581,10 +29552,12 @@
           "5xx": 14
         },
         "gemini-3.8-flash": {
-          "5xx": 16
+          "5xx": 16,
+          "429": 1
         },
         "gemini-3.6-flash": {
-          "5xx": 12
+          "5xx": 12,
+          "429": 1
         }
       }
     }
