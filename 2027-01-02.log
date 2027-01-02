@@ -3315,3 +3315,52 @@
 11:16:51 | INFO | [QueresPoupar] Sem novas publicações.
 11:16:52 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
 11:16:52 | INFO | [O Segredo da Poupança] Sem novas publicações.
+
+===== RUN 2027-01-02 11:20:47 WET (#53290139087) =====
+11:20:47 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+11:20:48 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293202 (ASIN=B0DNNNGMV7, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:20:53 | INFO | Pesquisa web [tinysearch] 'Levi's Red Tab Vintage Tee T-shirt às riscas para homem preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [305 hoje, 899 mês]
+11:20:56 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (15.2 EUR vs mediana 21.32 EUR, -29%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:20:57 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293203 (ASIN=B085HWPLQ4, modelo=gemini-3.5-flash-lite)...
+11:21:03 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [164/900 hoje, 480 mês]
+11:21:03 | INFO | Pesquisa web [tinysearch] 'OhO sunshine Óculos de sol desportivos Bluetooth com áudio e preço Portugal Espanha' -> 4 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [306 hoje, 900 mês]
+11:21:03 | INFO | Pesquisa [tavily] no teto diário (32/32) — a avançar na cadeia.
+11:21:03 | INFO | Pesquisa web [exa] 'OhO sunshine Óculos de sol desportivos Bluetooth com áudio e preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 0/2 lojas indep. relevantes) [25/45 hoje, 70 mês]
+11:21:07 | INFO | Pesquisa web [ddgs] 'OhO sunshine Óculos de sol desportivos Bluetooth com áudio e preço Portugal Espanha' -> 2 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [12 hoje, 72 mês]
+11:21:10 | WARNING | Erro na pesquisa ddgs (OhO sunshine Óculos de sol preço): No results found.
+11:21:12 | INFO | Pesquisa histórico Amazon [tinysearch] 'B085HWPLQ4 camelcamelcamel keepa savemoney historico precio amazon.es' -> 5 resultados (0 histórico, 0 retalhistas) [307 hoje, 901 mês]
+11:21:14 | INFO | Pesquisa histórico Amazon [exa] 'B085HWPLQ4 camelcamelcamel keepa savemoney historico precio amazon.es' -> 4 resultados (0 histórico, 0 retalhistas) [26/45 hoje, 71 mês]
+11:21:17 | INFO | Pesquisa histórico Amazon [ddgs] 'B085HWPLQ4 camelcamelcamel keepa savemoney historico precio amazon.es' -> 6 resultados (0 histórico, 0 retalhistas) [13 hoje, 73 mês]
+11:21:24 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): OhO sunshine Óculos de sol desportivos Bluetooth com áudio e lentes fotocromáticas UV400, 1 unidade — Apesar do desconto aparente de 66% face à média apresentada, a falta de retalhistas independentes na evidência e a ausência de histórico de preço verificado externo impede a validação rigorosa da oferta.
+11:21:25 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293204 (ASIN=B0DJDPMS13, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:21:27 | INFO | Pesquisa web [tinysearch] 'PUMA CLOUDSPUN T-shirt desportiva de corte folgado para mulher preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [308 hoje, 902 mês]
+11:21:34 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (8.03 EUR vs mediana 35.0 EUR, -77%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+11:21:34 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293205 (ASIN=B0DQNHV2VS, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+11:21:56 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+11:21:56 | INFO | Pesquisa web [tinysearch] 'Gigabyte B850M DS3H Placa-mãe para AMD Ryzen série 9000 com preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [309 hoje, 903 mês]
+11:22:18 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+11:22:18 | INFO | Pesquisa web [tinysearch] 'Gigabyte B850M DS3H Placa-mãe para AMD Ryzen série preço Portugal Espanha' -> 6 resultados (1 com preço | acumulado: 1/2 lojas indep. relevantes) [310 hoje, 904 mês]
+11:22:18 | INFO | Pesquisa web [exa] 'Gigabyte B850M DS3H Placa-mãe para AMD Ryzen série 9000 com preço Portugal Espanha' -> 5 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [27/45 hoje, 72 mês]
+11:22:28 | INFO | Amazon EU [B0DQNHV2VS]: 3/3 lidas (ok=0, captcha=0, indisp=0, nao_fba=3) -> nenhuma mais barata que 100.86 € [167/900 hoje, 483 mês]
+11:22:28 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): Gigabyte B850M DS3H Motherboard — O preço promocional de 100,86€ é significativamente inferior ao valor praticado pelos retalhistas nacionais (médias a rondar os 147-150€), representando um excelente desconto real de 32% face ao mercado. [Bloqueado Python: teto média 90d 121.03 EUR (lojas 148.66 EUR) -> -17%]
+11:22:28 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+11:22:28 | INFO | [PortugalGeek] Sem novas publicações.
+11:22:29 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+11:22:29 | INFO | [Descontos AINANAS] Sem novas publicações.
+11:22:29 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+11:22:29 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91399
+11:22:29 | INFO | [QueresPoupar] Encontradas 20 publicações na pré-visualização.
+11:22:29 | INFO | [QueresPoupar] Sem novas publicações.
+11:22:30 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
+11:22:30 | INFO | [O Segredo da Poupança] Sem novas publicações.
+11:22:31 | INFO | Pesquisa reviews [tinysearch] 'Levi's Red Tab Vintage Tee | T-shirt às review pros cons problemas' -> 10 resultado(s) [311 hoje, 905 mês]
+11:22:32 | INFO | Pesquisa reviews [tinysearch] 'Puma T-shirt Run Cloudspun Ss Tee (Mulher review pros cons problemas' -> 10 resultado(s) [312 hoje, 906 mês]
+11:22:32 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+11:22:32 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+11:22:32 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+11:22:32 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+11:22:32 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+11:23:48 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+11:23:48 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+11:23:50 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (alta): Levi's Red Tab Vintage Tee, 1 unidade — Preço habitual médio 24,50 €; promoção 15,20 € gera poupança de 9,30 € (38 %). Desconto superior a 35 % confirma a oferta como imperdível. [Bloqueado Python (2.ª auditoria): teto média 90d 21.32 EUR (lojas 24.50 EUR) -> -29%]
+11:23:55 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (15/95 hoje)): Puma Cloudspun T‑shirt, 1 unidade (-77% / 26.97 EUR)
