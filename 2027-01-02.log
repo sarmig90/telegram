@@ -2560,3 +2560,50 @@
 09:57:12 | WARNING | Modelo gemini-3.8-flash indisponível (503) — failover imediato (sem descontar quota local).
 09:57:12 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-3.6-flash (thinking=LOW)...
 09:57:16 | INFO | [Dezcontos.pt] Rejeitado na 2.ª auditoria (baixa): SKINITY SKIN CARE Dispositivo facial antirrugas com luz LED vermelha, 1 unidade — Marca genérica de fraca relevância sem retalhistas independentes para validação do preço de mercado ou histórico. Desconto rejeitado por falta de fontes comparáveis e baixo valor real. [Bloqueado Python: relação qualidade/preço baixa — Produto genérico de marca branca sem evidência de eficaz tecnologia de radiofrequência ou fototerapia.]
+
+===== RUN 2027-01-02 10:01:06 WET (#53281785317) =====
+10:01:06 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+10:01:07 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293146 (ASIN=B0C8T7SRYL, modelo=gemini-3.5-flash-lite)...
+10:01:13 | INFO | Pesquisa web [tinysearch] 'NIVEA MEN POWER Creme facial anti-manchas e antirrugas FPS 30 preço Portugal Espanha' -> 6 resultados (4 com preço | acumulado: 4/2 lojas indep. relevantes) [181 hoje, 775 mês]
+10:01:15 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (13.03 EUR vs mediana 21.23 EUR, -39%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:01:15 | INFO | [Dezcontos.pt] Ignorado (já avaliado asin:B08P4YPB8Q): bilbiamtengarsada/293147
+10:01:16 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293148 (ASIN=B0D4DSK37X, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:01:40 | WARNING | Erro temporário na TinyFetch (The read operation timed out).
+10:01:40 | INFO | Pesquisa web [tinysearch] 'Grupo Erik Disney Mickey Caneta retrátil multicolor com 10 cores preço Portugal Espanha' -> 6 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [182 hoje, 776 mês]
+10:02:02 | INFO | TinyFetch: 3/3 URL(s) lidos -> 0 preço(s) extraído(s) [75/900 hoje, 391 mês]
+10:02:02 | INFO | Pesquisa web [tavily] 'Grupo Erik Disney Mickey Caneta retrátil multicolor com 10 cores preço Portugal Espanha' -> 5 resultados (1 com preço | acumulado: 0/2 lojas indep. relevantes) [25/32 hoje, 25 mês]
+10:02:03 | INFO | Pesquisa web [exa] 'Grupo Erik Disney Mickey Caneta retrátil multicolor com 10 cores preço Portugal Espanha' -> 6 resultados (6 com preço | acumulado: 5/2 lojas indep. relevantes) [13/45 hoje, 58 mês]
+10:02:11 | INFO | [Dezcontos.pt] Candidato aprovado no crivo Python (4.05 EUR vs mediana 6.95 EUR, -42%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+10:02:12 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293149 (ASIN=B0DBRD87RW, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:02:15 | INFO | Ignorado resultado com URL inválido/redirecionado para categoria: https://esmaltacioneslaestrella.es/pulverizador-para-aceite -> https://esmaltacioneslaestrella.es/pulverizador-para-aceite/
+10:02:38 | INFO | TinyFetch: 1/1 URL(s) lidos -> 0 preço(s) extraído(s) [76/900 hoje, 392 mês]
+10:02:38 | INFO | Pesquisa web [tinysearch] 'CXINYI Pulverizador de azeite de 470 ml com base de preço Portugal Espanha' -> 3 resultados (0 com preço | acumulado: 0/2 lojas indep. relevantes) [183 hoje, 777 mês]
+10:02:41 | INFO | Pesquisa web [tinysearch] 'CXINYI Pulverizador de azeite de ml com base preço Portugal Espanha' -> 4 resultados (4 com preço | acumulado: 2/2 lojas indep. relevantes) [184 hoje, 778 mês]
+10:02:49 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | baixa): CXINYI Pulverizador de azeite 470 ml com base de silicone — Apesar do desconto aparente face à média da plataforma, a ausência de comparadores de preço exatos para esta capacidade e marca genérica limita a fiabilidade da poupança real.
+10:02:50 | INFO | [Dezcontos.pt] A avaliar bilbiamtengarsada/293150 (ASIN=B0H44S6HVB, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+10:02:54 | INFO | Pesquisa web [tinysearch] 'CHEELBORSI Carro telecomandado Monster Truck à escala 1 16 até preço Portugal Espanha' -> 4 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [185 hoje, 779 mês]
+10:03:08 | INFO | Amazon EU [B0H44S6HVB]: 3/3 lidas (ok=0, captcha=0, indisp=2, nao_fba=1) -> nenhuma mais barata que 56.90 € [79/900 hoje, 395 mês]
+10:03:08 | INFO | [Dezcontos.pt] Rejeitado (gemini-3.5-flash-lite | alta): CHEELBORSI Carro telecomandado Monster Truck 9502E à escala 1:16 — O produto encontra-se ao preço mínimo de mercado de 56,90€, representando um desconto de 23% face à média habitual de 74,19€. Não atinge o limiar de imperdibilidade por não acumular desconto >= 35%.
+10:03:08 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+10:03:08 | INFO | [PortugalGeek] Sem novas publicações.
+10:03:09 | INFO | [Descontos AINANAS] Encontradas 20 publicações na pré-visualização.
+10:03:09 | INFO | [Descontos AINANAS] Sem novas publicações.
+10:03:09 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+10:03:09 | INFO | [Chollometro] Ignorado (filtro local): chollometro/91395
+10:03:09 | INFO | [QueresPoupar] Encontradas 20 publicações na pré-visualização.
+10:03:09 | INFO | [QueresPoupar] A avaliar querespoupar/383 (ASIN=B0G39DFX2N, modelo=gemini-3.5-flash-lite)...
+10:03:30 | INFO | TinyFetch: 3/3 URL(s) lidos -> 1 preço(s) extraído(s) [82/900 hoje, 398 mês]
+10:03:30 | INFO | Pesquisa web [tinysearch] 'BRA Antistick Inox Conjunto de 3 frigideiras preço Portugal Espanha' -> 4 resultados (2 com preço | acumulado: 1/2 lojas indep. relevantes) [186 hoje, 780 mês]
+10:03:31 | INFO | Pesquisa web [tavily] 'BRA Antistick Inox Conjunto de 3 frigideiras preço Portugal Espanha' -> 2 resultados (2 com preço | acumulado: 3/2 lojas indep. relevantes) [26/32 hoje, 26 mês]
+10:03:39 | INFO | [QueresPoupar] Rejeitado (gemini-3.5-flash-lite | baixa): BRA Antistick Inox – Conjunto de 3 frigideiras — Apesar do desconto anunciado de 34%, a falta de dados suficientes de preços em retalhistas independentes na evidência impede a confirmação exata do preço de mercado habitual.
+10:03:39 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
+10:03:39 | INFO | [O Segredo da Poupança] Sem novas publicações.
+10:03:40 | INFO | Pesquisa reviews [tinysearch] 'Grupo Erik Disney Mickey Caneta retrátil multicolor com review pros cons problemas' -> 10 resultado(s) [187 hoje, 781 mês]
+10:03:40 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-helium (thinking=LOW)...
+10:04:25 | WARNING | Modelo gemini-helium indisponível (504) — failover imediato (sem descontar quota local).
+10:04:25 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:04:57 | INFO | [Dezcontos.pt] Contradição recuperada na 2.ª auditoria (5 lojas indep., -42%): Grupo Erik Disney Mickey Caneta retrátil multicolor 10 cores (B3DGE017, 1 un.)
+10:04:59 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (1/16 hoje)): Grupo Erik Disney Mickey Caneta retrátil multicolor 10 cores (B3DGE017, 1 un.) (-42% / 2.9 EUR)
+10:05:00 | INFO | Pesquisa reviews [tinysearch] 'Nivea Men Power Creme facial anti-manchas e antirrugas review pros cons problemas' -> 9 resultado(s) [188 hoje, 782 mês]
+10:05:00 | INFO | A executar 2.ª auditoria em lote (1 item(ns), 1 imagem(ns)) com gemini-4-hydrogen (thinking=LOW)...
+10:05:18 | INFO | [Dezcontos.pt] PUBLICADO NO TELEGRAM [COMPENSA] (gemini-3.5-flash-lite | Validado em lote por gemini-4-hydrogen (2/16 hoje)): Nivea Men Power Creme Facial Anti-Manchas e Antirrugas 2 em 1 FPS 30, 50 ml (-39% / 8.2 EUR)
