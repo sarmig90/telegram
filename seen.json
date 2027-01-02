@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "descontosAinanas/185370",
     "descontosAinanas/185371",
     "descontosAinanas/185372",
     "descontosAinanas/185373",
@@ -2007,7 +2006,8 @@
     "descontosAinanas/186197",
     "descontosAinanas/186198",
     "descontosAinanas/186199",
-    "chollometro/91386"
+    "chollometro/91386",
+    "descontosAinanas/186200"
   ],
   "alerted_items": {
     "asin:B091FBR74M": {
@@ -3977,6 +3977,10 @@
     "asin:B09TW215N7": {
       "ts": 1798873272,
       "price": 19.3
+    },
+    "asin:B0G64J6TML": {
+      "ts": 1798873846,
+      "price": 7.09
     }
   },
   "evaluated_fingerprints": [
@@ -11125,6 +11129,24 @@
       "ts": 1798873543.5177248,
       "channel": "Chollometro",
       "post_id": "chollometro/91386"
+    },
+    {
+      "tokens": [
+        "po",
+        "texturizante",
+        "cabelo",
+        "volume",
+        "imediato",
+        "fixacao",
+        "flexivel",
+        "invisivel"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 7.09,
+      "ts": 1798873846.688221,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186200"
     }
   ],
   "pending_verify": {},
@@ -13733,7 +13755,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 21
+      "2027-01-02": 22
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -24930,24 +24952,18 @@
         "p": 19.3,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0G64J6TML": [
+      {
+        "ts": 1798873846,
+        "p": 7.09,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798843283,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293137",
-      "produto": "TENQUAN | Pack de 4 pares de meias antiderrapantes para pilates (2 packs de 2)",
-      "promo": 11.28,
-      "market": 32.5,
-      "disc": 65,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O produto apresenta um desconto real de 65% face ao preço habitual de referência indicado, situando-se significativamente abaixo do mercado. [Bloqueado Python:…",
-      "url": "https://www.amazon.es/dp/B09NBGD53J"
-    },
     {
       "ts": 1798843598,
       "channel": "Dezcontos.pt",
@@ -25129,6 +25145,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O secador é encontrado em retalhistas independentes entre 29,48€ e 29,90€, situando-se a promoção da Amazon a 19,30€ abaixo do preço habitual de mercado. No en…",
       "url": "https://www.amazon.es/dp/B09TW215N7"
+    },
+    {
+      "ts": 1798873846,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186200",
+      "produto": "Hair Styling Powder, Pó texturizante para cabelo 30 g",
+      "promo": 7.09,
+      "market": 10.16,
+      "disc": 30,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um desconto de 30% face ao preço anterior indicado, mas a falta de dados suficientes em retalhistas independentes impede a validação rigoros…",
+      "url": "https://www.amazon.es/dp/B0G64J6TML"
     }
   ],
   "stage1_usage": {
@@ -25493,7 +25522,8 @@
       1798872351.5895157,
       1798872364.7703369,
       1798873272.6929314,
-      1798873543.5176797
+      1798873543.5176797,
+      1798873846.688178
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25712,8 +25742,8 @@
         "super_published": 14
       },
       "2027-01-02": {
-        "seen": 13,
-        "evaluated": 9,
+        "seen": 14,
+        "evaluated": 10,
         "published": 2
       }
     },
@@ -26505,7 +26535,7 @@
       "e2_batches": 7,
       "e2_batches_vision": 7,
       "rej_low_disc": 5,
-      "rej_no_sources": 4,
+      "rej_no_sources": 5,
       "rej_dup": 4,
       "rej_local": 1,
       "amz_eu_checked": 3,
