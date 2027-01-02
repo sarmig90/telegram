@@ -8,10 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292154",
-    "bilbiamtengarsada/292155",
-    "bilbiamtengarsada/292156",
-    "bilbiamtengarsada/292157",
     "bilbiamtengarsada/292158",
     "bilbiamtengarsada/292159",
     "bilbiamtengarsada/292160",
@@ -2007,7 +2003,11 @@
     "querespoupar/374",
     "descontosAinanas/186183",
     "descontosAinanas/186184",
-    "descontosAinanas/186185"
+    "descontosAinanas/186185",
+    "descontosAinanas/186186",
+    "descontosAinanas/186187",
+    "descontosAinanas/186188",
+    "descontosAinanas/186189"
   ],
   "alerted_items": {
     "asin:B0CPW8DCBQ": {
@@ -3957,6 +3957,10 @@
     "asin:B0DX2MYVL7": {
       "ts": 1798855674,
       "price": 5.23
+    },
+    "url:sh.ort.pt/bgd?p=2042971-CZ": {
+      "ts": 1798865762,
+      "price": 35.61
     }
   },
   "evaluated_fingerprints": [
@@ -11012,6 +11016,22 @@
       "ts": 1798855674.9619641,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186184"
+    },
+    {
+      "tokens": [
+        "saco-cama",
+        "xmund",
+        "2400g",
+        "laranja"
+      ],
+      "codes": [
+        "2400g"
+      ],
+      "strong_codes": [],
+      "price": 35.61,
+      "ts": 1798865762.0927436,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186186"
     }
   ],
   "pending_verify": {},
@@ -13588,7 +13608,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 9
+      "2027-01-02": 10
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -13659,7 +13679,7 @@
       "2026-12-30": 346,
       "2026-12-31": 239,
       "2027-01-01": 316,
-      "2027-01-02": 9
+      "2027-01-02": 10
     },
     "vinted": {
       "2026-12-13": 6,
@@ -24780,24 +24800,18 @@
         "p": 5.23,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "url:sh.ort.pt/bgd?p=2042971-CZ": [
+      {
+        "ts": 1798865762,
+        "p": 35.61,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798842063,
-      "channel": "Descontos AINANAS",
-      "post_id": "descontosAinanas/186175",
-      "produto": "Camisola de manga comprida Puma para criança",
-      "promo": 18.81,
-      "market": 35.53,
-      "disc": 47,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apesar de o desconto anunciado ser de 47% face ao preço de referência, a oferta não possui o mínimo de 2 retalhistas independentes válidos na evidência de pesq…",
-      "url": "https://www.amazon.es/dp/B077SSZY6F"
-    },
     {
       "ts": 1798842116,
       "channel": "Descontos AINANAS",
@@ -24979,6 +24993,19 @@
       "stage": "2.ª auditoria",
       "reason": "O preço final de 12.75€ é superior ao encontrado na Druni (11.81€) e o desconto face à mediana de mercado (14.72€) é de apenas 13%, não atingindo os critérios…",
       "url": "https://www.amazon.es/dp/B0D2P1ZVZ8"
+    },
+    {
+      "ts": 1798865762,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186186",
+      "produto": "Saco-cama XMUND 2400g (Laranja)",
+      "promo": 35.61,
+      "market": 49.68,
+      "disc": 28,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um preço promocional de 35,61€ face ao valor base de 49,68€, mas a falta de ≥ 2 retalhistas independentes válidos na evidência impede a vali…",
+      "url": "https://sh.ort.pt/bgd/?p=2042971-CZ"
     }
   ],
   "stage1_usage": {
@@ -25335,7 +25362,8 @@
       1798848977.0080318,
       1798850769.3153427,
       1798852550.7520301,
-      1798855674.9619246
+      1798855674.9619246,
+      1798865762.0926967
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -25554,8 +25582,8 @@
         "super_published": 14
       },
       "2027-01-02": {
-        "seen": 3,
-        "evaluated": 2
+        "seen": 7,
+        "evaluated": 3
       }
     },
     "chollometro": {
@@ -26340,11 +26368,11 @@
       "e2_batches": 4,
       "e2_batches_vision": 4,
       "rej_low_disc": 3,
-      "rej_no_sources": 1,
-      "rej_dup": 1,
+      "rej_no_sources": 2,
+      "rej_dup": 4,
+      "rej_local": 1,
       "amz_eu_checked": 1,
-      "ss_private_sent": 1,
-      "rej_local": 1
+      "ss_private_sent": 1
     }
   }
 }
