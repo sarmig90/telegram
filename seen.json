@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "descontosAinanas/185421",
     "bilbiamtengarsada/292215",
     "bilbiamtengarsada/292216",
     "bilbiamtengarsada/292217",
@@ -2007,7 +2006,8 @@
     "chollometro/91391",
     "querespoupar/378",
     "descontosAinanas/186214",
-    "descontosAinanas/186215"
+    "descontosAinanas/186215",
+    "querespoupar/379"
   ],
   "alerted_items": {
     "asin:B0CBNR2ML6": {
@@ -4433,6 +4433,10 @@
     "asin:B07PDMJ3PM": {
       "ts": 1798880161,
       "price": 17.27
+    },
+    "asin:B086RF6YJQ": {
+      "ts": 1798880471,
+      "price": 89.05
     }
   },
   "evaluated_fingerprints": [
@@ -13349,6 +13353,22 @@
       "ts": 1798880161.7576213,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186215"
+    },
+    {
+      "tokens": [
+        "de'longhi",
+        "stilosa",
+        "maquina",
+        "cafe",
+        "expresso",
+        "manual"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 89.05,
+      "ts": 1798880471.4587724,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/379"
     }
   ],
   "pending_verify": {},
@@ -16258,7 +16278,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 163
+      "2027-01-02": 164
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16331,7 +16351,7 @@
       "2026-12-30": 346,
       "2026-12-31": 239,
       "2027-01-01": 316,
-      "2027-01-02": 59
+      "2027-01-02": 62
     },
     "vinted": {
       "2026-12-13": 6,
@@ -16353,13 +16373,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0GWVCC9H8": [
-      {
-        "ts": 1798487474,
-        "p": 75.94,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0DJ2QGK8W": [
       {
         "ts": 1798487508,
@@ -27404,24 +27417,18 @@
         "p": 17.27,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B086RF6YJQ": [
+      {
+        "ts": 1798880471,
+        "p": 89.05,
+        "ch": "QueresPoupar"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798877668,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306840",
-      "produto": "Skechers Mens Football Razor Sapatilhas de futebol para homem 1 un.",
-      "promo": 57.9,
-      "market": 64.5,
-      "disc": 10,
-      "conf": "alta",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "O preço promocional de 57,90€ é ligeiramente inferior aos valores praticados pela SportsDirect (63,00€) e Skechers.pt (65,99€), traduzindo-se num desconto real…",
-      "url": "https://portugalgeek.com/KqJ8Jv"
-    },
     {
       "ts": 1798877738,
       "channel": "PortugalGeek",
@@ -27603,6 +27610,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "A marca UNibelle é uma marca genérica de marketplace sem presença comercial verificada em retalhistas independentes externos na evidência, impedindo uma valida…",
       "url": "https://www.amazon.es/dp/B07PDMJ3PM"
+    },
+    {
+      "ts": 1798880476,
+      "channel": "QueresPoupar",
+      "post_id": "querespoupar/379",
+      "produto": "De'Longhi Máquina de café expresso manual Stilosa EC260.BK",
+      "promo": 89.05,
+      "market": 99.99,
+      "disc": 11,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 89,05 € na Amazon.es bate o valor de referência oficial da marca (119,90 €) e alinha-se com os melhores preços praticados no mercado nac…",
+      "url": "https://www.amazon.es/dp/B086RF6YJQ"
     }
   ],
   "stage1_usage": {
@@ -27647,7 +27667,8 @@
       1798879551.827428,
       1798879566.3291461,
       1798879582.056934,
-      1798880161.7575843
+      1798880161.7575843,
+      1798880471.4587307
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -28061,8 +28082,8 @@
         "super_published": 7
       },
       "2027-01-02": {
-        "seen": 8,
-        "evaluated": 7,
+        "seen": 9,
+        "evaluated": 8,
         "published": 1
       }
     }
@@ -28667,12 +28688,12 @@
       "e2_rejected": 19,
       "e2_batches": 33,
       "e2_batches_vision": 20,
-      "rej_low_disc": 43,
+      "rej_low_disc": 44,
       "rej_no_sources": 41,
       "rej_low_qual": 2,
       "rej_dup": 15,
       "rej_local": 5,
-      "amz_eu_checked": 4,
+      "amz_eu_checked": 5,
       "ss_private_sent": 3,
       "model_errors": {
         "requesty:google/gemma-4-31b-it": {
