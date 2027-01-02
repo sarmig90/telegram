@@ -8,7 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292320",
     "bilbiamtengarsada/292321",
     "descontosAinanas/185456",
     "bilbiamtengarsada/292322",
@@ -2007,7 +2006,8 @@
     "descontosAinanas/186254",
     "descontosAinanas/186255",
     "descontosAinanas/186256",
-    "querespoupar/392"
+    "querespoupar/392",
+    "descontosAinanas/186257"
   ],
   "alerted_items": {
     "asin:B0BRYFGYHZ": {
@@ -4470,6 +4470,10 @@
     "asin:B006WZ9YI6": {
       "ts": 1798892152,
       "price": 2.84
+    },
+    "asin:B0FJRPKSDT": {
+      "ts": 1798892454,
+      "price": 16.54
     }
   },
   "evaluated_fingerprints": [
@@ -13206,6 +13210,21 @@
       "ts": 1798892152.8409708,
       "channel": "QueresPoupar",
       "post_id": "querespoupar/392"
+    },
+    {
+      "tokens": [
+        "camisa",
+        "flanela",
+        "capuz",
+        "swisswell",
+        "homem"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 16.54,
+      "ts": 1798892454.7929444,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186257"
     }
   ],
   "pending_verify": {},
@@ -16293,7 +16312,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 338
+      "2027-01-02": 339
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16388,13 +16407,6 @@
     }
   },
   "channel_price_history": {
-    "asin:B0CN7BMG2H": [
-      {
-        "ts": 1798537167,
-        "p": 285.64,
-        "ch": "Dezcontos.pt"
-      }
-    ],
     "asin:B0DM62MYPT": [
       {
         "ts": 1798537191,
@@ -20552,18 +20564,6 @@
         "ts": 1798652768,
         "p": 19.79,
         "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0771ND3VV": [
-      {
-        "ts": 1798653353,
-        "p": 77.47,
-        "ch": "Dezcontos.pt"
-      },
-      {
-        "ts": 1798891272,
-        "p": 69.72,
-        "ch": "QueresPoupar"
       }
     ],
     "asin:B0FDQGZL7C": [
@@ -27378,30 +27378,36 @@
         "ch": "Descontos AINANAS"
       }
     ],
+    "asin:B0771ND3VV": [
+      {
+        "ts": 1798653353,
+        "p": 77.47,
+        "ch": "Dezcontos.pt"
+      },
+      {
+        "ts": 1798891272,
+        "p": 69.72,
+        "ch": "QueresPoupar"
+      }
+    ],
     "asin:B006WZ9YI6": [
       {
         "ts": 1798892152,
         "p": 2.84,
         "ch": "QueresPoupar"
       }
+    ],
+    "asin:B0FJRPKSDT": [
+      {
+        "ts": 1798892454,
+        "p": 16.54,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798888297,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293193",
-      "produto": "Tristar Fogareiro Elétrico KP-6185 (1 unidade, 1000 W)",
-      "promo": 8.2,
-      "market": 10.55,
-      "disc": 22,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço habitual median 24,28 €, promoção 8,20 € → poupança 16,08 € (66 %). [Bloqueado Python (2.ª auditoria): teto média 90d 10.55 EUR (lojas 24.27 EUR) -> -22%]",
-      "url": "https://www.amazon.es/dp/B007WBXVTM"
-    },
     {
       "ts": 1798888322,
       "channel": "Dezcontos.pt",
@@ -27583,6 +27589,19 @@
       "stage": "2.ª auditoria",
       "reason": "Desconto real de 30,5% face à mediana de mercado. Não atinge o limiar de 35% nem existe prova de mínimo histórico para validar a via dos 20%.",
       "url": "https://www.amazon.es/dp/B0GY1GLNDT"
+    },
+    {
+      "ts": 1798892454,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186257",
+      "produto": "SwissWell Camisa de flanela com capuz para homem (1 unidade)",
+      "promo": 16.54,
+      "market": 32.51,
+      "disc": 49,
+      "conf": "baixa",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "A oferta apresenta um preço promocional de 16,54€ face aos 32,51€ indicados, mas a ausência de preços de referência em pelo menos dois retalhistas independente…",
+      "url": "https://www.amazon.es/dp/B0FJRPKSDT"
     }
   ],
   "stage1_usage": {
@@ -27736,7 +27755,8 @@
       1798890683.6277168,
       1798890941.1949992,
       1798891272.962111,
-      1798892152.8409312
+      1798892152.8409312,
+      1798892454.792882
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -27961,8 +27981,8 @@
         "super_published": 14
       },
       "2027-01-02": {
-        "seen": 70,
-        "evaluated": 42,
+        "seen": 71,
+        "evaluated": 43,
         "published": 12,
         "super_published": 5
       }
@@ -28764,7 +28784,7 @@
       "e2_batches": 70,
       "e2_batches_vision": 48,
       "rej_low_disc": 83,
-      "rej_no_sources": 64,
+      "rej_no_sources": 65,
       "rej_low_qual": 4,
       "rej_dup": 46,
       "rej_local": 14,
