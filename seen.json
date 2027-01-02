@@ -8,9 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292315",
-    "bilbiamtengarsada/292316",
-    "bilbiamtengarsada/292317",
     "descontosAinanas/185453",
     "descontosAinanas/185454",
     "bilbiamtengarsada/292318",
@@ -2007,7 +2004,10 @@
     "querespoupar/390",
     "descontosAinanas/186248",
     "descontosAinanas/186249",
-    "descontosAinanas/186250"
+    "descontosAinanas/186250",
+    "descontosAinanas/186251",
+    "descontosAinanas/186252",
+    "descontosAinanas/186253"
   ],
   "alerted_items": {
     "asin:B0G43VVHBP": {
@@ -4510,6 +4510,10 @@
     "asin:B0DP7WKRYD": {
       "ts": 1798890683,
       "price": 52.35
+    },
+    "asin:B0GY1GLNDT": {
+      "ts": 1798890941,
+      "price": 93.38
     }
   },
   "evaluated_fingerprints": [
@@ -13414,6 +13418,28 @@
       "ts": 1798890683.6277645,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186249"
+    },
+    {
+      "tokens": [
+        "microfone",
+        "usb",
+        "razer",
+        "seiren",
+        "v3",
+        "chroma",
+        "dsp",
+        "32",
+        "bits",
+        "captacao",
+        "supercardioide",
+        "reducao"
+      ],
+      "codes": [],
+      "strong_codes": [],
+      "price": 93.38,
+      "ts": 1798890941.1950395,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186251"
     }
   ],
   "pending_verify": {},
@@ -13517,7 +13543,8 @@
       1798885138.6332502,
       1798886842.9179642,
       1798889557.6685135,
-      1798890378.7007763
+      1798890378.7007763,
+      1798890943.426268
     ]
   },
   "exhausted_models": {
@@ -16547,7 +16574,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 332
+      "2027-01-02": 334
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -27626,24 +27653,18 @@
         "p": 52.35,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0GY1GLNDT": [
+      {
+        "ts": 1798890941,
+        "p": 93.38,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798888165,
-      "channel": "Dezcontos.pt",
-      "post_id": "bilbiamtengarsada/293189",
-      "produto": "Olay Regenerist Vitamina C + AHA 24 Gel Creme de Dia 50 ml",
-      "promo": 16.73,
-      "market": 25.32,
-      "disc": 34,
-      "conf": "alta",
-      "stage": "2.ª auditoria",
-      "reason": "Preço promocional de 16,73 € obtido com cupão na Amazon compara favoravelmente com a média de mercado de 25,32 € (druni.pt a 21,24 € e farmaciasdirect.pt a 29,…",
-      "url": "https://www.amazon.es/dp/B0976Y6RKV"
-    },
     {
       "ts": 1798888297,
       "channel": "Dezcontos.pt",
@@ -27825,6 +27846,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O pack de 4 tabletes custa 4,45€ na Amazon, enquanto no Continente o valor equivalente para 4 unidades é de 5,56€, representando um desconto de 20% que não ati…",
       "url": "https://www.amazon.es/dp/B009NUG624"
+    },
+    {
+      "ts": 1798891011,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186251",
+      "produto": "Razer Seiren V3 Chroma, 1 unidade",
+      "promo": 93.38,
+      "market": 121.4,
+      "disc": 23,
+      "conf": "alta",
+      "stage": "2.ª auditoria",
+      "reason": "Desconto real de 30,5% face à mediana de mercado. Não atinge o limiar de 35% nem existe prova de mínimo histórico para validar a via dos 20%.",
+      "url": "https://www.amazon.es/dp/B0GY1GLNDT"
     }
   ],
   "stage1_usage": {
@@ -27975,7 +28009,8 @@
       1798889756.1419482,
       1798890377.1027734,
       1798890652.6808543,
-      1798890683.6277168
+      1798890683.6277168,
+      1798890941.1949992
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -28200,8 +28235,8 @@
         "super_published": 14
       },
       "2027-01-02": {
-        "seen": 64,
-        "evaluated": 41,
+        "seen": 67,
+        "evaluated": 42,
         "published": 12,
         "super_published": 5
       }
@@ -28996,16 +29031,16 @@
       }
     },
     "2027-01-02": {
-      "e1_candidates": 100,
-      "e2_audited": 100,
+      "e1_candidates": 101,
+      "e2_audited": 101,
       "e2_approved": 66,
-      "e2_rejected": 30,
-      "e2_batches": 67,
-      "e2_batches_vision": 45,
-      "rej_low_disc": 82,
+      "e2_rejected": 31,
+      "e2_batches": 68,
+      "e2_batches_vision": 46,
+      "rej_low_disc": 83,
       "rej_no_sources": 64,
       "rej_low_qual": 4,
-      "rej_dup": 41,
+      "rej_dup": 43,
       "rej_local": 13,
       "amz_eu_checked": 27,
       "ss_private_sent": 4,
