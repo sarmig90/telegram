@@ -8,8 +8,6 @@
     "osegredodapoupanca"
   ],
   "seen_ids": [
-    "bilbiamtengarsada/292210",
-    "bilbiamtengarsada/292211",
     "portugalgeek/306755",
     "descontosAinanas/185418",
     "descontosAinanas/185419",
@@ -2007,7 +2005,9 @@
     "portugalgeek/306851",
     "portugalgeek/306852",
     "descontosAinanas/186208",
-    "descontosAinanas/186209"
+    "descontosAinanas/186209",
+    "descontosAinanas/186210",
+    "chollometro/91390"
   ],
   "alerted_items": {
     "asin:B07Q4FJ5P7": {
@@ -4417,6 +4417,10 @@
     "asin:B0G48X3TQG": {
       "ts": 1798878089,
       "price": 4.76
+    },
+    "asin:B0BK8STFVG": {
+      "ts": 1798878342,
+      "price": 15.79
     }
   },
   "evaluated_fingerprints": [
@@ -13264,6 +13268,27 @@
       "ts": 1798878089.8696568,
       "channel": "Descontos AINANAS",
       "post_id": "descontosAinanas/186208"
+    },
+    {
+      "tokens": [
+        "suplemento",
+        "pre-treino",
+        "vegavero",
+        "l-citrulina",
+        "l-arginina",
+        "extrato",
+        "beterraba",
+        "150",
+        "capsulas"
+      ],
+      "codes": [
+        "150"
+      ],
+      "strong_codes": [],
+      "price": 15.79,
+      "ts": 1798878342.714652,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186210"
     }
   ],
   "pending_verify": {},
@@ -16148,7 +16173,7 @@
       "2026-12-30": 45,
       "2026-12-31": 45,
       "2027-01-01": 45,
-      "2027-01-02": 10
+      "2027-01-02": 11
     },
     "tinysearch": {
       "2026-12-10": 186,
@@ -16174,7 +16199,7 @@
       "2026-12-30": 667,
       "2026-12-31": 465,
       "2027-01-01": 594,
-      "2027-01-02": 153
+      "2027-01-02": 154
     },
     "google_shopping": {
       "2026-12-11": 8,
@@ -16265,43 +16290,10 @@
       "2027-01-01": 1
     },
     "tavily": {
-      "2027-01-02": 19
+      "2027-01-02": 20
     }
   },
   "channel_price_history": {
-    "asin:B0735D7X7C": [
-      {
-        "ts": 1798485967,
-        "p": 3.87,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B0F2TMP2VG": [
-      {
-        "ts": 1798486168,
-        "p": 214.49,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B099NTVXJM": [
-      {
-        "ts": 1798362716,
-        "p": 25.39,
-        "ch": "Descontos AINANAS"
-      },
-      {
-        "ts": 1798486246,
-        "p": 25.39,
-        "ch": "Dezcontos.pt"
-      }
-    ],
-    "asin:B00008XVEU": [
-      {
-        "ts": 1798486305,
-        "p": 8.53,
-        "ch": "Descontos AINANAS"
-      }
-    ],
     "asin:B09KN8MH8P": [
       {
         "ts": 1798486359,
@@ -27346,24 +27338,18 @@
         "p": 4.76,
         "ch": "Descontos AINANAS"
       }
+    ],
+    "asin:B0BK8STFVG": [
+      {
+        "ts": 1798878342,
+        "p": 15.79,
+        "ch": "Descontos AINANAS"
+      }
     ]
   },
   "dynamic_excludes": [],
   "watchlist": [],
   "recent_rejections": [
-    {
-      "ts": 1798877361,
-      "channel": "PortugalGeek",
-      "post_id": "portugalgeek/306835",
-      "produto": "Emsa N4011900 Samba Garrafa isotérmica 1,5 L preto translúcido",
-      "promo": 16.61,
-      "market": 25.8,
-      "disc": 36,
-      "conf": "baixa",
-      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
-      "reason": "Apenas foi encontrada uma fonte externa válida de preço (25,80€), impedindo a validação rigorosa com duas fontes independentes exigidas para confiança alta.",
-      "url": "https://portugalgeek.com/uLy3Tz"
-    },
     {
       "ts": 1798877369,
       "channel": "PortugalGeek",
@@ -27545,6 +27531,19 @@
       "stage": "Etapa 1 (gemini-3.5-flash-lite)",
       "reason": "O preço promocional de 4,76€ representa um desconto real de 40% face ao valor habitual de 7,99€ na Amazon.es, validado por concorrentes similares na evidência.…",
       "url": "https://www.amazon.es/dp/B0G48X3TQG"
+    },
+    {
+      "ts": 1798878342,
+      "channel": "Descontos AINANAS",
+      "post_id": "descontosAinanas/186210",
+      "produto": "Vegavero L-Citrulline Malate + L-Arginine + Beetroot 150 cápsulas",
+      "promo": 15.79,
+      "market": 16.74,
+      "disc": 6,
+      "conf": "alta",
+      "stage": "Etapa 1 (gemini-3.5-flash-lite)",
+      "reason": "O preço promocional de 15,79€ com Subscreva e Poupe está abaixo da média praticada no mercado oficial e noutros retalhistas (16,74€), representando um desconto…",
+      "url": "https://www.amazon.es/dp/B0BK8STFVG"
     }
   ],
   "stage1_usage": {
@@ -27582,7 +27581,8 @@
       1798878052.2035582,
       1798878062.994141,
       1798878072.8891833,
-      1798878089.8696122
+      1798878089.8696122,
+      1798878342.7146137
     ],
     "gemini-3.1-flash-lite": [],
     "gemma-4-31b-it": [],
@@ -27801,8 +27801,8 @@
         "super_published": 14
       },
       "2027-01-02": {
-        "seen": 23,
-        "evaluated": 16,
+        "seen": 24,
+        "evaluated": 17,
         "published": 5,
         "super_published": 2
       }
@@ -27906,7 +27906,7 @@
         "super_published": 1
       },
       "2027-01-02": {
-        "seen": 4,
+        "seen": 5,
         "evaluated": 2,
         "published": 2,
         "super_published": 1
@@ -28602,11 +28602,11 @@
       "e2_rejected": 17,
       "e2_batches": 30,
       "e2_batches_vision": 18,
-      "rej_low_disc": 41,
+      "rej_low_disc": 42,
       "rej_no_sources": 37,
       "rej_low_qual": 2,
       "rej_dup": 14,
-      "rej_local": 3,
+      "rej_local": 4,
       "amz_eu_checked": 4,
       "ss_private_sent": 2,
       "model_errors": {
