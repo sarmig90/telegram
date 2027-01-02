@@ -1463,3 +1463,39 @@
 07:20:42 | INFO | [QueresPoupar] Sem novas publicações.
 07:20:42 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
 07:20:42 | INFO | [O Segredo da Poupança] Sem novas publicações.
+
+===== RUN 2027-01-02 07:25:33 WET (#53265971554) =====
+07:25:33 | INFO | [Dezcontos.pt] Encontradas 20 publicações na pré-visualização.
+07:25:33 | INFO | [Dezcontos.pt] Sem novas publicações.
+07:25:33 | INFO | [PortugalGeek] Encontradas 20 publicações na pré-visualização.
+07:25:33 | INFO | [PortugalGeek] A avaliar portugalgeek/306763 (ASIN=-, modelo=gemini-3.5-flash-lite, sinal_forte=sim)...
+07:25:37 | INFO | Pesquisa web [tinysearch] 'adidas Conjunto unissexo de 3 pares de meias clássicas 3 preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 4/2 lojas indep. relevantes) [23 hoje, 617 mês]
+07:25:39 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): Adidas Pack de 3 meias clássicas 3 bandas com amortecimento — O preço promocional de 9,10€ fica ligeiramente acima do valor praticado noutros retalhistas (7,99€ na Inside Box), não cumprindo os critérios de imperdibilidade. [Bloqueado Python: mediana real 10.00 EUR -> -9%]
+07:25:39 | INFO | [PortugalGeek] A avaliar portugalgeek/306764 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+07:25:40 | INFO | Pesquisa web [tinysearch] 'Saco de desporto Under Armour Undeniable 5.0 cinzento escuro tamanho preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 2/2 lojas indep. relevantes) [24 hoje, 618 mês]
+07:25:51 | INFO | [PortugalGeek] Candidato aprovado no crivo Python (18.27 EUR vs mediana 29.49 EUR, -38%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+07:25:51 | INFO | [PortugalGeek] A avaliar portugalgeek/306765 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+07:25:53 | INFO | Pesquisa web [tinysearch] 'Levi's Original Camiseta para hombre talla regular preço Portugal Espanha' -> 3 resultados (3 com preço | acumulado: 2/2 lojas indep. relevantes) [25 hoje, 619 mês]
+07:25:59 | INFO | [PortugalGeek] Rejeitado (gemini-3.5-flash-lite | alta): Levi's Original T-shirt para homem, tamanho regular, 1 unidade — O preço promocional de 15,58€ fica abaixo da média de mercado nas lojas oficiais (25,00€ na Levi's e 22,95€ na Zalando), representando um desconto real de cerca de 38% face ao valor base da marca. [Bloqueado Python: teto média 90d 20.28 EUR (lojas 23.98 EUR) -> -23%]
+07:26:00 | INFO | [Descontos AINANAS] Encontradas 16 publicações na pré-visualização.
+07:26:00 | INFO | [Descontos AINANAS] Sem novas publicações.
+07:26:00 | INFO | [Chollometro] Encontradas 20 publicações na pré-visualização.
+07:26:01 | INFO | [Chollometro] A avaliar chollometro/91387 (ASIN=-, modelo=gemini-3.5-flash-lite)...
+07:26:07 | INFO | Pesquisa web [tinysearch] 'Mazo Commander Magic Marvel Vengadores edición coleccionista en inglés preço Portugal Espanha' -> 6 resultados (5 com preço | acumulado: 5/2 lojas indep. relevantes) [26 hoje, 620 mês]
+07:26:14 | INFO | [Chollometro] Candidato aprovado no crivo Python (74.38 EUR vs mediana 164.5 EUR, -55%, gemini-3.5-flash-lite) -> fila 2.ª auditoria.
+07:26:14 | INFO | [QueresPoupar] Encontradas 20 publicações na pré-visualização.
+07:26:14 | INFO | [QueresPoupar] Sem novas publicações.
+07:26:14 | INFO | [O Segredo da Poupança] Encontradas 0 publicações na pré-visualização.
+07:26:14 | INFO | [O Segredo da Poupança] Sem novas publicações.
+07:26:15 | INFO | Pesquisa reviews [tinysearch] 'Under Armour Saco de desporto Undeniable 5.0 (tamanho review pros cons problemas' -> 10 resultado(s) [27 hoje, 621 mês]
+07:26:16 | INFO | Pesquisa reviews [tinysearch] 'Wizards of the Coast Magic: The Gathering - review pros cons problemas' -> 10 resultado(s) [28 hoje, 622 mês]
+07:26:16 | INFO | Pool: gemini-helium esgotado hoje (RPD) — a avançar.
+07:26:16 | INFO | Pool: gemini-4-hydrogen esgotado hoje (RPD) — a avançar.
+07:26:16 | INFO | Pool: gemini-3.8-flash esgotado hoje (RPD) — a avançar.
+07:26:16 | INFO | Pool: gemini-3.6-flash esgotado hoje (RPD) — a avançar.
+07:26:16 | INFO | A executar pedido via Requesty com google/gemma-4-31b-it (2 imagem(ns))...
+07:27:32 | WARNING | Timeout/erro em Requesty (google/gemma-4-31b-it: The read operation timed out) — failover imediato.
+07:27:32 | INFO | A executar pedido via Groq com openai/gpt-oss-120b...
+07:27:33 | INFO | [PortugalGeek] Contradição recuperada na 2.ª auditoria (2 lojas indep., -38%): Under Armour Undeniable 5.0, tamanho único
+07:27:35 | INFO | [PortugalGeek] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (1/95 hoje)): Under Armour Undeniable 5.0, tamanho único (-38% / 11.22 EUR)
+07:27:38 | INFO | [Chollometro] PUBLICADO NO TELEGRAM [IMPERDÍVEL] (gemini-3.5-flash-lite | Validado em lote por groq:openai/gpt-oss-120b (1/95 hoje)): Wizards of the Coast Magic: The Gathering – Mazo Commander Marvel Super Heroes Avengers Assemble, edição coleccionista, 100 cartas (-56% / 95.62 EUR)
